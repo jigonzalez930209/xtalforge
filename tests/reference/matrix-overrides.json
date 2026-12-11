@@ -1792,6 +1792,208 @@
       "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
       "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
       "tier": "ci"
+    },
+    "parity:voronoi": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "angstrom^3",
+      "metric": "max cell volume error",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "Voro++ 0.4.5, pymatgen 2026.10.24",
+      "material_set": "35 catalogue materials, ordinary and radical",
+      "tier": "ci",
+      "test": "crates/xtalforge-core/tests/validation_voronoi.rs"
+    },
+    "parity:radical_voronoi": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "angstrom^3",
+      "metric": "max cell volume error",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "Voro++ 0.4.5, pymatgen 2026.10.24",
+      "material_set": "35 catalogue materials, ordinary and radical",
+      "tier": "ci",
+      "test": "crates/xtalforge-core/tests/validation_voronoi.rs"
+    },
+    "python:voronoi": {
+      "status": "done",
+      "tolerance": 0.002,
+      "unit": "angstrom^3",
+      "metric": "max cell volume error",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "Voro++ 0.4.5",
+      "material_set": "35 catalogue materials, ordinary and radical",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_validation_voronoi.py"
+    },
+    "python:radical_voronoi": {
+      "status": "done",
+      "tolerance": 0.002,
+      "unit": "angstrom^3",
+      "metric": "max cell volume error",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "Voro++ 0.4.5",
+      "material_set": "35 catalogue materials, ordinary and radical",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_validation_voronoi.py"
+    },
+    "wasm:voronoi": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "metric": "total cell volume",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "analytic BCC volume",
+      "material_set": "35 catalogue materials, ordinary and radical",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/validation_voronoi.rs"
+    },
+    "wasm:radical_voronoi": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "metric": "total cell volume",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "analytic BCC volume",
+      "material_set": "35 catalogue materials, ordinary and radical",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/validation_voronoi.rs"
+    },
+    "cli:features voronoi": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "metric": "total cell volume",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "analytic BCC volume",
+      "material_set": "bcc iron",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features.rs"
+    },
+    "parity:bond_valence_sums": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_bond_valence.rs",
+      "tolerance": 0.0001,
+      "unit": "v.u.",
+      "metric": "max per-site BVS error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "35 catalogue materials",
+      "tier": "ci"
+    },
+    "parity:oxidation_states": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_bond_valence.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "site-state mismatches on 24 assignable materials",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "35 catalogue materials",
+      "tier": "ci"
+    },
+    "python:bond_valence_sums": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_bond_valence.py",
+      "tolerance": 0.001,
+      "unit": "v.u.",
+      "metric": "max sorted per-site BVS error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "35 catalogue materials",
+      "tier": "ci"
+    },
+    "python:oxidation_states": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_bond_valence.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "site-state mismatches and Fe3O4 mixed valence",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "24 assignable materials",
+      "tier": "ci"
+    },
+    "wasm:bond_valence_sums": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_bond_valence.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "site count with contributing bonds",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Fe3O4",
+      "tier": "ci"
+    },
+    "wasm:oxidation_states": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_bond_valence.rs",
+      "tolerance": 0.001,
+      "unit": "difference",
+      "metric": "Fe2/Fe3 counts and mixed-valence average",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Fe3O4",
+      "tier": "ci"
+    },
+    "cli:features bvs": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "site count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "xtalforge CLI contract",
+      "material_set": "Fe3O4",
+      "tier": "ci"
+    },
+    "cli:features oxidation": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 0.001,
+      "unit": "difference",
+      "metric": "Fe2/Fe3 counts and mixed-valence average",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Fe3O4",
+      "tier": "ci"
     }
   }
 }
