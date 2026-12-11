@@ -61,6 +61,12 @@ pub fn molecular_point_group(
         .map(|(_, point)| Vector3::new(point[0], point[1], point[2]) - center)
         .collect();
     let reference = reference_pair(&vectors, tolerance)?;
+    let radius = vectors
+        .iter()
+        .map(nalgebra::Matrix::norm)
+        .fold(0.0_f64, f64::max)
+        .max(1e-6);
+    let dedupe = (tolerance / radius * 2.0).clamp(1e-4, 0.5);
     let mut operations: Vec<Matrix3<f64>> = Vec::new();
     for first in 0..points.len() {
         for second in 0..points.len() {
@@ -77,7 +83,7 @@ pub fn molecular_point_group(
                 };
                 if operations
                     .iter()
-                    .any(|existing| (existing - candidate).norm() < 1e-4)
+                    .any(|existing| (existing - candidate).norm() < dedupe)
                 {
                     continue;
                 }
@@ -172,6 +178,18 @@ fn maps_molecule(
     true
 }
 
+fn matrix_order(operation: &Matrix3<f64>, tolerance: f64) -> usize {
+    let identity = Matrix3::identity();
+    let mut power = *operation;
+    for order in 1..=12 {
+        if (power - identity).norm() < tolerance {
+            return order;
+        }
+        power *= operation;
+    }
+    12
+}
+
 fn classify(operations: &[Matrix3<f64>]) -> Result<MolecularPointGroup, Error> {
     let mut proper = 0;
     let mut improper = 0;
@@ -192,7 +210,7 @@ fn classify(operations: &[Matrix3<f64>]) -> Result<MolecularPointGroup, Error> {
             improper += 1;
             if operation.trace() < -2.5 {
                 has_inversion = true;
-            } else if operation.trace() > 0.5 && operation.trace() < 1.5 {
+            } else if matrix_order(operation, 1e-2) == 2 {
                 mirrors += 1;
             }
         }
@@ -246,6 +264,7 @@ fn classify(operations: &[Matrix3<f64>]) -> Result<MolecularPointGroup, Error> {
         (24, 12, 12, true, 3, 3) => "Th",
         (24, 24, 0, _, _, 4) => "O",
         (48, 24, 24, true, 9, 4) => "Oh",
+        (120, 60, 60, true, 15, 5) => "Ih",
         _ => {
             return Err(Error::Symmetry(format!(
                 "unsupported molecular point group: order {}, {} proper, {} improper, {} mirrors, max order {}",
