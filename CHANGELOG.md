@@ -69,6 +69,10 @@ essential release, then `0.x.y`).
   645 Hall cases and the Python `get_symmetry_dataset` adapter, with the
   standardized-cell axis/origin tie recorded as an explicit exception
   (Task 24.3.1). The dataset now exposes `choice` and `point_group`.
+- Conventional and primitive standardization on 35 materials and 645 Hall
+  cases, plus Niggli/Delaunay/Minkowski reduction on 10,000 seeded skewed
+  cells, with cctbx and Minkowski-basis uniqueness recorded as exceptions
+  (Task 24.3.2).
 
 ### Fixed
 
