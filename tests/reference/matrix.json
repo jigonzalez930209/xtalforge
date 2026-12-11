@@ -172,18 +172,17 @@
       "surface": "cli",
       "symbol": "bonds",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "bond list",
+      "tolerance": 0.5,
+      "unit": "pair difference",
       "tier": "ci"
     },
     {
@@ -1971,18 +1970,17 @@
       "surface": "cli",
       "symbol": "groups",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core group catalogue",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "group list",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -3366,18 +3364,17 @@
       "surface": "cli",
       "symbol": "rings",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core ring graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "ring list",
+      "tolerance": 0.5,
+      "unit": "ring difference",
       "tier": "ci"
     },
     {
@@ -4272,18 +4269,17 @@
       "surface": "parity",
       "symbol": "bonds",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_bonds.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "Open Babel 3.1.0, pymatgen 2026.10.24; metal extras explained by Cordero radii",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "bond pair set",
+      "tolerance": 0.5,
+      "unit": "pair difference",
       "tier": "ci"
     },
     {
@@ -5340,18 +5336,17 @@
       "surface": "parity",
       "symbol": "groups",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_groups.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "RDKit 2026.9.3 SMARTS",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "group atom sets",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -7217,18 +7212,17 @@
       "surface": "parity",
       "symbol": "ring_paths",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_rings.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "RDKit 2026.9.3 SSSR",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "path/ring consistency",
+      "tolerance": 0.5,
+      "unit": "path difference",
       "tier": "ci"
     },
     {
@@ -7236,18 +7230,18 @@
       "surface": "parity",
       "symbol": "rings",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_rings.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L2",
+        "L3"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "RDKit 2026.9.3; IZA channel sizes",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "SSSR atom sets and IZA channel size",
+      "tolerance": 0.5,
+      "unit": "ring difference",
       "tier": "ci"
     },
     {
@@ -8544,18 +8538,17 @@
       "surface": "python",
       "symbol": "bonds",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "bond list",
+      "tolerance": 0.5,
+      "unit": "pair difference",
       "tier": "ci"
     },
     {
@@ -9739,18 +9732,17 @@
       "surface": "python",
       "symbol": "groups",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core group catalogue",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "group list",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -11627,18 +11619,17 @@
       "surface": "python",
       "symbol": "ring_paths",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core ring paths",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "path list",
+      "tolerance": 0.5,
+      "unit": "path difference",
       "tier": "ci"
     },
     {
@@ -11646,18 +11637,17 @@
       "surface": "python",
       "symbol": "rings",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core ring graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "ring list",
+      "tolerance": 0.5,
+      "unit": "ring difference",
       "tier": "ci"
     },
     {
@@ -12684,18 +12674,17 @@
       "surface": "wasm",
       "symbol": "bonds",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "bond list",
+      "tolerance": 0.5,
+      "unit": "pair difference",
       "tier": "ci"
     },
     {
@@ -13951,18 +13940,17 @@
       "surface": "wasm",
       "symbol": "groups",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core group catalogue",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "group list",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -15840,18 +15828,17 @@
       "surface": "wasm",
       "symbol": "rings",
       "subtask": "24.2.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core ring graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "ring list",
+      "tolerance": 0.5,
+      "unit": "ring difference",
       "tier": "ci"
     },
     {

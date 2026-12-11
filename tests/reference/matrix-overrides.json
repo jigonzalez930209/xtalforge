@@ -459,6 +459,175 @@
         "L2"
       ],
       "reference": "xtalforge core make_slab"
+    },
+    "parity:bonds": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_bonds.rs",
+      "tolerance": 0.5,
+      "unit": "pair difference",
+      "metric": "bond pair set",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Open Babel 3.1.0, pymatgen 2026.10.24; metal extras explained by Cordero radii"
+    },
+    "parity:rings": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_rings.rs",
+      "tolerance": 0.5,
+      "unit": "ring difference",
+      "metric": "SSSR atom sets and IZA channel size",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3; IZA channel sizes"
+    },
+    "parity:ring_paths": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_rings.rs",
+      "tolerance": 0.5,
+      "unit": "path difference",
+      "metric": "path/ring consistency",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 SSSR"
+    },
+    "parity:groups": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_groups.rs",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "group atom sets",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 SMARTS"
+    },
+    "cli:bonds": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 0.5,
+      "unit": "pair difference",
+      "metric": "bond list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core bond graph"
+    },
+    "cli:rings": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 0.5,
+      "unit": "ring difference",
+      "metric": "ring list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core ring graph"
+    },
+    "cli:groups": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "group list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core group catalogue"
+    },
+    "python:bonds": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "pair difference",
+      "metric": "bond list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core bond graph"
+    },
+    "python:rings": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "ring difference",
+      "metric": "ring list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core ring graph"
+    },
+    "python:groups": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "group list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core group catalogue"
+    },
+    "python:ring_paths": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "path difference",
+      "metric": "path list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core ring paths"
+    },
+    "wasm:bonds": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "pair difference",
+      "metric": "bond list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core bond graph"
+    },
+    "wasm:rings": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "ring difference",
+      "metric": "ring list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core ring graph"
+    },
+    "wasm:groups": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "group list",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core group catalogue"
     }
   }
 }
