@@ -51,7 +51,7 @@
     "parity:distance": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_measures.rs",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "angstrom",
       "metric": "absolute error",
       "oracle": [
@@ -63,7 +63,7 @@
     "parity:angle": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_measures.rs",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "degrees",
       "metric": "absolute error",
       "oracle": [
@@ -75,7 +75,7 @@
     "parity:torsion": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_measures.rs",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "degrees",
       "metric": "signed absolute error",
       "oracle": [
@@ -170,7 +170,7 @@
     "parity:optimal_supercell": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_supercells.rs",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "absolute",
       "metric": "ASE length score",
       "oracle": [
@@ -212,6 +212,192 @@
         "L0"
       ],
       "reference": "xtalforge CIF/POSCAR/XYZ round trip"
+    },
+    "parity:limits_bounds": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_limits.rs",
+      "tolerance": 0.5,
+      "unit": "level",
+      "metric": "boundary level",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "profile and budget table at soft/hard boundaries"
+    },
+    "parity:limits_check": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_limits.rs",
+      "tolerance": 0.5,
+      "unit": "level",
+      "metric": "boundary level",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "profile and budget table at soft/hard boundaries"
+    },
+    "parity:project_pack": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_projects.rs",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "archive bytes",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "writer bytes; Python 3.14 zipfile"
+    },
+    "parity:workspace_archive": {
+      "status": "done",
+      "test": "crates/xtalforge-modules/tests/validation_archive.rs",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "archive bytes",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "writer bytes; Python 3.14 zipfile"
+    },
+    "parity:param_schema": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
+      "tolerance": 0.5,
+      "unit": "schema error",
+      "metric": "meta-schema errors",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "jsonschema 4.26.0 draft 2020-12"
+    },
+    "cli:params": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "tolerance": 0.5,
+      "unit": "schema error",
+      "metric": "schema fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "jsonschema 4.26.0 draft 2020-12"
+    },
+    "python:limits_bounds": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
+      "tolerance": 0.5,
+      "unit": "level",
+      "metric": "boundary level",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "profile and budget table"
+    },
+    "python:limits_check": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
+      "tolerance": 0.5,
+      "unit": "level",
+      "metric": "boundary level",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "profile and budget table"
+    },
+    "python:project_pack": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "archive bytes",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Python 3.14 zipfile"
+    },
+    "python:workspace_archive": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "archive bytes",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Python 3.14 zipfile"
+    },
+    "python:param_schema": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
+      "tolerance": 0.5,
+      "unit": "schema error",
+      "metric": "meta-schema errors",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "jsonschema 4.26.0 draft 2020-12"
+    },
+    "wasm:limits_bounds": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "level",
+      "metric": "boundary level",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "profile and budget table"
+    },
+    "wasm:limits_check": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "level",
+      "metric": "boundary level",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "profile and budget table"
+    },
+    "wasm:param_schema": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
+      "tolerance": 0.5,
+      "unit": "schema error",
+      "metric": "schema fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "jsonschema 4.26.0 draft 2020-12"
+    },
+    "wasm:project_pack": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "archive bytes",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "writer bytes"
+    },
+    "wasm:workspace_archive": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "archive bytes",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "writer bytes"
     }
   }
 }

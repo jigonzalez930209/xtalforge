@@ -3074,18 +3074,17 @@
       "surface": "cli",
       "symbol": "params",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "jsonschema 4.26.0 draft 2020-12",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "schema fields",
+      "tolerance": 0.5,
+      "unit": "schema error",
       "tier": "ci"
     },
     {
@@ -5545,18 +5544,17 @@
       "surface": "parity",
       "symbol": "limits_bounds",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_limits.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "profile and budget table at soft/hard boundaries",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "boundary level",
+      "tolerance": 0.5,
+      "unit": "level",
       "tier": "ci"
     },
     {
@@ -5564,18 +5562,17 @@
       "surface": "parity",
       "symbol": "limits_check",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_limits.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "profile and budget table at soft/hard boundaries",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "boundary level",
+      "tolerance": 0.5,
+      "unit": "level",
       "tier": "ci"
     },
     {
@@ -6649,18 +6646,17 @@
       "surface": "parity",
       "symbol": "param_schema",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "jsonschema 4.26.0 draft 2020-12",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "meta-schema errors",
+      "tolerance": 0.5,
+      "unit": "schema error",
       "tier": "ci"
     },
     {
@@ -6877,18 +6873,16 @@
       "surface": "parity",
       "symbol": "project_pack",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_projects.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "writer bytes; Python 3.14 zipfile",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "archive bytes",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -7937,18 +7931,16 @@
       "surface": "parity",
       "symbol": "workspace_archive",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-modules/tests/validation_archive.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "writer bytes; Python 3.14 zipfile",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "archive bytes",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -9967,18 +9959,17 @@
       "surface": "python",
       "symbol": "limits_bounds",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "profile and budget table",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "boundary level",
+      "tolerance": 0.5,
+      "unit": "level",
       "tier": "ci"
     },
     {
@@ -9986,18 +9977,17 @@
       "surface": "python",
       "symbol": "limits_check",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "profile and budget table",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "boundary level",
+      "tolerance": 0.5,
+      "unit": "level",
       "tier": "ci"
     },
     {
@@ -11050,18 +11040,17 @@
       "surface": "python",
       "symbol": "param_schema",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "jsonschema 4.26.0 draft 2020-12",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "meta-schema errors",
+      "tolerance": 0.5,
+      "unit": "schema error",
       "tier": "ci"
     },
     {
@@ -11311,18 +11300,16 @@
       "surface": "python",
       "symbol": "project_pack",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "Python 3.14 zipfile",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "archive bytes",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -12245,18 +12232,16 @@
       "surface": "python",
       "symbol": "workspace_archive",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_projects_validation.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "Python 3.14 zipfile",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "archive bytes",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -14225,18 +14210,17 @@
       "surface": "wasm",
       "symbol": "limits_bounds",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "profile and budget table",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "boundary level",
+      "tolerance": 0.5,
+      "unit": "level",
       "tier": "ci"
     },
     {
@@ -14244,18 +14228,17 @@
       "surface": "wasm",
       "symbol": "limits_check",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "profile and budget table",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "boundary level",
+      "tolerance": 0.5,
+      "unit": "level",
       "tier": "ci"
     },
     {
@@ -15233,18 +15216,17 @@
       "surface": "wasm",
       "symbol": "param_schema",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "jsonschema 4.26.0 draft 2020-12",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "schema fields",
+      "tolerance": 0.5,
+      "unit": "schema error",
       "tier": "ci"
     },
     {
@@ -15566,18 +15548,16 @@
       "surface": "wasm",
       "symbol": "project_pack",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "writer bytes",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "archive bytes",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -16504,18 +16484,16 @@
       "surface": "wasm",
       "symbol": "workspace_archive",
       "subtask": "24.2.9",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "writer bytes",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "archive bytes",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
