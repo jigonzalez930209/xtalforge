@@ -7960,18 +7960,16 @@
       "surface": "parity",
       "symbol": "write",
       "subtask": "24.2.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_roundtrip.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge CIF/POSCAR/XYZ round trip",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "max_position_A",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

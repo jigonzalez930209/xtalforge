@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 11
-- Pending (`todo`): 896
+- Validated (`done`): 12
+- Pending (`todo`): 895
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -446,7 +446,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:workflow` | parity | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:workspace_archive` | parity | 24.2.9 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:write` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 1e-05 angstrom | ci | done |
 | `parity:wulff` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |

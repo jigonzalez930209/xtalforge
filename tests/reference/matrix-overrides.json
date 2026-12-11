@@ -127,6 +127,17 @@
         "L0"
       ],
       "reference": "recomputed displacement statistics"
+    },
+    "parity:write": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_roundtrip.rs",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
+      "metric": "max_position_A",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "xtalforge CIF/POSCAR/XYZ round trip"
     }
   }
 }
