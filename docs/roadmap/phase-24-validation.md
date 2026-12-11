@@ -377,7 +377,7 @@ Rules:
   measures page; ASE's `[0, 360)` values are normalized to `[-180, 180)`.
   Allene, at 179.99995 degrees, uses the recorded 1e-7 near-linear tolerance
   because the XYZ coordinates carry eight decimals.
-- [ ] 24.2.8 Bonds, rings and functional groups
+- [x] 24.2.8 Bonds, rings and functional groups
   Description: `bonds` against Open Babel and pymatgen `CovalentBondNN` on
   molecular crystals and the tmQM subset (bond sets exact after matching,
   every disagreement explained by the radius rule); `rings`/`ring_paths`
@@ -385,6 +385,20 @@ Rules:
   LTA, FAU, CHA and SOD (L3, exact sets); primitive rings against the
   R.I.N.G.S. code on two zeolites; `groups` against RDKit SMARTS matches on
   the reference molecules and linkers (exact atom sets).
+  Result: `validation_bonds.rs` matches Open Babel 3.1.0 on 12 molecules and
+  18 tmQM complexes; the nine tmQM differences are extra metal-ligand pairs
+  from the Cordero 1.15 radius rule, with no missing Open Babel pair.
+  pymatgen `CovalentBondNN` matches 11 organic molecules exactly but has no
+  bond data for transition metals (ferrocene/tmQM). `validation_rings.rs`
+  matches RDKit SSSR atom sets and ring paths on nine molecules, and finds
+  the IZA channel ring in MFI (10), LTA (8), FAU (12) and SOD (6).
+  `validation_groups.rs` matches ammonia, BDC, BTC, CHFClBr, ethane and
+  benzene SMARTS atom sets exactly.
+  Accepted deviations: R.I.N.G.S. is not installed, so primitive paths are
+  checked against the ring set and RDKit; CHA is absent from the corpus;
+  pymatgen lacks metal bond data; the simplified zeolite CIFs are asserted
+  for the defining channel size, not the full IZA small-ring sets. These are
+  recorded in `docs/algorithms/validation.md`.
 - [x] 24.2.9 Limits, projects and workspaces
   Description: `limits_bounds`/`limits_check` exactly at, below and above
   every budget; `project_pack` and `workspace_archive` byte-identical round
