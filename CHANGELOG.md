@@ -43,6 +43,9 @@ essential release, then `0.x.y`).
 
 - CIF/POSCAR/XYZ writer round trips on six corpus materials (Task 24.2.4),
   with the matrix row marked done.
+- Cell and reciprocal geometry validated against gemmi, ASE and pymatgen on
+  55 CIFs and 10,000 generated cells, plus the 7^3 minimum-image brute force
+  (Task 24.2.2), with the row marked done.
 
 ### Fixed
 
