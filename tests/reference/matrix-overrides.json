@@ -1,0 +1,39 @@
+{
+  "comment": "Rows whose Phase 24 test exists and runs in the ci tier. A done row must name an existing test file.",
+  "capabilities": {
+    "parity:cell_volume": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_geometry.rs",
+      "tolerance": 1e-9,
+      "unit": "relative",
+      "oracle": ["L0", "L2"],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24"
+    },
+    "parity:lattice_info": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_geometry.rs",
+      "tolerance": 1e-9,
+      "unit": "angstrom",
+      "oracle": ["L0", "L2"],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24"
+    },
+    "parity:detect_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_spglib.rs",
+      "tolerance": 0.5,
+      "unit": "fraction",
+      "metric": "dataset_exact",
+      "oracle": ["L0", "L2"],
+      "reference": "spglib 2.8.0"
+    },
+    "parity:pxrd": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_pxrd.rs",
+      "tolerance": 2e-2,
+      "unit": "relative",
+      "metric": "peak R factor",
+      "oracle": ["L0", "L2"],
+      "reference": "pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation)"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jigonzalez930209/xtalforge/tests/reference/schema.json",
+  "title": "xtalforge reference fixture",
+  "description": "Provenance envelope for every committed reference number (Task 24.0.2). Tests never regenerate these files; a regeneration is a reviewed diff.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "generator",
+    "tool_versions",
+    "command",
+    "inputs",
+    "created",
+    "machine",
+    "tolerances",
+    "cases"
+  ],
+  "properties": {
+    "generator": {
+      "type": "string",
+      "description": "Repository-relative path of the committed generator script."
+    },
+    "tool_versions": {
+      "type": "object",
+      "description": "Exact version of every tool and library the generator loaded.",
+      "additionalProperties": { "type": "string" }
+    },
+    "command": {
+      "type": "string",
+      "description": "Command line that produced this file."
+    },
+    "inputs": {
+      "type": "array",
+      "description": "Every input file with its SHA-256 digest, relative to the repository root.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "created": {
+      "type": "string",
+      "description": "Deterministic ISO date (SOURCE_DATE_EPOCH or git date), not the wall clock."
+    },
+    "machine": {
+      "type": "string",
+      "description": "Deterministic machine label; wall-clock hostnames would break byte-for-byte reproduction."
+    },
+    "tolerances": {
+      "type": "object",
+      "description": "Named tolerances used by the consumers, with their units in the key.",
+      "additionalProperties": { "type": "number" }
+    },
+    "cases": {
+      "type": "array",
+      "description": "One entry per compared case; the shape is domain-specific and checked by the owning test.",
+      "items": { "type": "object" }
+    }
+  }
+}
