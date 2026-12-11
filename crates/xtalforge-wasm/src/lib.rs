@@ -138,7 +138,8 @@ pub use phase9_export::{
 pub use phase9_export::{group_structures, interpolate, match_structures};
 #[cfg(target_arch = "wasm32")]
 pub use phase9_local_export::{
-    coordination, fingerprint_similarity, radial_distribution, structure_fingerprint, voronoi,
+    coordination, fingerprint_similarity, radial_distribution, radical_voronoi,
+    structure_fingerprint, voronoi,
 };
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 pub use phase9_mechanics_export::{convex_hull, elastic_tensor, eos_fit};

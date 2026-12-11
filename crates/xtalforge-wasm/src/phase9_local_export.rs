@@ -17,6 +17,23 @@ pub fn voronoi(text: &str, format_hint: &str, cutoff: f64) -> Result<String, JsV
     json(&report)
 }
 
+/// Periodic radical (power) Voronoi cells as JSON.
+///
+/// # Errors
+///
+/// Returns a JavaScript `Error` for invalid text, cutoff or radii.
+#[wasm_bindgen]
+pub fn radical_voronoi(
+    text: &str,
+    format_hint: &str,
+    cutoff: f64,
+    radii: Vec<f64>,
+) -> Result<String, JsValue> {
+    let report = xtalforge::core::radical_voronoi(&load(text, format_hint)?, cutoff, &radii)
+        .map_err(to_js_error)?;
+    json(&report)
+}
+
 /// Coordination shell and shape measures as JSON.
 ///
 /// # Errors
