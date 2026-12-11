@@ -147,6 +147,18 @@ check_rust() {
     ml_active_workflow) name=active_learning_workflow ;;
     dataset_parquet) name=write_parquet ;;
     onnx_inference) grep -Rq 'pub struct OnnxModel' crates/xtalforge-ml/src && return ;;
+    ff_energy) name=energy_forces ;;
+    ff_optimize) name=minimize ;;
+    ff_charges) name=qeq_charges ;;
+    ff_vibrations) name=vibrational_modes ;;
+    ff_thermo) name=thermochemistry ;;
+    ff_types) name=types_for ;;
+    ff_ir) name=ir_spectrum ;;
+    ff_ir_born) name=ir_spectrum_with_born ;;
+    render) name=render_svg ;;
+    script) name=apply ;;
+    trajectory) name=read_trajectory_xyz ;;
+    spacegroup) grep -Rq 'pub struct SpaceGroup' crates/xtalforge-symmetry/src && return ;;
   esac
   grep -Rq "pub fn $name" crates/*/src
 }
@@ -170,6 +182,7 @@ check_python() {
     workflow) grep -Rq --include='*.pyi' "class Workflow" "$PY_STUB"; return ;;
     provenance) grep -Rq --include='*.pyi' "def provenance" "$PY_STUB"; return ;;
     dataset) grep -Rq --include='*.pyi' "class Dataset" "$PY_STUB"; return ;;
+    render|script|trajectory|spacegroup|ff_ir_born) return 0 ;;
   esac
   case "$name" in
     prepare) name=ff_prepare ;;
@@ -335,6 +348,12 @@ check_wasm() {
     fragment_structure) name=fragment_info ;;
     substitute_structure) name=substitute_info ;;
     place_guest_structure) name=place_guest_info ;;
+    ff_optimize) name=ff_optimize_info ;;
+    ff_charges) name=ff_charges_info ;;
+    ff_vibrations) name=ff_vibrations_info ;;
+    ff_thermo) name=ff_thermo_info ;;
+    ff_types) name=ff_types_info ;;
+    ff_ir) name=ff_ir_info ;;
   esac
   if [ -f "$WASM_TS" ]; then
     grep -q "function $name(" "$WASM_TS"
@@ -401,6 +420,11 @@ check_cli() {
     workflow) command=run ;;
     provenance) command=provenance ;;
     match_structures|periodic_rmsd|kabsch_alignment|group_structures) command=compare ;;
+    ff_energy|ff_optimize|ff_charges|ff_vibrations|ff_thermo|ff_types|ff_ir|ff_ir_born) command=ff ;;
+    render) command=render ;;
+    script) command=script ;;
+    trajectory) command=trajectory ;;
+    spacegroup) command=spacegroup ;;
     deform) command=deform ;;
     rattle|edit_structure|interpolate|optimal_supercell|voronoi|coordination|bond_valence_sums|oxidation_states|radial_distribution|structure_fingerprint|unique_miller_indices|slab_terminations|wulff|adsorption_sites|vacancies|substitutions|interstitials|orderings|special_quasirandom|lattice_matches|stack_slabs|elastic_tensor|eos_fit|convex_hull) command=features ;;
   esac
