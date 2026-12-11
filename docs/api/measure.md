@@ -3,7 +3,8 @@
 `xtalforge_core::measure` provides `distance`, `angle`, `torsion`, `centroid`
 and `interplanar_angle`. All atom-based functions expand the structure to P1
 and use minimum images, so a bond across a cell boundary measures the same as
-one inside it.
+one inside it. The torsion sign follows RDKit `GetDihedralDeg`; ASE's
+`[0, 360)` result is the same angle normalized to `[-180, 180)`.
 
 ```rust
 use xtalforge::core::measure;
