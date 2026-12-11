@@ -52,7 +52,18 @@ fn params_prints_a_schema() {
     let output = run(&["--json", "params", "symmetry"]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(
+        value["$schema"],
+        "https://json-schema.org/draft/2020-12/schema"
+    );
     assert_eq!(value["properties"]["symprec"]["type"], "number");
+    assert_eq!(value["properties"]["symprec"]["minimum"], 1e-6);
+    let output = run(&["--json", "params", "uff"]);
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(
+        value["properties"]["parameter_set"]["enum"],
+        serde_json::json!(["uff", "uff4mof", "uff4mof-ii"])
+    );
     let output = run(&["--json", "params"]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
@@ -72,6 +83,20 @@ fn project_round_trip_through_the_cli() {
     ]);
     assert!(output.status.success());
     assert!(archive.exists());
+    let first = std::fs::read(&archive).expect("archive bytes");
+    let second_archive = directory.join("si-again.xtalproj");
+    let output = run(&[
+        "--json",
+        "project",
+        "pack",
+        &corpus("simple/Si.cif"),
+        &second_archive.to_string_lossy(),
+    ]);
+    assert!(output.status.success());
+    assert_eq!(
+        first,
+        std::fs::read(&second_archive).expect("second archive")
+    );
 
     let output = run(&["--json", "project", "info", &archive.to_string_lossy()]);
     assert!(output.status.success());
