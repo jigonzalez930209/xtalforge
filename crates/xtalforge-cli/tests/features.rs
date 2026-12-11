@@ -14,6 +14,22 @@ const SILICON_CIF: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/corpus/simple/Si.cif"
 );
+const SILICON_CONVENTIONAL: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/variants/si/conventional.cif"
+);
+const ANATASE: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/anatase.cif"
+);
+const RUTILE: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/rutile.cif"
+);
+const NACL: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/nacl.cif"
+);
 
 fn run(args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_xtalforge"))
@@ -39,10 +55,41 @@ fn compare_reports_a_match() {
 }
 
 #[test]
+fn compare_accepts_a_conventional_variant() {
+    let value = json(run(&[
+        "--json",
+        "compare",
+        SILICON_CIF,
+        SILICON_CONVENTIONAL,
+    ]));
+    assert_eq!(value["matched"], true);
+    assert!(value["rms"].as_f64().unwrap_or(1.0) < 1e-6);
+}
+
+#[test]
+fn compare_rejects_a_polymorph() {
+    let value = json(run(&["--json", "compare", ANATASE, RUTILE]));
+    assert_eq!(value["matched"], false);
+}
+
+#[test]
 fn group_puts_equal_structures_in_one_class() {
     let value = json(run(&["--json", "group", SILICON, SILICON]));
     assert_eq!(value["n_groups"], 1);
     assert_eq!(value["n_structures"], 2);
+}
+
+#[test]
+fn group_separates_silicon_from_salt() {
+    let value = json(run(&[
+        "--json",
+        "group",
+        SILICON_CIF,
+        SILICON_CONVENTIONAL,
+        NACL,
+    ]));
+    assert_eq!(value["n_groups"], 2);
+    assert_eq!(value["groups"], serde_json::json!([[0, 1], [2]]));
 }
 
 #[test]
