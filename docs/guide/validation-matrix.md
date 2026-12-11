@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 65
-- Pending (`todo`): 842
+- Validated (`done`): 70
+- Pending (`todo`): 837
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -212,7 +212,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:supercell` | cli | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `cli:symmetry brillouin` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:symmetry detect` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -303,7 +303,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:generate_layer_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:generate_molecule_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:generate_rod_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:get_symmetry_dataset` | parity | 24.3.1 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:get_symmetry_dataset` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 1e-05 angstrom | ci | done |
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0.5 group difference | ci | done |
 | `parity:identify_prototype` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -505,7 +505,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:detect_layer_symmetry` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
-| `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `python:disorder_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:distance` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -543,7 +543,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_molecule_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_rod_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:get_symmetry_dataset` | python | 24.3.1 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:get_symmetry_dataset` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 1e-05 angstrom | ci | done |
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
 | `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -735,7 +735,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:deform` | wasm | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `wasm:deprecation_warning` | wasm | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `wasm:disorder_groups_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:distance` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
