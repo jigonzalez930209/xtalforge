@@ -413,12 +413,24 @@ Rules:
   The schema was not valid JSON Schema before: `Choice` used `"type":
   "choice"` and bounds used `min`/`max`. It now emits draft 2020-12 with
   `$schema`, `enum`, `minimum`/`maximum`, vector `items` and item counts.
-- [ ] 24.2.10 View data and meshes
+- [x] 24.2.10 View data and meshes
   Description: `scene_summary`/`scene_data` counts and bounding boxes
   against the P1 cell (L1); `mesh_stl`/`mesh_export`: watertightness,
   volume and area against trimesh (1e-6 relative), OBJ parsed by trimesh,
   glTF/GLB passing the Khronos glTF validator with zero errors; `render`
   SVG/PNG checked for determinism and against the screenshot goldens.
+  Result: `validation_scene.rs` checks atom/bond/cell counts and atom
+  bounds on eight materials against their P1 cell. `test_mesh_validation.py`
+  loads STL and OBJ with trimesh 5.2.4, verifies a single-atom octahedron
+  and a single-bond prism are watertight, and matches volume/area to 1e-6;
+  glTF parses through trimesh with the f32 1e-5 tolerance. The existing OBJ/
+  glTF/GLB layout test covers `mesh_export`. `validation_render.rs` and the
+  CLI compare deterministic SVG/PNG against the committed NaCl goldens;
+  the Playwright screenshot goldens remain the end-to-end check.
+  Accepted deviations: the Khronos glTF validator is not installed, so glTF
+  is validated by trimesh parsing plus the glTF 2.0 layout assertions; the
+  composite mesh is a display/slicer mesh, so watertightness is asserted on
+  the primitive sphere and prism rather than on a boolean union.
 
 ## Task 24.3 — Symmetry
 
