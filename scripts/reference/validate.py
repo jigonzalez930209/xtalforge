@@ -130,6 +130,19 @@ def environment(tier: str) -> list[dict]:
     ]
 
 
+def fuzz(tier: str, domain: str | None) -> list[dict]:
+    if tier != "full":
+        return []
+    steps = []
+    fuzz_script = REFERENCE / "fuzz.sh"
+    if fuzz_script.is_file():
+        steps.append(run("fuzz", [str(fuzz_script)], OUT / "fuzz.log"))
+    coverage_script = REFERENCE / "check-coverage.sh"
+    if coverage_script.is_file():
+        steps.append(run("coverage", [str(coverage_script)], OUT / "coverage.log"))
+    return steps
+
+
 def campaign(tier: str, domain: str | None) -> list[dict]:
     if tier != "campaign":
         return []
@@ -171,6 +184,7 @@ def main() -> int:
     steps += reference_checks(arguments.tier, arguments.domain)
     steps += rust_tests(arguments.tier, arguments.domain)
     steps += python_tests(arguments.tier, arguments.domain)
+    steps += fuzz(arguments.tier, arguments.domain)
     steps += campaign(arguments.tier, arguments.domain)
     failed = [step for step in steps if step["status"] != "pass"]
     report = {
