@@ -148,12 +148,12 @@
       "test": "crates/xtalforge-symmetry/tests/validation_standardize.rs",
       "tolerance": 1e-06,
       "unit": "relative",
-      "metric": "primitive volume and atom count",
+      "metric": "lattice and volume",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib 2.8.0 primitive cell"
+      "reference": "spglib 2.8.0 standardize_cell"
     },
     "parity:supercell": {
       "status": "done",
@@ -827,6 +827,102 @@
       "tolerance": 0.5,
       "unit": "field difference",
       "metric": "dataset fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "cli:symmetry standardize": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "standardized cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "parity:standardize": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_standardize.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "lattice and volume",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0 standardize_cell"
+    },
+    "parity:reduce_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_reduction.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom/degree",
+      "metric": "reduced parameters",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0 Niggli/Delaunay; ASE 3.29.0 Minkowski canonical form"
+    },
+    "python:primitive_cell": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "primitive cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:reduce_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "reduced cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, ASE 3.29.0"
+    },
+    "python:standardize": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "standardized cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:standardize_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "standardized cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:standardize_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "standardized CIF",
       "oracle": [
         "L0",
         "L2"

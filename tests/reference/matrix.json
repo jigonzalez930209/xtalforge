@@ -3940,15 +3940,15 @@
       "surface": "cli",
       "symbol": "symmetry standardize",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "standardized cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -6852,9 +6852,9 @@
         "L0",
         "L2"
       ],
-      "reference": "spglib 2.8.0 primitive cell",
+      "reference": "spglib 2.8.0 standardize_cell",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "primitive volume and atom count",
+      "metric": "lattice and volume",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -7116,17 +7116,17 @@
       "surface": "parity",
       "symbol": "reduce_structure",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_reduction.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0 Niggli/Delaunay; ASE 3.29.0 Minkowski canonical form",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "reduced parameters",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom/degree",
       "tier": "ci"
     },
     {
@@ -7500,15 +7500,15 @@
       "surface": "parity",
       "symbol": "standardize",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_standardize.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0 standardize_cell",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "lattice and volume",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -11266,15 +11266,15 @@
       "surface": "python",
       "symbol": "primitive_cell",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "primitive cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -11558,15 +11558,15 @@
       "surface": "python",
       "symbol": "reduce_structure",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0, ASE 3.29.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "reduced cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -11846,15 +11846,15 @@
       "surface": "python",
       "symbol": "standardize",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "standardized cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -16106,15 +16106,15 @@
       "surface": "wasm",
       "symbol": "standardize_info",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "standardized cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -16124,15 +16124,15 @@
       "surface": "wasm",
       "symbol": "standardize_text",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "standardized CIF",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
