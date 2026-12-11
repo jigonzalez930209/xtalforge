@@ -33,3 +33,23 @@ release with the warning, and every removal is listed in
 `scripts/check-parity.sh` keeps the surfaces aligned; the stability test in
 `crates/xtalforge/tests` freezes the public names. A deprecated item is still
 part of the frozen set until its removal release.
+
+## 1.15.0 inventory
+
+`docs/api/deprecations.json` is the machine-readable inventory. The first
+set, removed in 2.0.0, is:
+
+| Surface | Old | Replacement |
+|---|---|---|
+| Rust | `UffParams::x1` | `UffParams::vdw_radius` (`x1 = 2 * vdw_radius`) |
+| Rust | `UffParams::d1` | `UffParams::vdw_energy` |
+| Rust | `UffParams::z1` | `UffParams::effective_charge` |
+| Python | `interpolate_structures` | `interpolate` |
+| WASM | `supercell_info` | `Structure.supercell` |
+| CLI | `symmetry detect --angle-tol` | `--angle-tolerance` |
+
+`scripts/check-deprecations.sh` (run by `scripts/gate.sh`) fails when an
+inventory entry has no warning in its surface source, and the facade test
+`crates/xtalforge/tests/deprecations.rs` freezes the set. The Python and WASM
+runtime warnings are exercised by their surface test suites once the wheel and
+the WASM package are rebuilt.
