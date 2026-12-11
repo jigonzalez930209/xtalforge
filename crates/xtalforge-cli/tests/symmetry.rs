@@ -284,6 +284,30 @@ fn symmetry_analysis_commands() {
     assert_eq!(value["faces"].as_array().expect("faces").len(), 14);
     assert_eq!(value["vertices"].as_array().expect("vertices").len(), 24);
 
+    let alumina = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/materials/al2o3.cif")
+        .to_string_lossy()
+        .to_string();
+    let output = run(&["--json", "symmetry", "brillouin", &alumina]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["faces"].as_array().expect("faces").len(), 14);
+    assert_eq!(value["vertices"].as_array().expect("vertices").len(), 24);
+    let output = run(&["--json", "symmetry", "kpath", &alumina]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["bravais"], "hR");
+    assert!(value["special_points"]["B"].is_array());
+
+    let centered = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/reference/symmetry/brillouin/oC.cif")
+        .to_string_lossy()
+        .to_string();
+    let output = run(&["--json", "symmetry", "kpath", &centered]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["bravais"], "oC");
+
     let output = run(&["--json", "symmetry", "scan", &path]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
