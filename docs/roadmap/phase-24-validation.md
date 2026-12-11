@@ -381,11 +381,20 @@ Rules:
   LTA, FAU, CHA and SOD (L3, exact sets); primitive rings against the
   R.I.N.G.S. code on two zeolites; `groups` against RDKit SMARTS matches on
   the reference molecules and linkers (exact atom sets).
-- [ ] 24.2.9 Limits, projects and workspaces
+- [x] 24.2.9 Limits, projects and workspaces
   Description: `limits_bounds`/`limits_check` exactly at, below and above
   every budget; `project_pack` and `workspace_archive` byte-identical round
   trips, archive validity checked with Python `zipfile`; `param_schema`
   documents validated by `jsonschema` against the draft meta-schema.
+  Result: `validation_limits.rs` checks all four profiles and eight budgets
+  at `soft-1`, `soft`, `soft+1`, `hard-1`, `hard` and `hard+1`; warn-only
+  never refuses. `validation_projects.rs` and `validation_archive.rs` write
+  twice and compare bytes, then read and write again; the workspace archive
+  sorts by run id. `test_projects_validation.py` checks both archives with
+  `zipfile.testzip` and validates every preset schema with jsonschema 4.26.0.
+  The schema was not valid JSON Schema before: `Choice` used `"type":
+  "choice"` and bounds used `min`/`max`. It now emits draft 2020-12 with
+  `$schema`, `enum`, `minimum`/`maximum`, vector `items` and item counts.
 - [ ] 24.2.10 View data and meshes
   Description: `scene_summary`/`scene_data` counts and bounding boxes
   against the P1 cell (L1); `mesh_stl`/`mesh_export`: watertightness,
