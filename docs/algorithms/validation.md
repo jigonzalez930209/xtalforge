@@ -24,6 +24,7 @@ must record the reason in the algorithm page.
 | P1 atom mapping (golden) | absolute periodic distance | 0.05 Angstrom (symmetry-standardized sites) | 1 |
 | Ring size/count | exact | 0 | 1 |
 | Minimum-image distance | absolute | 1e-12 Angstrom | 1 |
+| Distance, angle and torsion | absolute against ASE/RDKit | 1e-9 (1e-7 on the near-linear allene) | 1 |
 | CIF cell parameters | absolute | 1e-6 Angstrom / degree | 1 |
 | CIF atom count | exact | 0 | 1 |
 | POSCAR/XYZ round trip | absolute | 1e-9 Angstrom | 1 |
@@ -132,6 +133,7 @@ fails when an export has no row or a `done` row has no test.
 | Primitive cell | `tests/materials/variants/*/primitive.cif` | spglib 2.8.0 `standardize_cell` | volume 1e-6, atom count exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
+| Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
@@ -158,6 +160,16 @@ the matrix itself is not unique, so tied scores break lexicographically while
 ASE prefers the orientation closest to its ideal matrix. The test validates
 the score to 1e-9 and the determinant exactly; two distinct matrices with the
 same score are an accepted tie.
+
+Task 24.2.7 compares 20 distance, angle and torsion values on seven molecule
+fixtures with both ASE and RDKit. The atom order is preserved across the XYZ
+reader and both tools, so the indices refer to the same atoms. The torsion
+sign now matches RDKit `GetDihedralDeg`; ASE reports `[0, 360)`, so the test
+normalizes it to `[-180, 180)`. The allene angle is 179.99995 degrees, where
+the eight-decimal XYZ coordinates make the 1e-9 bound unattainable; that case
+uses the recorded 1e-7 near-linear tolerance. The `neighbors` row is also
+marked done with the ASE `neighbor_list` and matscipy pair-set comparison at
+3, 5 and 8 A on eight materials.
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
