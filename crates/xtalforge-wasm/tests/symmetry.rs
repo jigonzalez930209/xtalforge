@@ -25,6 +25,7 @@ const TETRAGONAL_CIF: &str =
     include_str!("../../../tests/reference/symmetry/lowering/tetragonal.cif");
 const ALUMINA_CIF: &str = include_str!("../../../tests/materials/al2o3.cif");
 const OC_CIF: &str = include_str!("../../../tests/reference/symmetry/brillouin/oC.cif");
+const MAGNDATA_CIF: &str = include_str!("../../../tests/external/magndata/0.1000.mcif");
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect("property must exist")
@@ -162,6 +163,13 @@ fn magnetic_group_export() {
     if let Ok(value) = value {
         assert!(property(&value, "uni_number").as_f64().unwrap_or(0.0) >= 1.0);
     }
+    let value = magnetic_group_info(MAGNDATA_CIF, 1e-3).expect("magndata magnetic group");
+    assert_eq!(
+        property(&value, "bns_number").as_string().as_deref(),
+        Some("4.9")
+    );
+    assert_eq!(property(&value, "uni_number").as_f64(), Some(16.0));
+    assert_eq!(property(&value, "operations").as_f64(), Some(4.0));
 }
 
 #[wasm_bindgen_test]
