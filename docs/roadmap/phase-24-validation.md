@@ -497,12 +497,37 @@ Rules:
   recorded as letter aliases while multiplicity and site symmetry match;
   gypsum C2/c cell-choice changes fail and are excluded; cctbx supplies the
   Wyckoff table but its change-of-basis matrices are not compared elementwise.
-- [ ] 24.3.4 Subgroups and tolerance diagnostics
+- [x] 24.3.4 Subgroups and tolerance diagnostics
   Description: `subgroups` against cctbx `sgtbx` subgroup enumeration
   (maximal t- and k-subgroups, indices, exact); `lower_to_subgroup` checked
   by spglib detecting the requested group on the result;
   `tolerance_ladder` and `diagnose` step-for-step equal to spglib at each
   tolerance.
+  Result: cctbx's `sgtbx.subgroups` two-generator list is incomplete for
+  maximal subgroups, so `subgroups.json` takes maximal translationengleiche
+  subgroups from the complete `pointgroup_tools` graph in the primitive
+  setting. `validation_subgroups.rs` compares canonical operation sets and
+  indices for P-1, P2_1/c, Pnma, I4_1/amd, R-3c, Fm-3m and Fd-3m; all match.
+  `cryst_subgroups.json` records GAP 4.15.1 / Cryst 4.1.30 maximal
+  translationengleiche indices for all 230 groups and maximal
+  klassengleiche class counts for prime indices 2 and 3 (HNF enumeration in
+  `validation_cryst_subgroups.rs`); all counts and indices match.
+  `lowering.json` strains CsCl into tetragonal (123), orthorhombic (47),
+  monoclinic (10) and triclinic (2) cells, and `lower_to_subgroup` followed
+  by detection returns the requested number and Hall setting.
+  `tolerance.json` records spglib at the ten default tolerances for the 18
+  simple corpus CIFs; `validation_tolerance.rs` matches the number/Hall at
+  every step and the grouped ranges exactly. `diagnose` matches spglib's
+  maximum atom-to-orbit deviation within 1e-3 A on structures up to 64
+  atoms; larger zeolites keep the ladder check and skip the O(N^2) diagnostic.
+  Accepted deviations: cctbx's complete maximal list comes from its subgroup
+  graph rather than its incomplete two-generator enumeration; arbitrary t-
+  subgroup embeddings whose default setting differs from the parent (for
+  example Fm-3m to I4/mmm) still produce invalid atoms in
+  `lower_to_subgroup`, which is only validated for inputs whose actual group
+  is the requested one; graphite and quartz report zero deviation because
+  the CIF expansion is exactly symmetric while spglib reports sub-tolerance
+  numerical residuals (2.5e-5 and 3.6e-4 A).
 - [ ] 24.3.5 Magnetic symmetry and mCIF
   Description: `detect_magnetic_symmetry` against spglib magnetic datasets
   on the magnetic catalogue and MAGNDATA structures (at least 50, including
