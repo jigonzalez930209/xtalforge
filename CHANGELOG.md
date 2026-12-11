@@ -51,6 +51,14 @@ essential release, then `0.x.y`).
 - Molecular point groups now classify D2d, D4d, D5d, D6d, C3h, C5h and C6h;
   allene and ferrocene no longer fail.
 
+### Added
+
+- Runnable RASPA 2.x export (Task 23.2.3): full run-directory layout,
+  charged P1 framework, local and root force fields, pseudo atoms, molecule
+  definitions, explicit Lorentz-Berthelot cross terms, neutral charge sum
+  and automatic unit-cell repeats. A real RASPA 2.0.50 MOF-5/CO2 run exits 0
+  with zero warnings.
+
 ### Changed
 
 - `mof_gcmc` is now a Metropolis grand-canonical Monte Carlo with
