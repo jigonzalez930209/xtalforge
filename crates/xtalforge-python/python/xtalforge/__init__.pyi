@@ -301,6 +301,8 @@ def change_setting(
 
 def band_path(text: str, format_hint: str | None = None) -> dict[str, object]: ...
 
+def spacegroup(symbol: str) -> dict[str, object]: ...
+
 def molecular_point_group(
     text: str,
     tolerance: float = 1e-3,
