@@ -1,8 +1,9 @@
 """Space-group dataset reference from spglib (Task 24.3.1).
 
-For every corpus CIF records the spglib dataset at ``symprec = 1e-3``: number,
-Hall number, international symbol, choice, operation count, equivalent-atom
-count, Wyckoff letters, site-symmetry symbols and point group.
+For every corpus CIF records the full spglib dataset at symprec 1e-5, 1e-3,
+1e-2 and 1e-1: number, Hall number, international symbol, choice, point group,
+operation count, equivalent atoms, Wyckoff letters, site-symmetry symbols,
+transformation matrix, origin shift and standardized cell.
 """
 
 from __future__ import annotations
@@ -15,31 +16,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
 FILES = sorted((common.ROOT / "tests" / "corpus" / "simple").glob("*.cif"))
-SYMPREC = 1e-3
-TOLERANCES = {"symprec_A": SYMPREC, "position_A": 1e-6}
+SYMPRECS = [1e-5, 1e-3, 1e-2, 1e-1]
+TOLERANCES = {
+    "matrix_absolute": 1e-5,
+    "position_A": 1e-6,
+    "std_position_A": 1e-5,
+}
 
 
-def case_for(path: Path) -> dict:
+def case_for(path: Path, symprec: float) -> dict:
+    import ase.io
+    import numpy as np
     import spglib
-    from pymatgen.core import Structure
 
-    structure = Structure.from_file(str(path))
-    cell = (structure.lattice.matrix, structure.frac_coords, structure.atomic_numbers)
-    dataset = spglib.get_symmetry_dataset(cell, symprec=SYMPREC)
+    atoms = ase.io.read(str(path))
+    cell = (
+        np.array(atoms.cell),
+        atoms.get_scaled_positions(wrap=True),
+        atoms.get_atomic_numbers(),
+    )
+    dataset = spglib.get_symmetry_dataset(cell, symprec=symprec)
     if dataset is None:
         raise ValueError("spglib returned no dataset")
     equivalent_atoms = [int(value) for value in dataset.equivalent_atoms]
     mapping = sorted(set(equivalent_atoms))
     orbits = [mapping.index(value) for value in equivalent_atoms]
+    symbols = atoms.get_chemical_symbols()
+    scaled = atoms.get_scaled_positions(wrap=True)
     return {
         "file": path.relative_to(common.ROOT).as_posix(),
+        "symprec": symprec,
+        "atoms": [
+            {"element": symbol, "frac": [float(value) for value in frac]}
+            for symbol, frac in zip(symbols, scaled)
+        ],
         "number": int(dataset.number),
         "hall_number": int(dataset.hall_number),
         "international": str(dataset.international),
         "choice": str(dataset.choice),
         "pointgroup": str(dataset.pointgroup),
         "n_operations": len(dataset.rotations),
-        "n_atoms": len(structure),
+        "n_atoms": len(atoms),
         "orbits": orbits,
         "wyckoffs": [str(letter) for letter in dataset.wyckoffs],
         "site_symmetry_symbols": [str(symbol) for symbol in dataset.site_symmetry_symbols],
@@ -56,7 +73,8 @@ def build() -> tuple[list[dict], list[Path]]:
     inputs = []
     for path in FILES:
         try:
-            cases.append(case_for(path))
+            for symprec in SYMPRECS:
+                cases.append(case_for(path, symprec))
             inputs.append(path)
         except Exception as error:  # noqa: BLE001 - recorded per file
             print(f"skip {path.name}: {error}", file=sys.stderr)
@@ -72,7 +90,7 @@ def main() -> int:
         generator="scripts/reference/symmetry/generate.py",
         command="python scripts/reference/symmetry/generate.py",
         inputs=inputs,
-        tool_versions=common.versions("spglib", "pymatgen", "numpy"),
+        tool_versions=common.versions("spglib", "ase", "numpy"),
         tolerances=TOLERANCES,
         cases=cases,
     )
