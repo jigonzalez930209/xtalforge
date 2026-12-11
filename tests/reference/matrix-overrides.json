@@ -1331,6 +1331,76 @@
       "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "metric": "number and Hall number at each tolerance",
       "reference": "spglib 2.8.0"
+    },
+    "parity:brillouin_zone": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_brillouin.rs",
+      "tolerance": 1e-10,
+      "unit": "relative",
+      "metric": "central-cell volume and counts",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "SciPy Voronoi, seekpath/ASE",
+      "material_set": "14 Bravais variants",
+      "tier": "ci"
+    },
+    "parity:band_path": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_brillouin.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom^-1",
+      "metric": "special-point coordinates and path",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, seekpath 2.2.2",
+      "material_set": "14 Bravais variants",
+      "tier": "ci"
+    },
+    "python:brillouin_zone": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_brillouin_surface.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "vertex and face counts",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "SciPy Voronoi",
+      "material_set": "14 Bravais variants",
+      "tier": "ci"
+    },
+    "python:band_path": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_brillouin_surface.py",
+      "tolerance": 1e-06,
+      "unit": "angstrom^-1",
+      "metric": "hR and oC special points",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "14 Bravais variants",
+      "tier": "ci"
+    },
+    "wasm:brillouin_zone": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "vertex and face counts",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "SciPy Voronoi",
+      "material_set": "14 Bravais variants",
+      "tier": "ci"
     }
   }
 }

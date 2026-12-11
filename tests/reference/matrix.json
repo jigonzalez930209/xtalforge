@@ -4213,17 +4213,17 @@
       "surface": "parity",
       "symbol": "band_path",
       "subtask": "24.3.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_brillouin.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "reference": "pymatgen 2026.10.24, seekpath 2.2.2",
+      "material_set": "14 Bravais variants",
+      "metric": "special-point coordinates and path",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom^-1",
       "tier": "ci"
     },
     {
@@ -4285,16 +4285,16 @@
       "surface": "parity",
       "symbol": "brillouin_zone",
       "subtask": "24.3.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_brillouin.rs",
       "oracle": [
-        "L0",
+        "L1",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
+      "reference": "SciPy Voronoi, seekpath/ASE",
+      "material_set": "14 Bravais variants",
+      "metric": "central-cell volume and counts",
+      "tolerance": 1e-10,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8495,17 +8495,17 @@
       "surface": "python",
       "symbol": "band_path",
       "subtask": "24.3.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_brillouin_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "14 Bravais variants",
+      "metric": "hR and oC special points",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom^-1",
       "tier": "ci"
     },
     {
@@ -8567,17 +8567,17 @@
       "surface": "python",
       "symbol": "brillouin_zone",
       "subtask": "24.3.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_brillouin_surface.py",
       "oracle": [
-        "L0",
+        "L1",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "SciPy Voronoi",
+      "material_set": "14 Bravais variants",
+      "metric": "vertex and face counts",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -12682,17 +12682,17 @@
       "surface": "wasm",
       "symbol": "brillouin_zone",
       "subtask": "24.3.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
+        "L1",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "SciPy Voronoi",
+      "material_set": "14 Bravais variants",
+      "metric": "vertex and face counts",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
