@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 53
-- Pending (`todo`): 854
+- Validated (`done`): 65
+- Pending (`todo`): 842
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -195,7 +195,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:provenance` | cli | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:pxrd` | cli | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
-| `cli:render` | cli | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `cli:run` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
@@ -327,8 +327,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mcif` | parity | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:md` | parity | 24.7.6 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `parity:mesh_export` | parity | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:mesh_stl` | parity | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 1e-06 relative | ci | done |
+| `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_descriptors` | parity | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
@@ -403,14 +403,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:read_structure` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:reduce_structure` | parity | 24.3.2 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:refine_phase` | parity | 24.5.7 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
-| `parity:render` | parity | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:render` | parity | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `parity:report_renderers` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ribbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ring_paths` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SSSR | 0.5 path difference | ci | done |
 | `parity:rings` | parity | 24.2.8 | L0, L2, L3 | RDKit 2026.9.3; IZA channel sizes | 0.5 ring difference | ci | done |
 | `parity:run_automatic` | parity | 24.5.8 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
-| `parity:scene_data` | parity | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:scene_summary` | parity | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:scene_data` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
+| `parity:scene_summary` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `parity:script` | parity | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
@@ -566,7 +566,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mbtr_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mesh_gltf` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mesh_obj` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:mesh_stl` | python | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_import` | python | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -649,8 +649,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:rietx` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ring_paths` | python | 24.2.8 | L0, L2 | xtalforge core ring paths | 0.5 path difference | ci | done |
 | `python:rings` | python | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
-| `python:scene_data` | python | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `python:scene_summary` | python | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `python:scene_data` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
+| `python:scene_summary` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `python:set_threads` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -801,7 +801,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mesh_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_gltf` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_obj` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:mesh_stl` | wasm | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `wasm:mesh_stl` | wasm | 24.2.10 | L0, L2 | xtalforge view mesh | 1e-06 relative | ci | done |
 | `wasm:ml_active_workflow_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ml_import_info` | wasm | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ml_parquet_read_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -880,8 +880,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:scene_data` | wasm | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `wasm:scene_summary` | wasm | 24.2.10 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
+| `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
