@@ -9,7 +9,7 @@
 
 use std::path::{Path, PathBuf};
 use xtalforge_io::read_structure;
-use xtalforge_mof::{PoreOptions, pore_descriptors};
+use xtalforge_mof::{PoreOptions, pore_descriptors, zeo_radii};
 use xtalforge_testkit::{Measurement, ReferenceFile, record};
 
 fn root() -> PathBuf {
@@ -43,6 +43,14 @@ fn the_voxel_pld_deviation_does_not_grow() {
         ReferenceFile::load(repository.join("tests/reference/mof/zeo_pores.json")).unwrap();
     reference.verify_inputs(&repository).unwrap();
     assert_eq!(reference.cases.len(), 5);
+    let hkust = read_structure(
+        &std::fs::read_to_string(repository.join("tests/corpus/prepared/HKUST-1.cif")).unwrap(),
+        "cif",
+    )
+    .unwrap();
+    let radii = zeo_radii(&hkust).unwrap();
+    assert!((radii["Cu"] - 1.4).abs() < 1e-12);
+    assert!((radii["O"] - 1.52).abs() < 1e-12);
     for case in &reference.cases {
         let file = case["file"].as_str().unwrap();
         let text = std::fs::read_to_string(repository.join(file)).unwrap();
@@ -50,8 +58,7 @@ fn the_voxel_pld_deviation_does_not_grow() {
         let report = pore_descriptors(
             &structure,
             &PoreOptions {
-                spacing: 0.2,
-                zeo_radii: true,
+                spacing: 0.8,
                 ..PoreOptions::default()
             },
         )

@@ -43,6 +43,6 @@ pub use open_metal::{OpenMetalOptions, OpenMetalSite, open_metal_sites};
 pub use oxidation::{ChargeBalanceReport, MetalState, charge_balance};
 pub use porosity::{
     PoreDescriptors, PoreOptions, PoreReport, accessible_surface_area, percolation_radius,
-    pore_descriptors,
+    pore_descriptors, zeo_radii,
 };
 pub use solvent::{RemovedFragment, SolventOptions, SolventReport, parse_formula, remove_solvent};
