@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use crate::Error;
 use crate::data::{EmbeddedBundle, JsonBundle};
 
-const ELEMENTS_SHA256: &str = "7693a55f94d0f792a9b2e17338590e33e36d41c983f0b41740ce82855d92adf6";
+const ELEMENTS_SHA256: &str = "980f77e65170839a6891cd8f06a3ac25bc146e83f9dea298aa1ec7a673590f10";
 
 static ELEMENTS: JsonBundle<ElementsData> = JsonBundle::new(EmbeddedBundle::new(
     "elements",
