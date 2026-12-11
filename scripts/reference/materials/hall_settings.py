@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
+import hall_affine  # noqa: E402
 
 OUTPUT = common.ROOT / "tests" / "materials" / "hall"
 SYMPREC = 1e-5
@@ -44,10 +45,7 @@ def unique_positions(positions):
     unique = []
     for position in positions:
         wrapped = np.mod(position, 1.0)
-        if not any(
-            np.allclose(wrapped, other, atol=1e-6) or np.allclose(wrapped, 1.0 - other, atol=1e-6)
-            for other in unique
-        ):
+        if not any(np.allclose(wrapped, other, atol=1e-6) for other in unique):
             unique.append(wrapped)
     return unique
 
@@ -107,6 +105,7 @@ def main() -> int:
     arguments = parser.parse_args()
     cases = []
     failures = []
+    bases = {}
     for hall in range(1, 531):
         built = build(hall)
         if built is None:
@@ -114,12 +113,48 @@ def main() -> int:
             continue
         structure = built.pop("structure")
         writer = built.pop("writer")
-        del structure
         OUTPUT.mkdir(parents=True, exist_ok=True)
         (common.ROOT / built["file"]).write_text(str(writer))
         cases.append(built)
-    if failures:
-        print(f"no structure for Hall numbers: {failures}", file=sys.stderr)
+        bases.setdefault(built["number"], (built["hall_number"], structure))
+    covered = {case["hall_number"] for case in cases}
+    for hall in range(1, 531):
+        if hall in covered:
+            continue
+        import spglib
+
+        kind = spglib.get_spacegroup_type(hall)
+        if kind is None or int(kind.number) not in bases:
+            continue
+        base_hall, base_structure = bases[int(kind.number)]
+        transformed = hall_affine.find_transform(base_structure, base_hall, hall)
+        if transformed is None:
+            continue
+        operations = spglib.get_symmetry_from_database(hall)
+        dataset = spglib.get_symmetry_dataset(
+            (transformed.lattice.matrix, transformed.frac_coords, transformed.atomic_numbers),
+            symprec=1e-5,
+        )
+        case = {
+            "hall_number": int(dataset.hall_number),
+            "requested_hall": hall,
+            "number": int(kind.number),
+            "international": str(kind.international_short),
+            "hall_symbol": str(kind.hall_symbol),
+            "choice": str(kind.choice),
+            "pointgroup": str(kind.pointgroup_international),
+            "n_operations": len(dataset.rotations),
+            "n_atoms": len(transformed),
+            "file": f"tests/materials/hall/hall_{hall:03}.cif",
+            "source_hall": base_hall,
+        }
+        from pymatgen.io.cif import CifWriter
+
+        (common.ROOT / case["file"]).write_text(str(CifWriter(transformed, symprec=None)))
+        cases.append(case)
+    missing = sorted({hall for hall in range(1, 531)} - {case["hall_number"] for case in cases})
+    if missing:
+        print(f"no structure for {len(missing)} Hall numbers: {missing[:40]}...", file=sys.stderr)
     document = common.envelope(
         generator="scripts/reference/materials/hall_settings.py",
         command="python scripts/reference/materials/hall_settings.py",

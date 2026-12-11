@@ -137,6 +137,16 @@ def find_transform(structure, base_hall: int, target_hall: int):
             (candidate.lattice.matrix, candidate.frac_coords, candidate.atomic_numbers),
             symprec=1e-5,
         )
-        if dataset is not None and int(dataset.hall_number) == target_hall:
+        if dataset is None:
+            continue
+        detected = {
+            (tuple(int(value) for value in rotation.flatten()), tuple(np.round(translation % 1.0, 6)))
+            for rotation, translation in zip(dataset.rotations, dataset.translations)
+        }
+        wanted = {
+            (tuple(int(value) for value in rotation.flatten()), tuple(np.round(translation % 1.0, 6)))
+            for rotation, translation in zip(target[0], target[1])
+        }
+        if int(dataset.number) == int(spglib.get_spacegroup_type(target_hall).number) and detected == wanted:
             return candidate
     return None
