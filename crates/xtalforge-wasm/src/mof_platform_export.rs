@@ -91,6 +91,7 @@ pub fn mof_descriptors(text: &str, format_hint: &str) -> Result<String, JsValue>
 struct PoreOptions {
     spacing: f64,
     probe: f64,
+    zeo_radii: bool,
 }
 
 /// Pore descriptors as JSON.
@@ -110,6 +111,7 @@ pub fn mof_pores(text: &str, format_hint: &str, options_json: &str) -> Result<St
             } else {
                 1.2
             },
+            zeo_radii: options.zeo_radii,
             channel_probe: if options.probe > 0.0 {
                 options.probe
             } else {
