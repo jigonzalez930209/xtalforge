@@ -335,6 +335,41 @@ fn symmetry_analysis_commands() {
 }
 
 #[test]
+fn layer_and_molecular_commands() {
+    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let hbn = repository
+        .join("tests/reference/symmetry/layers/hbn.cif")
+        .to_string_lossy()
+        .to_string();
+    let output = run(&["--json", "symmetry", "layer", &hbn]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["number"], 78);
+
+    let c60 = repository
+        .join("tests/materials/molecules/c60.xyz")
+        .to_string_lossy()
+        .to_string();
+    let output = run(&[
+        "--json",
+        "symmetry",
+        "pointgroup",
+        &c60,
+        "--tolerance",
+        "0.3",
+    ]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["schoenflies"], "Ih");
+    assert_eq!(value["order"], 120);
+
+    let output = run(&["--json", "generate", "layer-groups"]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value.as_array().expect("array").len(), 80);
+}
+
+#[test]
 fn the_angle_tol_alias_warns_once_on_stderr() {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
     let path_text = path.to_string_lossy().to_string();
