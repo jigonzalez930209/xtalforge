@@ -31,6 +31,16 @@ essential release, then `0.x.y`).
   `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
   `script`, `trajectory` and `spacegroup`.
 
+### Deprecated
+
+- UFF parameter aliases `x1`, `d1` and `z1` (use `vdw_radius`,
+  `vdw_energy` and `effective_charge`); Python `interpolate_structures`
+  (use `interpolate`); WASM `supercell_info` (use `Structure.supercell`);
+  CLI `symmetry detect --angle-tol` (use `--angle-tolerance`). The full
+  1.15.0 inventory is `docs/api/deprecations.json`, checked by
+  `scripts/check-deprecations.sh` and frozen by
+  `crates/xtalforge/tests/deprecations.rs`.
+
 ### Fixed
 
 - Symmetry triplets with uppercase axes (`1/2-X,+Y,-Z`, used by the COD
