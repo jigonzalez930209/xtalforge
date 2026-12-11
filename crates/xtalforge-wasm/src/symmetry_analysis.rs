@@ -155,6 +155,19 @@ pub fn brillouin_zone(text: &str) -> Result<JsValue, JsValue> {
     Ok(object.into())
 }
 
+/// Returns the space-group browser report.
+///
+/// # Errors
+///
+/// Returns a JavaScript error for an unknown ITA, H-M or Hall symbol.
+#[wasm_bindgen]
+pub fn spacegroup_info(symbol: &str) -> Result<JsValue, JsValue> {
+    let report = xtalforge::analysis::spacegroup_report(symbol).map_err(to_js_error)?;
+    let text =
+        serde_json::to_string(&report).map_err(|error| JsValue::from_str(&error.to_string()))?;
+    js_sys::JSON::parse(&text)
+}
+
 /// Detects across the default tolerance ladder.
 ///
 /// # Errors

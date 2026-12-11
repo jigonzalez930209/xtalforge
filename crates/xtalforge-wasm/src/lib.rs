@@ -200,8 +200,8 @@ pub use symmetry::{
 #[cfg(all(target_arch = "wasm32", feature = "symmetry"))]
 pub use symmetry_analysis::{
     brillouin_zone, change_setting_info, diagnose_info, kpath_info, layer_group_info,
-    magnetic_group_info, pointgroup_info, primitive_info, reduce_info, standardize_info,
-    tolerance_ladder_info, wyckoff_info,
+    magnetic_group_info, pointgroup_info, primitive_info, reduce_info, spacegroup_info,
+    standardize_info, tolerance_ladder_info, wyckoff_info,
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use typed_export::pxrd_buffers;
