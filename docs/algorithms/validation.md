@@ -119,7 +119,7 @@ fails when an export has no row or a `done` row has no test.
 | Domain | Fixture | Oracle | Tolerance | Test |
 |---|---|---|---|---|
 | Core geometry | `tests/reference/core/cell_geometry.json`, `cell_geometry_proptest.json` | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24; 10,000 seeded generated cells | 1e-9 A / 1e-9 deg / 1e-9 relative volume; 1e-12 relative volume on generated cells | `crates/xtalforge-io/tests/validation_geometry.rs`, `crates/xtalforge-core/tests/validation_lattice.rs` |
-| Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-3 A | exact number, Hall, operations, Wyckoff and site symmetry | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
+| Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-5, 1e-3, 1e-2 and 1e-1 A | exact number, Hall, symbol, choice, point group, operations, orbits, Wyckoff and site symmetry; standardized metric/distances | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
 | PXRD | `tests/reference/diffraction/pxrd_cuka.json` | pymatgen 2026.10.24 | 1e-3 deg position, 2e-2 peak R factor | `crates/xtalforge-analysis/tests/validation_pxrd.rs` |
 | Campaign | `tests/reference/campaign/corpus-simple.json` | gemmi, spglib, pymatgen, ASE on 17 corpus CIF | 1e-6 volume, 1e-3 density, exact space group | `crates/xtalforge-testkit/tests/campaign.rs` |
 | Elements | `tests/reference/core/elements.json` | mendeleev 1.3.0 (CIAAW weights, Cordero, Pyykko, Bondi) | masses 1e-6 u; Pyykko exact to 1e-6 A | `crates/xtalforge-core/tests/validation_elements.rs` |
@@ -189,6 +189,17 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.1 compares 68 corpus datasets at four tolerances for the full
+stable dataset (number, Hall, symbol, choice, point group, operations,
+orbits, Wyckoff, site symmetry) and the standardized metric/pairwise
+distances. The transformation matrix and origin shift are not compared
+elementwise because moyo and spglib choose different equivalent axis
+permutations/origins for Si and graphene; the standardized geometry is
+compared invariantly instead. All 294 setting/perturbation variants are
+checked at the recorded 1e-5, and 645 Hall cases at the four tolerances with
+the spglib symbols and the requested operation mapping. The Python
+`get_symmetry_dataset` adapter is compared with spglib on Si and quartz.
 
 Task 24.2.10 checks scene atom/bond/cell counts and atom bounds against the
 P1 cell on eight materials. Trimesh loads the STL/OBJ exports and confirms a
