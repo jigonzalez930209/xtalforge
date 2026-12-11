@@ -57,6 +57,8 @@ essential release, then `0.x.y`).
   and 8 A (Task 24.2.7).
 - Limit boundaries, byte-identical project/workspace archives and
   jsonschema-valid parameter schemas (Task 24.2.9).
+- Slab geometry on 35 faces against ASE and pymatgen, with the vacuum and
+  bond-cut conventions recorded as documented deviations (Task 24.2.6).
 
 ### Fixed
 
