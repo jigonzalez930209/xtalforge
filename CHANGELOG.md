@@ -62,6 +62,9 @@ essential release, then `0.x.y`).
 - Bond, ring, ring-path and functional-group validation with Open Babel,
   pymatgen, RDKit and IZA channel sizes, with the missing R.I.N.G.S./CHA and
   pymatgen metal-bond data recorded as explicit exceptions (Task 24.2.8).
+- Scene counts and bounds against the P1 cell, trimesh mesh round trips and
+  committed SVG/PNG render goldens, with the Khronos validator and composite
+  watertightness recorded as explicit exceptions (Task 24.2.10).
 
 ### Fixed
 
