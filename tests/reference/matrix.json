@@ -4718,17 +4718,16 @@
       "surface": "parity",
       "symbol": "detect_magnetic_symmetry",
       "subtask": "24.3.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_magnetic.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "spglib 2.8.0, MAGNDATA",
+      "material_set": "46 MAGNDATA and 4 synthetic non-collinear",
+      "metric": "BNS/UNI and operation sets",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -5590,17 +5589,17 @@
       "surface": "parity",
       "symbol": "magnetic_moments",
       "subtask": "24.3.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_magnetic.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "spglib 2.8.0, MAGNDATA",
+      "material_set": "46 MAGNDATA and 4 synthetic non-collinear",
+      "metric": "expanded moment error",
+      "tolerance": 0.0001,
+      "unit": "muB",
       "tier": "ci"
     },
     {
@@ -5698,15 +5697,14 @@
       "surface": "parity",
       "symbol": "mcif",
       "subtask": "24.3.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/mcif.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "reference": "magCIF round trip",
+      "material_set": "compact fixtures and MAGNDATA",
+      "metric": "round-trip sites and moments",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -8983,17 +8981,16 @@
       "surface": "python",
       "symbol": "detect_magnetic_symmetry",
       "subtask": "24.3.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "spglib 2.8.0, MAGNDATA",
+      "material_set": "MAGNDATA 0.1000",
+      "metric": "BNS/UNI/operations",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {

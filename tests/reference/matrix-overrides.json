@@ -1401,6 +1401,59 @@
       "reference": "SciPy Voronoi",
       "material_set": "14 Bravais variants",
       "tier": "ci"
+    },
+    "parity:detect_magnetic_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_magnetic.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "BNS/UNI and operation sets",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, MAGNDATA",
+      "material_set": "46 MAGNDATA and 4 synthetic non-collinear",
+      "tier": "ci"
+    },
+    "parity:magnetic_moments": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_magnetic.rs",
+      "tolerance": 0.0001,
+      "unit": "muB",
+      "metric": "expanded moment error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, MAGNDATA",
+      "material_set": "46 MAGNDATA and 4 synthetic non-collinear",
+      "tier": "ci"
+    },
+    "parity:mcif": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/mcif.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "round-trip sites and moments",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "magCIF round trip",
+      "material_set": "compact fixtures and MAGNDATA",
+      "tier": "ci"
+    },
+    "python:detect_magnetic_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "BNS/UNI/operations",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, MAGNDATA",
+      "material_set": "MAGNDATA 0.1000",
+      "tier": "ci"
     }
   }
 }
