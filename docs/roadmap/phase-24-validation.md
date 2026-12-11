@@ -180,16 +180,23 @@ Rules:
   (lattice, p1, symmetry conversion and reduction, neighbours, PXRD, UFF,
   Ewald, EOS, elastic, porosity, Widom/GCMC) with every surviving mutant
   either killed by a new test or justified in `tests/reference/mutants.md`.
-- [ ] 24.0.9 Property-based testing
+- [x] 24.0.9 Property-based testing
   Description: `proptest` as a dev-dependency of the testkit with strategies
   for lattices (including near-degenerate and highly skewed cells),
   structures, symmetry operations and molecules; the invariant catalogue of
   Task 24.14.3 uses them.
-- [ ] 24.0.10 Fuzzing
+  Result: `crates/xtalforge-testkit/src/strategies.rs` (lattice, structure and
+  unimodular operation strategies) with 256-case property tests and the first
+  invariant (a diagonal supercell replicates every P1 atom) in
+  `crates/xtalforge-core/tests/proptest_invariants.rs`.
+- [x] 24.0.10 Fuzzing
   Description: a `fuzz/` directory outside the workspace (nightly
   `cargo fuzz`) with one target per text or binary parser (Task 24.14.2) and
   a committed seed corpus; the `full` tier runs 10 minutes per target and
   every crash becomes a regression test in the owning crate.
+  Result: `fuzz/` with 15 targets (one per text/binary parser), a valid seed
+  corpus and `scripts/reference/fuzz.sh`; the full tier calls it. No 10-minute
+  session was run in this change.
 
 ## Task 24.1 — Reference materials catalogue
 
