@@ -81,6 +81,11 @@ essential release, then `0.x.y`).
   on strained CsCl cells, and spglib-matched tolerance ladders and
   diagnostics (Task 24.3.4), with the arbitrary-embedding lowering limitation
   recorded.
+- Magnetic space groups against spglib/MAGNDATA on 46 commensurate entries and
+  four synthetic non-collinear cells, plus mCIF round trips and magnetic
+  asymmetric-unit expansion (Task 24.3.5). `MagneticDataset` carries the BNS
+  number, non-collinear moments get the Cartesian axial-vector action, and
+  duplicate mCIF labels are matched by site index.
 - Brillouin-zone volumes and counts for all 14 Bravais variants against SciPy
   and band paths against pymatgen/seekpath (Task 24.3.6). The hR points are
   now computed from the rhombohedral angle, digit-suffixed path labels are
