@@ -141,22 +141,14 @@ pub(crate) fn run(cli: &Cli, action: &AdsorptionAction) -> Result<(), CliError> 
                 let directory = std::path::Path::new(dir);
                 std::fs::create_dir_all(directory)
                     .map_err(|error| CliError::new("io_error", error.to_string()))?;
-                output::write_destination(
-                    &directory.join("simulation.input").to_string_lossy(),
-                    &files.simulation_input,
-                )?;
-                output::write_destination(
-                    &directory.join("framework.cif").to_string_lossy(),
-                    &files.framework_cif,
-                )?;
-                output::write_destination(
-                    &directory.join("force_field.def").to_string_lossy(),
-                    &files.force_field,
-                )?;
-                output::write_destination(
-                    &directory.join("mixing_rules.def").to_string_lossy(),
-                    &files.mixing_rules,
-                )?;
+                for (relative, contents) in files.directory_layout() {
+                    let destination = directory.join(&relative);
+                    if let Some(parent) = destination.parent() {
+                        std::fs::create_dir_all(parent)
+                            .map_err(|error| CliError::new("io_error", error.to_string()))?;
+                    }
+                    output::write_destination(&destination.to_string_lossy(), &contents)?;
+                }
                 if !cli.quiet {
                     println!("wrote RASPA input to {dir}");
                 }
