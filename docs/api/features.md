@@ -83,7 +83,9 @@ list of structure dictionaries.
 ### `optimal_supercell`
 
 Searches integer supercell matrices for the one closest to a cube at a target
-cell count (ASE `find_optimal_cell_shape`).
+cell count, minimizing ASE `find_optimal_cell_shape`'s length deviation
+`sqrt(sum((l_i / a_0 - 1)^2))`. Tied scores break lexicographically; the
+orientation of a tied matrix is not part of the contract.
 
 ## Local environment and chemistry
 
