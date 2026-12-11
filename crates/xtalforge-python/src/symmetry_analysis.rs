@@ -267,10 +267,13 @@ pub(crate) fn detect_magnetic_symmetry<'py>(
     format_hint: Option<&str>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
+    let structure =
+        xtalforge::io::expand_magnetic_asymmetric_unit(&structure).map_err(crate::map_error)?;
     let dataset = xtalforge::symmetry::detect_magnetic_symmetry(&structure, symprec)
         .map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     dict.set_item("uni_number", dataset.uni_number)?;
+    dict.set_item("bns_number", dataset.bns_number)?;
     dict.set_item("orbits", dataset.orbits)?;
     let operations = PyList::empty(py);
     for operation in dataset.operations {
