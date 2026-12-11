@@ -421,6 +421,7 @@ check_cli() {
     workflow) command=run ;;
     provenance) command=provenance ;;
     match_structures|periodic_rmsd|kabsch_alignment|group_structures) command=compare ;;
+    radical_voronoi) command=features ;;
     ff_energy|ff_optimize|ff_charges|ff_vibrations|ff_thermo|ff_types|ff_ir|ff_ir_born) command=ff ;;
     render) command=render ;;
     script) command=script ;;
