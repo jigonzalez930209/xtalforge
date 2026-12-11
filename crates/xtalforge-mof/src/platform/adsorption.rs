@@ -304,7 +304,7 @@ pub fn lennard_jones(sigma_a: f64, epsilon_a: f64, sigma_b: f64, epsilon_b: f64)
 
 mod gcmc;
 mod mc;
+mod raspa;
 pub use gcmc::{GcmcOptions, Isotherm, IsothermPoint, gcmc_isotherm, henry_screening};
-pub use mc::{
-    EnergyGrid, RaspaFiles, WidomOptions, WidomResult, energy_grid, raspa_input, widom_insertion,
-};
+pub use mc::{EnergyGrid, WidomOptions, WidomResult, energy_grid, widom_insertion};
+pub use raspa::{RaspaFiles, raspa_input};
