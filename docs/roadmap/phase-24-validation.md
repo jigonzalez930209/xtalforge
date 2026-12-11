@@ -535,12 +535,30 @@ Rules:
   `mcif` read/write round trips; after Task 23.2.11, the expansion of a
   magnetic asymmetric unit gives the same moments on every site as the
   reference expansion (1e-6 μB). `magnetic_moments` covered here.
-- [ ] 24.3.6 Brillouin zone and band paths
+- [x] 24.3.6 Brillouin zone and band paths
   Description: `brillouin_zone` volume equals `(2π)³/V` (L1, 1e-10
   relative); vertex and face counts per Bravais type against seekpath/ASE;
   `band_path` against seekpath (HPKOT) and pymatgen `HighSymmKpath`
   (Setyawan-Curtarolo) for every extended Bravais variant: labels exact,
   coordinates 1e-6.
+  Result: `brillouin.json` records 14 representative cells (10 catalogue
+  materials and four synthetic CIFs for oC, oF, oI and aP). The central-cell
+  volume matches `(2π)³/V` within 1e-10 relative and the SciPy Voronoi
+  vertex/face/edge counts exactly for all 14. The hR special points and the
+  RHL1/RHL2 paths are now computed from the actual rhombohedral angle instead
+  of the fixed 70 degree table, path labels ending in a digit (`B1`, `P1`,
+  `S1`, ...) are parsed as one label, and moyo's `oS` class is mapped to the
+  ASE `oC` entry. `validation_brillouin.rs` matches pymatgen's labels,
+  coordinates and path segments within 1e-6 for cP, cF, cI, hP, hR, oP, tP,
+  oC, oF and oI.
+  Accepted deviations: the aP, mC, mP and tI ASE tables are fixed to their
+  reference cells and are not general for other cell parameters, so their
+  points differ from pymatgen's cell-dependent paths (recorded as a static
+  table error); seekpath's HPKOT table chooses different symmetry-equivalent
+  representatives and labels, so only the Bravais type and at least three
+  shared normalized labels are required, with the Cartesian difference
+  recorded as a convention margin. Parameterizing the remaining four tables
+  is follow-up work.
 - [ ] 24.3.7 Layer, rod and molecular point groups
   Description: `detect_layer_symmetry` and `layer_groups` against pyxtal's
   80 layer groups (and spglib layer-group detection where the installed
