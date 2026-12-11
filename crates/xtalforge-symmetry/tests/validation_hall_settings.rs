@@ -40,8 +40,8 @@ fn every_committed_hall_setting_is_detected_back() {
                 .or_else(|| case.get("hall_number").and_then(|value| value.as_u64()))
         })
         .collect::<std::collections::BTreeSet<_>>();
-    assert!(reference.cases.len() >= 345);
-    assert!(requested.len() >= 345);
+    assert!(reference.cases.len() >= 520);
+    assert!(requested.len() >= 520);
     let mut failures = Vec::new();
     for case in &reference.cases {
         let file = case["file"].as_str().unwrap();
