@@ -257,6 +257,12 @@ Rust API is exercised through the same commands users run. Each row compares
 the CLI output with the named Python reference on the same file; the commands
 are listed at the end of this section.
 
+**Reproducibility note (2026-12-10).** The drivers that produced this campaign
+were not committed, so the numbers below cannot be regenerated from the tree.
+Task 24.0.7 rewrites them as pinned scripts under `scripts/reference/campaign/`
+and moves the results to `tests/reference/campaign/`; until that lands, treat
+the table as a historical record, not as a rerunnable gate.
+
 | Check | Reference | Scope | Result |
 |---|---|---|---|
 | Cell, volume, density, atom count | gemmi 0.7.5 | 72 CIF | volume exact; 69 density exact; MIL-100/101 differ by `1e-7` (atomic-weight rounding); UiO-66 clamps occupancies above one |
