@@ -1,0 +1,25 @@
+{
+  "generator": "crates/xtalforge-testkit/tests/fixtures/reference/example.json",
+  "tool_versions": {
+    "gemmi": "0.7.5",
+    "spglib": "2.8.0"
+  },
+  "command": "cargo test -p xtalforge-testkit",
+  "inputs": [
+    {
+      "path": "crates/xtalforge-testkit/tests/fixtures/reference/input.txt",
+      "sha256": "76b6fd95e06eab5a0016bafc251507195b5c1ff03b260f29f449c3af4aeb37fd"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "position_A": 1e-6
+  },
+  "cases": [
+    {
+      "name": "example",
+      "summary": "reference subsequent"
+    }
+  ]
+}
