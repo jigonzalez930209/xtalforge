@@ -21,7 +21,9 @@ pub(crate) fn detect(
     angle_tolerance: Option<f64>,
     hall_number: Option<u32>,
 ) -> Result<(), CliError> {
-    if std::env::args().any(|argument| argument == "--angle-tol") {
+    if std::env::args()
+        .any(|argument| argument == "--angle-tol" || argument.starts_with("--angle-tol="))
+    {
         xtalforge::core::warn_deprecated("angle_tol", "angle_tolerance");
     }
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
