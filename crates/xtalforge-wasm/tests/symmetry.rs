@@ -26,6 +26,8 @@ const TETRAGONAL_CIF: &str =
 const ALUMINA_CIF: &str = include_str!("../../../tests/materials/al2o3.cif");
 const OC_CIF: &str = include_str!("../../../tests/reference/symmetry/brillouin/oC.cif");
 const MAGNDATA_CIF: &str = include_str!("../../../tests/external/magndata/0.1000.mcif");
+const HBN_CIF: &str = include_str!("../../../tests/reference/symmetry/layers/hbn.cif");
+const C60_XYZ: &str = include_str!("../../../tests/materials/molecules/c60.xyz");
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect("property must exist")
@@ -152,6 +154,11 @@ fn layer_group_export() {
     let value = layer_group_info(layer, 1e-3).expect("layer group");
     assert!(property(&value, "number").as_f64().unwrap_or(0.0) >= 1.0);
     assert!(layer_group_info(layer, 0.0).is_err());
+    let value = layer_group_info(HBN_CIF, 1e-3).expect("hbn layer group");
+    assert_eq!(property(&value, "number").as_f64(), Some(78.0));
+    let groups = xtalforge_wasm::layer_groups_info().expect("layer groups");
+    let groups: js_sys::Array = groups.unchecked_into();
+    assert_eq!(groups.length(), 80);
 }
 
 #[wasm_bindgen_test]
@@ -218,4 +225,10 @@ fn molecular_point_group_export() {
         property(&group, "schoenflies").as_string().as_deref(),
         Some("C2v")
     );
+    let group = pointgroup_info(C60_XYZ, 0.3).expect("C60 point group");
+    assert_eq!(
+        property(&group, "schoenflies").as_string().as_deref(),
+        Some("Ih")
+    );
+    assert_eq!(property(&group, "order").as_f64(), Some(120.0));
 }
