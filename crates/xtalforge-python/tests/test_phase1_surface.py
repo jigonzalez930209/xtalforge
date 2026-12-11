@@ -264,6 +264,15 @@ def test_symmetry_workflow_surface() -> None:
     assert report["hall"] == "F 4d 2 3 -1d"
 
 
+def test_spacegroup_catalogue_surface() -> None:
+    group = xtalforge.spacegroup("225")
+    assert group["number"] == 225
+    assert group["hall_number"] == 523
+    assert len(group["wyckoffs"]) == 12
+    assert group["reflection_conditions"]["absent"]
+    assert xtalforge.spacegroup("P 21/c")["number"] == 14
+
+
 def test_subgroups_surface() -> None:
     groups = xtalforge.subgroups(525)
     maximal = [group for group in groups if group["depth"] == 1 and group["index"] > 1]
