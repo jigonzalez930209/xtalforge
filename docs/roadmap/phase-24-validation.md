@@ -537,6 +537,10 @@ Rules:
   `get_symmetrically_distinct_miller_indices` up to index 3 on the
   catalogue (exact sets); `slab_terminations` against `SlabGenerator`
   (number and composition of distinct terminations, exact).
+  Note: `validation_miller.rs` matches pymatgen for the cubic Si, Cu and Fe
+  sets (13 each) and d-spacings; pymatgen returns 29 indices for the
+  hexagonal/trigonal materials where xtalforge returns 57, so those are not
+  claimed. Termination comparison is still open.
 - [ ] 24.6.2 Wulff shapes and adsorption sites
   Description: `wulff` against pymatgen `WulffShape` with the same surface
   energies (area fractions, volume, shape factor, anisotropy; 1e-6); L1: a
