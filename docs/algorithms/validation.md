@@ -22,7 +22,7 @@ must record the reason in the algorithm page.
 | Coordination numbers | exact | 0 | 1 |
 | P1 atom mapping (golden) | absolute periodic distance | 0.05 Angstrom (symmetry-standardized sites) | 1 |
 | Ring size/count | exact | 0 | 1 |
-| Minimum-image distance | absolute | 1e-9 Angstrom | 1 |
+| Minimum-image distance | absolute | 1e-12 Angstrom | 1 |
 | CIF cell parameters | absolute | 1e-6 Angstrom / degree | 1 |
 | CIF atom count | exact | 0 | 1 |
 | POSCAR/XYZ round trip | absolute | 1e-9 Angstrom | 1 |
@@ -116,7 +116,7 @@ fails when an export has no row or a `done` row has no test.
 
 | Domain | Fixture | Oracle | Tolerance | Test |
 |---|---|---|---|---|
-| Core geometry | `tests/reference/core/cell_geometry.json` | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-9 A / 1e-9 deg / 1e-9 relative volume | `crates/xtalforge-io/tests/validation_geometry.rs` |
+| Core geometry | `tests/reference/core/cell_geometry.json`, `cell_geometry_proptest.json` | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24; 10,000 seeded generated cells | 1e-9 A / 1e-9 deg / 1e-9 relative volume; 1e-12 relative volume on generated cells | `crates/xtalforge-io/tests/validation_geometry.rs`, `crates/xtalforge-core/tests/validation_lattice.rs` |
 | Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-3 A | exact number, Hall, operations, Wyckoff and site symmetry | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
 | PXRD | `tests/reference/diffraction/pxrd_cuka.json` | pymatgen 2026.10.24 | 1e-3 deg position, 2e-2 peak R factor | `crates/xtalforge-analysis/tests/validation_pxrd.rs` |
 | Campaign | `tests/reference/campaign/corpus-simple.json` | gemmi, spglib, pymatgen, ASE on 17 corpus CIF | 1e-6 volume, 1e-3 density, exact space group | `crates/xtalforge-testkit/tests/campaign.rs` |
@@ -133,6 +133,19 @@ fails when an export has no row or a `done` row has no test.
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
+
+Task 24.2.2 now compares the 18-file simple corpus and the 37-file catalogue
+(55 CIFs) against gemmi, ASE and pymatgen for the direct and reciprocal cell.
+The reciprocal matrices follow the crystallographic convention (no `2 pi`);
+gemmi and ASE agree with each other and with xtalforge to 1e-9. A separate
+fixture holds 10,000 seeded cells covering moderate and strongly skewed
+parameter sets; gemmi and ASE compute the volume independently and both agree
+with `cell_volume` and `lattice_info` to 1e-12 relative. `lattice_minimum_image`
+is checked against a brute-force search over the 343 required 7^3 images on
+four highly skewed cells and 512 fractional displacements each; generated
+moderate cells repeat the 7^3 check. Stronger skew can place the true image
+outside that window (the implementation's own search bound is wider), so the
+generated extreme cells are used for the volume campaign instead.
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
