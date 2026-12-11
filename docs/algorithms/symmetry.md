@@ -91,6 +91,14 @@ points are fractional reciprocal coordinates; multiplying by the user's
 reciprocal basis (with `2 pi`) gives the Cartesian `k` axis, and the cumulative
 distance is the path abscissa.
 
+The rhombohedral points depend on the rhombohedral angle, so hR is computed
+from the actual primitive or conventional hexagonal cell (RHL1 below 90
+degrees, RHL2 above) instead of the fixed table entry. Path labels ending in a
+digit (`B1`, `P1`, `S1`, ...) are parsed as one label. The ASE `oC` entry is
+used for moyo's `oS` Bravais class. The aP, mC, mP and tI tables are still
+fixed to their reference cells; their points are not general for other cell
+parameters and differ from pymatgen's cell-dependent paths (Task 24.3.6).
+
 ## Molecular point groups
 
 The detector takes a non-collinear pair of atom vectors as a frame, maps it
@@ -110,7 +118,9 @@ right-handed input. Volume and atom count are preserved by construction.
 ## Brillouin zone
 
 The zone is the intersection of the half-spaces `G . x <= |G|^2 / 2` for the
-reciprocal vectors within the search box. A cube large enough for the most
+reciprocal vectors within the search box. Task 24.3.6 validates the volume
+`(2 pi)^3 / V` and the vertex/face/edge counts against SciPy's central
+Voronoi cell for all 14 Bravais variants. A cube large enough for the most
 distant reciprocal vector is clipped face by face; each cut contributes a cap
 polygon ordered around the plane normal. The initial cube uses the longest
 vector, not the shortest, so anisotropic cells (a 20 Angstrom vacuum axis, for

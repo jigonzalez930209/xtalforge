@@ -138,6 +138,8 @@ fails when an export has no row or a `done` row has no test.
 | Maximal t- and k-subgroup counts | `tests/reference/symmetry/cryst_subgroups.json` | GAP 4.15.1 / Cryst 4.1.30 | indices and prime-index class counts exact | `crates/xtalforge-symmetry/tests/validation_cryst_subgroups.rs` |
 | Subgroup lowering | `tests/reference/symmetry/lowering.json` | spglib 2.8.0 | detected number and Hall exact | `crates/xtalforge-symmetry/tests/validation_subgroups.rs` |
 | Tolerance ladder and diagnostics | `tests/reference/symmetry/tolerance.json` | spglib 2.8.0 | number/Hall exact at ten tolerances; displacement 1e-3 A | `crates/xtalforge-symmetry/tests/validation_tolerance.rs` |
+| Brillouin zones | `tests/reference/symmetry/brillouin.json` | SciPy 1.18.1 Voronoi | volume 1e-10 relative; vertex/face/edge counts exact | `crates/xtalforge-symmetry/tests/validation_brillouin.rs` |
+| Band paths | `tests/reference/symmetry/brillouin.json` | pymatgen 2026.10.24, seekpath 2.2.2 | labels and coordinates 1e-6 where the conventions agree | `crates/xtalforge-symmetry/tests/validation_brillouin.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
@@ -196,6 +198,16 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.6 validates the Brillouin-zone volume and counts for all 14
+Bravais variants against SciPy's central Voronoi cell. The band path matches
+pymatgen's Setyawan-Curtarolo labels, coordinates and segments for cP, cF, cI,
+hP, hR, oP, tP, oC, oF and oI. hR is now parameterized by the rhombohedral
+angle, digit-suffixed path labels are parsed correctly and moyo's `oS` maps to
+`oC`. The aP, mC, mP and tI tables remain fixed to their ASE reference cells,
+so their points differ from pymatgen's cell-dependent paths; seekpath's HPKOT
+table uses different symmetry-equivalent representatives and labels, and only
+the Bravais type and shared labels are required. Both are recorded deviations.
 
 Task 24.3.4 matches maximal translationengleiche subgroup operation sets
 and indices against cctbx for seven parent groups and maximal t/k subgroup
