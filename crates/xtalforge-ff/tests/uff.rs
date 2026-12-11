@@ -150,7 +150,7 @@ fn parameter_table_has_the_reference_rows() {
     let carbon = params::get("C_3").unwrap();
     assert!((carbon.r1 - 0.757).abs() < 1e-12);
     assert!((carbon.theta0 - 109.47).abs() < 1e-12);
-    assert!((carbon.x1 - 3.851).abs() < 1e-12);
+    assert!((2.0 * carbon.vdw_radius - 3.851).abs() < 1e-12);
     assert_eq!(params::get("Zn3f2").unwrap().element, "Zn");
     assert!(params::get("Zn3f2").unwrap().fitted);
     assert_eq!(params::get("Lw6+3").unwrap().element, "Lr");
@@ -181,7 +181,7 @@ fn water_angle_is_the_uff_equilibrium() {
 
 #[test]
 fn noble_gas_dimer_is_one_lennard_jones_well() {
-    let distance = params::get("Ar4+4").unwrap().x1;
+    let distance = 2.0 * params::get("Ar4+4").unwrap().vdw_radius;
     let dimer = molecule(
         "argon-dimer",
         &[("Ar", [0.0, 0.0, 0.0]), ("Ar", [distance, 0.0, 0.0])],
