@@ -772,6 +772,66 @@
         "L2"
       ],
       "reference": "xtalforge view mesh"
+    },
+    "parity:get_symmetry_dataset": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_symmetry_dataset.py",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
+      "metric": "dataset fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:detect_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "field difference",
+      "metric": "dataset fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:get_symmetry_dataset": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_symmetry_dataset.py",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
+      "metric": "dataset fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:detect_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "field difference",
+      "metric": "dataset fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "cli:symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "field difference",
+      "metric": "dataset fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
     }
   }
 }

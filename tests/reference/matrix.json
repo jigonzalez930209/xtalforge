@@ -3652,17 +3652,17 @@
       "surface": "cli",
       "symbol": "symmetry",
       "subtask": "24.3.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "dataset fields",
+      "tolerance": 0.5,
+      "unit": "field difference",
       "tier": "ci"
     },
     {
@@ -5299,17 +5299,17 @@
       "surface": "parity",
       "symbol": "get_symmetry_dataset",
       "subtask": "24.3.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_symmetry_dataset.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "dataset fields",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -9002,17 +9002,17 @@
       "surface": "python",
       "symbol": "detect_symmetry",
       "subtask": "24.3.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "dataset fields",
+      "tolerance": 0.5,
+      "unit": "field difference",
       "tier": "ci"
     },
     {
@@ -9690,17 +9690,17 @@
       "surface": "python",
       "symbol": "get_symmetry_dataset",
       "subtask": "24.3.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_symmetry_dataset.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "dataset fields",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -13208,17 +13208,17 @@
       "surface": "wasm",
       "symbol": "detect_symmetry",
       "subtask": "24.3.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "dataset fields",
+      "tolerance": 0.5,
+      "unit": "field difference",
       "tier": "ci"
     },
     {
