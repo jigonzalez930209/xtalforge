@@ -7,6 +7,17 @@ use xtalforge::symmetry::SymmetryOptions;
 
 use crate::structures::load_structure;
 
+/// Returns the space-group browser report.
+///
+/// # Errors
+///
+/// Returns a Python error for an unknown ITA, H-M or Hall symbol.
+#[pyfunction]
+pub(crate) fn spacegroup(symbol: &str) -> PyResult<Py<PyAny>> {
+    let report = xtalforge::analysis::spacegroup_report(symbol).map_err(crate::map_error)?;
+    crate::phase9_analysis::json_value(&report)
+}
+
 /// Standardizes a structure to the conventional cell.
 #[pyfunction]
 #[pyo3(signature = (text, symprec = 1e-3, format_hint = None))]

@@ -92,7 +92,7 @@ use symmetry::{
 };
 use symmetry_analysis::{
     band_path, brillouin_zone, change_setting, detect_layer_symmetry, detect_magnetic_symmetry,
-    diagnose, molecular_point_group, primitive_cell, reduce_structure, standardize,
+    diagnose, molecular_point_group, primitive_cell, reduce_structure, spacegroup, standardize,
     tolerance_ladder, wyckoff_assignments,
 };
 use view::{mesh_gltf, mesh_obj, mesh_stl, scene_data, scene_summary};
@@ -361,6 +361,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(brillouin_zone, module)?)?;
     module.add_function(wrap_pyfunction!(tolerance_ladder, module)?)?;
     module.add_function(wrap_pyfunction!(diagnose, module)?)?;
+    module.add_function(wrap_pyfunction!(spacegroup, module)?)?;
     module.add_function(wrap_pyfunction!(detect_layer_symmetry, module)?)?;
     module.add_function(wrap_pyfunction!(detect_magnetic_symmetry, module)?)?;
     module.add_function(wrap_pyfunction!(change_setting, module)?)?;
