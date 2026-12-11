@@ -43,6 +43,16 @@ Mn2 0.0 0.0 -4.0
 """
 
 
+def test_detect_magnetic_symmetry_magndata():
+    text = (ROOT / "tests" / "external" / "magndata" / "0.1000.mcif").read_text()
+    dataset = xtalforge.detect_magnetic_symmetry(text, symprec=0.001)
+    assert dataset["bns_number"] == "4.9"
+    assert dataset["uni_number"] == 16
+    assert len(dataset["operations"]) == 4
+    assert sum(1 for operation in dataset["operations"] if operation["time_reversal"]) == 2
+    assert dataset["orbits"]
+
+
 def test_magnetic_orderings_and_disorder():
     orderings = xtalforge.magnetic_orderings(MCIF, supercell=1, max_orderings=4)
     assert orderings
