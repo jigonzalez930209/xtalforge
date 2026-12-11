@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 109
-- Pending (`todo`): 798
+- Validated (`done`): 114
+- Pending (`todo`): 793
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -243,11 +243,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:angle` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case | 1e-09 degrees | ci | done |
 | `parity:ase_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:asymmetrize` | parity | 24.3.3 | L0 | input P1 cell | 0.001 angstrom | ci | done |
-| `parity:band_path` | parity | 24.3.6 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:band_path` | parity | 24.3.6 | L0, L2 | pymatgen 2026.10.24, seekpath 2.2.2 | 1e-06 angstrom^-1 | ci | done |
 | `parity:batch_api` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:bond_valence_sums` | parity | 24.4.3 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:bonds` | parity | 24.2.8 | L0, L2 | Open Babel 3.1.0, pymatgen 2026.10.24; metal extras explained by Cordero radii | 0.5 pair difference | ci | done |
-| `parity:brillouin_zone` | parity | 24.3.6 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:brillouin_zone` | parity | 24.3.6 | L1, L2 | SciPy Voronoi, seekpath/ASE | 1e-10 relative | ci | done |
 | `parity:build_c20` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_c60` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_carbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -477,11 +477,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:angle` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:ase_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:asymmetrize` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
-| `python:band_path` | python | 24.3.6 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:band_path` | python | 24.3.6 | L0, L2 | pymatgen 2026.10.24 | 1e-06 angstrom^-1 | ci | done |
 | `python:bond_valence_sums` | python | 24.4.3 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `python:bonds` | python | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
 | `python:born_diagonal_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:brillouin_zone` | python | 24.3.6 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0.5 difference | ci | done |
 | `python:build_c20` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_c60` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_carbon` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -706,7 +706,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:asymmetrize_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `wasm:bond_valence_sums` | wasm | 24.4.3 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `wasm:bonds` | wasm | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
-| `wasm:brillouin_zone` | wasm | 24.3.6 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:brillouin_zone` | wasm | 24.3.6 | L1, L2 | SciPy Voronoi | 0.5 difference | ci | done |
 | `wasm:build_c20_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:build_c20_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:build_c60_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
