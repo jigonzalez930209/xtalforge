@@ -58,6 +58,9 @@ essential release, then `0.x.y`).
   definitions, explicit Lorentz-Berthelot cross terms, neutral charge sum
   and automatic unit-cell repeats. A real RASPA 2.0.50 MOF-5/CO2 run exits 0
   with zero warnings.
+- Zeo++ 0.3 pore reference for five prepared MOFs
+  (`tests/reference/mof/zeo_pores.json`) and a regression guard that records
+  the current LCD/PLD deviations; the 0.05 A parity is not claimed.
 
 ### Changed
 
