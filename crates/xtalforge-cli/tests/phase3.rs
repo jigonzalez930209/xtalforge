@@ -231,3 +231,35 @@ fn analysis_porosity_and_nets() {
     assert!(value["cell_volume"].as_f64().expect("volume") > 0.0);
     assert!(value["surface_area"].as_f64().expect("area") >= 0.0);
 }
+
+#[test]
+fn render_is_deterministic_and_matches_the_golden() {
+    let directory = temp_dir("render");
+    let first = directory.join("first.png");
+    let second = directory.join("second.png");
+    for path in [&first, &second] {
+        let output = run(&[
+            "render",
+            &corpus("simple/NaCl.cif"),
+            "--format",
+            "png",
+            "--width",
+            "320",
+            "--height",
+            "240",
+            "--out",
+            &path.to_string_lossy(),
+        ]);
+        assert!(
+            output.status.success(),
+            "stderr: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    let first_bytes = std::fs::read(&first).expect("first render");
+    assert_eq!(first_bytes, std::fs::read(&second).expect("second render"));
+    let golden =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/reference/core/render/nacl.png");
+    assert_eq!(first_bytes, std::fs::read(golden).expect("golden render"));
+    std::fs::remove_dir_all(&directory).unwrap();
+}
