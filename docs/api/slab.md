@@ -14,7 +14,8 @@ assert!(slab.structure.is_p1());
 ```
 
 The returned `Slab` carries `structure`, the reduced `hkl`, `layers`,
-`thickness`, `vacuum` and `cut`. The structure is P1. `SLAB_FLOOR` keeps the
+`thickness`, `vacuum` and `cut`; `vacuum` is the requested gap, not the final
+empty space, because `SLAB_FLOOR` keeps a small offset. The structure is P1. `SLAB_FLOOR` keeps the
 slab a little above the bottom of the cell so atoms on the face are not drawn
 twice. `plane_angle(first, second)` returns the angle between two Miller
 planes.
