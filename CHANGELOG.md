@@ -58,6 +58,10 @@ essential release, then `0.x.y`).
   definitions, explicit Lorentz-Berthelot cross terms, neutral charge sum
   and automatic unit-cell repeats. A real RASPA 2.0.50 MOF-5/CO2 run exits 0
   with zero warnings.
+- A sub-voxel pattern search refines the largest included sphere from the
+  best grid samples; with the Zeo radii, D_i is exact (0.05 A) for HKUST-1,
+  MOF-5, MOF-74 and UiO-66 (ZIF-8 still 0.50 A off). The PLD errors are now
+  0.11-0.20 A, still above the 0.05 A target.
 - `PoreOptions::zeo_radii` / CLI `--zeo-radii` / Python/WASM option selects
   the Zeo++ 0.3 radius table; the percolation graph no longer counts a
   cavity cut by the periodic boundary as a through-channel and now includes
