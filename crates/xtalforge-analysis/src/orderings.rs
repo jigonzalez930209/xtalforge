@@ -21,8 +21,9 @@ pub use magnetic::{
     magnetic_orderings_in_supercell,
 };
 
-use crate::bvs::{BvsOptions, oxidation_states};
+use crate::bvs::BvsOptions;
 use crate::ewald::{EwaldOptions, ewald_energy};
+use crate::oxidation::oxidation_states;
 
 /// One ordered decoration.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

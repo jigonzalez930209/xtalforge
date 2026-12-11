@@ -60,6 +60,7 @@ mod netsearch_query;
 pub mod neutron;
 pub mod orderings;
 pub mod overlay;
+pub mod oxidation;
 pub mod parameters;
 pub mod pareto;
 pub mod pawley;
@@ -82,10 +83,7 @@ pub mod vertex_symbols;
 pub mod zeo;
 
 pub use automatic::{AutomaticOptions, AutomaticResult, LeadingCell, run_automatic};
-pub use bvs::{
-    BondValenceReport, BondValenceSite, BvsOptions, OxidationReport, OxidationSite,
-    bond_valence_sums, oxidation_states,
-};
+pub use bvs::{BondValenceReport, BondValenceSite, BvsOptions, bond_valence_sums};
 pub use cells::{
     CELL_PARAMETER_NAMES, TrigonalSetting, extinction_symbol, free_cell_parameters,
     free_cell_parameters_with_setting,
@@ -173,6 +171,7 @@ pub use orderings::{
     magnetic_orderings, magnetic_orderings_in_supercell, orderings,
 };
 pub use overlay::{Overlay, OverlaySet, OverlayStyle, overlay_net};
+pub use oxidation::{OxidationReport, OxidationSite, oxidation_states};
 pub use parameters::{PARAMETER_SET_VERSION, ParameterSet};
 pub use pareto::{ParetoSample, ParetoSweep, knee_index, pareto_front, pareto_sweep};
 pub use pawley::{

@@ -12,7 +12,8 @@ use xtalforge_core::{
 };
 use xtalforge_symmetry::{SymmetryOptions, detect_symmetry};
 
-use crate::bvs::{BvsOptions, oxidation_states};
+use crate::bvs::BvsOptions;
+use crate::oxidation::oxidation_states;
 
 /// One symmetry-unique Miller index.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
