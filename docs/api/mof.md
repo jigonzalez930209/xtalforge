@@ -116,11 +116,12 @@ The crate also exposes documented geometric helpers:
 
 ### Porosity
 
-- `mof_pores(text, spacing=0.8, probe=1.2)`: a grid screening estimate, not a
+- `mof_pores(text, spacing=0.8, probe=1.2, zeo_radii=False)`: a grid screening estimate, not a
   Zeo++ run: PLD is a voxel percolation threshold (not the Zeo++ free-sphere
   diameter), with LCD, accessible surface area in m2/g and m2/cm3, accessible
   volume, void fraction and channel dimensionality, plus the geometric
-  pore-size distribution. Rust `pore_descriptors`, CLI `mof pores`.
+  pore-size distribution. `zeo_radii=True` (CLI `--zeo-radii`) selects the
+  Zeo++ 0.3 radius table. Rust `pore_descriptors`, CLI `mof pores`.
 
 ### Adsorption
 
