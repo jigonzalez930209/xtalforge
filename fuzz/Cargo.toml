@@ -1,0 +1,109 @@
+[package]
+name = "xtalforge-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+xtalforge-io = { path = "../crates/xtalforge-io" }
+xtalforge-core = { path = "../crates/xtalforge-core" }
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "cgd"
+path = "fuzz_targets/cgd.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cif"
+path = "fuzz_targets/cif.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cssr"
+path = "fuzz_targets/cssr.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cube"
+path = "fuzz_targets/cube.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "extxyz"
+path = "fuzz_targets/extxyz.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "gen"
+path = "fuzz_targets/gen.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "lammps"
+path = "fuzz_targets/lammps.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "mmcif"
+path = "fuzz_targets/mmcif.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "pdb"
+path = "fuzz_targets/pdb.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "poscar"
+path = "fuzz_targets/poscar.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "projections"
+path = "fuzz_targets/projections.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "sdf"
+path = "fuzz_targets/sdf.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "shelx"
+path = "fuzz_targets/shelx.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "xyz"
+path = "fuzz_targets/xyz.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "zeo"
+path = "fuzz_targets/zeo.rs"
+test = false
+doc = false
