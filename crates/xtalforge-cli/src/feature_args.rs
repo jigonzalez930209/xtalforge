@@ -101,6 +101,9 @@ pub enum FeatureAction {
         /// Neighbor cutoff in Angstrom.
         #[arg(long, default_value_t = 6.0)]
         cutoff: f64,
+        /// Comma-separated sphere radii in P1 order; selects radical Voronoi.
+        #[arg(long, value_name = "R1,R2,...")]
+        radii: Option<String>,
     },
     /// Coordination shell and shape measures of one atom.
     Coordination {
