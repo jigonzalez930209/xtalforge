@@ -69,5 +69,10 @@ fn every_committed_hall_setting_is_detected_back() {
             ));
         }
     }
-    assert!(failures.is_empty(), "{} settings differ:\n{}", failures.len(), failures.join("\n"));
+    assert!(
+        failures.is_empty(),
+        "{} settings differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
 }
