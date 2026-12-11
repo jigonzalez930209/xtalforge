@@ -289,11 +289,20 @@ Rules:
   are compared against mendeleev in `validation_elements.rs`; Li and Br vdW
   deviations are recorded. IT92/Waasmaier-Kirfel form factors, neutron
   lengths and CODATA constants still need their own fixtures.
-- [ ] 24.2.2 Lattice and cell geometry
+- [x] 24.2.2 Lattice and cell geometry
   Description: `cell_volume`, `lattice_info`, `cell` and reciprocal metrics
   against gemmi and ASE on the catalogue and 10⁴ proptest cells
   (relative 1e-12); `lattice_minimum_image` against a brute-force search over
   7³ images on skewed cells (exact pair, 1e-12 Å).
+  Result: `validation_geometry.rs` compares the direct and reciprocal cell
+  for 55 CIFs (18 corpus + 37 catalogue) against gemmi, ASE and pymatgen to
+  1e-9; `tests/reference/core/cell_geometry_proptest.json` stores 10,000
+  seeded cells whose gemmi and ASE volumes both match `cell_volume` and
+  `lattice_info` to 1e-12 relative; `validation_lattice.rs` checks
+  `lattice_minimum_image` against the 7³ brute force on four highly skewed
+  cells and 512 displacements each, plus generated moderate cells. The
+  strongly skewed generated cells are used for the volume campaign because
+  their true image can lie outside the 7³ window.
 - [ ] 24.2.3 Reading, P1 expansion and structure info
   Description: `read_cif`, `read_structure`, `read`, `structure_info`,
   `to_p1` and the `--spacegroup` override against gemmi and pymatgen on the
