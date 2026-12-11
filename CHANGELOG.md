@@ -76,6 +76,11 @@ essential release, then `0.x.y`).
 - Wyckoff assignments against spglib and cctbx, asymmetric-unit round trips
   for the catalogue and all Hall cases, and representative change-of-setting
   checks (Task 24.3.3), with origin-choice letter aliases recorded.
+- Maximal t-subgroups against the cctbx subgroup graph, maximal t/k subgroup
+  indices and counts against GAP/Cryst for all 230 groups, subgroup lowering
+  on strained CsCl cells, and spglib-matched tolerance ladders and
+  diagnostics (Task 24.3.4), with the arbitrary-embedding lowering limitation
+  recorded.
 - `change_setting` now uses a 1e-3 A internal tolerance so origin and
   cell-choice changes on standardized cells identify the target group.
 
