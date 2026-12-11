@@ -141,6 +141,9 @@ fails when an export has no row or a `done` row has no test.
 | Bonds | `tests/reference/core/bonds.json` | Open Babel 3.1.0, pymatgen 2026.10.24 | pair sets exact; metal extras explained by Cordero radii | `crates/xtalforge-io/tests/validation_bonds.rs` |
 | Rings | `tests/reference/core/rings.json` | RDKit 2026.9.3 SSSR; IZA channel sizes | atom sets exact; channel size present | `crates/xtalforge-io/tests/validation_rings.rs` |
 | Groups | `tests/reference/core/groups.json` | RDKit 2026.9.3 SMARTS | atom sets exact | `crates/xtalforge-io/tests/validation_groups.rs` |
+| Scene data | P1 cell and bond graph | L1 counts and bounds | exact counts, atoms inside the cell box | `crates/xtalforge-view/tests/validation_scene.rs` |
+| Meshes | trimesh 5.2.4 | volume/area, watertight primitives | 1e-6 relative; glTF f32 1e-5 | `crates/xtalforge-python/tests/test_mesh_validation.py`, `crates/xtalforge-view/tests/export.rs` |
+| Render | `tests/reference/core/render/nacl.svg/png` | committed goldens | byte-identical, deterministic | `crates/xtalforge-agent/tests/validation_render.rs`, `crates/xtalforge-cli/tests/phase3.rs` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
@@ -186,6 +189,16 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.2.10 checks scene atom/bond/cell counts and atom bounds against the
+P1 cell on eight materials. Trimesh loads the STL/OBJ exports and confirms a
+single atom and a single bond are watertight with analytic volume/area; the
+glTF f32 buffer uses a 1e-5 relative tolerance. The SVG/PNG renderer is
+byte-deterministic and matches committed NaCl goldens; the Playwright
+screenshot goldens remain the end-to-end browser check. The Khronos glTF
+validator is not installed, and the composite mesh is not a boolean union, so
+watertightness is asserted on the primitives and glTF is validated by
+trimesh plus the glTF 2.0 layout test.
 
 Task 24.2.6 uses ASE `surface` for the 35-face slab geometry (area, atom
 count, atomic planes and pairwise positions at 1e-6) and the parent plane
