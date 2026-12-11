@@ -33,6 +33,7 @@ fn cell_geometry_matches_every_reference_tool() {
     let angle_tolerance = reference.tolerance("angle_deg").unwrap();
     let volume_tolerance = reference.tolerance("volume_relative").unwrap();
     let mut worst_volume = 0.0_f64;
+    let mut worst_reciprocal_volume = 0.0_f64;
     for case in &reference.cases {
         let file = case["file"].as_str().unwrap();
         let text = std::fs::read_to_string(repository.join(file)).unwrap();
@@ -40,7 +41,9 @@ fn cell_geometry_matches_every_reference_tool() {
         let [a, b, c, alpha, beta, gamma] = structure.lattice().parameters();
         let volume = structure.lattice().volume();
         for tool in ["gemmi", "ase", "pymatgen"] {
-            let expected = &case[tool];
+            let Some(expected) = case.get(tool).filter(|value| !value.is_null()) else {
+                continue;
+            };
             for (name, actual, tolerance) in [
                 ("a", a, length_tolerance),
                 ("b", b, length_tolerance),
@@ -74,8 +77,50 @@ fn cell_geometry_matches_every_reference_tool() {
                 );
             }
         }
+        let reciprocal = structure.lattice().reciprocal(false).unwrap();
+        let [ra, rb, rc, ralpha, rbeta, rgamma] = reciprocal.parameters();
+        let rvolume = reciprocal.volume();
+        for tool in ["gemmi", "ase"] {
+            let Some(expected) = case[tool]["reciprocal"].as_object() else {
+                continue;
+            };
+            for (name, actual, tolerance) in [
+                ("a", ra, length_tolerance),
+                ("b", rb, length_tolerance),
+                ("c", rc, length_tolerance),
+                ("alpha", ralpha, angle_tolerance),
+                ("beta", rbeta, angle_tolerance),
+                ("gamma", rgamma, angle_tolerance),
+                ("volume", rvolume, volume_tolerance),
+            ] {
+                let expected_value = expected[name].as_f64().unwrap();
+                let difference = if name == "volume" {
+                    relative(actual, expected_value)
+                } else {
+                    (actual - expected_value).abs()
+                };
+                if name == "volume" {
+                    worst_reciprocal_volume = worst_reciprocal_volume.max(difference);
+                }
+                let _ = record(Measurement::new(
+                    "cell_geometry",
+                    file,
+                    "L2",
+                    format!("{tool} reciprocal"),
+                    format!("{name} error"),
+                    difference,
+                    tolerance,
+                ));
+                assert!(
+                    difference <= tolerance,
+                    "{file} {tool} reciprocal {name}: {actual} vs {expected_value} \
+                     (error {difference:.3e})"
+                );
+            }
+        }
     }
     assert!(worst_volume <= volume_tolerance);
+    assert!(worst_reciprocal_volume <= volume_tolerance);
 }
 
 #[test]
@@ -91,5 +136,5 @@ fn the_reference_records_its_tool_versions() {
         reference.tool_versions.get("ase").map(String::as_str),
         Some("3.29.0")
     );
-    assert!(reference.cases.len() >= 17);
+    assert!(reference.cases.len() >= 55);
 }
