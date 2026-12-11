@@ -422,7 +422,11 @@ pub(crate) fn database(cli: &Cli, action: &DatabaseAction) -> Result<(), CliErro
                 for record in &records {
                     println!(
                         "  {} MOFkey={} PLD={:.3} LCD={:.3} Henry={:?}",
-                        record.id, record.mofkey, record.pores.pld_voxel, record.pores.lcd, record.henry
+                        record.id,
+                        record.mofkey,
+                        record.pores.pld_voxel,
+                        record.pores.lcd,
+                        record.henry
                     );
                 }
                 Ok(())
