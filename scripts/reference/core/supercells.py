@@ -1,8 +1,8 @@
-"""Supercell reference from pymatgen (Task 24.2.5).
+"""Supercell reference from pymatgen and ASE (Task 24.2.5).
 
 Diagonal and non-diagonal integer matrices on four materials: the cell
 matrix, atom count, volume and fractional positions after
-`Structure.make_supercell`.
+`Structure.make_supercell` and ASE `make_supercell`.
 """
 
 from __future__ import annotations
@@ -25,12 +25,18 @@ TOLERANCES = {"lattice_relative": 1e-9, "position_A": 1e-9}
 
 
 def case_for(name: str, matrix) -> dict:
+    import ase.io
+    import numpy as np
+    from ase.build import make_supercell
     from pymatgen.core import Structure
     from pymatgen.transformations.standard_transformations import SupercellTransformation
 
     path = common.ROOT / "tests" / "corpus" / "simple" / name
     structure = Structure.from_file(str(path))
     supercell = SupercellTransformation(matrix).apply_transformation(structure)
+    atoms = ase.io.read(str(path))
+    ase_supercell = make_supercell(atoms, np.array(matrix))
+    ase_frac = ase_supercell.get_scaled_positions(wrap=True)
     return {
         "file": path.relative_to(common.ROOT).as_posix(),
         "matrix": matrix,
@@ -44,6 +50,18 @@ def case_for(name: str, matrix) -> dict:
             }
             for site in supercell
         ],
+        "ase": {
+            "cell": [[float(value) for value in row] for row in ase_supercell.cell],
+            "volume": float(ase_supercell.get_volume()),
+            "n_atoms": len(ase_supercell),
+            "atoms": [
+                {
+                    "element": symbol,
+                    "frac": [float(value) for value in frac],
+                }
+                for symbol, frac in zip(ase_supercell.get_chemical_symbols(), ase_frac)
+            ],
+        },
     }
 
 
@@ -57,7 +75,7 @@ def main() -> int:
         generator="scripts/reference/core/supercells.py",
         command="python scripts/reference/core/supercells.py",
         inputs=inputs,
-        tool_versions=common.versions("pymatgen", "numpy"),
+        tool_versions=common.versions("pymatgen", "ase", "numpy"),
         tolerances=TOLERANCES,
         cases=cases,
     )
