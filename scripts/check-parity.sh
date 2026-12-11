@@ -274,6 +274,7 @@ check_wasm() {
     change_setting) name=change_setting_info ;;
     band_path) name=kpath_info ;;
     molecular_point_group) name=pointgroup_info ;;
+    spacegroup) name=spacegroup_info ;;
     pxrd) name=pxrd_info ;;
     build_graphene) name=build_graphene_info ;;
     build_nanotube) name=build_nanotube_info ;;
