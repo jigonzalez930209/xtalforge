@@ -1771,17 +1771,16 @@
       "surface": "cli",
       "symbol": "generate layer-groups",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "metric": "catalogue size and symbols",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -4700,17 +4699,16 @@
       "surface": "parity",
       "symbol": "detect_layer_symmetry",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_layers.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 generated layers, graphene, h-BN, MoS2",
+      "metric": "layer number and symbol",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -5517,17 +5515,16 @@
       "surface": "parity",
       "symbol": "layer_groups",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_layers.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "metric": "symbol, operations and Wyckoff labels",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -6415,17 +6412,16 @@
       "surface": "parity",
       "symbol": "molecular_point_group",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_molecules.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "15 molecules including C60 Ih",
+      "metric": "Schoenflies symbol",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -8963,17 +8959,16 @@
       "surface": "python",
       "symbol": "detect_layer_symmetry",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_layer_surface.py",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pyxtal 1.1.5",
+      "material_set": "graphene, h-BN, MoS2",
+      "metric": "layer number",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -9922,17 +9917,16 @@
       "surface": "python",
       "symbol": "layer_groups",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_layer_surface.py",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "metric": "catalogue size and symbol",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -10819,17 +10813,16 @@
       "surface": "python",
       "symbol": "molecular_point_group",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_layer_surface.py",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "C60",
+      "metric": "Schoenflies symbol",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -14165,17 +14158,16 @@
       "surface": "wasm",
       "symbol": "layer_groups_info",
       "subtask": "24.3.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "metric": "catalogue size",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {

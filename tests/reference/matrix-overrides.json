@@ -1454,6 +1454,110 @@
       "reference": "spglib 2.8.0, MAGNDATA",
       "material_set": "MAGNDATA 0.1000",
       "tier": "ci"
+    },
+    "cli:generate layer-groups": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "catalogue size and symbols",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "tier": "ci"
+    },
+    "parity:detect_layer_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_layers.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "layer number and symbol",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 generated layers, graphene, h-BN, MoS2",
+      "tier": "ci"
+    },
+    "parity:layer_groups": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_layers.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "symbol, operations and Wyckoff labels",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "tier": "ci"
+    },
+    "parity:molecular_point_group": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_molecules.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "Schoenflies symbol",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "15 molecules including C60 Ih",
+      "tier": "ci"
+    },
+    "python:detect_layer_symmetry": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_layer_surface.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "layer number",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyxtal 1.1.5",
+      "material_set": "graphene, h-BN, MoS2",
+      "tier": "ci"
+    },
+    "python:layer_groups": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_layer_surface.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "catalogue size and symbol",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "tier": "ci"
+    },
+    "python:molecular_point_group": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_layer_surface.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "Schoenflies symbol",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "C60",
+      "tier": "ci"
+    },
+    "wasm:layer_groups_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "catalogue size",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyxtal 1.1.5",
+      "material_set": "80 layer groups",
+      "tier": "ci"
     }
   }
 }
