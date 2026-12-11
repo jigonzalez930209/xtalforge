@@ -59,6 +59,10 @@ pub fn read_cif(text: &str) -> Result<JsValue, JsValue> {
 /// the hard size limit.
 #[wasm_bindgen]
 pub fn supercell_info(text: &str, na: u32, nb: u32, nc: u32) -> Result<JsValue, JsValue> {
+    static WARNED: std::sync::Once = std::sync::Once::new();
+    WARNED.call_once(|| {
+        crate::phase11_export::deprecation_warning("supercell_info", "Structure.supercell");
+    });
     let structure = parse_any(text).map_err(to_js_error)?;
     let supercell = structure.supercell(na, nb, nc).map_err(to_js_error)?;
     let object = js_sys::Object::new();
