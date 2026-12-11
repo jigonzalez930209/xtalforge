@@ -50,6 +50,9 @@ set, removed in 2.0.0, is:
 
 `scripts/check-deprecations.sh` (run by `scripts/gate.sh`) fails when an
 inventory entry has no warning in its surface source, and the facade test
-`crates/xtalforge/tests/deprecations.rs` freezes the set. The Python and WASM
-runtime warnings are exercised by their surface test suites once the wheel and
-the WASM package are rebuilt.
+`crates/xtalforge/tests/deprecations.rs` freezes the set. Runtime assertions
+live in `crates/xtalforge-cli/tests/symmetry.rs`,
+`crates/xtalforge-python/tests/test_deprecations.py` and
+`crates/xtalforge-wasm/tests/deprecations.rs`: each deprecated name warns on
+its surface, the replacement does not, and Python/WASM warn only once per
+process/page.
