@@ -298,15 +298,25 @@ release first. Phase 22 cannot start before this task ships.
   angle tolerance, the 1.x list-shaped Python results that become NumPy, the
   heuristic GCMC name. Each entry: surface, old name, replacement, removal
   version.
+  Note: the initial 1.15.0 inventory (`docs/api/deprecations.json`) contains
+  six entries: the three `UffParams` aliases, Python
+  `interpolate_structures`, WASM `supercell_info` and the CLI `--angle-tol`
+  alias. The full Phase 22 removal list is not inventoried yet.
 - [ ] 23.4.2 Emit the deprecations
   Description: `#[deprecated(since = "1.15.0", note = ...)]` in Rust, one
   `DeprecationWarning` per process and name in Python, one console warning
   per page in WASM, one `warning[deprecated_name]` stderr line in the CLI,
   all driven by `deprecations.json`. A test asserts that every inventory
   entry warns on its surface and that no other item does.
-- [ ] 23.4.3 Freeze test records the deprecated set
+  Note: the six entries warn (Rust field attributes, Python
+  `DeprecationWarning`, WASM `console.warn` once per page, CLI
+  `warning[deprecated_angle_tol]`); `scripts/check-deprecations.sh` checks
+  the source link. The per-surface runtime assertions are still pending.
+- [x] 23.4.3 Freeze test records the deprecated set
   Description: extend the freeze test so a 1.15+ release cannot drop an item
   that is not in the inventory, and cannot add a deprecation without one.
+  Result: `crates/xtalforge/tests/deprecations.rs` freezes the six old names,
+  the `1.15.0` since, the `2.0.0` removal and the mechanism for each entry.
 - [ ] 23.4.4 Release `v1.15.0`
   Description: with the Phase 24.0 harness and the Phase 24.1-24.5 tiers
   that are green; local gate plus `scripts/validate.sh --tier ci`.
