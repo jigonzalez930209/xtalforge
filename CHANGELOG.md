@@ -46,9 +46,16 @@ essential release, then `0.x.y`).
 - Cell and reciprocal geometry validated against gemmi, ASE and pymatgen on
   55 CIFs and 10,000 generated cells, plus the 7^3 minimum-image brute force
   (Task 24.2.2), with the row marked done.
+- Supercell matrices validated against pymatgen and ASE, and 19 optimal
+  supercells against ASE's length score across five crystal systems
+  (Task 24.2.5), with the row marked done.
 
 ### Fixed
 
+- `optimal_supercell` now minimizes ASE `find_optimal_cell_shape`'s length
+  deviation around the rounded ideal matrix. The previous score mixed length
+  and angle deviations and could return a different supercell with a higher
+  ASE score; ties now break lexicographically and are documented.
 - Symmetry triplets with uppercase axes (`1/2-X,+Y,-Z`, used by the COD
   glycine and paracetamol entries) now parse, and coefficients other than
   ±1 are rejected instead of producing a non-unimodular rotation.
