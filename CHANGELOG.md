@@ -86,6 +86,10 @@ essential release, then `0.x.y`).
   on strained CsCl cells, and spglib-matched tolerance ladders and
   diagnostics (Task 24.3.4), with the arbitrary-embedding lowering limitation
   recorded.
+- Space-group catalogue against spglib and cctbx for all 530 Hall settings,
+  with exact Wyckoff multiplicity/site-symmetry order and a probe-grid
+  systematic-absence signature, exposed through the CLI/Python/WASM
+  `spacegroup` browser (Task 24.3.8).
 - Layer groups against pyxtal 1.1.5 on all 80 groups, generated two-element
   layers and graphene/h-BN/MoS2, plus the C60 `Ih` molecular point group
   (Task 24.3.7). Three layer origin aliases are recorded.
