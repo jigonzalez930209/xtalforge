@@ -300,7 +300,10 @@ Rules:
   atom count (exact), positions after matching (1e-6 fractional for exact
   sites, documented tolerance for special-position rounding), occupancies,
   labels, formula, Z and density (relative 1e-9 with the same atomic
-  weights). Campaign tier: full CoRE MOF, QMOF and tmQM with zero accepted
+  weights).
+  Note: uppercase X/Y/Z in symmetry triplets are now parsed (the COD glycine
+  and paracetamol entries failed before), and coordinates outside [0,1) are
+  wrapped. The full campaigns and label/occupancy comparisons remain open. Campaign tier: full CoRE MOF, QMOF and tmQM with zero accepted
   differences other than the recorded tolerance-boundary list.
   Note: `validation_read_p1.rs` compares all 17 corpus CIF against the
   gemmi-expanded sites (1e-4 A), pymatgen density (1e-3 relative, different
@@ -371,6 +374,12 @@ Rules:
   Delaunay against spglib and cctbx, Minkowski against ASE, on the
   catalogue and 10⁴ proptest skewed cells (1e-6 Å, 1e-6°, identical
   reduced form).
+  Note: `validation_standardize.rs` matches the spglib primitive cell volume
+  (1e-6) and atom count on all 35 catalogue materials. The conventional cell
+  test exposed real defects that remain open: MoS2 and ZnO lose the parent
+  group and half their volume in `standardize`, and quartz switches to an
+  enantiomorphic group; they are not hidden by a wider tolerance. Niggli and
+  Delaunay reductions and the proptest cells are also open.
 - [ ] 24.3.3 Wyckoff, asymmetric units and settings
   Description: `wyckoff_assignments` against spglib and the ITA
   multiplicities (cctbx); `asymmetrize` followed by `to_p1` reproduces the
