@@ -28,7 +28,7 @@ const AUTOMORPHISM_TOLERANCE: f64 = 1e-6;
 /// produce a non-empty cell, which keeps the matcher usable on structures that
 /// the symmetry search cannot handle.
 pub(crate) fn prepare(structure: &Structure, options: &MatcherOptions) -> Result<P1Cell, Error> {
-    if let Ok(cell) = standardized_primitive_cell(structure, options.comparator)
+    if let Ok(cell) = standardized_primitive_cell(structure, options)
         && !cell.atoms.is_empty()
     {
         return Ok(cell);
@@ -39,12 +39,17 @@ pub(crate) fn prepare(structure: &Structure, options: &MatcherOptions) -> Result
 
 fn standardized_primitive_cell(
     structure: &Structure,
-    comparator: SpeciesComparator,
+    options: &MatcherOptions,
 ) -> Result<P1Cell, Error> {
-    let conventional = standardize(structure, SymmetryOptions::default())?;
+    let comparator = options.comparator;
+    let options = SymmetryOptions {
+        symprec: options.stol,
+        ..SymmetryOptions::default()
+    };
+    let conventional = standardize(structure, options)?;
     let canonical = canonical_lattice(conventional.structure.lattice())?;
     let conventional = replace_lattice(&conventional.structure.p1()?, canonical)?;
-    let primitive = primitive_cell(&conventional, SymmetryOptions::default())?;
+    let primitive = primitive_cell(&conventional, options)?;
     let reduced = reduce_structure(&primitive.structure, Reduction::Niggli)?;
     let canonical = canonical_lattice(reduced.structure.lattice())?;
     let cell = replace_lattice(&reduced.structure.p1()?, canonical)?;

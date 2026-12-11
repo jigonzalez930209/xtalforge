@@ -331,7 +331,7 @@ fn match_sites(
     options: &MatcherOptions,
 ) -> Option<([f64; 3], Vec<usize>, f64)> {
     let mut best: Option<([f64; 3], Vec<usize>, f64)> = None;
-    let anchors = first.atoms.len().min(4);
+    let anchors = first.atoms.len().min(8);
     for anchor in 0..anchors {
         let Some(atom) = first.atoms.get(anchor) else {
             continue;
@@ -345,6 +345,14 @@ fn match_sites(
                 atom.frac[1] - candidate.frac[1],
                 atom.frac[2] - candidate.frac[2],
             ];
+            let Some((mapping, _)) = assign(first, second, translation, options) else {
+                continue;
+            };
+            let mut translation = refined_translation(first, second, translation, &mapping);
+            let Some((mapping, _)) = assign(first, second, translation, options) else {
+                continue;
+            };
+            translation = refined_translation(first, second, translation, &mapping);
             let Some((mapping, rms)) = assign(first, second, translation, options) else {
                 continue;
             };
@@ -354,6 +362,40 @@ fn match_sites(
         }
     }
     best
+}
+
+fn refined_translation(
+    first: &xtalforge_core::P1Cell,
+    second: &xtalforge_core::P1Cell,
+    translation: [f64; 3],
+    mapping: &[usize],
+) -> [f64; 3] {
+    let mut sum = [0.0; 3];
+    let mut count = 0usize;
+    for (atom, &target) in first.atoms.iter().zip(mapping) {
+        let Some(other) = second.atoms.get(target) else {
+            continue;
+        };
+        let delta = [
+            atom.frac[0] - (other.frac[0] + translation[0]),
+            atom.frac[1] - (other.frac[1] + translation[1]),
+            atom.frac[2] - (other.frac[2] + translation[2]),
+        ];
+        let (image, _) = first.lattice.minimum_image(delta);
+        sum[0] += image[0];
+        sum[1] += image[1];
+        sum[2] += image[2];
+        count += 1;
+    }
+    if count == 0 {
+        return translation;
+    }
+    let scale = 1.0 / count as f64;
+    [
+        translation[0] + sum[0] * scale,
+        translation[1] + sum[1] * scale,
+        translation[2] + sum[2] * scale,
+    ]
 }
 
 fn assign(
