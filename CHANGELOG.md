@@ -41,6 +41,9 @@ essential release, then `0.x.y`).
   `scripts/check-deprecations.sh` and frozen by
   `crates/xtalforge/tests/deprecations.rs`.
 
+- CIF/POSCAR/XYZ writer round trips on six corpus materials (Task 24.2.4),
+  with the matrix row marked done.
+
 ### Fixed
 
 - Symmetry triplets with uppercase axes (`1/2-X,+Y,-Z`, used by the COD
