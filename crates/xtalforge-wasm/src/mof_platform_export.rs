@@ -62,7 +62,7 @@ pub fn mof_deconstruct(text: &str, format_hint: &str) -> Result<String, JsValue>
     json(&xtalforge::mof::deconstruct(&load(text, format_hint)?).map_err(to_js_error)?)
 }
 
-/// MOFid and MOFkey as JSON.
+/// MOFid and MOFkey as JSON (deterministic subset, not the reference MOFid tool).
 #[wasm_bindgen]
 pub fn mof_mofid(text: &str, format_hint: &str) -> Result<String, JsValue> {
     json(&xtalforge::mof::mofid(&load(text, format_hint)?).map_err(to_js_error)?)
@@ -182,7 +182,7 @@ struct GcmcOptions {
     seed: u64,
 }
 
-/// GCMC isotherm as JSON.
+/// GCMC screening estimate as JSON (Henry/Langmuir, not RASPA parity).
 #[wasm_bindgen]
 pub fn mof_gcmc(text: &str, format_hint: &str, options_json: &str) -> Result<String, JsValue> {
     let options: GcmcOptions = options(options_json)?;
@@ -263,7 +263,7 @@ struct RaspaOptions {
     pressure: f64,
 }
 
-/// RASPA input set as JSON.
+/// RASPA input skeleton as JSON (runnability not yet validated).
 #[wasm_bindgen]
 pub fn mof_raspa(text: &str, format_hint: &str, options_json: &str) -> Result<String, JsValue> {
     let options: RaspaOptions = options(options_json)?;
