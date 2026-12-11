@@ -322,16 +322,19 @@ release first. Phase 22 cannot start before this task ships.
   six entries: the three `UffParams` aliases, Python
   `interpolate_structures`, WASM `supercell_info` and the CLI `--angle-tol`
   alias. The full Phase 22 removal list is not inventoried yet.
-- [ ] 23.4.2 Emit the deprecations
+- [x] 23.4.2 Emit the deprecations
   Description: `#[deprecated(since = "1.15.0", note = ...)]` in Rust, one
   `DeprecationWarning` per process and name in Python, one console warning
   per page in WASM, one `warning[deprecated_name]` stderr line in the CLI,
   all driven by `deprecations.json`. A test asserts that every inventory
   entry warns on its surface and that no other item does.
-  Note: the six entries warn (Rust field attributes, Python
+  Result: the six entries warn (Rust field attributes, Python
   `DeprecationWarning`, WASM `console.warn` once per page, CLI
   `warning[deprecated_angle_tol]`); `scripts/check-deprecations.sh` checks
-  the source link. The per-surface runtime assertions are still pending.
+  the source link. Runtime assertions cover the CLI alias (including the
+  `--angle-tol=...` form) and its non-deprecated name, the Python warning
+  once per process followed by a silent `interpolate`, and the WASM warning
+  once per page followed by a silent `supercell_text`.
 - [x] 23.4.3 Freeze test records the deprecated set
   Description: extend the freeze test so a 1.15+ release cannot drop an item
   that is not in the inventory, and cannot add a deprecation without one.
