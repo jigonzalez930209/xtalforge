@@ -152,8 +152,8 @@ pub fn force_field(structure: &Structure) -> Result<HostGuestForceField, Error> 
         hosts.push(HostAtom {
             frac: atom.frac,
             element: atom.element.clone(),
-            sigma: params.x1,
-            epsilon_k: params.d1 * 0.043_364_1 / KB_EV,
+            sigma: 2.0 * params.vdw_radius,
+            epsilon_k: params.vdw_energy * 0.043_364_1 / KB_EV,
             charge: charges.get(index).copied().unwrap_or(0.0),
         });
     }
