@@ -18,11 +18,28 @@ essential release, then `0.x.y`).
   baseline, and the 907-row validation matrix generated from the real CLI,
   Python, WASM and parity exports.
 - Committed reference fixtures for cell geometry against gemmi, ASE and
-  pymatgen; spglib datasets for the corpus; PXRD against pymatgen; and the
-  17-CIF campaign summary with its schema test.
+  pymatgen; spglib datasets for the corpus; PXRD against pymatgen; the
+  element table against mendeleev; CIF read/P1; ASE neighbors; pymatgen
+  supercells; 35 catalogue materials with 294 setting/perturbation variants;
+  345 Hall settings; 14 molecules; and the 17-CIF campaign summary with its
+  schema test.
+- Additional L1/L2 validation: Ewald against the analytic NaCl/CsCl/zinc
+  blende Madelung constants, UFF forces against central finite differences,
+  the full 530-setting spglib Hall catalogue, and molecular point groups
+  against pymatgen.
 - The missing parity rows for `ff_energy`, `ff_optimize`, `ff_charges`,
   `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
   `script`, `trajectory` and `spacegroup`.
+
+### Fixed
+
+- Symmetry triplets with uppercase axes (`1/2-X,+Y,-Z`, used by the COD
+  glycine and paracetamol entries) now parse, and coefficients other than
+  ±1 are rejected instead of producing a non-unimodular rotation.
+- The element bundle keeps the full CIAAW atomic weights for Z <= 103
+  (Bi, Th, Pa, U and several rare earths were rounded).
+- Molecular point groups now classify D2d, D4d, D5d, D6d, C3h, C5h and C6h;
+  allene and ferrocene no longer fail.
 
 ### Changed
 
