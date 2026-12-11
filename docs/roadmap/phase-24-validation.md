@@ -459,6 +459,10 @@ Rules:
   an ideal-gas configuration tends to 1. `structure_fingerprint` and
   `ml_descriptors`: identical for every 24.1.2 variant of a material,
   different for polymorphs.
+  Note: `validation_rdf.rs` matches ASE `get_rdf` on the same 0.1 A bins for
+  six materials to 5e-3 absolute; the remaining difference is the boundary
+  bin at `r_max` (1e-9 target not yet reached). Fingerprints and ML
+  descriptors are still open.
 - [ ] 24.4.6 Deformations and edits
   Description: `deform` lattice equals `(I + ε)·L` exactly; volume and
   density modes reach the target (1e-12); `rattle` RMS displacement and its
