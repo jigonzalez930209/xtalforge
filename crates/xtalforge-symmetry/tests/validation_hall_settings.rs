@@ -31,7 +31,17 @@ fn every_committed_hall_setting_is_detected_back() {
         reference.tool_versions.get("spglib").map(String::as_str),
         Some("2.8.0")
     );
-    assert!(reference.cases.len() >= 162);
+    let requested = reference
+        .cases
+        .iter()
+        .filter_map(|case| {
+            case.get("requested_hall")
+                .and_then(|value| value.as_u64())
+                .or_else(|| case.get("hall_number").and_then(|value| value.as_u64()))
+        })
+        .collect::<std::collections::BTreeSet<_>>();
+    assert!(reference.cases.len() >= 345);
+    assert!(requested.len() >= 345);
     let mut failures = Vec::new();
     for case in &reference.cases {
         let file = case["file"].as_str().unwrap();
