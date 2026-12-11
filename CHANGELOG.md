@@ -52,9 +52,15 @@ essential release, then `0.x.y`).
 - Runtime deprecation assertions on the CLI, Python and WASM surfaces,
   covering the deprecated name, the replacement and the once-per-process/page
   rule (Task 23.4.2).
+- Distance, angle and torsion validated against ASE and RDKit on seven
+  molecule fixtures, and the neighbour pairs against ASE and matscipy at 3, 5
+  and 8 A (Task 24.2.7).
 
 ### Fixed
 
+- The torsion sign now matches RDKit `GetDihedralDeg` and ASE
+  `get_dihedrals` (ASE normalized from `[0, 360)`); the previous sign was
+  opposite to both references.
 - Python emits one `DeprecationWarning` per process and name, and the CLI
   warns for `--angle-tol=value` as well as for the separated flag
   (Task 23.4.2).
