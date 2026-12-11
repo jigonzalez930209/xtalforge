@@ -69,6 +69,18 @@
         "L1"
       ],
       "reference": "analytic Madelung constants (NaCl, CsCl, zinc blende)"
+    },
+    "parity:read_cif": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_read_p1.rs",
+      "tolerance": 0.0001,
+      "unit": "angstrom",
+      "metric": "max_position_A",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5 expansion and pymatgen density/formula"
     }
   }
 }

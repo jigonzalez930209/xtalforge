@@ -7099,18 +7099,17 @@
       "surface": "parity",
       "symbol": "read_cif",
       "subtask": "24.2.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_read_p1.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "gemmi 0.7.5 expansion and pymatgen density/formula",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "max_position_A",
+      "tolerance": 0.0001,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

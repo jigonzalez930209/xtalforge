@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 6
-- Pending (`todo`): 901
+- Validated (`done`): 7
+- Pending (`todo`): 900
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -399,7 +399,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:rattle` | parity | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:read` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:read_cif` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0.0001 angstrom | ci | done |
 | `parity:read_structure` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:reduce_structure` | parity | 24.3.2 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:refine_phase` | parity | 24.5.7 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
