@@ -31,6 +31,11 @@ essential release, then `0.x.y`).
   `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
   `script`, `trajectory` and `spacegroup`.
 
+### Breaking
+
+- `MagneticDataset` gained the `bns_number` field; Rust struct literals must
+  set it. The Python, WASM and CLI JSON outputs only gained a field.
+
 ### Deprecated
 
 - UFF parameter aliases `x1`, `d1` and `z1` (use `vdw_radius`,
