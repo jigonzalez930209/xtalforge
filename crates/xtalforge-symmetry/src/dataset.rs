@@ -50,6 +50,10 @@ pub struct SymmetryDataset {
     pub hall_number: u32,
     /// Hermann-Mauguin short symbol.
     pub hm_symbol: String,
+    /// Setting choice from the Hall database (for example `H`, `b1` or `2`).
+    pub choice: String,
+    /// Geometric crystal class (point group), for example `m-3m`.
+    pub point_group: String,
     /// Pearson symbol of the standardized cell.
     pub pearson_symbol: String,
     /// Operations in the input cell.
@@ -188,10 +192,13 @@ fn dataset_from_moyo(
         positions,
         &dataset.wyckoffs,
     );
+    let group = crate::spacegroup::SpaceGroup::from_hall_number(dataset.hall_number as u32)?;
     Ok(SymmetryDataset {
         number: dataset.number as u32,
         hall_number: dataset.hall_number as u32,
         hm_symbol: dataset.hm_symbol.clone(),
+        choice: group.setting.clone(),
+        point_group: group.point_group.clone(),
         pearson_symbol: dataset.pearson_symbol.clone(),
         operations,
         orbits,
