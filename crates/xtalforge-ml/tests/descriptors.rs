@@ -233,6 +233,7 @@ fn mof_racs_and_pore_vector() {
     assert!(features.pore_vector.is_empty());
     let pores = xtalforge_mof::platform::porosity::PoreDescriptors {
         pld: 1.0,
+        pld_voxel: 1.0,
         lcd: 2.0,
         asa_m2_g: 3.0,
         asa_m2_cm3: 4.0,
