@@ -138,6 +138,9 @@ fails when an export has no row or a `done` row has no test.
 | Projects and workspaces | writer bytes | Python 3.14 `zipfile` | byte-identical, `testzip` clean | `crates/xtalforge-io/tests/validation_projects.rs`, `crates/xtalforge-modules/tests/validation_archive.rs`, `crates/xtalforge-python/tests/test_projects_validation.py` |
 | Parameter schemas | presets | jsonschema 4.26.0 | valid draft 2020-12, defaults valid | `crates/xtalforge-python/tests/test_projects_validation.py` |
 | Slabs | `tests/reference/core/slabs.json` | ASE 3.29.0, pymatgen 2026.10.24, parent plane normal | area/normal/positions 1e-6; pymatgen area factor 1 or 2 | `crates/xtalforge-io/tests/validation_slabs.rs` |
+| Bonds | `tests/reference/core/bonds.json` | Open Babel 3.1.0, pymatgen 2026.10.24 | pair sets exact; metal extras explained by Cordero radii | `crates/xtalforge-io/tests/validation_bonds.rs` |
+| Rings | `tests/reference/core/rings.json` | RDKit 2026.9.3 SSSR; IZA channel sizes | atom sets exact; channel size present | `crates/xtalforge-io/tests/validation_rings.rs` |
+| Groups | `tests/reference/core/groups.json` | RDKit 2026.9.3 SMARTS | atom sets exact | `crates/xtalforge-io/tests/validation_groups.rs` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
@@ -190,6 +193,14 @@ normal for orientation; pymatgen supplies the perpendicular normal and the
 in-plane area factor (2 for the (211) faces). The vacuum parameter and the
 bond-cut count are documented deviations because pymatgen's minimum vacuum
 and bond dictionary describe different models; see the slab algorithm page.
+
+Task 24.2.8 matches Open Babel and pymatgen bond sets on 12 organic molecule
+fixtures; nine of the 18 tmQM complexes have extra metal-ligand bonds from
+the Cordero 1.15 radius rule and no missing Open Babel bond. pymatgen has no
+transition-metal bond data, and R.I.N.G.S. is not installed: ring paths are
+checked against the ring set and RDKit, and the zeolite fixtures are asserted
+for the IZA channel size (MFI 10, LTA 8, FAU 12, SOD 6). CHA is absent from
+the corpus. These are explicit deviations, not hidden tolerances.
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
