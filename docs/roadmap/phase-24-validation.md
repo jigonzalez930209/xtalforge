@@ -459,19 +459,25 @@ Rules:
   standardized metric and pairwise distances are compared instead. The
   variants fixture records its expected dataset at 1e-5 only, and the Hall
   set compares symbols and operations rather than full Wyckoff tables.
-- [ ] 24.3.2 Standardization, primitive cells and reduction
+- [x] 24.3.2 Standardization, primitive cells and reduction
   Description: `standardize` and `primitive_cell` against spglib
   `standardize_cell` (with and without idealization) on all 530 settings
   (lattice 1e-6 Å/1e-6°, atoms matched); `reduce_structure` Niggli and
   Delaunay against spglib and cctbx, Minkowski against ASE, on the
   catalogue and 10⁴ proptest skewed cells (1e-6 Å, 1e-6°, identical
   reduced form).
-  Note: `validation_standardize.rs` matches the spglib primitive cell volume
-  (1e-6) and atom count on all 35 catalogue materials. The conventional cell
-  test exposed real defects that remain open: MoS2 and ZnO lose the parent
-  group and half their volume in `standardize`, and quartz switches to an
-  enantiomorphic group; they are not hidden by a wider tolerance. Niggli and
-  Delaunay reductions and the proptest cells are also open.
+  Result: `standardize.json` records the spglib conventional and primitive
+  idealized cells for all 35 catalogue materials; `validation_standardize.rs`
+  matches lattice parameters, volume, P1 atom count and space-group number
+  at 1e-6. The same test in `validation_hall_settings.rs` standardizes all
+  645 Hall cases at 1e-5. `reduction.json` records spglib Niggli/Delaunay and
+  ASE Minkowski forms for the catalogue and 10,000 seeded skewed cells;
+  `validation_reduction.rs` checks all three algorithms at 1e-6.
+  Accepted deviations: cctbx is not installed, so Niggli/Delaunay use
+  spglib; Minkowski reductions are not unique, so the test compares the
+  Niggli canonical form of the Minkowski output with spglib rather than the
+  particular ASE basis. The non-idealized spglib cell is not compared because
+  the public `standardize` API always idealizes positions.
 - [ ] 24.3.3 Wyckoff, asymmetric units and settings
   Description: `wyckoff_assignments` against spglib and the ITA
   multiplicities (cctbx); `asymmetrize` followed by `to_p1` reproduces the
