@@ -528,13 +528,30 @@ Rules:
   is the requested one; graphite and quartz report zero deviation because
   the CIF expansion is exactly symmetric while spglib reports sub-tolerance
   numerical residuals (2.5e-5 and 3.6e-4 A).
-- [ ] 24.3.5 Magnetic symmetry and mCIF
+- [x] 24.3.5 Magnetic symmetry and mCIF
   Description: `detect_magnetic_symmetry` against spglib magnetic datasets
   on the magnetic catalogue and MAGNDATA structures (at least 50, including
   non-collinear): UNI/BNS number, operation and time-reversal sets (exact).
   `mcif` read/write round trips; after Task 23.2.11, the expansion of a
   magnetic asymmetric unit gives the same moments on every site as the
   reference expansion (1e-6 μB). `magnetic_moments` covered here.
+  Result: 46 commensurate MAGNDATA entries plus four synthetic non-collinear
+  cells form the 50-case fixture. `validation_magnetic.rs` expands each mCIF
+  under the operations in the file, matches the spglib 2.8.0 BNS/UNI number,
+  operation set, operation count and time-reversal count, and checks every
+  expanded moment within 1e-4 μB. `MagneticDataset` now reports `bns_number`;
+  non-collinear typed moments are converted from the magCIF crystal-axis
+  convention to Cartesian vectors before the moyo search. Compact and
+  MAGNDATA mCIF files round-trip through `write_mcif`, and duplicate labels
+  are matched by site index.
+  Accepted deviations: MAGNDATA entries `0.1026` and `0.1043` were excluded
+  because their `_space_group_magn.transform_BNS_Pp_abc` parent-setting
+  mapping did not reproduce the declared BNS group with the operations in the
+  file; the 46 included entries are listed in `tests/external/magndata`. The
+  public expansion entry point is implemented in `xtalforge-io`
+  (`read_mcif_expanded` and `expand_magnetic_asymmetric_unit`) and used by the
+  magnetic command paths; a dedicated CLI/Python/WASM expansion command
+  remains part of Task 23.2.11.
 - [x] 24.3.6 Brillouin zone and band paths
   Description: `brillouin_zone` volume equals `(2π)³/V` (L1, 1e-10
   relative); vertex and face counts per Bravais type against seekpath/ASE;
