@@ -99,7 +99,8 @@ compares this table with the symbols each surface actually exports.
 | `edit_structure` | 9 | done | done | done | done | Site edits and species maps (Task 9.2.3); Rust `replace_species` and the site helpers, Python `edit_structure` |
 | `interpolate` | 9 | done | done | done | done | Matched interpolation (Task 9.2.4); Python `interpolate_structures` |
 | `optimal_supercell` | 9 | done | done | done | done | Cube-like supercell (Task 9.2.5) |
-| `voronoi` | 9 | done | done | done | done | Periodic Voronoi cells (Task 9.3.1) |
+| `voronoi` | 9 | done | done | done | done | Periodic Voronoi cells (Task 9.3.1); Voro++ validation in 24.4.2 |
+| `radical_voronoi` | 9 | done | done | done | done | Radical (power) Voronoi cells (Task 24.4.2); CLI `features voronoi --radii` |
 | `coordination` | 9 | done | done | done | done | Coordination shells and shape measures (Task 9.3.2) |
 | `bond_valence_sums` | 9 | done | done | done | done | Bond-valence sums (Task 9.3.3) |
 | `oxidation_states` | 9 | done | done | done | done | Oxidation-state estimation (Task 9.3.3) |

@@ -89,10 +89,12 @@ orientation of a tied matrix is not part of the contract.
 
 ## Local environment and chemistry
 
-### `voronoi`
+### `voronoi` and `radical_voronoi`
 
 Periodic Voronoi cells built exactly from bisector half-spaces, with the
-volume, face area and solid angle of every neighbor.
+volume, face area and solid angle of every neighbor. `radical_voronoi` uses
+the power distance `|x - centre|^2 - radius^2` and takes one sphere radius per
+P1 atom; the CLI selects it with `features voronoi --radii R1,R2,...`.
 
 ### `coordination`
 
@@ -104,9 +106,10 @@ bipyramid, cube, square antiprism and icosahedral ideals.
 ### `bond_valence_sums` and `oxidation_states`
 
 Bond-valence parameters from O'Keefe and Brese (1991) are embedded with their
-citation. Oxidation states come from a maximum-a-posteriori search over the
-ICSD bond-valence distributions with a charge-balance penalty; the report
-lists the state per site, per element, the total charge and the score.
+citation. Oxidation states come from a site-resolved maximum-a-posteriori
+search over the ICSD bond-valence distributions with a charge-balance
+penalty; the report lists the state per site, the most common and
+site-weighted average state per element, the total charge and the score.
 
 ### `radial_distribution` and `structure_fingerprint`
 
