@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 93
-- Pending (`todo`): 814
+- Validated (`done`): 109
+- Pending (`todo`): 798
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:convert` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:deform` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `cli:distance` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `cli:doctor` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `cli:doctor` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | done |
 | `cli:element` | cli | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:engines` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:engines bands` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -216,7 +216,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `cli:symmetry brillouin` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:symmetry detect` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry diagnose` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `cli:symmetry diagnose` | cli | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `cli:symmetry kpath` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:symmetry layer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:symmetry lower` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -229,7 +229,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:symmetry set` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:symmetry setting` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:symmetry standardize` | cli | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
-| `cli:symmetry subgroups` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `cli:symmetry subgroups` | cli | 24.3.4 | L0, L2 | cctbx 2025.11, GAP 4.15.1 / Cryst 4.1.30 | 0.5 difference | ci | done |
 | `cli:symmetry wyckoff` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:torsion` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:trajectory` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -273,7 +273,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 fraction | ci | done |
-| `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `parity:diffraction_profiles` | parity | 24.5.3 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:disorder` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
@@ -318,7 +318,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:layer_groups` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:limits_bounds` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:limits_check` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
-| `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:magnetic_orderings` | parity | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -427,13 +427,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:structure_from_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:structure_handle` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:structure_info` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:subgroups` | parity | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0.5 difference | ci | done |
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:substitutions` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0.0005 angstrom | ci | done |
 | `parity:to_p1` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `parity:torsion` | parity | 24.2.7 | L0, L2 | RDKit 2026.9.3 GetDihedralDeg; ASE normalized from [0, 360) to [-180, 180) | 1e-09 degrees | ci | done |
 | `parity:trajectory` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:twist` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -506,7 +506,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:detect_layer_symmetry` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
-| `python:diagnose` | python | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
 | `python:disorder_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:distance` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -559,7 +559,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:layer_groups` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `python:limits_bounds` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `python:limits_check` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
-| `python:lower_to_subgroup` | python | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:lower_to_subgroup` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `python:magnetic_orderings` | python | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:magnetic_powder` | python | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
@@ -667,13 +667,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:structure_to_phonopy_atoms` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:structure_to_pymatgen` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:structure_to_rdkit` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:subgroups` | python | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:substitute_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:supercell` | python | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:to_p1` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `python:torsion` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:twist` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -736,7 +736,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:deprecation_warning` | wasm | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
-| `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
 | `wasm:disorder_groups_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:distance` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:edit_structure` | wasm | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
@@ -791,8 +791,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:layer_groups_info` | wasm | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `wasm:limits_bounds` | wasm | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `wasm:limits_check` | wasm | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
-| `wasm:lower_to_subgroup_info` | wasm | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
-| `wasm:lower_to_subgroup_text` | wasm | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:lower_to_subgroup_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
+| `wasm:lower_to_subgroup_text` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:magnetic_group_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:magnetic_powder_info` | wasm | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -897,7 +897,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:standardize_text` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:structure_fingerprint` | wasm | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `wasm:structure_info` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:substitute_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -905,7 +905,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:supercell_text` | wasm | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:to_p1_info` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:to_p1_text` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `wasm:tolerance_ladder_info` | wasm | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:tolerance_ladder_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `wasm:torsion` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:twist_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
