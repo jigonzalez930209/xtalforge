@@ -332,16 +332,21 @@ Rules:
   1e-9/1e-5) and XYZ (Cartesian positions, 1e-5) on six corpus materials.
   The cross-tool round trips with ASE/gemmi/pymatgen/Open Babel/RDKit and
   the remaining formats are still open.
-- [ ] 24.2.5 Supercells and cell choice
+- [x] 24.2.5 Supercells and cell choice
   Description: `supercell` (diagonal and non-diagonal integer matrices,
   negative determinants rejected) against ASE `make_supercell` and pymatgen
   (atom sets exact after matching); `optimal_supercell` against ASE
   `find_optimal_cell_shape` with the same target metric (same score within
   1e-9, ties documented).
-  Note: four diagonal and non-diagonal integer matrices on Si, NaCl, TiO2
-  and quartz match pymatgen (5e-4 A, quartz special-position rounding) and a
-  singular/negative determinant is rejected; `optimal_supercell` is not yet
-  compared.
+  Result: four diagonal and non-diagonal integer matrices on Si, NaCl, TiO2
+  and quartz match pymatgen and ASE (5e-4 A, quartz special-position
+  rounding); a singular or negative determinant is rejected.
+  `optimal_supercell` now minimizes ASE's default length deviation around the
+  rounded ideal matrix and matches the ASE score on 19 cases spanning cubic,
+  tetragonal, trigonal, hexagonal-layer and monoclinic cells to 1e-12. Tied
+  scores break lexicographically while ASE prefers the closest orientation;
+  the validated quantities are the score and the determinant, not the
+  orientation of a tied matrix.
 - [ ] 24.2.6 Slabs
   Description: `slab` against pymatgen `SlabGenerator` and ASE `surface` for
   {100, 110, 111, 210, 211} on fcc/bcc/hcp metals, rutile, perovskite,
