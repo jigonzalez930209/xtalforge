@@ -27,6 +27,23 @@ fn every_committed_hall_setting_is_detected_back() {
         ReferenceFile::load(repository.join("tests/reference/materials/hall_settings.json"))
             .unwrap();
     reference.verify_inputs(&repository).unwrap();
+    let operations =
+        ReferenceFile::load(repository.join("tests/reference/symmetry/hall_operations.json"))
+            .unwrap();
+    let symbols = operations
+        .cases
+        .iter()
+        .filter_map(|case| {
+            Some((
+                case["hall_number"].as_u64()?,
+                (
+                    case["international"].as_str()?.to_owned(),
+                    case["choice"].as_str()?.to_owned(),
+                    case["pointgroup"].as_str()?.to_owned(),
+                ),
+            ))
+        })
+        .collect::<std::collections::BTreeMap<_, _>>();
     assert_eq!(
         reference.tool_versions.get("spglib").map(String::as_str),
         Some("2.8.0")
@@ -71,33 +88,47 @@ fn every_committed_hall_setting_is_detected_back() {
                 }
             }
         }
-        let dataset = detect_symmetry(
-            &structure,
-            SymmetryOptions {
-                symprec: 1e-5,
-                ..SymmetryOptions::default()
-            },
-        )
-        .unwrap();
-        let passed = dataset.number == expected_number
-            && dataset.hall_number == expected_hall
-            && dataset.operations.len() == expected_operations;
-        let _ = record(Measurement::new(
-            "spacegroup",
-            file,
-            "L2",
-            "spglib 2.8.0",
-            "hall_setting_exact",
-            if passed { 0.0 } else { 1.0 },
-            0.5,
-        ));
-        if !passed {
-            failures.push(format!(
-                "{file}: got {} / Hall {} / {} ops, expected {expected_number} / Hall {expected_hall} / {expected_operations} ops",
-                dataset.number,
-                dataset.hall_number,
-                dataset.operations.len()
+        let Some((expected_symbol, expected_choice, expected_pointgroup)) =
+            symbols.get(&u64::from(expected_hall))
+        else {
+            failures.push(format!("{file}: Hall {expected_hall} has no spglib symbol"));
+            continue;
+        };
+        for symprec in [1e-5, 1e-3, 1e-2, 1e-1] {
+            let dataset = detect_symmetry(
+                &structure,
+                SymmetryOptions {
+                    symprec,
+                    ..SymmetryOptions::default()
+                },
+            )
+            .unwrap();
+            let passed = dataset.number == expected_number
+                && dataset.hall_number == expected_hall
+                && dataset.operations.len() == expected_operations
+                && dataset.hm_symbol.replace(' ', "") == expected_symbol.replace(' ', "")
+                && dataset.choice == *expected_choice
+                && dataset.point_group == *expected_pointgroup;
+            let _ = record(Measurement::new(
+                "spacegroup",
+                format!("{file}@{symprec}"),
+                "L2",
+                "spglib 2.8.0",
+                "hall_setting_exact",
+                if passed { 0.0 } else { 1.0 },
+                0.5,
             ));
+            if !passed {
+                failures.push(format!(
+                    "{file}@{symprec}: got {} / Hall {} / {} ops / {} {} {}, expected {expected_number} / Hall {expected_hall} / {expected_operations} ops / {expected_symbol} {expected_choice} {expected_pointgroup}",
+                    dataset.number,
+                    dataset.hall_number,
+                    dataset.operations.len(),
+                    dataset.hm_symbol,
+                    dataset.choice,
+                    dataset.point_group
+                ));
+            }
         }
     }
     assert!(

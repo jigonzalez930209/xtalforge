@@ -52,8 +52,12 @@ fn every_variant_keeps_its_recorded_invariants() {
         let expected = &case["expected"];
         let expected_number = expected["number"].as_u64().map(|value| value as u32);
         let expected_hall = expected["hall_number"].as_u64().map(|value| value as u32);
-        let symmetry_ok =
-            expected_number == Some(dataset.number) && expected_hall == Some(dataset.hall_number);
+        let expected_symbol = expected["international"].as_str().unwrap_or_default();
+        let expected_operations = expected["n_operations"].as_u64().unwrap_or(0) as usize;
+        let symmetry_ok = expected_number == Some(dataset.number)
+            && expected_hall == Some(dataset.hall_number)
+            && dataset.hm_symbol.replace(' ', "") == expected_symbol.replace(' ', "")
+            && dataset.operations.len() == expected_operations;
         let passed = atoms_ok && volume_error <= volume_tolerance && symmetry_ok;
         let _ = record(Measurement::new(
             "settings_variants",
