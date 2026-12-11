@@ -180,6 +180,10 @@ Rules:
   (lattice, p1, symmetry conversion and reduction, neighbours, PXRD, UFF,
   Ewald, EOS, elastic, porosity, Widom/GCMC) with every surviving mutant
   either killed by a new test or justified in `tests/reference/mutants.md`.
+  Note: `scripts/reference/coverage.py`, `check-coverage.sh`, `mutants.sh` and
+  the empty survivor record are committed. The first llvm-cov run was stopped
+  after the instrumented `golden_bonds` corpus test ran for 26 minutes; the
+  measured floor and the mutation outcomes are therefore not recorded yet.
 - [x] 24.0.9 Property-based testing
   Description: `proptest` as a dev-dependency of the testkit with strategies
   for lattices (including near-degenerate and highly skewed cells),
