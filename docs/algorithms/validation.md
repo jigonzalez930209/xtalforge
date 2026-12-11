@@ -132,6 +132,8 @@ fails when an export has no row or a `done` row has no test.
 | CIF read/P1 | `tests/reference/core/read_p1.json` | gemmi 0.7.5, pymatgen 2026.10.24 | 1e-4 A, density 1e-3 relative | `crates/xtalforge-io/tests/validation_read_p1.rs` |
 | Standardized and primitive cells | `tests/reference/symmetry/standardize.json` | spglib 2.8.0 `standardize_cell` | lattice/volume 1e-6, atoms and number exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
 | Lattice reduction | `tests/reference/symmetry/reduction.json` | spglib 2.8.0, ASE 3.29.0 | 1e-6 A/degree sorted parameters | `crates/xtalforge-symmetry/tests/validation_reduction.rs` |
+| Wyckoff assignments | `tests/reference/symmetry/wyckoff.json`, `cctbx_multiplicities.json` | spglib 2.8.0, cctbx 2025.11 | letter/multiplicity/site symmetry multiset | `crates/xtalforge-symmetry/tests/validation_wyckoff.rs` |
+| Asymmetric units and settings | P1 input and target Hall | spglib 2.8.0 | round trip 1e-3 A; target Hall/number exact | `crates/xtalforge-symmetry/tests/validation_settings.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
@@ -190,6 +192,14 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.3 matches Wyckoff letters, conventional multiplicities from cctbx
+and site symmetries on all 35 catalogue materials; origin-choice letter
+aliases are recorded but multiplicity/site symmetry must match. Asymmetric
+units expand back to the input P1 cell for the catalogue and all 645 Hall
+cases. Setting changes cover origin choice 1/2, H/R, orthorhombic axis
+permutations and monoclinic cell choice, with spglib confirming the target
+Hall/number; gypsum C2/c cell-choice changes remain unsupported.
 
 Task 24.3.2 matches the idealized conventional and primitive cells on all 35
 catalogue materials (lattice, volume, atoms and number at 1e-6) and all 645
