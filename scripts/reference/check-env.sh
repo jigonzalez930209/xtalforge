@@ -76,6 +76,7 @@ echo "== Python reference libraries =="
 package gemmi
 package spglib
 package ase
+package matscipy
 package pymatgen
 package pymatgen-analysis-defects
 package phonopy
