@@ -86,3 +86,50 @@ must record the reason in the algorithm page.
   page with the reason and the affected structures.
 - Tightening a tolerance is a normal change; widening one requires a note in
   the changelog and in the algorithm page.
+
+## Strict validation programme (Phase 24)
+
+The 2026-12-10 review replaced the one-off campaign with committed reference
+fixtures. Each fixture in `tests/reference/<domain>/` follows
+`tests/reference/schema.json` and records the generator, tool versions,
+command, input SHA-256 digests, a deterministic date, named tolerances and
+the cases. Tests load it with `xtalforge_testkit::ReferenceFile`, verify the
+digests before comparing anything, and append every measured error to
+`target/validation/measurements.jsonl`.
+
+| Layer | Meaning | Example |
+|---|---|---|
+| L0 | internal invariants and properties | forces = -grad E, round trips |
+| L1 | analytic results | BZ volume, Madelung constants |
+| L2 | independent implementation of the same model | spglib, gemmi, pymatgen, ASE |
+| L3 | measured or published data | NIST cells, IZA rings |
+
+Tiers: `scripts/validate.sh --tier unit` runs the reference generators in
+check mode; `ci` adds the Rust/Python reference tests and runs in
+`scripts/gate.sh`; `full` also requires `scripts/reference/check-env.sh
+--strict` and the external programs; `campaign` runs the archive drivers.
+The machine-checked capability list is
+[the validation matrix](/guide/validation-matrix); `scripts/check-validation-matrix.sh`
+fails when an export has no row or a `done` row has no test.
+
+### Reference fixtures committed by Phase 24.0-24.5
+
+| Domain | Fixture | Oracle | Tolerance | Test |
+|---|---|---|---|---|
+| Core geometry | `tests/reference/core/cell_geometry.json` | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-9 A / 1e-9 deg / 1e-9 relative volume | `crates/xtalforge-io/tests/validation_geometry.rs` |
+| Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-3 A | exact number, Hall, operations, Wyckoff and site symmetry | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
+| PXRD | `tests/reference/diffraction/pxrd_cuka.json` | pymatgen 2026.10.24 | 1e-3 deg position, 2e-2 peak R factor | `crates/xtalforge-analysis/tests/validation_pxrd.rs` |
+| Campaign | `tests/reference/campaign/corpus-simple.json` | gemmi, spglib, pymatgen, ASE on 17 corpus CIF | 1e-6 volume, 1e-3 density, exact space group | `crates/xtalforge-testkit/tests/campaign.rs` |
+
+The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
+24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
+Waasmaier-Kirfel; the measured worst deviation is 1.6e-2 on corundum. Task
+24.2.1 adds the WK table and the tolerance can then tighten.
+
+### Test-strength lint
+
+`scripts/check-test-strength.sh` flags a test whose assertions are all weak
+(finiteness, `is_ok`, emptiness, a bare length or sign check). The baseline in
+`tests/reference/test-strength-baseline.json` holds 19 such tests; it may only
+shrink until Task 24.15.2 empties it. Error-path tests and an allowlist with a
+reason are exempt.

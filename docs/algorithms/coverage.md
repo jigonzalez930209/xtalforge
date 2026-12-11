@@ -63,12 +63,17 @@ validates it.
 
 These are documented subsets, not missing pages:
 
-- The MOF builder ships a curated topology/block set, not the full PORMAKE
-  database.
+- The MOF builder ships the full PORMAKE bundle behind `mof-data` (2,129
+  topologies and 867 blocks) plus the curated default subset; the conversion
+  drops self-loop edges the quotient builder cannot express
+  (`docs/roadmap/index.md`, "Known subsets").
 - The RCSR index has 22 unkeyed entries of 2,931.
 - The phonon q-mesh and preparation-step list are the subsets recorded in
   `docs/roadmap/index.md`.
 - ORB-v3 and MatterSim run through ASE but have no recorded golden comparison;
   MACE does.
-- The external engine launchers are tested with simulated executables; the
-  in-process xTB methods use `sci-form`.
+- The external engine launchers are tested with a recorded real DFTB+ Si run
+  plus simulated executables, and the in-process xTB methods use `sci-form`;
+  a live DFTB+/xTB run is Phase 24.7.8.
+- The 2026-11-17 campaign numbers are recorded but their drivers were not
+  committed; Task 24.0.7 rewrites them under `scripts/reference/campaign/`.

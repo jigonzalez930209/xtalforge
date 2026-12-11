@@ -35,26 +35,40 @@ H = < exp(-E / kT) >
 
 over the samples. The mean energy is the Boltzmann-weighted average, the heat
 of adsorption is its negative, and the minimum energy over the samples is
-reported as the best binding site. The result is deterministic for a seed and
-independent of thread count because insertion order is fixed.
+reported as the best binding site. `henry_error` and `mean_energy_error` are
+the block-average standard errors over the sample series. The result is
+deterministic for a seed and independent of thread count because insertion
+order is fixed.
 
 ## GCMC isotherm
 
-The single-component engine uses the ideal-gas chemical potential
-`mu = kT ln(P / P0)` with `P0 = 1 bar` and accepts insertions with
-`min(1, exp((mu - E)/kT))`; deletions are attempted with a small fixed
-probability. The `loading` value is a normalized acceptance count
-(`accepted_steps / steps * 0.6022`), not a rigorous molecules-per-cell value;
-the acceptance ratio is the fraction of accepted insertion attempts. The implementation is deliberately a
-Henry/Langmuir-level isotherm: it omits guest-guest interactions and
-Peng-Robinson fugacity, so the full RASPA engine remains the reference for
-production isotherms.
+`gcmc_isotherm` is a Metropolis grand-canonical Monte Carlo with detailed
+balance (Task 23.2.1). Each step chooses one move:
 
-The 2026-11-17 campaign measured the gap. On HKUST-1 at 323 K the native
-engine gives `0.136`, `0.150` and `0.157` molecules per cell (about
-`0.056`, `0.062` and `0.065 mmol/g`) at 1, 10 and 100 bar, while RASPA 2.0.50 with the published Cu-BTC example gives
-`11.21 mol/kg` at 10 bar. The native curve is therefore a qualitative screen,
-not a quantitative isotherm; this is recorded rather than hidden.
+- **translation** of a random molecule by up to 0.15 Angstrom and a rotation
+  by up to 0.25 rad, accepted with `min(1, exp(-dU/kT))`;
+- **insertion** at a uniform position and orientation with
+  `min(1, f V/(N+1) exp(-dU/kT))`;
+- **deletion** of a random molecule with `min(1, N/(f V) exp(-dU/kT))`.
+
+`f` is the ideal-gas fugacity of the pressure (Peng-Robinson is still open),
+`V` the cell volume and `dU` the host-guest plus guest-guest Lennard-Jones and
+direct Coulomb energy of the move. The first third of the steps equilibrates;
+the rest is sampled every `steps/200` and reduced with block averages. The
+result reports molecules per cell (`loading`), its standard error, mol/kg,
+cm^3 (STP)/g, the mean host-guest energy and the heat of adsorption
+(`-mean_energy`). The old pressure-insensitive estimator remains available as
+`henry_screening`.
+
+The 2026-12-10 rework changes the measured curve. On HKUST-1 with the native
+UFF/EQeq + TraPPE force field, CH4 at 298 K gives 2.3, 13.5 and 26 molecules
+per cell at 1, 10 and 100 bar (10,000-50,000 steps, seed 7); CO2 at 323 K
+gives 11.8 mol/kg at 1 bar and 14.3 mol/kg at 10 bar. The curve now responds
+to pressure. The RASPA 2.0.50 reference for CO2 at 323 K/10 bar is 11.21
+mol/kg, so the remaining 28 % is not yet inside the 3-sigma acceptance of
+Task 24.9.3: Ewald electrostatics, Peng-Robinson fugacity and the RASPA
+charge/force-field convention must land first. Treat the values as a
+screening estimate until that task closes.
 
 ## Energy grids and RASPA export
 
