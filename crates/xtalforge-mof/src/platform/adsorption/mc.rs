@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure};
 
-use super::{AVOGADRO, KB_EV, force_field, guest_by_name, guest_energy};
+use super::{KB_EV, force_field, guest_by_name, guest_energy};
 
 fn splitmix(seed: u64) -> impl FnMut() -> f64 {
     let mut state = seed;
@@ -48,12 +48,47 @@ pub struct WidomResult {
     pub samples: usize,
     /// Mean Boltzmann factor (dimensionless).
     pub henry: f64,
+    /// Standard error of `henry` from block averages.
+    #[serde(default)]
+    pub henry_error: f64,
     /// Mean interaction energy weighted by the Boltzmann factor in eV.
     pub mean_energy: f64,
+    /// Standard error of the sampled interaction energy in eV.
+    #[serde(default)]
+    pub mean_energy_error: f64,
     /// Heat of adsorption in eV (positive for exothermic).
     pub heat_of_adsorption: f64,
     /// Lowest energy found in eV.
     pub minimum_energy: f64,
+}
+
+fn block_error(samples: &[f64]) -> (f64, f64) {
+    if samples.len() < 4 {
+        let mean = if samples.is_empty() {
+            0.0
+        } else {
+            samples.iter().sum::<f64>() / samples.len() as f64
+        };
+        return (mean, 0.0);
+    }
+    let block_length = (samples.len() / 20).max(1);
+    let blocks = samples.len() / block_length;
+    if blocks < 2 {
+        return (samples.iter().sum::<f64>() / samples.len() as f64, 0.0);
+    }
+    let mut means = Vec::with_capacity(blocks);
+    for block in 0..blocks {
+        let slice = &samples[block * block_length..(block + 1) * block_length];
+        means.push(slice.iter().sum::<f64>() / block_length as f64);
+    }
+    let mean = means.iter().sum::<f64>() / means.len() as f64;
+    let mut variance = 0.0;
+    for value in &means {
+        let delta = value - mean;
+        variance += delta * delta;
+    }
+    variance /= (means.len() - 1) as f64;
+    (mean, (variance / means.len() as f64).sqrt())
 }
 
 /// Widom insertion with a deterministic seed.
@@ -87,6 +122,8 @@ pub fn widom_insertion(
     let mut boltzmann = 0.0;
     let mut weighted_energy = 0.0;
     let mut minimum = f64::INFINITY;
+    let mut factors = Vec::with_capacity(options.samples);
+    let mut energies = Vec::with_capacity(options.samples);
     for _ in 0..options.samples {
         let frac = [random(), random(), random()];
         let angles = [
@@ -98,6 +135,8 @@ pub fn widom_insertion(
         let factor = (-energy * beta).exp();
         boltzmann += factor;
         weighted_energy += factor * energy;
+        factors.push(factor);
+        energies.push(energy);
         minimum = minimum.min(energy);
     }
     let henry = boltzmann / options.samples as f64;
@@ -106,123 +145,18 @@ pub fn widom_insertion(
     } else {
         minimum
     };
+    let henry_error = block_error(&factors).1;
+    let mean_energy_error = block_error(&energies).1;
     Ok(WidomResult {
         guest: guest.name.clone(),
         temperature: options.temperature,
         samples: options.samples,
         henry,
+        henry_error,
         mean_energy,
+        mean_energy_error,
         heat_of_adsorption: -mean_energy,
         minimum_energy: minimum,
-    })
-}
-
-/// GCMC options for a single component.
-#[derive(Debug, Clone, PartialEq)]
-pub struct GcmcOptions {
-    /// Temperature in K.
-    pub temperature: f64,
-    /// Pressure points in bar.
-    pub pressures: Vec<f64>,
-    /// Monte Carlo steps per pressure.
-    pub steps: usize,
-    /// Deterministic seed.
-    pub seed: u64,
-}
-
-/// One isotherm point.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct IsothermPoint {
-    /// Pressure in bar.
-    pub pressure: f64,
-    /// Normalized loading estimate (`accepted_steps / steps * 0.6022`).
-    ///
-    /// This is a screening quantity, not a rigorous molecules-per-cell
-    /// count; use RASPA for production isotherms.
-    pub loading: f64,
-    /// Acceptance ratio.
-    pub acceptance: f64,
-}
-
-/// A single-component GCMC isotherm.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Isotherm {
-    /// Guest name.
-    pub guest: String,
-    /// Temperature in K.
-    pub temperature: f64,
-    /// Isotherm points.
-    pub points: Vec<IsothermPoint>,
-}
-
-/// Grand-canonical Monte Carlo with a rigid host and a single rigid guest.
-///
-/// Insertions and deletions use the host-guest energy only; guest-guest
-/// interactions are not included. The chemical potential is the ideal-gas
-/// `kT ln(P/P0)` with `P0 = 1 bar`, so the result is a Henry/Langmuir
-/// isotherm and not a calibrated GCMC replacement.
-///
-/// # Errors
-///
-/// Returns [`Error::InvalidInput`] for invalid options or a missing guest.
-pub fn gcmc_isotherm(
-    structure: &Structure,
-    guest_name: &str,
-    options: &GcmcOptions,
-) -> Result<Isotherm, Error> {
-    if !options.temperature.is_finite() || options.temperature <= 0.0 {
-        return Err(Error::InvalidInput(
-            "temperature must be positive and finite".to_owned(),
-        ));
-    }
-    if options.pressures.is_empty() || options.steps == 0 {
-        return Err(Error::InvalidInput(
-            "GCMC needs pressures and steps".to_owned(),
-        ));
-    }
-    let force_field = force_field(structure)?;
-    let guest = guest_by_name(&force_field, guest_name)?;
-    let beta = 1.0 / (KB_EV * options.temperature);
-    let mut random = splitmix(options.seed);
-    let mut points = Vec::new();
-    for &pressure in &options.pressures {
-        if !pressure.is_finite() || pressure <= 0.0 {
-            return Err(Error::InvalidInput(
-                "pressures must be positive and finite".to_owned(),
-            ));
-        }
-        let mu = (pressure.ln()) / beta;
-        let mut molecules = 0usize;
-        let mut accepted = 0usize;
-        let mut sum = 0.0;
-        for _ in 0..options.steps {
-            let frac = [random(), random(), random()];
-            let angles = [
-                random() * std::f64::consts::TAU,
-                random() * std::f64::consts::TAU,
-                random() * std::f64::consts::TAU,
-            ];
-            let energy = guest_energy(&force_field, guest, frac, angles);
-            let activity = (mu - energy) * beta;
-            if activity > 0.0 || random() < activity.exp().min(1.0) {
-                molecules += 1;
-                accepted += 1;
-                sum += energy;
-            } else if molecules > 0 && random() < 0.05 {
-                molecules -= 1;
-            }
-        }
-        points.push(IsothermPoint {
-            pressure,
-            loading: molecules as f64 / options.steps as f64 * AVOGADRO / 1e24,
-            acceptance: accepted as f64 / options.steps as f64,
-        });
-        let _ = sum;
-    }
-    Ok(Isotherm {
-        guest: guest.name.clone(),
-        temperature: options.temperature,
-        points,
     })
 }
 

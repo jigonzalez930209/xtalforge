@@ -20,7 +20,8 @@ pub mod util;
 pub use adsorption::{
     AVOGADRO, EnergyGrid, GcmcOptions, Guest, GuestAtom, HostAtom, HostGuestForceField, Isotherm,
     IsothermPoint, KB_EV, RaspaFiles, WidomOptions, WidomResult, energy_grid, find_guest,
-    force_field, gcmc_isotherm, guest_energy, guests, lennard_jones, raspa_input, widom_insertion,
+    force_field, gcmc_isotherm, guest_energy, guests, henry_screening, lennard_jones, raspa_input,
+    widom_insertion,
 };
 pub use checker::{MofCheckReport, MofFinding, MofSeverity, check_mof};
 pub use database::{

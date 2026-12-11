@@ -182,7 +182,7 @@ pub(crate) fn guest_by_name<'a>(
         .ok_or_else(|| Error::InvalidInput(format!("unknown guest {name:?}")))
 }
 
-fn minimum_image(delta: [f64; 3], matrix: [[f64; 3]; 3]) -> f64 {
+pub(crate) fn minimum_image(delta: [f64; 3], matrix: [[f64; 3]; 3]) -> f64 {
     let mut best = f64::INFINITY;
     for i in -1..=1 {
         for j in -1..=1 {
@@ -205,7 +205,7 @@ fn minimum_image(delta: [f64; 3], matrix: [[f64; 3]; 3]) -> f64 {
     best
 }
 
-fn rotation(angles: [f64; 3]) -> [[f64; 3]; 3] {
+pub(crate) fn rotation(angles: [f64; 3]) -> [[f64; 3]; 3] {
     let (sin_x, cos_x) = angles[0].sin_cos();
     let (sin_y, cos_y) = angles[1].sin_cos();
     let (sin_z, cos_z) = angles[2].sin_cos();
@@ -227,7 +227,7 @@ fn multiply(first: [[f64; 3]; 3], second: [[f64; 3]; 3]) -> [[f64; 3]; 3] {
     result
 }
 
-fn apply(matrix: [[f64; 3]; 3], point: [f64; 3]) -> [f64; 3] {
+pub(crate) fn apply(matrix: [[f64; 3]; 3], point: [f64; 3]) -> [f64; 3] {
     [
         matrix[0][0] * point[0] + matrix[0][1] * point[1] + matrix[0][2] * point[2],
         matrix[1][0] * point[0] + matrix[1][1] * point[1] + matrix[1][2] * point[2],
@@ -302,8 +302,9 @@ pub fn lennard_jones(sigma_a: f64, epsilon_a: f64, sigma_b: f64, epsilon_b: f64)
     (0.5 * (sigma_a + sigma_b), (epsilon_a * epsilon_b).sqrt())
 }
 
+mod gcmc;
 mod mc;
+pub use gcmc::{GcmcOptions, Isotherm, IsothermPoint, gcmc_isotherm, henry_screening};
 pub use mc::{
-    EnergyGrid, GcmcOptions, Isotherm, IsothermPoint, RaspaFiles, WidomOptions, WidomResult,
-    energy_grid, gcmc_isotherm, raspa_input, widom_insertion,
+    EnergyGrid, RaspaFiles, WidomOptions, WidomResult, energy_grid, raspa_input, widom_insertion,
 };
