@@ -302,6 +302,10 @@ Rules:
   labels, formula, Z and density (relative 1e-9 with the same atomic
   weights). Campaign tier: full CoRE MOF, QMOF and tmQM with zero accepted
   differences other than the recorded tolerance-boundary list.
+  Note: `validation_read_p1.rs` compares all 17 corpus CIF against the
+  gemmi-expanded sites (1e-4 A), pymatgen density (1e-3 relative, different
+  atomic-weight tables) and the full-cell formula; labels, occupancies, Z and
+  the full campaigns are not yet compared.
 - [ ] 24.2.4 Writers and every format
   Description: for each registered format (CIF, mCIF, POSCAR, XYZ/extxyz,
   pmg-json, CSSR, GEN, LAMMPS data, SHELX, PDB, mmCIF, SDF, CUBE, XDATCAR and
