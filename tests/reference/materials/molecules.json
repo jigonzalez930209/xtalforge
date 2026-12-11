@@ -124,6 +124,14 @@
       "n_atoms": 21,
       "schoenflies": "D5d",
       "source": "analytic geometry"
+    },
+    {
+      "name": "c60",
+      "smiles": null,
+      "file": "tests/materials/molecules/c60.xyz",
+      "n_atoms": 60,
+      "schoenflies": "Ih",
+      "source": "xtalforge-build data/c60.json"
     }
   ]
 }
