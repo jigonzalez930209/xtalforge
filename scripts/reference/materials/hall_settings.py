@@ -82,6 +82,29 @@ def unique_positions(positions):
     return unique
 
 
+
+def standardize_expected(structure):
+    import numpy as np
+    import spglib
+
+    cell = (
+        np.asarray(structure.lattice.matrix),
+        np.asarray(structure.frac_coords),
+        np.asarray(structure.atomic_numbers),
+    )
+    lattice, _positions, numbers = spglib.standardize_cell(
+        cell, to_primitive=False, no_idealize=False, symprec=SYMPREC
+    )
+    dataset = spglib.get_symmetry_dataset(
+        (lattice, _positions, numbers), symprec=SYMPREC
+    )
+    return {
+        "std_lattice": [[float(value) for value in row] for row in lattice],
+        "std_volume": float(abs(np.linalg.det(lattice))),
+        "std_n_atoms": len(numbers),
+        "std_number": int(dataset.number) if dataset is not None else 0,
+    }
+
 def build(hall: int) -> dict | None:
     import spglib
     from pymatgen.core import Structure
@@ -119,7 +142,7 @@ def build(hall: int) -> dict | None:
             and int(dataset.number) == int(kind.number)
             and invariant(structure, operations)
         ):
-            return {
+            result = {
                 "hall_number": int(dataset.hall_number),
                 "requested_hall": hall,
                 "number": int(kind.number),
@@ -133,6 +156,8 @@ def build(hall: int) -> dict | None:
                 "structure": structure,
                 "writer": CifWriter(structure, symprec=None),
             }
+            result.update(standardize_expected(structure))
+            return result
     return None
 
 
@@ -185,6 +210,7 @@ def main() -> int:
             "file": f"tests/materials/hall/hall_{hall:03}.cif",
             "source_hall": base_hall,
         }
+        case.update(standardize_expected(transformed))
         from pymatgen.io.cif import CifWriter
 
         (common.ROOT / case["file"]).write_text(str(CifWriter(transformed, symprec=None)))
