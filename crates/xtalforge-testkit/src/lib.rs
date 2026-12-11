@@ -15,6 +15,7 @@ pub mod pattern;
 pub mod record;
 pub mod reference;
 pub mod stats;
+pub mod strategies;
 pub mod structure;
 
 pub use graph::{Graph, assert_isomorphic, assert_sets_equal, compare_sets, isomorphic};
