@@ -1,0 +1,52 @@
+# generated using pymatgen
+data_CaTiO3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   5.38000000
+_cell_length_b   5.44000000
+_cell_length_c   7.63900000
+_cell_angle_alpha   90.00000000
+_cell_angle_beta   90.00000000
+_cell_angle_gamma   90.00000000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   CaTiO3
+_chemical_formula_sum   'Ca4 Ti4 O12'
+_cell_volume   223.57214080
+_cell_formula_units_Z   4
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_type_symbol
+ _atom_type_oxidation_number
+  Ca2+  2.0
+  Ti4+  4.0
+  O2-  -2.0
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Ca2+  Ca1  1  0.00647648  0.03558855  0.25000456  1.0
+  Ca2+  Ca1  1  0.49352052  0.53560274  0.24999908  1.0
+  Ca2+  Ca1  1  0.99351936  0.96440215  0.75000112  1.0
+  Ca2+  Ca1  1  0.50646969  0.46439854  0.75001079  1.0
+  Ti4+  Ti1  1  1.00000000  0.49999999  0.99999999  1.0
+  Ti4+  Ti1  1  0.49999527  0.99999734  0.50000344  1.0
+  Ti4+  Ti1  1  0.00000985  0.50000555  0.50001021  1.0
+  Ti4+  Ti1  1  0.50000110  0.00000121  0.00000192  1.0
+  O2-  O1  1  0.57110187  0.98390120  0.24999448  1.0
+  O2-  O1  1  0.92890974  0.48390264  0.25000179  1.0
+  O2-  O1  1  0.42890386  0.01611036  0.74999490  1.0
+  O2-  O1  1  0.07109880  0.51609994  0.75000122  1.0
+  O2-  O2  1  0.28969975  0.28879984  0.03729993  1.0
+  O2-  O2  1  0.21030363  0.78879451  0.46269076  1.0
+  O2-  O2  1  0.71029653  0.71119800  0.53730693  1.0
+  O2-  O2  1  0.78970619  0.21121438  0.96270194  1.0
+  O2-  O2  1  0.71029875  0.71120647  0.96270795  1.0
+  O2-  O2  1  0.78969999  0.21119981  0.53730000  1.0
+  O2-  O2  1  0.28969305  0.28879880  0.46270129  1.0
+  O2-  O2  1  0.21029915  0.78880382  0.03729624  1.0

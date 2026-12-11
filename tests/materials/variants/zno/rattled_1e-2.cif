@@ -1,0 +1,30 @@
+# generated using pymatgen
+data_ZnO
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   3.24170000
+_cell_length_b   3.24170000
+_cell_length_c   5.18760000
+_cell_angle_alpha   90.00000000
+_cell_angle_beta   90.00000000
+_cell_angle_gamma   120.00000000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   ZnO
+_chemical_formula_sum   'Zn2 O2'
+_cell_volume   47.21095171
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Zn  Zn1  1  0.33163999  0.66444889  0.00067145  1.0
+  Zn  Zn1  1  0.66701829  0.33386331  0.49986459  1.0
+  O  O1  1  0.33343510  0.66708268  0.38206443  1.0
+  O  O1  1  0.66481399  0.33305049  0.88348948  1.0

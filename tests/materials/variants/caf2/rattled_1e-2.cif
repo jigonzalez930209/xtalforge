@@ -1,0 +1,43 @@
+# generated using pymatgen
+data_CaF2
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   5.46200000
+_cell_length_b   5.46200000
+_cell_length_c   5.46200000
+_cell_angle_alpha   90.00000000
+_cell_angle_beta   90.00000000
+_cell_angle_gamma   90.00000000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   CaF2
+_chemical_formula_sum   'Ca4 F8'
+_cell_volume   162.95027113
+_cell_formula_units_Z   4
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_type_symbol
+ _atom_type_oxidation_number
+  Ca2+  2.0
+  F-  -1.0
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Ca2+  Ca1  1  0.99965313  0.99886009  0.00063772  1.0
+  Ca2+  Ca1  1  0.00005142  0.50027240  0.49987139  1.0
+  Ca2+  Ca1  1  0.49993695  0.00021383  0.50015617  1.0
+  Ca2+  Ca1  1  0.49898437  0.49985462  0.00150962  1.0
+  F-  F1  1  0.24999976  0.24999915  0.24999906  1.0
+  F-  F1  1  0.24953387  0.74973496  0.75048097  1.0
+  F-  F1  1  0.75097023  0.25055253  0.75142852  1.0
+  F-  F1  1  0.75010867  0.75012098  0.25026857  1.0
+  F-  F1  1  0.75018375  0.75011964  0.74922867  1.0
+  F-  F1  1  0.75095915  0.25026296  0.25025042  1.0
+  F-  F1  1  0.25038003  0.75103149  0.24928715  1.0
+  F-  F1  1  0.24988221  0.24999381  0.75017070  1.0
