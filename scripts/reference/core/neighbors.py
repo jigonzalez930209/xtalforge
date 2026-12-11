@@ -1,7 +1,8 @@
-"""Periodic neighbor reference from ASE (Task 24.2.7).
+"""Periodic neighbor reference from ASE and matscipy (Task 24.2.7).
 
 For the simple corpus materials, record the P1 atoms and every pair within
-3 and 5 Angstrom from ASE's `neighbor_list`, including the lattice image.
+3, 5 and 8 Angstrom from ASE's `neighbor_list`, including the lattice image,
+and the matching matscipy pair sets.
 """
 
 from __future__ import annotations
@@ -17,13 +18,14 @@ FILES = [
     common.ROOT / "tests" / "corpus" / "simple" / name
     for name in ("Si.cif", "NaCl.cif", "TiO2.cif", "quartz.cif", "graphite.cif", "Al2O3.cif", "CaF2.cif", "Cu.cif")
 ]
-CUTOFFS = [3.0, 5.0]
+CUTOFFS = [3.0, 5.0, 8.0]
 TOLERANCES = {"distance_A": 5e-4, "position_A": 1e-3}
 
 
 def case_for(path: Path) -> dict:
     import ase
     import ase.neighborlist
+    from matscipy.neighbours import neighbour_list
     from pymatgen.core import Structure
 
     structure = Structure.from_file(str(path))
@@ -48,7 +50,16 @@ def case_for(path: Path) -> dict:
                     "distance": float(distance),
                 }
             )
-        cuts.append({"cutoff": cutoff, "pairs": pairs})
+        first, second, offsets = neighbour_list("ijS", atoms, cutoff)
+        matscipy_pairs = [
+            {
+                "i": int(i),
+                "j": int(j),
+                "image": [int(value) for value in offset],
+            }
+            for i, j, offset in zip(first, second, offsets)
+        ]
+        cuts.append({"cutoff": cutoff, "pairs": pairs, "matscipy": matscipy_pairs})
     return {
         "file": path.relative_to(common.ROOT).as_posix(),
         "cell": [[float(value) for value in row] for row in structure.lattice.matrix],
@@ -72,7 +83,7 @@ def main() -> int:
         generator="scripts/reference/core/neighbors.py",
         command="python scripts/reference/core/neighbors.py",
         inputs=FILES,
-        tool_versions=common.versions("ase", "pymatgen", "numpy"),
+        tool_versions=common.versions("ase", "matscipy", "pymatgen", "numpy"),
         tolerances=TOLERANCES,
         cases=cases,
     )
