@@ -21,6 +21,9 @@ pub(crate) fn detect(
     angle_tolerance: Option<f64>,
     hall_number: Option<u32>,
 ) -> Result<(), CliError> {
+    if std::env::args().any(|argument| argument == "--angle-tol") {
+        xtalforge::core::warn_deprecated("angle_tol", "angle_tolerance");
+    }
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
     let options = SymmetryOptions {
         symprec,
@@ -204,7 +207,7 @@ pub(crate) enum SymmetryAction {
         #[arg(long, value_name = "A", default_value_t = 1e-3)]
         symprec: f64,
         /// Angle tolerance in degrees.
-        #[arg(long, value_name = "DEG")]
+        #[arg(long, visible_alias = "angle-tol", value_name = "DEG")]
         angle_tolerance: Option<f64>,
         /// Preferred Hall number (1 to 530).
         #[arg(long, value_name = "N")]
