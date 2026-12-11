@@ -10,8 +10,8 @@
 
 use xtalforge_core::{
     CoordinationStrategy, Lattice, RdfOptions, Site, Structure, StructureBuilder,
-    bond_angle_distribution, coordination, fingerprint, radial_distribution, shape_measures,
-    voronoi,
+    bond_angle_distribution, coordination, fingerprint, radial_distribution, radical_voronoi,
+    shape_measures, voronoi,
 };
 
 fn bcc() -> Structure {
@@ -30,6 +30,31 @@ fn voronoi_volumes_of_bcc_sum_to_the_cell() {
         assert!((cell.volume - 32.0).abs() < 0.05, "volume {}", cell.volume);
     }
     assert!((report.total_volume - 64.0).abs() < 0.1);
+}
+
+#[test]
+fn radical_voronoi_volumes_sum_to_the_cell() {
+    let report = radical_voronoi(&bcc(), 4.0, &[0.8, 0.4]).unwrap();
+    assert_eq!(report.cells.len(), 2);
+    assert!((report.total_volume - 64.0).abs() < 1e-6);
+    for cell in &report.cells {
+        assert!(!cell.neighbors.is_empty());
+        assert!(cell.neighbors.iter().all(|face| face.area > 0.0));
+    }
+}
+
+#[test]
+fn zero_radii_reproduce_the_ordinary_voronoi() {
+    let ordinary = voronoi(&bcc(), 4.0).unwrap();
+    let radical = radical_voronoi(&bcc(), 4.0, &[0.0, 0.0]).unwrap();
+    assert_eq!(ordinary, radical);
+}
+
+#[test]
+fn radical_voronoi_rejects_invalid_radii() {
+    assert!(radical_voronoi(&bcc(), 4.0, &[1.0]).is_err());
+    assert!(radical_voronoi(&bcc(), 4.0, &[1.0, -0.1]).is_err());
+    assert!(radical_voronoi(&bcc(), 4.0, &[1.0, f64::NAN]).is_err());
 }
 
 #[test]
