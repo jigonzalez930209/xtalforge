@@ -134,6 +134,9 @@ fails when an export has no row or a `done` row has no test.
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
+| Limits | profile/budget table | L0 boundaries | exact level at, below and above soft/hard | `crates/xtalforge-core/tests/validation_limits.rs` |
+| Projects and workspaces | writer bytes | Python 3.14 `zipfile` | byte-identical, `testzip` clean | `crates/xtalforge-io/tests/validation_projects.rs`, `crates/xtalforge-modules/tests/validation_archive.rs`, `crates/xtalforge-python/tests/test_projects_validation.py` |
+| Parameter schemas | presets | jsonschema 4.26.0 | valid draft 2020-12, defaults valid | `crates/xtalforge-python/tests/test_projects_validation.py` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
@@ -170,6 +173,15 @@ the eight-decimal XYZ coordinates make the 1e-9 bound unattainable; that case
 uses the recorded 1e-7 near-linear tolerance. The `neighbors` row is also
 marked done with the ASE `neighbor_list` and matscipy pair-set comparison at
 3, 5 and 8 A on eight materials.
+
+Task 24.2.9 checks every profile and budget exactly at, below and above both
+thresholds; the warn-only profile never refuses. Project and workspace
+archives are written twice and compared byte for byte, then read back and
+written again; Python `zipfile` confirms the member list and `testzip`. The
+parameter schemas were previously "schema-like": `Choice` used the invalid
+type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
+Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
+counts), and `jsonschema` validates every preset and its defaults.
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
