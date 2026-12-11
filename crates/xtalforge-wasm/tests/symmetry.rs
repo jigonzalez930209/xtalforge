@@ -23,6 +23,8 @@ const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
 const TETRAGONAL_CIF: &str =
     include_str!("../../../tests/reference/symmetry/lowering/tetragonal.cif");
+const ALUMINA_CIF: &str = include_str!("../../../tests/materials/al2o3.cif");
+const OC_CIF: &str = include_str!("../../../tests/reference/symmetry/brillouin/oC.cif");
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect("property must exist")
@@ -119,6 +121,13 @@ fn symmetry_analysis_exports() {
     let vertices = property(&zone, "vertices");
     let vertices: js_sys::Array = vertices.unchecked_into();
     assert_eq!(vertices.length(), 24);
+    let zone = brillouin_zone(ALUMINA_CIF).expect("alumina zone");
+    let faces = property(&zone, "faces");
+    let faces: js_sys::Array = faces.unchecked_into();
+    assert_eq!(faces.length(), 14);
+    let vertices = property(&zone, "vertices");
+    let vertices: js_sys::Array = vertices.unchecked_into();
+    assert_eq!(vertices.length(), 24);
     let ladder = tolerance_ladder_info(NACL_CIF).expect("ladder");
     assert_eq!(ladder.length(), 1);
     let first = ladder.get(0);
@@ -179,6 +188,18 @@ fn kpath_export() {
     );
     let points = property(&value, "special_points");
     assert!(property(&points, "L").is_object());
+    let value = kpath_info(ALUMINA_CIF).expect("alumina kpath");
+    assert_eq!(
+        property(&value, "bravais").as_string().as_deref(),
+        Some("hR")
+    );
+    let points = property(&value, "special_points");
+    assert!(property(&points, "B").is_object());
+    let value = kpath_info(OC_CIF).expect("oC kpath");
+    assert_eq!(
+        property(&value, "bravais").as_string().as_deref(),
+        Some("oC")
+    );
 }
 
 #[wasm_bindgen_test]
