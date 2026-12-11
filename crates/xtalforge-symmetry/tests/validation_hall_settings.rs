@@ -1,0 +1,73 @@
+//! Every generated Hall setting detected back (Task 24.1.3).
+
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing
+)]
+
+use std::path::{Path, PathBuf};
+use xtalforge_io::read_cif;
+use xtalforge_symmetry::{SymmetryOptions, detect_symmetry};
+use xtalforge_testkit::{Measurement, ReferenceFile, record};
+
+fn root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .ancestors()
+        .find(|candidate| candidate.join("tests").join("reference").is_dir())
+        .expect("repository root")
+        .to_path_buf()
+}
+
+#[test]
+fn every_committed_hall_setting_is_detected_back() {
+    let repository = root();
+    let reference =
+        ReferenceFile::load(repository.join("tests/reference/materials/hall_settings.json"))
+            .unwrap();
+    reference.verify_inputs(&repository).unwrap();
+    assert_eq!(
+        reference.tool_versions.get("spglib").map(String::as_str),
+        Some("2.8.0")
+    );
+    assert!(reference.cases.len() >= 162);
+    let mut failures = Vec::new();
+    for case in &reference.cases {
+        let file = case["file"].as_str().unwrap();
+        let expected_number = case["number"].as_u64().unwrap() as u32;
+        let expected_hall = case["hall_number"].as_u64().unwrap() as u32;
+        let expected_operations = case["n_operations"].as_u64().unwrap() as usize;
+        let text = std::fs::read_to_string(repository.join(file)).unwrap();
+        let structure = read_cif(&text).unwrap();
+        let dataset = detect_symmetry(
+            &structure,
+            SymmetryOptions {
+                symprec: 1e-5,
+                ..SymmetryOptions::default()
+            },
+        )
+        .unwrap();
+        let passed = dataset.number == expected_number
+            && dataset.hall_number == expected_hall
+            && dataset.operations.len() == expected_operations;
+        let _ = record(Measurement::new(
+            "spacegroup",
+            file,
+            "L2",
+            "spglib 2.8.0",
+            "hall_setting_exact",
+            if passed { 0.0 } else { 1.0 },
+            0.5,
+        ));
+        if !passed {
+            failures.push(format!(
+                "{file}: got {} / Hall {} / {} ops, expected {expected_number} / Hall {expected_hall} / {expected_operations} ops",
+                dataset.number,
+                dataset.hall_number,
+                dataset.operations.len()
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{} settings differ:\n{}", failures.len(), failures.join("\n"));
+}
