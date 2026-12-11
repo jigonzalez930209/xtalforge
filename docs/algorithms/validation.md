@@ -123,6 +123,7 @@ fails when an export has no row or a `done` row has no test.
 | Elements | `tests/reference/core/elements.json` | mendeleev 1.3.0 (CIAAW weights, Cordero, Pyykko, Bondi) | masses 1e-6 u; Pyykko exact to 1e-6 A | `crates/xtalforge-core/tests/validation_elements.rs` |
 | Space groups | `tests/reference/symmetry/hall_operations.json` | spglib 2.8.0 Hall database | operations and symbols exact for 530 settings | `crates/xtalforge-symmetry/tests/validation_spacegroups.rs` |
 | Catalogue variants | `tests/reference/materials/variants.json` | gemmi/spglib 0.7.5/2.8.0 | 1e-7 relative volume, exact atoms and Hall | `crates/xtalforge-symmetry/tests/validation_variants.rs` |
+| Neighbors | `tests/reference/core/neighbors.json` | ASE 3.29.0 at 3 and 5 A | 5e-4 A (quartz special positions), exact image set | `crates/xtalforge-io/tests/validation_neighbors.rs` |
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses

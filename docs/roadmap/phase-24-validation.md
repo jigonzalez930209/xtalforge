@@ -327,6 +327,9 @@ Rules:
   sets exact, distances 1e-9 Å) at three cutoffs including one larger than
   half the shortest cell height; `distance`, `angle`, `torsion` against ASE
   and RDKit with the sign convention of the torsion stated (1e-9).
+  Note: `validation_neighbors.rs` matches ASE 3.29.0 pair sets and distances
+  (5e-4 A, dominated by quartz special-position rounding) at 3 and 5 A on
+  eight materials; `distance`, `angle` and `torsion` are not yet compared.
 - [ ] 24.2.8 Bonds, rings and functional groups
   Description: `bonds` against Open Babel and pymatgen `CovalentBondNN` on
   molecular crystals and the tmQM subset (bond sets exact after matching,
