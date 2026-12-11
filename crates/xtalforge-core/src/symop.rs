@@ -199,15 +199,16 @@ fn add_term(
     rotation: &mut [i32; 3],
     translation: &mut f64,
 ) -> Result<(), Error> {
-    if let Some(index) = term.find(['x', 'y', 'z']) {
-        let axis = match term.get(index..index + 1) {
+    let lowered = term.to_ascii_lowercase();
+    if let Some(index) = lowered.find(['x', 'y', 'z']) {
+        let axis = match lowered.get(index..index + 1) {
             Some("x") => 0,
             Some("y") => 1,
             Some("z") => 2,
             _ => 0,
         };
         let coefficient = term.get(..index).unwrap_or("");
-        let after = term.get(index + 1..).unwrap_or("");
+        let after = lowered.get(index + 1..).unwrap_or("");
         let mut value = if coefficient.is_empty() || coefficient == "+" {
             1.0
         } else if coefficient == "-" {
@@ -217,6 +218,11 @@ fn add_term(
                 Error::InvalidInput(format!("malformed symmetry coefficient: {term:?}"))
             })?
         };
+        if value != 1.0 && value != -1.0 {
+            return Err(Error::InvalidInput(format!(
+                "symmetry coefficient must be +1 or -1: {term:?}"
+            )));
+        }
         if let Some(denominator) = after.strip_prefix('/') {
             let denominator: f64 = denominator.parse().map_err(|_| {
                 Error::InvalidInput(format!("malformed symmetry denominator: {term:?}"))
