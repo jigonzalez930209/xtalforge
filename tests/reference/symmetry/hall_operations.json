@@ -5,7 +5,7 @@
   },
   "command": "python scripts/reference/symmetry/spacegroups.py",
   "inputs": [],
-  "created": "2026-12-11",
+  "created": "2026-12-10",
   "machine": "reference-container",
   "tolerances": {
     "operation_count_exact": 0.5,
