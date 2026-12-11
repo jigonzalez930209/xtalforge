@@ -19,6 +19,9 @@ xtalforge-core = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 
+[dev-dependencies]
+xtalforge-io = { workspace = true }
+
 [lints]
 workspace = true
 
