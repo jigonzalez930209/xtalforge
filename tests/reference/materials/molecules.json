@@ -6,7 +6,7 @@
   },
   "command": "python scripts/reference/materials/molecules.py",
   "inputs": [],
-  "created": "2026-12-11",
+  "created": "2026-12-10",
   "machine": "reference-container",
   "tolerances": {
     "point_group_tolerance_A": 0.3,
