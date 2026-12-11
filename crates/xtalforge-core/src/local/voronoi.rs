@@ -62,6 +62,43 @@ pub struct VoronoiReport {
 /// Returns [`Error::InvalidInput`] for a non-positive cutoff, a structure with
 /// fewer than two atoms, or a neighbor whose Voronoi cell is empty.
 pub fn voronoi(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Error> {
+    tessellate(structure, cutoff, None)
+}
+
+/// Computes the periodic radical (power) Voronoi cell of every atom.
+///
+/// `radii[i]` is the sphere radius of P1 atom `i`; the bisector between two
+/// atoms is the radical plane, where the power distances
+/// `|x - centre|^2 - radius^2` are equal. Radii in the input order of the
+/// expanded P1 cell are accepted, so the caller must pass one non-negative
+/// finite value per P1 atom.
+///
+/// # Errors
+///
+/// Returns the errors of [`voronoi`] and [`Error::InvalidInput`] when the
+/// radius list length differs from the P1 atom count or a radius is negative
+/// or non-finite.
+pub fn radical_voronoi(
+    structure: &Structure,
+    cutoff: f64,
+    radii: &[f64],
+) -> Result<VoronoiReport, Error> {
+    if radii
+        .iter()
+        .any(|radius| !radius.is_finite() || *radius < 0.0)
+    {
+        return Err(Error::InvalidInput(
+            "Voronoi radii must be finite and non-negative".to_owned(),
+        ));
+    }
+    tessellate(structure, cutoff, Some(radii))
+}
+
+fn tessellate(
+    structure: &Structure,
+    cutoff: f64,
+    radii: Option<&[f64]>,
+) -> Result<VoronoiReport, Error> {
     if !cutoff.is_finite() || cutoff <= 0.0 {
         return Err(Error::InvalidInput(format!(
             "Voronoi cutoff must be positive and finite, got {cutoff}"
@@ -72,6 +109,15 @@ pub fn voronoi(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Erro
         return Err(Error::InvalidInput(
             "Voronoi tessellation needs at least two atoms".to_owned(),
         ));
+    }
+    if let Some(radii) = radii
+        && radii.len() != p1.atoms.len()
+    {
+        return Err(Error::InvalidInput(format!(
+            "Voronoi needs one radius per P1 atom, got {} for {} atoms",
+            radii.len(),
+            p1.atoms.len()
+        )));
     }
     let matrix = p1.lattice.matrix();
     let cart: Vec<[f64; 3]> = p1
@@ -134,17 +180,19 @@ pub fn voronoi(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Erro
                 shifted[1] - centre[1],
                 shifted[2] - centre[2],
             ];
-            let plane = HalfSpace::new(normal, 0.5 * distance * distance)?;
+            let offset = 0.5 * distance * distance
+                + radii.map_or(0.0, |values| {
+                    0.5 * (values[index] * values[index] - values[other] * values[other])
+                });
+            let plane = HalfSpace::new(normal, offset)?;
             planes.push(plane);
             vectors.push((
-                HalfSpace::new(
-                    [
-                        normal[0] / distance,
-                        normal[1] / distance,
-                        normal[2] / distance,
-                    ],
-                    0.5 * distance,
-                )?,
+                [
+                    normal[0] / distance,
+                    normal[1] / distance,
+                    normal[2] / distance,
+                ],
+                offset / distance,
                 other,
                 image,
                 distance,
@@ -158,22 +206,40 @@ pub fn voronoi(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Erro
             let Some(normal) = polyhedron.face_normal(face) else {
                 continue;
             };
-            let mut best: Option<(f64, usize)> = None;
-            for (position, (plane, _, _, _)) in vectors.iter().enumerate() {
-                let cosine = normal[0] * plane.normal[0]
-                    + normal[1] * plane.normal[1]
-                    + normal[2] * plane.normal[2];
-                if cosine > best.map_or(0.999, |(value, _)| value) {
-                    best = Some((cosine, position));
-                }
-            }
-            let Some((cosine, position)) = best else {
+            let Some(&first) = polyhedron
+                .faces
+                .get(face)
+                .and_then(|indices| indices.first())
+            else {
                 continue;
             };
-            if cosine < 0.9 {
+            let Some(&vertex) = polyhedron.vertices.get(first) else {
+                continue;
+            };
+            let plane_offset =
+                normal[0] * vertex[0] + normal[1] * vertex[1] + normal[2] * vertex[2];
+            let mut best: Option<(f64, f64, usize)> = None;
+            for (position, (unit, offset, _, _, _)) in vectors.iter().enumerate() {
+                let cosine = normal[0] * unit[0] + normal[1] * unit[1] + normal[2] * unit[2];
+                if cosine < 0.5 {
+                    continue;
+                }
+                let error = (plane_offset - offset).abs();
+                let better = best.is_none_or(|(best_error, best_cosine, _)| {
+                    error < best_error - 1e-12
+                        || ((error - best_error).abs() <= 1e-12 && cosine > best_cosine)
+                });
+                if better {
+                    best = Some((error, cosine, position));
+                }
+            }
+            let Some((offset_error, _, position)) = best else {
+                continue;
+            };
+            if offset_error > 1e-6 {
                 continue;
             }
-            let Some((_, other, image, distance)) = vectors.get(position) else {
+            let Some((_, _, other, image, distance)) = vectors.get(position) else {
                 continue;
             };
             faces.push(VoronoiNeighbor {

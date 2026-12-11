@@ -66,7 +66,7 @@ pub use local::{
     AngleDistribution, CoordinationNeighbor, CoordinationShell, CoordinationStrategy,
     RadialDistribution, RdfOptions, ShapeMeasure, StructureFingerprint, VoronoiCell,
     VoronoiNeighbor, VoronoiReport, bond_angle_distribution, coordination, fingerprint,
-    radial_distribution, shape_measures, voronoi,
+    radial_distribution, radical_voronoi, shape_measures, voronoi,
 };
 pub use measure::{angle, centroid, distance, interplanar_angle, torsion};
 pub use neighbors::{Neighbor, neighbors, neighbors_of};
