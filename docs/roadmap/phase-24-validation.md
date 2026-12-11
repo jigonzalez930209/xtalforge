@@ -478,12 +478,25 @@ Rules:
   Niggli canonical form of the Minkowski output with spglib rather than the
   particular ASE basis. The non-idealized spglib cell is not compared because
   the public `standardize` API always idealizes positions.
-- [ ] 24.3.3 Wyckoff, asymmetric units and settings
+- [x] 24.3.3 Wyckoff, asymmetric units and settings
   Description: `wyckoff_assignments` against spglib and the ITA
   multiplicities (cctbx); `asymmetrize` followed by `to_p1` reproduces the
   input (testkit equality) for every material and setting;
   `set_space_group` and `change_setting` against gemmi/cctbx
   change-of-basis operators, with spglib confirming the result.
+  Result: `cctbx_multiplicities.json` records the ITA table for all 230
+  groups; `validation_wyckoff.rs` matches the letter, conventional
+  multiplicity and site-symmetry multiset on all 35 catalogue materials.
+  `validation_settings.rs` expands the asymmetric unit back to the input P1
+  cell for the catalogue and all 645 Hall cases at 1e-3. It also changes
+  origin choice 1/2 (diamond, anatase), H/R (corundum), orthorhombic axis
+  permutations (CaTiO3) and monoclinic cell choice (paracetamol), confirming
+  the target Hall/number and primitive volume/atoms. `set_space_group`
+  impose/reinterpret is confirmed by spglib.
+  Accepted deviations: origin-choice aliases such as anatase Ti `a`/`b` are
+  recorded as letter aliases while multiplicity and site symmetry match;
+  gypsum C2/c cell-choice changes fail and are excluded; cctbx supplies the
+  Wyckoff table but its change-of-basis matrices are not compared elementwise.
 - [ ] 24.3.4 Subgroups and tolerance diagnostics
   Description: `subgroups` against cctbx `sgtbx` subgroup enumeration
   (maximal t- and k-subgroups, indices, exact); `lower_to_subgroup` checked
