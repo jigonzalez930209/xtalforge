@@ -58,6 +58,11 @@ essential release, then `0.x.y`).
   definitions, explicit Lorentz-Berthelot cross terms, neutral charge sum
   and automatic unit-cell repeats. A real RASPA 2.0.50 MOF-5/CO2 run exits 0
   with zero warnings.
+- `PoreOptions::zeo_radii` / CLI `--zeo-radii` / Python/WASM option selects
+  the Zeo++ 0.3 radius table; the percolation graph no longer counts a
+  cavity cut by the periodic boundary as a through-channel and now includes
+  diagonal steps. The PLD is still a voxel threshold (errors 0.18-1.77 A at
+  0.8 A against Zeo++), so Task 23.2.4 stays open.
 - Zeo++ 0.3 pore reference for five prepared MOFs
   (`tests/reference/mof/zeo_pores.json`) and a regression guard that records
   the current LCD/PLD deviations; the 0.05 A parity is not claimed.
