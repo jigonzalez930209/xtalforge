@@ -100,6 +100,7 @@ pub fn mof_features(
                 spacing: options.pore_spacing,
                 probe_radius: options.probe_radius,
                 channel_probe: options.probe_radius,
+                zeo_radii: false,
             },
         )?;
         pore_geometry_vector(&report.descriptors)

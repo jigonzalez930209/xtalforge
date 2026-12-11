@@ -118,6 +118,7 @@ pub(crate) fn mof_pores(
                 spacing,
                 probe_radius: probe,
                 channel_probe: probe,
+                zeo_radii: false,
             },
         )
         .map_err(crate::map_error)?,

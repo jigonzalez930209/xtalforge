@@ -208,6 +208,7 @@ pub(crate) fn pores(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(
             spacing,
             probe_radius: probe,
             channel_probe: probe,
+            zeo_radii: false,
         },
     )
     .map_err(CliError::core)?;
