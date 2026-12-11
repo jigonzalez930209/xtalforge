@@ -58,7 +58,10 @@ pub(crate) fn refined_lcd(
             for axis in 0..3 {
                 for sign in [-1.0, 1.0] {
                     let mut candidate = point;
-                    candidate[axis] += sign * size;
+                    let Some(slot) = candidate.get_mut(axis) else {
+                        continue;
+                    };
+                    *slot += sign * size;
                     let value = exact_clearance(&p1.lattice, &atoms, candidate);
                     if value > clearance + 1e-9 {
                         point = candidate;
