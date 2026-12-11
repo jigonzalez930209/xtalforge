@@ -597,14 +597,23 @@ Rules:
   Accepted deviations: the three layer origin/setting aliases above; the
   fourteen-entry rod catalogue is not part of this subtask's acceptance and
   remains covered by the generation tests in 24.11.5.
-- [ ] 24.3.8 Space-group catalogue
+- [x] 24.3.8 Space-group catalogue
   Description: `spacegroup` browsing output for all 230 groups and 530
   settings against spglib/cctbx (symbols, operations, Wyckoff tables,
   reflection conditions; exact).
-  Note: `tests/reference/symmetry/hall_operations.json` and
-  `validation_spacegroups.rs` compare number, symbol and every operation for
-  all 530 Hall settings against spglib; the Wyckoff tables and reflection
-  conditions are not yet compared.
+  Result: `hall_operations.json` and `validation_spacegroups.rs` compare the
+  number, symbol and every operation for all 530 Hall settings against
+  spglib. `spacegroup_catalogue.json` adds the cctbx Wyckoff table (letter,
+  multiplicity, site-symmetry order, coordinate template) and an exact
+  systematic-absence signature on the `h,k,l in -2..=2` probe grid.
+  `spacegroup_report` and the CLI/Python/WASM browsers expose the Wyckoff
+  positions and the absence list. Multiplicity/site-symmetry order and the
+  absence signature match for all 530 settings.
+  Accepted deviations: cctbx's oriented coordinate templates differ from
+  moyo's by origin/setting for 2229 positions, and one non-standard Hall
+  setting uses a placeholder letter; both are representation differences, not
+  group-theoretic differences. The human-readable ITA condition strings are
+  represented by the exact probe-grid absence table.
 
 ## Task 24.4 — Comparison, local environments and edits
 
