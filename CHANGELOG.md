@@ -30,6 +30,13 @@ essential release, then `0.x.y`).
 - The missing parity rows for `ff_energy`, `ff_optimize`, `ff_charges`,
   `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
   `script`, `trajectory` and `spacegroup`.
+- Structure matching, equality classes, periodic RMSD and Kabsch alignment
+  against pymatgen `StructureMatcher`, scipy and RDKit on 96 pairs with the
+  catalogue variants, polymorphs, alloy decorations and near-duplicates
+  (Task 24.4.1), exposed through the CLI, Python and WASM tests. The matcher
+  now standardizes with `symprec = stol` and refines the origin translation;
+  the pymatgen volume-normalized RMS is compared at 1e-4 A and the Kabsch
+  coordinates at 1e-10.
 
 ### Breaking
 
