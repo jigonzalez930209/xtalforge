@@ -57,7 +57,10 @@ pub use dispatch::{read_structure, write_structure};
 pub use gencodec::{read_gen, write_gen};
 pub use grid::Grid3;
 pub use lammps::{read_lammps, write_lammps};
-pub use mcif::{MAGNETIC_OPERATIONS_KEY, MagneticSymOp, read_mcif, read_mcif_block, write_mcif};
+pub use mcif::{
+    MAGNETIC_OPERATIONS_KEY, MagneticSymOp, expand_magnetic_asymmetric_unit, read_mcif,
+    read_mcif_block, read_mcif_expanded, write_mcif,
+};
 pub use mmcif::{read_mmcif, read_mmcif_block};
 pub use mol2::{read_mol2, write_mol2};
 pub use optimade::write_optimade;
