@@ -1,0 +1,162 @@
+{
+  "generator": "scripts/reference/core/groups.py",
+  "tool_versions": {
+    "rdkit": "2026.9.3"
+  },
+  "command": "python scripts/reference/core/groups.py",
+  "inputs": [
+    {
+      "path": "tests/materials/molecules/ammonia.xyz",
+      "sha256": "3def71b86533e28f431a2e9635516a9a9624b57c5fb8d2308e53ebb0fc6f23e1"
+    },
+    {
+      "path": "tests/materials/molecules/bdc.xyz",
+      "sha256": "868efb3f4bb9203860a594b33405f0722044d2fa36d929c27699a526061c74e6"
+    },
+    {
+      "path": "tests/materials/molecules/benzene.xyz",
+      "sha256": "e0a262484e8f39d5ad6f0663f7b1910d991051383c43f6f010f2bf0ea5cc6fbd"
+    },
+    {
+      "path": "tests/materials/molecules/btc.xyz",
+      "sha256": "01a0ade8e3fea2493442b9f35923c95a789fe31bd48314185aefc6f9cb3a249c"
+    },
+    {
+      "path": "tests/materials/molecules/chfclbr.xyz",
+      "sha256": "c52dcf44d4c2b9a127b7d1c336367356c6fe1b408de37e5e92c72c26c8dbcae8"
+    },
+    {
+      "path": "tests/materials/molecules/ethane.xyz",
+      "sha256": "786e42c74aa03076dcff19f03c7b303d8d6303ead236f410ef4bdd6116567eb9"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "group_atom_set_differences": 0.5
+  },
+  "cases": [
+    {
+      "name": "ammonia",
+      "file": "tests/materials/molecules/ammonia.xyz",
+      "groups": [
+        {
+          "kind": "amine",
+          "atoms": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bdc",
+      "file": "tests/materials/molecules/bdc.xyz",
+      "groups": [
+        {
+          "kind": "carboxylate",
+          "atoms": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "carboxylate",
+          "atoms": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "kind": "hydroxyl",
+          "atoms": [
+            2,
+            12
+          ]
+        },
+        {
+          "kind": "hydroxyl",
+          "atoms": [
+            9,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "name": "btc",
+      "file": "tests/materials/molecules/btc.xyz",
+      "groups": [
+        {
+          "kind": "carboxylate",
+          "atoms": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "carboxylate",
+          "atoms": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "carboxylate",
+          "atoms": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "kind": "hydroxyl",
+          "atoms": [
+            2,
+            15
+          ]
+        },
+        {
+          "kind": "hydroxyl",
+          "atoms": [
+            8,
+            17
+          ]
+        },
+        {
+          "kind": "hydroxyl",
+          "atoms": [
+            13,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chfclbr",
+      "file": "tests/materials/molecules/chfclbr.xyz",
+      "groups": [
+        {
+          "kind": "fluoride",
+          "atoms": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ethane",
+      "file": "tests/materials/molecules/ethane.xyz",
+      "groups": []
+    },
+    {
+      "name": "benzene",
+      "file": "tests/materials/molecules/benzene.xyz",
+      "groups": []
+    }
+  ]
+}
