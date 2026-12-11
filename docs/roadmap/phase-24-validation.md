@@ -319,6 +319,10 @@ Rules:
   output validated by gemmi against the core dictionary; CUBE grids against
   ASE (values bitwise after parsing). `interop_formats`, `write`, `convert`
   and `trajectory` are covered here.
+  Note: `validation_roundtrip.rs` covers CIF/POSCAR (lattice and positions,
+  1e-9/1e-5) and XYZ (Cartesian positions, 1e-5) on six corpus materials.
+  The cross-tool round trips with ASE/gemmi/pymatgen/Open Babel/RDKit and
+  the remaining formats are still open.
 - [ ] 24.2.5 Supercells and cell choice
   Description: `supercell` (diagonal and non-diagonal integer matrices,
   negative determinants rejected) against ASE `make_supercell` and pymatgen

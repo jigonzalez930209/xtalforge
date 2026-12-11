@@ -126,6 +126,7 @@ fails when an export has no row or a `done` row has no test.
 | Neighbors | `tests/reference/core/neighbors.json` | ASE 3.29.0 at 3 and 5 A | 5e-4 A (quartz special positions), exact image set | `crates/xtalforge-io/tests/validation_neighbors.rs` |
 | UFF forces | finite differences of the native energy | L0 on methane, water, diamond, NaCl | 2e-4 eV/A | `crates/xtalforge-ff/tests/validation_uff_gradient.rs` |
 | Ewald energy | analytic Madelung constants | L1 NaCl, CsCl, zinc blende | 1e-4 relative | `crates/xtalforge-ff/tests/validation_ewald.rs` |
+| CIF/POSCAR/XYZ round trip | `crates/xtalforge-io/tests/validation_roundtrip.rs` | xtalforge L0 | 1e-5 A positions | `crates/xtalforge-io/tests/validation_roundtrip.rs` |
 | CIF read/P1 | `tests/reference/core/read_p1.json` | gemmi 0.7.5, pymatgen 2026.10.24 | 1e-4 A, density 1e-3 relative | `crates/xtalforge-io/tests/validation_read_p1.rs` |
 | Primitive cell | `tests/materials/variants/*/primitive.cif` | spglib 2.8.0 `standardize_cell` | volume 1e-6, atom count exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
