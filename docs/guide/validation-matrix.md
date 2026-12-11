@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 118
-- Pending (`todo`): 789
+- Validated (`done`): 126
+- Pending (`todo`): 781
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -108,7 +108,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate functionalize` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate identify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate layer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate layer-groups` | cli | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `cli:generate layer-groups` | cli | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `cli:generate mof-dataset` | cli | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `cli:generate molecule` | cli | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate prototype` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -270,7 +270,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:deform` | parity | 24.4.6 | L0 | x = F x analytic | 1e-12 angstrom | ci | done |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `parity:detect_layer_symmetry` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 fraction | ci | done |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
@@ -315,7 +315,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:lattice_info` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:lattice_matches` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:lattice_minimum_image` | parity | 24.2.2 | L0, L1, L2 | brute force over 7^3 images; gemmi 0.7.5 and ASE 3.29.0 cells | 1e-12 angstrom | ci | done |
-| `parity:layer_groups` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:layer_groups` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `parity:limits_bounds` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:limits_check` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
@@ -363,7 +363,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_solvent_remove` | parity | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_stack_layers` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_widom` | parity | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `parity:molecular_point_group` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0.0005 angstrom | ci | done |
 | `parity:net_contraction` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -503,7 +503,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:deform` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `python:deprecation_warning` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `python:detect_layer_symmetry` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:detect_layer_symmetry` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
@@ -556,7 +556,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:lattice_info` | python | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:lattice_matches` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:lattice_minimum_image` | python | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `python:layer_groups` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:layer_groups` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `python:limits_bounds` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `python:limits_check` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `python:lower_to_subgroup` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
@@ -604,7 +604,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_stack_layers` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_topologies` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `python:molecular_point_group` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:neighbors` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -788,7 +788,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:lattice_matches` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:lattice_minimum_image` | wasm | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:layer_group_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:layer_groups_info` | wasm | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `wasm:layer_groups_info` | wasm | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `wasm:limits_bounds` | wasm | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `wasm:limits_check` | wasm | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `wasm:lower_to_subgroup_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
