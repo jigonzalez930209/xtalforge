@@ -39,7 +39,8 @@ fn baseline(file: &str) -> (f64, f64) {
 #[test]
 fn the_voxel_pld_deviation_does_not_grow() {
     let repository = root();
-    let reference = ReferenceFile::load(repository.join("tests/reference/mof/zeo_pores.json")).unwrap();
+    let reference =
+        ReferenceFile::load(repository.join("tests/reference/mof/zeo_pores.json")).unwrap();
     reference.verify_inputs(&repository).unwrap();
     assert_eq!(reference.cases.len(), 5);
     for case in &reference.cases {
