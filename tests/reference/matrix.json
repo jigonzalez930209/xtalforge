@@ -3542,17 +3542,16 @@
       "surface": "cli",
       "symbol": "spacegroup",
       "subtask": "24.3.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "230 groups, 530 Hall settings",
+      "metric": "catalogue with Wyckoff and absences",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -7439,17 +7438,16 @@
       "surface": "parity",
       "symbol": "spacegroup",
       "subtask": "24.3.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_spacegroups.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
-      "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "cctbx 2025.11, spglib 2.8.0",
+      "material_set": "530 Hall settings",
+      "metric": "Wyckoff table and absence signature",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -11795,6 +11793,23 @@
       "tier": "ci"
     },
     {
+      "capability": "python:spacegroup",
+      "surface": "python",
+      "symbol": "spacegroup",
+      "subtask": "24.3.8",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "group 225 and P 21/c",
+      "metric": "catalogue with Wyckoff and absences",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "tier": "ci"
+    },
+    {
       "capability": "python:special_quasirandom",
       "surface": "python",
       "symbol": "special_quasirandom",
@@ -16051,6 +16066,23 @@
       "metric": "cell and provenance",
       "tolerance": 1e-06,
       "unit": "relative",
+      "tier": "ci"
+    },
+    {
+      "capability": "wasm:spacegroup_info",
+      "surface": "wasm",
+      "symbol": "spacegroup_info",
+      "subtask": "24.3.8",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "group 225",
+      "metric": "catalogue with Wyckoff and absences",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {

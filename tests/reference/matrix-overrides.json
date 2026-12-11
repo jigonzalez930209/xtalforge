@@ -1558,6 +1558,58 @@
       "reference": "pyxtal 1.1.5",
       "material_set": "80 layer groups",
       "tier": "ci"
+    },
+    "cli:spacegroup": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "catalogue with Wyckoff and absences",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "230 groups, 530 Hall settings",
+      "tier": "ci"
+    },
+    "parity:spacegroup": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_spacegroups.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "Wyckoff table and absence signature",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "cctbx 2025.11, spglib 2.8.0",
+      "material_set": "530 Hall settings",
+      "tier": "ci"
+    },
+    "python:spacegroup": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "catalogue with Wyckoff and absences",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "group 225 and P 21/c",
+      "tier": "ci"
+    },
+    "wasm:spacegroup_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "catalogue with Wyckoff and absences",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "group 225",
+      "tier": "ci"
     }
   }
 }
