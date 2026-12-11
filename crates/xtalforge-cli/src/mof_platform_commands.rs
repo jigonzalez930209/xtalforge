@@ -201,14 +201,20 @@ pub(crate) fn descriptors(cli: &Cli, path: &str) -> Result<(), CliError> {
     }
 }
 
-pub(crate) fn pores(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(), CliError> {
+pub(crate) fn pores(
+    cli: &Cli,
+    path: &str,
+    spacing: f64,
+    probe: f64,
+    zeo_radii: bool,
+) -> Result<(), CliError> {
     let report = xtalforge::mof::pore_descriptors(
         &load(path)?,
         &xtalforge::mof::PoreOptions {
             spacing,
             probe_radius: probe,
             channel_probe: probe,
-            zeo_radii: false,
+            zeo_radii,
         },
     )
     .map_err(CliError::core)?;

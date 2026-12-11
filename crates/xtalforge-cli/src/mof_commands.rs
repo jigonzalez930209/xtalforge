@@ -268,6 +268,9 @@ pub(crate) enum MofAction {
         /// Probe radius in Angstrom.
         #[arg(long, default_value_t = 1.2)]
         probe: f64,
+        /// Use the Zeo++ 0.3 radius table instead of the element vdW radii.
+        #[arg(long)]
+        zeo_radii: bool,
     },
     /// Host-guest force fields, Widom, GCMC, grids and RASPA export.
     Adsorption {
@@ -420,7 +423,8 @@ pub(crate) fn run(cli: &Cli, action: &MofAction) -> Result<(), CliError> {
             path,
             spacing,
             probe,
-        } => crate::mof_platform_commands::pores(cli, path, *spacing, *probe),
+            zeo_radii,
+        } => crate::mof_platform_commands::pores(cli, path, *spacing, *probe, *zeo_radii),
         MofAction::Adsorption { action } => crate::mof_adsorption_commands::run(cli, action),
         MofAction::Modify { action } => crate::mof_platform_commands::modify(cli, action),
         MofAction::Database { action } => crate::mof_platform_commands::database(cli, action),
