@@ -73,6 +73,7 @@ pub mod refine;
 pub mod rietveld;
 pub mod rietx;
 pub mod scattering;
+pub mod spacegroup_report;
 pub mod sqs;
 pub mod sqs_multicomponent;
 pub mod surfaces;
@@ -197,6 +198,9 @@ pub use rietx::{
     RietxBridge, check_acceptance, rietx_inventory,
 };
 pub use scattering::{electron_scattering_factor, neutron_scattering_length, xray_form_factor};
+pub use spacegroup_report::{
+    ReflectionConditions, SpaceGroupReport, WyckoffReport, spacegroup_report,
+};
 pub use sqs::{SqsOptions, SqsResult, SqsShell, special_quasirandom};
 pub use sqs_multicomponent::{
     MulticomponentSqsOptions, MulticomponentSqsResult, SqsCorrelation, multicomponent_sqs,
