@@ -64,7 +64,7 @@ compares this table with the symbols each surface actually exports.
 | `render` | 8 | done | done | todo | todo | SVG/PNG renderer (Task 8.2); CLI `render`, Python and WASM pending in Task 24.14.1 |
 | `script` | 3 | done | done | todo | todo | JSON command lists (Task 3.9); CLI `script`, Python and WASM pending in Task 24.14.1 |
 | `trajectory` | 3 | done | done | todo | todo | Multi-frame trajectories (Task 3.6); CLI `trajectory`, binding pending in Task 24.14.1 |
-| `spacegroup` | 2 | done | done | todo | todo | Space-group catalogue browser (Task 2.12); CLI `spacegroup`, binding pending in Task 24.14.1 |
+| `spacegroup` | 2 | done | done | done | done | Space-group catalogue browser with Wyckoff tables and reflection absences (Task 2.12/24.3.8); CLI `spacegroup`, Python `spacegroup`, WASM `spacegroup_info` |
 | `add_hydrogens` | 4 | done | done | done | done | Hydrogen placement (Task 4.6) |
 | `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions |
 | `net_invariants` | 5 | done | done | done | done | Quotient graphs and the full RCSR fingerprint identification (Task 5.6/5.7); Rust `quotient_graph` and `RcsrIndex` |
