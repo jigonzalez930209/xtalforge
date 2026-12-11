@@ -5,9 +5,9 @@ exports (CLI `--help`, Python stubs, WASM exports and
 `docs/api/parity.md`). Do not edit by hand; `scripts/check-validation-matrix.sh`
 fails when this page, the JSON matrix and the exports disagree.
 
-- Capabilities: 907
-- Validated (`done`): 126
-- Pending (`todo`): 781
+- Capabilities: 909
+- Validated (`done`): 130
+- Pending (`todo`): 779
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -206,7 +206,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:skill path` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:skill show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:slab` | cli | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
-| `cli:spacegroup` | cli | 24.3.8 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `cli:spacegroup` | cli | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `cli:spacegroup list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:spacegroup search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -419,7 +419,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 1e-06 angstrom | ci | done |
 | `parity:slab_terminations` | parity | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:spacegroup` | parity | 24.3.8 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:spacegroup` | parity | 24.3.8 | L2 | cctbx 2025.11, spglib 2.8.0 | 0.5 difference | ci | done |
 | `parity:special_quasirandom` | parity | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:stack_slabs` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:standardize` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 1e-06 relative | ci | done |
@@ -658,6 +658,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:spacegroup` | python | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:special_quasirandom` | python | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:stack_slabs` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:standardize` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
@@ -891,6 +892,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `wasm:soap_descriptor_info` | wasm | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:spacegroup_info` | wasm | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:special_quasirandom` | wasm | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:stack_slabs` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:standardize_info` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
