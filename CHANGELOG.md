@@ -81,6 +81,11 @@ essential release, then `0.x.y`).
   on strained CsCl cells, and spglib-matched tolerance ladders and
   diagnostics (Task 24.3.4), with the arbitrary-embedding lowering limitation
   recorded.
+- Brillouin-zone volumes and counts for all 14 Bravais variants against SciPy
+  and band paths against pymatgen/seekpath (Task 24.3.6). The hR points are
+  now computed from the rhombohedral angle, digit-suffixed path labels are
+  parsed correctly, and `oS` maps to `oC`; the aP/mC/mP/tI fixed-table
+  deviation is documented.
 - `change_setting` now uses a 1e-3 A internal tolerance so origin and
   cell-choice changes on standardized cells identify the target group.
 
