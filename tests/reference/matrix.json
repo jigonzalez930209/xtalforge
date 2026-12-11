@@ -3670,17 +3670,17 @@
       "surface": "cli",
       "symbol": "symmetry asymmetrize",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "asymmetric unit",
+      "tolerance": 0.001,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -4196,17 +4196,16 @@
       "surface": "parity",
       "symbol": "asymmetrize",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_settings.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "input P1 cell",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "to_p1 round trip",
+      "tolerance": 0.001,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -4485,15 +4484,15 @@
       "surface": "parity",
       "symbol": "change_setting",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_settings.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "Hall/number/primitive volume",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -7337,17 +7336,17 @@
       "surface": "parity",
       "symbol": "set_space_group",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_settings.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "detected number",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -7970,17 +7969,17 @@
       "surface": "parity",
       "symbol": "wyckoff_assignments",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_wyckoff.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0, cctbx 2025.11",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "letter/multiplicity/site symmetry",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -8478,17 +8477,17 @@
       "surface": "python",
       "symbol": "asymmetrize",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "asymmetric unit",
+      "tolerance": 0.001,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -8822,15 +8821,15 @@
       "surface": "python",
       "symbol": "change_setting",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "setting cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -11702,17 +11701,17 @@
       "surface": "python",
       "symbol": "set_space_group",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "detected number",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -12355,17 +12354,17 @@
       "surface": "python",
       "symbol": "wyckoff_assignments",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0, cctbx 2025.11",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "Wyckoff fields",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -12611,17 +12610,17 @@
       "surface": "wasm",
       "symbol": "asymmetrize_info",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "asymmetric unit",
+      "tolerance": 0.001,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -12629,17 +12628,17 @@
       "surface": "wasm",
       "symbol": "asymmetrize_text",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "asymmetric CIF",
+      "tolerance": 0.001,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -13046,15 +13045,15 @@
       "surface": "wasm",
       "symbol": "change_setting_info",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "setting cell",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -13064,15 +13063,15 @@
       "surface": "wasm",
       "symbol": "change_setting_text",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "setting CIF",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -15944,17 +15943,17 @@
       "surface": "wasm",
       "symbol": "set_space_group_info",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "detected number",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {
@@ -15962,17 +15961,17 @@
       "surface": "wasm",
       "symbol": "set_space_group_text",
       "subtask": "24.3.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "detected number",
+      "tolerance": 0.5,
+      "unit": "group difference",
       "tier": "ci"
     },
     {

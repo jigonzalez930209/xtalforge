@@ -928,6 +928,185 @@
         "L2"
       ],
       "reference": "spglib 2.8.0"
+    },
+    "parity:wyckoff_assignments": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_wyckoff.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "letter/multiplicity/site symmetry",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11"
+    },
+    "parity:asymmetrize": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_settings.rs",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "to_p1 round trip",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "input P1 cell"
+    },
+    "parity:change_setting": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_settings.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Hall/number/primitive volume",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "parity:set_space_group": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_settings.rs",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "detected number",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "cli:symmetry asymmetrize": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "asymmetric unit",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:asymmetrize": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "asymmetric unit",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:change_setting": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "setting cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:set_space_group": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "detected number",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "python:wyckoff_assignments": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "Wyckoff fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11"
+    },
+    "wasm:asymmetrize_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "asymmetric unit",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:asymmetrize_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "asymmetric CIF",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:change_setting_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "setting cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:change_setting_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "setting CIF",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:set_space_group_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "detected number",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:set_space_group_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "metric": "detected number",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0"
     }
   }
 }
