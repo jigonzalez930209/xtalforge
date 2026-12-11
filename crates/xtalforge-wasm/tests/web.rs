@@ -198,7 +198,7 @@ fn limits_surface() {
         property(&warn, "level").as_string().as_deref(),
         Some("warn")
     );
-    let refuse = limits_check("standard", "supercell", 300_000.0).expect("refuse");
+    let refuse = limits_check("standard", "supercell", 200_001.0).expect("refuse");
     assert_eq!(
         property(&refuse, "level").as_string().as_deref(),
         Some("refuse")
