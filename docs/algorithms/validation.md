@@ -131,6 +131,7 @@ fails when an export has no row or a `done` row has no test.
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
+| Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
