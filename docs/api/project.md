@@ -35,7 +35,9 @@ a `Uint8Array` (`project_pack` / `project_info`); the CLI has
 data, created }`. The browser has no disk, so `archive_records` serializes the
 records into a ZIP and `read_archived_records` reads it back; Python and the
 CLI use the on-disk workspace, WASM uses the in-memory archive
-(`workspace_archive` / `workspace_read_archive`).
+(`workspace_archive` / `workspace_read_archive`). Records are written in
+run-id order, and both the project and workspace archives are byte-identical
+when the same parts or records are written twice.
 
 ## Typed parameters
 
