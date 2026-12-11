@@ -104,11 +104,12 @@ pub(crate) fn mof_descriptors(text: &str, format_hint: Option<&str>) -> PyResult
 
 /// Grid screening pore descriptors: PLD is a voxel threshold, not Zeo++'s value.
 #[pyfunction]
-#[pyo3(signature = (text, spacing = 0.8, probe = 1.2, format_hint = None))]
+#[pyo3(signature = (text, spacing = 0.8, probe = 1.2, zeo_radii = false, format_hint = None))]
 pub(crate) fn mof_pores(
     text: &str,
     spacing: f64,
     probe: f64,
+    zeo_radii: bool,
     format_hint: Option<&str>,
 ) -> PyResult<Py<PyAny>> {
     json_value(
@@ -118,7 +119,7 @@ pub(crate) fn mof_pores(
                 spacing,
                 probe_radius: probe,
                 channel_probe: probe,
-                zeo_radii: false,
+                zeo_radii,
             },
         )
         .map_err(crate::map_error)?,
