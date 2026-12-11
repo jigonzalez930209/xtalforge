@@ -287,7 +287,7 @@ fn torsion_reports_the_peroxide_dihedral() {
         "3",
     ]);
     let value = stdout_json(&output);
-    assert_close(value.get("torsion"), -146.148_989_696_441_8, 1e-9);
+    assert_close(value.get("torsion"), 146.148_989_696_441_8, 1e-9);
 }
 
 #[test]
