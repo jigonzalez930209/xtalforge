@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 13
-- Pending (`todo`): 894
+- Validated (`done`): 14
+- Pending (`todo`): 893
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -372,7 +372,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:node_entry` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 1e-09 absolute | ci | done |
 | `parity:orderings` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:oxidation_states` | parity | 24.4.3 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:param_schema` | parity | 24.2.9 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
