@@ -321,6 +321,17 @@ fn symmetry_analysis_commands() {
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
     assert!(value["max_displacement"].as_f64().expect("max") < 1e-6);
     assert_eq!(value["atoms"].as_array().expect("atoms").len(), 8);
+
+    let magnetic = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/external/magndata/0.1000.mcif")
+        .to_string_lossy()
+        .to_string();
+    let output = run(&["--json", "symmetry", "magnetic", &magnetic]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["bns_number"], "4.9");
+    assert_eq!(value["uni_number"], 16);
+    assert_eq!(value["operations"].as_array().expect("operations").len(), 4);
 }
 
 #[test]
