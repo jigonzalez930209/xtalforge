@@ -1610,6 +1610,188 @@
       "reference": "spglib 2.8.0, cctbx 2025.11",
       "material_set": "group 225",
       "tier": "ci"
+    },
+    "parity:match_structures": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_matcher.rs",
+      "tolerance": 0.0001,
+      "unit": "angstrom",
+      "metric": "confusion matrix differences and max RMS error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "parity:group_structures": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_matcher.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "equality classes",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "parity:periodic_rmsd": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_matcher.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "max RMS error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "parity:kabsch_alignment": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_matcher.rs",
+      "tolerance": 1e-10,
+      "unit": "angstrom",
+      "metric": "max coordinate error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "cli:compare": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "confusion matrix",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "python:match_structures": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_matcher.py",
+      "tolerance": 0.0001,
+      "unit": "angstrom",
+      "metric": "confusion matrix differences and max RMS error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "python:group_structures": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_matcher.py",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "equality classes",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "python:periodic_rmsd": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_matcher.py",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "max RMS error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "python:kabsch_alignment": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_matcher.py",
+      "tolerance": 1e-10,
+      "unit": "angstrom",
+      "metric": "max coordinate error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "wasm:match_structures": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_matcher.rs",
+      "tolerance": 0.0001,
+      "unit": "angstrom",
+      "metric": "confusion matrix differences and max RMS error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "wasm:group_structures": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_matcher.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "metric": "equality classes",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "wasm:periodic_rmsd": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_matcher.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "max RMS error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
+    },
+    "wasm:kabsch_alignment": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_matcher.rs",
+      "tolerance": 1e-10,
+      "unit": "angstrom",
+      "metric": "max coordinate error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3",
+      "material_set": "12 materials and 96 variant pairs, polymorphs, alloy decorations, periodic and Kabsch cases",
+      "tier": "ci"
     }
   }
 }
