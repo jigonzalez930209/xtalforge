@@ -32,6 +32,10 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
   Description: long operations accept `progress=` callbacks and honour
   `KeyboardInterrupt` through the cancellation token; `tqdm` integration when
   installed.
+  Note: partly done by 17.1.6 (`Structure` is a context manager and the Rust
+  `RunControl` carries progress and cancellation). The Python `progress=`
+  argument and `KeyboardInterrupt` wiring on every long operation remain
+  open; owned now by Task 23.3.1.
 
 ## Task 12.2 — NumPy
 
@@ -76,6 +80,8 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
 - [ ] 12.3.5 Optional threads
   Description: a second WASM build with `wasm-bindgen-rayon` for browsers with
   cross-origin isolation; same results as the single-threaded build.
+  Note: still open. No `wasm-bindgen-rayon` build exists; owned now by Task
+  23.3.4.
 
 ## Task 12.4 — Surfaces and docs
 
@@ -83,4 +89,4 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
   the object API; benchmarks show the parse-once gain.
   Note: the parity matrix (7 rows) and `docs/api/objects.md` are done; the
   tutorial, playground migration and measured parse-once benchmark remain
-  open for the next release.
+  open. Owned now by Task 23.3.5.

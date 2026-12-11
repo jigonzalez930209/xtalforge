@@ -160,18 +160,31 @@ reference tools on the CoRE MOF subset already in `tests/external/`.
   blocked by UI work.
 - [ ] 10.7.3 e2e references: Zeo++, MOFid and RASPA outputs on the CoRE MOF
   subset committed under `tests/e2e/reference/`.
-- [ ] 10.5.7 Complete PORMAKE topology and block bundle
+  Note: still open. `tests/e2e/reference/reference.json` carries spglib, ASE
+  and gemmi rows only; no Zeo++, MOFid or RASPA output was ever recorded
+  because those binaries are not installed. Owned now by Tasks 24.8.4,
+  24.9.1 and 24.9.4, which commit the recorded outputs.
+- [x] 10.5.7 Complete PORMAKE topology and block bundle
   Description: license and vendor the full PORMAKE topology/block library
   behind the `mof-data` feature and validate the curated subset against it.
-- [ ] 10.6.4 On-demand CoRE MOF/QMOF fetch
+  Note: finished by 17.1.3. `pormake-topologies.json.gz` carries 2,129
+  topologies and `pormake-blocks.json.gz` 867 blocks, loaded lazily behind
+  `mof-data`.
+- [x] 10.6.4 On-demand CoRE MOF/QMOF fetch
   Description: download, checksum and cache the database archives following
   the model-cache policy of Task 8.4.2 and the interop fetchers of Task 13.3.
-- [ ] 10.7.4 Playground MOF tab
+  Note: finished by 17.1.4 (`crates/xtalforge-mof/src/platform/fetch.rs`)
+  with cache directory, checksum verification and offline mode.
+- [x] 10.7.4 Playground MOF tab
   Description: deconstruction, open-metal-site and guest-energy-grid panels
   in `docs/.vitepress/components/Playground.vue`, driven by the WASM exports.
+  Note: finished by 17.1.8; the tab renders check, pores, MOFid and
+  deconstruction through the WASM exports.
 - [ ] 10.7.5 e2e MOF references
   Description: Zeo++, MOFid and RASPA reference outputs on the CoRE MOF
   subset under `tests/e2e/reference/`, used by the Playwright battery.
+  Note: still open for the same reason as 10.7.3; the external binaries are
+  absent. Owned now by Tasks 24.8.4, 24.9.1 and 24.9.4.
 
 ## MOF priorities for the other phases
 

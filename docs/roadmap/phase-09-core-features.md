@@ -143,3 +143,7 @@ written from the published algorithms; any ported code is recorded in
   `docs/.vitepress/components/Playground.vue`, and extend
   `tests/e2e/reference/generate.py` with pymatgen/ASE references for the
   matcher, Voronoi volumes, coordination numbers, RDFs and elastic tensors.
+  Note: still open. The playground has the tour, structure, symmetry,
+  analysis, powder, force-field and MOF tabs but no compare, deform, Voronoi,
+  Wulff, RDF or elastic panels, and `tests/e2e/reference/reference.json` has
+  no Phase 9 rows. Owned now by Task 23.3.5.

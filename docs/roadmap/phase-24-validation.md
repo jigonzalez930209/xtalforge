@@ -1,0 +1,940 @@
+# Phase 24 — Strict validation against reference libraries and real materials
+
+**Goal:** prove every public capability of xtalforge, on every surface,
+against independent standard implementations of the field and against
+measured data on well-studied real materials, with reproducible references,
+justified tolerances and tests that can actually fail. "Finite", "non-empty"
+or "has the right sign" is never accepted as the evidence for a scientific
+result.
+
+**Release gates:** the harness and Tasks 24.0-24.5 ship with `v1.15.0`;
+Tasks 24.8-24.9 with `v1.16.0`; the rest with `v1.17.0`. Phase 22
+(`v2.0.0`) does not start until Task 24.15 is green. See
+[Phase 23](./phase-23-road-to-2.md) for the release plan and the scientific
+fixes whose acceptance depends on the oracles defined here.
+
+**Why this phase exists:** the 2026-12-10 review found that the 1.14.2
+standardized/Niggli basis bug survived tight golden tolerances because the
+materials were mostly orthogonal; that the 2026-11-17 campaign cannot be
+rerun because its drivers are not committed; that adsorption, elasticity,
+thermochemistry and charge tests mostly assert finiteness or sign; and that
+there is no property-based testing, fuzzing, coverage floor or mutation
+analysis. Phase 23 lists the evidence.
+
+---
+
+## Validation contract
+
+These rules apply to every subtask of this phase and to every later test of
+a scientific result. They extend AGENTS.md rule 9 (golden-data validation).
+
+### Oracle levels
+
+| Level | Oracle | Proves | Examples |
+|---|---|---|---|
+| L0 | Invariants and properties | internal consistency; necessary, never sufficient alone | forces = −∇E, symmetry invariance, round trips, sum rules, determinism |
+| L1 | Analytic or exact results | correctness without any external program | Madelung constants, BZ volume `(2π)^3/V`, Lennard-Jones cluster minima, ideal-gas GCMC, Cauchy relation, Caglioti FWHM |
+| L2 | Independent reference implementation of the **same model** on the **same input** | implementation correctness | spglib, gemmi, pymatgen, ASE, cctbx, phonopy, seekpath, DScribe, RDKit, GSAS-II, Zeo++, RASPA, LAMMPS, mofchecker, PORMAKE, pyxtal, icet |
+| L3 | Measured or published data (with DOI) | physical accuracy | NIST SRM lattice parameters and patterns, experimental cells and densities, elastic constants, isotherms, BET areas, IZA ring sizes |
+
+Rules:
+
+1. Every capability needs **L0 + (L1 or L2) + error paths**. Physical models
+   also report L3.
+2. L3 is a **pass/fail** test only for model-independent quantities
+   (geometry, symmetry, density, diffraction positions, topology, ring
+   sizes). For approximate models (UFF elastic constants, EQeq charges,
+   screening isotherms) L3 is a **reported benchmark** with the deviation
+   recorded in the algorithm page, never a hidden pass. Correctness of a model
+   is proven only by L2 on the same model.
+3. Statistical results (Monte Carlo, MD, rattling, random generation) are
+   compared with combined standard errors from block averages and fixed
+   seeds: pass when `|x − x_ref| ≤ 3 σ_combined`, and the z-score
+   distribution over repeated seeds must itself be checked (Task 24.5.8).
+4. A tolerance is derived from the precision of the reference (float
+   round-off, the reference's own convergence, the grid spacing, the MC
+   error), written in `docs/algorithms/validation.md` with the reason, and
+   never widened without a changelog entry (existing rule).
+
+### Test-strength rules
+
+5. A test whose only assertions are `is_finite`, `is_ok`, `is_some`,
+   `!is_empty`, a length check or a sign check is rejected by
+   `scripts/check-test-strength.sh` (Task 24.0.5), except error-path tests
+   and tests explicitly marked as smoke tests in an allowlist with a reason.
+6. Every comparison records its measured error, not only pass/fail, so the
+   validation report shows the margin to the tolerance.
+7. Material diversity is mandatory for geometric and symmetry operations:
+   all seven crystal systems, at least one non-orthogonal hexagonal or
+   trigonal cell, one monoclinic and one triclinic cell, a non-standard
+   setting, a rotated Cartesian frame and a rattled copy (Task 24.1.2).
+
+### Reproducibility rules
+
+8. Every reference number is produced by a committed script under
+   `scripts/reference/<domain>/` with a pinned environment (Task 24.0.1), and
+   stored with its provenance (tool versions, command, input SHA-256, date,
+   machine) under `tests/reference/<domain>/`. Tests never regenerate
+   references; a regeneration is a reviewed diff (same rule as
+   `tests/golden/`).
+9. Archives and programs that cannot be redistributed (CoRE MOF, QMOF,
+   tmQM, MAGNDATA, RRUFF, MOFid, RASPA, DFTB+ parameter sets) are downloaded
+   with checksums by the scripts; only derived numbers are committed.
+
+### Tiers
+
+| Tier | Runs | Duration target | Where |
+|---|---|---|---|
+| `unit` | `cargo test --workspace` (L0/L1 and committed L2 numbers) | minutes | every change |
+| `ci` | + surface tests, cross-surface parity, determinism, committed reference fixtures | < 30 min | `scripts/gate.sh` before every tag |
+| `full` | + live reference tools (pymatgen, spglib, GSAS-II, Zeo++, RASPA, LAMMPS …), fuzzing 10 min/target, mutation testing | hours | before every MINOR release |
+| `campaign` | + full archives (CoRE MOF, QMOF, tmQM, COD sample) | many hours | once per MINOR release, results committed |
+
+---
+
+## Task 24.0 — Validation infrastructure
+
+- [ ] 24.0.1 Pinned reference environment
+  Description: `scripts/reference/environment.yml` (conda-forge) with exact
+  versions of gemmi, spglib, ASE, pymatgen (+ enumlib), phonopy, seekpath,
+  cctbx-base, DScribe, RDKit, Open Babel, pyxtal, icet,
+  pymatgen-analysis-defects, mofchecker, PORMAKE, onnxruntime, pyarrow,
+  jsonschema, trimesh, GSAS-II, Zeo++, RASPA2, LAMMPS (with lammps-interface),
+  DFTB+ and xTB, plus a lock file. A `scripts/reference/Containerfile` adds
+  the tools that need a build (MOFid, CrystalNets.jl, PoreBlazer, the
+  Khronos glTF validator). Each script writes the versions it ran with.
+  Acceptance: `scripts/reference/check-env.sh` reports every tool and
+  version; a fresh container reproduces one reference file byte for byte.
+  Note: the files are committed and `check-env.sh` reports 14 of 29 entries
+  missing on the development machine; the Containerfile has not been built
+  here (no container runtime), so the byte-for-byte acceptance is not yet
+  demonstrated.
+- [x] 24.0.2 Reference data layout and provenance schema
+  Description: `tests/reference/<domain>/*.json` with a JSON Schema
+  (`tests/reference/schema.json`): `generator`, `tool_versions`, `command`,
+  `inputs` (path + SHA-256), `created`, `machine`, `tolerances`, `cases`.
+  The testkit gains a loader that verifies the input digests before a test
+  compares anything (a changed corpus file fails loudly).
+  Result: `tests/reference/schema.json`, `scripts/reference/common.py` and the
+  `xtalforge_testkit::ReferenceFile` loader with SHA-256 verification
+  (`crates/xtalforge-testkit/tests/comparators.rs`).
+- [x] 24.0.3 Testkit comparators
+  Description: in `xtalforge-testkit`: periodic structure equality (up to
+  translation, permutation and lattice choice), pattern comparison
+  (peak matching, Rwp, Pearson correlation), statistical comparison
+  (z-scores with block averages), graph isomorphism for bond graphs and nets,
+  set comparison with diff output, and a recorder that writes every measured
+  error to `target/validation/measurements.jsonl`.
+  Result: `structure`, `pattern`, `stats`, `graph`, `record` and `reference`
+  modules with 12 contract tests in `crates/xtalforge-testkit/tests/comparators.rs`.
+- [x] 24.0.4 Validation matrix generated from the real surface
+  Description: build the capability inventory from the actual exports (the
+  CLI subcommand tree from `--help --json`, the Python `__all__` and stubs,
+  the WASM `.d.ts`) instead of `docs/api/parity.md` alone, which today has no
+  rows for `ff energy/optimize/charges/vibrations/thermo/types/ir/ir-born`,
+  `render`, `script`, `trajectory`, `spacegroup` and others. Add the missing
+  parity rows. Then `tests/reference/matrix.json` maps every capability to
+  oracle levels, reference tool and version, material sets, metric,
+  tolerance, test file, tier and status, rendered as
+  `docs/guide/validation-matrix.md`.
+  Acceptance: `scripts/check-validation-matrix.sh` fails when an exported
+  capability has no matrix row, a `done` row has no test file, or a row has
+  no tolerance; it runs in `scripts/gate.sh`.
+  Result: `scripts/reference/matrix/{inventory,build,check}.py` found 907
+  exports, `tests/reference/matrix.json`, the generated
+  `docs/guide/validation-matrix.md`, the missing parity rows for the `ff`
+  verbs, `render`, `script`, `trajectory` and `spacegroup`, and
+  `scripts/check-validation-matrix.sh` in the gate.
+- [x] 24.0.5 Assertion-strength lint
+  Description: `scripts/check-test-strength.sh` flags test functions in
+  `crates/*/tests` whose assertions are all weak (rule 5). Record today's
+  offenders as a baseline file; the baseline may only shrink and must reach
+  zero by Task 24.15.2.
+  Result: `scripts/check-test-strength.sh` and a baseline of 19 tests;
+  `--update-baseline` is the only way to write it and stale entries fail.
+- [x] 24.0.6 `scripts/validate.sh`
+  Description: `--tier unit|ci|full|campaign` and `--domain <name>`; runs the
+  reference scripts in check mode, the Rust/Python/WASM reference tests and
+  writes `target/validation/report.json` and a Markdown summary.
+  `scripts/gate.sh` calls `--tier ci`.
+  Result: `scripts/validate.sh` and `scripts/reference/validate.py` write
+  `target/validation/report.json`, `report.md`, the measurement log and the
+  per-step logs; the `ci` tier found the reference generators and the
+  validation tests.
+- [ ] 24.0.7 Committed campaign drivers
+  Description: rewrite the 2026-11-17 campaign as committed scripts
+  (`scripts/reference/campaign/`): download with checksum (CoRE MOF 2019
+  Zenodo 14184621, QMOF Figshare 13147324 v18, tmQM, a seeded 2,000-file COD
+  sample), a parallel runner with a memory ceiling, and the comparisons
+  against gemmi, spglib, pymatgen and ASE. Summaries go to
+  `tests/reference/campaign/*.json`; a Rust test checks the summary schema
+  and that no regression is recorded against the previous summary.
+  Result: `scripts/reference/campaign/{sources.json,download.py,run.py}`,
+  real checksums for CoRE MOF (Zenodo 14184621), QMOF (Figshare 13147324)
+  and tmQM, a 17-CIF corpus summary and its schema test. The full archives
+  were not downloaded or compared in this change.
+- [ ] 24.0.8 Coverage and mutation analysis
+  Description: `cargo llvm-cov` per crate with a recorded floor that can
+  only rise (start from the measured value; target ≥ 85 % lines on core,
+  symmetry, io, analysis, ff, mof); `cargo mutants` on the numeric modules
+  (lattice, p1, symmetry conversion and reduction, neighbours, PXRD, UFF,
+  Ewald, EOS, elastic, porosity, Widom/GCMC) with every surviving mutant
+  either killed by a new test or justified in `tests/reference/mutants.md`.
+- [ ] 24.0.9 Property-based testing
+  Description: `proptest` as a dev-dependency of the testkit with strategies
+  for lattices (including near-degenerate and highly skewed cells),
+  structures, symmetry operations and molecules; the invariant catalogue of
+  Task 24.14.3 uses them.
+- [ ] 24.0.10 Fuzzing
+  Description: a `fuzz/` directory outside the workspace (nightly
+  `cargo fuzz`) with one target per text or binary parser (Task 24.14.2) and
+  a committed seed corpus; the `full` tier runs 10 minutes per target and
+  every crash becomes a regression test in the owning crate.
+
+## Task 24.1 — Reference materials catalogue
+
+- [ ] 24.1.1 Catalogue of well-studied materials
+  Description: `tests/materials/` with one CIF per material (COD, CC0, COD ID
+  recorded; otherwise a licence-checked source) and `materials.json` with
+  formula, Z, space-group number and Hall number, the experimental cell and
+  its temperature, density, and, where published, bulk modulus, elastic
+  constants, Gamma-point and zone-boundary phonon or Raman/IR frequencies,
+  magnetic structure, BET area, pore sizes and isotherm references. Every
+  number carries a DOI. Minimum set:
+
+  | Group | Materials (space group) | Exercises |
+  |---|---|---|
+  | Elements | Si, diamond (227); Cu, Al (225); α-Fe, W (229); Mg, Ti, Zn, graphite (194) | cubic/hexagonal, metals, PXRD standards, phonons, elasticity |
+  | Binary ionic | NaCl, MgO, CaF2 (225); CsCl (221); ZnS sphalerite (216); ZnO, GaN (186) | Madelung, BVS, CN 4/6/8, polar groups |
+  | Oxides | TiO2 rutile (136), anatase (141), brookite (61); α-Al2O3 (167); α-quartz (152/154, both hands); calcite (167) | polymorph discrimination, rhombohedral settings, chirality, the 1.14.2 quartz case |
+  | Perovskites and spinels | SrTiO3 (221); BaTiO3 (99); CaTiO3 (62); MgAl2O4, Fe3O4 (227) | tilts, polar, mixed valence |
+  | Battery and layered | LiFePO4 (62); LiCoO2 (166); MoS2, h-BN (194); graphene (layer) | 2D, layer groups, oxidation states |
+  | Low symmetry | kyanite, CuSO4·5H2O (2); monoclinic ZrO2 (14); gypsum (15, C2/c and I2/a) | triclinic and monoclinic settings |
+  | Molecular crystals | ice Ih (194, H disorder); urea (113); benzene (61); naphthalene, paracetamol I, aspirin, α-glycine (14) | molecules in cells, disorder, bonding, P2_1/c vs P2_1/n |
+  | Zeolites | MFI (62); LTA; FAU (227); CHA (166); SOD | rings vs IZA, porosity, topology codes |
+  | MOFs | HKUST-1, MOF-5, UiO-66 (225); ZIF-8 (217); Mg-MOF-74 (148); MIL-53; MOF-808 (227); NU-1000 (191) | MOF platform, adsorption, topology, builder |
+  | Magnetic | bcc Fe (FM); MnO, NiO (AFM); α-Fe2O3, Cr2O3 | magnetic groups, mCIF, magnetic diffraction |
+  | Alloys and disorder | Cu3Au, CuAu, FeAl; partially occupied oxides | orderings, SQS, derivative enumeration |
+
+- [ ] 24.1.2 Settings and perturbation variants
+  Description: a generator (gemmi/spglib, never xtalforge) writes for each
+  material: the primitive and conventional cells, alternative settings
+  (origin choices 1/2, rhombohedral vs hexagonal axes, monoclinic unique axis
+  and cell choices, axis permutations of orthorhombic groups), a randomly
+  rotated Cartesian frame, a 2×1×3 supercell, and copies rattled by 1e-4 and
+  1e-2 Å with fixed seeds. Each variant records what must be invariant.
+- [ ] 24.1.3 All Hall settings
+  Description: one generated structure for each of the 530 Hall settings
+  (pyxtal random crystal checked by spglib, stored as CIF with the expected
+  dataset), so symmetry tests cover every setting rather than the corpus
+  subset.
+- [ ] 24.1.4 Reference molecules
+  Description: H2O (C2v), NH3 (C3v), CH4 (Td), benzene (D6h), CO2 (D∞h),
+  HCN (C∞v), SF6 (Oh), C60 (Ih), ferrocene (D5d/D5h), ethane (D3d), allene
+  (D2d), H2O2 (C2), CHFClBr (C1), cyclohexane chair (D3d), BDC and BTC
+  linkers, a porphyrin; experimental geometries from NIST CCCBDB with
+  citations.
+- [ ] 24.1.5 Measured data sets (licence check first)
+  Description: NIST SRM 640 (Si), 660 (LaB6) and 676 (Al2O3) certificate
+  values; measured powder patterns (the CPD Rietveld round-robin PbSO4 data,
+  RRUFF quartz/calcite/corundum, GSAS-II tutorial data) downloaded on demand
+  when not redistributable; NIST ISODB isotherms for HKUST-1, MOF-5, ZIF-8
+  and UiO-66 (CO2, CH4, N2); IZA framework data (ring sizes, T-atom counts,
+  topology codes); MAGNDATA magnetic structures via download. Each source
+  gets a row in `docs/algorithms/external-validation.md` with its licence.
+
+## Task 24.2 — Core model, elements, I/O and geometry
+
+- [ ] 24.2.1 Element and constant tables
+  Description: `element_info` against mendeleev and the CIAAW 2021 atomic
+  weights (exact to the published digits), Pyykkö covalent and Bondi/Alvarez
+  vdW radii (exact, every deviation listed), IT92/Waasmaier-Kirfel X-ray
+  form factors against cctbx/xraylib on a 0-2 Å⁻¹ `sinθ/λ` grid for every
+  element and common ion (relative 1e-4), neutron scattering lengths against
+  the NIST/Sears table (exact), physical constants against CODATA 2018
+  (exact).
+- [ ] 24.2.2 Lattice and cell geometry
+  Description: `cell_volume`, `lattice_info`, `cell` and reciprocal metrics
+  against gemmi and ASE on the catalogue and 10⁴ proptest cells
+  (relative 1e-12); `lattice_minimum_image` against a brute-force search over
+  7³ images on skewed cells (exact pair, 1e-12 Å).
+- [ ] 24.2.3 Reading, P1 expansion and structure info
+  Description: `read_cif`, `read_structure`, `read`, `structure_info`,
+  `to_p1` and the `--spacegroup` override against gemmi and pymatgen on the
+  catalogue, every variant of 24.1.2, the 530 Hall set and the COD sample:
+  atom count (exact), positions after matching (1e-6 fractional for exact
+  sites, documented tolerance for special-position rounding), occupancies,
+  labels, formula, Z and density (relative 1e-9 with the same atomic
+  weights). Campaign tier: full CoRE MOF, QMOF and tmQM with zero accepted
+  differences other than the recorded tolerance-boundary list.
+- [ ] 24.2.4 Writers and every format
+  Description: for each registered format (CIF, mCIF, POSCAR, XYZ/extxyz,
+  pmg-json, CSSR, GEN, LAMMPS data, SHELX, PDB, mmCIF, SDF, CUBE, XDATCAR and
+  the trajectory formats): round trip through xtalforge; **cross-tool**
+  round trips (write with xtalforge, read with ASE/pymatgen/gemmi/Open
+  Babel/RDKit, and the reverse); extxyz per-atom columns against ASE; CIF
+  output validated by gemmi against the core dictionary; CUBE grids against
+  ASE (values bitwise after parsing). `interop_formats`, `write`, `convert`
+  and `trajectory` are covered here.
+- [ ] 24.2.5 Supercells and cell choice
+  Description: `supercell` (diagonal and non-diagonal integer matrices,
+  negative determinants rejected) against ASE `make_supercell` and pymatgen
+  (atom sets exact after matching); `optimal_supercell` against ASE
+  `find_optimal_cell_shape` with the same target metric (same score within
+  1e-9, ties documented).
+- [ ] 24.2.6 Slabs
+  Description: `slab` against pymatgen `SlabGenerator` and ASE `surface` for
+  {100, 110, 111, 210, 211} on fcc/bcc/hcp metals, rutile, perovskite,
+  quartz and MoS2: in-plane cell, normal, layer count, atoms per layer,
+  vacuum, and bonds cut (exact counts; positions 1e-6 Å after matching).
+- [ ] 24.2.7 Neighbours and measures
+  Description: `neighbors` against ASE `neighbor_list` and matscipy (pair
+  sets exact, distances 1e-9 Å) at three cutoffs including one larger than
+  half the shortest cell height; `distance`, `angle`, `torsion` against ASE
+  and RDKit with the sign convention of the torsion stated (1e-9).
+- [ ] 24.2.8 Bonds, rings and functional groups
+  Description: `bonds` against Open Babel and pymatgen `CovalentBondNN` on
+  molecular crystals and the tmQM subset (bond sets exact after matching,
+  every disagreement explained by the radius rule); `rings`/`ring_paths`
+  against RDKit SSSR on molecules (exact) and the IZA ring sizes of MFI,
+  LTA, FAU, CHA and SOD (L3, exact sets); primitive rings against the
+  R.I.N.G.S. code on two zeolites; `groups` against RDKit SMARTS matches on
+  the reference molecules and linkers (exact atom sets).
+- [ ] 24.2.9 Limits, projects and workspaces
+  Description: `limits_bounds`/`limits_check` exactly at, below and above
+  every budget; `project_pack` and `workspace_archive` byte-identical round
+  trips, archive validity checked with Python `zipfile`; `param_schema`
+  documents validated by `jsonschema` against the draft meta-schema.
+- [ ] 24.2.10 View data and meshes
+  Description: `scene_summary`/`scene_data` counts and bounding boxes
+  against the P1 cell (L1); `mesh_stl`/`mesh_export`: watertightness,
+  volume and area against trimesh (1e-6 relative), OBJ parsed by trimesh,
+  glTF/GLB passing the Khronos glTF validator with zero errors; `render`
+  SVG/PNG checked for determinism and against the screenshot goldens.
+
+## Task 24.3 — Symmetry
+
+- [ ] 24.3.1 Full dataset against spglib
+  Description: `detect_symmetry`, `get_symmetry_dataset` and `symmetry`
+  against spglib on the catalogue, the 24.1.2 variants and the 530 Hall set,
+  at `symprec` 1e-5, 1e-3, 1e-2 and 1e-1: number, Hall number, international
+  symbol, choice, transformation matrix and origin shift, the operation set,
+  equivalent atoms, site symmetry symbols, Wyckoff letters and point group
+  (all exact). Rattled copies must give the parent group above the rattle
+  amplitude and P1 below it, identically to spglib.
+- [ ] 24.3.2 Standardization, primitive cells and reduction
+  Description: `standardize` and `primitive_cell` against spglib
+  `standardize_cell` (with and without idealization) on all 530 settings
+  (lattice 1e-6 Å/1e-6°, atoms matched); `reduce_structure` Niggli and
+  Delaunay against spglib and cctbx, Minkowski against ASE, on the
+  catalogue and 10⁴ proptest skewed cells (1e-6 Å, 1e-6°, identical
+  reduced form).
+- [ ] 24.3.3 Wyckoff, asymmetric units and settings
+  Description: `wyckoff_assignments` against spglib and the ITA
+  multiplicities (cctbx); `asymmetrize` followed by `to_p1` reproduces the
+  input (testkit equality) for every material and setting;
+  `set_space_group` and `change_setting` against gemmi/cctbx
+  change-of-basis operators, with spglib confirming the result.
+- [ ] 24.3.4 Subgroups and tolerance diagnostics
+  Description: `subgroups` against cctbx `sgtbx` subgroup enumeration
+  (maximal t- and k-subgroups, indices, exact); `lower_to_subgroup` checked
+  by spglib detecting the requested group on the result;
+  `tolerance_ladder` and `diagnose` step-for-step equal to spglib at each
+  tolerance.
+- [ ] 24.3.5 Magnetic symmetry and mCIF
+  Description: `detect_magnetic_symmetry` against spglib magnetic datasets
+  on the magnetic catalogue and MAGNDATA structures (at least 50, including
+  non-collinear): UNI/BNS number, operation and time-reversal sets (exact).
+  `mcif` read/write round trips; after Task 23.2.11, the expansion of a
+  magnetic asymmetric unit gives the same moments on every site as the
+  reference expansion (1e-6 μB). `magnetic_moments` covered here.
+- [ ] 24.3.6 Brillouin zone and band paths
+  Description: `brillouin_zone` volume equals `(2π)³/V` (L1, 1e-10
+  relative); vertex and face counts per Bravais type against seekpath/ASE;
+  `band_path` against seekpath (HPKOT) and pymatgen `HighSymmKpath`
+  (Setyawan-Curtarolo) for every extended Bravais variant: labels exact,
+  coordinates 1e-6.
+- [ ] 24.3.7 Layer, rod and molecular point groups
+  Description: `detect_layer_symmetry` and `layer_groups` against pyxtal's
+  80 layer groups (and spglib layer-group detection where the installed
+  version provides it) on graphene, h-BN, MoS2 and generated layers;
+  `molecular_point_group` against pymatgen `PointGroupAnalyzer` on the
+  reference molecules, including linear and icosahedral cases (exact).
+- [ ] 24.3.8 Space-group catalogue
+  Description: `spacegroup` browsing output for all 230 groups and 530
+  settings against spglib/cctbx (symbols, operations, Wyckoff tables,
+  reflection conditions; exact).
+
+## Task 24.4 — Comparison, local environments and edits
+
+- [ ] 24.4.1 Matcher, grouping and alignment
+  Description: `match_structures`, `compare`, `group_structures`,
+  `periodic_rmsd` against pymatgen `StructureMatcher` with the same
+  tolerances: positive pairs from 24.1.2 (settings, supercells, rotations,
+  permutations, rattles) and negative pairs (TiO2 and SiO2 polymorphs,
+  ordered vs disordered alloys, near-duplicates). The confusion matrix must
+  be identical to pymatgen; RMS 1e-6. `kabsch_alignment` against
+  `scipy.spatial.transform.Rotation.align_vectors` and RDKit (1e-10).
+- [ ] 24.4.2 Voronoi
+  Description: `voronoi` cell volumes sum to the cell volume (L1, 1e-9);
+  volumes, face areas and neighbour sets against Voro++ (through
+  pymatgen/pyvoro) on the catalogue, including radical Voronoi.
+- [ ] 24.4.3 Bond valence and oxidation states
+  Description: `bond_valence_sums` against pymatgen `BVAnalyzer` with the
+  same parameter tables (Brese-O'Keeffe, Brown) per site (1e-4 v.u.);
+  `oxidation_states` exact on the catalogue (including Fe3O4 site-resolved
+  Fe²⁺/Fe³⁺ and the mixed-valence average).
+- [ ] 24.4.4 Coordination numbers and CrystalNN
+  Description: `coordination` against pymatgen `CrystalNN`,
+  `MinimumDistanceNN` and `VoronoiNN` on the catalogue and the CoRE subset;
+  L3 checks for Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3, perovskite
+  12/6. After Task 23.2.8: neighbour sets and weights identical to pymatgen
+  (weights 1e-6).
+- [ ] 24.4.5 RDF and fingerprints
+  Description: `radial_distribution` against ASE `get_rdf` on identical
+  bins (1e-9); L1: integrating the first peak gives the coordination number,
+  an ideal-gas configuration tends to 1. `structure_fingerprint` and
+  `ml_descriptors`: identical for every 24.1.2 variant of a material,
+  different for polymorphs.
+- [ ] 24.4.6 Deformations and edits
+  Description: `deform` lattice equals `(I + ε)·L` exactly; volume and
+  density modes reach the target (1e-12); `rattle` RMS displacement and its
+  distribution match the requested σ within 3 standard errors over 10⁴
+  atoms; `interpolate` against pymatgen `Structure.interpolate` with
+  periodic wrapping (1e-12); `edit_structure` and `script` command lists
+  against hand-built expected structures, with undo restoring the input
+  exactly.
+
+## Task 24.5 — X-ray diffraction and powder refinement
+
+- [ ] 24.5.1 Calculated PXRD
+  Description: `pxrd` against pymatgen `XRDCalculator` and GSAS-II on the
+  whole catalogue for Cu Kα1, the Kα1/Kα2 doublet, Mo, Co, Cr and a
+  synchrotron wavelength: peak positions 1e-4° 2θ, multiplicities exact,
+  normalized intensities 1e-3, with isotropic and anisotropic displacement
+  parameters. L3: NIST SRM 640 Si and SRM 660 LaB6 line positions from the
+  certified cells (exact by construction) and measured patterns after a zero
+  shift within the certified uncertainty.
+- [ ] 24.5.2 Structure factors and single-crystal data
+  Description: `|F|` and phases against cctbx on the catalogue including
+  `U_ij` (relative 1e-6); HKL export read by cctbx and SHELX-format checkers
+  (exact indices, 1e-4 intensities).
+- [ ] 24.5.3 Profiles and instrument
+  Description: `diffraction_profiles` pseudo-Voigt, TCH and FCJ asymmetry
+  against GSAS-II profile functions point by point (relative 1e-6);
+  Caglioti FWHM (L1); polarization and Lorentz factors (L1); instrument
+  presets against their documented sources.
+- [ ] 24.5.4 Systematic absences and space-group screen
+  Description: the extinction classes and the space-group screen against
+  cctbx systematic-absence tests for all 230 groups (exact), plus the
+  existing rutile and diamond golden rows.
+- [ ] 24.5.5 Indexing
+  Description: `powder_index` and `indexing_agreement` on calculated
+  patterns of the catalogue (with random peak drops, impurities and position
+  noise) and measured patterns: correct cell after Niggli reduction as the
+  top solution for cubic, tetragonal, hexagonal and orthorhombic, within the
+  top five for monoclinic and triclinic; M20/F_N against GSAS-II on the same
+  peak list (relative 1e-3).
+- [ ] 24.5.6 Le Bail and Pawley
+  Description: `powder_lebail` and `powder_pawley` against GSAS-II on the
+  same data, profile and starting cell: refined cell within combined esd,
+  zero shift within esd, Rwp within 0.5 percentage points, extracted
+  intensities within 3 esd.
+- [ ] 24.5.7 Rietveld and structural refinement
+  Description: `refine_phase` against GSAS-II on the CPD PbSO4 round-robin
+  data (X-ray and neutron), NIST SRM 676 Al2O3 and a quartz pattern: cell,
+  positions, isotropic ADP, scale and Rwp within combined esd; results
+  compared with the published round-robin ranges (L3).
+- [ ] 24.5.9 Powder demo page
+  Description: a VitePress demo that walks a measured pattern through peak
+  finding, indexing, Le Bail and Rietveld with the JSON outputs, finishing
+  the powder demo that Task 14.1.5 left open. Acceptance: the page builds and
+  the commands run in the browser battery.
+
+- [ ] 24.5.8 Synthetic truth recovery and esd calibration
+  Description: 200 seeded synthetic patterns with Poisson noise from known
+  structures: the refined parameters recover the truth, and the z-scores
+  `(p − p_true)/esd` have mean 0 ± 0.15 and standard deviation 1 ± 0.15
+  (the esds are honest). `run_automatic` must reach the true cell and
+  space-group class on every synthetic case of the catalogue.
+
+## Task 24.6 — Surfaces, defects, disorder and thermodynamic fits
+
+- [ ] 24.6.1 Miller indices and terminations
+  Description: `unique_miller_indices` against pymatgen
+  `get_symmetrically_distinct_miller_indices` up to index 3 on the
+  catalogue (exact sets); `slab_terminations` against `SlabGenerator`
+  (number and composition of distinct terminations, exact).
+- [ ] 24.6.2 Wulff shapes and adsorption sites
+  Description: `wulff` against pymatgen `WulffShape` with the same surface
+  energies (area fractions, volume, shape factor, anisotropy; 1e-6); L1: a
+  {100}-only energy set gives a cube. `adsorption_sites` against
+  `AdsorbateSiteFinder` on fcc(111)/(100), hcp(0001), bcc(110) and
+  rutile(110): site kinds and counts exact, positions 1e-3 Å.
+- [ ] 24.6.3 Point defects
+  Description: `vacancies` and `substitutions`: one per Wyckoff orbit
+  (exact, against spglib orbits); `interstitials` against
+  `pymatgen-analysis-defects` generators after Task 23.2.10 (distinct sites
+  and positions 1e-2 Å).
+- [ ] 24.6.4 Orderings and derivative structures
+  Description: `orderings`, `derivative_structures`, `disorder` against
+  enumlib (pymatgen `EnumerateStructureTransformation`) for fcc, bcc and hcp
+  binaries and ternaries up to cell size 8: counts exact, and equal to the
+  published Hart-Forcade tables (L3); the Ewald ranking against pymatgen
+  `OrderDisorderedStructureTransformation` (same order, energies 1e-8).
+- [ ] 24.6.5 Special quasirandom structures
+  Description: `special_quasirandom`: the correlation functions of the
+  xtalforge SQS evaluated by icet's `ClusterSpace` equal the ones xtalforge
+  reports (1e-10), and the objective is no worse than icet's
+  `generate_sqs` at the same size and cutoffs (multicomponent after Task
+  23.2.9).
+- [ ] 24.6.6 Interfaces
+  Description: `lattice_matches` against pymatgen `ZSLGenerator` (the same
+  set of supercell matches, areas and strains, exact up to ordering);
+  `stack_slabs` interlayer distance and registry against hand-built
+  references.
+- [ ] 24.6.7 EOS and convex hulls
+  Description: `eos_fit` against pymatgen `EOS` and ASE `EquationOfState`
+  on identical E-V data for every form (relative 1e-6), plus noisy synthetic
+  data recovering the truth within the reported errors; `convex_hull`
+  against pymatgen `PhaseDiagram` (energy above hull and decomposition,
+  exact to 1e-9 eV/atom) on synthetic and pymatgen test-file systems.
+
+## Task 24.7 — Force fields, optimization, dynamics and vibrations
+
+- [ ] 24.7.1 UFF and UFF4MOF
+  Description: `ff energy` and `ff types`: atom types identical to RDKit and
+  Open Babel UFF on molecules and to lammps-interface UFF4MOF on ten MOFs;
+  per-term and total energies against RDKit/Open Babel on molecules
+  (1e-4 kcal/mol where the types agree) and against LAMMPS (inputs from
+  lammps-interface) on ten periodic MOFs (energy 1e-5 eV/atom, forces
+  1e-4 eV/Å, stress 1e-3 GPa). L0 on every material: forces equal −∇E by
+  central differences (1e-6) and stress equals the strain derivative.
+- [ ] 24.7.2 Charges and electrostatics
+  Description: Ewald against analytic Madelung constants (NaCl 1.747565,
+  CsCl 1.762675, zinc blende 1.638055, fluorite and wurtzite) and pymatgen
+  `EwaldSummation` (1e-8 relative), independent of the splitting parameter;
+  `ff charges` QEq against Open Babel/RASPA QEq, EQeq against the authors'
+  program on the whole CoRE subset (not only MOF-5), EEQ against dftd4/xtb
+  EEQ (1e-6 e); total charge exact. L3 report: EQeq and QEq against the
+  DDEC-derived charges shipped in the CoRE `pacman` files.
+- [ ] 24.7.3 Elastic constants
+  Description: `elastic_tensor` on a Lennard-Jones fcc crystal: analytic
+  C11, C12, C44 and the Cauchy relation C12 = C44 (L1, 1e-6 relative);
+  derived moduli against pymatgen `ElasticTensor` on the same C_ij (1e-9);
+  the same potential in LAMMPS for UFF silicon and two MOFs (1 % or the
+  finite-difference error, whichever is larger). L3 report against measured
+  constants of Si, diamond, NaCl and MgO.
+- [ ] 24.7.4 Optimizers, cells and scans
+  Description: `ff optimize` FIRE and L-BFGS reach the LJ13 (−44.326801 ε)
+  and LJ38 (−173.928427 ε) minima from the Cambridge Cluster Database
+  starting geometries; the same final geometry as ASE FIRE/LBFGS with the
+  same calculator (1e-4 Å); cell relaxation under pressure gives
+  `stress = −P·I` within the force tolerance and the held `CellFreedom`
+  quantities stay exact; scans of a dihedral against an analytic torsion
+  potential.
+- [ ] 24.7.5 Vibrations, thermochemistry and phonons
+  Description: `ff vibrations` against ASE `Vibrations` with the same
+  calculator and displacement (0.1 cm⁻¹), 3N−6/3N−5 non-zero modes;
+  `ff thermo` against ASE `IdealGasThermo`/`HarmonicThermo` and phonopy
+  thermal properties (1e-6 relative); phonons and `phonopy_adapter`:
+  force constants bitwise equal to phonopy's when fed xtalforge forces,
+  dispersion along `band_path` within 0.01 cm⁻¹, acoustic sum rule, the
+  analytic 1D chain and LJ argon (L1).
+- [ ] 24.7.6 Molecular dynamics
+  Description: `md` NVE energy drift bound over 10 ps for Si and LJ argon,
+  time reversibility; NVT Langevin and Nosé-Hoover: mean and variance of the
+  kinetic energy equal the canonical values (variance `(3N/2)(kT)²`) within
+  3 standard errors; NPT mean pressure; RDF and diffusion coefficient
+  against LAMMPS/ASE with the same LJ potential within errors; the LJ fluid
+  equation of state of Johnson et al. (1993) as L3.
+- [ ] 24.7.7 Preparation and hydrogens
+  Description: `add_hydrogens`/`hydrogens` against RDKit `AddHs` on the
+  molecules (counts exact, positions 0.05 Å after the same geometry rule);
+  on CoRE MOFs and molecular crystals: strip the hydrogens, restore them,
+  compare with the original (counts exact, 0.1 Å). `prepare` step outputs
+  checked step by step against the individual operations.
+- [ ] 24.7.8 Real external engines
+  Description: `ff external`, `ff engines` and the quantum adapter with real
+  DFTB+ (mio) and xTB on methane, water, benzene, an 8-atom Si cell and a MOF
+  fragment: parsed energies and forces equal the engines' own output files
+  (1e-9), and match ASE's calculators reading the same runs; in-process GFN
+  methods against the xtb binary (1e-6 Eh) on twenty molecules.
+
+## Task 24.8 — MOF platform
+
+- [ ] 24.8.1 Cleaning, disorder and charge balance
+  Description: `mof_solvent_remove` on CoRE MOF 2019 pairs that exist in
+  both the free-solvent-removed and all-solvent-removed sets: the removed
+  atom sets match CoRE's (exact counts, positions 1e-3 Å); `mof_disorder`
+  and `mof_charge_balance` against mofchecker's checks.
+- [ ] 24.8.2 MOF checker
+  Description: `mof_check` against mofchecker on the CoRE subset (`ci`) and
+  the full CoRE MOF archive (`campaign`): per-check confusion matrices,
+  target identical outcomes, each definition difference documented.
+- [ ] 24.8.3 Open metal sites
+  Description: `mof_open_metal_sites` against mofchecker and the CoRE MOF
+  2019 open-metal-site columns: per-framework agreement ≥ 99 % with every
+  disagreement listed.
+- [ ] 24.8.4 Deconstruction, MOFid and topology
+  Description: `mof_deconstruct` and `mof_mofid` against recorded MOFid
+  outputs (GPL tool run in the container; only results committed) and
+  CrystalNets.jl topology names on the CoRE validation set: the acceptance of
+  Task 23.2.5 (topology ≥ 95 %, node/linker SMILES ≥ 90 %).
+- [ ] 24.8.5 Nets, RCSR and interpenetration
+  Description: `net_invariants`, `net_contraction` and `mof_data`: every
+  keyed RCSR net, embedded from its own CGD data, is identified as itself
+  (2,909/2,909); IZA zeolite frameworks give their known RCSR names;
+  `mof_interpenetrate` and interpenetration classes against published
+  catenation of known frameworks.
+- [ ] 24.8.6 MOF builder
+  Description: `build_mof`, `mof_functionalize`, `mof_stack_layers`,
+  `mof_mixed`, `mof_defects`, `functionalization_sweep` and `mof_dataset`
+  against PORMAKE (MIT) on the same topology and blocks (composition and
+  cell exact, placement RMSD ≤ 1e-3 Å after alignment); every built
+  framework passes `mof_check` and mofchecker; L3: MOF-5 (pcu), HKUST-1
+  (tbo), UiO-66 (fcu) and ZIF-8 (sod) rebuilt from topology match their
+  experimental CIF with StructureMatcher after a UFF4MOF relaxation (cell
+  within 2 %).
+- [ ] 24.8.7 Databases, screening and deduplication
+  Description: `mof_read_database`, `database_fetch`, `mof_screen`,
+  `mof_deduplicate`: checksums, row counts and offline mode; deduplication
+  classes identical to pymatgen StructureMatcher groups on the CoRE subset.
+- [ ] 24.8.8 MOF ML features
+  Description: `mof_ml_features` RACs against recorded molSimplify RAC
+  values on ten MOFs (exact definitions, 1e-6); the pore vector against Task
+  24.9.1.
+
+## Task 24.9 — Porosity and adsorption
+
+- [ ] 24.9.1 Pore geometry against Zeo++
+  Description: `porosity`, `mof_pores`, `mof_descriptors`,
+  `porosity_report` and `zeo_parse` against Zeo++ 0.3 run in the container
+  and the CoRE MOF 2019 tabulated values on 100 frameworks (`ci`: the
+  committed subset) with the same radii and probes: after Task 23.2.4,
+  `D_i`, `D_f`, `D_if` within 0.05 Å on ≥ 99 %, ASA and AV within 2 %
+  (MC error); channel dimensionality exact; the voxel values reported
+  separately with their convergence in grid spacing. Second reference:
+  PoreBlazer pore-size distributions and RASPA helium void fractions.
+- [ ] 24.9.2 Widom insertion
+  Description: `mof_widom` against RASPA with identical force field,
+  cutoff, tail correction and charges on five CoRE frameworks for CH4, CO2
+  and N2: `K_H` and `<U>` within 3 combined standard errors (acceptance of
+  Task 23.2.2).
+- [ ] 24.9.3 Grand-canonical Monte Carlo
+  Description: `mof_gcmc` after Task 23.2.1: L1 ideal-gas box (`<N> =
+  βfV`) and a Langmuir single-site lattice (`θ = KP/(1 + KP)`) within 3
+  standard errors; L2 RASPA isotherms for HKUST-1/CO2, IRMOF-1/CH4 and
+  ZIF-8/CH4 at five pressures within 3 combined standard errors; heats of
+  adsorption within errors. L3 report against NIST ISODB isotherms.
+- [ ] 24.9.4 RASPA export
+  Description: every `mof_raspa` export runs unmodified in RASPA 2.0.50
+  (exit 0, no warnings about missing definitions) and gives the in-tree GCMC
+  result within errors (acceptance of Task 23.2.3).
+- [ ] 24.9.5 Energy grids, guests and isosurfaces
+  Description: `mof_energy_grid` values against direct summation at 1,000
+  random points (1e-8 relative) and RASPA grids; `mof_guests` and
+  `mof_forcefield` parameters against their cited sources (TraPPE, UFF;
+  exact); isosurfaces against scikit-image marching cubes on the same grid
+  (area and enclosed volume 1e-6 relative).
+- [ ] 24.9.6 Experimental benchmarks (reported)
+  Description: geometric surface areas against published BET areas and pore
+  sizes for the catalogue MOFs and zeolites; recorded as deviations in the
+  validation report, not as pass/fail.
+
+## Task 24.10 — Neutron, electron and magnetic diffraction; spectroscopy
+
+- [ ] 24.10.1 Neutron powder
+  Description: `neutron_powder` against pymatgen `NDCalculator` and GSAS-II
+  neutron simulation (positions 1e-4°, intensities 1e-3) with the NIST
+  scattering lengths, including negative-b elements (H, Ti, Mn).
+- [ ] 24.10.2 Electron diffraction
+  Description: `electron_diffraction` against pymatgen `TEMCalculator` for
+  several zone axes (spot positions 1e-4 Å⁻¹, kinematic intensities 1e-3).
+- [ ] 24.10.3 Magnetic powder diffraction
+  Description: `magnetic_powder` against GSAS-II magnetic refinement
+  simulation on MnO, NiO and α-Fe2O3: magnetic reflection positions exact
+  (L1 propagation vectors), intensities within 1e-3 after Task 23.2.12.
+- [ ] 24.10.4 Magnetic form factors
+  Description: `<j0>`/`<j2>` coefficients exact against International
+  Tables C 4.4.5; values on a `sinθ/λ` grid against cctbx/GSAS-II
+  (relative 1e-6).
+- [ ] 24.10.5 IR, Raman and neutron phonon DOS
+  Description: `ff ir`, `ff ir-born`, `raman`, `phonon_dos_neutron`:
+  selection rules from the point group (L1: IR-active and Raman-active mode
+  counts exact against group-theory tables, the mutual exclusion rule in
+  centrosymmetric cases); intensities from Born charges and polarizability
+  tensors against phonopy-spectroscopy recorded values; neutron-weighted DOS
+  against phonopy with the same weights.
+- [ ] 24.10.6 Magnetic orderings
+  Description: `magnetic_orderings` counts and symmetry-distinct
+  configurations against pymatgen `MagneticStructureEnumerator` (exact).
+
+## Task 24.11 — Builders, generation and search
+
+- [ ] 24.11.1 SMILES and molecules
+  Description: `molecule_from_smiles`, `molecule`, `sketch_roundtrip`
+  against RDKit: canonical-SMILES equivalence on a 1,000-molecule test set
+  (including aromatic, charged, stereo and ring-closure cases; exact); the
+  OpenSMILES test cases; embedded geometries with bond lengths and angles
+  within RDKit ETKDG+MMFF tolerance (0.05 Å, 5°) and no clashes.
+- [ ] 24.11.2 Fragments, substitution and guests
+  Description: `fragment_library`, `fragment_structure`,
+  `substitute_structure`, `place_guest_structure`, `guest`: composition
+  exact, clearance threshold respected (L0), and RDKit sanitization of every
+  fragment.
+- [ ] 24.11.3 Carbon builders
+  Description: `build_graphene`, `build_nanotube` (against ASE `nanotube`
+  for (n,m) up to (20,20): atom count and positions 1e-6 Å, diameter and
+  chiral angle formulas L1), `build_c60`/`build_c20` (Ih/Ih symmetry exact,
+  bond lengths against the experimental 6:6 and 5:6 values), `twist`
+  (commensurate angle formula L1, atom count exact), `ribbon` (edge type and
+  width), `build_ztc`, `build_schwarzite`, `build_carbon` (RDF and
+  coordination statistics against the Crystal-Builder golden distributions
+  and, as L3, published amorphous-carbon RDFs).
+- [ ] 24.11.4 Polymers
+  Description: `build_polymer` density reaches the target within 1 %,
+  composition exact, no clashes, repeat-unit bonding checked by RDKit on
+  the extracted chain.
+- [ ] 24.11.5 Random crystals
+  Description: `generate_crystal`, `generate_molecule_crystal`,
+  `generate_layer_crystal`, `generate_rod_crystal`: for every space, layer
+  and rod group and several compositions, spglib (or pyxtal for layer/rod)
+  detects exactly the requested group, multiplicities match the chosen
+  Wyckoff positions, minimum distances respected; acceptance statistics
+  compared with pyxtal.
+- [ ] 24.11.6 Global search
+  Description: `random_search`, `evolutionary_search`, `search_workflow`:
+  recover the LJ13 and LJ38 global minima, diamond Si and rock-salt NaCl
+  (with their calculators) within a fixed budget for a fixed seed set;
+  identical results for identical seeds and thread counts; checkpoints
+  resume to the same final state.
+- [ ] 24.11.7 Prototypes and substitutions
+  Description: `prototype_library`, `identify_prototype` against pymatgen
+  `AflowPrototypeMatcher` on the catalogue (labels exact where both
+  libraries contain the prototype); `substitution_candidates` against
+  pymatgen's substitution predictor on the same probability table.
+
+## Task 24.12 — Engines and ecosystem interoperability
+
+- [ ] 24.12.1 Input sets
+  Description: `engine_inputs` (VASP, QE, CP2K, LAMMPS, GULP): generated
+  files parsed by pymatgen/ASE give the requested parameters; QE and LAMMPS
+  inputs accepted by the real programs in a zero-step dry run; VASP sets
+  compared key by key with pymatgen `MPRelaxSet`/`MPStaticSet` where the
+  preset claims equivalence.
+- [ ] 24.12.2 Output parsers and electronic structure
+  Description: `engine_outputs` and `engine_electronic` on recorded outputs
+  from pymatgen's and ASE's test files (licence permitting) and the real
+  runs of 24.7.8: energies, forces, stress, magnetization, band structures,
+  gaps, effective masses and DOS identical to pymatgen/ASE parsers (exact
+  values, identical arrays).
+- [ ] 24.12.3 Job scripts
+  Description: `engine_jobs` scripts pass `shellcheck` and the scheduler
+  syntax checks available offline; failure patterns tested on recorded
+  failing outputs.
+- [ ] 24.12.4 Adapters
+  Description: `ase_adapter`, `pymatgen_adapter`, `phonopy_adapter`,
+  `rdkit_adapter`: round trips through the foreign objects preserve cell,
+  species, positions, charges, magnetic moments and properties exactly, on
+  every catalogue material.
+- [ ] 24.12.5 Fetchers
+  Description: `optimade_fetch`, `cod_fetch`, `materials_project_fetch` on
+  recorded HTTP responses in `ci` and live queries in `full` (COD IDs of the
+  catalogue): the fetched structure equals the catalogue file.
+
+## Task 24.13 — ML, datasets, workflows and provenance
+
+- [ ] 24.13.1 Crystal graphs
+  Description: `crystal_graph` edges, image offsets and distances identical
+  to ASE `neighbor_list` and pymatgen `get_all_neighbors` on the catalogue
+  and the CoRE subset (exact edge sets, 1e-9 Å); kNN truncation ties
+  documented.
+- [ ] 24.13.2 Descriptors on real materials
+  Description: `soap_descriptor`, `acsf_descriptor`, `mbtr_descriptor`
+  against DScribe on the whole catalogue and the CoRE subset (not only the
+  recorded fixtures): SOAP 5e-4, ACSF/MBTR 5e-6; invariance under the
+  24.1.2 rotations, permutations and supercells (L0).
+- [ ] 24.13.3 Datasets, splits and imports
+  Description: `ml_split`: no StructureMatcher cluster or prototype crosses
+  a split (exact); `ml_import` extxyz/OPTIMADE round trips against ASE;
+  `dataset`, `dataset_dedup`, `dataset_parquet` read by pyarrow and pandas
+  with identical values and schema.
+- [ ] 24.13.4 Inference and active learning
+  Description: `onnx_inference` against onnxruntime on the same model and
+  inputs (1e-6); `ml_predict`, `ml_select`, `ml_active_workflow`
+  deterministic for a seed, selection identical to a NumPy reference
+  implementation of the same criteria.
+- [ ] 24.13.5 Workflows and YAML
+  Description: `workflow` and `run`: the YAML parser passes the official
+  yaml-test-suite cases it claims to support (each skipped case listed);
+  workflow documents validated by `jsonschema`; interrupted and resumed runs
+  produce byte-identical outputs to uninterrupted ones.
+- [ ] 24.13.6 Provenance
+  Description: `provenance` records survive every writer that embeds them
+  and are read back exactly; the hash of a provenance record is stable
+  across platforms.
+
+## Task 24.14 — Surfaces, robustness and determinism
+
+- [ ] 24.14.1 Cross-surface parity on every capability
+  Description: extend `scripts/check-surfaces.sh` from 97 fields to one
+  reference case per matrix row on CLI, Python and WASM (`1e-9` relative),
+  including error codes and categories; recorded exceptions only where the
+  parity matrix records them.
+- [ ] 24.14.2 Fuzz targets
+  Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
+  mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
+  workflows, JSON structure schema, project archives, VASP/QE/CP2K/CASTEP
+  outputs, Zeo++ outputs. No panic, no hang, bounded memory; every crash
+  becomes a test.
+- [ ] 24.14.3 Invariant catalogue (proptest)
+  Description: at least: P1 expansion commutes with supercells; symmetry
+  detection invariant under rotation, translation and permutation;
+  standardize ∘ standardize = standardize; asymmetrize ∘ to_p1 = identity;
+  Niggli reduction idempotent; minimum-image distance ≤ any image distance;
+  write ∘ read = identity per format; forces = −∇E; Ewald independent of α;
+  supercell energy = n × cell energy; PXRD positions invariant under
+  setting changes; descriptors invariant under symmetry operations.
+- [ ] 24.14.4 Determinism
+  Description: every matrix row run with `--threads 1` and `--threads N`,
+  twice, and native versus WASM for the `ci` subset: bitwise identical or
+  documented ≤ 1e-12 differences with the reason.
+- [ ] 24.14.5 Errors and limits
+  Description: every error code has at least one test on each surface;
+  `error_category`, CLI exit codes and messages snapshot-tested; limits at,
+  below and above each budget on each surface.
+- [ ] 24.14.6 Agent and MCP
+  Description: `agent_capabilities`, `agent_verbs`, `agent_run`, `mcp`:
+  JSON-RPC 2.0 and MCP protocol conformance (initialize, tools/list,
+  tools/call, errors) checked with the MCP reference client; every verb
+  result validated against its JSON Schema.
+- [ ] 24.14.7 Commands, bindings and packaging
+  Description: model-based testing of commands (random command sequences
+  followed by undo return the exact initial state); `structure_handle`,
+  `structure_from_arrays`, `typed_results`, `typed_arrays`, `batch_api`,
+  `wasm_worker`, `node_entry`, `python_plugins`, `set_threads`, `models`,
+  `ml_backends`, `deprecation_warning`, `report_renderers` (HTML validated
+  by an HTML5 validator) each with an L0 contract test on its surface.
+- [ ] 24.14.8 Performance against the reference libraries
+  Description: keep the `benches/compare` gate and add rows for each Phase
+  24 domain against the reference tool used here (spglib, pymatgen, ASE,
+  Zeo++, RASPA, DScribe), recorded per CPU.
+
+## Task 24.15 — Report and gate
+
+- [ ] 24.15.1 Validation report
+  Description: `docs/guide/validation-report.md` generated by
+  `scripts/validate.sh --tier full`: one row per matrix entry with oracle,
+  tool version, cases, worst measured error, tolerance and margin; replaces
+  the hand-written campaign tables, which keep their history.
+- [ ] 24.15.2 Burn-down to zero
+  Description: the test-strength baseline (24.0.5) is empty; every surviving
+  mutant (24.0.8) is killed or justified; the coverage floors hold.
+- [ ] 24.15.3 Known subsets reconciled
+  Description: every L3 benchmark deviation and every documented subset is
+  either closed or recorded in `docs/roadmap/index.md` "Known subsets" with
+  its measured size; nothing is presented as parity that the report does not
+  show.
+- [ ] 24.15.4 Gate for 2.0
+  Description: `scripts/validate.sh --tier full` and the `campaign` summary
+  are green on the commit that becomes `v2.0.0-rc.1`; the release checklist
+  (AGENTS.md 5.4) gains this step.
+
+---
+
+## Appendix — every capability and the subtask that validates it
+
+Every row of `docs/api/parity.md` and every exported command without a row
+(Task 24.0.4) is listed once. The validation matrix (24.0.4) is the
+machine-checked version of this table.
+
+| Subtask | Capabilities |
+|---|---|
+| 24.2.1 | `element_info`, `element`, `version` |
+| 24.2.2 | `cell_volume`, `lattice_info`, `lattice_minimum_image`, `cell` |
+| 24.2.3 | `read_cif`, `read_structure`, `read`, `structure_info`, `info`, `to_p1` |
+| 24.2.4 | `write`, `convert`, `interop_formats`, `trajectory`, `mcif` (I/O part) |
+| 24.2.5 | `supercell`, `optimal_supercell` |
+| 24.2.6 | `slab` |
+| 24.2.7 | `neighbors`, `distance`, `angle`, `torsion` |
+| 24.2.8 | `bonds`, `rings`, `ring_paths`, `groups` |
+| 24.2.9 | `limits_bounds`, `limits_check`, `project_pack`, `workspace_archive`, `param_schema`, `params` |
+| 24.2.10 | `scene_summary`, `scene_data`, `mesh_stl`, `mesh_export`, `render` |
+| 24.3.1 | `detect_symmetry`, `get_symmetry_dataset`, `symmetry` |
+| 24.3.2 | `standardize`, `primitive_cell`, `reduce_structure` |
+| 24.3.3 | `wyckoff_assignments`, `asymmetrize`, `set_space_group`, `change_setting` |
+| 24.3.4 | `subgroups`, `lower_to_subgroup`, `tolerance_ladder`, `diagnose`, `doctor` |
+| 24.3.5 | `detect_magnetic_symmetry`, `magnetic_moments`, `mcif` |
+| 24.3.6 | `brillouin_zone`, `band_path` |
+| 24.3.7 | `detect_layer_symmetry`, `layer_groups`, `molecular_point_group` |
+| 24.3.8 | `spacegroup` |
+| 24.4.1 | `match_structures`, `compare`, `group_structures`, `periodic_rmsd`, `kabsch_alignment` |
+| 24.4.2 | `voronoi` |
+| 24.4.3 | `bond_valence_sums`, `oxidation_states` |
+| 24.4.4 | `coordination` |
+| 24.4.5 | `radial_distribution`, `structure_fingerprint`, `ml_descriptors` |
+| 24.4.6 | `deform`, `rattle`, `interpolate`, `edit_structure`, `script` |
+| 24.5.1 | `pxrd` |
+| 24.5.2 | `diffraction_profiles` (single-crystal factors) |
+| 24.5.3 | `diffraction_profiles` (profiles, instrument) |
+| 24.5.4 | extinction classes and space-group screen inside `run_automatic` |
+| 24.5.5 | `powder_index`, `indexing_agreement` |
+| 24.5.6 | `powder_lebail`, `powder_pawley` |
+| 24.5.7 | `refine_phase` |
+| 24.5.8 | `run_automatic` |
+| 24.6.1 | `unique_miller_indices`, `slab_terminations` |
+| 24.6.2 | `wulff`, `adsorption_sites` |
+| 24.6.3 | `vacancies`, `substitutions`, `interstitials` |
+| 24.6.4 | `orderings`, `derivative_structures`, `disorder` |
+| 24.6.5 | `special_quasirandom` |
+| 24.6.6 | `lattice_matches`, `stack_slabs` |
+| 24.6.7 | `eos_fit`, `convex_hull` |
+| 24.7.1 | `ff energy`, `ff types` |
+| 24.7.2 | `ff charges` (QEq, EQeq, EEQ), Ewald |
+| 24.7.3 | `elastic_tensor` |
+| 24.7.4 | `ff optimize`, scans |
+| 24.7.5 | `ff vibrations`, `ff thermo`, phonons, `phonopy_adapter` (physics part) |
+| 24.7.6 | `md` |
+| 24.7.7 | `add_hydrogens`, `hydrogens`, `prepare` |
+| 24.7.8 | `ff external`, `ff engines`, quantum adapter |
+| 24.8.1 | `mof_solvent_remove`, `mof_disorder`, `mof_charge_balance` |
+| 24.8.2 | `mof_check` |
+| 24.8.3 | `mof_open_metal_sites` |
+| 24.8.4 | `mof_deconstruct`, `mof_mofid` |
+| 24.8.5 | `net_invariants`, `net_contraction`, `mof_data`, `mof_interpenetrate` |
+| 24.8.6 | `build_mof`, `mof_functionalize`, `mof_stack_layers`, `mof_mixed`, `mof_defects`, `functionalization_sweep`, `mof_dataset` |
+| 24.8.7 | `mof_read_database`, `database_fetch`, `mof_screen`, `mof_deduplicate` |
+| 24.8.8 | `mof_ml_features` |
+| 24.9.1 | `porosity`, `mof_pores`, `mof_descriptors`, `porosity_report`, `zeo_parse` |
+| 24.9.2 | `mof_widom` |
+| 24.9.3 | `mof_gcmc` |
+| 24.9.4 | `mof_raspa` |
+| 24.9.5 | `mof_energy_grid`, `mof_guests`, `mof_forcefield`, isosurfaces |
+| 24.10.1 | `neutron_powder` |
+| 24.10.2 | `electron_diffraction` |
+| 24.10.3 | `magnetic_powder` |
+| 24.10.4 | magnetic form factors |
+| 24.10.5 | `ff ir`, `ff ir-born`, `raman`, `phonon_dos_neutron` |
+| 24.10.6 | `magnetic_orderings` |
+| 24.11.1 | `molecule_from_smiles`, `molecule`, `sketch_roundtrip` |
+| 24.11.2 | `fragment_library`, `fragment_structure`, `substitute_structure`, `place_guest_structure`, `guest` |
+| 24.11.3 | `build_graphene`, `build_nanotube`, `build_c60`, `build_c20`, `twist`, `ribbon`, `build_ztc`, `build_schwarzite`, `build_carbon` |
+| 24.11.4 | `build_polymer` |
+| 24.11.5 | `generate_crystal`, `generate_molecule_crystal`, `generate_layer_crystal`, `generate_rod_crystal` |
+| 24.11.6 | `random_search`, `evolutionary_search`, `search_workflow` |
+| 24.11.7 | `prototype_library`, `identify_prototype`, `substitution_candidates` |
+| 24.12.1 | `engine_inputs` |
+| 24.12.2 | `engine_outputs`, `engine_electronic` |
+| 24.12.3 | `engine_jobs` |
+| 24.12.4 | `ase_adapter`, `pymatgen_adapter`, `phonopy_adapter`, `rdkit_adapter` |
+| 24.12.5 | `optimade_fetch`, `cod_fetch`, `materials_project_fetch` |
+| 24.13.1 | `crystal_graph` |
+| 24.13.2 | `soap_descriptor`, `acsf_descriptor`, `mbtr_descriptor` |
+| 24.13.3 | `ml_split`, `ml_import`, `dataset`, `dataset_dedup`, `dataset_parquet` |
+| 24.13.4 | `onnx_inference`, `ml_predict`, `ml_select`, `ml_active_workflow` |
+| 24.13.5 | `workflow`, `run` |
+| 24.13.6 | `provenance` |
+| 24.14.5 | `error_category`, `limits` |
+| 24.14.6 | `agent_capabilities`, `agent_verbs`, `agent_run`, `mcp`, `skill` |
+| 24.14.7 | `structure_handle`, `structure_from_arrays`, `typed_results`, `typed_arrays`, `batch_api`, `wasm_worker`, `node_entry`, `python_plugins`, `set_threads`, `models`, `ml_backends`, `deprecation_warning`, `report_renderers`, `modules`, `formats`, `capabilities`, `completions`, `man` |

@@ -379,26 +379,35 @@ duplicating.
 
 ## Task 0.8 — Continuous integration
 
-- [ ] 0.8.1 Rust matrix
-  Linux, macOS (arm64), Windows; stable and MSRV 1.89; `fmt`, `clippy -D
+- [ ] ~~0.8.1 Rust matrix~~
+  ~~Linux, macOS (arm64), Windows; stable and MSRV 1.89; `fmt`, `clippy -D
   warnings`, tests with and without default features, doc tests, `cargo-deny`,
-  `cargo hack --each-feature` on the facade crate.
-- [ ] 0.8.2 Python CI
-  maturin wheel build, `pytest` on Python 3.9 and the latest release, `mypy
-  --strict` on the stubs, shared test vectors.
-- [ ] 0.8.3 WASM CI
-  `wasm-pack test --node` and a headless browser run; `.wasm` size budget
-  check; TypeScript type check of the generated definitions.
-- [ ] 0.8.4 Docs CI
-  VitePress build, dead-link check, rules script, parity script.
-  Note: the CI workflow was removed by maintainer decision (2026-11-08). The
-  tag deployment lives in `release.yml` and reuses the `wasm` artifact.
-- [ ] 0.8.5 Speed
-  `Swatinem/rust-cache`, sharing build artifacts between jobs, path filters
-  so documentation-only changes skip the heavy jobs; target under 15 minutes.
-  Note: the CI workflow was removed by maintainer decision (2026-11-08);
-  `release.yml` keeps the Rust caches and builds the CLI/package/docs jobs in
-  parallel where possible. This task stays open because no CI matrix runs.
+  `cargo hack --each-feature` on the facade crate.~~
+  Note: struck by Task 23.1.2. GitHub Actions were removed by maintainer
+  decision on 2026-11-08 because the runner cost was not wanted;
+  `scripts/gate.sh` (Task 17.4.1) runs the same checks locally on the exact
+  commit before every tag.
+- [ ] ~~0.8.2 Python CI~~
+  ~~maturin wheel build, `pytest` on Python 3.9 and the latest release, `mypy
+  --strict` on the stubs, shared test vectors.~~
+  Note: struck by Task 23.1.2; the local gate runs the wheel build, pytest and
+  `mypy --strict`.
+- [ ] ~~0.8.3 WASM CI~~
+  ~~`wasm-pack test --node` and a headless browser run; `.wasm` size budget
+  check; TypeScript type check of the generated definitions.~~
+  Note: struck by Task 23.1.2; the local gate runs the WASM package build,
+  the size budget, `wasm-pack test --node` and the TypeScript check.
+- [ ] ~~0.8.4 Docs CI~~
+  ~~VitePress build, dead-link check, rules script, parity script.~~
+  Note: struck by Task 23.1.2. The CI workflow was removed by maintainer
+  decision (2026-11-08); the local gate runs the VitePress build, the rules
+  and parity scripts, and the tag deployment lives in `release.yml`.
+- [ ] ~~0.8.5 Speed~~
+  ~~`Swatinem/rust-cache`, sharing build artifacts between jobs, path filters
+  so documentation-only changes skip the heavy jobs; target under 15 minutes.~~
+  Note: struck by Task 23.1.2. The CI workflow was removed by maintainer
+  decision (2026-11-08); the local gate replaces it and `release.yml` keeps
+  the Rust caches and the parallel jobs.
 
 ## Task 0.9 — Golden-data oracle from Crystal-Builder
 
