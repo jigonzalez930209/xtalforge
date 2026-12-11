@@ -269,6 +269,8 @@ pub fn layer_group_info(text: &str, symprec: f64) -> Result<JsValue, JsValue> {
 #[wasm_bindgen]
 pub fn magnetic_group_info(text: &str, symprec: f64) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
+    let structure =
+        xtalforge::io::expand_magnetic_asymmetric_unit(&structure).map_err(to_js_error)?;
     let dataset =
         xtalforge::symmetry::detect_magnetic_symmetry(&structure, symprec).map_err(to_js_error)?;
     let object = js_sys::Object::new();
@@ -276,6 +278,11 @@ pub fn magnetic_group_info(text: &str, symprec: f64) -> Result<JsValue, JsValue>
         &object,
         "uni_number",
         JsValue::from_f64(f64::from(dataset.uni_number)),
+    );
+    set(
+        &object,
+        "bns_number",
+        JsValue::from_str(&dataset.bns_number),
     );
     set(
         &object,
