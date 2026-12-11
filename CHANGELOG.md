@@ -30,6 +30,15 @@ essential release, then `0.x.y`).
 - The missing parity rows for `ff_energy`, `ff_optimize`, `ff_charges`,
   `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
   `script`, `trajectory` and `spacegroup`.
+- Bond-valence sums on all 35 catalogue materials and site-resolved
+  oxidation states on the 24 materials pymatgen can assign (Task 24.4.3),
+  including the Fe3O4 eight Fe2+/sixteen Fe3+ split and the 8/3 average.
+- Ordinary and radical Voronoi cells validated against Voro++ 0.4.5 on the
+  35-material catalogue (Task 24.4.2), with `radical_voronoi` exposed on the
+  Rust, CLI (`features voronoi --radii`), Python and WASM surfaces. Face
+  matching now uses the plane normal and offset, so tiny faces are assigned
+  to the correct neighbor; the Voro++ text output sets the 1e-3 A^2 face-area
+  tolerance.
 - Structure matching, equality classes, periodic RMSD and Kabsch alignment
   against pymatgen `StructureMatcher`, scipy and RDKit on 96 pairs with the
   catalogue variants, polymorphs, alloy decorations and near-duplicates
@@ -42,6 +51,10 @@ essential release, then `0.x.y`).
 
 - `MagneticDataset` gained the `bns_number` field; Rust struct literals must
   set it. The Python, WASM and CLI JSON outputs only gained a field.
+- `OxidationReport` gained the `average_by_element` field and its site states
+  are now resolved per symmetry orbit instead of once per element; Rust
+  struct literals must set the new field, while the bindings only gained a
+  field and the Fe3O4 Fe2+/Fe3+ split.
 
 ### Deprecated
 
