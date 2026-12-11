@@ -59,6 +59,9 @@ essential release, then `0.x.y`).
   jsonschema-valid parameter schemas (Task 24.2.9).
 - Slab geometry on 35 faces against ASE and pymatgen, with the vacuum and
   bond-cut conventions recorded as documented deviations (Task 24.2.6).
+- Bond, ring, ring-path and functional-group validation with Open Babel,
+  pymatgen, RDKit and IZA channel sizes, with the missing R.I.N.G.S./CHA and
+  pymatgen metal-bond data recorded as explicit exceptions (Task 24.2.8).
 
 ### Fixed
 
