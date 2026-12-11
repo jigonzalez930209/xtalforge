@@ -1,0 +1,2642 @@
+{
+  "generator": "scripts/reference/symmetry/matcher.py",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "pymatgen": "2026.10.24",
+    "rdkit": "2026.9.3",
+    "scipy": "1.18.1"
+  },
+  "command": "python scripts/reference/symmetry/matcher.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/materials/al2o3.cif",
+      "sha256": "05decfce59dcc8d8d2cc0cd37d1362ee3920195fe8903ed46294cd8e060b923c"
+    },
+    {
+      "path": "tests/materials/anatase.cif",
+      "sha256": "8d3b11eb083e86f3369fe016fe16fcfb16ae212a774979e5d6437a148f097c71"
+    },
+    {
+      "path": "tests/materials/brookite.cif",
+      "sha256": "1ee3a063ef0e5596be57d4aaa7c4627e23396227128fae3804fe7aa99179bc5d"
+    },
+    {
+      "path": "tests/materials/catio3.cif",
+      "sha256": "304cfc14e23010c5c2aea28cef4032ecc76da83c90eef6f5dedbd326a0a77fb7"
+    },
+    {
+      "path": "tests/materials/cscl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/materials/cu.cif",
+      "sha256": "65447378bdb758281b86778ccc7af29d1eae8a72890df9ed25f854b304c23aaf"
+    },
+    {
+      "path": "tests/materials/fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/materials/graphite.cif",
+      "sha256": "cf9afdba99fd21906062bcab45188a0c8da22f116e490e987c538766e07892b9"
+    },
+    {
+      "path": "tests/materials/gypsum.cif",
+      "sha256": "214910ce5873be22c65aeab22e68f3cf39fdd48aaea7805a2facac741d72ec2c"
+    },
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/materials/paracetamol.cif",
+      "sha256": "ab0bbf3fbd8820b5568899a316599bfe6f08b938cf61b39d1bb11b106c59e02d"
+    },
+    {
+      "path": "tests/materials/quartz.cif",
+      "sha256": "a4b8e3e732e7067c6edc0e47e3ceda318defff59c62eb740cbef13efe5ce4da2"
+    },
+    {
+      "path": "tests/materials/rutile.cif",
+      "sha256": "2fba49cbe59f5e371b8ccf50dcdf08673603285d7a48df405caa3bc32a59929b"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/conventional.cif",
+      "sha256": "becf0c15b08fc937e1ec99751f2d0106620601b5f68c428d938b57ceefd309fe"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/origin_shift.cif",
+      "sha256": "a7f683a069a473ac3bb93afbbab4ffa31fce7ce907594c83c35aab8fc76b1598"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/primitive.cif",
+      "sha256": "a4be58e048ca56f127c006ed0730862ab10a927647a6551b08680b898e97fba8"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/rattled_1e-2.cif",
+      "sha256": "ae299c126025d4947c7210e7424bc1db2571c6b08a2f201738d4760866fea5ea"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/rattled_1e-4.cif",
+      "sha256": "6347582af8b4cc11bddf91963d29581f9468fe205a765fd21651a6703132c89f"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/rotated_frame.cif",
+      "sha256": "544a6c8c49d6204bdfa5bb40bf4781471d636adf8d5b277273b434fc3bfbc9f6"
+    },
+    {
+      "path": "tests/materials/variants/al2o3/supercell_2_1_3.cif",
+      "sha256": "8ae369878aef1ebbbe79a85d243c5e9aead8dd288111f7ddfc8f2f24c8dbe9b7"
+    },
+    {
+      "path": "tests/materials/variants/anatase/conventional.cif",
+      "sha256": "98d5cf023916dc84076b4ac2866aad50770d0be7149ee273bfe2f02c3357313c"
+    },
+    {
+      "path": "tests/materials/variants/anatase/origin_shift.cif",
+      "sha256": "9aac15b742087a4273ee94c39dfd91b7e03da6b519d8cfb121cfa0374632b925"
+    },
+    {
+      "path": "tests/materials/variants/anatase/primitive.cif",
+      "sha256": "efaa0eda0f636a3782fb166e1e3c8d6e6d86488bd383c39e7b26f6421f20d227"
+    },
+    {
+      "path": "tests/materials/variants/anatase/rattled_1e-2.cif",
+      "sha256": "0f8b8156a9df77a55e7516731015ca48be106b97143218e2287e16a15793ba24"
+    },
+    {
+      "path": "tests/materials/variants/anatase/rattled_1e-4.cif",
+      "sha256": "69501a09c591c696b5e487d0810a090c356cd6cd2bae14d025dbac334e9b9864"
+    },
+    {
+      "path": "tests/materials/variants/anatase/rotated_frame.cif",
+      "sha256": "e727ffd4a9378d9fa12825aa4b2a1f679051a095e70f198a8e8fabea038f4f08"
+    },
+    {
+      "path": "tests/materials/variants/anatase/supercell_2_1_3.cif",
+      "sha256": "b5d9f876b54e30382a105c9cfc9bf63de4a17771dd9a39db1fbd9d637efd5e12"
+    },
+    {
+      "path": "tests/materials/variants/catio3/axis_permutation_1.cif",
+      "sha256": "86bac00c7888079ba9fb14d347528a77730944eea59705414e30021ecc42f25c"
+    },
+    {
+      "path": "tests/materials/variants/catio3/axis_permutation_2.cif",
+      "sha256": "db84e61b88934dc09ecc6ccc9d29d4dc212ebf125ea2c79d23a8d8c1b6094dce"
+    },
+    {
+      "path": "tests/materials/variants/catio3/conventional.cif",
+      "sha256": "6364441e22e1471a1ea7203d1c5f68e8e994d08f8f63fc9c764967858a2172b8"
+    },
+    {
+      "path": "tests/materials/variants/catio3/origin_shift.cif",
+      "sha256": "b37daf95be267e5ae481303cbb70e70908fe5cfe7e818218538b1c922f12a986"
+    },
+    {
+      "path": "tests/materials/variants/catio3/primitive.cif",
+      "sha256": "6364441e22e1471a1ea7203d1c5f68e8e994d08f8f63fc9c764967858a2172b8"
+    },
+    {
+      "path": "tests/materials/variants/catio3/rattled_1e-2.cif",
+      "sha256": "09dad2d03b23c05c8c9f9191692fd8597f8fe99000e52cb4e49ebe550f3672e5"
+    },
+    {
+      "path": "tests/materials/variants/catio3/rattled_1e-4.cif",
+      "sha256": "04d11f3f38424ead18f5f6543b1d3f71f0b2f906cb95359edaa159a675a2bf21"
+    },
+    {
+      "path": "tests/materials/variants/catio3/rotated_frame.cif",
+      "sha256": "dcc2fb85c6c73cfeada647d7563a87f345d008d9927b804ec598342c6c3b7715"
+    },
+    {
+      "path": "tests/materials/variants/catio3/supercell_2_1_3.cif",
+      "sha256": "e505117595b7eecd84a47bb1fbf5b52f9067b02802fe64bb3065e8bcda87ef52"
+    },
+    {
+      "path": "tests/materials/variants/cscl/conventional.cif",
+      "sha256": "5485f46d317de932a6ce380ee9d60173a9e128213797d4e99827cc2a9392421f"
+    },
+    {
+      "path": "tests/materials/variants/cscl/origin_shift.cif",
+      "sha256": "9043f6f869e90bc64ea404ffb70421f309e87fa44d4231a16ad7a363de3aca1a"
+    },
+    {
+      "path": "tests/materials/variants/cscl/primitive.cif",
+      "sha256": "5485f46d317de932a6ce380ee9d60173a9e128213797d4e99827cc2a9392421f"
+    },
+    {
+      "path": "tests/materials/variants/cscl/rattled_1e-2.cif",
+      "sha256": "4f1e833696432baa3dd86842dc2de087d19c76e0501c6c1ebf74c716def483b8"
+    },
+    {
+      "path": "tests/materials/variants/cscl/rattled_1e-4.cif",
+      "sha256": "d875bab0d2ff3e85c3cc8c6427f1dbade4e9ed2ae58526d73b67a36db67346ea"
+    },
+    {
+      "path": "tests/materials/variants/cscl/rotated_frame.cif",
+      "sha256": "5485f46d317de932a6ce380ee9d60173a9e128213797d4e99827cc2a9392421f"
+    },
+    {
+      "path": "tests/materials/variants/cscl/supercell_2_1_3.cif",
+      "sha256": "5744cc6bb5ee8092c1e77c92d96c4d2bf4c0b3a13471516bc03ae9cf5d248cbd"
+    },
+    {
+      "path": "tests/materials/variants/fe/conventional.cif",
+      "sha256": "564b525f9a853af193d1df86eb878324a6faf2862fc82adf8a531588fb780f30"
+    },
+    {
+      "path": "tests/materials/variants/fe/origin_shift.cif",
+      "sha256": "0d55507248611a829c77d601fa13440a03b3d8103c739e4fd8deb4a4ce5c7572"
+    },
+    {
+      "path": "tests/materials/variants/fe/primitive.cif",
+      "sha256": "926ed1cfb9b6f023690143082b6b7b5f9c9e7ddc5df66fcdbe1baa689ddc22ea"
+    },
+    {
+      "path": "tests/materials/variants/fe/rattled_1e-2.cif",
+      "sha256": "da0ae67af21a3700f74c8d4d42bd95d370c32b700712bb5941d08b175c04dd62"
+    },
+    {
+      "path": "tests/materials/variants/fe/rattled_1e-4.cif",
+      "sha256": "2959fc472e67f8be48f8b56b9800daf4137438ced935ff5ee66ddf051dc5f577"
+    },
+    {
+      "path": "tests/materials/variants/fe/rotated_frame.cif",
+      "sha256": "564b525f9a853af193d1df86eb878324a6faf2862fc82adf8a531588fb780f30"
+    },
+    {
+      "path": "tests/materials/variants/fe/supercell_2_1_3.cif",
+      "sha256": "b5a583ea64be1cb5838a17b276e4c906f6eb5980bdab713a23f9ae39b129a79f"
+    },
+    {
+      "path": "tests/materials/variants/graphite/conventional.cif",
+      "sha256": "18a2c702614ccc86364597da2b0bd1746c8a1c1c16c491554a3ecf3ced7134b6"
+    },
+    {
+      "path": "tests/materials/variants/graphite/origin_shift.cif",
+      "sha256": "32ccf2d23a79d62b2ca533a75814e2b477edaf11807273cda637ff86485ae599"
+    },
+    {
+      "path": "tests/materials/variants/graphite/primitive.cif",
+      "sha256": "18a2c702614ccc86364597da2b0bd1746c8a1c1c16c491554a3ecf3ced7134b6"
+    },
+    {
+      "path": "tests/materials/variants/graphite/rattled_1e-2.cif",
+      "sha256": "d06b201b00895d813f1eaaead7210afbb8aef98f2a5c0a476dd5b30f009aa554"
+    },
+    {
+      "path": "tests/materials/variants/graphite/rattled_1e-4.cif",
+      "sha256": "a645091c101d5e15664b3da4efaafc0b9ff4efa9643bb1e9c2239d27a53cc4b1"
+    },
+    {
+      "path": "tests/materials/variants/graphite/rotated_frame.cif",
+      "sha256": "18a2c702614ccc86364597da2b0bd1746c8a1c1c16c491554a3ecf3ced7134b6"
+    },
+    {
+      "path": "tests/materials/variants/graphite/supercell_2_1_3.cif",
+      "sha256": "8e3ff8fbc1bdb88f4c4fb3718830a0f4583dee92efea6298024c0035e2502cf6"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/axis_permutation_1.cif",
+      "sha256": "a7b12278a4ec6c0e722351cfbbe13560ed19b0335eb71e0aa49eae0e7e8443db"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/axis_permutation_2.cif",
+      "sha256": "c963b83ccdbd077917b75b197eee4491856d112583d038247253fdf6c6e9e3db"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/conventional.cif",
+      "sha256": "5105f82baa6ff1e62de41f07ced470fbf1bdf5cca2cc16aae7d0c9d4032dffb2"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/origin_shift.cif",
+      "sha256": "f3e6a0d7b2db50ae3a4d93d8404a7f8079ae8e92d6ba39f8087662940b499c81"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/primitive.cif",
+      "sha256": "c7bcec52d2c0b56bbb4910b376211b41bf8faa10d45e85f4519b3c48ca122001"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/rattled_1e-2.cif",
+      "sha256": "b0095da653332377f3b7e8d1a157a93cd0d8e6284dfc8084dc3272b463235910"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/rattled_1e-4.cif",
+      "sha256": "48d1cf20f6decf8256641f090acbde60d81de03e5b18b2762dd8d94c21afc239"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/rotated_frame.cif",
+      "sha256": "95734ae151fc6e99813db1791e6bbb6c0d6fb748e7879341039746a66b9e38da"
+    },
+    {
+      "path": "tests/materials/variants/gypsum/supercell_2_1_3.cif",
+      "sha256": "e69be4f5fdd289b6d2442cf6cfcf9c222866c11800d144553b0ffb14cf0765d1"
+    },
+    {
+      "path": "tests/materials/variants/nacl/conventional.cif",
+      "sha256": "08732d86e10e8abbc43acb9abf574e751fe51d95059604ecfa97bd00f918b6ef"
+    },
+    {
+      "path": "tests/materials/variants/nacl/origin_shift.cif",
+      "sha256": "b3d162832a08a4538f396fbc00eae05a00d461c3b576d078e7b633322f869687"
+    },
+    {
+      "path": "tests/materials/variants/nacl/primitive.cif",
+      "sha256": "cf55333c71f290592a56768002c8b9af7f4bb076dedaa22193c4342c25086739"
+    },
+    {
+      "path": "tests/materials/variants/nacl/rattled_1e-2.cif",
+      "sha256": "70f8ffc9db442a240a185df6865ba5487f2daf7eb3a379547d8a45a8a5a917c5"
+    },
+    {
+      "path": "tests/materials/variants/nacl/rattled_1e-4.cif",
+      "sha256": "a9e3f02a598ff63992b8a761716ba763f8c17ec220d35b9924f7d11e5b6cb3ce"
+    },
+    {
+      "path": "tests/materials/variants/nacl/rotated_frame.cif",
+      "sha256": "bc9db7637ebee81d69393858351086f7123e3b25d0b1469bfdfe3437ffc1cc09"
+    },
+    {
+      "path": "tests/materials/variants/nacl/supercell_2_1_3.cif",
+      "sha256": "0318804a25a58c33fed8f495865add19ae169dc1158a48701473f584512b5eac"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/axis_permutation_1.cif",
+      "sha256": "3e0bb63643446a3c0f73799d20ea999e8ea2be9ebe2aa25dc87524580dfc4b2f"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/axis_permutation_2.cif",
+      "sha256": "0098db9ab587c615669ce67c1d0dff5916f555ebd8951783f5692f8f25c26021"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/conventional.cif",
+      "sha256": "69859cc766e6813ab7b8ceb08a4f10f1e2c4edf77aa5c103cf805c2fcab8c67d"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/origin_shift.cif",
+      "sha256": "94dff0f4a22dd52a6307960c2a366a50cd0a73e38c56a8fb13b06bb0868424f2"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/primitive.cif",
+      "sha256": "69859cc766e6813ab7b8ceb08a4f10f1e2c4edf77aa5c103cf805c2fcab8c67d"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/rattled_1e-2.cif",
+      "sha256": "436b15916b4ba5ab8c865693a524c5ebb7f20b84bf4ccfd112af01fcd0175a66"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/rattled_1e-4.cif",
+      "sha256": "74c918627241919425fbceb87b5151d41ab0f2f22717a241089f02557e1dd75b"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/rotated_frame.cif",
+      "sha256": "d2348c461063174daa42ad5550e4a1860c2d6d6ce89df4661544e26a60851ead"
+    },
+    {
+      "path": "tests/materials/variants/paracetamol/supercell_2_1_3.cif",
+      "sha256": "4d5cadf7a6489a8a1c6b9c00d5974f035f23dde88feae5631ff8919084e067c9"
+    },
+    {
+      "path": "tests/materials/variants/quartz/conventional.cif",
+      "sha256": "6960f055f2c5310abe5992bf44e536089bed4b5e684dd6254a30a4485d760803"
+    },
+    {
+      "path": "tests/materials/variants/quartz/origin_shift.cif",
+      "sha256": "55ae0b3745a4c8315960d84d5a7cc7925c42c9f2d82a9492451f6e66a8553ec5"
+    },
+    {
+      "path": "tests/materials/variants/quartz/primitive.cif",
+      "sha256": "6960f055f2c5310abe5992bf44e536089bed4b5e684dd6254a30a4485d760803"
+    },
+    {
+      "path": "tests/materials/variants/quartz/rattled_1e-2.cif",
+      "sha256": "d37b186ea21b1084443bd82f7a8cec31f16a6c1795d5b6776cc21bcd546ec2e7"
+    },
+    {
+      "path": "tests/materials/variants/quartz/rattled_1e-4.cif",
+      "sha256": "14e8e9263df114879aaadb44a74c2c2401e27a8bb228613f43e9a543be2de795"
+    },
+    {
+      "path": "tests/materials/variants/quartz/rotated_frame.cif",
+      "sha256": "6960f055f2c5310abe5992bf44e536089bed4b5e684dd6254a30a4485d760803"
+    },
+    {
+      "path": "tests/materials/variants/quartz/supercell_2_1_3.cif",
+      "sha256": "bed267e575723e02412febecf2b545b13727ea37e2c6a75e01d7c5ff0a3377be"
+    },
+    {
+      "path": "tests/materials/variants/rutile/conventional.cif",
+      "sha256": "7df2d5406955631383162ac3dcc6f66fd5827a84c31951d7419a88fc5b7a48d2"
+    },
+    {
+      "path": "tests/materials/variants/rutile/origin_shift.cif",
+      "sha256": "e769b5b971432435a85292c3f2a39cd490f6cd6259b245faf0e64cd0bcb8d3eb"
+    },
+    {
+      "path": "tests/materials/variants/rutile/primitive.cif",
+      "sha256": "7df2d5406955631383162ac3dcc6f66fd5827a84c31951d7419a88fc5b7a48d2"
+    },
+    {
+      "path": "tests/materials/variants/rutile/rattled_1e-2.cif",
+      "sha256": "6d8b230b51ff4b464b9be0cb8e454e5f4a9bb34e261fb33ad88eb2fcc7beadf2"
+    },
+    {
+      "path": "tests/materials/variants/rutile/rattled_1e-4.cif",
+      "sha256": "9ea2fffed746d182adc70b4cf4153c8de1b57b2a26830fb020bbfc6053e135f0"
+    },
+    {
+      "path": "tests/materials/variants/rutile/rotated_frame.cif",
+      "sha256": "7df2d5406955631383162ac3dcc6f66fd5827a84c31951d7419a88fc5b7a48d2"
+    },
+    {
+      "path": "tests/materials/variants/rutile/supercell_2_1_3.cif",
+      "sha256": "6effe23a6ea56031bc98b0af1144ff6f3aa531ccea6941ae3040ad9c5b048934"
+    },
+    {
+      "path": "tests/materials/variants/si/conventional.cif",
+      "sha256": "d64d1ae988230e9fd975ff100f68af872f75fdea0a56b10a4ddd2adbe991ab9f"
+    },
+    {
+      "path": "tests/materials/variants/si/origin_shift.cif",
+      "sha256": "84e7a1735de26ff2b9e2be36f6562ade2f91a52e590ffdd45796ebf04d763274"
+    },
+    {
+      "path": "tests/materials/variants/si/primitive.cif",
+      "sha256": "a69f701a845819e7b9da1ba55634f8fa2531c9a0b65273ab31e2c6ec57f41cb7"
+    },
+    {
+      "path": "tests/materials/variants/si/rattled_1e-2.cif",
+      "sha256": "1ce1fab75340ba98cf4a7bd8364a98ae688619413d83ce5d4a8431592310d673"
+    },
+    {
+      "path": "tests/materials/variants/si/rattled_1e-4.cif",
+      "sha256": "54a68f1597ab69a0b0102681e55579583495d9d7437d6d2dc464ab29bf52658e"
+    },
+    {
+      "path": "tests/materials/variants/si/rotated_frame.cif",
+      "sha256": "4dfc948154367e668baa6d54506780837582a5467005aaffeebd00045211f1d6"
+    },
+    {
+      "path": "tests/materials/variants/si/supercell_2_1_3.cif",
+      "sha256": "f2d793d040233b474d0dd04dd609de93971606f2257cdbe3cfaa4067d0aeeccd"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/alloy_disordered.cif",
+      "sha256": "d76af370666f3a4348e1c6f11d5ac4a0bed289b759acfc4f25f8272f87a89361"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/alloy_ordered.cif",
+      "sha256": "d75b58a8133018aabcaee00937779db68c6f8f22e228e2165eccb6a1f464ef2b"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/cristobalite.cif",
+      "sha256": "0ff402acc6b6a361fa344756d52079fb6d133688b62d38eb7b6f351e3c059941"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/gypsum_shifted_atom.cif",
+      "sha256": "fd2852b18ed2ccdc1887933df27cf0351c1fcc8f0043a55295e674f1de599093"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/periodic_base.cif",
+      "sha256": "94df35c3ffe8b2151f1df58efea2b0f212249b7dfd9d5804dbe97415354c01ea"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/periodic_rattled.cif",
+      "sha256": "ffbff78110da83d8a819f8e202836b434637d6da82573fde24b188e9c230f9df"
+    },
+    {
+      "path": "tests/reference/symmetry/matcher/periodic_shifted.cif",
+      "sha256": "83ff64376cb59d5d27a717bf5d8fa1a61c0f250e6ff73b68c6a2cc6b37fd74a5"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "kabsch_A": 1e-10,
+    "matcher_exact": 0.5,
+    "rms_A": 1e-06
+  },
+  "cases": [
+    {
+      "pairs": [
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 1.1617593609747085e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 1.8369028369559535e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 3.7645305864278338e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 4.86848218135454e-06,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/corpus/simple/Si.cif",
+          "second": "tests/materials/variants/si/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0004865993803233449,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 7.901943236033085e-17,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 1.3853747672642595e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 2.340842629123685e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 1.3853747672642595e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 1.3882985026936043e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 5.647093278876348e-06,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/nacl.cif",
+          "second": "tests/materials/variants/nacl/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0005647683762224958,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 3.0433068336232183e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 2.0266040417229862e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 3.735110290651852e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 2.0266040417229862e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 4.771602753714605e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 1.4808178690192437e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/variants/anatase/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0014805349438136383,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 3.763612072179563e-17,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 3.763612072179563e-17,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 1.7328971336837678e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 3.763612072179563e-17,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 3.763612072179564e-17,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 2.0069108290021854e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/variants/rutile/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.002006902594345316,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 2.3702327269660387e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 2.3702327269660387e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 6.3292729030613815e-09,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 2.3702327269660387e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 6.329273084957453e-09,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 2.2631101104601048e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/materials/variants/quartz/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.002269388698817916,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 6.19595262523898e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 8.326222607289603e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 9.930466705376565e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 4.0257102385106744e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 6.300977882223716e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 1.3621934586036049e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/al2o3.cif",
+          "second": "tests/materials/variants/al2o3/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.001471036462832141,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 8.654845578415425e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 8.433958438905586e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 8.887980046236744e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 6.029722972207295e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 9.930969150011114e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 1.4296996273658323e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0014293370091008608,
+          "rms_tolerance": 0.0001
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/axis_permutation_1.cif",
+          "kind": "axis_permutation_1",
+          "matched": true,
+          "rms": 7.133485195558949e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/materials/variants/gypsum/axis_permutation_2.cif",
+          "kind": "axis_permutation_2",
+          "matched": true,
+          "rms": 7.634133050744759e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 8.309883337389459e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 8.309883337389459e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 9.529315953155929e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 9.983715205038267e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 1.1918283573432247e-15,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 2.9170412881245147e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0029169176144792047,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/axis_permutation_1.cif",
+          "kind": "axis_permutation_1",
+          "matched": true,
+          "rms": 9.467460749034582e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/paracetamol.cif",
+          "second": "tests/materials/variants/paracetamol/axis_permutation_2.cif",
+          "kind": "axis_permutation_2",
+          "matched": true,
+          "rms": 8.611736143796423e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 3.9672465354964216e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 3.9672465354964216e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 4.767999680511469e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 2.3359135768964785e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 5.161480745751033e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 2.433787852625515e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0024336417567497677,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/axis_permutation_1.cif",
+          "kind": "axis_permutation_1",
+          "matched": true,
+          "rms": 3.9672465354964216e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/catio3.cif",
+          "second": "tests/materials/variants/catio3/axis_permutation_2.cif",
+          "kind": "axis_permutation_2",
+          "matched": true,
+          "rms": 4.0935461158024384e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/fe.cif",
+          "second": "tests/materials/variants/fe/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 0.0,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 1.9191778209816974e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 1.3815610255644919e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/cscl.cif",
+          "second": "tests/materials/variants/cscl/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0013815555280632479,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/primitive.cif",
+          "kind": "primitive",
+          "matched": true,
+          "rms": 1.672385238363647e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/conventional.cif",
+          "kind": "conventional",
+          "matched": true,
+          "rms": 1.672385238363647e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/origin_shift.cif",
+          "kind": "origin_shift",
+          "matched": true,
+          "rms": 4.8683894849374276e-09,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/rotated_frame.cif",
+          "kind": "rotated_frame",
+          "matched": true,
+          "rms": 1.672385238363647e-16,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/supercell_2_1_3.cif",
+          "kind": "supercell_2_1_3",
+          "matched": true,
+          "rms": 2.810765943036754e-09,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/rattled_1e-4.cif",
+          "kind": "rattled_1e-4",
+          "matched": true,
+          "rms": 2.2243545676886405e-05,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/graphite.cif",
+          "second": "tests/materials/variants/graphite/rattled_1e-2.cif",
+          "kind": "rattled_1e-2",
+          "matched": true,
+          "rms": 0.0024766903975486257,
+          "rms_tolerance": 1e-06
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/rutile.cif",
+          "kind": "negative",
+          "matched": false,
+          "rms": null
+        },
+        {
+          "first": "tests/materials/anatase.cif",
+          "second": "tests/materials/brookite.cif",
+          "kind": "negative",
+          "matched": false,
+          "rms": null
+        },
+        {
+          "first": "tests/materials/rutile.cif",
+          "second": "tests/materials/brookite.cif",
+          "kind": "negative",
+          "matched": false,
+          "rms": null
+        },
+        {
+          "first": "tests/materials/quartz.cif",
+          "second": "tests/reference/symmetry/matcher/cristobalite.cif",
+          "kind": "negative",
+          "matched": false,
+          "rms": null
+        },
+        {
+          "first": "tests/materials/gypsum.cif",
+          "second": "tests/reference/symmetry/matcher/gypsum_shifted_atom.cif",
+          "kind": "negative",
+          "matched": false,
+          "rms": null
+        },
+        {
+          "first": "tests/reference/symmetry/matcher/alloy_ordered.cif",
+          "second": "tests/reference/symmetry/matcher/alloy_disordered.cif",
+          "kind": "negative",
+          "matched": false,
+          "rms": null
+        }
+      ],
+      "groups": [
+        [
+          7
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          9
+        ],
+        [
+          8
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "group_files": [
+        "tests/corpus/simple/Si.cif",
+        "tests/materials/variants/si/primitive.cif",
+        "tests/materials/variants/si/conventional.cif",
+        "tests/materials/nacl.cif",
+        "tests/materials/variants/nacl/primitive.cif",
+        "tests/materials/anatase.cif",
+        "tests/materials/rutile.cif",
+        "tests/materials/quartz.cif",
+        "tests/materials/fe.cif",
+        "tests/materials/cu.cif"
+      ],
+      "kabsch": [
+        {
+          "name": "random_0",
+          "points": [
+            [
+              -0.38239252554437275,
+              0.6653138780015324,
+              2.0169683294811325
+            ],
+            [
+              1.9680975668761402,
+              -0.04913636247166692,
+              1.077102431855307
+            ],
+            [
+              1.4140304503659211,
+              -0.1340275795233384,
+              -0.38397019876814475
+            ],
+            [
+              0.040354402851690965,
+              0.24202195385078698,
+              -0.615397865030777
+            ],
+            [
+              -0.9384629782054897,
+              0.9082586414408317,
+              -1.2314970006998796
+            ],
+            [
+              -0.5077767808235234,
+              0.5998343840551619,
+              -0.8570370140799196
+            ],
+            [
+              1.786308304673208,
+              -1.7747612027240642,
+              0.7601222913838783
+            ],
+            [
+              0.24783003183932462,
+              0.403485675513467,
+              -0.659737570148987
+            ],
+            [
+              1.1539803085251268,
+              0.9892890443273963,
+              1.3980795848151952
+            ],
+            [
+              -0.5503245817775466,
+              -0.8309091296686728,
+              1.2644207366269944
+            ],
+            [
+              0.17072876815647736,
+              -1.0169137978066527,
+              -0.7551794878412226
+            ],
+            [
+              -0.9298870662234107,
+              -0.31181874654184405,
+              1.3286200496280374
+            ]
+          ],
+          "reference": [
+            [
+              -1.563228712310141,
+              1.7229764390157833,
+              -0.8479041036314838
+            ],
+            [
+              -1.260502976766249,
+              -0.05962267800409589,
+              -2.7582151367458714
+            ],
+            [
+              -0.4636444171813907,
+              -1.0151991484505167,
+              -1.8090996719930832
+            ],
+            [
+              -0.30435137402728274,
+              -0.6278575723018152,
+              -0.4283208593057192
+            ],
+            [
+              -0.3665233106459822,
+              -0.8195538360759075,
+              0.8911184636928574
+            ],
+            [
+              -0.36548660677233935,
+              -0.6441508717321669,
+              0.26656331794256627
+            ],
+            [
+              0.42616129344360226,
+              0.12455320960367103,
+              -3.240447152090192
+            ],
+            [
+              -0.4891953655495288,
+              -0.7999703614111946,
+              -0.513717382127562
+            ],
+            [
+              -2.0566526536230567,
+              0.38633285744878815,
+              -1.7525263573549816
+            ],
+            [
+              0.08569504041634185,
+              1.4818194705302257,
+              -1.0847714039247138
+            ],
+            [
+              0.8144637676238127,
+              -0.5428382503528529,
+              -1.0303839770209702
+            ],
+            [
+              -0.2832937691567472,
+              1.6097383189507848,
+              -0.569865505850247
+            ]
+          ],
+          "rms": 4.550137020152556e-16,
+          "aligned": [
+            [
+              -1.5632287123101414,
+              1.7229764390157831,
+              -0.8479041036314836
+            ],
+            [
+              -1.2605029767662488,
+              -0.05962267800409575,
+              -2.758215136745872
+            ],
+            [
+              -0.4636444171813905,
+              -1.0151991484505167,
+              -1.8090996719930832
+            ],
+            [
+              -0.3043513740272828,
+              -0.6278575723018152,
+              -0.42832085930571917
+            ],
+            [
+              -0.3665233106459825,
+              -0.8195538360759077,
+              0.8911184636928571
+            ],
+            [
+              -0.3654866067723395,
+              -0.6441508717321671,
+              0.2665633179425664
+            ],
+            [
+              0.42616129344360276,
+              0.12455320960367153,
+              -3.2404471520901925
+            ],
+            [
+              -0.4891953655495288,
+              -0.7999703614111947,
+              -0.513717382127562
+            ],
+            [
+              -2.0566526536230567,
+              0.3863328574487881,
+              -1.7525263573549819
+            ],
+            [
+              0.08569504041634168,
+              1.4818194705302261,
+              -1.0847714039247134
+            ],
+            [
+              0.8144637676238129,
+              -0.5428382503528527,
+              -1.03038397702097
+            ],
+            [
+              -0.28329376915674753,
+              1.609738318950785,
+              -0.5698655058502468
+            ]
+          ],
+          "translation": [
+            -0.316909804494262,
+            -0.034277083822426044,
+            -0.7222972627473614
+          ]
+        },
+        {
+          "name": "random_1",
+          "points": [
+            [
+              1.8398877906476028,
+              1.0176591952842764,
+              0.1126968210724047
+            ],
+            [
+              -0.053951068650227536,
+              0.7017416222630226,
+              -0.6440190945697861
+            ],
+            [
+              0.6607181368756887,
+              0.13220931488227708,
+              0.045917337032080265
+            ],
+            [
+              1.289416610444029,
+              1.4212597484368636,
+              -0.7696639203138986
+            ],
+            [
+              0.8012964164992314,
+              -1.6471183069537714,
+              0.34636688652505415
+            ],
+            [
+              1.1920488497571595,
+              -0.8403241142094385,
+              -1.6993907500622365
+            ],
+            [
+              0.6451910789451812,
+              -0.6015165852546399,
+              0.31985914483841543
+            ],
+            [
+              0.9994977551428549,
+              -1.741252996848257,
+              -1.2742252932504703
+            ],
+            [
+              1.5721374478833128,
+              0.07205515409343613,
+              -0.29392239586922714
+            ],
+            [
+              1.149944452177603,
+              -0.23851833472331602,
+              1.2626690198043171
+            ],
+            [
+              0.540036999646347,
+              -0.5328826370906752,
+              0.8063024599244699
+            ],
+            [
+              -0.21617472242807703,
+              0.44093291983132865,
+              -1.8374952928364257
+            ]
+          ],
+          "reference": [
+            [
+              1.5659934741344546,
+              -0.17447230268098157,
+              -1.419992866755016
+            ],
+            [
+              -0.1795926426006994,
+              0.533856125805967,
+              -0.5772304676323203
+            ],
+            [
+              0.663377313286324,
+              0.9752444881560056,
+              -1.21418365993359
+            ],
+            [
+              0.9245083673339276,
+              -0.524014629181643,
+              -0.5769095823653902
+            ],
+            [
+              1.271758501740699,
+              2.6775750403088745,
+              -1.3035256492942786
+            ],
+            [
+              1.426047141472262,
+              1.5512569912641145,
+              0.6190588896126532
+            ],
+            [
+              0.844018787308969,
+              1.7150272086528575,
+              -1.3978384568791435
+            ],
+            [
+              1.4809492166656875,
+              2.5162518153428586,
+              0.31037589215952965
+            ],
+            [
+              1.556700007511417,
+              0.7508620124945149,
+              -0.8957157711367821
+            ],
+            [
+              1.2385134793820018,
+              1.350567934773836,
+              -2.391305886451603
+            ],
+            [
+              0.7264982239953162,
+              1.73684949117441,
+              -1.8858013685944306
+            ],
+            [
+              -0.27195344629700274,
+              0.6794735305565941,
+              0.6430105668819253
+            ]
+          ],
+          "rms": 3.7410013270799455e-16,
+          "aligned": [
+            [
+              1.5659934741344548,
+              -0.17447230268098135,
+              -1.419992866755016
+            ],
+            [
+              -0.17959264260069918,
+              0.5338561258059671,
+              -0.5772304676323202
+            ],
+            [
+              0.6633773132863242,
+              0.9752444881560057,
+              -1.2141836599335898
+            ],
+            [
+              0.9245083673339279,
+              -0.5240146291816425,
+              -0.57690958236539
+            ],
+            [
+              1.2717585017406987,
+              2.6775750403088745,
+              -1.3035256492942788
+            ],
+            [
+              1.426047141472262,
+              1.5512569912641152,
+              0.6190588896126533
+            ],
+            [
+              0.8440187873089691,
+              1.7150272086528575,
+              -1.3978384568791435
+            ],
+            [
+              1.4809492166656875,
+              2.5162518153428586,
+              0.3103758921595293
+            ],
+            [
+              1.556700007511417,
+              0.7508620124945152,
+              -0.8957157711367821
+            ],
+            [
+              1.2385134793820018,
+              1.350567934773836,
+              -2.391305886451603
+            ],
+            [
+              0.7264982239953162,
+              1.73684949117441,
+              -1.8858013685944308
+            ],
+            [
+              -0.27195344629700247,
+              0.6794735305565944,
+              0.6430105668819251
+            ]
+          ],
+          "translation": [
+            0.0611341603647062,
+            1.2702082918617288,
+            -1.133960842476706
+          ]
+        },
+        {
+          "name": "random_2",
+          "points": [
+            [
+              -0.12599958954848703,
+              -0.023897033810166533,
+              1.1728195972335373
+            ],
+            [
+              -1.6107297487089043,
+              0.3475911098678376,
+              1.1992789070474001
+            ],
+            [
+              0.3680988041856444,
+              -0.19100438900350664,
+              1.856695684429789
+            ],
+            [
+              0.34213157233993774,
+              2.0881513346580345,
+              0.6031060759735852
+            ],
+            [
+              0.964368364294876,
+              -0.7421256396392883,
+              1.1640291591860636
+            ],
+            [
+              0.5403795176016443,
+              -2.518050086345154,
+              0.509765469199966
+            ],
+            [
+              -0.24525655617846728,
+              -0.27896805743667424,
+              -0.8435883124151372
+            ],
+            [
+              0.06166102807018336,
+              -0.8281377763099487,
+              -0.3018671541157121
+            ],
+            [
+              1.8199026108591618,
+              0.4046495076345496,
+              1.1698649485486938
+            ],
+            [
+              0.7934155916734982,
+              0.5852155220830899,
+              -2.5133032396308144
+            ],
+            [
+              -1.0313949641335276,
+              2.554904960132134,
+              1.4980441986953312
+            ],
+            [
+              0.6587321737919388,
+              0.5324140745134596,
+              1.0579979022042105
+            ]
+          ],
+          "reference": [
+            [
+              2.1971048295605913,
+              -1.1953331029850953,
+              -1.122869239251394
+            ],
+            [
+              2.9445745512753603,
+              -2.432697235579748,
+              -1.6262043164888167
+            ],
+            [
+              2.554367385267362,
+              -0.4620144964812285,
+              -0.8501938257387146
+            ],
+            [
+              1.672852868016668,
+              -2.327530362156945,
+              0.7339446552807718
+            ],
+            [
+              1.6164210205035996,
+              -0.025913085259241964,
+              -1.113121786148132
+            ],
+            [
+              1.0732728287647721,
+              0.4197703275069371,
+              -2.9209081385576052
+            ],
+            [
+              0.4531743964341932,
+              -1.9949935167832373,
+              -1.8043633157459387
+            ],
+            [
+              0.7369439913532289,
+              -1.2332932694619874,
+              -1.973286810937941
+            ],
+            [
+              1.3299167274615906,
+              -0.08651601761377248,
+              0.2873455346220699
+            ],
+            [
+              -1.4201237393043369,
+              -2.4827022897669973,
+              -0.8735060359252973
+            ],
+            [
+              3.142292476157542,
+              -3.1703669150178913,
+              0.5449416923965766
+            ],
+            [
+              1.782724834378083,
+              -1.0173677927312985,
+              -0.26549675355579083
+            ]
+          ],
+          "rms": 7.577492422210978e-16,
+          "aligned": [
+            [
+              2.1971048295605913,
+              -1.1953331029850955,
+              -1.122869239251394
+            ],
+            [
+              2.94457455127536,
+              -2.4326972355797483,
+              -1.6262043164888171
+            ],
+            [
+              2.554367385267362,
+              -0.46201449648122883,
+              -0.8501938257387143
+            ],
+            [
+              1.6728528680166679,
+              -2.3275303621569465,
+              0.7339446552807717
+            ],
+            [
+              1.6164210205035996,
+              -0.025913085259241964,
+              -1.1131217861481317
+            ],
+            [
+              1.073272828764772,
+              0.419770327506938,
+              -2.920908138557605
+            ],
+            [
+              0.45317439643419277,
+              -1.9949935167832376,
+              -1.804363315745939
+            ],
+            [
+              0.7369439913532285,
+              -1.2332932694619871,
+              -1.9732868109379407
+            ],
+            [
+              1.3299167274615906,
+              -0.08651601761377292,
+              0.28734553462207046
+            ],
+            [
+              -1.420123739304337,
+              -2.4827022897669977,
+              -0.8735060359252973
+            ],
+            [
+              3.1422924761575417,
+              -3.170366915017892,
+              0.5449416923965759
+            ],
+            [
+              1.7827248343780828,
+              -1.017367792731299,
+              -0.2654967535557907
+            ]
+          ],
+          "translation": [
+            1.1078972341231985,
+            -1.6233179892351703,
+            -1.27256400746108
+          ]
+        },
+        {
+          "name": "random_3",
+          "points": [
+            [
+              -0.6157107381839503,
+              1.5180778442344107,
+              0.4351997713847518
+            ],
+            [
+              -2.1218195896431467,
+              0.5457159886720462,
+              0.7964012813984093
+            ],
+            [
+              -0.45481301136883595,
+              -0.019282333384079187,
+              -0.5747165193245013
+            ],
+            [
+              -1.3824586583853016,
+              -1.0874521714816736,
+              1.2132486232043476
+            ],
+            [
+              -0.18516297734755077,
+              -1.3238212723551246,
+              0.47269937513741317
+            ],
+            [
+              -0.8791690503366819,
+              -0.9553909758746266,
+              -1.3121238214446826
+            ],
+            [
+              -0.900349501186581,
+              1.0577633943319753,
+              0.6686065121560316
+            ],
+            [
+              1.8083490963266062,
+              -0.33741218759857244,
+              -0.37184304480756925
+            ],
+            [
+              0.21634906998347925,
+              -1.4738263458744927,
+              -1.5531425930870923
+            ],
+            [
+              -0.8906843785930513,
+              1.430372768566764,
+              -0.7055033941784068
+            ],
+            [
+              0.18002338369313392,
+              -0.3590259114302818,
+              2.118993863444268
+            ],
+            [
+              -0.09291949629460061,
+              -0.7331071054171886,
+              -1.346289119128751
+            ]
+          ],
+          "reference": [
+            [
+              1.6497011532692065,
+              -1.4505881654903767,
+              1.3281296794395283
+            ],
+            [
+              0.43245811919895244,
+              -1.2119028703018517,
+              -0.015621304672029712
+            ],
+            [
+              0.04408564276312649,
+              -1.124988058334575,
+              2.1797626468050444
+            ],
+            [
+              -0.3454837882963301,
+              0.3727083141145221,
+              0.505404908839507
+            ],
+            [
+              -0.37836066826548453,
+              0.4965370848383235,
+              1.9271594709198974
+            ],
+            [
+              -1.2069448988891214,
+              -1.219507517150523,
+              2.3414278048712287
+            ],
+            [
+              1.2799752017570019,
+              -1.1232784764225945,
+              1.0063247493174627
+            ],
+            [
+              0.8272851617178039,
+              0.11703518948103642,
+              3.9427838440424186
+            ],
+            [
+              -1.2706299952876643,
+              -0.6241232332799611,
+              3.422393574966369
+            ],
+            [
+              0.9371047163381463,
+              -2.2807806096624663,
+              1.761134551070602
+            ],
+            [
+              1.2928981586749528,
+              1.166165550033969,
+              1.197112649849384
+            ],
+            [
+              -0.7230388758490988,
+              -1.0637971642389428,
+              2.98201737294465
+            ]
+          ],
+          "rms": 5.115993348727355e-16,
+          "aligned": [
+            [
+              1.6497011532692063,
+              -1.4505881654903772,
+              1.328129679439528
+            ],
+            [
+              0.4324581191989524,
+              -1.211902870301852,
+              -0.015621304672029712
+            ],
+            [
+              0.04408564276312618,
+              -1.124988058334575,
+              2.179762646805044
+            ],
+            [
+              -0.34548378829632975,
+              0.3727083141145221,
+              0.5054049088395063
+            ],
+            [
+              -0.3783606682654844,
+              0.4965370848383234,
+              1.927159470919897
+            ],
+            [
+              -1.2069448988891214,
+              -1.2195075171505225,
+              2.3414278048712287
+            ],
+            [
+              1.2799752017570016,
+              -1.1232784764225947,
+              1.0063247493174625
+            ],
+            [
+              0.8272851617178035,
+              0.11703518948103608,
+              3.9427838440424186
+            ],
+            [
+              -1.2706299952876645,
+              -0.6241232332799609,
+              3.422393574966369
+            ],
+            [
+              0.937104716338146,
+              -2.2807806096624663,
+              1.7611345510706016
+            ],
+            [
+              1.2928981586749533,
+              1.1661655500339685,
+              1.1971126498493836
+            ],
+            [
+              -0.7230388758490991,
+              -1.0637971642389425,
+              2.98201737294465
+            ]
+          ],
+          "translation": [
+            0.5146893938878033,
+            -0.5644072709166525,
+            2.222272074946087
+          ]
+        }
+      ],
+      "rdkit": [
+        {
+          "name": "rdkit_0",
+          "points": [
+            [
+              0.4979279522759745,
+              0.06544224757857761,
+              -1.552736909364753
+            ],
+            [
+              2.9274223811560702,
+              0.422320776128457,
+              -0.9545792111204787
+            ],
+            [
+              1.7339280092301577,
+              -0.6263878455091728,
+              1.9502815522246082
+            ],
+            [
+              -0.9695541684298195,
+              0.404077942413364,
+              0.29674226521512437
+            ],
+            [
+              1.337097148413775,
+              -0.492834375414369,
+              -1.0920739281174996
+            ],
+            [
+              0.9829071587114395,
+              -0.7413203028952899,
+              0.5976559989509292
+            ],
+            [
+              -1.1762906950622694,
+              0.6714186373636875,
+              0.22510360574513488
+            ],
+            [
+              -0.9477664736225326,
+              0.4687395309862579,
+              0.26321674904412845
+            ],
+            [
+              0.874401453239124,
+              0.8114362323718295,
+              -0.7728442527147087
+            ],
+            [
+              1.2906054421275388,
+              1.0827191851811715,
+              0.6146920830941837
+            ],
+            [
+              1.3814965014287313,
+              -1.9450741643377183,
+              0.6661278212349158
+            ],
+            [
+              -0.43676947530139376,
+              0.9198021273243621,
+              2.4034227127080494
+            ]
+          ],
+          "reference": [
+            [
+              0.5979279522759745,
+              1.752736909364753,
+              0.36544224757857724
+            ],
+            [
+              3.0274223811560703,
+              1.154579211120479,
+              0.7223207761284567
+            ],
+            [
+              1.8339280092301578,
+              -1.7502815522246085,
+              -0.3263878455091724
+            ],
+            [
+              -0.8695541684298195,
+              -0.09674226521512425,
+              0.7040779424133641
+            ],
+            [
+              1.4370971484137751,
+              1.2920739281174995,
+              -0.1928343754143692
+            ],
+            [
+              1.0829071587114396,
+              -0.39765599895092935,
+              -0.44132030289528984
+            ],
+            [
+              -1.0762906950622693,
+              -0.025103605745134733,
+              0.9714186373636875
+            ],
+            [
+              -0.8477664736225327,
+              -0.06321674904412833,
+              0.7687395309862579
+            ],
+            [
+              0.974401453239124,
+              0.972844252714709,
+              1.1114362323718292
+            ],
+            [
+              1.390605442127539,
+              -0.41469208309418343,
+              1.3827191851811718
+            ],
+            [
+              1.4814965014287313,
+              -0.4661278212349162,
+              -1.645074164337718
+            ],
+            [
+              -0.3367694753013938,
+              -2.2034227127080492,
+              1.2198021273243627
+            ]
+          ],
+          "aligned": [
+            [
+              0.5979279522759744,
+              1.752736909364753,
+              0.36544224757857735
+            ],
+            [
+              3.0274223811560703,
+              1.154579211120479,
+              0.7223207761284567
+            ],
+            [
+              1.8339280092301578,
+              -1.7502815522246082,
+              -0.3263878455091724
+            ],
+            [
+              -0.8695541684298195,
+              -0.09674226521512436,
+              0.7040779424133642
+            ],
+            [
+              1.4370971484137751,
+              1.2920739281174995,
+              -0.19283437541436915
+            ],
+            [
+              1.0829071587114396,
+              -0.3976559989509294,
+              -0.44132030289528973
+            ],
+            [
+              -1.0762906950622693,
+              -0.025103605745134816,
+              0.9714186373636875
+            ],
+            [
+              -0.8477664736225327,
+              -0.06321674904412844,
+              0.7687395309862581
+            ],
+            [
+              0.974401453239124,
+              0.9728442527147089,
+              1.1114362323718294
+            ],
+            [
+              1.390605442127539,
+              -0.4146920830941834,
+              1.3827191851811718
+            ],
+            [
+              1.4814965014287313,
+              -0.46612782123491614,
+              -1.645074164337718
+            ],
+            [
+              -0.3367694753013936,
+              -2.2034227127080497,
+              1.2198021273243627
+            ]
+          ]
+        },
+        {
+          "name": "rdkit_1",
+          "points": [
+            [
+              -0.7356463557974561,
+              0.23100436251242834,
+              1.105122023709639
+            ],
+            [
+              1.028451648571222,
+              -0.6909061239286349,
+              0.8578473085255185
+            ],
+            [
+              -1.2715312649321298,
+              -0.11618878506833982,
+              -0.4594035452747515
+            ],
+            [
+              -0.3736120818116138,
+              0.196649576598393,
+              0.08277995695895546
+            ],
+            [
+              -1.3843434870851883,
+              -0.5021826976437356,
+              1.0505533116109547
+            ],
+            [
+              -0.5045290375222324,
+              0.4808951717400021,
+              -1.218934648287897
+            ],
+            [
+              0.8018877717292837,
+              1.6815931788285745,
+              -1.173772136291994
+            ],
+            [
+              -2.275504383699139,
+              0.12703265886478507,
+              -0.05743699055564366
+            ],
+            [
+              -1.8008026869613833,
+              0.9487704610356764,
+              2.002971048365338
+            ],
+            [
+              -0.5315000631943362,
+              -1.0364740593040567,
+              2.051974656529357
+            ],
+            [
+              0.35959221298826377,
+              -0.9098744808096131,
+              0.7905294845706894
+            ],
+            [
+              0.6086077976526377,
+              -0.2542944718895917,
+              0.6839794714778494
+            ]
+          ],
+          "reference": [
+            [
+              -0.22922985311070335,
+              -0.19024529951449332,
+              1.547056363446932
+            ],
+            [
+              1.5549723195564047,
+              0.050595989473504216,
+              0.6629050306053704
+            ],
+            [
+              -1.0373035895907947,
+              -0.5121870734750356,
+              0.0983237089652669
+            ],
+            [
+              -0.26812731116390076,
+              0.14518441554730335,
+              0.5158404489487723
+            ],
+            [
+              -0.43131643814150855,
+              -1.1376669943944673,
+              1.3957218932069189
+            ],
+            [
+              -0.9534315861489001,
+              0.5203785318793722,
+              -0.5713500343245108
+            ],
+            [
+              -0.438969655605122,
+              2.211870502809987,
+              -0.4144294476903953
+            ],
+            [
+              -1.8311306251637571,
+              -0.9235638961088752,
+              0.7535363099594387
+            ],
+            [
+              -1.1262089067052528,
+              -0.3251796399080557,
+              2.8249845125532316
+            ],
+            [
+              0.856266659644233,
+              -1.2770802448126573,
+              1.9773984242627982
+            ],
+            [
+              1.090513484506275,
+              -0.4824194634120326,
+              0.6678338067845729
+            ],
+            [
+              0.948697690818184,
+              0.21004683146563882,
+              0.7272099460191694
+            ]
+          ],
+          "aligned": [
+            [
+              -0.22922985311073013,
+              -0.1902452995142895,
+              1.5470563634469432
+            ],
+            [
+              1.5549723195564087,
+              0.05059598947347846,
+              0.6629050306053816
+            ],
+            [
+              -1.0373035895907585,
+              -0.5121870734752706,
+              0.09832370896534037
+            ],
+            [
+              -0.2681273111638923,
+              0.14518441554720385,
+              0.5158404489486834
+            ],
+            [
+              -0.4313164381415134,
+              -1.137666994394311,
+              1.3957218932072
+            ],
+            [
+              -0.9534315861488548,
+              0.5203785318789421,
+              -0.5713500343247371
+            ],
+            [
+              -0.4389696556051113,
+              2.2118705028096115,
+              -0.4144294476910975
+            ],
+            [
+              -1.83113062516374,
+              -0.9235638961089311,
+              0.7535363099596014
+            ],
+            [
+              -1.1262089067053276,
+              -0.3251796399074921,
+              2.824984512553247
+            ],
+            [
+              0.8562666596442073,
+              -1.2770802448123089,
+              1.9773984242631715
+            ],
+            [
+              1.0905134845062876,
+              -0.48241946341206476,
+              0.6678338067847222
+            ],
+            [
+              0.9486976908181829,
+              0.21004683146562173,
+              0.7272099460191097
+            ]
+          ]
+        },
+        {
+          "name": "rdkit_2",
+          "points": [
+            [
+              -0.7500863498463132,
+              0.6146371866008549,
+              -2.2511875963999506
+            ],
+            [
+              -0.3065635574148383,
+              0.27022502076092064,
+              -0.1366857161340463
+            ],
+            [
+              0.7021833033273985,
+              0.7948329992721476,
+              -0.7752593615348862
+            ],
+            [
+              1.0410477907276743,
+              -0.16094903298693394,
+              0.05170885062673314
+            ],
+            [
+              -1.3686884121875496,
+              0.805760954634557,
+              1.608074222668841
+            ],
+            [
+              -1.0225890725080877,
+              1.561538039479583,
+              -2.453969833564997
+            ],
+            [
+              0.9768835063810918,
+              1.1523720281571632,
+              1.4733313322227977
+            ],
+            [
+              -1.5062794658473484,
+              -1.2223917429958018,
+              -0.8127099949006328
+            ],
+            [
+              0.09770840036170883,
+              3.1262407015536358,
+              1.0059749103955702
+            ],
+            [
+              0.4560330929580106,
+              0.5183026859106171,
+              -0.03336951862144415
+            ],
+            [
+              -0.3854243927534839,
+              -0.6020551816021109,
+              0.2484880661417296
+            ],
+            [
+              0.8142930331718273,
+              -0.37002405121615756,
+              0.9042027332986484
+            ]
+          ],
+          "reference": [
+            [
+              -0.6500863498463132,
+              2.4511875963999508,
+              0.9146371866008542
+            ],
+            [
+              -0.2065635574148383,
+              0.33668571613404635,
+              0.5702250207609205
+            ],
+            [
+              0.8021833033273985,
+              0.9752593615348863,
+              1.0948329992721473
+            ],
+            [
+              1.1410477907276744,
+              0.14829114937326685,
+              0.13905096701306605
+            ],
+            [
+              -1.2686884121875495,
+              -1.4080742226688407,
+              1.1057609546345573
+            ],
+            [
+              -0.9225890725080877,
+              2.6539698335649975,
+              1.8615380394795826
+            ],
+            [
+              1.0768835063810918,
+              -1.2733313322227975,
+              1.4523720281571635
+            ],
+            [
+              -1.4062794658473483,
+              1.0127099949006326,
+              -0.922391742995802
+            ],
+            [
+              0.19770840036170884,
+              -0.8059749103955696,
+              3.426240701553636
+            ],
+            [
+              0.5560330929580106,
+              0.23336951862144428,
+              0.8183026859106171
+            ],
+            [
+              -0.28542439275348386,
+              -0.048488066141729735,
+              -0.3020551816021109
+            ],
+            [
+              0.9142930331718273,
+              -0.7042027332986485,
+              -0.07002405121615735
+            ]
+          ],
+          "aligned": [
+            [
+              -0.6500863498463131,
+              2.4511875963999508,
+              0.9146371866008542
+            ],
+            [
+              -0.20656355741483828,
+              0.33668571613404635,
+              0.5702250207609205
+            ],
+            [
+              0.8021833033273985,
+              0.9752593615348862,
+              1.0948329992721473
+            ],
+            [
+              1.1410477907276744,
+              0.14829114937326676,
+              0.13905096701306605
+            ],
+            [
+              -1.2686884121875495,
+              -1.4080742226688407,
+              1.1057609546345573
+            ],
+            [
+              -0.9225890725080877,
+              2.6539698335649975,
+              1.8615380394795826
+            ],
+            [
+              1.0768835063810918,
+              -1.2733313322227975,
+              1.4523720281571635
+            ],
+            [
+              -1.4062794658473483,
+              1.0127099949006326,
+              -0.922391742995802
+            ],
+            [
+              0.19770840036170884,
+              -0.8059749103955696,
+              3.426240701553636
+            ],
+            [
+              0.5560330929580106,
+              0.23336951862144423,
+              0.8183026859106171
+            ],
+            [
+              -0.28542439275348386,
+              -0.048488066141729735,
+              -0.3020551816021109
+            ],
+            [
+              0.9142930331718273,
+              -0.7042027332986486,
+              -0.07002405121615735
+            ]
+          ]
+        }
+      ],
+      "periodic": [
+        {
+          "first": "tests/reference/symmetry/matcher/periodic_base.cif",
+          "second": "tests/reference/symmetry/matcher/periodic_shifted.cif",
+          "rms": 0.06000000000000009,
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "first": "tests/reference/symmetry/matcher/periodic_base.cif",
+          "second": "tests/reference/symmetry/matcher/periodic_rattled.cif",
+          "rms": 0.021142374511865743,
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
