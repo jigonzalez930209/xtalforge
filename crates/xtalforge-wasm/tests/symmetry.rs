@@ -15,8 +15,8 @@ use xtalforge_wasm::{
     asymmetrize_info, asymmetrize_text, brillouin_zone, change_setting_info, change_setting_text,
     detect_symmetry, diagnose_info, kpath_info, layer_group_info, lower_to_subgroup_info,
     lower_to_subgroup_text, magnetic_group_info, pointgroup_info, primitive_info, reduce_info,
-    set_space_group_info, set_space_group_text, standardize_info, standardize_text, subgroups_info,
-    to_p1_info, tolerance_ladder_info, wyckoff_info,
+    set_space_group_info, set_space_group_text, spacegroup_info, standardize_info,
+    standardize_text, subgroups_info, to_p1_info, tolerance_ladder_info, wyckoff_info,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -159,6 +159,20 @@ fn layer_group_export() {
     let groups = xtalforge_wasm::layer_groups_info().expect("layer groups");
     let groups: js_sys::Array = groups.unchecked_into();
     assert_eq!(groups.length(), 80);
+}
+
+#[wasm_bindgen_test]
+fn spacegroup_catalogue_export() {
+    let value = spacegroup_info("225").expect("spacegroup");
+    assert_eq!(property(&value, "number").as_f64(), Some(225.0));
+    let wyckoffs = property(&value, "wyckoffs");
+    let wyckoffs: js_sys::Array = wyckoffs.unchecked_into();
+    assert_eq!(wyckoffs.length(), 12);
+    let conditions = property(&value, "reflection_conditions");
+    let absent = property(&conditions, "absent");
+    let absent: js_sys::Array = absent.unchecked_into();
+    assert!(absent.length() > 0);
+    assert!(spacegroup_info("not-a-group").is_err());
 }
 
 #[wasm_bindgen_test]
