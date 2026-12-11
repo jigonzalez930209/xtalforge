@@ -224,7 +224,7 @@ pub(crate) fn pores(
         let pores = &report.descriptors;
         println!(
             "PLD={:.3} LCD={:.3} ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} channels={}",
-            pores.pld,
+            pores.pld_voxel,
             pores.lcd,
             pores.asa_m2_g,
             pores.asa_m2_cm3,
@@ -422,7 +422,7 @@ pub(crate) fn database(cli: &Cli, action: &DatabaseAction) -> Result<(), CliErro
                 for record in &records {
                     println!(
                         "  {} MOFkey={} PLD={:.3} LCD={:.3} Henry={:?}",
-                        record.id, record.mofkey, record.pores.pld, record.pores.lcd, record.henry
+                        record.id, record.mofkey, record.pores.pld_voxel, record.pores.lcd, record.henry
                     );
                 }
                 Ok(())
