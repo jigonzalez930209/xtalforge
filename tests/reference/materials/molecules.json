@@ -1,0 +1,129 @@
+{
+  "generator": "scripts/reference/materials/molecules.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24",
+    "rdkit": "2026.9.3"
+  },
+  "command": "python scripts/reference/materials/molecules.py",
+  "inputs": [],
+  "created": "2026-12-11",
+  "machine": "reference-container",
+  "tolerances": {
+    "point_group_tolerance_A": 0.3,
+    "symbol_exact": 0.5
+  },
+  "cases": [
+    {
+      "name": "water",
+      "smiles": "O",
+      "file": "tests/materials/molecules/water.xyz",
+      "n_atoms": 3,
+      "schoenflies": "C2v",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "ammonia",
+      "smiles": "N",
+      "file": "tests/materials/molecules/ammonia.xyz",
+      "n_atoms": 4,
+      "schoenflies": "C3v",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "methane",
+      "smiles": "C",
+      "file": "tests/materials/molecules/methane.xyz",
+      "n_atoms": 5,
+      "schoenflies": "Td",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "benzene",
+      "smiles": "c1ccccc1",
+      "file": "tests/materials/molecules/benzene.xyz",
+      "n_atoms": 12,
+      "schoenflies": "D6h",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "ethane",
+      "smiles": "CC",
+      "file": "tests/materials/molecules/ethane.xyz",
+      "n_atoms": 8,
+      "schoenflies": "D3d",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "allene",
+      "smiles": "C=C=C",
+      "file": "tests/materials/molecules/allene.xyz",
+      "n_atoms": 7,
+      "schoenflies": "D2d",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "h2o2",
+      "smiles": "OO",
+      "file": "tests/materials/molecules/h2o2.xyz",
+      "n_atoms": 4,
+      "schoenflies": "C2",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "chfclbr",
+      "smiles": "C(F)(Cl)Br",
+      "file": "tests/materials/molecules/chfclbr.xyz",
+      "n_atoms": 5,
+      "schoenflies": "C1",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "cyclohexane",
+      "smiles": "C1CCCCC1",
+      "file": "tests/materials/molecules/cyclohexane.xyz",
+      "n_atoms": 18,
+      "schoenflies": "D3d",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "bdc",
+      "smiles": "O=C(O)c1ccc(C(=O)O)cc1",
+      "file": "tests/materials/molecules/bdc.xyz",
+      "n_atoms": 18,
+      "schoenflies": "C2h",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "btc",
+      "smiles": "O=C(O)c1cc(C(=O)O)cc(C(=O)O)c1",
+      "file": "tests/materials/molecules/btc.xyz",
+      "n_atoms": 21,
+      "schoenflies": "C3h",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "porphine",
+      "smiles": "c1cc2cc3ccc(cc4ccc(cc5ccc(cc1[nH]2)[nH]5)[nH]4)[nH]3",
+      "file": "tests/materials/molecules/porphine.xyz",
+      "n_atoms": 40,
+      "schoenflies": "C1",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "sf6",
+      "smiles": "S(F)(F)(F)(F)(F)F",
+      "file": "tests/materials/molecules/sf6.xyz",
+      "n_atoms": 7,
+      "schoenflies": "Oh",
+      "source": "analytic geometry"
+    },
+    {
+      "name": "ferrocene",
+      "smiles": "staggered Cp2Fe",
+      "file": "tests/materials/molecules/ferrocene.xyz",
+      "n_atoms": 21,
+      "schoenflies": "D5d",
+      "source": "analytic geometry"
+    }
+  ]
+}
