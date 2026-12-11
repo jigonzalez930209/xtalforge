@@ -208,10 +208,13 @@ named in the acceptance line.
   of the validation set; ASA/AV within 2 % MC error).
   Note: `tests/reference/mof/zeo_pores.json` records real Zeo++ 0.3
   D_i/D_f/D_if for HKUST-1, MOF-5, ZIF-8, MOF-74 and UiO-66, and
-  `zeo_pores.rs` guards against further regression. The current voxel
-  values still differ: LCD errors 0.000-1.96 A and PLD errors 0.12-6.76 A,
-  so the 0.05 A acceptance is not met. The radical Voronoi network and the
-  explicit `pld_voxel` naming are still to do.
+  `zeo_pores.rs` guards against further regression. The periodic union bug
+  that counted a boundary-cut cavity as a channel is fixed and
+  `PoreOptions::zeo_radii` selects the Zeo++ radius table; at 0.8 A the
+  errors are now LCD 0.00-1.96 A and PLD 0.18-1.77 A (they were
+  0.12-6.76 A). At 0.2 A with the Zeo radii, HKUST-1 and MOF-5 have exact
+  LCD and 0.14-0.25 A PLD errors, so the 0.05 A acceptance is still open.
+  The radical Voronoi network and the explicit `pld_voxel` naming remain.
 - [ ] 23.2.5 MOFid and MOFkey parity
   Description: port the MOFid decomposition (SingleNode and AllNode
   simplifications, linker/node SMILES via the in-tree SMILES writer,

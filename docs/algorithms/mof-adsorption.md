@@ -77,15 +77,19 @@ prepared frameworks. At the default 0.8 A grid the current descriptors give:
 
 | Framework | Zeo D_i | voxel LCD | error | Zeo D_f | voxel PLD | error |
 |---|---|---|---|---|---|---|
-| HKUST-1 | 13.287 | 11.327 | 1.96 | 6.796 | 9.712 | 2.92 |
-| MOF-5 | 15.062 | 15.062 | 0.00 | 8.184 | 13.493 | 5.31 |
-| ZIF-8 | 11.921 | 11.418 | 0.50 | 3.392 | 10.146 | 6.75 |
-| MOF-74 | 11.569 | 10.857 | 0.71 | 10.842 | 9.366 | 1.48 |
-| UiO-66 | 8.703 | 7.887 | 0.82 | 3.822 | 3.707 | 0.12 |
+| HKUST-1 | 13.287 | 11.327 | 1.96 | 6.796 | 5.531 | 1.27 |
+| MOF-5 | 15.062 | 15.062 | 0.00 | 8.184 | 6.822 | 1.36 |
+| ZIF-8 | 11.921 | 11.418 | 0.50 | 3.392 | 3.216 | 0.18 |
+| MOF-74 | 11.569 | 10.814 | 0.76 | 10.842 | 9.071 | 1.77 |
+| UiO-66 | 8.703 | 8.483 | 0.22 | 3.822 | 2.939 | 0.88 |
 
-The PLD is a voxel percolation threshold, not the Zeo++ free sphere; the
-test treats these numbers as a regression guard, not as parity. Task 23.2.4
-remains open.
+The 6-neighbour periodic union in the percolation step wrongly counted a
+cavity cut by the cell boundary as a through-channel; it now uses a
+non-wrapped 26-neighbour graph, which removed the largest spurious paths.
+`PoreOptions::zeo_radii` selects the Zeo++ 0.3 `radTable`; at 0.2 A the
+HKUST-1 and MOF-5 LCD are exact and the PLD errors are 0.14-0.25 A. The PLD
+is still a voxel threshold, not the Zeo++ free sphere; the test treats these
+numbers as a regression guard, not as parity. Task 23.2.4 remains open.
 
 ## Energy grids and RASPA export
 
