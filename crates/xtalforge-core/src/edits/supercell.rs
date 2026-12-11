@@ -52,9 +52,21 @@ pub fn optimal_supercell(structure: &Structure, cells: u32) -> Result<SupercellC
                                 for c1 in offsets.clone() {
                                     for c2 in offsets.clone() {
                                         let candidate = [
-                                            [start[0][0] + a0, start[0][1] + a1, start[0][2] + a2],
-                                            [start[1][0] + b0, start[1][1] + b1, start[1][2] + b2],
-                                            [start[2][0] + c0, start[2][1] + c1, start[2][2] + c2],
+                                            [
+                                                start[0][0].saturating_add(a0),
+                                                start[0][1].saturating_add(a1),
+                                                start[0][2].saturating_add(a2),
+                                            ],
+                                            [
+                                                start[1][0].saturating_add(b0),
+                                                start[1][1].saturating_add(b1),
+                                                start[1][2].saturating_add(b2),
+                                            ],
+                                            [
+                                                start[2][0].saturating_add(c0),
+                                                start[2][1].saturating_add(c1),
+                                                start[2][2].saturating_add(c2),
+                                            ],
                                         ];
                                         if determinant_i32(candidate) != target {
                                             continue;
