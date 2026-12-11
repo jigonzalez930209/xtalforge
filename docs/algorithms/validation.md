@@ -137,6 +137,7 @@ fails when an export has no row or a `done` row has no test.
 | Limits | profile/budget table | L0 boundaries | exact level at, below and above soft/hard | `crates/xtalforge-core/tests/validation_limits.rs` |
 | Projects and workspaces | writer bytes | Python 3.14 `zipfile` | byte-identical, `testzip` clean | `crates/xtalforge-io/tests/validation_projects.rs`, `crates/xtalforge-modules/tests/validation_archive.rs`, `crates/xtalforge-python/tests/test_projects_validation.py` |
 | Parameter schemas | presets | jsonschema 4.26.0 | valid draft 2020-12, defaults valid | `crates/xtalforge-python/tests/test_projects_validation.py` |
+| Slabs | `tests/reference/core/slabs.json` | ASE 3.29.0, pymatgen 2026.10.24, parent plane normal | area/normal/positions 1e-6; pymatgen area factor 1 or 2 | `crates/xtalforge-io/tests/validation_slabs.rs` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
@@ -182,6 +183,13 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.2.6 uses ASE `surface` for the 35-face slab geometry (area, atom
+count, atomic planes and pairwise positions at 1e-6) and the parent plane
+normal for orientation; pymatgen supplies the perpendicular normal and the
+in-plane area factor (2 for the (211) faces). The vacuum parameter and the
+bond-cut count are documented deviations because pymatgen's minimum vacuum
+and bond dictionary describe different models; see the slab algorithm page.
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
