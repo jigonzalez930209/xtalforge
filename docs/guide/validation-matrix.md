@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 12
-- Pending (`todo`): 895
+- Validated (`done`): 13
+- Pending (`todo`): 894
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -314,7 +314,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:kabsch_alignment` | parity | 24.4.1 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:lattice_info` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:lattice_matches` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `parity:lattice_minimum_image` | parity | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:lattice_minimum_image` | parity | 24.2.2 | L0, L1, L2 | brute force over 7^3 images; gemmi 0.7.5 and ASE 3.29.0 cells | 1e-12 angstrom | ci | done |
 | `parity:layer_groups` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:limits_bounds` | parity | 24.2.9 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:limits_check` | parity | 24.2.9 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
