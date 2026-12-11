@@ -30,6 +30,14 @@ const NACL: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/materials/nacl.cif"
 );
+const IRON: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/corpus/simple/Fe.cif"
+);
+const MAGNETITE: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/fe3o4.cif"
+);
 
 fn run(args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_xtalforge"))
@@ -119,6 +127,42 @@ fn features_miller_lists_the_cubic_families() {
             .iter()
             .any(|index| index["hkl"] == serde_json::json!([1, 0, 0]))
     );
+}
+
+#[test]
+fn features_voronoi_radii_select_the_radical_cells() {
+    let value = json(run(&[
+        "--json", "features", "voronoi", IRON, "--cutoff", "4", "--radii", "0.8,0.4",
+    ]));
+    assert_eq!(value["cells"].as_array().map(Vec::len), Some(2));
+    assert!((value["total_volume"].as_f64().unwrap() - 23.526_415_870_264).abs() <= 1e-9);
+    assert!(
+        value["cells"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|cell| cell["neighbors"].as_array().map(Vec::len) == Some(14))
+    );
+}
+
+#[test]
+fn features_oxidation_resolves_magnetite_iron() {
+    let value = json(run(&["--json", "features", "oxidation", MAGNETITE]));
+    assert_eq!(value["sites"].as_array().map(Vec::len), Some(56));
+    let mut ferrous = 0;
+    let mut ferric = 0;
+    for site in value["sites"].as_array().unwrap() {
+        if site["element"] == "Fe" {
+            match site["state"].as_i64() {
+                Some(2) => ferrous += 1,
+                Some(3) => ferric += 1,
+                _ => panic!("unexpected iron state"),
+            }
+        }
+    }
+    assert_eq!(ferrous, 8);
+    assert_eq!(ferric, 16);
+    assert!((value["average_by_element"]["Fe"].as_f64().unwrap() - 8.0 / 3.0).abs() <= 1e-3);
 }
 
 #[test]
