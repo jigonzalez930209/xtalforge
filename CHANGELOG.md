@@ -86,6 +86,9 @@ essential release, then `0.x.y`).
   on strained CsCl cells, and spglib-matched tolerance ladders and
   diagnostics (Task 24.3.4), with the arbitrary-embedding lowering limitation
   recorded.
+- Layer groups against pyxtal 1.1.5 on all 80 groups, generated two-element
+  layers and graphene/h-BN/MoS2, plus the C60 `Ih` molecular point group
+  (Task 24.3.7). Three layer origin aliases are recorded.
 - Magnetic space groups against spglib/MAGNDATA on 46 commensurate entries and
   four synthetic non-collinear cells, plus mCIF round trips and magnetic
   asymmetric-unit expansion (Task 24.3.5). `MagneticDataset` carries the BNS
