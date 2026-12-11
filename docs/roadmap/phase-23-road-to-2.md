@@ -206,6 +206,12 @@ named in the acceptance line.
   Acceptance: Phase 24.9.1 (CoRE MOF 2019 tabulated Zeo++ values and a
   locally run Zeo++ 0.3: `D_i`, `D_f`, `D_if` within 0.05 A on at least 99 %
   of the validation set; ASA/AV within 2 % MC error).
+  Note: `tests/reference/mof/zeo_pores.json` records real Zeo++ 0.3
+  D_i/D_f/D_if for HKUST-1, MOF-5, ZIF-8, MOF-74 and UiO-66, and
+  `zeo_pores.rs` guards against further regression. The current voxel
+  values still differ: LCD errors 0.000-1.96 A and PLD errors 0.12-6.76 A,
+  so the 0.05 A acceptance is not met. The radical Voronoi network and the
+  explicit `pld_voxel` naming are still to do.
 - [ ] 23.2.5 MOFid and MOFkey parity
   Description: port the MOFid decomposition (SingleNode and AllNode
   simplifications, linker/node SMILES via the in-tree SMILES writer,
