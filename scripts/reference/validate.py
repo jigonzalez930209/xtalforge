@@ -66,6 +66,20 @@ def reference_checks(tier: str, domain: str | None) -> list[dict]:
             continue
         log = OUT / f"reference-{name}.log"
         steps.append(run(f"reference:{name}", [python_command(), str(generator), "--check"], log))
+    for script, tier in (
+        ("materials/fetch.py", "ci"),
+        ("materials/variants.py", "ci"),
+        ("materials/molecules.py", "ci"),
+    ):
+        if tier == "full" and tier not in {"ci", "full"}:
+            continue
+        if domain and domain != "materials":
+            continue
+        path = REFERENCE / script
+        if not path.is_file():
+            continue
+        log = OUT / f"reference-{script.replace('/', '-')}.log"
+        steps.append(run(f"reference:{script.replace('/', ':')}", [python_command(), str(path), "--check"], log))
     return steps
 
 
