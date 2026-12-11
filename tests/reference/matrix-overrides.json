@@ -23,6 +23,19 @@
       ],
       "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24"
     },
+    "parity:lattice_minimum_image": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_lattice.rs",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "metric": "max vector error",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "brute force over 7^3 images; gemmi 0.7.5 and ASE 3.29.0 cells"
+    },
     "parity:detect_symmetry": {
       "status": "done",
       "test": "crates/xtalforge-symmetry/tests/validation_spglib.rs",
