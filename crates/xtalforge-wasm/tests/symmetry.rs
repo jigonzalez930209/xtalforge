@@ -14,13 +14,15 @@ use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     asymmetrize_info, asymmetrize_text, brillouin_zone, change_setting_info, change_setting_text,
     detect_symmetry, diagnose_info, kpath_info, layer_group_info, lower_to_subgroup_info,
-    magnetic_group_info, pointgroup_info, primitive_info, reduce_info, set_space_group_info,
-    set_space_group_text, standardize_info, standardize_text, subgroups_info, to_p1_info,
-    tolerance_ladder_info, wyckoff_info,
+    lower_to_subgroup_text, magnetic_group_info, pointgroup_info, primitive_info, reduce_info,
+    set_space_group_info, set_space_group_text, standardize_info, standardize_text, subgroups_info,
+    to_p1_info, tolerance_ladder_info, wyckoff_info,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const TETRAGONAL_CIF: &str =
+    include_str!("../../../tests/reference/symmetry/lowering/tetragonal.cif");
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect("property must exist")
@@ -71,13 +73,31 @@ fn symmetry_workflow_exports() {
 #[wasm_bindgen_test]
 fn subgroup_exports() {
     let groups = subgroups_info(525, 1e-5).expect("subgroups");
-    assert!(groups.length() > 0);
+    let mut indices = Vec::new();
+    for group in groups.iter() {
+        if property(&group, "depth").as_f64() == Some(1.0)
+            && property(&group, "index").as_f64().unwrap_or(0.0) > 1.0
+        {
+            indices.push(property(&group, "index").as_f64().unwrap() as usize);
+        }
+    }
+    indices.sort_unstable();
+    assert_eq!(indices, vec![2, 2, 2, 3, 4]);
     let value = lower_to_subgroup_info(NACL_CIF, 216, 0.5).expect("lower");
     assert_eq!(
         property(&value, "hall").as_string().as_deref(),
         Some("F -4 2 3")
     );
     assert!(lower_to_subgroup_info(NACL_CIF, 216, 0.0).is_err());
+    let value = lower_to_subgroup_info(TETRAGONAL_CIF, 123, 1e-3).expect("tetragonal lower");
+    assert_eq!(
+        property(&value, "hall").as_string().as_deref(),
+        Some("-P 4 2")
+    );
+    let text = lower_to_subgroup_text(TETRAGONAL_CIF, 123, 1e-3).expect("tetragonal text");
+    assert!(text.starts_with("data_"));
+    let dataset = detect_symmetry(&text, 1e-3).expect("detect lowered");
+    assert_eq!(property(&dataset, "number").as_f64(), Some(123.0));
 }
 
 #[wasm_bindgen_test]
@@ -100,7 +120,10 @@ fn symmetry_analysis_exports() {
     let vertices: js_sys::Array = vertices.unchecked_into();
     assert_eq!(vertices.length(), 24);
     let ladder = tolerance_ladder_info(NACL_CIF).expect("ladder");
-    assert!(ladder.length() > 0);
+    assert_eq!(ladder.length(), 1);
+    let first = ladder.get(0);
+    assert_eq!(property(&first, "number").as_f64(), Some(225.0));
+    assert_eq!(property(&first, "hall_number").as_f64(), Some(523.0));
     let diagnostics = diagnose_info(NACL_CIF, "225").expect("diagnose");
     assert!(
         property(&diagnostics, "max_displacement")
@@ -108,6 +131,9 @@ fn symmetry_analysis_exports() {
             .unwrap_or(1.0)
             < 1e-6
     );
+    let atoms = property(&diagnostics, "atoms");
+    let atoms: js_sys::Array = atoms.unchecked_into();
+    assert_eq!(atoms.length(), 8);
 }
 
 #[wasm_bindgen_test]
