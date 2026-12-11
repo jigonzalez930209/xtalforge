@@ -633,15 +633,27 @@ Rules:
   the ones where RDKit reaches the exact optimum; aligned coordinates agree
   at 1e-10. Periodic RMSD matches pymatgen's minimum-image distances at
   1e-6 A.
-- [ ] 24.4.2 Voronoi
+- [x] 24.4.2 Voronoi
   Description: `voronoi` cell volumes sum to the cell volume (L1, 1e-9);
   volumes, face areas and neighbour sets against Voro++ (through
   pymatgen/pyvoro) on the catalogue, including radical Voronoi.
-- [ ] 24.4.3 Bond valence and oxidation states
+  Note: 35 catalogue cells are compared with Voro++ 0.4.5 through a 7x7x7
+  periodic cluster, ordinary and radical. Cell volumes agree within
+  1e-4 A^3, the summed volume with the lattice volume within 1e-9 relative,
+  and face areas within 1e-3 A^2 because the Voro++ text output prints six
+  significant digits. `radical_voronoi` is exposed on Rust, CLI (--radii),
+  Python and WASM.
+- [x] 24.4.3 Bond valence and oxidation states
   Description: `bond_valence_sums` against pymatgen `BVAnalyzer` with the
   same parameter tables (Brese-O'Keeffe, Brown) per site (1e-4 v.u.);
   `oxidation_states` exact on the catalogue (including Fe3O4 site-resolved
   Fe²⁺/Fe³⁺ and the mixed-valence average).
+  Note: per-site BVS agrees on all 35 materials. Site states are exact on the
+  24 materials where pymatgen finds a charge-neutral assignment; pymatgen
+  cannot assign the other eleven (elemental, organic and some oxide cells),
+  and those are recorded as such. `OxidationReport` gained
+  `average_by_element`; Fe3O4 resolves eight Fe2+ and sixteen Fe3+ sites
+  with an average of 8/3.
 - [ ] 24.4.4 Coordination numbers and CrystalNN
   Description: `coordination` against pymatgen `CrystalNN`,
   `MinimumDistanceNN` and `VoronoiNN` on the catalogue and the CoRE subset;
