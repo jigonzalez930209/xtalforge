@@ -241,19 +241,20 @@ Rules:
   and cell choices, axis permutations of orthorhombic groups), a randomly
   rotated Cartesian frame, a 2×1×3 supercell, and copies rattled by 1e-4 and
   1e-2 Å with fixed seeds. Each variant records what must be invariant.
-- [ ] 24.1.3 All Hall settings
+- [x] 24.1.3 All Hall settings
   Description: one generated structure for each of the 530 Hall settings
   (pyxtal random crystal checked by spglib, stored as CIF with the expected
   dataset), so symmetry tests cover every setting rather than the corpus
   subset.
   Note: `scripts/reference/materials/hall_settings.py` generates the general
   positions from spglib with two species and records the expected dataset;
-  345 of the 530 settings are generated and detected back in
-  `crates/xtalforge-symmetry/tests/validation_hall_settings.rs` (the affine
-  mapper in `hall_affine.py` covers signed-permutation settings and origin
-  shifts). The remaining 185 need cell-choice shears or rhombohedral
-  primitive/conventional expansions that the unimodular mapper does not
-  express.
+  Result: all 530 settings are generated (spglib general positions, two
+  species, a lattice matched to the setting, and the affine mapper for the
+  alternative settings). `validation_hall_settings.rs` checks the detected
+  number/Hall/operation count and that every requested Hall operation maps
+  the structure onto itself. The structures are analytical general
+  positions, not pyxtal random crystals, and the test takes five minutes so
+  it is the slowest committed case.
 - [ ] 24.1.4 Reference molecules
   Description: H2O (C2v), NH3 (C3v), CH4 (Td), benzene (D6h), CO2 (D∞h),
   HCN (C∞v), SF6 (Oh), C60 (Ih), ferrocene (D5d/D5h), ethane (D3d), allene
