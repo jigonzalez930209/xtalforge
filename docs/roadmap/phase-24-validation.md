@@ -223,6 +223,13 @@ Rules:
   | Magnetic | bcc Fe (FM); MnO, NiO (AFM); α-Fe2O3, Cr2O3 | magnetic groups, mCIF, magnetic diffraction |
   | Alloys and disorder | Cu3Au, CuAu, FeAl; partially occupied oxides | orderings, SQS, derivative enumeration |
 
+  Note: 35 materials are committed under `tests/materials/` with COD IDs,
+  DOI, licence, experimental cell, space group, density and Z where the COD
+  entry provides them (29 fetched, 6 copied from the corpus). The remaining
+  rows (Al, Ti, Zn, GaN, h-BN, ZrO2, ice, urea, naphthalene, aspirin,
+  Cu3Au, CuAu, FeAl, CuSO4.5H2O, kyanite, the zeolites and the magnetic
+  oxides) and the published property columns are still missing.
+
 - [ ] 24.1.2 Settings and perturbation variants
   Description: a generator (gemmi/spglib, never xtalforge) writes for each
   material: the primitive and conventional cells, alternative settings
@@ -235,6 +242,13 @@ Rules:
   (pyxtal random crystal checked by spglib, stored as CIF with the expected
   dataset), so symmetry tests cover every setting rather than the corpus
   subset.
+  Note: `scripts/reference/materials/hall_settings.py` generates the general
+  positions from spglib with two species and records the expected dataset;
+  162 of the 530 settings are detected back exactly in
+  `crates/xtalforge-symmetry/tests/validation_hall_settings.rs`. The other 368
+  need setting-specific lattices and origin shifts (alternative monoclinic
+  axes, orthorhombic permutations and rhombohedral axes), which are not
+  generated yet.
 - [ ] 24.1.4 Reference molecules
   Description: H2O (C2v), NH3 (C3v), CH4 (Td), benzene (D6h), CO2 (D∞h),
   HCN (C∞v), SF6 (Oh), C60 (Ih), ferrocene (D5d/D5h), ethane (D3d), allene
