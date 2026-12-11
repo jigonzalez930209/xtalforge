@@ -5039,16 +5039,16 @@
       "surface": "parity",
       "symbol": "ff_charges",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_ewald.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
+      "reference": "analytic Madelung constants (NaCl, CsCl, zinc blende)",
       "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "metric": "Madelung energy",
+      "tolerance": 0.0001,
       "unit": "relative",
       "tier": "ci"
     },

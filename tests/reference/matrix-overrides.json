@@ -57,6 +57,18 @@
         "L0"
       ],
       "reference": "central finite differences of the native UFF energy"
+    },
+    "parity:ff_charges": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_ewald.rs",
+      "tolerance": 0.0001,
+      "unit": "relative",
+      "metric": "Madelung energy",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic Madelung constants (NaCl, CsCl, zinc blende)"
     }
   }
 }

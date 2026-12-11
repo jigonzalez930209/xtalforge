@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 5
-- Pending (`todo`): 902
+- Validated (`done`): 6
+- Pending (`todo`): 901
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -288,7 +288,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:eos_fit` | parity | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:error_category` | parity | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ff_charges` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0.0001 relative | ci | done |
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0.0002 eV/angstrom | ci | done |
 | `parity:ff_ir` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_ir_born` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
