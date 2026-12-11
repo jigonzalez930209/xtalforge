@@ -130,7 +130,8 @@ fails when an export has no row or a `done` row has no test.
 | Ewald energy | analytic Madelung constants | L1 NaCl, CsCl, zinc blende | 1e-4 relative | `crates/xtalforge-ff/tests/validation_ewald.rs` |
 | CIF/POSCAR/XYZ round trip | `crates/xtalforge-io/tests/validation_roundtrip.rs` | xtalforge L0 | 1e-5 A positions | `crates/xtalforge-io/tests/validation_roundtrip.rs` |
 | CIF read/P1 | `tests/reference/core/read_p1.json` | gemmi 0.7.5, pymatgen 2026.10.24 | 1e-4 A, density 1e-3 relative | `crates/xtalforge-io/tests/validation_read_p1.rs` |
-| Primitive cell | `tests/materials/variants/*/primitive.cif` | spglib 2.8.0 `standardize_cell` | volume 1e-6, atom count exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
+| Standardized and primitive cells | `tests/reference/symmetry/standardize.json` | spglib 2.8.0 `standardize_cell` | lattice/volume 1e-6, atoms and number exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
+| Lattice reduction | `tests/reference/symmetry/reduction.json` | spglib 2.8.0, ASE 3.29.0 | 1e-6 A/degree sorted parameters | `crates/xtalforge-symmetry/tests/validation_reduction.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
@@ -189,6 +190,13 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.2 matches the idealized conventional and primitive cells on all 35
+catalogue materials (lattice, volume, atoms and number at 1e-6) and all 645
+Hall cases at 1e-5. Niggli, Delaunay and Minkowski reductions are compared
+on the catalogue plus 10,000 seeded skewed cells at 1e-6; cctbx is not
+installed, and the non-unique Minkowski basis is compared through its Niggli
+canonical form.
 
 Task 24.3.1 compares 68 corpus datasets at four tolerances for the full
 stable dataset (number, Hall, symbol, choice, point group, operations,
