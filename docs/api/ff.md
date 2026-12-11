@@ -26,6 +26,13 @@ bond geometry, with UFF4MOF metal types for framework nodes. Charges, Ewald,
 optimizers, vibrations and thermochemistry build on the same `Calculator`
 contract and are documented below.
 
+## Public names
+
+The Rust facade, CLI, Python and WASM expose the same operations:
+`ff_energy`, `ff_optimize`, `ff_charges`, `ff_vibrations`, `ff_thermo`,
+`ff_types`, `ff_ir` and `ff_ir_born` (the last one is Rust and CLI only until
+Task 24.14.1).
+
 ## Charges
 
 `qeq_charges(structure, &ChargeOptions)`, `eqeq_charges` and `eeq_charges`

@@ -102,9 +102,11 @@ The crate also exposes documented geometric helpers:
   solvent units, connection points, the contracted net and its RCSR names;
   `interpenetration` counts the framework components. Rust `deconstruct`,
   CLI `mof deconstruct`.
-- `mof_mofid(text)`: canonical SMILES of the distinct nodes and linkers plus
-  the topology and interpenetration in a deterministic `MOFid`; `mofkey` is
-  the SHA-256 of that string. Rust `mofid`, CLI `mof mofid`.
+- `mof_mofid(text)`: a deterministic MOFid subset (not the reference MOFid
+  tool) with canonical SMILES of the distinct nodes and linkers plus the
+  topology and interpenetration; `mofkey` is the SHA-256 of that string.
+  Returns `unknown` where the reference decomposition would name a topology.
+  Rust `mofid`, CLI `mof mofid`.
 - `mof_open_metal_sites(text)`: metals below their typical coordination with
   a free direction and a probe clearance. Rust `open_metal_sites`, CLI
   `mof open-metal-sites`.
@@ -114,10 +116,11 @@ The crate also exposes documented geometric helpers:
 
 ### Porosity
 
-- `mof_pores(text, spacing=0.8, probe=1.2)`: native PLD by periodic
-  union-find percolation, LCD, accessible surface area in m2/g and m2/cm3,
-  accessible volume, void fraction and channel dimensionality, plus the
-  geometric pore-size distribution. Rust `pore_descriptors`, CLI `mof pores`.
+- `mof_pores(text, spacing=0.8, probe=1.2)`: a grid screening estimate, not a
+  Zeo++ run: PLD is a voxel percolation threshold (not the Zeo++ free-sphere
+  diameter), with LCD, accessible surface area in m2/g and m2/cm3, accessible
+  volume, void fraction and channel dimensionality, plus the geometric
+  pore-size distribution. Rust `pore_descriptors`, CLI `mof pores`.
 
 ### Adsorption
 
@@ -128,11 +131,14 @@ The crate also exposes documented geometric helpers:
   deterministic Widom insertion, dimensionless Henry coefficient, mean
   interaction energy and heat of adsorption.
 - `mof_gcmc(text, guest="CO2", temperature=298, pressures=[1,5], steps=1000,
-  seed=0)`: single-component isotherm with ideal-gas chemical potential.
+  seed=0)`: a Henry/Langmuir screening estimate with an ideal-gas chemical
+  potential, not a calibrated GCMC replacement for RASPA; nearly
+  pressure-independent. Rust `gcmc_isotherm`.
 - `mof_energy_grid(text, guest="CO2", spacing=1.0)`: guest energy grid
   summary for binding-site inspection.
-- `mof_raspa(text, guest="CO2", temperature=298, pressure=1)`: RASPA
-  `simulation.input`, CIF, force-field and mixing files.
+- `mof_raspa(text, guest="CO2", temperature=298, pressure=1)`: a RASPA input
+  skeleton whose runnability is not yet validated against RASPA 2.0.50 (Task
+  23.2.3).
 - Rust names are `guests`, `force_field`, `widom_insertion`,
   `gcmc_isotherm`, `energy_grid` and `raspa_input`; CLI commands live under
   `mof adsorption`.

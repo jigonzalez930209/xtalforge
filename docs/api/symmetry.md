@@ -112,7 +112,7 @@ moyo 0.22 exposes all three reductions publicly, so no local port is needed.
 `wyckoff_assignments(structure, options)` returns, per atom, the letter,
 multiplicity, site-symmetry symbol, coordinate template and free parameters
 (`WyckoffAssignment`, `free_parameters` extracts the current x/y/z values).
-`SpaceGroupFilter` narrows `catalogue` by number, symbol or crystal system.
+`SpaceGroupFilter` narrows `catalogue` by number, symbol or crystal system. The CLI `spacegroup` command browses the catalogue; Python and WASM bindings are tracked in Task 24.14.1.
 
 `tolerance_ladder(structure, &DEFAULT_LADDER)` groups consecutive tolerances
 that give the same Hall setting into ranges (`ToleranceSample`,

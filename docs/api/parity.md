@@ -53,6 +53,18 @@ compares this table with the symbols each surface actually exports.
 | `project_pack` | 3 | done | done | done | done | Project archives (Task 3.7); Rust `write_project`, CLI `project` |
 | `workspace_archive` | 3 | done | n/a | done | done | In-memory workspace (Task 3.12.3); the CLI reads `run.json` directly |
 | `prepare` | 4 | done | done | done | done | Preparation pipeline (Task 4.7); Python `ff_prepare`, WASM `ff_prepare_info` |
+| `ff_energy` | 4 | done | done | done | done | UFF/UFF4MOF energy (Task 4.2); CLI `ff energy`, WASM `ff_energy` |
+| `ff_optimize` | 4 | done | done | done | done | FIRE/L-BFGS/minimize (Task 4.5); CLI `ff optimize`, WASM `ff_optimize_info` |
+| `ff_charges` | 4 | done | done | done | done | QEq/EQeq charges (Task 4.4); CLI `ff charges`, WASM `ff_charges_info` |
+| `ff_vibrations` | 4 | done | done | done | done | Hessian modes (Task 4.8); CLI `ff vibrations`, WASM `ff_vibrations_info` |
+| `ff_thermo` | 4 | done | done | done | done | Ideal-gas thermochemistry (Task 4.8); CLI `ff thermo`, WASM `ff_thermo_info` |
+| `ff_types` | 4 | done | done | done | done | UFF/UFF4MOF atom types (Task 4.2); CLI `ff types`, WASM `ff_types_info` |
+| `ff_ir` | 4 | done | done | done | done | IR spectrum from charges (Task 19.4); CLI `ff ir`, WASM `ff_ir_info` |
+| `ff_ir_born` | 4 | done | done | todo | todo | Born-charge IR (Task 19.4); Python and WASM still expose only the scalar-charge path |
+| `render` | 8 | done | done | todo | todo | SVG/PNG renderer (Task 8.2); CLI `render`, Python and WASM pending in Task 24.14.1 |
+| `script` | 3 | done | done | todo | todo | JSON command lists (Task 3.9); CLI `script`, Python and WASM pending in Task 24.14.1 |
+| `trajectory` | 3 | done | done | todo | todo | Multi-frame trajectories (Task 3.6); CLI `trajectory`, binding pending in Task 24.14.1 |
+| `spacegroup` | 2 | done | done | todo | todo | Space-group catalogue browser (Task 2.12); CLI `spacegroup`, binding pending in Task 24.14.1 |
 | `add_hydrogens` | 4 | done | done | done | done | Hydrogen placement (Task 4.6) |
 | `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions |
 | `net_invariants` | 5 | done | done | done | done | Quotient graphs and the full RCSR fingerprint identification (Task 5.6/5.7); Rust `quotient_graph` and `RcsrIndex` |
