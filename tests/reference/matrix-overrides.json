@@ -119,6 +119,19 @@
       ],
       "reference": "pymatgen 2026.10.24 make_supercell"
     },
+    "parity:optimal_supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_supercells.rs",
+      "tolerance": 1e-9,
+      "unit": "absolute",
+      "metric": "ASE length score",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 find_optimal_cell_shape"
+    },
     "parity:deform": {
       "status": "done",
       "test": "crates/xtalforge-core/tests/validation_edits.rs",

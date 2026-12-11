@@ -6597,18 +6597,18 @@
       "surface": "parity",
       "symbol": "optimal_supercell",
       "subtask": "24.2.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_supercells.rs",
       "oracle": [
         "L0",
         "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "ASE 3.29.0 find_optimal_cell_shape",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "ASE length score",
+      "tolerance": 1e-09,
+      "unit": "absolute",
       "tier": "ci"
     },
     {
