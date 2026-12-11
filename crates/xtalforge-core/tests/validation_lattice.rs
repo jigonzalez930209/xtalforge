@@ -206,7 +206,7 @@ fn moderate_cell() -> impl Strategy<Value = [f64; 6]> {
 }
 
 proptest! {
-    #![proptest_config(ProptestConfig::with_cases(2_048))]
+    #![proptest_config(ProptestConfig::with_cases(10_000))]
 
     #[test]
     fn generated_cells_keep_the_volume_and_reciprocal_identities(spec in arb_lattice()) {
