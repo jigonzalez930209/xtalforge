@@ -9,7 +9,7 @@
 
 use std::path::{Path, PathBuf};
 use xtalforge_io::read_cif;
-use xtalforge_symmetry::{SpaceGroup, SymmetryOptions, detect_symmetry};
+use xtalforge_symmetry::{SpaceGroup, SymmetryOptions, detect_symmetry, standardize};
 use xtalforge_testkit::{Measurement, ReferenceFile, record};
 
 fn root() -> PathBuf {
@@ -134,6 +134,73 @@ fn every_committed_hall_setting_is_detected_back() {
     assert!(
         failures.is_empty(),
         "{} settings differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+#[test]
+fn every_hall_setting_standardizes_to_the_spglib_cell() {
+    let repository = root();
+    let reference =
+        ReferenceFile::load(repository.join("tests/reference/materials/hall_settings.json"))
+            .unwrap();
+    let mut failures = Vec::new();
+    let mut worst = 0.0_f64;
+    for case in &reference.cases {
+        let file = case["file"].as_str().unwrap();
+        let expected_number = case["std_number"].as_u64().unwrap() as u32;
+        let expected_atoms = case["std_n_atoms"].as_u64().unwrap() as usize;
+        let expected_volume = case["std_volume"].as_f64().unwrap();
+        let text = std::fs::read_to_string(repository.join(file)).unwrap();
+        let structure = read_cif(&text).unwrap();
+        let result = standardize(
+            &structure,
+            SymmetryOptions {
+                symprec: 1e-5,
+                ..SymmetryOptions::default()
+            },
+        )
+        .unwrap();
+        let p1 = result.structure.p1().unwrap();
+        let volume = p1.lattice.volume();
+        let volume_error = (volume - expected_volume).abs() / expected_volume;
+        let mut expected_cell = [[0.0; 3]; 3];
+        for row in 0..3 {
+            for column in 0..3 {
+                expected_cell[row][column] = case["std_lattice"][row][column].as_f64().unwrap();
+            }
+        }
+        let expected_lattice = xtalforge_core::Lattice::new(expected_cell).unwrap();
+        let actual_lattice = p1.lattice;
+        let mut actual_parameters = actual_lattice.parameters();
+        let mut expected_parameters = expected_lattice.parameters();
+        actual_parameters[..3].sort_by(f64::total_cmp);
+        expected_parameters[..3].sort_by(f64::total_cmp);
+        actual_parameters[3..].sort_by(f64::total_cmp);
+        expected_parameters[3..].sort_by(f64::total_cmp);
+        let parameter_error = actual_parameters
+            .iter()
+            .zip(&expected_parameters)
+            .map(|(actual, expected)| (actual - expected).abs())
+            .fold(0.0, f64::max);
+        let passed = result.dataset.number == expected_number
+            && p1.n_atoms() == expected_atoms
+            && volume_error <= 1e-6
+            && parameter_error <= 1e-6;
+        if !passed {
+            worst = 1.0;
+            failures.push(format!(
+                "{file}: number {} / atoms {} / volume {volume_error:.3e} / parameter {parameter_error:.3e}",
+                result.dataset.number,
+                p1.n_atoms()
+            ));
+        }
+    }
+    assert!(worst <= 0.5, "at least one Hall standardization differs");
+    assert!(
+        failures.is_empty(),
+        "{} Hall standardizations differ:\n{}",
         failures.len(),
         failures.join("\n")
     );
