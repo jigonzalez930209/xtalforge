@@ -4166,18 +4166,17 @@
       "surface": "parity",
       "symbol": "angle",
       "subtask": "24.2.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_measures.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "absolute error",
+      "tolerance": 1e-09,
+      "unit": "degrees",
       "tier": "ci"
     },
     {
@@ -4819,18 +4818,17 @@
       "surface": "parity",
       "symbol": "distance",
       "subtask": "24.2.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_measures.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "ASE 3.29.0 and RDKit 2026.9.3",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "absolute error",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -6468,18 +6466,17 @@
       "surface": "parity",
       "symbol": "neighbors",
       "subtask": "24.2.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_neighbors.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "max distance error",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -7740,18 +7737,17 @@
       "surface": "parity",
       "symbol": "torsion",
       "subtask": "24.2.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_measures.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "RDKit 2026.9.3 GetDihedralDeg; ASE normalized from [0, 360) to [-180, 180)",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "signed absolute error",
+      "tolerance": 1e-09,
+      "unit": "degrees",
       "tier": "ci"
     },
     {

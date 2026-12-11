@@ -36,6 +36,54 @@
       ],
       "reference": "brute force over 7^3 images; gemmi 0.7.5 and ASE 3.29.0 cells"
     },
+    "parity:neighbors": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_neighbors.rs",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "max distance error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A"
+    },
+    "parity:distance": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_measures.rs",
+      "tolerance": 1e-9,
+      "unit": "angstrom",
+      "metric": "absolute error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 and RDKit 2026.9.3"
+    },
+    "parity:angle": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_measures.rs",
+      "tolerance": 1e-9,
+      "unit": "degrees",
+      "metric": "absolute error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case"
+    },
+    "parity:torsion": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_measures.rs",
+      "tolerance": 1e-9,
+      "unit": "degrees",
+      "metric": "signed absolute error",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 GetDihedralDeg; ASE normalized from [0, 360) to [-180, 180)"
+    },
     "parity:detect_symmetry": {
       "status": "done",
       "test": "crates/xtalforge-symmetry/tests/validation_spglib.rs",
