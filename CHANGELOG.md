@@ -73,6 +73,11 @@ essential release, then `0.x.y`).
   cases, plus Niggli/Delaunay/Minkowski reduction on 10,000 seeded skewed
   cells, with cctbx and Minkowski-basis uniqueness recorded as exceptions
   (Task 24.3.2).
+- Wyckoff assignments against spglib and cctbx, asymmetric-unit round trips
+  for the catalogue and all Hall cases, and representative change-of-setting
+  checks (Task 24.3.3), with origin-choice letter aliases recorded.
+- `change_setting` now uses a 1e-3 A internal tolerance so origin and
+  cell-choice changes on standardized cells identify the target group.
 
 ### Fixed
 
