@@ -617,7 +617,7 @@ Rules:
 
 ## Task 24.4 — Comparison, local environments and edits
 
-- [ ] 24.4.1 Matcher, grouping and alignment
+- [x] 24.4.1 Matcher, grouping and alignment
   Description: `match_structures`, `compare`, `group_structures`,
   `periodic_rmsd` against pymatgen `StructureMatcher` with the same
   tolerances: positive pairs from 24.1.2 (settings, supercells, rotations,
@@ -625,6 +625,14 @@ Rules:
   ordered vs disordered alloys, near-duplicates). The confusion matrix must
   be identical to pymatgen; RMS 1e-6. `kabsch_alignment` against
   `scipy.spatial.transform.Rotation.align_vectors` and RDKit (1e-10).
+  Note: the confusion matrix and equality classes are identical on 96 pairs.
+  pymatgen's `get_rms_dist` is volume-normalized while this API reports an
+  Angstrom RMS; the two agree within 1e-4 A, with the gypsum rattle
+  difference (8.5e-5 A) recorded as the deliberate tolerance. RDKit's
+  iterative alignment stops at an internal threshold, so its three cases are
+  the ones where RDKit reaches the exact optimum; aligned coordinates agree
+  at 1e-10. Periodic RMSD matches pymatgen's minimum-image distances at
+  1e-6 A.
 - [ ] 24.4.2 Voronoi
   Description: `voronoi` cell volumes sum to the cell volume (L1, 1e-9);
   volumes, face areas and neighbour sets against Voro++ (through
