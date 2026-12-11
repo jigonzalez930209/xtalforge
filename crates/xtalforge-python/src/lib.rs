@@ -70,7 +70,7 @@ use phase9_analysis::{
 };
 use phase9_local::{
     bond_valence_sums, coordination, fingerprint_similarity, oxidation_states, radial_distribution,
-    structure_fingerprint, voronoi,
+    radical_voronoi, structure_fingerprint, voronoi,
 };
 use phase10::{
     mof_charge_balance, mof_check, mof_deconstruct, mof_deduplicate, mof_defects, mof_descriptors,
@@ -431,6 +431,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(interpolate, module)?)?;
     module.add_function(wrap_pyfunction!(optimal_supercell, module)?)?;
     module.add_function(wrap_pyfunction!(voronoi, module)?)?;
+    module.add_function(wrap_pyfunction!(radical_voronoi, module)?)?;
     module.add_function(wrap_pyfunction!(coordination, module)?)?;
     module.add_function(wrap_pyfunction!(bond_valence_sums, module)?)?;
     module.add_function(wrap_pyfunction!(oxidation_states, module)?)?;
