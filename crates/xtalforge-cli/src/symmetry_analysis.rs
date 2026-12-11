@@ -255,6 +255,8 @@ pub(crate) fn layer(cli: &Cli, path: &str, symprec: f64) -> Result<(), CliError>
 /// Returns [`CliError`] for a read or magnetic-search failure.
 pub(crate) fn magnetic(cli: &Cli, path: &str, symprec: f64) -> Result<(), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
+    let structure =
+        xtalforge::io::expand_magnetic_asymmetric_unit(&structure).map_err(CliError::core)?;
     let dataset = xtalforge::symmetry::detect_magnetic_symmetry(&structure, symprec)
         .map_err(CliError::core)?;
     if cli.json {
