@@ -576,16 +576,27 @@ Rules:
   shared normalized labels are required, with the Cartesian difference
   recorded as a convention margin. Parameterizing the remaining four tables
   is follow-up work.
-- [ ] 24.3.7 Layer, rod and molecular point groups
+- [x] 24.3.7 Layer, rod and molecular point groups
   Description: `detect_layer_symmetry` and `layer_groups` against pyxtal's
   80 layer groups (and spglib layer-group detection where the installed
   version provides it) on graphene, h-BN, MoS2 and generated layers;
   `molecular_point_group` against pymatgen `PointGroupAnalyzer` on the
   reference molecules, including linear and icosahedral cases (exact).
-  Note: `validation_molecules.rs` now matches pymatgen for 14 molecules
-  (including Oh, Td, D2d, D5d, D6h and C3h) and the classifier gained D2d,
-  D4d, D5d, D6d, C3h, C5h and C6h. Layer groups, the 80 pyxtal groups and the
-  icosahedral C60 case are not yet covered by this test.
+  Result: `layers.json` records the 80 pyxtal layer groups with their
+  symbols, general-position operations and Wyckoff labels/multiplicities.
+  `validation_layers.rs` matches all symbols, operations and Wyckoff labels;
+  layer groups 52, 62 and 64 differ by a documented origin/setting alias.
+  Two-element general-position layers built from the pyxtal operations are
+  detected as their own group for all 80, and graphene (80), h-BN (78) and
+  the 1H-MoS2 model (72) match the catalogue. The molecular fixture now has
+  15 molecules including C60 `Ih`; the classifier deduplicates near-duplicate
+  candidate rotations with a radius-scaled threshold and counts mirrors by
+  operation order. CLI, Python and WASM expose the layer catalogue, the layer
+  detector and the molecular point group with MAGNDATA/pyxtal-verified
+  values.
+  Accepted deviations: the three layer origin/setting aliases above; the
+  fourteen-entry rod catalogue is not part of this subtask's acceptance and
+  remains covered by the generation tests in 24.11.5.
 - [ ] 24.3.8 Space-group catalogue
   Description: `spacegroup` browsing output for all 230 groups and 530
   settings against spglib/cctbx (symbols, operations, Wyckoff tables,
