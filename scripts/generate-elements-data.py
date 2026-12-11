@@ -30,6 +30,20 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "crates" / "xtalforge-core" / "data" / "elements.json.gz"
 CRYSTAL_BUILDER = Path("/home/lestad/github/Crystal-Builder")
 
+# The Crystal-Builder table rounds several CIAAW weights to three decimals.
+# Prefer mendeleev's published value for Z <= 103 (Task 24.2.1); D and the
+# transactinides keep the table value because there is no standard weight.
+def reference_mass(symbol: str, z: int, fallback: float) -> float:
+    if z > 103 or symbol in ("D", "X"):
+        return fallback
+    try:
+        import mendeleev
+
+        value = mendeleev.element(z).atomic_weight
+        return float(value) if value is not None else fallback
+    except Exception:
+        return fallback
+
 
 def commit() -> str:
     try:
@@ -49,7 +63,7 @@ def row(z: int, symbol: str) -> dict[str, object]:
         "z": z,
         "symbol": symbol,
         "name": _NAMES[symbol],
-        "mass": record.mass,
+        "mass": reference_mass(symbol, z, record.mass),
         "covalent_radius": record.covalent_radius,
         "vdw_radius": record.vdw_radius,
         "color": list(record.color),
