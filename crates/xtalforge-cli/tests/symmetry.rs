@@ -248,3 +248,66 @@ fn symmetry_analysis_commands() {
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
     assert!(value["max_displacement"].as_f64().expect("max") < 1e-6);
 }
+
+#[test]
+fn the_angle_tol_alias_warns_once_on_stderr() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
+    let path_text = path.to_string_lossy().to_string();
+    for alias in ["--angle-tol", "--angle-tol=1.0"] {
+        let output = if alias == "--angle-tol" {
+            run(&[
+                "symmetry",
+                "detect",
+                &path_text,
+                "--symprec",
+                "0.001",
+                "--angle-tol",
+                "1.0",
+            ])
+        } else {
+            run(&[
+                "symmetry",
+                "detect",
+                &path_text,
+                "--symprec",
+                "0.001",
+                alias,
+            ])
+        };
+        assert!(
+            output.status.success(),
+            "stderr: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert_eq!(
+            stderr.matches("warning[deprecated_angle_tol]").count(),
+            1,
+            "stderr: {stderr}"
+        );
+    }
+}
+
+#[test]
+fn the_angle_tolerance_name_does_not_warn() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
+    let output = run(&[
+        "symmetry",
+        "detect",
+        &path.to_string_lossy(),
+        "--symprec",
+        "0.001",
+        "--angle-tolerance",
+        "1.0",
+    ]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        !stderr.contains("deprecated"),
+        "unexpected deprecation warning: {stderr}"
+    );
+}
