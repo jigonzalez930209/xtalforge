@@ -703,7 +703,7 @@
     },
     "python:scene_summary": {
       "status": "done",
-      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "test": "crates/xtalforge-python/tests/test_scene_surface.py",
       "tolerance": 0.5,
       "unit": "count difference",
       "metric": "scene counts",
@@ -1106,6 +1106,230 @@
         "L0",
         "L2"
       ],
+      "reference": "spglib 2.8.0"
+    },
+    "cli:doctor": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "capability and diagnostic report",
+      "reference": "spglib, cctbx"
+    },
+    "cli:symmetry diagnose": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "metric": "max displacement and atoms",
+      "reference": "spglib 2.8.0"
+    },
+    "cli:symmetry subgroups": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/symmetry.rs",
+      "metric": "maximal subgroup indices and numbers",
+      "reference": "cctbx 2025.11, GAP 4.15.1 / Cryst 4.1.30"
+    },
+    "parity:diagnose": {
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_tolerance.rs",
+      "metric": "max displacement error vs spglib",
+      "reference": "spglib 2.8.0"
+    },
+    "parity:lower_to_subgroup": {
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_subgroups.rs",
+      "metric": "detected group",
+      "reference": "spglib 2.8.0"
+    },
+    "parity:subgroups": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_cryst_subgroups.rs",
+      "metric": "maximal t/k subgroup indices and counts",
+      "reference": "GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11"
+    },
+    "parity:tolerance_ladder": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_tolerance.rs",
+      "metric": "number and Hall number at each tolerance",
+      "reference": "spglib 2.8.0"
+    },
+    "python:diagnose": {
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "max displacement and atoms",
+      "reference": "spglib 2.8.0"
+    },
+    "python:lower_to_subgroup": {
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "detected group",
+      "reference": "spglib 2.8.0"
+    },
+    "python:subgroups": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "maximal subgroup indices and numbers",
+      "reference": "cctbx 2025.11"
+    },
+    "python:tolerance_ladder": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "number and Hall number at each tolerance",
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:diagnose_info": {
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "max displacement and atoms",
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:lower_to_subgroup_info": {
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "detected group",
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:lower_to_subgroup_text": {
+      "tolerance": 0.5,
+      "unit": "group difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "detected group",
+      "reference": "spglib 2.8.0"
+    },
+    "wasm:subgroups_info": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "maximal subgroup indices",
+      "reference": "cctbx 2025.11"
+    },
+    "wasm:tolerance_ladder_info": {
+      "tolerance": 0.5,
+      "unit": "difference",
+      "material_set": "catalogue, 530 Hall settings",
+      "tier": "ci",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "number and Hall number at each tolerance",
       "reference": "spglib 2.8.0"
     }
   }
