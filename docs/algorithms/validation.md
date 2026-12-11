@@ -134,6 +134,10 @@ fails when an export has no row or a `done` row has no test.
 | Lattice reduction | `tests/reference/symmetry/reduction.json` | spglib 2.8.0, ASE 3.29.0 | 1e-6 A/degree sorted parameters | `crates/xtalforge-symmetry/tests/validation_reduction.rs` |
 | Wyckoff assignments | `tests/reference/symmetry/wyckoff.json`, `cctbx_multiplicities.json` | spglib 2.8.0, cctbx 2025.11 | letter/multiplicity/site symmetry multiset | `crates/xtalforge-symmetry/tests/validation_wyckoff.rs` |
 | Asymmetric units and settings | P1 input and target Hall | spglib 2.8.0 | round trip 1e-3 A; target Hall/number exact | `crates/xtalforge-symmetry/tests/validation_settings.rs` |
+| Maximal translationengleiche subgroups | `tests/reference/symmetry/subgroups.json` | cctbx 2025.11 subgroup graph | canonical operation sets and indices exact | `crates/xtalforge-symmetry/tests/validation_subgroups.rs` |
+| Maximal t- and k-subgroup counts | `tests/reference/symmetry/cryst_subgroups.json` | GAP 4.15.1 / Cryst 4.1.30 | indices and prime-index class counts exact | `crates/xtalforge-symmetry/tests/validation_cryst_subgroups.rs` |
+| Subgroup lowering | `tests/reference/symmetry/lowering.json` | spglib 2.8.0 | detected number and Hall exact | `crates/xtalforge-symmetry/tests/validation_subgroups.rs` |
+| Tolerance ladder and diagnostics | `tests/reference/symmetry/tolerance.json` | spglib 2.8.0 | number/Hall exact at ten tolerances; displacement 1e-3 A | `crates/xtalforge-symmetry/tests/validation_tolerance.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
@@ -192,6 +196,17 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.4 matches maximal translationengleiche subgroup operation sets
+and indices against cctbx for seven parent groups and maximal t/k subgroup
+counts against GAP/Cryst for all 230 groups. `lower_to_subgroup` is checked
+on strained CsCl cells whose actual group is the requested one; arbitrary
+embeddings whose default setting differs from the parent remain unsupported.
+The tolerance ladder matches spglib at all ten default tolerances on the 18
+simple corpus files, and `diagnose` matches spglib within 1e-3 A on cells up
+to 64 atoms (larger zeolites keep the ladder check only). Graphite and quartz
+report zero deviation because the CIF expansion is exactly symmetric while
+spglib reports sub-tolerance numerical residuals.
 
 Task 24.3.3 matches Wyckoff letters, conventional multiplicities from cctbx
 and site symmetries on all 35 catalogue materials; origin-choice letter
