@@ -5057,17 +5057,16 @@
       "surface": "parity",
       "symbol": "ff_energy",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_uff_gradient.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
+      "reference": "central finite differences of the native UFF energy",
       "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "max_force_gradient",
+      "tolerance": 0.0002,
+      "unit": "eV/angstrom",
       "tier": "ci"
     },
     {

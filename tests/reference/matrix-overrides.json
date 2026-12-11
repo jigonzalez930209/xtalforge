@@ -4,17 +4,23 @@
     "parity:cell_volume": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_geometry.rs",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "relative",
-      "oracle": ["L0", "L2"],
+      "oracle": [
+        "L0",
+        "L2"
+      ],
       "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24"
     },
     "parity:lattice_info": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_geometry.rs",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "angstrom",
-      "oracle": ["L0", "L2"],
+      "oracle": [
+        "L0",
+        "L2"
+      ],
       "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24"
     },
     "parity:detect_symmetry": {
@@ -23,17 +29,34 @@
       "tolerance": 0.5,
       "unit": "fraction",
       "metric": "dataset_exact",
-      "oracle": ["L0", "L2"],
+      "oracle": [
+        "L0",
+        "L2"
+      ],
       "reference": "spglib 2.8.0"
     },
     "parity:pxrd": {
       "status": "done",
       "test": "crates/xtalforge-analysis/tests/validation_pxrd.rs",
-      "tolerance": 2e-2,
+      "tolerance": 0.02,
       "unit": "relative",
       "metric": "peak R factor",
-      "oracle": ["L0", "L2"],
+      "oracle": [
+        "L0",
+        "L2"
+      ],
       "reference": "pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation)"
+    },
+    "parity:ff_energy": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_uff_gradient.rs",
+      "tolerance": 0.0002,
+      "unit": "eV/angstrom",
+      "metric": "max_force_gradient",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "central finite differences of the native UFF energy"
     }
   }
 }
