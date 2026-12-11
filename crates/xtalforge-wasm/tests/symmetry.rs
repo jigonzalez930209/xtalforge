@@ -14,8 +14,8 @@ use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     asymmetrize_info, brillouin_zone, change_setting_info, detect_symmetry, diagnose_info,
     kpath_info, layer_group_info, lower_to_subgroup_info, magnetic_group_info, pointgroup_info,
-    primitive_info, reduce_info, set_space_group_info, standardize_info, subgroups_info,
-    to_p1_info, tolerance_ladder_info, wyckoff_info,
+    primitive_info, reduce_info, set_space_group_info, standardize_info, standardize_text,
+    subgroups_info, to_p1_info, tolerance_ladder_info, wyckoff_info,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -73,6 +73,8 @@ fn subgroup_exports() {
 fn symmetry_analysis_exports() {
     let standard = standardize_info(NACL_CIF, 0.001).expect("standardize");
     assert_eq!(property(&standard, "n_sites").as_f64(), Some(2.0));
+    let text = standardize_text(NACL_CIF, 0.001).expect("standardize text");
+    assert!(text.starts_with("data_"));
     let primitive = primitive_info(NACL_CIF, 0.001).expect("primitive");
     assert!(property(&primitive, "volume").as_f64().unwrap_or(0.0) > 0.0);
     let reduced = reduce_info(NACL_CIF, "niggli").expect("reduce");
