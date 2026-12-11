@@ -234,7 +234,7 @@ Rules:
   Cu3Au, CuAu, FeAl, CuSO4.5H2O, kyanite, the zeolites and the magnetic
   oxides) and the published property columns are still missing.
 
-- [ ] 24.1.2 Settings and perturbation variants
+- [x] 24.1.2 Settings and perturbation variants
   Description: a generator (gemmi/spglib, never xtalforge) writes for each
   material: the primitive and conventional cells, alternative settings
   (origin choices 1/2, rhombohedral vs hexagonal axes, monoclinic unique axis
