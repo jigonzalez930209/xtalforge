@@ -46,9 +46,11 @@ def versions(*distributions: str) -> dict[str, str]:
 
 
 def reference_date() -> str:
-    """Deterministic creation date: ``SOURCE_DATE_EPOCH`` or the git commit date.
+    """Deterministic creation date.
 
-    Never the wall clock, so a fresh container reproduces the same bytes.
+    The default is the first day of the strict validation programme, not the
+    wall clock and not the current git date: a new commit must not make every
+    fixture look stale. ``SOURCE_DATE_EPOCH`` overrides it for a replay.
     """
     epoch = os.environ.get("SOURCE_DATE_EPOCH")
     if epoch:
@@ -60,20 +62,7 @@ def reference_date() -> str:
             ).strftime("%Y-%m-%d")
         except ValueError:
             pass
-    try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%cs"],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        ).stdout.strip()
-        if out:
-            return out
-    except (OSError, subprocess.SubprocessError):
-        pass
-    return "1970-01-01"
+    return "2026-12-10"
 
 
 def machine_label() -> str:
