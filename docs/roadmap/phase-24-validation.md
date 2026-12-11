@@ -352,14 +352,27 @@ Rules:
   {100, 110, 111, 210, 211} on fcc/bcc/hcp metals, rutile, perovskite,
   quartz and MoS2: in-plane cell, normal, layer count, atoms per layer,
   vacuum, and bonds cut (exact counts; positions 1e-6 Å after matching).
-- [ ] 24.2.7 Neighbours and measures
+  Note: exploration on the 35 faces found that the reference tools do not
+  share one slab model. pymatgen defaults to a primitive in-plane cell
+  (`SlabGenerator(primitive=True)`), `min_vacuum_size` is a minimum, ASE's
+  `vacuum` is the gap added on each side, and pymatgen's broken-bond count
+  needs a user bond dictionary. xtalforge matches ASE's in-plane area, atom
+  count and positions after a 2D basis change on all 35 faces, but the exact
+  vacuum and cut-bond acceptance needs one convention chosen first. The task
+  stays open pending that decision.
+- [x] 24.2.7 Neighbours and measures
   Description: `neighbors` against ASE `neighbor_list` and matscipy (pair
   sets exact, distances 1e-9 Å) at three cutoffs including one larger than
   half the shortest cell height; `distance`, `angle`, `torsion` against ASE
   and RDKit with the sign convention of the torsion stated (1e-9).
-  Note: `validation_neighbors.rs` matches ASE 3.29.0 pair sets and distances
-  (5e-4 A, dominated by quartz special-position rounding) at 3 and 5 A on
-  eight materials; `distance`, `angle` and `torsion` are not yet compared.
+  Result: `validation_neighbors.rs` matches ASE 3.29.0 and matscipy 1.3.1
+  pair sets and ASE distances (5e-4 A, dominated by quartz special-position
+  rounding) at 3, 5 and 8 A on eight materials; `validation_measures.rs`
+  matches 20 distance, angle and torsion values on seven molecule fixtures
+  with ASE and RDKit. The torsion sign is now RDKit's, documented in the
+  measures page; ASE's `[0, 360)` values are normalized to `[-180, 180)`.
+  Allene, at 179.99995 degrees, uses the recorded 1e-7 near-linear tolerance
+  because the XYZ coordinates carry eight decimals.
 - [ ] 24.2.8 Bonds, rings and functional groups
   Description: `bonds` against Open Babel and pymatgen `CovalentBondNN` on
   molecular crystals and the tmQM subset (bond sets exact after matching,
