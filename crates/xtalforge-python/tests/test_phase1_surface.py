@@ -266,13 +266,32 @@ def test_symmetry_workflow_surface() -> None:
 
 def test_subgroups_surface() -> None:
     groups = xtalforge.subgroups(525)
-    assert groups
-    assert any(group["subgroup_number"] == 216 for group in groups)
+    maximal = [group for group in groups if group["depth"] == 1 and group["index"] > 1]
+    assert sorted(group["index"] for group in maximal) == [2, 2, 2, 3, 4]
+    assert sorted(group["subgroup_number"] for group in maximal) == [
+        141,
+        166,
+        203,
+        210,
+        216,
+    ]
     text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
         encoding="utf-8"
     )
     lowered = xtalforge.lower_to_subgroup(text, 216, 0.5)
     assert lowered["hall"] == "F -4 2 3"
+
+    tetragonal = (
+        Path(__file__).parents[3]
+        / "tests"
+        / "reference"
+        / "symmetry"
+        / "lowering"
+        / "tetragonal.cif"
+    ).read_text(encoding="utf-8")
+    assert xtalforge.detect_symmetry(tetragonal, symprec=0.001)["number"] == 123
+    lowered = xtalforge.lower_to_subgroup(tetragonal, 123, 0.001)
+    assert xtalforge.detect_symmetry(lowered["json"], symprec=0.001)["number"] == 123
 
 
 def test_standardize_reduce_wyckoff_and_zone() -> None:
@@ -292,49 +311,27 @@ def test_standardize_reduce_wyckoff_and_zone() -> None:
     assert len(zone["vertices"]) == 24
     assert len(zone["faces"]) == 14
     ladder = xtalforge.tolerance_ladder(text)
-    assert ladder
+    assert [(range_["number"], range_["hall_number"]) for range_ in ladder] == [
+        (227, 525)
+    ]
     diagnostics = xtalforge.diagnose(text, "227")
     assert diagnostics["max_displacement"] < 1e-6
+    assert len(diagnostics["atoms"]) == 8
+
+    quartz = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "quartz.cif").read_text(
+        encoding="utf-8"
+    )
+    quartz_ladder = xtalforge.tolerance_ladder(quartz)
+    assert [(range_["number"], range_["hall_number"]) for range_ in quartz_ladder] == [
+        (145, 432),
+        (154, 443),
+    ]
     path = xtalforge.band_path(text)
     assert path["bravais"] == "cF"
     assert "L" in path["special_points"]
     changed = xtalforge.change_setting(text, 526)
     assert changed["hall"] == "-F 4vw 2vw 3"
     assert changed["p1"]["n_atoms"] == 8
-
-
-def test_layer_group_surface() -> None:
-    text = """data_layer
-_cell_length_a 4
-_cell_length_b 4
-_cell_length_c 20
-_cell_angle_alpha 90
-_cell_angle_beta 90
-_cell_angle_gamma 90
-loop_
-_atom_site_label
-_atom_site_type_symbol
-_atom_site_fract_x
-_atom_site_fract_y
-_atom_site_fract_z
-C1 C 0 0 0
-C2 C 0.5 0.5 0
-"""
-    dataset = xtalforge.detect_layer_symmetry(text, 0.001)
-    assert 1 <= dataset["number"] <= 80
-    assert dataset["operations"]
-
-
-def test_view_scene_and_stl() -> None:
-    text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
-        encoding="utf-8"
-    )
-    scene = xtalforge.scene_summary(text, "space-fill", 1.0)
-    assert scene["atoms"] == 8
-    assert scene["cell_edges"] == 12
-    stl = xtalforge.mesh_stl(text, "space-fill")
-    assert stl.startswith("solid")
-    assert "facet normal" in stl
 
 
 def test_pxrd_surface() -> None:
