@@ -1,0 +1,68 @@
+{
+  "generator": "scripts/reference/mof/zeo.py",
+  "tool_versions": {
+    "zeo++": "0.3"
+  },
+  "command": "ZEO_BIN=... python scripts/reference/mof/zeo.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/prepared/HKUST-1.cif",
+      "sha256": "db0852ac2eadb0b0fd9cad47772989e5ea49578da8c025b9376458980b475aa5"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-5.cif",
+      "sha256": "cb7808e5d340129680c9c4cd41fe42e90dd37ebb7bfbec3cc1aedd77edfb937e"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-74.cif",
+      "sha256": "f8c833c16df091aeb92c42fbacdc048dd7510604fb1cf7c022e23de3000512e6"
+    },
+    {
+      "path": "tests/corpus/prepared/UiO-66.cif",
+      "sha256": "2a926e0c4d83a5b07525b271fb6c14fe7d435ce3c9f7adc2abc88dadff93c1e5"
+    },
+    {
+      "path": "tests/corpus/prepared/ZIF-8.cif",
+      "sha256": "d25ca945c31394f348d7f6ab08bf4d2f99615d3a59caa298a57aba5d19657a32"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "df_A": 0.05,
+    "di_A": 0.05,
+    "dif_A": 0.05
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/prepared/HKUST-1.cif",
+      "di": 13.28663,
+      "df": 6.79615,
+      "dif": 13.28663
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-5.cif",
+      "di": 15.06192,
+      "df": 8.18352,
+      "dif": 15.06192
+    },
+    {
+      "file": "tests/corpus/prepared/ZIF-8.cif",
+      "di": 11.92105,
+      "df": 3.39217,
+      "dif": 11.92105
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-74.cif",
+      "di": 11.56946,
+      "df": 10.84217,
+      "dif": 11.56946
+    },
+    {
+      "file": "tests/corpus/prepared/UiO-66.cif",
+      "di": 8.70307,
+      "df": 3.82175,
+      "dif": 8.70307
+    }
+  ]
+}
