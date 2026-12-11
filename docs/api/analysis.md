@@ -130,7 +130,7 @@ is watertight. It rejects grids with fewer than two samples along an axis.
 `porosity_report(structure, radii, spacing, probe_radius)` builds the periodic
 distance grid and returns `PorosityReport { probe_radius, spacing,
 accessible_volume, probe_occupiable_volume, pov_per_mass, surface_area,
-asa_per_mass, percolating_directions, pore_limiting_diameter }`. These are
+asa_per_mass, percolating_directions, pore_limiting_diameter, pld_voxel }`. These are
 grid screening estimates, not Zeo++ quantities: `pore_limiting_diameter` is a
 voxel percolation threshold rather than Zeo++'s free-sphere diameter. The
 percolation test is a periodic union-find over the samples where the probe
