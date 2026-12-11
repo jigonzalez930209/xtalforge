@@ -25,7 +25,7 @@ pub(crate) enum AdsorptionAction {
         #[arg(long, default_value_t = 0)]
         seed: u64,
     },
-    /// Single-component GCMC isotherm.
+    /// Single-component GCMC isotherm (screening estimate, not RASPA parity).
     Gcmc {
         path: String,
         #[arg(long, default_value = "CO2")]
@@ -48,7 +48,7 @@ pub(crate) enum AdsorptionAction {
         #[arg(long, default_value_t = 1.0)]
         spacing: f64,
     },
-    /// Write a RASPA input set into a directory.
+    /// Write a RASPA input skeleton (runnability not yet validated).
     Raspa {
         path: String,
         #[arg(long, default_value = "CO2")]
@@ -243,7 +243,7 @@ pub(crate) enum MofAction {
         /// Input structure.
         path: String,
     },
-    /// MOFid and MOFkey identity.
+    /// MOFid and MOFkey identity (deterministic subset of the reference tool).
     Mofid {
         /// Input structure.
         path: String,
@@ -258,7 +258,7 @@ pub(crate) enum MofAction {
         /// Input structure.
         path: String,
     },
-    /// Native PLD, LCD, ASA, accessible volume and channel dimension.
+    /// Voxel PLD, LCD, ASA, accessible volume and channel dimension (not Zeo++ values).
     Pores {
         /// Input structure.
         path: String,
