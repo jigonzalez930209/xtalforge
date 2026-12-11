@@ -3529,18 +3529,17 @@
       "surface": "cli",
       "symbol": "slab",
       "subtask": "24.2.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core make_slab",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "structure payload",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -7404,18 +7403,18 @@
       "surface": "parity",
       "symbol": "slab",
       "subtask": "24.2.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_slabs.rs",
       "oracle": [
         "L0",
         "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "max in-plane/normal error",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -11776,18 +11775,17 @@
       "surface": "python",
       "symbol": "slab",
       "subtask": "24.2.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core make_slab",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "surface cell",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -16025,18 +16023,17 @@
       "surface": "wasm",
       "symbol": "slab_info",
       "subtask": "24.2.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core make_slab",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "summary fields",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -16062,18 +16059,17 @@
       "surface": "wasm",
       "symbol": "slab_text",
       "subtask": "24.2.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge core make_slab",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "CIF text",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

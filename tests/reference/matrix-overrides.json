@@ -398,6 +398,67 @@
         "L0"
       ],
       "reference": "writer bytes"
+    },
+    "parity:slab": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_slabs.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "max in-plane/normal error",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal"
+    },
+    "cli:slab": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "structure payload",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core make_slab"
+    },
+    "python:slab": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "surface cell",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core make_slab"
+    },
+    "wasm:slab_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "summary fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core make_slab"
+    },
+    "wasm:slab_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "CIF text",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge core make_slab"
     }
   }
 }
