@@ -72,19 +72,22 @@ screening estimate until that task closes.
 
 ## Energy grids and RASPA export
 
-The energy grid evaluates the host-guest energy of a fixed guest orientation
-at every sample of a regular cell grid and reports the minimum and maximum.
-It shares the grid conventions of the porosity field, so a viewer can draw
-the binding sites next to the accessible surface.
+`energy_grid` samples the host-guest energy on a periodic grid for binding-site
+inspection. `raspa_input` writes a complete RASPA 2.x run directory:
+`simulation.input`, a P1 CIF whose `_atom_site_charge` and type symbols match
+`pseudo_atoms.def`, `forcefield/local/{force_field.def,
+force_field_mixing_rules.def}`, root copies of the force-field files, and
+`CO2.def`-style molecule definitions. Every host atom gets its own pseudo type
+so the EQeq charges survive; the charge sum is quantised to 1e-5 and the last
+value closes it to zero. `force_field.def` contains explicit
+Lorentz-Berthelot cross terms for host-host, host-guest and guest-guest pairs,
+so RASPA reports no missing interactions. `UnitCells` is chosen from the
+shortest cell vector and the 12 Å cutoff.
 
-`raspa_input` writes `simulation.input`, the framework CIF, a pseudo-atom
-force-field definition and the Lorentz-Berthelot mixing file. The input sets
-`WidomInsertion yes`; a user can switch it to the GCMC block without changing
-the framework or force-field files.
+A real RASPA 2.0.50 run on MOF-5/CO2 at 298 K and 1 bar exits 0 with zero
+warnings and gives 2.02 mol/kg (`crates/xtalforge-mof/tests/raspa_export.rs` checks the layout; the
+run is recorded in Task 23.2.3). The
+in-tree GCMC gives 21.0 mol/kg for the same nominal conditions: the export is
+runnable, but the force-field/fugacity conventions still differ, so the 3σ
+parity of Task 24.9.4 is not claimed.
 
-The export is a **skeleton**, not a complete runnable input set: RASPA 2.0.50
-expects `pseudo_atoms.def`, `force_field_mixing_rules.def` and a molecule
-definition file, and the current writer emits only `force_field.def` with a
-flat atom list. The real RASPA examples in the 2026-11-17 campaign were run
-from the upstream `examples/Basic` inputs; completing the export is tracked
-as future work.

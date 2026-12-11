@@ -188,6 +188,13 @@ named in the acceptance line.
   `data/guests.json`, so `simulate` runs without edits.
   Acceptance: Phase 24.9.4 (RASPA 2.0.50 runs every exported case and its
   result equals the in-tree GCMC within error bars).
+  Note: the export now writes the complete RASPA 2.x layout (simulation
+  input, charged P1 CIF, forcefield/local and root force fields, pseudo
+  atoms and molecule definitions) with explicit Lorentz-Berthelot cross
+  terms and a neutralised pseudo-atom charge sum. A real RASPA 2.0.50 run on
+  MOF-5/CO2 at 298 K and 1 bar exits 0 with zero warnings and gives 2.02
+  mol/kg; the in-tree GCMC gives 21.0 mol/kg, so the 24.9.4 parity acceptance
+  is still open.
 - [ ] 23.2.4 Zeo++-compatible pore geometry
   Description: add a radical (power) Voronoi network over atom spheres with
   the Zeo++ radius table option, and compute `D_i` (LCD), `D_f` (PLD) and
