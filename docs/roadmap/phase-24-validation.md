@@ -248,11 +248,12 @@ Rules:
   subset.
   Note: `scripts/reference/materials/hall_settings.py` generates the general
   positions from spglib with two species and records the expected dataset;
-  162 of the 530 settings are detected back exactly in
-  `crates/xtalforge-symmetry/tests/validation_hall_settings.rs`. The other 368
-  need setting-specific lattices and origin shifts (alternative monoclinic
-  axes, orthorhombic permutations and rhombohedral axes), which are not
-  generated yet.
+  345 of the 530 settings are generated and detected back in
+  `crates/xtalforge-symmetry/tests/validation_hall_settings.rs` (the affine
+  mapper in `hall_affine.py` covers signed-permutation settings and origin
+  shifts). The remaining 185 need cell-choice shears or rhombohedral
+  primitive/conventional expansions that the unimodular mapper does not
+  express.
 - [ ] 24.1.4 Reference molecules
   Description: H2O (C2v), NH3 (C3v), CH4 (Td), benzene (D6h), CO2 (D∞h),
   HCN (C∞v), SF6 (Oh), C60 (Ih), ferrocene (D5d/D5h), ethane (D3d), allene
@@ -278,6 +279,11 @@ Rules:
   element and common ion (relative 1e-4), neutron scattering lengths against
   the NIST/Sears table (exact), physical constants against CODATA 2018
   (exact).
+  Note: the atomic weights now carry the full CIAAW digits (the old table
+  rounded Bi, Th, Pa, U and several rare earths) and the Pyykko/Bondi values
+  are compared against mendeleev in `validation_elements.rs`; Li and Br vdW
+  deviations are recorded. IT92/Waasmaier-Kirfel form factors, neutron
+  lengths and CODATA constants still need their own fixtures.
 - [ ] 24.2.2 Lattice and cell geometry
   Description: `cell_volume`, `lattice_info`, `cell` and reciprocal metrics
   against gemmi and ASE on the catalogue and 10⁴ proptest cells
@@ -389,6 +395,10 @@ Rules:
   Description: `spacegroup` browsing output for all 230 groups and 530
   settings against spglib/cctbx (symbols, operations, Wyckoff tables,
   reflection conditions; exact).
+  Note: `tests/reference/symmetry/hall_operations.json` and
+  `validation_spacegroups.rs` compare number, symbol and every operation for
+  all 530 Hall settings against spglib; the Wyckoff tables and reflection
+  conditions are not yet compared.
 
 ## Task 24.4 — Comparison, local environments and edits
 

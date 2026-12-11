@@ -120,11 +120,22 @@ fails when an export has no row or a `done` row has no test.
 | Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-3 A | exact number, Hall, operations, Wyckoff and site symmetry | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
 | PXRD | `tests/reference/diffraction/pxrd_cuka.json` | pymatgen 2026.10.24 | 1e-3 deg position, 2e-2 peak R factor | `crates/xtalforge-analysis/tests/validation_pxrd.rs` |
 | Campaign | `tests/reference/campaign/corpus-simple.json` | gemmi, spglib, pymatgen, ASE on 17 corpus CIF | 1e-6 volume, 1e-3 density, exact space group | `crates/xtalforge-testkit/tests/campaign.rs` |
+| Elements | `tests/reference/core/elements.json` | mendeleev 1.3.0 (CIAAW weights, Cordero, Pyykko, Bondi) | masses 1e-6 u; Pyykko exact to 1e-6 A | `crates/xtalforge-core/tests/validation_elements.rs` |
+| Space groups | `tests/reference/symmetry/hall_operations.json` | spglib 2.8.0 Hall database | operations and symbols exact for 530 settings | `crates/xtalforge-symmetry/tests/validation_spacegroups.rs` |
+| Catalogue variants | `tests/reference/materials/variants.json` | gemmi/spglib 0.7.5/2.8.0 | 1e-7 relative volume, exact atoms and Hall | `crates/xtalforge-symmetry/tests/validation_variants.rs` |
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
 Waasmaier-Kirfel; the measured worst deviation is 1.6e-2 on corundum. Task
 24.2.1 adds the WK table and the tolerance can then tighten.
+
+The element table now keeps the full CIAAW digits for Z <= 103 (mendeleev's
+atomic weights); the pre-2026 values rounded Bi, Th, Pa, U and several rare
+earths to three decimals. Two vdW radii intentionally differ from Bondi:
+Li is 1.82 A (Bondi 1.81) and Br is 1.85 A (Bondi 1.83); both are recorded
+rather than silently tolerated. Cordero covalent radii for Mn, Fe, Co, Lu and
+Hf follow the Crystal-Builder table, not mendeleev, and are therefore
+reported separately from the Pyykko values that Task 24.2.1 requires.
 
 ### Test-strength lint
 
