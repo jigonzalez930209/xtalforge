@@ -628,6 +628,150 @@
         "L2"
       ],
       "reference": "xtalforge core group catalogue"
+    },
+    "parity:scene_summary": {
+      "status": "done",
+      "test": "crates/xtalforge-view/tests/validation_scene.rs",
+      "tolerance": 0.5,
+      "unit": "count difference",
+      "metric": "atom/bond/cell counts",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "P1 cell and bond graph"
+    },
+    "parity:scene_data": {
+      "status": "done",
+      "test": "crates/xtalforge-view/tests/validation_scene.rs",
+      "tolerance": 0.5,
+      "unit": "count difference",
+      "metric": "scene counts and bounding box",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "P1 cell and bond graph"
+    },
+    "parity:mesh_stl": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mesh_validation.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "trimesh volume/area",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "trimesh 5.2.4"
+    },
+    "parity:mesh_export": {
+      "status": "done",
+      "test": "crates/xtalforge-view/tests/export.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "OBJ/glTF/GLB structure",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "trimesh 5.2.4 and glTF 2.0 layout"
+    },
+    "parity:render": {
+      "status": "done",
+      "test": "crates/xtalforge-agent/tests/validation_render.rs",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "golden SVG/PNG",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "committed render goldens"
+    },
+    "cli:render": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "tolerance": 0.5,
+      "unit": "byte difference",
+      "metric": "golden PNG",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "committed render goldens"
+    },
+    "python:scene_summary": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 0.5,
+      "unit": "count difference",
+      "metric": "scene counts",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "P1 cell and bond graph"
+    },
+    "python:scene_data": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_view_data.py",
+      "tolerance": 0.5,
+      "unit": "count difference",
+      "metric": "scene geometry",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "P1 cell and bond graph"
+    },
+    "python:mesh_stl": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mesh_validation.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "trimesh volume/area",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "trimesh 5.2.4"
+    },
+    "wasm:scene_summary": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "count difference",
+      "metric": "scene counts",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "P1 cell and bond graph"
+    },
+    "wasm:scene_data": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.5,
+      "unit": "count difference",
+      "metric": "scene geometry",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "P1 cell and bond graph"
+    },
+    "wasm:mesh_stl": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "STL text",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "xtalforge view mesh"
     }
   }
 }

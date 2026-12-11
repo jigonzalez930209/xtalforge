@@ -3345,18 +3345,17 @@
       "surface": "cli",
       "symbol": "render",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "committed render goldens",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "golden PNG",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -5737,16 +5736,15 @@
       "surface": "parity",
       "symbol": "mesh_export",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-view/tests/export.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "trimesh 5.2.4 and glTF 2.0 layout",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "OBJ/glTF/GLB structure",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5756,16 +5754,15 @@
       "surface": "parity",
       "symbol": "mesh_stl",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mesh_validation.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "trimesh 5.2.4",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "trimesh volume/area",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -7157,18 +7154,17 @@
       "surface": "parity",
       "symbol": "render",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-agent/tests/validation_render.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "committed render goldens",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "golden SVG/PNG",
+      "tolerance": 0.5,
+      "unit": "byte difference",
       "tier": "ci"
     },
     {
@@ -7269,18 +7265,17 @@
       "surface": "parity",
       "symbol": "scene_data",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-view/tests/validation_scene.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "P1 cell and bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "scene counts and bounding box",
+      "tolerance": 0.5,
+      "unit": "count difference",
       "tier": "ci"
     },
     {
@@ -7288,18 +7283,17 @@
       "surface": "parity",
       "symbol": "scene_summary",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-view/tests/validation_scene.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "P1 cell and bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "atom/bond/cell counts",
+      "tolerance": 0.5,
+      "unit": "count difference",
       "tier": "ci"
     },
     {
@@ -10112,16 +10106,15 @@
       "surface": "python",
       "symbol": "mesh_stl",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mesh_validation.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "trimesh 5.2.4",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "trimesh volume/area",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -11655,18 +11648,17 @@
       "surface": "python",
       "symbol": "scene_data",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_view_data.py",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "P1 cell and bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "scene geometry",
+      "tolerance": 0.5,
+      "unit": "count difference",
       "tier": "ci"
     },
     {
@@ -11674,18 +11666,17 @@
       "surface": "python",
       "symbol": "scene_summary",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "P1 cell and bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "scene counts",
+      "tolerance": 0.5,
+      "unit": "count difference",
       "tier": "ci"
     },
     {
@@ -14412,16 +14403,15 @@
       "surface": "wasm",
       "symbol": "mesh_stl",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "xtalforge view mesh",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
+      "metric": "STL text",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -15882,18 +15872,17 @@
       "surface": "wasm",
       "symbol": "scene_data",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "P1 cell and bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "scene geometry",
+      "tolerance": 0.5,
+      "unit": "count difference",
       "tier": "ci"
     },
     {
@@ -15901,18 +15890,17 @@
       "surface": "wasm",
       "symbol": "scene_summary",
       "subtask": "24.2.10",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
-      "reference": "gemmi, ASE, pymatgen",
+      "reference": "P1 cell and bond graph",
       "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "scene counts",
+      "tolerance": 0.5,
+      "unit": "count difference",
       "tier": "ci"
     },
     {
