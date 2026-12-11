@@ -9,7 +9,7 @@
 
 use std::path::{Path, PathBuf};
 use xtalforge_io::read_cif;
-use xtalforge_symmetry::{SymmetryOptions, detect_symmetry};
+use xtalforge_symmetry::{SpaceGroup, SymmetryOptions, detect_symmetry};
 use xtalforge_testkit::{Measurement, ReferenceFile, record};
 
 fn root() -> PathBuf {
@@ -50,6 +50,27 @@ fn every_committed_hall_setting_is_detected_back() {
         let expected_operations = case["n_operations"].as_u64().unwrap() as usize;
         let text = std::fs::read_to_string(repository.join(file)).unwrap();
         let structure = read_cif(&text).unwrap();
+        let p1 = structure.p1().unwrap();
+        if let Some(requested) = case.get("requested_hall").and_then(|value| value.as_u64()) {
+            let group = SpaceGroup::from_hall_number(requested as u32).unwrap();
+            for operation in &group.operations {
+                for atom in &p1.atoms {
+                    let mapped = operation.apply(atom.frac);
+                    let matched = p1.atoms.iter().any(|other| {
+                        other.element == atom.element
+                            && p1.lattice.distance(other.frac, mapped) <= 1e-4
+                    });
+                    if !matched {
+                        failures.push(format!(
+                            "{file}: requested Hall {requested} operation {:?} does not map {}",
+                            operation.rotation(),
+                            atom.element
+                        ));
+                        break;
+                    }
+                }
+            }
+        }
         let dataset = detect_symmetry(
             &structure,
             SymmetryOptions {
