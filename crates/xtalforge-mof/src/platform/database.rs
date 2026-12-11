@@ -297,6 +297,7 @@ fn empty_descriptors(structure: &Structure) -> crate::platform::descriptors::Fra
 fn empty_pores() -> crate::platform::porosity::PoreDescriptors {
     crate::platform::porosity::PoreDescriptors {
         pld: 0.0,
+        pld_voxel: 0.0,
         lcd: 0.0,
         asa_m2_g: 0.0,
         asa_m2_cm3: 0.0,

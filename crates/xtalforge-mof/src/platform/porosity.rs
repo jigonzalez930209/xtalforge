@@ -69,8 +69,13 @@ impl Default for PoreOptions {
 /// Standard geometric descriptors of a porous framework.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PoreDescriptors {
-    /// Pore-limiting diameter in Angstrom.
+    /// Pore-limiting diameter from the voxel percolation threshold.
+    ///
+    /// This is not Zeo++'s free-sphere diameter; `pld_voxel` is the explicit
+    /// name and `pld` is kept for 1.x compatibility.
     pub pld: f64,
+    /// Explicit name for the voxel percolation threshold in Angstrom.
+    pub pld_voxel: f64,
     /// Largest cavity diameter in Angstrom.
     pub lcd: f64,
     /// Accessible surface area in m2/g.
@@ -147,6 +152,7 @@ pub fn pore_descriptors(structure: &Structure, options: &PoreOptions) -> Result<
     Ok(PoreReport {
         descriptors: PoreDescriptors {
             pld,
+            pld_voxel: pld,
             lcd,
             asa_m2_g,
             asa_m2_cm3,
