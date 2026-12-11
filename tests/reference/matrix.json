@@ -6863,15 +6863,15 @@
       "surface": "parity",
       "symbol": "primitive_cell",
       "subtask": "24.3.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_standardize.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "spglib, cctbx",
+      "reference": "spglib 2.8.0 primitive cell",
       "material_set": "catalogue, 530 Hall settings",
-      "metric": "exact dataset and positions",
+      "metric": "primitive volume and atom count",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"

@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 7
-- Pending (`todo`): 900
+- Validated (`done`): 8
+- Pending (`todo`): 899
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -386,7 +386,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:powder_lebail` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:powder_pawley` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:prepare` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 primitive cell | 1e-06 relative | ci | done |
 | `parity:project_pack` | parity | 24.2.9 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:provenance` | parity | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |

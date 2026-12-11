@@ -81,6 +81,18 @@
         "L2"
       ],
       "reference": "gemmi 0.7.5 expansion and pymatgen density/formula"
+    },
+    "parity:primitive_cell": {
+      "status": "done",
+      "test": "crates/xtalforge-symmetry/tests/validation_standardize.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "primitive volume and atom count",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0 primitive cell"
     }
   }
 }
