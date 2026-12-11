@@ -1,0 +1,617 @@
+{
+  "generator": "scripts/reference/core/generate.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "pymatgen": "2026.10.24"
+  },
+  "command": "python scripts/reference/core/generate.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/simple/Al2O3.cif",
+      "sha256": "8f539f0811f51cc1f4fe6e539c5cf0e5d9c4fe9bf4770372424be8ee499e1b2f"
+    },
+    {
+      "path": "tests/corpus/simple/CaF2.cif",
+      "sha256": "ed4fc6d25246923cf64ea4346cefd9f57073d05f00feba581fc5b378666e89a1"
+    },
+    {
+      "path": "tests/corpus/simple/CsCl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/corpus/simple/Cu.cif",
+      "sha256": "65447378bdb758281b86778ccc7af29d1eae8a72890df9ed25f854b304c23aaf"
+    },
+    {
+      "path": "tests/corpus/simple/FAU.cif",
+      "sha256": "3fe25021edebeeb0bc6eed47cf28d41eadd2b52adbf03dabab526655b3dfc858"
+    },
+    {
+      "path": "tests/corpus/simple/Fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/corpus/simple/LTA.cif",
+      "sha256": "bd475f4d336686f31b9369bb8042582e8e57b7e8437eddd85f89b59b8af782fb"
+    },
+    {
+      "path": "tests/corpus/simple/MFI.cif",
+      "sha256": "095009e9c0a35a3e40807269e68b2b0d77ec7dc3dbf3d5d27e97fe806b1e3446"
+    },
+    {
+      "path": "tests/corpus/simple/NaCl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/corpus/simple/SrTiO3.cif",
+      "sha256": "2be22c654ab10ea9958c92d97fd1af9107101f5cbbbaa0337e4dec0766253106"
+    },
+    {
+      "path": "tests/corpus/simple/TiO2.cif",
+      "sha256": "cc2a7010508f50f6cf6f29e82ecdb4ec392f229643a034f88fd69633ced0aae4"
+    },
+    {
+      "path": "tests/corpus/simple/ZnO.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    },
+    {
+      "path": "tests/corpus/simple/diamond.cif",
+      "sha256": "d02f4cba93360019a744fc0d10c9d6375cdf4e17d0558b18459f02f7315c404c"
+    },
+    {
+      "path": "tests/corpus/simple/graphene.cif",
+      "sha256": "fa1b5d317bf3e6c5a32c16e7a37ba64151da600a68a8b81ff293d4466d4c526f"
+    },
+    {
+      "path": "tests/corpus/simple/graphite.cif",
+      "sha256": "35d1661c3131acc9b1c33dad65358d094b93105d6aae711465ac4352ae809748"
+    },
+    {
+      "path": "tests/corpus/simple/quartz.cif",
+      "sha256": "1f25a1829bb47405a6b991ab83c771d3867e77e3d076e93dd326467e4ebd2cc0"
+    }
+  ],
+  "created": "2026-11-18",
+  "machine": "reference-container",
+  "tolerances": {
+    "angle_deg": 1e-09,
+    "density_relative": 1e-09,
+    "length_A": 1e-09,
+    "volume_relative": 1e-09
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/simple/Al2O3.cif",
+      "gemmi": {
+        "a": 4.7605,
+        "b": 4.7605,
+        "c": 12.9956,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0,
+        "volume": 255.05398073017133
+      },
+      "ase": {
+        "a": 4.7605,
+        "b": 4.7604999999999995,
+        "c": 12.9956,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 255.05398073017128
+      },
+      "pymatgen": {
+        "a": 4.7605,
+        "b": 4.7605,
+        "c": 12.9956,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 255.05398073017136,
+        "density": 3.9829376625970117
+      }
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "gemmi": {
+        "a": 5.462,
+        "b": 5.462,
+        "c": 5.462,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 162.95027112799997
+      },
+      "ase": {
+        "a": 5.462,
+        "b": 5.462,
+        "c": 5.462,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 162.95027112800003
+      },
+      "pymatgen": {
+        "a": 5.462,
+        "b": 5.462,
+        "c": 5.462,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 162.95027112799997,
+        "density": 3.18247439364433
+      }
+    },
+    {
+      "file": "tests/corpus/simple/CsCl.cif",
+      "gemmi": {
+        "a": 4.123,
+        "b": 4.123,
+        "c": 4.123,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 70.08740886700002
+      },
+      "ase": {
+        "a": 4.123,
+        "b": 4.123,
+        "c": 4.123,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 70.08740886699998
+      },
+      "pymatgen": {
+        "a": 4.123,
+        "b": 4.123,
+        "c": 4.123,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 70.08740886700002,
+        "density": 3.9888161294898348
+      }
+    },
+    {
+      "file": "tests/corpus/simple/Cu.cif",
+      "gemmi": {
+        "a": 3.615,
+        "b": 3.615,
+        "c": 3.615,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 47.241633375000006
+      },
+      "ase": {
+        "a": 3.615,
+        "b": 3.615,
+        "c": 3.615,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 47.241633375
+      },
+      "pymatgen": {
+        "a": 3.615,
+        "b": 3.615,
+        "c": 3.615,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 47.241633375000006,
+        "density": 8.934544225935353
+      }
+    },
+    {
+      "file": "tests/corpus/simple/FAU.cif",
+      "gemmi": {
+        "a": 24.2602,
+        "b": 24.2602,
+        "c": 24.2602,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 14278.51790747121
+      },
+      "ase": {
+        "a": 24.2602,
+        "b": 24.2602,
+        "c": 24.2602,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 14278.51790747121
+      },
+      "pymatgen": {
+        "a": 24.2602,
+        "b": 24.2602,
+        "c": 24.2602,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 14278.51790747121,
+        "density": 1.3416159169495323
+      }
+    },
+    {
+      "file": "tests/corpus/simple/Fe.cif",
+      "gemmi": {
+        "a": 2.8654,
+        "b": 2.8654,
+        "c": 2.8654,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 23.526415870264003
+      },
+      "ase": {
+        "a": 2.8654,
+        "b": 2.8654,
+        "c": 2.8654,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 23.526415870264007
+      },
+      "pymatgen": {
+        "a": 2.8654,
+        "b": 2.8654,
+        "c": 2.8654,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 23.526415870264003,
+        "density": 7.883292110044366
+      }
+    },
+    {
+      "file": "tests/corpus/simple/LTA.cif",
+      "gemmi": {
+        "a": 11.857,
+        "b": 11.857,
+        "c": 11.857,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 1666.9572397929999
+      },
+      "ase": {
+        "a": 11.857,
+        "b": 11.857,
+        "c": 11.857,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 1666.957239793
+      },
+      "pymatgen": {
+        "a": 11.857,
+        "b": 11.857,
+        "c": 11.857,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 1666.9572397929999,
+        "density": 1.43647107719835
+      }
+    },
+    {
+      "file": "tests/corpus/simple/MFI.cif",
+      "gemmi": {
+        "a": 20.0511,
+        "b": 19.8757,
+        "c": 13.36823,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 5327.635999892463
+      },
+      "ase": {
+        "a": 20.0511,
+        "b": 19.8757,
+        "c": 13.36823,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 5327.635999892467
+      },
+      "pymatgen": {
+        "a": 20.0511,
+        "b": 19.8757,
+        "c": 13.36823,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 5327.635999892463,
+        "density": 1.7978224202534645
+      }
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "gemmi": {
+        "a": 5.62,
+        "b": 5.62,
+        "c": 5.62,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 177.50432800000002
+      },
+      "ase": {
+        "a": 5.62,
+        "b": 5.62,
+        "c": 5.62,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 177.50432799999993
+      },
+      "pymatgen": {
+        "a": 5.62,
+        "b": 5.62,
+        "c": 5.62,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 177.50432800000002,
+        "density": 2.186910094616229
+      }
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "gemmi": {
+        "a": 5.430941,
+        "b": 5.430941,
+        "c": 5.430941,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 160.1862572980187
+      },
+      "ase": {
+        "a": 5.430941,
+        "b": 5.430941,
+        "c": 5.430941,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 160.18625729801875
+      },
+      "pymatgen": {
+        "a": 5.430941,
+        "b": 5.430941,
+        "c": 5.430941,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 160.1862572980187,
+        "density": 2.329142127761268
+      }
+    },
+    {
+      "file": "tests/corpus/simple/SrTiO3.cif",
+      "gemmi": {
+        "a": 3.90528,
+        "b": 3.90528,
+        "c": 3.90528,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 59.56025272447795
+      },
+      "ase": {
+        "a": 3.90528,
+        "b": 3.90528,
+        "c": 3.90528,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 59.56025272447798
+      },
+      "pymatgen": {
+        "a": 3.90528,
+        "b": 3.90528,
+        "c": 3.90528,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 59.56025272447795,
+        "density": 5.115564982204674
+      }
+    },
+    {
+      "file": "tests/corpus/simple/TiO2.cif",
+      "gemmi": {
+        "a": 4.5937,
+        "b": 4.5937,
+        "c": 2.9587,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 62.434723178803
+      },
+      "ase": {
+        "a": 4.5937,
+        "b": 4.5937,
+        "c": 2.9587,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 62.43472317880299
+      },
+      "pymatgen": {
+        "a": 4.5937,
+        "b": 4.5937,
+        "c": 2.9587,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 62.434723178803,
+        "density": 4.248286031180046
+      }
+    },
+    {
+      "file": "tests/corpus/simple/ZnO.cif",
+      "gemmi": {
+        "a": 3.2417,
+        "b": 3.2417,
+        "c": 5.1876,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0,
+        "volume": 47.210951707254836
+      },
+      "ase": {
+        "a": 3.2417,
+        "b": 3.2417,
+        "c": 5.1876,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 47.21095170725484
+      },
+      "pymatgen": {
+        "a": 3.2417,
+        "b": 3.2417,
+        "c": 5.1876,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 47.210951707254836,
+        "density": 5.7267148341554694
+      }
+    },
+    {
+      "file": "tests/corpus/simple/diamond.cif",
+      "gemmi": {
+        "a": 3.566986,
+        "b": 3.566986,
+        "c": 3.566986,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 45.384150878559396
+      },
+      "ase": {
+        "a": 3.566986,
+        "b": 3.566986,
+        "c": 3.566986,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 45.384150878559375
+      },
+      "pymatgen": {
+        "a": 3.566986,
+        "b": 3.566986,
+        "c": 3.566986,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 45.384150878559396,
+        "density": 3.5156302293185955
+      }
+    },
+    {
+      "file": "tests/corpus/simple/graphene.cif",
+      "gemmi": {
+        "a": 2.46,
+        "b": 2.46,
+        "c": 20.0,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0,
+        "volume": 104.8167866708382
+      },
+      "ase": {
+        "a": 2.46,
+        "b": 2.46,
+        "c": 20.0,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 104.8167866708382
+      },
+      "pymatgen": {
+        "a": 2.46,
+        "b": 2.46,
+        "c": 20.0,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 104.8167866708382,
+        "density": 0.3805542457184725
+      }
+    },
+    {
+      "file": "tests/corpus/simple/graphite.cif",
+      "gemmi": {
+        "a": 2.464,
+        "b": 2.464,
+        "c": 6.711,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0,
+        "volume": 35.285743880564326
+      },
+      "ase": {
+        "a": 2.464,
+        "b": 2.464,
+        "c": 6.711,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 35.28574388056431
+      },
+      "pymatgen": {
+        "a": 2.464,
+        "b": 2.464,
+        "c": 6.711,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 35.285743880564326,
+        "density": 2.260883223840763
+      }
+    },
+    {
+      "file": "tests/corpus/simple/quartz.cif",
+      "gemmi": {
+        "a": 4.91239,
+        "b": 4.91239,
+        "c": 5.40385,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0,
+        "volume": 112.9326695509271
+      },
+      "ase": {
+        "a": 4.91239,
+        "b": 4.91239,
+        "c": 5.40385,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 112.93266955092705
+      },
+      "pymatgen": {
+        "a": 4.91239,
+        "b": 4.91239,
+        "c": 5.40385,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 112.93266955092709,
+        "density": 2.6504020840590554
+      }
+    }
+  ]
+}
