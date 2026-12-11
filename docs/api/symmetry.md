@@ -13,7 +13,8 @@ symbols and the standardized cell.
 use xtalforge::symmetry::{SymmetryOptions, detect_symmetry};
 
 let dataset = detect_symmetry(&structure, SymmetryOptions::default())?;
-println!("{} ({})", dataset.hm_symbol, dataset.number);
+println!("{} ({}, choice {})", dataset.hm_symbol, dataset.number, dataset.choice);
+println!("{}", dataset.point_group);
 println!("{:?}", dataset.wyckoffs);
 ```
 
