@@ -16,6 +16,7 @@
   "cases": [
     {
       "hall_number": 1,
+      "requested_hall": 1,
       "number": 1,
       "international": "P1",
       "hall_symbol": "P 1",
@@ -27,6 +28,7 @@
     },
     {
       "hall_number": 2,
+      "requested_hall": 2,
       "number": 2,
       "international": "P-1",
       "hall_symbol": "-P 1",
@@ -38,6 +40,7 @@
     },
     {
       "hall_number": 3,
+      "requested_hall": 3,
       "number": 3,
       "international": "P2",
       "hall_symbol": "P 2y",
@@ -48,7 +51,32 @@
       "file": "tests/materials/hall/hall_003.cif"
     },
     {
+      "hall_number": 3,
+      "requested_hall": 4,
+      "number": 3,
+      "international": "P2",
+      "hall_symbol": "P 2",
+      "choice": "c",
+      "pointgroup": "2",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_004.cif"
+    },
+    {
+      "hall_number": 3,
+      "requested_hall": 5,
+      "number": 3,
+      "international": "P2",
+      "hall_symbol": "P 2x",
+      "choice": "a",
+      "pointgroup": "2",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_005.cif"
+    },
+    {
       "hall_number": 6,
+      "requested_hall": 6,
       "number": 4,
       "international": "P2_1",
       "hall_symbol": "P 2yb",
@@ -59,7 +87,32 @@
       "file": "tests/materials/hall/hall_006.cif"
     },
     {
+      "hall_number": 6,
+      "requested_hall": 7,
+      "number": 4,
+      "international": "P2_1",
+      "hall_symbol": "P 2c",
+      "choice": "c",
+      "pointgroup": "2",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_007.cif"
+    },
+    {
+      "hall_number": 6,
+      "requested_hall": 8,
+      "number": 4,
+      "international": "P2_1",
+      "hall_symbol": "P 2xa",
+      "choice": "a",
+      "pointgroup": "2",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_008.cif"
+    },
+    {
       "hall_number": 9,
+      "requested_hall": 9,
       "number": 5,
       "international": "C2",
       "hall_symbol": "C 2y",
@@ -70,7 +123,104 @@
       "file": "tests/materials/hall/hall_009.cif"
     },
     {
+      "hall_number": 9,
+      "requested_hall": 10,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "A 2y",
+      "choice": "b2",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_010.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 11,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "I 2y",
+      "choice": "b3",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_011.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 12,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "A 2",
+      "choice": "c1",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_012.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 13,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "B 2",
+      "choice": "c2",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_013.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 14,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "I 2",
+      "choice": "c3",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_014.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 15,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "B 2x",
+      "choice": "a1",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_015.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 16,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "C 2x",
+      "choice": "a2",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_016.cif"
+    },
+    {
+      "hall_number": 9,
+      "requested_hall": 17,
+      "number": 5,
+      "international": "C2",
+      "hall_symbol": "I 2x",
+      "choice": "a3",
+      "pointgroup": "2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_017.cif"
+    },
+    {
       "hall_number": 18,
+      "requested_hall": 18,
       "number": 6,
       "international": "Pm",
       "hall_symbol": "P -2y",
@@ -81,7 +231,32 @@
       "file": "tests/materials/hall/hall_018.cif"
     },
     {
+      "hall_number": 18,
+      "requested_hall": 19,
+      "number": 6,
+      "international": "Pm",
+      "hall_symbol": "P -2",
+      "choice": "c",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_019.cif"
+    },
+    {
+      "hall_number": 18,
+      "requested_hall": 20,
+      "number": 6,
+      "international": "Pm",
+      "hall_symbol": "P -2x",
+      "choice": "a",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_020.cif"
+    },
+    {
       "hall_number": 21,
+      "requested_hall": 21,
       "number": 7,
       "international": "Pc",
       "hall_symbol": "P -2yc",
@@ -92,7 +267,104 @@
       "file": "tests/materials/hall/hall_021.cif"
     },
     {
+      "hall_number": 21,
+      "requested_hall": 22,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2yac",
+      "choice": "b2",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_022.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 23,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2ya",
+      "choice": "b3",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_023.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 24,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2a",
+      "choice": "c1",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_024.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 25,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2ab",
+      "choice": "c2",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_025.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 26,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2b",
+      "choice": "c3",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_026.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 27,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2xb",
+      "choice": "a1",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_027.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 28,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2xbc",
+      "choice": "a2",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_028.cif"
+    },
+    {
+      "hall_number": 21,
+      "requested_hall": 29,
+      "number": 7,
+      "international": "Pc",
+      "hall_symbol": "P -2xc",
+      "choice": "a3",
+      "pointgroup": "m",
+      "n_operations": 2,
+      "n_atoms": 4,
+      "file": "tests/materials/hall/hall_029.cif"
+    },
+    {
       "hall_number": 30,
+      "requested_hall": 30,
       "number": 8,
       "international": "Cm",
       "hall_symbol": "C -2y",
@@ -103,7 +375,104 @@
       "file": "tests/materials/hall/hall_030.cif"
     },
     {
+      "hall_number": 30,
+      "requested_hall": 31,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "A -2y",
+      "choice": "b2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_031.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 32,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "I -2y",
+      "choice": "b3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_032.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 33,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "A -2",
+      "choice": "c1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_033.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 34,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "B -2",
+      "choice": "c2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_034.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 35,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "I -2",
+      "choice": "c3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_035.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 36,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "B -2x",
+      "choice": "a1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_036.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 37,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "C -2x",
+      "choice": "a2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_037.cif"
+    },
+    {
+      "hall_number": 30,
+      "requested_hall": 38,
+      "number": 8,
+      "international": "Cm",
+      "hall_symbol": "I -2x",
+      "choice": "a3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_038.cif"
+    },
+    {
       "hall_number": 39,
+      "requested_hall": 39,
       "number": 9,
       "international": "Cc",
       "hall_symbol": "C -2yc",
@@ -114,7 +483,212 @@
       "file": "tests/materials/hall/hall_039.cif"
     },
     {
+      "hall_number": 39,
+      "requested_hall": 40,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "A -2yab",
+      "choice": "b2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_040.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 41,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "I -2ya",
+      "choice": "b3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_041.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 42,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "A -2ya",
+      "choice": "-b1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_042.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 43,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "C -2yac",
+      "choice": "-b2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_043.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 44,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "I -2yc",
+      "choice": "-b3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_044.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 45,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "A -2a",
+      "choice": "c1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_045.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 46,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "B -2ab",
+      "choice": "c2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_046.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 47,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "I -2b",
+      "choice": "c3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_047.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 48,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "B -2b",
+      "choice": "-c1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_048.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 49,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "A -2ab",
+      "choice": "-c2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_049.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 50,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "I -2a",
+      "choice": "-c3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_050.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 51,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "B -2xb",
+      "choice": "a1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_051.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 52,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "C -2xac",
+      "choice": "a2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_052.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 53,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "I -2xc",
+      "choice": "a3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_053.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 54,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "C -2xc",
+      "choice": "-a1",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_054.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 55,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "B -2xab",
+      "choice": "-a2",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_055.cif"
+    },
+    {
+      "hall_number": 39,
+      "requested_hall": 56,
+      "number": 9,
+      "international": "Cc",
+      "hall_symbol": "I -2xb",
+      "choice": "-a3",
+      "pointgroup": "m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_056.cif"
+    },
+    {
       "hall_number": 57,
+      "requested_hall": 57,
       "number": 10,
       "international": "P2/m",
       "hall_symbol": "-P 2y",
@@ -125,7 +699,32 @@
       "file": "tests/materials/hall/hall_057.cif"
     },
     {
+      "hall_number": 57,
+      "requested_hall": 58,
+      "number": 10,
+      "international": "P2/m",
+      "hall_symbol": "-P 2",
+      "choice": "c",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_058.cif"
+    },
+    {
+      "hall_number": 57,
+      "requested_hall": 59,
+      "number": 10,
+      "international": "P2/m",
+      "hall_symbol": "-P 2x",
+      "choice": "a",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_059.cif"
+    },
+    {
       "hall_number": 60,
+      "requested_hall": 60,
       "number": 11,
       "international": "P2_1/m",
       "hall_symbol": "-P 2yb",
@@ -136,7 +735,32 @@
       "file": "tests/materials/hall/hall_060.cif"
     },
     {
+      "hall_number": 60,
+      "requested_hall": 61,
+      "number": 11,
+      "international": "P2_1/m",
+      "hall_symbol": "-P 2c",
+      "choice": "c",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_061.cif"
+    },
+    {
+      "hall_number": 60,
+      "requested_hall": 62,
+      "number": 11,
+      "international": "P2_1/m",
+      "hall_symbol": "-P 2xa",
+      "choice": "a",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_062.cif"
+    },
+    {
       "hall_number": 63,
+      "requested_hall": 63,
       "number": 12,
       "international": "C2/m",
       "hall_symbol": "-C 2y",
@@ -147,7 +771,104 @@
       "file": "tests/materials/hall/hall_063.cif"
     },
     {
+      "hall_number": 63,
+      "requested_hall": 64,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-A 2y",
+      "choice": "b2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_064.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 65,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-I 2y",
+      "choice": "b3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_065.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 66,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-A 2",
+      "choice": "c1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_066.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 67,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-B 2",
+      "choice": "c2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_067.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 68,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-I 2",
+      "choice": "c3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_068.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 69,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-B 2x",
+      "choice": "a1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_069.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 70,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-C 2x",
+      "choice": "a2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_070.cif"
+    },
+    {
+      "hall_number": 63,
+      "requested_hall": 71,
+      "number": 12,
+      "international": "C2/m",
+      "hall_symbol": "-I 2x",
+      "choice": "a3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_071.cif"
+    },
+    {
       "hall_number": 72,
+      "requested_hall": 72,
       "number": 13,
       "international": "P2/c",
       "hall_symbol": "-P 2yc",
@@ -158,7 +879,104 @@
       "file": "tests/materials/hall/hall_072.cif"
     },
     {
+      "hall_number": 72,
+      "requested_hall": 73,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2yac",
+      "choice": "b2",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_073.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 74,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2ya",
+      "choice": "b3",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_074.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 75,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2a",
+      "choice": "c1",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_075.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 76,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2ab",
+      "choice": "c2",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_076.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 77,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2b",
+      "choice": "c3",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_077.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 78,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2xb",
+      "choice": "a1",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_078.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 79,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2xbc",
+      "choice": "a2",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_079.cif"
+    },
+    {
+      "hall_number": 72,
+      "requested_hall": 80,
+      "number": 13,
+      "international": "P2/c",
+      "hall_symbol": "-P 2xc",
+      "choice": "a3",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_080.cif"
+    },
+    {
       "hall_number": 81,
+      "requested_hall": 81,
       "number": 14,
       "international": "P2_1/c",
       "hall_symbol": "-P 2ybc",
@@ -169,7 +987,104 @@
       "file": "tests/materials/hall/hall_081.cif"
     },
     {
+      "hall_number": 81,
+      "requested_hall": 82,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2yn",
+      "choice": "b2",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_082.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 83,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2yab",
+      "choice": "b3",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_083.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 84,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2ac",
+      "choice": "c1",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_084.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 85,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2n",
+      "choice": "c2",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_085.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 86,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2bc",
+      "choice": "c3",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_086.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 87,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2xab",
+      "choice": "a1",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_087.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 88,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2xn",
+      "choice": "a2",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_088.cif"
+    },
+    {
+      "hall_number": 81,
+      "requested_hall": 89,
+      "number": 14,
+      "international": "P2_1/c",
+      "hall_symbol": "-P 2xac",
+      "choice": "a3",
+      "pointgroup": "2/m",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_089.cif"
+    },
+    {
       "hall_number": 90,
+      "requested_hall": 90,
       "number": 15,
       "international": "C2/c",
       "hall_symbol": "-C 2yc",
@@ -180,7 +1095,212 @@
       "file": "tests/materials/hall/hall_090.cif"
     },
     {
+      "hall_number": 90,
+      "requested_hall": 91,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-A 2yab",
+      "choice": "b2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_091.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 92,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-I 2ya",
+      "choice": "b3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_092.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 93,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-A 2ya",
+      "choice": "-b1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_093.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 94,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-C 2yac",
+      "choice": "-b2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_094.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 95,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-I 2yc",
+      "choice": "-b3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_095.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 96,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-A 2a",
+      "choice": "c1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_096.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 97,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-B 2ab",
+      "choice": "c2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_097.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 98,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-I 2b",
+      "choice": "c3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_098.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 99,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-B 2b",
+      "choice": "-c1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_099.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 100,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-A 2ab",
+      "choice": "-c2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_100.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 101,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-I 2a",
+      "choice": "-c3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_101.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 102,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-B 2xb",
+      "choice": "a1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_102.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 103,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-C 2xac",
+      "choice": "a2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_103.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 104,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-I 2xc",
+      "choice": "a3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_104.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 105,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-C 2xc",
+      "choice": "-a1",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_105.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 106,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-B 2xab",
+      "choice": "-a2",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_106.cif"
+    },
+    {
+      "hall_number": 90,
+      "requested_hall": 107,
+      "number": 15,
+      "international": "C2/c",
+      "hall_symbol": "-I 2xb",
+      "choice": "-a3",
+      "pointgroup": "2/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_107.cif"
+    },
+    {
       "hall_number": 108,
+      "requested_hall": 108,
       "number": 16,
       "international": "P222",
       "hall_symbol": "P 2 2",
@@ -192,6 +1312,7 @@
     },
     {
       "hall_number": 109,
+      "requested_hall": 109,
       "number": 17,
       "international": "P222_1",
       "hall_symbol": "P 2c 2",
@@ -202,7 +1323,32 @@
       "file": "tests/materials/hall/hall_109.cif"
     },
     {
+      "hall_number": 109,
+      "requested_hall": 110,
+      "number": 17,
+      "international": "P2_122",
+      "hall_symbol": "P 2a 2a",
+      "choice": "cab",
+      "pointgroup": "222",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_110.cif"
+    },
+    {
+      "hall_number": 109,
+      "requested_hall": 111,
+      "number": 17,
+      "international": "P22_12",
+      "hall_symbol": "P 2 2b",
+      "choice": "bca",
+      "pointgroup": "222",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_111.cif"
+    },
+    {
       "hall_number": 112,
+      "requested_hall": 112,
       "number": 18,
       "international": "P2_12_12",
       "hall_symbol": "P 2 2ab",
@@ -213,7 +1359,32 @@
       "file": "tests/materials/hall/hall_112.cif"
     },
     {
+      "hall_number": 112,
+      "requested_hall": 113,
+      "number": 18,
+      "international": "P22_12_1",
+      "hall_symbol": "P 2bc 2",
+      "choice": "cab",
+      "pointgroup": "222",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_113.cif"
+    },
+    {
+      "hall_number": 112,
+      "requested_hall": 114,
+      "number": 18,
+      "international": "P2_122_1",
+      "hall_symbol": "P 2ac 2ac",
+      "choice": "bca",
+      "pointgroup": "222",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_114.cif"
+    },
+    {
       "hall_number": 115,
+      "requested_hall": 115,
       "number": 19,
       "international": "P2_12_12_1",
       "hall_symbol": "P 2ac 2ab",
@@ -225,6 +1396,7 @@
     },
     {
       "hall_number": 116,
+      "requested_hall": 116,
       "number": 20,
       "international": "C222_1",
       "hall_symbol": "C 2c 2",
@@ -235,7 +1407,32 @@
       "file": "tests/materials/hall/hall_116.cif"
     },
     {
+      "hall_number": 116,
+      "requested_hall": 117,
+      "number": 20,
+      "international": "A2_122",
+      "hall_symbol": "A 2a 2a",
+      "choice": "cab",
+      "pointgroup": "222",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_117.cif"
+    },
+    {
+      "hall_number": 116,
+      "requested_hall": 118,
+      "number": 20,
+      "international": "B22_12",
+      "hall_symbol": "B 2 2b",
+      "choice": "bca",
+      "pointgroup": "222",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_118.cif"
+    },
+    {
       "hall_number": 119,
+      "requested_hall": 119,
       "number": 21,
       "international": "C222",
       "hall_symbol": "C 2 2",
@@ -246,7 +1443,32 @@
       "file": "tests/materials/hall/hall_119.cif"
     },
     {
+      "hall_number": 119,
+      "requested_hall": 120,
+      "number": 21,
+      "international": "A222",
+      "hall_symbol": "A 2 2",
+      "choice": "cab",
+      "pointgroup": "222",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_120.cif"
+    },
+    {
+      "hall_number": 119,
+      "requested_hall": 121,
+      "number": 21,
+      "international": "B222",
+      "hall_symbol": "B 2 2",
+      "choice": "bca",
+      "pointgroup": "222",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_121.cif"
+    },
+    {
       "hall_number": 122,
+      "requested_hall": 122,
       "number": 22,
       "international": "F222",
       "hall_symbol": "F 2 2",
@@ -258,6 +1480,7 @@
     },
     {
       "hall_number": 123,
+      "requested_hall": 123,
       "number": 23,
       "international": "I222",
       "hall_symbol": "I 2 2",
@@ -269,6 +1492,7 @@
     },
     {
       "hall_number": 124,
+      "requested_hall": 124,
       "number": 24,
       "international": "I2_12_12_1",
       "hall_symbol": "I 2b 2c",
@@ -280,6 +1504,7 @@
     },
     {
       "hall_number": 125,
+      "requested_hall": 125,
       "number": 25,
       "international": "Pmm2",
       "hall_symbol": "P 2 -2",
@@ -290,7 +1515,32 @@
       "file": "tests/materials/hall/hall_125.cif"
     },
     {
+      "hall_number": 125,
+      "requested_hall": 126,
+      "number": 25,
+      "international": "P2mm",
+      "hall_symbol": "P -2 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_126.cif"
+    },
+    {
+      "hall_number": 125,
+      "requested_hall": 127,
+      "number": 25,
+      "international": "Pm2m",
+      "hall_symbol": "P -2 -2",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_127.cif"
+    },
+    {
       "hall_number": 128,
+      "requested_hall": 128,
       "number": 26,
       "international": "Pmc2_1",
       "hall_symbol": "P 2c -2",
@@ -301,7 +1551,68 @@
       "file": "tests/materials/hall/hall_128.cif"
     },
     {
+      "hall_number": 128,
+      "requested_hall": 129,
+      "number": 26,
+      "international": "Pcm2_1",
+      "hall_symbol": "P 2c -2c",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_129.cif"
+    },
+    {
+      "hall_number": 128,
+      "requested_hall": 130,
+      "number": 26,
+      "international": "P2_1ma",
+      "hall_symbol": "P -2a 2a",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_130.cif"
+    },
+    {
+      "hall_number": 128,
+      "requested_hall": 131,
+      "number": 26,
+      "international": "P2_1am",
+      "hall_symbol": "P -2 2a",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_131.cif"
+    },
+    {
+      "hall_number": 128,
+      "requested_hall": 132,
+      "number": 26,
+      "international": "Pb2_1m",
+      "hall_symbol": "P -2 -2b",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_132.cif"
+    },
+    {
+      "hall_number": 128,
+      "requested_hall": 133,
+      "number": 26,
+      "international": "Pm2_1b",
+      "hall_symbol": "P -2b -2",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_133.cif"
+    },
+    {
       "hall_number": 134,
+      "requested_hall": 134,
       "number": 27,
       "international": "Pcc2",
       "hall_symbol": "P 2 -2c",
@@ -312,7 +1623,32 @@
       "file": "tests/materials/hall/hall_134.cif"
     },
     {
+      "hall_number": 134,
+      "requested_hall": 135,
+      "number": 27,
+      "international": "P2aa",
+      "hall_symbol": "P -2a 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_135.cif"
+    },
+    {
+      "hall_number": 134,
+      "requested_hall": 136,
+      "number": 27,
+      "international": "Pb2b",
+      "hall_symbol": "P -2b -2b",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_136.cif"
+    },
+    {
       "hall_number": 137,
+      "requested_hall": 137,
       "number": 28,
       "international": "Pma2",
       "hall_symbol": "P 2 -2a",
@@ -323,7 +1659,68 @@
       "file": "tests/materials/hall/hall_137.cif"
     },
     {
+      "hall_number": 137,
+      "requested_hall": 138,
+      "number": 28,
+      "international": "Pbm2",
+      "hall_symbol": "P 2 -2b",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_138.cif"
+    },
+    {
+      "hall_number": 137,
+      "requested_hall": 139,
+      "number": 28,
+      "international": "P2mb",
+      "hall_symbol": "P -2b 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_139.cif"
+    },
+    {
+      "hall_number": 137,
+      "requested_hall": 140,
+      "number": 28,
+      "international": "P2cm",
+      "hall_symbol": "P -2c 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_140.cif"
+    },
+    {
+      "hall_number": 137,
+      "requested_hall": 141,
+      "number": 28,
+      "international": "Pc2m",
+      "hall_symbol": "P -2c -2c",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_141.cif"
+    },
+    {
+      "hall_number": 137,
+      "requested_hall": 142,
+      "number": 28,
+      "international": "Pm2a",
+      "hall_symbol": "P -2a -2a",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_142.cif"
+    },
+    {
       "hall_number": 143,
+      "requested_hall": 143,
       "number": 29,
       "international": "Pca2_1",
       "hall_symbol": "P 2c -2ac",
@@ -334,7 +1731,68 @@
       "file": "tests/materials/hall/hall_143.cif"
     },
     {
+      "hall_number": 143,
+      "requested_hall": 144,
+      "number": 29,
+      "international": "Pbc2_1",
+      "hall_symbol": "P 2c -2b",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_144.cif"
+    },
+    {
+      "hall_number": 143,
+      "requested_hall": 145,
+      "number": 29,
+      "international": "P2_1ab",
+      "hall_symbol": "P -2b 2a",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_145.cif"
+    },
+    {
+      "hall_number": 143,
+      "requested_hall": 146,
+      "number": 29,
+      "international": "P2_1ca",
+      "hall_symbol": "P -2ac 2a",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_146.cif"
+    },
+    {
+      "hall_number": 143,
+      "requested_hall": 147,
+      "number": 29,
+      "international": "Pc2_1b",
+      "hall_symbol": "P -2bc -2c",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_147.cif"
+    },
+    {
+      "hall_number": 143,
+      "requested_hall": 148,
+      "number": 29,
+      "international": "Pb2_1a",
+      "hall_symbol": "P -2a -2ab",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_148.cif"
+    },
+    {
       "hall_number": 149,
+      "requested_hall": 149,
       "number": 30,
       "international": "Pnc2",
       "hall_symbol": "P 2 -2bc",
@@ -345,7 +1803,68 @@
       "file": "tests/materials/hall/hall_149.cif"
     },
     {
+      "hall_number": 149,
+      "requested_hall": 150,
+      "number": 30,
+      "international": "Pcn2",
+      "hall_symbol": "P 2 -2ac",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_150.cif"
+    },
+    {
+      "hall_number": 149,
+      "requested_hall": 151,
+      "number": 30,
+      "international": "P2na",
+      "hall_symbol": "P -2ac 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_151.cif"
+    },
+    {
+      "hall_number": 149,
+      "requested_hall": 152,
+      "number": 30,
+      "international": "P2an",
+      "hall_symbol": "P -2ab 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_152.cif"
+    },
+    {
+      "hall_number": 149,
+      "requested_hall": 153,
+      "number": 30,
+      "international": "Pb2n",
+      "hall_symbol": "P -2ab -2ab",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_153.cif"
+    },
+    {
+      "hall_number": 149,
+      "requested_hall": 154,
+      "number": 30,
+      "international": "Pn2b",
+      "hall_symbol": "P -2bc -2bc",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_154.cif"
+    },
+    {
       "hall_number": 155,
+      "requested_hall": 155,
       "number": 31,
       "international": "Pmn2_1",
       "hall_symbol": "P 2ac -2",
@@ -356,7 +1875,68 @@
       "file": "tests/materials/hall/hall_155.cif"
     },
     {
+      "hall_number": 155,
+      "requested_hall": 156,
+      "number": 31,
+      "international": "Pnm2_1",
+      "hall_symbol": "P 2bc -2bc",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_156.cif"
+    },
+    {
+      "hall_number": 155,
+      "requested_hall": 157,
+      "number": 31,
+      "international": "P2_1mn",
+      "hall_symbol": "P -2ab 2ab",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_157.cif"
+    },
+    {
+      "hall_number": 155,
+      "requested_hall": 158,
+      "number": 31,
+      "international": "P2_1nm",
+      "hall_symbol": "P -2 2ac",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_158.cif"
+    },
+    {
+      "hall_number": 155,
+      "requested_hall": 159,
+      "number": 31,
+      "international": "Pn2_1m",
+      "hall_symbol": "P -2 -2bc",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_159.cif"
+    },
+    {
+      "hall_number": 155,
+      "requested_hall": 160,
+      "number": 31,
+      "international": "Pm2_1n",
+      "hall_symbol": "P -2ab -2",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_160.cif"
+    },
+    {
       "hall_number": 161,
+      "requested_hall": 161,
       "number": 32,
       "international": "Pba2",
       "hall_symbol": "P 2 -2ab",
@@ -367,7 +1947,32 @@
       "file": "tests/materials/hall/hall_161.cif"
     },
     {
+      "hall_number": 161,
+      "requested_hall": 162,
+      "number": 32,
+      "international": "P2cb",
+      "hall_symbol": "P -2bc 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_162.cif"
+    },
+    {
+      "hall_number": 161,
+      "requested_hall": 163,
+      "number": 32,
+      "international": "Pc2a",
+      "hall_symbol": "P -2ac -2ac",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_163.cif"
+    },
+    {
       "hall_number": 164,
+      "requested_hall": 164,
       "number": 33,
       "international": "Pna2_1",
       "hall_symbol": "P 2c -2n",
@@ -378,7 +1983,68 @@
       "file": "tests/materials/hall/hall_164.cif"
     },
     {
+      "hall_number": 164,
+      "requested_hall": 165,
+      "number": 33,
+      "international": "Pbn2_1",
+      "hall_symbol": "P 2c -2ab",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_165.cif"
+    },
+    {
+      "hall_number": 164,
+      "requested_hall": 166,
+      "number": 33,
+      "international": "P2_1nb",
+      "hall_symbol": "P -2bc 2a",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_166.cif"
+    },
+    {
+      "hall_number": 164,
+      "requested_hall": 167,
+      "number": 33,
+      "international": "P2_1cn",
+      "hall_symbol": "P -2n 2a",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_167.cif"
+    },
+    {
+      "hall_number": 164,
+      "requested_hall": 168,
+      "number": 33,
+      "international": "Pc2_1n",
+      "hall_symbol": "P -2n -2ac",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_168.cif"
+    },
+    {
+      "hall_number": 164,
+      "requested_hall": 169,
+      "number": 33,
+      "international": "Pn2_1a",
+      "hall_symbol": "P -2ac -2n",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_169.cif"
+    },
+    {
       "hall_number": 170,
+      "requested_hall": 170,
       "number": 34,
       "international": "Pnn2",
       "hall_symbol": "P 2 -2n",
@@ -389,7 +2055,32 @@
       "file": "tests/materials/hall/hall_170.cif"
     },
     {
+      "hall_number": 170,
+      "requested_hall": 171,
+      "number": 34,
+      "international": "P2nn",
+      "hall_symbol": "P -2n 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_171.cif"
+    },
+    {
+      "hall_number": 170,
+      "requested_hall": 172,
+      "number": 34,
+      "international": "Pn2n",
+      "hall_symbol": "P -2n -2n",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 4,
+      "n_atoms": 8,
+      "file": "tests/materials/hall/hall_172.cif"
+    },
+    {
       "hall_number": 173,
+      "requested_hall": 173,
       "number": 35,
       "international": "Cmm2",
       "hall_symbol": "C 2 -2",
@@ -400,7 +2091,32 @@
       "file": "tests/materials/hall/hall_173.cif"
     },
     {
+      "hall_number": 173,
+      "requested_hall": 174,
+      "number": 35,
+      "international": "A2mm",
+      "hall_symbol": "A -2 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_174.cif"
+    },
+    {
+      "hall_number": 173,
+      "requested_hall": 175,
+      "number": 35,
+      "international": "Bm2m",
+      "hall_symbol": "B -2 -2",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_175.cif"
+    },
+    {
       "hall_number": 176,
+      "requested_hall": 176,
       "number": 36,
       "international": "Cmc2_1",
       "hall_symbol": "C 2c -2",
@@ -411,7 +2127,68 @@
       "file": "tests/materials/hall/hall_176.cif"
     },
     {
+      "hall_number": 176,
+      "requested_hall": 177,
+      "number": 36,
+      "international": "Ccm2_1",
+      "hall_symbol": "C 2c -2c",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_177.cif"
+    },
+    {
+      "hall_number": 176,
+      "requested_hall": 178,
+      "number": 36,
+      "international": "A2_1ma",
+      "hall_symbol": "A -2a 2a",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_178.cif"
+    },
+    {
+      "hall_number": 176,
+      "requested_hall": 179,
+      "number": 36,
+      "international": "A2_1am",
+      "hall_symbol": "A -2 2a",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_179.cif"
+    },
+    {
+      "hall_number": 176,
+      "requested_hall": 180,
+      "number": 36,
+      "international": "Bb2_1m",
+      "hall_symbol": "B -2 -2b",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_180.cif"
+    },
+    {
+      "hall_number": 176,
+      "requested_hall": 181,
+      "number": 36,
+      "international": "Bm2_1b",
+      "hall_symbol": "B -2b -2",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_181.cif"
+    },
+    {
       "hall_number": 182,
+      "requested_hall": 182,
       "number": 37,
       "international": "Ccc2",
       "hall_symbol": "C 2 -2c",
@@ -422,7 +2199,32 @@
       "file": "tests/materials/hall/hall_182.cif"
     },
     {
+      "hall_number": 182,
+      "requested_hall": 183,
+      "number": 37,
+      "international": "A2aa",
+      "hall_symbol": "A -2a 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_183.cif"
+    },
+    {
+      "hall_number": 182,
+      "requested_hall": 184,
+      "number": 37,
+      "international": "Bb2b",
+      "hall_symbol": "B -2b -2b",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_184.cif"
+    },
+    {
       "hall_number": 185,
+      "requested_hall": 185,
       "number": 38,
       "international": "Amm2",
       "hall_symbol": "A 2 -2",
@@ -433,7 +2235,68 @@
       "file": "tests/materials/hall/hall_185.cif"
     },
     {
+      "hall_number": 185,
+      "requested_hall": 186,
+      "number": 38,
+      "international": "Bmm2",
+      "hall_symbol": "B 2 -2",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_186.cif"
+    },
+    {
+      "hall_number": 185,
+      "requested_hall": 187,
+      "number": 38,
+      "international": "B2mm",
+      "hall_symbol": "B -2 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_187.cif"
+    },
+    {
+      "hall_number": 185,
+      "requested_hall": 188,
+      "number": 38,
+      "international": "C2mm",
+      "hall_symbol": "C -2 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_188.cif"
+    },
+    {
+      "hall_number": 185,
+      "requested_hall": 189,
+      "number": 38,
+      "international": "Cm2m",
+      "hall_symbol": "C -2 -2",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_189.cif"
+    },
+    {
+      "hall_number": 185,
+      "requested_hall": 190,
+      "number": 38,
+      "international": "Am2m",
+      "hall_symbol": "A -2 -2",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_190.cif"
+    },
+    {
       "hall_number": 191,
+      "requested_hall": 191,
       "number": 39,
       "international": "Aem2",
       "hall_symbol": "A 2 -2b",
@@ -444,7 +2307,68 @@
       "file": "tests/materials/hall/hall_191.cif"
     },
     {
+      "hall_number": 191,
+      "requested_hall": 192,
+      "number": 39,
+      "international": "Bme2",
+      "hall_symbol": "B 2 -2a",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_192.cif"
+    },
+    {
+      "hall_number": 191,
+      "requested_hall": 193,
+      "number": 39,
+      "international": "B2em",
+      "hall_symbol": "B -2a 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_193.cif"
+    },
+    {
+      "hall_number": 191,
+      "requested_hall": 194,
+      "number": 39,
+      "international": "C2me",
+      "hall_symbol": "C -2a 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_194.cif"
+    },
+    {
+      "hall_number": 191,
+      "requested_hall": 195,
+      "number": 39,
+      "international": "Cm2e",
+      "hall_symbol": "C -2a -2a",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_195.cif"
+    },
+    {
+      "hall_number": 191,
+      "requested_hall": 196,
+      "number": 39,
+      "international": "Ae2m",
+      "hall_symbol": "A -2b -2b",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_196.cif"
+    },
+    {
       "hall_number": 197,
+      "requested_hall": 197,
       "number": 40,
       "international": "Ama2",
       "hall_symbol": "A 2 -2a",
@@ -455,7 +2379,68 @@
       "file": "tests/materials/hall/hall_197.cif"
     },
     {
+      "hall_number": 197,
+      "requested_hall": 198,
+      "number": 40,
+      "international": "Bbm2",
+      "hall_symbol": "B 2 -2b",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_198.cif"
+    },
+    {
+      "hall_number": 197,
+      "requested_hall": 199,
+      "number": 40,
+      "international": "B2mb",
+      "hall_symbol": "B -2b 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_199.cif"
+    },
+    {
+      "hall_number": 197,
+      "requested_hall": 200,
+      "number": 40,
+      "international": "C2cm",
+      "hall_symbol": "C -2c 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_200.cif"
+    },
+    {
+      "hall_number": 197,
+      "requested_hall": 201,
+      "number": 40,
+      "international": "Cc2m",
+      "hall_symbol": "C -2c -2c",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_201.cif"
+    },
+    {
+      "hall_number": 197,
+      "requested_hall": 202,
+      "number": 40,
+      "international": "Am2a",
+      "hall_symbol": "A -2a -2a",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_202.cif"
+    },
+    {
       "hall_number": 203,
+      "requested_hall": 203,
       "number": 41,
       "international": "Aea2",
       "hall_symbol": "A 2 -2ab",
@@ -466,7 +2451,68 @@
       "file": "tests/materials/hall/hall_203.cif"
     },
     {
+      "hall_number": 203,
+      "requested_hall": 204,
+      "number": 41,
+      "international": "Bbe2",
+      "hall_symbol": "B 2 -2ab",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_204.cif"
+    },
+    {
+      "hall_number": 203,
+      "requested_hall": 205,
+      "number": 41,
+      "international": "B2eb",
+      "hall_symbol": "B -2ab 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_205.cif"
+    },
+    {
+      "hall_number": 203,
+      "requested_hall": 206,
+      "number": 41,
+      "international": "C2ce",
+      "hall_symbol": "C -2ac 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_206.cif"
+    },
+    {
+      "hall_number": 203,
+      "requested_hall": 207,
+      "number": 41,
+      "international": "Cc2e",
+      "hall_symbol": "C -2ac -2ac",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_207.cif"
+    },
+    {
+      "hall_number": 203,
+      "requested_hall": 208,
+      "number": 41,
+      "international": "Ae2a",
+      "hall_symbol": "A -2ab -2ab",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_208.cif"
+    },
+    {
       "hall_number": 209,
+      "requested_hall": 209,
       "number": 42,
       "international": "Fmm2",
       "hall_symbol": "F 2 -2",
@@ -477,7 +2523,32 @@
       "file": "tests/materials/hall/hall_209.cif"
     },
     {
+      "hall_number": 209,
+      "requested_hall": 210,
+      "number": 42,
+      "international": "F2mm",
+      "hall_symbol": "F -2 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_210.cif"
+    },
+    {
+      "hall_number": 209,
+      "requested_hall": 211,
+      "number": 42,
+      "international": "Fm2m",
+      "hall_symbol": "F -2 -2",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_211.cif"
+    },
+    {
       "hall_number": 212,
+      "requested_hall": 212,
       "number": 43,
       "international": "Fdd2",
       "hall_symbol": "F 2 -2d",
@@ -488,7 +2559,32 @@
       "file": "tests/materials/hall/hall_212.cif"
     },
     {
+      "hall_number": 212,
+      "requested_hall": 213,
+      "number": 43,
+      "international": "F2dd",
+      "hall_symbol": "F -2d 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_213.cif"
+    },
+    {
+      "hall_number": 212,
+      "requested_hall": 214,
+      "number": 43,
+      "international": "Fd2d",
+      "hall_symbol": "F -2d -2d",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_214.cif"
+    },
+    {
       "hall_number": 215,
+      "requested_hall": 215,
       "number": 44,
       "international": "Imm2",
       "hall_symbol": "I 2 -2",
@@ -499,7 +2595,32 @@
       "file": "tests/materials/hall/hall_215.cif"
     },
     {
+      "hall_number": 215,
+      "requested_hall": 216,
+      "number": 44,
+      "international": "I2mm",
+      "hall_symbol": "I -2 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_216.cif"
+    },
+    {
+      "hall_number": 215,
+      "requested_hall": 217,
+      "number": 44,
+      "international": "Im2m",
+      "hall_symbol": "I -2 -2",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_217.cif"
+    },
+    {
       "hall_number": 218,
+      "requested_hall": 218,
       "number": 45,
       "international": "Iba2",
       "hall_symbol": "I 2 -2c",
@@ -510,7 +2631,32 @@
       "file": "tests/materials/hall/hall_218.cif"
     },
     {
+      "hall_number": 218,
+      "requested_hall": 219,
+      "number": 45,
+      "international": "I2cb",
+      "hall_symbol": "I -2a 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_219.cif"
+    },
+    {
+      "hall_number": 218,
+      "requested_hall": 220,
+      "number": 45,
+      "international": "Ic2a",
+      "hall_symbol": "I -2b -2b",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_220.cif"
+    },
+    {
       "hall_number": 221,
+      "requested_hall": 221,
       "number": 46,
       "international": "Ima2",
       "hall_symbol": "I 2 -2a",
@@ -521,7 +2667,68 @@
       "file": "tests/materials/hall/hall_221.cif"
     },
     {
+      "hall_number": 221,
+      "requested_hall": 222,
+      "number": 46,
+      "international": "Ibm2",
+      "hall_symbol": "I 2 -2b",
+      "choice": "ba-c",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_222.cif"
+    },
+    {
+      "hall_number": 221,
+      "requested_hall": 223,
+      "number": 46,
+      "international": "I2mb",
+      "hall_symbol": "I -2b 2",
+      "choice": "cab",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_223.cif"
+    },
+    {
+      "hall_number": 221,
+      "requested_hall": 224,
+      "number": 46,
+      "international": "I2cm",
+      "hall_symbol": "I -2c 2",
+      "choice": "-cba",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_224.cif"
+    },
+    {
+      "hall_number": 221,
+      "requested_hall": 225,
+      "number": 46,
+      "international": "Ic2m",
+      "hall_symbol": "I -2c -2c",
+      "choice": "bca",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_225.cif"
+    },
+    {
+      "hall_number": 221,
+      "requested_hall": 226,
+      "number": 46,
+      "international": "Im2a",
+      "hall_symbol": "I -2a -2a",
+      "choice": "a-cb",
+      "pointgroup": "mm2",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_226.cif"
+    },
+    {
       "hall_number": 227,
+      "requested_hall": 227,
       "number": 47,
       "international": "Pmmm",
       "hall_symbol": "-P 2 2",
@@ -533,6 +2740,7 @@
     },
     {
       "hall_number": 228,
+      "requested_hall": 228,
       "number": 48,
       "international": "Pnnn",
       "hall_symbol": "P 2 2 -1n",
@@ -543,7 +2751,20 @@
       "file": "tests/materials/hall/hall_228.cif"
     },
     {
+      "hall_number": 228,
+      "requested_hall": 229,
+      "number": 48,
+      "international": "Pnnn",
+      "hall_symbol": "-P 2ab 2bc",
+      "choice": "2",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_229.cif"
+    },
+    {
       "hall_number": 230,
+      "requested_hall": 230,
       "number": 49,
       "international": "Pccm",
       "hall_symbol": "-P 2 2c",
@@ -554,7 +2775,32 @@
       "file": "tests/materials/hall/hall_230.cif"
     },
     {
+      "hall_number": 230,
+      "requested_hall": 231,
+      "number": 49,
+      "international": "Pmaa",
+      "hall_symbol": "-P 2a 2",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_231.cif"
+    },
+    {
+      "hall_number": 230,
+      "requested_hall": 232,
+      "number": 49,
+      "international": "Pbmb",
+      "hall_symbol": "-P 2b 2b",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_232.cif"
+    },
+    {
       "hall_number": 233,
+      "requested_hall": 233,
       "number": 50,
       "international": "Pban",
       "hall_symbol": "P 2 2 -1ab",
@@ -565,7 +2811,68 @@
       "file": "tests/materials/hall/hall_233.cif"
     },
     {
+      "hall_number": 233,
+      "requested_hall": 234,
+      "number": 50,
+      "international": "Pban",
+      "hall_symbol": "-P 2ab 2b",
+      "choice": "2",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_234.cif"
+    },
+    {
+      "hall_number": 233,
+      "requested_hall": 235,
+      "number": 50,
+      "international": "Pncb",
+      "hall_symbol": "P 2 2 -1bc",
+      "choice": "1cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_235.cif"
+    },
+    {
+      "hall_number": 233,
+      "requested_hall": 236,
+      "number": 50,
+      "international": "Pncb",
+      "hall_symbol": "-P 2b 2bc",
+      "choice": "2cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_236.cif"
+    },
+    {
+      "hall_number": 233,
+      "requested_hall": 237,
+      "number": 50,
+      "international": "Pcna",
+      "hall_symbol": "P 2 2 -1ac",
+      "choice": "1bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_237.cif"
+    },
+    {
+      "hall_number": 233,
+      "requested_hall": 238,
+      "number": 50,
+      "international": "Pcna",
+      "hall_symbol": "-P 2a 2c",
+      "choice": "2bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_238.cif"
+    },
+    {
       "hall_number": 239,
+      "requested_hall": 239,
       "number": 51,
       "international": "Pmma",
       "hall_symbol": "-P 2a 2a",
@@ -576,7 +2883,68 @@
       "file": "tests/materials/hall/hall_239.cif"
     },
     {
+      "hall_number": 239,
+      "requested_hall": 240,
+      "number": 51,
+      "international": "Pmmb",
+      "hall_symbol": "-P 2b 2",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_240.cif"
+    },
+    {
+      "hall_number": 239,
+      "requested_hall": 241,
+      "number": 51,
+      "international": "Pbmm",
+      "hall_symbol": "-P 2 2b",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_241.cif"
+    },
+    {
+      "hall_number": 239,
+      "requested_hall": 242,
+      "number": 51,
+      "international": "Pcmm",
+      "hall_symbol": "-P 2c 2c",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_242.cif"
+    },
+    {
+      "hall_number": 239,
+      "requested_hall": 243,
+      "number": 51,
+      "international": "Pmcm",
+      "hall_symbol": "-P 2c 2",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_243.cif"
+    },
+    {
+      "hall_number": 239,
+      "requested_hall": 244,
+      "number": 51,
+      "international": "Pmam",
+      "hall_symbol": "-P 2 2a",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_244.cif"
+    },
+    {
       "hall_number": 245,
+      "requested_hall": 245,
       "number": 52,
       "international": "Pnna",
       "hall_symbol": "-P 2a 2bc",
@@ -587,7 +2955,68 @@
       "file": "tests/materials/hall/hall_245.cif"
     },
     {
+      "hall_number": 245,
+      "requested_hall": 246,
+      "number": 52,
+      "international": "Pnnb",
+      "hall_symbol": "-P 2b 2n",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_246.cif"
+    },
+    {
+      "hall_number": 245,
+      "requested_hall": 247,
+      "number": 52,
+      "international": "Pbnn",
+      "hall_symbol": "-P 2n 2b",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_247.cif"
+    },
+    {
+      "hall_number": 245,
+      "requested_hall": 248,
+      "number": 52,
+      "international": "Pcnn",
+      "hall_symbol": "-P 2ab 2c",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_248.cif"
+    },
+    {
+      "hall_number": 245,
+      "requested_hall": 249,
+      "number": 52,
+      "international": "Pncn",
+      "hall_symbol": "-P 2ab 2n",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_249.cif"
+    },
+    {
+      "hall_number": 245,
+      "requested_hall": 250,
+      "number": 52,
+      "international": "Pnan",
+      "hall_symbol": "-P 2n 2bc",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_250.cif"
+    },
+    {
       "hall_number": 251,
+      "requested_hall": 251,
       "number": 53,
       "international": "Pmna",
       "hall_symbol": "-P 2ac 2",
@@ -598,7 +3027,68 @@
       "file": "tests/materials/hall/hall_251.cif"
     },
     {
+      "hall_number": 251,
+      "requested_hall": 252,
+      "number": 53,
+      "international": "Pnmb",
+      "hall_symbol": "-P 2bc 2bc",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_252.cif"
+    },
+    {
+      "hall_number": 251,
+      "requested_hall": 253,
+      "number": 53,
+      "international": "Pbmn",
+      "hall_symbol": "-P 2ab 2ab",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_253.cif"
+    },
+    {
+      "hall_number": 251,
+      "requested_hall": 254,
+      "number": 53,
+      "international": "Pcnm",
+      "hall_symbol": "-P 2 2ac",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_254.cif"
+    },
+    {
+      "hall_number": 251,
+      "requested_hall": 255,
+      "number": 53,
+      "international": "Pncm",
+      "hall_symbol": "-P 2 2bc",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_255.cif"
+    },
+    {
+      "hall_number": 251,
+      "requested_hall": 256,
+      "number": 53,
+      "international": "Pman",
+      "hall_symbol": "-P 2ab 2",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_256.cif"
+    },
+    {
       "hall_number": 257,
+      "requested_hall": 257,
       "number": 54,
       "international": "Pcca",
       "hall_symbol": "-P 2a 2ac",
@@ -609,7 +3099,68 @@
       "file": "tests/materials/hall/hall_257.cif"
     },
     {
+      "hall_number": 257,
+      "requested_hall": 258,
+      "number": 54,
+      "international": "Pccb",
+      "hall_symbol": "-P 2b 2c",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_258.cif"
+    },
+    {
+      "hall_number": 257,
+      "requested_hall": 259,
+      "number": 54,
+      "international": "Pbaa",
+      "hall_symbol": "-P 2a 2b",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_259.cif"
+    },
+    {
+      "hall_number": 257,
+      "requested_hall": 260,
+      "number": 54,
+      "international": "Pcaa",
+      "hall_symbol": "-P 2ac 2c",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_260.cif"
+    },
+    {
+      "hall_number": 257,
+      "requested_hall": 261,
+      "number": 54,
+      "international": "Pbcb",
+      "hall_symbol": "-P 2bc 2b",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_261.cif"
+    },
+    {
+      "hall_number": 257,
+      "requested_hall": 262,
+      "number": 54,
+      "international": "Pbab",
+      "hall_symbol": "-P 2b 2ab",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_262.cif"
+    },
+    {
       "hall_number": 263,
+      "requested_hall": 263,
       "number": 55,
       "international": "Pbam",
       "hall_symbol": "-P 2 2ab",
@@ -620,7 +3171,32 @@
       "file": "tests/materials/hall/hall_263.cif"
     },
     {
+      "hall_number": 263,
+      "requested_hall": 264,
+      "number": 55,
+      "international": "Pmcb",
+      "hall_symbol": "-P 2bc 2",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_264.cif"
+    },
+    {
+      "hall_number": 263,
+      "requested_hall": 265,
+      "number": 55,
+      "international": "Pcma",
+      "hall_symbol": "-P 2ac 2ac",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_265.cif"
+    },
+    {
       "hall_number": 266,
+      "requested_hall": 266,
       "number": 56,
       "international": "Pccn",
       "hall_symbol": "-P 2ab 2ac",
@@ -631,7 +3207,32 @@
       "file": "tests/materials/hall/hall_266.cif"
     },
     {
+      "hall_number": 266,
+      "requested_hall": 267,
+      "number": 56,
+      "international": "Pnaa",
+      "hall_symbol": "-P 2ac 2bc",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_267.cif"
+    },
+    {
+      "hall_number": 266,
+      "requested_hall": 268,
+      "number": 56,
+      "international": "Pbnb",
+      "hall_symbol": "-P 2bc 2ab",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_268.cif"
+    },
+    {
       "hall_number": 269,
+      "requested_hall": 269,
       "number": 57,
       "international": "Pbcm",
       "hall_symbol": "-P 2c 2b",
@@ -642,7 +3243,68 @@
       "file": "tests/materials/hall/hall_269.cif"
     },
     {
+      "hall_number": 269,
+      "requested_hall": 270,
+      "number": 57,
+      "international": "Pcam",
+      "hall_symbol": "-P 2c 2ac",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_270.cif"
+    },
+    {
+      "hall_number": 269,
+      "requested_hall": 271,
+      "number": 57,
+      "international": "Pmca",
+      "hall_symbol": "-P 2ac 2a",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_271.cif"
+    },
+    {
+      "hall_number": 269,
+      "requested_hall": 272,
+      "number": 57,
+      "international": "Pmab",
+      "hall_symbol": "-P 2b 2a",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_272.cif"
+    },
+    {
+      "hall_number": 269,
+      "requested_hall": 273,
+      "number": 57,
+      "international": "Pbma",
+      "hall_symbol": "-P 2a 2ab",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_273.cif"
+    },
+    {
+      "hall_number": 269,
+      "requested_hall": 274,
+      "number": 57,
+      "international": "Pcmb",
+      "hall_symbol": "-P 2bc 2c",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_274.cif"
+    },
+    {
       "hall_number": 275,
+      "requested_hall": 275,
       "number": 58,
       "international": "Pnnm",
       "hall_symbol": "-P 2 2n",
@@ -653,7 +3315,32 @@
       "file": "tests/materials/hall/hall_275.cif"
     },
     {
+      "hall_number": 275,
+      "requested_hall": 276,
+      "number": 58,
+      "international": "Pmnn",
+      "hall_symbol": "-P 2n 2",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_276.cif"
+    },
+    {
+      "hall_number": 275,
+      "requested_hall": 277,
+      "number": 58,
+      "international": "Pnmn",
+      "hall_symbol": "-P 2n 2n",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_277.cif"
+    },
+    {
       "hall_number": 278,
+      "requested_hall": 278,
       "number": 59,
       "international": "Pmmn",
       "hall_symbol": "P 2 2ab -1ab",
@@ -664,7 +3351,68 @@
       "file": "tests/materials/hall/hall_278.cif"
     },
     {
+      "hall_number": 278,
+      "requested_hall": 279,
+      "number": 59,
+      "international": "Pmmn",
+      "hall_symbol": "-P 2ab 2a",
+      "choice": "2",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_279.cif"
+    },
+    {
+      "hall_number": 278,
+      "requested_hall": 280,
+      "number": 59,
+      "international": "Pnmm",
+      "hall_symbol": "P 2bc 2 -1bc",
+      "choice": "1cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_280.cif"
+    },
+    {
+      "hall_number": 278,
+      "requested_hall": 281,
+      "number": 59,
+      "international": "Pnmm",
+      "hall_symbol": "-P 2c 2bc",
+      "choice": "2cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_281.cif"
+    },
+    {
+      "hall_number": 278,
+      "requested_hall": 282,
+      "number": 59,
+      "international": "Pmnm",
+      "hall_symbol": "P 2ac 2ac -1ac",
+      "choice": "1bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_282.cif"
+    },
+    {
+      "hall_number": 278,
+      "requested_hall": 283,
+      "number": 59,
+      "international": "Pmnm",
+      "hall_symbol": "-P 2c 2a",
+      "choice": "2bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_283.cif"
+    },
+    {
       "hall_number": 284,
+      "requested_hall": 284,
       "number": 60,
       "international": "Pbcn",
       "hall_symbol": "-P 2n 2ab",
@@ -675,7 +3423,68 @@
       "file": "tests/materials/hall/hall_284.cif"
     },
     {
+      "hall_number": 284,
+      "requested_hall": 285,
+      "number": 60,
+      "international": "Pcan",
+      "hall_symbol": "-P 2n 2c",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_285.cif"
+    },
+    {
+      "hall_number": 284,
+      "requested_hall": 286,
+      "number": 60,
+      "international": "Pnca",
+      "hall_symbol": "-P 2a 2n",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_286.cif"
+    },
+    {
+      "hall_number": 284,
+      "requested_hall": 287,
+      "number": 60,
+      "international": "Pnab",
+      "hall_symbol": "-P 2bc 2n",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_287.cif"
+    },
+    {
+      "hall_number": 284,
+      "requested_hall": 288,
+      "number": 60,
+      "international": "Pbna",
+      "hall_symbol": "-P 2ac 2b",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_288.cif"
+    },
+    {
+      "hall_number": 284,
+      "requested_hall": 289,
+      "number": 60,
+      "international": "Pcnb",
+      "hall_symbol": "-P 2b 2ac",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_289.cif"
+    },
+    {
       "hall_number": 290,
+      "requested_hall": 290,
       "number": 61,
       "international": "Pbca",
       "hall_symbol": "-P 2ac 2ab",
@@ -686,7 +3495,20 @@
       "file": "tests/materials/hall/hall_290.cif"
     },
     {
+      "hall_number": 290,
+      "requested_hall": 291,
+      "number": 61,
+      "international": "Pcab",
+      "hall_symbol": "-P 2bc 2ac",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_291.cif"
+    },
+    {
       "hall_number": 292,
+      "requested_hall": 292,
       "number": 62,
       "international": "Pnma",
       "hall_symbol": "-P 2ac 2n",
@@ -697,7 +3519,68 @@
       "file": "tests/materials/hall/hall_292.cif"
     },
     {
+      "hall_number": 292,
+      "requested_hall": 293,
+      "number": 62,
+      "international": "Pmnb",
+      "hall_symbol": "-P 2bc 2a",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_293.cif"
+    },
+    {
+      "hall_number": 292,
+      "requested_hall": 294,
+      "number": 62,
+      "international": "Pbnm",
+      "hall_symbol": "-P 2c 2ab",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_294.cif"
+    },
+    {
+      "hall_number": 292,
+      "requested_hall": 295,
+      "number": 62,
+      "international": "Pcmn",
+      "hall_symbol": "-P 2n 2ac",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_295.cif"
+    },
+    {
+      "hall_number": 292,
+      "requested_hall": 296,
+      "number": 62,
+      "international": "Pmcn",
+      "hall_symbol": "-P 2n 2a",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_296.cif"
+    },
+    {
+      "hall_number": 292,
+      "requested_hall": 297,
+      "number": 62,
+      "international": "Pnam",
+      "hall_symbol": "-P 2c 2n",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_297.cif"
+    },
+    {
       "hall_number": 298,
+      "requested_hall": 298,
       "number": 63,
       "international": "Cmcm",
       "hall_symbol": "-C 2c 2",
@@ -708,7 +3591,68 @@
       "file": "tests/materials/hall/hall_298.cif"
     },
     {
+      "hall_number": 298,
+      "requested_hall": 299,
+      "number": 63,
+      "international": "Ccmm",
+      "hall_symbol": "-C 2c 2c",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_299.cif"
+    },
+    {
+      "hall_number": 298,
+      "requested_hall": 300,
+      "number": 63,
+      "international": "Amma",
+      "hall_symbol": "-A 2a 2a",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_300.cif"
+    },
+    {
+      "hall_number": 298,
+      "requested_hall": 301,
+      "number": 63,
+      "international": "Amam",
+      "hall_symbol": "-A 2 2a",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_301.cif"
+    },
+    {
+      "hall_number": 298,
+      "requested_hall": 302,
+      "number": 63,
+      "international": "Bbmm",
+      "hall_symbol": "-B 2 2b",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_302.cif"
+    },
+    {
+      "hall_number": 298,
+      "requested_hall": 303,
+      "number": 63,
+      "international": "Bmmb",
+      "hall_symbol": "-B 2b 2",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_303.cif"
+    },
+    {
       "hall_number": 304,
+      "requested_hall": 304,
       "number": 64,
       "international": "Cmce",
       "hall_symbol": "-C 2ac 2",
@@ -719,7 +3663,68 @@
       "file": "tests/materials/hall/hall_304.cif"
     },
     {
+      "hall_number": 304,
+      "requested_hall": 305,
+      "number": 64,
+      "international": "Ccme",
+      "hall_symbol": "-C 2ac 2ac",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_305.cif"
+    },
+    {
+      "hall_number": 304,
+      "requested_hall": 306,
+      "number": 64,
+      "international": "Aema",
+      "hall_symbol": "-A 2ab 2ab",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_306.cif"
+    },
+    {
+      "hall_number": 304,
+      "requested_hall": 307,
+      "number": 64,
+      "international": "Aeam",
+      "hall_symbol": "-A 2 2ab",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_307.cif"
+    },
+    {
+      "hall_number": 304,
+      "requested_hall": 308,
+      "number": 64,
+      "international": "Bbem",
+      "hall_symbol": "-B 2 2ab",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_308.cif"
+    },
+    {
+      "hall_number": 304,
+      "requested_hall": 309,
+      "number": 64,
+      "international": "Bmeb",
+      "hall_symbol": "-B 2ab 2",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_309.cif"
+    },
+    {
       "hall_number": 310,
+      "requested_hall": 310,
       "number": 65,
       "international": "Cmmm",
       "hall_symbol": "-C 2 2",
@@ -730,7 +3735,32 @@
       "file": "tests/materials/hall/hall_310.cif"
     },
     {
+      "hall_number": 310,
+      "requested_hall": 311,
+      "number": 65,
+      "international": "Ammm",
+      "hall_symbol": "-A 2 2",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_311.cif"
+    },
+    {
+      "hall_number": 310,
+      "requested_hall": 312,
+      "number": 65,
+      "international": "Bmmm",
+      "hall_symbol": "-B 2 2",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_312.cif"
+    },
+    {
       "hall_number": 313,
+      "requested_hall": 313,
       "number": 66,
       "international": "Cccm",
       "hall_symbol": "-C 2 2c",
@@ -741,7 +3771,32 @@
       "file": "tests/materials/hall/hall_313.cif"
     },
     {
+      "hall_number": 313,
+      "requested_hall": 314,
+      "number": 66,
+      "international": "Amaa",
+      "hall_symbol": "-A 2a 2",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_314.cif"
+    },
+    {
+      "hall_number": 313,
+      "requested_hall": 315,
+      "number": 66,
+      "international": "Bbmb",
+      "hall_symbol": "-B 2b 2b",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_315.cif"
+    },
+    {
       "hall_number": 316,
+      "requested_hall": 316,
       "number": 67,
       "international": "Cmme",
       "hall_symbol": "-C 2a 2",
@@ -752,7 +3807,68 @@
       "file": "tests/materials/hall/hall_316.cif"
     },
     {
+      "hall_number": 316,
+      "requested_hall": 317,
+      "number": 67,
+      "international": "Cmme",
+      "hall_symbol": "-C 2a 2a",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_317.cif"
+    },
+    {
+      "hall_number": 316,
+      "requested_hall": 318,
+      "number": 67,
+      "international": "Aemm",
+      "hall_symbol": "-A 2b 2b",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_318.cif"
+    },
+    {
+      "hall_number": 316,
+      "requested_hall": 319,
+      "number": 67,
+      "international": "Aemm",
+      "hall_symbol": "-A 2 2b",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_319.cif"
+    },
+    {
+      "hall_number": 316,
+      "requested_hall": 320,
+      "number": 67,
+      "international": "Bmem",
+      "hall_symbol": "-B 2 2a",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_320.cif"
+    },
+    {
+      "hall_number": 316,
+      "requested_hall": 321,
+      "number": 67,
+      "international": "Bmem",
+      "hall_symbol": "-B 2a 2",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_321.cif"
+    },
+    {
       "hall_number": 322,
+      "requested_hall": 322,
       "number": 68,
       "international": "Ccce",
       "hall_symbol": "C 2 2 -1ac",
@@ -763,7 +3879,140 @@
       "file": "tests/materials/hall/hall_322.cif"
     },
     {
+      "hall_number": 322,
+      "requested_hall": 323,
+      "number": 68,
+      "international": "Ccce",
+      "hall_symbol": "-C 2a 2ac",
+      "choice": "2",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_323.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 324,
+      "number": 68,
+      "international": "Ccce",
+      "hall_symbol": "C 2 2 -1ac",
+      "choice": "1ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_324.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 325,
+      "number": 68,
+      "international": "Ccce",
+      "hall_symbol": "-C 2a 2c",
+      "choice": "2ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_325.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 326,
+      "number": 68,
+      "international": "Aeaa",
+      "hall_symbol": "A 2 2 -1ab",
+      "choice": "1cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_326.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 327,
+      "number": 68,
+      "international": "Aeaa",
+      "hall_symbol": "-A 2a 2b",
+      "choice": "2cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_327.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 328,
+      "number": 68,
+      "international": "Aeaa",
+      "hall_symbol": "A 2 2 -1ab",
+      "choice": "1-cba",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_328.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 329,
+      "number": 68,
+      "international": "Aeaa",
+      "hall_symbol": "-A 2ab 2b",
+      "choice": "2-cba",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_329.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 330,
+      "number": 68,
+      "international": "Bbeb",
+      "hall_symbol": "B 2 2 -1ab",
+      "choice": "1bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_330.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 331,
+      "number": 68,
+      "international": "Bbcb",
+      "hall_symbol": "-B 2ab 2b",
+      "choice": "2bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_331.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 332,
+      "number": 68,
+      "international": "Bbeb",
+      "hall_symbol": "B 2 2 -1ab",
+      "choice": "1a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_332.cif"
+    },
+    {
+      "hall_number": 322,
+      "requested_hall": 333,
+      "number": 68,
+      "international": "Bbeb",
+      "hall_symbol": "-B 2b 2ab",
+      "choice": "2a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_333.cif"
+    },
+    {
       "hall_number": 334,
+      "requested_hall": 334,
       "number": 69,
       "international": "Fmmm",
       "hall_symbol": "-F 2 2",
@@ -775,6 +4024,7 @@
     },
     {
       "hall_number": 335,
+      "requested_hall": 335,
       "number": 70,
       "international": "Fddd",
       "hall_symbol": "F 2 2 -1d",
@@ -785,7 +4035,20 @@
       "file": "tests/materials/hall/hall_335.cif"
     },
     {
+      "hall_number": 335,
+      "requested_hall": 336,
+      "number": 70,
+      "international": "Fddd",
+      "hall_symbol": "-F 2uv 2vw",
+      "choice": "2",
+      "pointgroup": "mmm",
+      "n_operations": 32,
+      "n_atoms": 64,
+      "file": "tests/materials/hall/hall_336.cif"
+    },
+    {
       "hall_number": 337,
+      "requested_hall": 337,
       "number": 71,
       "international": "Immm",
       "hall_symbol": "-I 2 2",
@@ -797,6 +4060,7 @@
     },
     {
       "hall_number": 338,
+      "requested_hall": 338,
       "number": 72,
       "international": "Ibam",
       "hall_symbol": "-I 2 2c",
@@ -807,7 +4071,32 @@
       "file": "tests/materials/hall/hall_338.cif"
     },
     {
+      "hall_number": 338,
+      "requested_hall": 339,
+      "number": 72,
+      "international": "Imcb",
+      "hall_symbol": "-I 2a 2",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_339.cif"
+    },
+    {
+      "hall_number": 338,
+      "requested_hall": 340,
+      "number": 72,
+      "international": "Icma",
+      "hall_symbol": "-I 2b 2b",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_340.cif"
+    },
+    {
       "hall_number": 341,
+      "requested_hall": 341,
       "number": 73,
       "international": "Ibca",
       "hall_symbol": "-I 2b 2c",
@@ -818,7 +4107,20 @@
       "file": "tests/materials/hall/hall_341.cif"
     },
     {
+      "hall_number": 341,
+      "requested_hall": 342,
+      "number": 73,
+      "international": "Icab",
+      "hall_symbol": "-I 2a 2b",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_342.cif"
+    },
+    {
       "hall_number": 343,
+      "requested_hall": 343,
       "number": 74,
       "international": "Imma",
       "hall_symbol": "-I 2b 2",
@@ -829,7 +4131,68 @@
       "file": "tests/materials/hall/hall_343.cif"
     },
     {
+      "hall_number": 343,
+      "requested_hall": 344,
+      "number": 74,
+      "international": "Immb",
+      "hall_symbol": "-I 2a 2a",
+      "choice": "ba-c",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_344.cif"
+    },
+    {
+      "hall_number": 343,
+      "requested_hall": 345,
+      "number": 74,
+      "international": "Ibmm",
+      "hall_symbol": "-I 2c 2c",
+      "choice": "cab",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_345.cif"
+    },
+    {
+      "hall_number": 343,
+      "requested_hall": 346,
+      "number": 74,
+      "international": "Icmm",
+      "hall_symbol": "-I 2 2b",
+      "choice": "-cba",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_346.cif"
+    },
+    {
+      "hall_number": 343,
+      "requested_hall": 347,
+      "number": 74,
+      "international": "Imcm",
+      "hall_symbol": "-I 2 2a",
+      "choice": "bca",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_347.cif"
+    },
+    {
+      "hall_number": 343,
+      "requested_hall": 348,
+      "number": 74,
+      "international": "Imam",
+      "hall_symbol": "-I 2c 2",
+      "choice": "a-cb",
+      "pointgroup": "mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_348.cif"
+    },
+    {
       "hall_number": 349,
+      "requested_hall": 349,
       "number": 75,
       "international": "P4",
       "hall_symbol": "P 4",
@@ -841,6 +4204,7 @@
     },
     {
       "hall_number": 350,
+      "requested_hall": 350,
       "number": 76,
       "international": "P4_1",
       "hall_symbol": "P 4w",
@@ -852,6 +4216,7 @@
     },
     {
       "hall_number": 351,
+      "requested_hall": 351,
       "number": 77,
       "international": "P4_2",
       "hall_symbol": "P 4c",
@@ -863,6 +4228,7 @@
     },
     {
       "hall_number": 352,
+      "requested_hall": 352,
       "number": 78,
       "international": "P4_3",
       "hall_symbol": "P 4cw",
@@ -874,6 +4240,7 @@
     },
     {
       "hall_number": 353,
+      "requested_hall": 353,
       "number": 79,
       "international": "I4",
       "hall_symbol": "I 4",
@@ -885,6 +4252,7 @@
     },
     {
       "hall_number": 354,
+      "requested_hall": 354,
       "number": 80,
       "international": "I4_1",
       "hall_symbol": "I 4bw",
@@ -896,6 +4264,7 @@
     },
     {
       "hall_number": 355,
+      "requested_hall": 355,
       "number": 81,
       "international": "P-4",
       "hall_symbol": "P -4",
@@ -907,6 +4276,7 @@
     },
     {
       "hall_number": 356,
+      "requested_hall": 356,
       "number": 82,
       "international": "I-4",
       "hall_symbol": "I -4",
@@ -918,6 +4288,7 @@
     },
     {
       "hall_number": 357,
+      "requested_hall": 357,
       "number": 83,
       "international": "P4/m",
       "hall_symbol": "-P 4",
@@ -929,6 +4300,7 @@
     },
     {
       "hall_number": 358,
+      "requested_hall": 358,
       "number": 84,
       "international": "P4_2/m",
       "hall_symbol": "-P 4c",
@@ -940,6 +4312,7 @@
     },
     {
       "hall_number": 359,
+      "requested_hall": 359,
       "number": 85,
       "international": "P4/n",
       "hall_symbol": "P 4ab -1ab",
@@ -950,7 +4323,20 @@
       "file": "tests/materials/hall/hall_359.cif"
     },
     {
+      "hall_number": 359,
+      "requested_hall": 360,
+      "number": 85,
+      "international": "P4/n",
+      "hall_symbol": "-P 4a",
+      "choice": "2",
+      "pointgroup": "4/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_360.cif"
+    },
+    {
       "hall_number": 361,
+      "requested_hall": 361,
       "number": 86,
       "international": "P4_2/n",
       "hall_symbol": "P 4n -1n",
@@ -961,7 +4347,20 @@
       "file": "tests/materials/hall/hall_361.cif"
     },
     {
+      "hall_number": 361,
+      "requested_hall": 362,
+      "number": 86,
+      "international": "P4_2/n",
+      "hall_symbol": "-P 4bc",
+      "choice": "2",
+      "pointgroup": "4/m",
+      "n_operations": 8,
+      "n_atoms": 16,
+      "file": "tests/materials/hall/hall_362.cif"
+    },
+    {
       "hall_number": 363,
+      "requested_hall": 363,
       "number": 87,
       "international": "I4/m",
       "hall_symbol": "-I 4",
@@ -973,6 +4372,7 @@
     },
     {
       "hall_number": 364,
+      "requested_hall": 364,
       "number": 88,
       "international": "I4_1/a",
       "hall_symbol": "I 4bw -1bw",
@@ -983,7 +4383,20 @@
       "file": "tests/materials/hall/hall_364.cif"
     },
     {
+      "hall_number": 364,
+      "requested_hall": 365,
+      "number": 88,
+      "international": "I4_1/a",
+      "hall_symbol": "-I 4ad",
+      "choice": "2",
+      "pointgroup": "4/m",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_365.cif"
+    },
+    {
       "hall_number": 366,
+      "requested_hall": 366,
       "number": 89,
       "international": "P422",
       "hall_symbol": "P 4 2",
@@ -995,6 +4408,7 @@
     },
     {
       "hall_number": 367,
+      "requested_hall": 367,
       "number": 90,
       "international": "P42_12",
       "hall_symbol": "P 4ab 2ab",
@@ -1006,6 +4420,7 @@
     },
     {
       "hall_number": 368,
+      "requested_hall": 368,
       "number": 91,
       "international": "P4_122",
       "hall_symbol": "P 4w 2c",
@@ -1017,6 +4432,7 @@
     },
     {
       "hall_number": 369,
+      "requested_hall": 369,
       "number": 92,
       "international": "P4_12_12",
       "hall_symbol": "P 4abw 2nw",
@@ -1028,6 +4444,7 @@
     },
     {
       "hall_number": 370,
+      "requested_hall": 370,
       "number": 93,
       "international": "P4_222",
       "hall_symbol": "P 4c 2",
@@ -1039,6 +4456,7 @@
     },
     {
       "hall_number": 371,
+      "requested_hall": 371,
       "number": 94,
       "international": "P4_22_12",
       "hall_symbol": "P 4n 2n",
@@ -1050,6 +4468,7 @@
     },
     {
       "hall_number": 372,
+      "requested_hall": 372,
       "number": 95,
       "international": "P4_322",
       "hall_symbol": "P 4cw 2c",
@@ -1061,6 +4480,7 @@
     },
     {
       "hall_number": 373,
+      "requested_hall": 373,
       "number": 96,
       "international": "P4_32_12",
       "hall_symbol": "P 4nw 2abw",
@@ -1072,6 +4492,7 @@
     },
     {
       "hall_number": 374,
+      "requested_hall": 374,
       "number": 97,
       "international": "I422",
       "hall_symbol": "I 4 2",
@@ -1083,6 +4504,7 @@
     },
     {
       "hall_number": 375,
+      "requested_hall": 375,
       "number": 98,
       "international": "I4_122",
       "hall_symbol": "I 4bw 2bw",
@@ -1094,6 +4516,7 @@
     },
     {
       "hall_number": 376,
+      "requested_hall": 376,
       "number": 99,
       "international": "P4mm",
       "hall_symbol": "P 4 -2",
@@ -1105,6 +4528,7 @@
     },
     {
       "hall_number": 377,
+      "requested_hall": 377,
       "number": 100,
       "international": "P4bm",
       "hall_symbol": "P 4 -2ab",
@@ -1116,6 +4540,7 @@
     },
     {
       "hall_number": 378,
+      "requested_hall": 378,
       "number": 101,
       "international": "P4_2cm",
       "hall_symbol": "P 4c -2c",
@@ -1127,6 +4552,7 @@
     },
     {
       "hall_number": 379,
+      "requested_hall": 379,
       "number": 102,
       "international": "P4_2nm",
       "hall_symbol": "P 4n -2n",
@@ -1138,6 +4564,7 @@
     },
     {
       "hall_number": 380,
+      "requested_hall": 380,
       "number": 103,
       "international": "P4cc",
       "hall_symbol": "P 4 -2c",
@@ -1149,6 +4576,7 @@
     },
     {
       "hall_number": 381,
+      "requested_hall": 381,
       "number": 104,
       "international": "P4nc",
       "hall_symbol": "P 4 -2n",
@@ -1160,6 +4588,7 @@
     },
     {
       "hall_number": 382,
+      "requested_hall": 382,
       "number": 105,
       "international": "P4_2mc",
       "hall_symbol": "P 4c -2",
@@ -1171,6 +4600,7 @@
     },
     {
       "hall_number": 383,
+      "requested_hall": 383,
       "number": 106,
       "international": "P4_2bc",
       "hall_symbol": "P 4c -2ab",
@@ -1182,6 +4612,7 @@
     },
     {
       "hall_number": 384,
+      "requested_hall": 384,
       "number": 107,
       "international": "I4mm",
       "hall_symbol": "I 4 -2",
@@ -1193,6 +4624,7 @@
     },
     {
       "hall_number": 385,
+      "requested_hall": 385,
       "number": 108,
       "international": "I4cm",
       "hall_symbol": "I 4 -2c",
@@ -1204,6 +4636,7 @@
     },
     {
       "hall_number": 386,
+      "requested_hall": 386,
       "number": 109,
       "international": "I4_1md",
       "hall_symbol": "I 4bw -2",
@@ -1215,6 +4648,7 @@
     },
     {
       "hall_number": 387,
+      "requested_hall": 387,
       "number": 110,
       "international": "I4_1cd",
       "hall_symbol": "I 4bw -2c",
@@ -1226,6 +4660,7 @@
     },
     {
       "hall_number": 388,
+      "requested_hall": 388,
       "number": 111,
       "international": "P-42m",
       "hall_symbol": "P -4 2",
@@ -1237,6 +4672,7 @@
     },
     {
       "hall_number": 389,
+      "requested_hall": 389,
       "number": 112,
       "international": "P-42c",
       "hall_symbol": "P -4 2c",
@@ -1248,6 +4684,7 @@
     },
     {
       "hall_number": 390,
+      "requested_hall": 390,
       "number": 113,
       "international": "P-42_1m",
       "hall_symbol": "P -4 2ab",
@@ -1259,6 +4696,7 @@
     },
     {
       "hall_number": 391,
+      "requested_hall": 391,
       "number": 114,
       "international": "P-42_1c",
       "hall_symbol": "P -4 2n",
@@ -1270,6 +4708,7 @@
     },
     {
       "hall_number": 392,
+      "requested_hall": 392,
       "number": 115,
       "international": "P-4m2",
       "hall_symbol": "P -4 -2",
@@ -1281,6 +4720,7 @@
     },
     {
       "hall_number": 393,
+      "requested_hall": 393,
       "number": 116,
       "international": "P-4c2",
       "hall_symbol": "P -4 -2c",
@@ -1292,6 +4732,7 @@
     },
     {
       "hall_number": 394,
+      "requested_hall": 394,
       "number": 117,
       "international": "P-4b2",
       "hall_symbol": "P -4 -2ab",
@@ -1303,6 +4744,7 @@
     },
     {
       "hall_number": 395,
+      "requested_hall": 395,
       "number": 118,
       "international": "P-4n2",
       "hall_symbol": "P -4 -2n",
@@ -1314,6 +4756,7 @@
     },
     {
       "hall_number": 396,
+      "requested_hall": 396,
       "number": 119,
       "international": "I-4m2",
       "hall_symbol": "I -4 -2",
@@ -1325,6 +4768,7 @@
     },
     {
       "hall_number": 397,
+      "requested_hall": 397,
       "number": 120,
       "international": "I-4c2",
       "hall_symbol": "I -4 -2c",
@@ -1336,6 +4780,7 @@
     },
     {
       "hall_number": 398,
+      "requested_hall": 398,
       "number": 121,
       "international": "I-42m",
       "hall_symbol": "I -4 2",
@@ -1347,6 +4792,7 @@
     },
     {
       "hall_number": 399,
+      "requested_hall": 399,
       "number": 122,
       "international": "I-42d",
       "hall_symbol": "I -4 2bw",
@@ -1358,6 +4804,7 @@
     },
     {
       "hall_number": 400,
+      "requested_hall": 400,
       "number": 123,
       "international": "P4/mmm",
       "hall_symbol": "-P 4 2",
@@ -1369,6 +4816,7 @@
     },
     {
       "hall_number": 401,
+      "requested_hall": 401,
       "number": 124,
       "international": "P4/mcc",
       "hall_symbol": "-P 4 2c",
@@ -1380,6 +4828,7 @@
     },
     {
       "hall_number": 402,
+      "requested_hall": 402,
       "number": 125,
       "international": "P4/nbm",
       "hall_symbol": "P 4 2 -1ab",
@@ -1390,7 +4839,20 @@
       "file": "tests/materials/hall/hall_402.cif"
     },
     {
+      "hall_number": 402,
+      "requested_hall": 403,
+      "number": 125,
+      "international": "P4/nbm",
+      "hall_symbol": "-P 4a 2b",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_403.cif"
+    },
+    {
       "hall_number": 404,
+      "requested_hall": 404,
       "number": 126,
       "international": "P4/nnc",
       "hall_symbol": "P 4 2 -1n",
@@ -1401,7 +4863,20 @@
       "file": "tests/materials/hall/hall_404.cif"
     },
     {
+      "hall_number": 404,
+      "requested_hall": 405,
+      "number": 126,
+      "international": "P4/nnc",
+      "hall_symbol": "-P 4a 2bc",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_405.cif"
+    },
+    {
       "hall_number": 406,
+      "requested_hall": 406,
       "number": 127,
       "international": "P4/mbm",
       "hall_symbol": "-P 4 2ab",
@@ -1413,6 +4888,7 @@
     },
     {
       "hall_number": 407,
+      "requested_hall": 407,
       "number": 128,
       "international": "P4/mnc",
       "hall_symbol": "-P 4 2n",
@@ -1424,6 +4900,7 @@
     },
     {
       "hall_number": 408,
+      "requested_hall": 408,
       "number": 129,
       "international": "P4/nmm",
       "hall_symbol": "P 4ab 2ab -1ab",
@@ -1434,7 +4911,20 @@
       "file": "tests/materials/hall/hall_408.cif"
     },
     {
+      "hall_number": 408,
+      "requested_hall": 409,
+      "number": 129,
+      "international": "P4/nmm",
+      "hall_symbol": "-P 4a 2a",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_409.cif"
+    },
+    {
       "hall_number": 410,
+      "requested_hall": 410,
       "number": 130,
       "international": "P4/ncc",
       "hall_symbol": "P 4ab 2n -1ab",
@@ -1445,7 +4935,20 @@
       "file": "tests/materials/hall/hall_410.cif"
     },
     {
+      "hall_number": 410,
+      "requested_hall": 411,
+      "number": 130,
+      "international": "P4/ncc",
+      "hall_symbol": "-P 4a 2ac",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_411.cif"
+    },
+    {
       "hall_number": 412,
+      "requested_hall": 412,
       "number": 131,
       "international": "P4_2/mmc",
       "hall_symbol": "-P 4c 2",
@@ -1457,6 +4960,7 @@
     },
     {
       "hall_number": 413,
+      "requested_hall": 413,
       "number": 132,
       "international": "P4_2/mcm",
       "hall_symbol": "-P 4c 2c",
@@ -1468,6 +4972,7 @@
     },
     {
       "hall_number": 414,
+      "requested_hall": 414,
       "number": 133,
       "international": "P4_2/nbc",
       "hall_symbol": "P 4n 2c -1n",
@@ -1478,7 +4983,20 @@
       "file": "tests/materials/hall/hall_414.cif"
     },
     {
+      "hall_number": 414,
+      "requested_hall": 415,
+      "number": 133,
+      "international": "P4_2/nbc",
+      "hall_symbol": "-P 4ac 2b",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_415.cif"
+    },
+    {
       "hall_number": 416,
+      "requested_hall": 416,
       "number": 134,
       "international": "P4_2/nnm",
       "hall_symbol": "P 4n 2 -1n",
@@ -1489,7 +5007,20 @@
       "file": "tests/materials/hall/hall_416.cif"
     },
     {
+      "hall_number": 416,
+      "requested_hall": 417,
+      "number": 134,
+      "international": "P4_2/nnm",
+      "hall_symbol": "-P 4ac 2bc",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_417.cif"
+    },
+    {
       "hall_number": 418,
+      "requested_hall": 418,
       "number": 135,
       "international": "P4_2/mbc",
       "hall_symbol": "-P 4c 2ab",
@@ -1501,6 +5032,7 @@
     },
     {
       "hall_number": 419,
+      "requested_hall": 419,
       "number": 136,
       "international": "P4_2/mnm",
       "hall_symbol": "-P 4n 2n",
@@ -1512,6 +5044,7 @@
     },
     {
       "hall_number": 420,
+      "requested_hall": 420,
       "number": 137,
       "international": "P4_2/nmc",
       "hall_symbol": "P 4n 2n -1n",
@@ -1522,7 +5055,20 @@
       "file": "tests/materials/hall/hall_420.cif"
     },
     {
+      "hall_number": 420,
+      "requested_hall": 421,
+      "number": 137,
+      "international": "P4_2/nmc",
+      "hall_symbol": "-P 4ac 2a",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_421.cif"
+    },
+    {
       "hall_number": 422,
+      "requested_hall": 422,
       "number": 138,
       "international": "P4_2/ncm",
       "hall_symbol": "P 4n 2ab -1n",
@@ -1533,7 +5079,20 @@
       "file": "tests/materials/hall/hall_422.cif"
     },
     {
+      "hall_number": 422,
+      "requested_hall": 423,
+      "number": 138,
+      "international": "P4_2/ncm",
+      "hall_symbol": "-P 4ac 2ac",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 16,
+      "n_atoms": 32,
+      "file": "tests/materials/hall/hall_423.cif"
+    },
+    {
       "hall_number": 424,
+      "requested_hall": 424,
       "number": 139,
       "international": "I4/mmm",
       "hall_symbol": "-I 4 2",
@@ -1545,6 +5104,7 @@
     },
     {
       "hall_number": 425,
+      "requested_hall": 425,
       "number": 140,
       "international": "I4/mcm",
       "hall_symbol": "-I 4 2c",
@@ -1556,6 +5116,7 @@
     },
     {
       "hall_number": 426,
+      "requested_hall": 426,
       "number": 141,
       "international": "I4_1/amd",
       "hall_symbol": "I 4bw 2bw -1bw",
@@ -1566,7 +5127,20 @@
       "file": "tests/materials/hall/hall_426.cif"
     },
     {
+      "hall_number": 426,
+      "requested_hall": 427,
+      "number": 141,
+      "international": "I4_1/amd",
+      "hall_symbol": "-I 4bd 2",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 32,
+      "n_atoms": 64,
+      "file": "tests/materials/hall/hall_427.cif"
+    },
+    {
       "hall_number": 428,
+      "requested_hall": 428,
       "number": 142,
       "international": "I4_1/acd",
       "hall_symbol": "I 4bw 2aw -1bw",
@@ -1577,7 +5151,20 @@
       "file": "tests/materials/hall/hall_428.cif"
     },
     {
+      "hall_number": 428,
+      "requested_hall": 429,
+      "number": 142,
+      "international": "I4_1/acd",
+      "hall_symbol": "-I 4bd 2c",
+      "choice": "2",
+      "pointgroup": "4/mmm",
+      "n_operations": 32,
+      "n_atoms": 64,
+      "file": "tests/materials/hall/hall_429.cif"
+    },
+    {
       "hall_number": 430,
+      "requested_hall": 430,
       "number": 143,
       "international": "P3",
       "hall_symbol": "P 3",
@@ -1589,6 +5176,7 @@
     },
     {
       "hall_number": 431,
+      "requested_hall": 431,
       "number": 144,
       "international": "P3_1",
       "hall_symbol": "P 31",
@@ -1600,6 +5188,7 @@
     },
     {
       "hall_number": 432,
+      "requested_hall": 432,
       "number": 145,
       "international": "P3_2",
       "hall_symbol": "P 32",
@@ -1611,6 +5200,7 @@
     },
     {
       "hall_number": 433,
+      "requested_hall": 433,
       "number": 146,
       "international": "R3",
       "hall_symbol": "R 3",
@@ -1621,7 +5211,20 @@
       "file": "tests/materials/hall/hall_433.cif"
     },
     {
+      "hall_number": 433,
+      "requested_hall": 434,
+      "number": 146,
+      "international": "R3",
+      "hall_symbol": "P 3*",
+      "choice": "R",
+      "pointgroup": "3",
+      "n_operations": 3,
+      "n_atoms": 6,
+      "file": "tests/materials/hall/hall_434.cif"
+    },
+    {
       "hall_number": 435,
+      "requested_hall": 435,
       "number": 147,
       "international": "P-3",
       "hall_symbol": "-P 3",
@@ -1633,6 +5236,7 @@
     },
     {
       "hall_number": 436,
+      "requested_hall": 436,
       "number": 148,
       "international": "R-3",
       "hall_symbol": "-R 3",
@@ -1643,7 +5247,20 @@
       "file": "tests/materials/hall/hall_436.cif"
     },
     {
+      "hall_number": 436,
+      "requested_hall": 437,
+      "number": 148,
+      "international": "R-3",
+      "hall_symbol": "-P 3*",
+      "choice": "R",
+      "pointgroup": "-3",
+      "n_operations": 6,
+      "n_atoms": 12,
+      "file": "tests/materials/hall/hall_437.cif"
+    },
+    {
       "hall_number": 438,
+      "requested_hall": 438,
       "number": 149,
       "international": "P312",
       "hall_symbol": "P 3 2",
@@ -1655,6 +5272,7 @@
     },
     {
       "hall_number": 439,
+      "requested_hall": 439,
       "number": 150,
       "international": "P321",
       "hall_symbol": "P 3 2\"",
@@ -1666,6 +5284,7 @@
     },
     {
       "hall_number": 440,
+      "requested_hall": 440,
       "number": 151,
       "international": "P3_112",
       "hall_symbol": "P 31 2 (0 0 4)",
@@ -1677,6 +5296,7 @@
     },
     {
       "hall_number": 441,
+      "requested_hall": 441,
       "number": 152,
       "international": "P3_121",
       "hall_symbol": "P 31 2\"",
@@ -1688,6 +5308,7 @@
     },
     {
       "hall_number": 442,
+      "requested_hall": 442,
       "number": 153,
       "international": "P3_212",
       "hall_symbol": "P 32 2 (0 0 2)",
@@ -1699,6 +5320,7 @@
     },
     {
       "hall_number": 443,
+      "requested_hall": 443,
       "number": 154,
       "international": "P3_221",
       "hall_symbol": "P 32 2\"",
@@ -1710,6 +5332,7 @@
     },
     {
       "hall_number": 444,
+      "requested_hall": 444,
       "number": 155,
       "international": "R32",
       "hall_symbol": "R 3 2\"",
@@ -1720,7 +5343,20 @@
       "file": "tests/materials/hall/hall_444.cif"
     },
     {
+      "hall_number": 444,
+      "requested_hall": 445,
+      "number": 155,
+      "international": "R32",
+      "hall_symbol": "P 3* 2",
+      "choice": "R",
+      "pointgroup": "32",
+      "n_operations": 6,
+      "n_atoms": 12,
+      "file": "tests/materials/hall/hall_445.cif"
+    },
+    {
       "hall_number": 446,
+      "requested_hall": 446,
       "number": 156,
       "international": "P3m1",
       "hall_symbol": "P 3 -2\"",
@@ -1732,6 +5368,7 @@
     },
     {
       "hall_number": 447,
+      "requested_hall": 447,
       "number": 157,
       "international": "P31m",
       "hall_symbol": "P 3 -2",
@@ -1743,6 +5380,7 @@
     },
     {
       "hall_number": 448,
+      "requested_hall": 448,
       "number": 158,
       "international": "P3c1",
       "hall_symbol": "P 3 -2\"c",
@@ -1754,6 +5392,7 @@
     },
     {
       "hall_number": 449,
+      "requested_hall": 449,
       "number": 159,
       "international": "P31c",
       "hall_symbol": "P 3 -2c",
@@ -1765,6 +5404,7 @@
     },
     {
       "hall_number": 450,
+      "requested_hall": 450,
       "number": 160,
       "international": "R3m",
       "hall_symbol": "R 3 -2\"",
@@ -1775,7 +5415,20 @@
       "file": "tests/materials/hall/hall_450.cif"
     },
     {
+      "hall_number": 450,
+      "requested_hall": 451,
+      "number": 160,
+      "international": "R3m",
+      "hall_symbol": "P 3* -2",
+      "choice": "R",
+      "pointgroup": "3m",
+      "n_operations": 6,
+      "n_atoms": 12,
+      "file": "tests/materials/hall/hall_451.cif"
+    },
+    {
       "hall_number": 452,
+      "requested_hall": 452,
       "number": 161,
       "international": "R3c",
       "hall_symbol": "R 3 -2\"c",
@@ -1786,7 +5439,20 @@
       "file": "tests/materials/hall/hall_452.cif"
     },
     {
+      "hall_number": 452,
+      "requested_hall": 453,
+      "number": 161,
+      "international": "R3c",
+      "hall_symbol": "P 3* -2n",
+      "choice": "R",
+      "pointgroup": "3m",
+      "n_operations": 6,
+      "n_atoms": 12,
+      "file": "tests/materials/hall/hall_453.cif"
+    },
+    {
       "hall_number": 454,
+      "requested_hall": 454,
       "number": 162,
       "international": "P-31m",
       "hall_symbol": "-P 3 2",
@@ -1798,6 +5464,7 @@
     },
     {
       "hall_number": 455,
+      "requested_hall": 455,
       "number": 163,
       "international": "P-31c",
       "hall_symbol": "-P 3 2c",
@@ -1809,6 +5476,7 @@
     },
     {
       "hall_number": 456,
+      "requested_hall": 456,
       "number": 164,
       "international": "P-3m1",
       "hall_symbol": "-P 3 2\"",
@@ -1820,6 +5488,7 @@
     },
     {
       "hall_number": 457,
+      "requested_hall": 457,
       "number": 165,
       "international": "P-3c1",
       "hall_symbol": "-P 3 2\"c",
@@ -1831,6 +5500,7 @@
     },
     {
       "hall_number": 458,
+      "requested_hall": 458,
       "number": 166,
       "international": "R-3m",
       "hall_symbol": "-R 3 2\"",
@@ -1841,7 +5511,20 @@
       "file": "tests/materials/hall/hall_458.cif"
     },
     {
+      "hall_number": 458,
+      "requested_hall": 459,
+      "number": 166,
+      "international": "R-3m",
+      "hall_symbol": "-P 3* 2",
+      "choice": "R",
+      "pointgroup": "-3m",
+      "n_operations": 12,
+      "n_atoms": 24,
+      "file": "tests/materials/hall/hall_459.cif"
+    },
+    {
       "hall_number": 460,
+      "requested_hall": 460,
       "number": 167,
       "international": "R-3c",
       "hall_symbol": "-R 3 2\"c",
@@ -1852,7 +5535,20 @@
       "file": "tests/materials/hall/hall_460.cif"
     },
     {
+      "hall_number": 460,
+      "requested_hall": 461,
+      "number": 167,
+      "international": "R-3c",
+      "hall_symbol": "-P 3* 2n",
+      "choice": "R",
+      "pointgroup": "-3m",
+      "n_operations": 12,
+      "n_atoms": 24,
+      "file": "tests/materials/hall/hall_461.cif"
+    },
+    {
       "hall_number": 462,
+      "requested_hall": 462,
       "number": 168,
       "international": "P6",
       "hall_symbol": "P 6",
@@ -1864,6 +5560,7 @@
     },
     {
       "hall_number": 463,
+      "requested_hall": 463,
       "number": 169,
       "international": "P6_1",
       "hall_symbol": "P 61",
@@ -1875,6 +5572,7 @@
     },
     {
       "hall_number": 464,
+      "requested_hall": 464,
       "number": 170,
       "international": "P6_5",
       "hall_symbol": "P 65",
@@ -1886,6 +5584,7 @@
     },
     {
       "hall_number": 465,
+      "requested_hall": 465,
       "number": 171,
       "international": "P6_2",
       "hall_symbol": "P 62",
@@ -1897,6 +5596,7 @@
     },
     {
       "hall_number": 466,
+      "requested_hall": 466,
       "number": 172,
       "international": "P6_4",
       "hall_symbol": "P 64",
@@ -1908,6 +5608,7 @@
     },
     {
       "hall_number": 467,
+      "requested_hall": 467,
       "number": 173,
       "international": "P6_3",
       "hall_symbol": "P 6c",
@@ -1919,6 +5620,7 @@
     },
     {
       "hall_number": 468,
+      "requested_hall": 468,
       "number": 174,
       "international": "P-6",
       "hall_symbol": "P -6",
@@ -1930,6 +5632,7 @@
     },
     {
       "hall_number": 469,
+      "requested_hall": 469,
       "number": 175,
       "international": "P6/m",
       "hall_symbol": "-P 6",
@@ -1941,6 +5644,7 @@
     },
     {
       "hall_number": 470,
+      "requested_hall": 470,
       "number": 176,
       "international": "P6_3/m",
       "hall_symbol": "-P 6c",
@@ -1952,6 +5656,7 @@
     },
     {
       "hall_number": 471,
+      "requested_hall": 471,
       "number": 177,
       "international": "P622",
       "hall_symbol": "P 6 2",
@@ -1963,6 +5668,7 @@
     },
     {
       "hall_number": 472,
+      "requested_hall": 472,
       "number": 178,
       "international": "P6_122",
       "hall_symbol": "P 61 2 (0 0 5)",
@@ -1974,6 +5680,7 @@
     },
     {
       "hall_number": 473,
+      "requested_hall": 473,
       "number": 179,
       "international": "P6_522",
       "hall_symbol": "P 65 2 (0 0 1)",
@@ -1985,6 +5692,7 @@
     },
     {
       "hall_number": 474,
+      "requested_hall": 474,
       "number": 180,
       "international": "P6_222",
       "hall_symbol": "P 62 2 (0 0 4)",
@@ -1996,6 +5704,7 @@
     },
     {
       "hall_number": 475,
+      "requested_hall": 475,
       "number": 181,
       "international": "P6_422",
       "hall_symbol": "P 64 2 (0 0 2)",
@@ -2007,6 +5716,7 @@
     },
     {
       "hall_number": 476,
+      "requested_hall": 476,
       "number": 182,
       "international": "P6_322",
       "hall_symbol": "P 6c 2c",
@@ -2018,6 +5728,7 @@
     },
     {
       "hall_number": 477,
+      "requested_hall": 477,
       "number": 183,
       "international": "P6mm",
       "hall_symbol": "P 6 -2",
@@ -2029,6 +5740,7 @@
     },
     {
       "hall_number": 478,
+      "requested_hall": 478,
       "number": 184,
       "international": "P6cc",
       "hall_symbol": "P 6 -2c",
@@ -2040,6 +5752,7 @@
     },
     {
       "hall_number": 479,
+      "requested_hall": 479,
       "number": 185,
       "international": "P6_3cm",
       "hall_symbol": "P 6c -2",
@@ -2051,6 +5764,7 @@
     },
     {
       "hall_number": 480,
+      "requested_hall": 480,
       "number": 186,
       "international": "P6_3mc",
       "hall_symbol": "P 6c -2c",
@@ -2062,6 +5776,7 @@
     },
     {
       "hall_number": 481,
+      "requested_hall": 481,
       "number": 187,
       "international": "P-6m2",
       "hall_symbol": "P -6 2",
@@ -2073,6 +5788,7 @@
     },
     {
       "hall_number": 482,
+      "requested_hall": 482,
       "number": 188,
       "international": "P-6c2",
       "hall_symbol": "P -6c 2",
@@ -2084,6 +5800,7 @@
     },
     {
       "hall_number": 483,
+      "requested_hall": 483,
       "number": 189,
       "international": "P-62m",
       "hall_symbol": "P -6 -2",
@@ -2095,6 +5812,7 @@
     },
     {
       "hall_number": 484,
+      "requested_hall": 484,
       "number": 190,
       "international": "P-62c",
       "hall_symbol": "P -6c -2c",
@@ -2106,6 +5824,7 @@
     },
     {
       "hall_number": 485,
+      "requested_hall": 485,
       "number": 191,
       "international": "P6/mmm",
       "hall_symbol": "-P 6 2",
@@ -2117,6 +5836,7 @@
     },
     {
       "hall_number": 486,
+      "requested_hall": 486,
       "number": 192,
       "international": "P6/mcc",
       "hall_symbol": "-P 6 2c",
@@ -2128,6 +5848,7 @@
     },
     {
       "hall_number": 487,
+      "requested_hall": 487,
       "number": 193,
       "international": "P6_3/mcm",
       "hall_symbol": "-P 6c 2",
@@ -2139,6 +5860,7 @@
     },
     {
       "hall_number": 488,
+      "requested_hall": 488,
       "number": 194,
       "international": "P6_3/mmc",
       "hall_symbol": "-P 6c 2c",
@@ -2150,6 +5872,7 @@
     },
     {
       "hall_number": 489,
+      "requested_hall": 489,
       "number": 195,
       "international": "P23",
       "hall_symbol": "P 2 2 3",
@@ -2161,6 +5884,7 @@
     },
     {
       "hall_number": 490,
+      "requested_hall": 490,
       "number": 196,
       "international": "F23",
       "hall_symbol": "F 2 2 3",
@@ -2172,6 +5896,7 @@
     },
     {
       "hall_number": 491,
+      "requested_hall": 491,
       "number": 197,
       "international": "I23",
       "hall_symbol": "I 2 2 3",
@@ -2183,6 +5908,7 @@
     },
     {
       "hall_number": 492,
+      "requested_hall": 492,
       "number": 198,
       "international": "P2_13",
       "hall_symbol": "P 2ac 2ab 3",
@@ -2194,6 +5920,7 @@
     },
     {
       "hall_number": 493,
+      "requested_hall": 493,
       "number": 199,
       "international": "I2_13",
       "hall_symbol": "I 2b 2c 3",
@@ -2205,6 +5932,7 @@
     },
     {
       "hall_number": 494,
+      "requested_hall": 494,
       "number": 200,
       "international": "Pm-3",
       "hall_symbol": "-P 2 2 3",
@@ -2216,6 +5944,7 @@
     },
     {
       "hall_number": 495,
+      "requested_hall": 495,
       "number": 201,
       "international": "Pn-3",
       "hall_symbol": "P 2 2 3 -1n",
@@ -2226,7 +5955,20 @@
       "file": "tests/materials/hall/hall_495.cif"
     },
     {
+      "hall_number": 495,
+      "requested_hall": 496,
+      "number": 201,
+      "international": "Pn-3",
+      "hall_symbol": "-P 2ab 2bc 3",
+      "choice": "2",
+      "pointgroup": "m-3",
+      "n_operations": 24,
+      "n_atoms": 48,
+      "file": "tests/materials/hall/hall_496.cif"
+    },
+    {
       "hall_number": 497,
+      "requested_hall": 497,
       "number": 202,
       "international": "Fm-3",
       "hall_symbol": "-F 2 2 3",
@@ -2238,6 +5980,7 @@
     },
     {
       "hall_number": 498,
+      "requested_hall": 498,
       "number": 203,
       "international": "Fd-3",
       "hall_symbol": "F 2 2 3 -1d",
@@ -2248,7 +5991,20 @@
       "file": "tests/materials/hall/hall_498.cif"
     },
     {
+      "hall_number": 498,
+      "requested_hall": 499,
+      "number": 203,
+      "international": "Fd-3",
+      "hall_symbol": "-F 2uv 2vw 3",
+      "choice": "2",
+      "pointgroup": "m-3",
+      "n_operations": 96,
+      "n_atoms": 192,
+      "file": "tests/materials/hall/hall_499.cif"
+    },
+    {
       "hall_number": 500,
+      "requested_hall": 500,
       "number": 204,
       "international": "Im-3",
       "hall_symbol": "-I 2 2 3",
@@ -2260,6 +6016,7 @@
     },
     {
       "hall_number": 501,
+      "requested_hall": 501,
       "number": 205,
       "international": "Pa-3",
       "hall_symbol": "-P 2ac 2ab 3",
@@ -2271,6 +6028,7 @@
     },
     {
       "hall_number": 502,
+      "requested_hall": 502,
       "number": 206,
       "international": "Ia-3",
       "hall_symbol": "-I 2b 2c 3",
@@ -2282,6 +6040,7 @@
     },
     {
       "hall_number": 503,
+      "requested_hall": 503,
       "number": 207,
       "international": "P432",
       "hall_symbol": "P 4 2 3",
@@ -2293,6 +6052,7 @@
     },
     {
       "hall_number": 504,
+      "requested_hall": 504,
       "number": 208,
       "international": "P4_232",
       "hall_symbol": "P 4n 2 3",
@@ -2304,6 +6064,7 @@
     },
     {
       "hall_number": 505,
+      "requested_hall": 505,
       "number": 209,
       "international": "F432",
       "hall_symbol": "F 4 2 3",
@@ -2315,6 +6076,7 @@
     },
     {
       "hall_number": 506,
+      "requested_hall": 506,
       "number": 210,
       "international": "F4_132",
       "hall_symbol": "F 4d 2 3",
@@ -2326,6 +6088,7 @@
     },
     {
       "hall_number": 507,
+      "requested_hall": 507,
       "number": 211,
       "international": "I432",
       "hall_symbol": "I 4 2 3",
@@ -2337,6 +6100,7 @@
     },
     {
       "hall_number": 508,
+      "requested_hall": 508,
       "number": 212,
       "international": "P4_332",
       "hall_symbol": "P 4acd 2ab 3",
@@ -2348,6 +6112,7 @@
     },
     {
       "hall_number": 509,
+      "requested_hall": 509,
       "number": 213,
       "international": "P4_132",
       "hall_symbol": "P 4bd 2ab 3",
@@ -2359,6 +6124,7 @@
     },
     {
       "hall_number": 510,
+      "requested_hall": 510,
       "number": 214,
       "international": "I4_132",
       "hall_symbol": "I 4bd 2c 3",
@@ -2370,6 +6136,7 @@
     },
     {
       "hall_number": 511,
+      "requested_hall": 511,
       "number": 215,
       "international": "P-43m",
       "hall_symbol": "P -4 2 3",
@@ -2381,6 +6148,7 @@
     },
     {
       "hall_number": 512,
+      "requested_hall": 512,
       "number": 216,
       "international": "F-43m",
       "hall_symbol": "F -4 2 3",
@@ -2392,6 +6160,7 @@
     },
     {
       "hall_number": 513,
+      "requested_hall": 513,
       "number": 217,
       "international": "I-43m",
       "hall_symbol": "I -4 2 3",
@@ -2403,6 +6172,7 @@
     },
     {
       "hall_number": 514,
+      "requested_hall": 514,
       "number": 218,
       "international": "P-43n",
       "hall_symbol": "P -4n 2 3",
@@ -2414,6 +6184,7 @@
     },
     {
       "hall_number": 515,
+      "requested_hall": 515,
       "number": 219,
       "international": "F-43c",
       "hall_symbol": "F -4a 2 3",
@@ -2425,6 +6196,7 @@
     },
     {
       "hall_number": 516,
+      "requested_hall": 516,
       "number": 220,
       "international": "I-43d",
       "hall_symbol": "I -4bd 2c 3",
@@ -2436,6 +6208,7 @@
     },
     {
       "hall_number": 517,
+      "requested_hall": 517,
       "number": 221,
       "international": "Pm-3m",
       "hall_symbol": "-P 4 2 3",
@@ -2447,6 +6220,7 @@
     },
     {
       "hall_number": 518,
+      "requested_hall": 518,
       "number": 222,
       "international": "Pn-3n",
       "hall_symbol": "P 4 2 3 -1n",
@@ -2457,7 +6231,20 @@
       "file": "tests/materials/hall/hall_518.cif"
     },
     {
+      "hall_number": 518,
+      "requested_hall": 519,
+      "number": 222,
+      "international": "Pn-3n",
+      "hall_symbol": "-P 4a 2bc 3",
+      "choice": "2",
+      "pointgroup": "m-3m",
+      "n_operations": 48,
+      "n_atoms": 96,
+      "file": "tests/materials/hall/hall_519.cif"
+    },
+    {
       "hall_number": 520,
+      "requested_hall": 520,
       "number": 223,
       "international": "Pm-3n",
       "hall_symbol": "-P 4n 2 3",
@@ -2469,6 +6256,7 @@
     },
     {
       "hall_number": 521,
+      "requested_hall": 521,
       "number": 224,
       "international": "Pn-3m",
       "hall_symbol": "P 4n 2 3 -1n",
@@ -2479,7 +6267,20 @@
       "file": "tests/materials/hall/hall_521.cif"
     },
     {
+      "hall_number": 521,
+      "requested_hall": 522,
+      "number": 224,
+      "international": "Pn-3m",
+      "hall_symbol": "-P 4bc 2bc 3",
+      "choice": "2",
+      "pointgroup": "m-3m",
+      "n_operations": 48,
+      "n_atoms": 96,
+      "file": "tests/materials/hall/hall_522.cif"
+    },
+    {
       "hall_number": 523,
+      "requested_hall": 523,
       "number": 225,
       "international": "Fm-3m",
       "hall_symbol": "-F 4 2 3",
@@ -2491,6 +6292,7 @@
     },
     {
       "hall_number": 524,
+      "requested_hall": 524,
       "number": 226,
       "international": "Fm-3c",
       "hall_symbol": "-F 4a 2 3",
@@ -2502,6 +6304,7 @@
     },
     {
       "hall_number": 525,
+      "requested_hall": 525,
       "number": 227,
       "international": "Fd-3m",
       "hall_symbol": "F 4d 2 3 -1d",
@@ -2512,7 +6315,20 @@
       "file": "tests/materials/hall/hall_525.cif"
     },
     {
+      "hall_number": 525,
+      "requested_hall": 526,
+      "number": 227,
+      "international": "Fd-3m",
+      "hall_symbol": "-F 4vw 2vw 3",
+      "choice": "2",
+      "pointgroup": "m-3m",
+      "n_operations": 192,
+      "n_atoms": 384,
+      "file": "tests/materials/hall/hall_526.cif"
+    },
+    {
       "hall_number": 527,
+      "requested_hall": 527,
       "number": 228,
       "international": "Fd-3c",
       "hall_symbol": "F 4d 2 3 -1ad",
@@ -2523,7 +6339,20 @@
       "file": "tests/materials/hall/hall_527.cif"
     },
     {
+      "hall_number": 527,
+      "requested_hall": 528,
+      "number": 228,
+      "international": "Fd-3c",
+      "hall_symbol": "-F 4ud 2vw 3",
+      "choice": "2",
+      "pointgroup": "m-3m",
+      "n_operations": 192,
+      "n_atoms": 384,
+      "file": "tests/materials/hall/hall_528.cif"
+    },
+    {
       "hall_number": 529,
+      "requested_hall": 529,
       "number": 229,
       "international": "Im-3m",
       "hall_symbol": "-I 4 2 3",
@@ -2535,6 +6364,7 @@
     },
     {
       "hall_number": 530,
+      "requested_hall": 530,
       "number": 230,
       "international": "Ia-3d",
       "hall_symbol": "-I 4bd 2c 3",
