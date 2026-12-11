@@ -103,10 +103,23 @@ parameters and differ from pymatgen's cell-dependent paths (Task 24.3.6).
 
 The detector takes a non-collinear pair of atom vectors as a frame, maps it
 onto every pair with the same element pattern and both normal orientations,
-and keeps the rotations that permute the molecule. Proper rotations, mirrors
-and the inversion are counted and mapped to a Schoenflies symbol. The table
-covers the common crystallographic and molecular groups; linear molecules and
-groups outside the table are rejected.
+and keeps the rotations that permute the molecule. Candidate rotations that
+are closer than a radius-scaled threshold are deduplicated so noisy fullerene
+coordinates do not inflate the group order. Proper rotations, mirrors and the
+inversion are counted and mapped to a Schoenflies symbol; a mirror is an
+improper operation of order two, not merely a trace near one. The table covers
+the common crystallographic and molecular groups including `Ih` (C60); linear
+molecules and groups outside the table are rejected.
+
+## Layer groups
+
+`layer_groups` exposes the 80 layer groups and their 116 Hall settings with
+the general-position operations and Wyckoff labels from moyo. Pyxtal 1.1.5 is
+the reference for the symbols, operation sets and Wyckoff multiplicities; three
+groups (52, 62 and 64) differ by an origin/setting alias that is recorded in
+`tests/reference/symmetry/layers.json`. `detect_layer_symmetry` is validated on
+all 80 groups by building a two-element general-position layer from the pyxtal
+operations, and on graphene (80), h-BN (78) and a 1H-MoS2 monolayer (72).
 
 ## Reduction
 

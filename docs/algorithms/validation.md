@@ -140,6 +140,9 @@ fails when an export has no row or a `done` row has no test.
 | Tolerance ladder and diagnostics | `tests/reference/symmetry/tolerance.json` | spglib 2.8.0 | number/Hall exact at ten tolerances; displacement 1e-3 A | `crates/xtalforge-symmetry/tests/validation_tolerance.rs` |
 | Brillouin zones | `tests/reference/symmetry/brillouin.json` | SciPy 1.18.1 Voronoi | volume 1e-10 relative; vertex/face/edge counts exact | `crates/xtalforge-symmetry/tests/validation_brillouin.rs` |
 | Band paths | `tests/reference/symmetry/brillouin.json` | pymatgen 2026.10.24, seekpath 2.2.2 | labels and coordinates 1e-6 where the conventions agree | `crates/xtalforge-symmetry/tests/validation_brillouin.rs` |
+| Layer groups | `tests/reference/symmetry/layers.json` | pyxtal 1.1.5 | symbols, operations and Wyckoff labels exact (3 origin aliases) | `crates/xtalforge-symmetry/tests/validation_layers.rs` |
+| Layer detection | `tests/reference/symmetry/layers.json` | pyxtal 1.1.5 | layer number/symbol exact on 80 generated layers and 3 materials | `crates/xtalforge-symmetry/tests/validation_layers.rs` |
+| Molecular point groups | `tests/reference/materials/molecules.json` | pymatgen 2026.10.24 | Schoenflies symbol exact on 15 molecules including C60 Ih | `crates/xtalforge-symmetry/tests/validation_molecules.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
@@ -198,6 +201,13 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.7 matches the 80 pyxtal layer groups' symbols, operations and
+Wyckoff labels, detects all 80 from two-element general-position layers, and
+checks graphene (80), h-BN (78) and a 1H-MoS2 monolayer (72). Layer groups 52,
+62 and 64 differ by a documented origin/setting alias. The molecular fixture
+now covers 15 molecules including C60 `Ih`; the classifier deduplicates
+near-duplicate rotations and identifies mirrors by operation order.
 
 Task 24.3.6 validates the Brillouin-zone volume and counts for all 14
 Bravais variants against SciPy's central Voronoi cell. The band path matches
