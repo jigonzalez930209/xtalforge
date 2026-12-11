@@ -50,7 +50,8 @@ fn the_voxel_pld_deviation_does_not_grow() {
         let report = pore_descriptors(
             &structure,
             &PoreOptions {
-                spacing: 0.8,
+                spacing: 0.2,
+                zeo_radii: true,
                 ..PoreOptions::default()
             },
         )
@@ -58,6 +59,10 @@ fn the_voxel_pld_deviation_does_not_grow() {
         let di = case["di"].as_f64().unwrap();
         let df = case["df"].as_f64().unwrap();
         let lcd_error = (report.descriptors.lcd - di).abs();
+        println!(
+            "{file}: lcd {:.3} (zeo {:.3}) pld {:.3} (zeo {:.3})",
+            report.descriptors.lcd, di, report.descriptors.pld, df
+        );
         let pld_error = (report.descriptors.pld - df).abs();
         let (lcd_base, pld_base) = baseline(file);
         let _ = record(Measurement::new(

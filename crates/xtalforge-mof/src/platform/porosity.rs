@@ -2,8 +2,45 @@
 //! (Tasks 10.3.1-10.3.3).
 
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use xtalforge_analysis::{DistanceGrid, PoreSizeBin, default_radii, distance_grid};
 use xtalforge_core::{Error, Structure};
+
+#[derive(Deserialize)]
+struct ZeoRadiiFile {
+    radii: BTreeMap<String, f64>,
+}
+
+static ZEO_RADII_JSON: &str = include_str!("../../data/zeo-radii.json");
+
+/// Zeo++ 0.3 `radTable` radii for every element present in the structure.
+///
+/// # Errors
+///
+/// Returns [`Error::Data`] for an unreadable table or [`Error::InvalidInput`]
+/// for an element without a Zeo radius.
+pub fn zeo_radii(structure: &Structure) -> Result<BTreeMap<String, f64>, Error> {
+    static TABLE: std::sync::OnceLock<Result<BTreeMap<String, f64>, String>> =
+        std::sync::OnceLock::new();
+    let table = TABLE.get_or_init(|| {
+        serde_json::from_str::<ZeoRadiiFile>(ZEO_RADII_JSON)
+            .map(|file| file.radii)
+            .map_err(|error| format!("could not read the Zeo++ radii: {error}"))
+    });
+    let table = match table {
+        Ok(table) => table,
+        Err(message) => return Err(Error::InvalidInput(message.clone())),
+    };
+    let mut radii = BTreeMap::new();
+    for site in structure.sites() {
+        let element = site.element().to_owned();
+        let radius = table.get(&element).copied().ok_or_else(|| {
+            Error::InvalidInput(format!("no Zeo++ radius for element {element:?}"))
+        })?;
+        radii.insert(element, radius);
+    }
+    Ok(radii)
+}
 
 /// Options for [`pore_descriptors`].
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -14,6 +51,8 @@ pub struct PoreOptions {
     pub probe_radius: f64,
     /// Probe radius for the channel-dimension test.
     pub channel_probe: f64,
+    /// Use the Zeo++ 0.3 `radTable` instead of the element vdW radii.
+    pub zeo_radii: bool,
 }
 
 impl Default for PoreOptions {
@@ -22,6 +61,7 @@ impl Default for PoreOptions {
             spacing: 0.5,
             probe_radius: 1.2,
             channel_probe: 1.2,
+            zeo_radii: false,
         }
     }
 }
@@ -83,7 +123,11 @@ pub fn pore_descriptors(structure: &Structure, options: &PoreOptions) -> Result<
     }
     let p1 = structure.p1()?;
     let snapshot = crate::platform::util::p1_structure(&p1)?;
-    let radii = default_radii(&snapshot)?;
+    let radii = if options.zeo_radii {
+        zeo_radii(&snapshot)?
+    } else {
+        default_radii(&snapshot)?
+    };
     let grid = distance_grid(&snapshot, &radii, options.spacing)?;
     let cell_volume = grid.cell_volume();
     let accessible_volume = grid.accessible_volume(options.probe_radius)?;
@@ -308,14 +352,33 @@ fn activate(
     if let Some(slot) = mask.get_mut(flat) {
         *slot = bits;
     }
-    let neighbours = [
-        index((x + 1) % n_x, y, z),
-        index((x + n_x - 1) % n_x, y, z),
-        index(x, (y + 1) % n_y, z),
-        index(x, (y + n_y - 1) % n_y, z),
-        index(x, y, (z + 1) % n_z),
-        index(x, y, (z + n_z - 1) % n_z),
-    ];
+    // Do not wrap the first and last grid cells here: a cavity cut by the
+    // periodic boundary would otherwise be counted as a spanning channel
+    // without crossing any window. A real channel still connects the faces
+    // through interior cells. Diagonals let the graph follow a window that
+    // runs between orthogonal samples.
+    let mut neighbours = Vec::with_capacity(26);
+    for dx in -1i64..=1 {
+        for dy in -1i64..=1 {
+            for dz in -1i64..=1 {
+                if dx == 0 && dy == 0 && dz == 0 {
+                    continue;
+                }
+                let nx = x as i64 + dx;
+                let ny = y as i64 + dy;
+                let nz = z as i64 + dz;
+                if nx >= 0
+                    && ny >= 0
+                    && nz >= 0
+                    && (nx as usize) < n_x
+                    && (ny as usize) < n_y
+                    && (nz as usize) < n_z
+                {
+                    neighbours.push(index(nx as usize, ny as usize, nz as usize));
+                }
+            }
+        }
+    }
     let mut opened = false;
     for neighbour in neighbours {
         if active.get(neighbour).copied().unwrap_or(false)
