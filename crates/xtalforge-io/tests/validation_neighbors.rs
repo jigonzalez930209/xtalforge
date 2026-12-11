@@ -7,7 +7,7 @@
     clippy::indexing_slicing
 )]
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use xtalforge_core::neighbors;
 use xtalforge_io::read_cif;
@@ -22,7 +22,7 @@ fn root() -> PathBuf {
 }
 
 #[test]
-fn neighbor_pairs_match_ase_at_two_cutoffs() {
+fn neighbor_pairs_match_ase_and_matscipy_at_three_cutoffs() {
     let repository = root();
     let reference =
         ReferenceFile::load(repository.join("tests/reference/core/neighbors.json")).unwrap();
@@ -68,8 +68,11 @@ fn neighbor_pairs_match_ase_at_two_cutoffs() {
             let expected = cutoff["pairs"].as_array().unwrap();
             let actual = neighbors(&structure, value).unwrap();
             let mut actual_map = BTreeMap::new();
+            let mut actual_keys = BTreeSet::new();
             for neighbor in &actual {
-                actual_map.insert((neighbor.i, neighbor.j, neighbor.image), neighbor.distance);
+                let (first, second, image) = canonical_pair(neighbor.i, neighbor.j, neighbor.image);
+                actual_map.insert((first, second, image), neighbor.distance);
+                actual_keys.insert((first, second, image));
             }
             let mut expected_map = BTreeMap::new();
             for pair in expected {
@@ -120,6 +123,32 @@ fn neighbor_pairs_match_ase_at_two_cutoffs() {
                     "{file}@{value}: {missing} missing, {extra} extra, worst distance {worst:.3e}"
                 ));
             }
+            let mut matscipy_keys = BTreeSet::new();
+            for pair in cutoff["matscipy"].as_array().unwrap() {
+                let i = mapping[pair["i"].as_u64().unwrap() as usize];
+                let j = mapping[pair["j"].as_u64().unwrap() as usize];
+                let image = [
+                    pair["image"][0].as_i64().unwrap() as i32,
+                    pair["image"][1].as_i64().unwrap() as i32,
+                    pair["image"][2].as_i64().unwrap() as i32,
+                ];
+                matscipy_keys.insert(canonical_pair(i, j, image));
+            }
+            let differences = actual_keys.symmetric_difference(&matscipy_keys).count();
+            let _ = record(Measurement::new(
+                "neighbors",
+                format!("{file}@{value}"),
+                "L2",
+                "matscipy 1.3.1",
+                "pair_set_differences",
+                differences as f64,
+                0.0,
+            ));
+            if differences != 0 {
+                failures.push(format!(
+                    "{file}@{value}: {differences} pairs differ from matscipy"
+                ));
+            }
         }
     }
     assert!(
@@ -128,4 +157,12 @@ fn neighbor_pairs_match_ase_at_two_cutoffs() {
         failures.len(),
         failures.join("\n")
     );
+}
+
+fn canonical_pair(i: usize, j: usize, image: [i32; 3]) -> (usize, usize, [i32; 3]) {
+    if i <= j {
+        (i, j, image)
+    } else {
+        (j, i, [-image[0], -image[1], -image[2]])
+    }
 }
