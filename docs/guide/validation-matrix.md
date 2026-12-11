@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 114
-- Pending (`todo`): 793
+- Validated (`done`): 118
+- Pending (`todo`): 789
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -271,7 +271,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:deprecation_warning` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
-| `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 fraction | ci | done |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `parity:diffraction_profiles` | parity | 24.5.3 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
@@ -319,13 +319,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:limits_bounds` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:limits_check` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
-| `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib 2.8.0, MAGNDATA | 0.0001 muB | ci | done |
 | `parity:magnetic_orderings` | parity | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:mcif` | parity | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `parity:mcif` | parity | 24.3.5 | L0 | magCIF round trip | 1e-06 relative | ci | done |
 | `parity:md` | parity | 24.7.6 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 1e-06 relative | ci | done |
 | `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
@@ -504,7 +504,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:deprecation_warning` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:detect_layer_symmetry` | python | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
-| `python:detect_magnetic_symmetry` | python | 24.3.5 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
+| `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
 | `python:disorder_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
