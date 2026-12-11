@@ -35,7 +35,9 @@ byte by byte. `read_text(path)` is the file wrapper.
 magnetic CIF dialect: `_space_group_symop_magn_operation_xyz` with the
 `+1`/`-1` time-reversal suffix, `_space_group_symop_magn_centering_xyz`, and
 `_atom_site_moment_crystalaxis_*` / `_atom_site_moment_cartn_*` loops. The
-operations are stored in `magnetic_operations`; the moments become typed
+operations are stored in `magnetic_operations`; `read_mcif_expanded` and
+`expand_magnetic_asymmetric_unit` expand the asymmetric unit into a P1 cell
+with axial-vector moments; the moments become typed
 `Site::magnetic_moment` values. The registry sniffs a magnetic loop before
 plain CIF, so `.mcif` and a hint-less `read_structure` select it. See
 [Magnetism](./magnetism.md).

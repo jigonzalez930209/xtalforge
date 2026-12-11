@@ -143,7 +143,8 @@ the lattice must have `c` perpendicular to `a` and `b`, and the result carries
 the layer-group number (1 to 80), Hall number, operations, orbits, Wyckoff
 letters and Pearson symbol. `detect_magnetic_symmetry(structure, symprec)`
 reads the typed site moment (falling back to the `magmom` property) and returns
-a `MagneticDataset` with the UNI number, `MagneticOperation`s and orbits;
+a `MagneticDataset` with the UNI/BNS numbers, `MagneticOperation`s and orbits;
+non-collinear typed moments and numeric `magmom` scalars are both supported;
 `detect_magnetic_symmetry_with_options` takes `MagneticSymmetryOptions`.
 `symmetrize_moments` / `symmetrize_structure_moments` return a
 `MagneticSymmetrization { moments, orbits, stabilizers, operation_count,
