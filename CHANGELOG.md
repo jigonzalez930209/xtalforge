@@ -55,9 +55,16 @@ essential release, then `0.x.y`).
 - Distance, angle and torsion validated against ASE and RDKit on seven
   molecule fixtures, and the neighbour pairs against ASE and matscipy at 3, 5
   and 8 A (Task 24.2.7).
+- Limit boundaries, byte-identical project/workspace archives and
+  jsonschema-valid parameter schemas (Task 24.2.9).
 
 ### Fixed
 
+- `ParamSet::schema()` now emits valid JSON Schema draft 2020-12: `Choice`
+  uses `enum` instead of the invalid `type: choice`, and bounds use
+  `minimum`/`maximum` instead of `min`/`max`.
+- Workspace archives are written in run-id order, so the same record set
+  produces byte-identical ZIP bytes.
 - The torsion sign now matches RDKit `GetDihedralDeg` and ASE
   `get_dihedrals` (ASE normalized from `[0, 360)`); the previous sign was
   opposite to both references.
