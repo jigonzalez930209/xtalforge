@@ -13,6 +13,7 @@ pub mod mofid;
 pub mod open_metal;
 pub mod oxidation;
 pub mod porosity;
+mod porosity_refine;
 pub(crate) mod rng;
 pub mod solvent;
 pub mod util;

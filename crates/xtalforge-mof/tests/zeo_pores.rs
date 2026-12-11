@@ -52,6 +52,26 @@ fn the_voxel_pld_deviation_does_not_grow() {
     assert!((radii["Cu"] - 1.4).abs() < 1e-12);
     assert!((radii["O"] - 1.52).abs() < 1e-12);
     for case in &reference.cases {
+        if !case["file"].as_str().unwrap().contains("ZIF-8") {
+            let file = case["file"].as_str().unwrap();
+            let text = std::fs::read_to_string(repository.join(file)).unwrap();
+            let structure = read_structure(&text, "cif").unwrap();
+            let report = pore_descriptors(
+                &structure,
+                &PoreOptions {
+                    spacing: 0.8,
+                    zeo_radii: true,
+                    ..PoreOptions::default()
+                },
+            )
+            .unwrap();
+            let di = case["di"].as_f64().unwrap();
+            let lcd_error = (report.descriptors.lcd - di).abs();
+            assert!(
+                lcd_error <= 0.05,
+                "{file}: Zeo-radius LCD error {lcd_error:.3}"
+            );
+        }
         let file = case["file"].as_str().unwrap();
         let text = std::fs::read_to_string(repository.join(file)).unwrap();
         let structure = read_structure(&text, "cif").unwrap();

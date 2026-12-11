@@ -146,7 +146,7 @@ pub fn pore_descriptors(structure: &Structure, options: &PoreOptions) -> Result<
     };
     let asa_m2_cm3 = area / cell_volume * 1.0e4;
     let pld = 2.0 * percolation_radius(&grid, None);
-    let lcd = grid.largest_included_diameter();
+    let lcd = crate::platform::porosity_refine::refined_lcd(&snapshot, &radii, &grid)?;
     let channel_dimension = percolating_axes(&grid, options.channel_probe);
     let distribution = grid.pore_diameter(options.spacing.max(0.1))?;
     Ok(PoreReport {
