@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 8
-- Pending (`todo`): 899
+- Validated (`done`): 9
+- Pending (`todo`): 898
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -431,7 +431,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:substitutions` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `parity:supercell` | parity | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0.0005 angstrom | ci | done |
 | `parity:to_p1` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
 | `parity:torsion` | parity | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |

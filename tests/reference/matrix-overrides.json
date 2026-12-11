@@ -93,6 +93,18 @@
         "L2"
       ],
       "reference": "spglib 2.8.0 primitive cell"
+    },
+    "parity:supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_supercells.rs",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "max_position_A",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 make_supercell"
     }
   }
 }
