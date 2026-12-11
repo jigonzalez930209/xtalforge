@@ -62,6 +62,9 @@ def optimal_supercell(
 def voronoi(
     text: str, cutoff: float = 6.0, format_hint: str | None = None
 ) -> dict[str, object]: ...
+def radical_voronoi(
+    text: str, radii: list[float], cutoff: float = 6.0, format_hint: str | None = None
+) -> dict[str, object]: ...
 def coordination(
     text: str,
     index: int,

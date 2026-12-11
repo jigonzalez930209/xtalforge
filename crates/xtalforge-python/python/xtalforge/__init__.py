@@ -194,7 +194,7 @@ from ._xtalforge import (
     substitutions,
     unique_miller_indices,
     vacancies,
-    voronoi,
+    radical_voronoi, voronoi,
     wulff,
     zeo_run,
 )
@@ -481,7 +481,7 @@ __all__ = [
     "substitutions",
     "unique_miller_indices",
     "vacancies",
-    "voronoi",
+    "radical_voronoi", "voronoi",
     "wulff",
     "zeo_run",
 ]
