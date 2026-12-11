@@ -1,0 +1,135 @@
+"""Generates one structure per Hall setting (Task 24.1.3).
+
+spglib's operation database supplies the general positions; two different
+species on two general orbits break accidental extra symmetry. The expected
+dataset is recorded so a Rust test can check every setting rather than the
+corpus subset.
+
+    python scripts/reference/materials/hall_settings.py
+    python scripts/reference/materials/hall_settings.py --check
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import common  # noqa: E402
+
+OUTPUT = common.ROOT / "tests" / "materials" / "hall"
+SYMPREC = 1e-5
+
+
+def lattice_for(number: int):
+    from pymatgen.core import Lattice
+
+    if number <= 2:
+        return Lattice.from_parameters(5.1, 6.2, 7.3, 80.0, 85.0, 95.0)
+    if number <= 15:
+        return Lattice.from_parameters(5.1, 6.2, 7.3, 90.0, 105.0, 90.0)
+    if number <= 74:
+        return Lattice.from_parameters(5.1, 6.2, 7.3, 90.0, 90.0, 90.0)
+    if number <= 142:
+        return Lattice.from_parameters(5.1, 5.1, 7.3, 90.0, 90.0, 90.0)
+    if number <= 194:
+        return Lattice.from_parameters(5.1, 5.1, 7.3, 90.0, 90.0, 120.0)
+    return Lattice.from_parameters(5.1, 5.1, 5.1, 90.0, 90.0, 90.0)
+
+
+def unique_positions(positions):
+    import numpy as np
+
+    unique = []
+    for position in positions:
+        wrapped = np.mod(position, 1.0)
+        if not any(
+            np.allclose(wrapped, other, atol=1e-6) or np.allclose(wrapped, 1.0 - other, atol=1e-6)
+            for other in unique
+        ):
+            unique.append(wrapped)
+    return unique
+
+
+def build(hall: int) -> dict | None:
+    import spglib
+    from pymatgen.core import Structure
+    from pymatgen.io.cif import CifWriter
+
+    kind = spglib.get_spacegroup_type(hall)
+    if kind is None:
+        return None
+    operations = spglib.get_symmetry_from_database(hall)
+    if operations is None:
+        return None
+    lattice = lattice_for(int(kind.number))
+    for attempt in range(8):
+        shift = 0.013 * (attempt + 1)
+        seeds = [
+            ("Si", [0.123 + shift, 0.234, 0.345]),
+            ("O", [0.057, 0.418 + shift, 0.271]),
+        ]
+        positions = []
+        species = []
+        for element, seed in seeds:
+            generated = []
+            for rotation, translation in zip(operations["rotations"], operations["translations"]):
+                generated.append(rotation @ seed + translation)
+            for position in unique_positions(generated):
+                positions.append(position)
+                species.append(element)
+        structure = Structure(lattice, species, positions, coords_are_cartesian=False)
+        dataset = spglib.get_symmetry_dataset(
+            (structure.lattice.matrix, structure.frac_coords, structure.atomic_numbers),
+            symprec=SYMPREC,
+        )
+        if dataset is not None and int(dataset.hall_number) == hall:
+            return {
+                "hall_number": hall,
+                "number": int(kind.number),
+                "international": str(kind.international_short),
+                "hall_symbol": str(kind.hall_symbol),
+                "choice": str(kind.choice),
+                "pointgroup": str(kind.pointgroup_international),
+                "n_operations": len(operations["rotations"]),
+                "n_atoms": len(structure),
+                "file": f"tests/materials/hall/hall_{hall:03}.cif",
+                "structure": structure,
+                "writer": CifWriter(structure, symprec=None),
+            }
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    common.add_check_argument(parser)
+    arguments = parser.parse_args()
+    cases = []
+    failures = []
+    for hall in range(1, 531):
+        built = build(hall)
+        if built is None:
+            failures.append(hall)
+            continue
+        structure = built.pop("structure")
+        writer = built.pop("writer")
+        del structure
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        (common.ROOT / built["file"]).write_text(str(writer))
+        cases.append(built)
+    if failures:
+        print(f"no structure for Hall numbers: {failures}", file=sys.stderr)
+    document = common.envelope(
+        generator="scripts/reference/materials/hall_settings.py",
+        command="python scripts/reference/materials/hall_settings.py",
+        inputs=[],
+        tool_versions=common.versions("spglib", "pymatgen", "numpy"),
+        tolerances={"symprec_A": SYMPREC, "number_exact": 0.5},
+        cases=cases,
+    )
+    return common.finish("materials", "hall_settings", document, check=arguments.check)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
