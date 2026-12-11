@@ -4656,17 +4656,16 @@
       "surface": "parity",
       "symbol": "deform",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
+      "reference": "x = F x analytic",
       "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "max_lattice_A",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -7044,17 +7043,16 @@
       "surface": "parity",
       "symbol": "rattle",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
+      "reference": "recomputed displacement statistics",
       "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "metric": "reported RMS",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

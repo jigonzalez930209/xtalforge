@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 907
-- Validated (`done`): 9
-- Pending (`todo`): 898
+- Validated (`done`): 11
+- Pending (`todo`): 896
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -267,7 +267,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:dataset` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:dataset_dedup` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:dataset_parquet` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:deform` | parity | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `parity:deform` | parity | 24.4.6 | L0 | x = F x analytic | 1e-12 angstrom | ci | done |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | todo |
@@ -396,7 +396,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:radial_distribution` | parity | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:raman` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:rattle` | parity | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `parity:rattle` | parity | 24.4.6 | L0 | recomputed displacement statistics | 1e-12 angstrom | ci | done |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:read` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0.0001 angstrom | ci | done |

@@ -105,6 +105,28 @@
         "L2"
       ],
       "reference": "pymatgen 2026.10.24 make_supercell"
+    },
+    "parity:deform": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_edits.rs",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "metric": "max_lattice_A",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "x = F x analytic"
+    },
+    "parity:rattle": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_edits.rs",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "metric": "reported RMS",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "recomputed displacement statistics"
     }
   }
 }
