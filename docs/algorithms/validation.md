@@ -143,6 +143,7 @@ fails when an export has no row or a `done` row has no test.
 | Layer groups | `tests/reference/symmetry/layers.json` | pyxtal 1.1.5 | symbols, operations and Wyckoff labels exact (3 origin aliases) | `crates/xtalforge-symmetry/tests/validation_layers.rs` |
 | Layer detection | `tests/reference/symmetry/layers.json` | pyxtal 1.1.5 | layer number/symbol exact on 80 generated layers and 3 materials | `crates/xtalforge-symmetry/tests/validation_layers.rs` |
 | Molecular point groups | `tests/reference/materials/molecules.json` | pymatgen 2026.10.24 | Schoenflies symbol exact on 15 molecules including C60 Ih | `crates/xtalforge-symmetry/tests/validation_molecules.rs` |
+| Space-group catalogue | `tests/reference/symmetry/hall_operations.json`, `spacegroup_catalogue.json` | spglib 2.8.0, cctbx 2025.11 | symbols/operations exact; Wyckoff multiplicity/order and absence signature exact | `crates/xtalforge-analysis/tests/validation_spacegroups.rs` |
 | Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
@@ -201,6 +202,13 @@ parameter schemas were previously "schema-like": `Choice` used the invalid
 type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
 Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
 counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.8 matches all 530 Hall settings against spglib for the symbol and
+every operation, and against cctbx for the Wyckoff multiplicity/site-symmetry
+order and the systematic-absence signature on the `h,k,l in -2..=2` probe grid.
+The cctbx coordinate templates differ by origin/setting for many positions and
+one Hall setting uses a placeholder letter; those are recorded as representation
+differences, not group-theoretic differences.
 
 Task 24.3.7 matches the 80 pyxtal layer groups' symbols, operations and
 Wyckoff labels, detects all 80 from two-element general-position layers, and
