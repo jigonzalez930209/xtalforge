@@ -1,0 +1,40 @@
+# Pinned reference environment for the strict validation programme
+# (Task 24.0.1). Exact versions match the 2026-12-10 reference machine where
+# the tool was installed; tools that need a build or a GPL binary live in
+# scripts/reference/Containerfile.
+#
+# Usage:
+#   conda env create -f scripts/reference/environment.yml
+#   conda activate xtalforge-reference
+#   pip install -r scripts/reference/requirements.lock
+#   scripts/reference/check-env.sh --strict
+name: xtalforge-reference
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.0
+  - gemmi=0.7.5
+  - spglib=2.8.0
+  - ase=3.29.0
+  - pymatgen=2026.10.24
+  - phonopy=4.14.0
+  - seekpath=2.2.2
+  - cctbx-base=2026.11
+  - dscribe=2.1.3
+  - rdkit=2026.9.3
+  - openbabel=3.1.1
+  - pyxtal=1.1.5
+  - icet=4.0
+  - mofchecker=0.9.6
+  - onnxruntime=1.32.0
+  - pyarrow=26.0.1
+  - jsonschema=4.26.0
+  - trimesh=5.2.4
+  - raspa2=2.0.50
+  - lammps=2025.07.22
+  - dftbplus=26.1
+  - xtb=6.8.0
+  - pip
+  - pip:
+      - pormake==0.2.3
+      - pymatgen-analysis-defects==2026.10.24

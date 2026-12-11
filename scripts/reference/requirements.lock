@@ -1,0 +1,32 @@
+# Locked Python packages for the reference environment (Task 24.0.1).
+# Generated from the 2026-12-10 validation machine and checked by
+# scripts/reference/check-env.sh. Packages that conda-forge builds (gemmi,
+# spglib, ase, pymatgen, phonopy, cctbx-base, rdkit, pyxtal, icet,
+# mofchecker, RASPA2, LAMMPS, DFTB+, xTB) are pinned in environment.yml.
+ase==3.29.0
+dscribe==2.1.3
+gemmi==0.7.5
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+matplotlib==3.11.2
+monty==2026.10.21
+networkx==3.7
+numpy==2.5.5
+onnxruntime==1.32.0
+openbabel-wheel==3.1.1.23
+pandas==3.1.1
+phonopy==4.14.0
+pyarrow==26.0.1
+pymatgen==2026.10.24
+pymatgen-analysis-defects==2026.10.24
+pymatgen-core==2026.10.31
+pyxtal==1.1.5
+rdkit==2026.9.3
+ruamel-yaml==0.19.1
+scipy==1.18.1
+seekpath==2.2.2
+spglib==2.8.0
+sympy==1.14.0
+tabulate==0.10.0
+trimesh==5.2.4
+uncertainties==3.2.3

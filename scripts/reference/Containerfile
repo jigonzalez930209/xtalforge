@@ -1,0 +1,57 @@
+# Reference container (Task 24.0.1).
+#
+# The Python environment comes from environment.yml plus requirements.lock.
+# The programs that are GPL, need a compiler or are not on conda-forge are
+# built or fetched here:
+#   - MOFid (GPL, pip install from its repository; only its output is
+#     committed, never the program)
+#   - CrystalNets.jl (Julia)
+#   - PoreBlazer 4.x and Zeo++ 0.3 (C/C++)
+#   - the Khronos glTF validator (npm)
+#
+# Build and run:
+#   docker build -f scripts/reference/Containerfile -t xtalforge-reference .
+#   docker run --rm -v "$PWD:/work" -w /work xtalforge-reference \
+#     scripts/reference/check-env.sh --strict
+FROM condaforge/miniforge3:25.9.1-0
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential cmake git curl unzip libblas-dev liblapack-dev \
+        libopenmpi-dev openmpi-bin \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY scripts/reference/environment.yml /tmp/environment.yml
+COPY scripts/reference/requirements.lock /tmp/requirements.lock
+RUN mamba env create -f /tmp/environment.yml \
+    && mamba clean -afy
+ENV PATH=/opt/conda/envs/xtalforge-reference/bin:$PATH
+RUN pip install --no-cache-dir -r /tmp/requirements.lock \
+    && pip install --no-cache-dir "mofid @ git+https://github.com/mtc-net/mofid.git@v1.1.0"
+
+# Zeo++ 0.3: the reference release tarball.
+RUN mkdir -p /opt/zeo \
+    && curl -fsSL http://www.zeoplusplus.org/zeo++-0.3.tar.gz -o /tmp/zeo.tar.gz \
+    && tar -xzf /tmp/zeo.tar.gz -C /opt/zeo --strip-components=1 \
+    && make -C /opt/zeo -j"$(nproc)" \
+    && ln -s /opt/zeo/network /usr/local/bin/network
+
+# PoreBlazer 4.x.
+RUN mkdir -p /opt/poreblazer \
+    && curl -fsSL https://raw.githubusercontent.com/so1i/PoreBlazer/master/src_v4.0/source.tar.gz \
+        -o /tmp/poreblazer.tar.gz \
+    && tar -xzf /tmp/poreblazer.tar.gz -C /opt/poreblazer \
+    && make -C /opt/poreblazer -j"$(nproc)"
+
+# CrystalNets.jl through Juliaup, then the registry package.
+RUN curl -fsSL https://install.julialang.org -o /tmp/juliaup.sh \
+    && sh /tmp/juliaup.sh --yes \
+    && /root/.juliaup/bin/julia -e 'using Pkg; Pkg.add("CrystalNets")'
+
+# Khronos glTF validator.
+RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && npm install -g gltf-validator
+
+WORKDIR /work
