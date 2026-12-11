@@ -14,13 +14,12 @@
 //! backend is moyo; its non-magnetic datasets are audited against spglib in
 //! `crates/xtalforge-symmetry/tests/moyo_audit.rs`.
 
-use moyo::MoyoMagneticDataset;
-use moyo::base::{AngleTolerance, Collinear, MagneticCell, RotationMagneticMomentAction};
 use serde::Serialize;
 use serde_json::Value;
 use xtalforge_core::{Error, MagneticMoment, P1Cell, Structure};
 
-use crate::convert::to_moyo;
+mod search;
+use search::{MomentSet, read_moments, run_search};
 
 /// One magnetic operation.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -38,6 +37,8 @@ pub struct MagneticOperation {
 pub struct MagneticDataset {
     /// UNI number of the magnetic space group (1 to 1651).
     pub uni_number: u32,
+    /// BNS number of the magnetic space group, for example `58.398`.
+    pub bns_number: String,
     /// Magnetic operations in the input cell.
     pub operations: Vec<MagneticOperation>,
     /// Representative atom index for each input atom.
@@ -91,8 +92,9 @@ pub struct MagneticSymmetrization {
 /// Magnetic moments come from the typed site moment when present, otherwise
 /// from the site property `magmom` (a number); a site without either is
 /// treated as non-magnetic (`0`). A non-numeric property is also treated as
-/// non-magnetic, matching the historical behaviour. The action on the moments
-/// is axial.
+/// non-magnetic, matching the historical behaviour. Typed non-collinear
+/// moments are converted from crystal-axis to Cartesian components and use the
+/// full axial rotation.
 ///
 /// # Errors
 ///
@@ -103,10 +105,10 @@ pub fn detect_magnetic_symmetry(
     symprec: f64,
 ) -> Result<MagneticDataset, Error> {
     let p1 = structure.p1()?;
-    let moments = lenient_moments(structure, &p1);
+    let moments = read_moments(structure, &p1, false)?;
     let options = MagneticSymmetryOptions {
         symprec,
-        mag_symprec: None,
+        mag_symprec: Some(0.1),
         rotate_basis: false,
     };
     run_search(&p1, &moments, &options)
@@ -115,20 +117,19 @@ pub fn detect_magnetic_symmetry(
 /// Detects the collinear magnetic space group of a structure with explicit
 /// options (Task 19.1.2).
 ///
-/// Unlike [`detect_magnetic_symmetry`], a non-collinear typed moment or a
-/// non-numeric `magmom` is rejected: use this entry point when the input must
-/// be explicitly collinear.
+/// Unlike [`detect_magnetic_symmetry`], a non-numeric `magmom` property is
+/// rejected; typed collinear and non-collinear moments are both accepted.
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] for a non-collinear `magmom` and
+/// Returns [`Error::InvalidInput`] for a non-numeric `magmom` and
 /// [`Error::Symmetry`] when the search fails or an option is invalid.
 pub fn detect_magnetic_symmetry_with_options(
     structure: &Structure,
     options: &MagneticSymmetryOptions,
 ) -> Result<MagneticDataset, Error> {
     let p1 = structure.p1()?;
-    let moments = collinear_moments(structure, &p1)?;
+    let moments = read_moments(structure, &p1, true)?;
     run_search(&p1, &moments, options)
 }
 
@@ -165,7 +166,7 @@ pub fn symmetrize_moments(
             "magnetic moments must be finite".to_owned(),
         ));
     }
-    let dataset = run_search(&p1, moments, options)?;
+    let dataset = run_search(&p1, &MomentSet::Collinear(moments.to_vec()), options)?;
     let atoms = p1.atoms.len();
     let mut sums = vec![0.0_f64; atoms];
     let mut counts = vec![0_usize; atoms];
@@ -292,73 +293,6 @@ fn validate_options(options: &MagneticSymmetryOptions) -> Result<(), Error> {
         )));
     }
     Ok(())
-}
-
-fn run_search(
-    p1: &P1Cell,
-    moments: &[f64],
-    options: &MagneticSymmetryOptions,
-) -> Result<MagneticDataset, Error> {
-    validate_options(options)?;
-    if moments.len() != p1.atoms.len() {
-        return Err(Error::InvalidInput(format!(
-            "expected {} magnetic moments, got {}",
-            p1.atoms.len(),
-            moments.len()
-        )));
-    }
-    let moyo_cell = to_moyo(p1)?;
-    let magnetic_moments = moments.iter().copied().map(Collinear).collect();
-    let magnetic_cell = MagneticCell::from_cell(moyo_cell.cell, magnetic_moments);
-    let dataset = MoyoMagneticDataset::new(
-        &magnetic_cell,
-        options.symprec,
-        AngleTolerance::Default,
-        options.mag_symprec,
-        RotationMagneticMomentAction::Axial,
-        options.rotate_basis,
-    )
-    .map_err(|error| {
-        Error::Symmetry(format!(
-            "magnetic search failed at symprec={} A: {error}",
-            options.symprec
-        ))
-    })?;
-    let operations = dataset
-        .magnetic_operations
-        .iter()
-        .map(|operation| MagneticOperation {
-            rotation: operation.operation.rotation_as_array(),
-            translation: operation.operation.translation_as_array(),
-            time_reversal: operation.time_reversal,
-        })
-        .collect();
-    Ok(MagneticDataset {
-        uni_number: dataset.uni_number as u32,
-        operations,
-        orbits: dataset.orbits,
-    })
-}
-
-fn lenient_moments(structure: &Structure, p1: &P1Cell) -> Vec<f64> {
-    p1.atoms
-        .iter()
-        .map(|atom| {
-            let site = structure.sites().get(atom.site_idx);
-            if let Some(MagneticMoment::Collinear { magnitude, .. }) =
-                site.and_then(|site| site.magnetic_moment())
-            {
-                return if magnitude.is_finite() {
-                    magnitude
-                } else {
-                    0.0
-                };
-            }
-            site.and_then(|site| site.props().get("magmom"))
-                .and_then(Value::as_f64)
-                .unwrap_or(0.0)
-        })
-        .collect()
 }
 
 fn collinear_moments(structure: &Structure, p1: &P1Cell) -> Result<Vec<f64>, Error> {
