@@ -1,0 +1,47 @@
+{
+  "generator": "scripts/reference/symmetry/lowering.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "numpy": "2.5.5",
+    "spglib": "2.8.0"
+  },
+  "command": "python scripts/reference/symmetry/lowering.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/simple/CsCl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "number_exact": 0.5,
+    "symprec_A": 0.001
+  },
+  "cases": [
+    {
+      "name": "tetragonal",
+      "file": "tests/reference/symmetry/lowering/tetragonal.cif",
+      "number": 123,
+      "hall_number": 400
+    },
+    {
+      "name": "orthorhombic",
+      "file": "tests/reference/symmetry/lowering/orthorhombic.cif",
+      "number": 47,
+      "hall_number": 227
+    },
+    {
+      "name": "monoclinic",
+      "file": "tests/reference/symmetry/lowering/monoclinic.cif",
+      "number": 10,
+      "hall_number": 57
+    },
+    {
+      "name": "triclinic",
+      "file": "tests/reference/symmetry/lowering/triclinic.cif",
+      "number": 2,
+      "hall_number": 2
+    }
+  ]
+}

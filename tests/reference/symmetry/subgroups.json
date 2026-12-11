@@ -1,0 +1,575 @@
+{
+  "generator": "scripts/reference/symmetry/subgroups.py",
+  "tool_versions": {
+    "cctbx-base": "2025.11"
+  },
+  "command": "python scripts/reference/symmetry/subgroups.py",
+  "inputs": [
+    {
+      "path": "tests/reference/symmetry/hall_operations.json",
+      "sha256": "01ad0e4276e668609da68ec3fed32c8182003166d4efbc70b7e0348aa60242fa"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "operation_set_exact": 0.5,
+    "subgroup_count_exact": 0.5
+  },
+  "cases": [
+    {
+      "parent_number": 2,
+      "parent_hall_number": 2,
+      "hall_symbol": "-P 1",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 1,
+          "operations": [
+            "x,y,z"
+          ]
+        }
+      ]
+    },
+    {
+      "parent_number": 14,
+      "parent_hall_number": 81,
+      "hall_symbol": "-P 2ybc",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 2,
+          "operations": [
+            "-x,-y,-z",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 2,
+          "operations": [
+            "-x,y+1/2,-z+1/2",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 2,
+          "operations": [
+            "x,-y+1/2,z+1/2",
+            "x,y,z"
+          ]
+        }
+      ]
+    },
+    {
+      "parent_number": 62,
+      "parent_hall_number": 292,
+      "hall_symbol": "-P 2ac 2n",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "-x+1/2,-y,z+1/2",
+            "-x+1/2,y+1/2,z+1/2",
+            "x,-y+1/2,z",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "-x+1/2,-y,z+1/2",
+            "-x,-y,-z",
+            "x+1/2,y,-z+1/2",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "-x+1/2,-y,z+1/2",
+            "-x,y+1/2,-z",
+            "x+1/2,-y+1/2,-z+1/2",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "-x+1/2,y+1/2,z+1/2",
+            "-x,-y,-z",
+            "x+1/2,-y+1/2,-z+1/2",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "-x+1/2,y+1/2,z+1/2",
+            "-x,y+1/2,-z",
+            "x+1/2,y,-z+1/2",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "-x,-y,-z",
+            "-x,y+1/2,-z",
+            "x,-y+1/2,z",
+            "x,y,z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 4,
+          "operations": [
+            "x+1/2,-y+1/2,-z+1/2",
+            "x+1/2,y,-z+1/2",
+            "x,-y+1/2,z",
+            "x,y,z"
+          ]
+        }
+      ]
+    },
+    {
+      "parent_number": 141,
+      "parent_hall_number": 427,
+      "hall_symbol": "-I 4bd 2",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "-x+z,-x,-x+y+1/2",
+            "-x+z,-y+z+1/2,z",
+            "-y,-x,-z+1/2",
+            "-y,-y+z+1/2,x-y",
+            "x,x-z,x-y",
+            "x,y,z",
+            "y-z+1/2,x-z,-z+1/2",
+            "y-z+1/2,y,-x+y+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "-x+z,-x,-x+y+1/2",
+            "-x,-x+z,-x+y",
+            "-y+z+1/2,-y,x-y+1/2",
+            "-y,-y+z+1/2,x-y",
+            "x,y,z",
+            "x-z,y-z+1/2,-z",
+            "y,x,z+1/2",
+            "y-z+1/2,x-z,-z+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "-x+z,-x,-x+y+1/2",
+            "-x,-y,-z",
+            "-y+z+1/2,-x+z,z+1/2",
+            "-y,-y+z+1/2,x-y",
+            "x,y,z",
+            "x-z,x,x-y+1/2",
+            "y,y-z+1/2,-x+y",
+            "y-z+1/2,x-z,-z+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "-x+z,-y+z+1/2,z",
+            "-x,-x+z,-x+y",
+            "-y+z+1/2,-y,x-y+1/2",
+            "-y,-x,-z+1/2",
+            "x,y,z",
+            "x-z,x,x-y+1/2",
+            "y,y-z+1/2,-x+y",
+            "y-z+1/2,x-z,-z+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "-x+z,-y+z+1/2,z",
+            "-x,-y,-z",
+            "-y+z+1/2,-x+z,z+1/2",
+            "-y,-x,-z+1/2",
+            "x,y,z",
+            "x-z,y-z+1/2,-z",
+            "y,x,z+1/2",
+            "y-z+1/2,x-z,-z+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "-x,-x+z,-x+y",
+            "-x,-y,-z",
+            "-y+z+1/2,-x+z,z+1/2",
+            "-y+z+1/2,-y,x-y+1/2",
+            "x,x-z,x-y",
+            "x,y,z",
+            "y-z+1/2,x-z,-z+1/2",
+            "y-z+1/2,y,-x+y+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 8,
+          "operations": [
+            "x,x-z,x-y",
+            "x,y,z",
+            "x-z,x,x-y+1/2",
+            "x-z,y-z+1/2,-z",
+            "y,x,z+1/2",
+            "y,y-z+1/2,-x+y",
+            "y-z+1/2,x-z,-z+1/2",
+            "y-z+1/2,y,-x+y+1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "parent_number": 167,
+      "parent_hall_number": 460,
+      "hall_symbol": "-R 3 2\"c",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 6,
+          "operations": [
+            "-x+1/2,-z+1/2,-y+1/2",
+            "-y+1/2,-x+1/2,-z+1/2",
+            "-z+1/2,-y+1/2,-x+1/2",
+            "x,y,z",
+            "y,z,x",
+            "z,x,y"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 6,
+          "operations": [
+            "-x,-y,-z",
+            "-y,-z,-x",
+            "-z,-x,-y",
+            "x,y,z",
+            "y,z,x",
+            "z,x,y"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 6,
+          "operations": [
+            "x+1/2,z+1/2,y+1/2",
+            "x,y,z",
+            "y+1/2,x+1/2,z+1/2",
+            "y,z,x",
+            "z+1/2,y+1/2,x+1/2",
+            "z,x,y"
+          ]
+        },
+        {
+          "index": 3,
+          "order": 4,
+          "operations": [
+            "-x+1/2,-z+1/2,-y+1/2",
+            "-x,-y,-z",
+            "x+1/2,z+1/2,y+1/2",
+            "x,y,z"
+          ]
+        }
+      ]
+    },
+    {
+      "parent_number": 225,
+      "parent_hall_number": 523,
+      "hall_symbol": "-F 4 2 3",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 24,
+          "operations": [
+            "-x,-y,-z",
+            "-x,-z,x+y+z",
+            "-x,x+y+z,-y",
+            "-x-y-z,x,z",
+            "-x-y-z,y,x",
+            "-x-y-z,z,y",
+            "-y,-x,x+y+z",
+            "-y,-z,-x",
+            "-y,x+y+z,-z",
+            "-z,-x,-y",
+            "-z,-y,x+y+z",
+            "-z,x+y+z,-x",
+            "x+y+z,-x,-z",
+            "x+y+z,-y,-x",
+            "x+y+z,-z,-y",
+            "x,-x-y-z,y",
+            "x,y,z",
+            "x,z,-x-y-z",
+            "y,-x-y-z,z",
+            "y,x,-x-y-z",
+            "y,z,x",
+            "z,-x-y-z,x",
+            "z,x,y",
+            "z,y,-x-y-z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 24,
+          "operations": [
+            "-x,-y,x+y+z",
+            "-x,-z,-y",
+            "-x,x+y+z,-z",
+            "-x-y-z,x,z",
+            "-x-y-z,y,x",
+            "-x-y-z,z,y",
+            "-y,-x,-z",
+            "-y,-z,x+y+z",
+            "-y,x+y+z,-x",
+            "-z,-x,x+y+z",
+            "-z,-y,-x",
+            "-z,x+y+z,-y",
+            "x+y+z,-x,-y",
+            "x+y+z,-y,-z",
+            "x+y+z,-z,-x",
+            "x,-x-y-z,y",
+            "x,y,z",
+            "x,z,-x-y-z",
+            "y,-x-y-z,z",
+            "y,x,-x-y-z",
+            "y,z,x",
+            "z,-x-y-z,x",
+            "z,x,y",
+            "z,y,-x-y-z"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 24,
+          "operations": [
+            "-x-y-z,x,y",
+            "-x-y-z,x,z",
+            "-x-y-z,y,x",
+            "-x-y-z,y,z",
+            "-x-y-z,z,x",
+            "-x-y-z,z,y",
+            "x,-x-y-z,y",
+            "x,-x-y-z,z",
+            "x,y,-x-y-z",
+            "x,y,z",
+            "x,z,-x-y-z",
+            "x,z,y",
+            "y,-x-y-z,x",
+            "y,-x-y-z,z",
+            "y,x,-x-y-z",
+            "y,x,z",
+            "y,z,-x-y-z",
+            "y,z,x",
+            "z,-x-y-z,x",
+            "z,-x-y-z,y",
+            "z,x,-x-y-z",
+            "z,x,y",
+            "z,y,-x-y-z",
+            "z,y,x"
+          ]
+        },
+        {
+          "index": 3,
+          "order": 16,
+          "operations": [
+            "-x,-y,-z",
+            "-x,-y,x+y+z",
+            "-x-y-z,z,x",
+            "-x-y-z,z,y",
+            "-y,-x,-z",
+            "-y,-x,x+y+z",
+            "-z,x+y+z,-x",
+            "-z,x+y+z,-y",
+            "x+y+z,-z,-x",
+            "x+y+z,-z,-y",
+            "x,y,-x-y-z",
+            "x,y,z",
+            "y,x,-x-y-z",
+            "y,x,z",
+            "z,-x-y-z,x",
+            "z,-x-y-z,y"
+          ]
+        },
+        {
+          "index": 4,
+          "order": 12,
+          "operations": [
+            "-x,-y,-z",
+            "-x,-y,x+y+z",
+            "-x,-z,-y",
+            "-x,-z,x+y+z",
+            "-x,x+y+z,-y",
+            "-x,x+y+z,-z",
+            "x,-x-y-z,y",
+            "x,-x-y-z,z",
+            "x,y,-x-y-z",
+            "x,y,z",
+            "x,z,-x-y-z",
+            "x,z,y"
+          ]
+        }
+      ]
+    },
+    {
+      "parent_number": 227,
+      "parent_hall_number": 526,
+      "hall_symbol": "-F 4vw 2vw 3",
+      "maximal_translationengleiche": [
+        {
+          "index": 2,
+          "order": 24,
+          "operations": [
+            "-x,-y,-z",
+            "-x,-z,x+y+z+1/2",
+            "-x,x+y+z+1/2,-y",
+            "-x-y-z+1/2,x,z",
+            "-x-y-z+1/2,y,x",
+            "-x-y-z+1/2,z,y",
+            "-y,-x,x+y+z+1/2",
+            "-y,-z,-x",
+            "-y,x+y+z+1/2,-z",
+            "-z,-x,-y",
+            "-z,-y,x+y+z+1/2",
+            "-z,x+y+z+1/2,-x",
+            "x+y+z+1/2,-x,-z",
+            "x+y+z+1/2,-y,-x",
+            "x+y+z+1/2,-z,-y",
+            "x,-x-y-z+1/2,y",
+            "x,y,z",
+            "x,z,-x-y-z+1/2",
+            "y,-x-y-z+1/2,z",
+            "y,x,-x-y-z+1/2",
+            "y,z,x",
+            "z,-x-y-z+1/2,x",
+            "z,x,y",
+            "z,y,-x-y-z+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 24,
+          "operations": [
+            "-x,-y,x+y+z+1/2",
+            "-x,-z,-y",
+            "-x,x+y+z+1/2,-z",
+            "-x-y-z+1/2,x,z",
+            "-x-y-z+1/2,y,x",
+            "-x-y-z+1/2,z,y",
+            "-y,-x,-z",
+            "-y,-z,x+y+z+1/2",
+            "-y,x+y+z+1/2,-x",
+            "-z,-x,x+y+z+1/2",
+            "-z,-y,-x",
+            "-z,x+y+z+1/2,-y",
+            "x+y+z+1/2,-x,-y",
+            "x+y+z+1/2,-y,-z",
+            "x+y+z+1/2,-z,-x",
+            "x,-x-y-z+1/2,y",
+            "x,y,z",
+            "x,z,-x-y-z+1/2",
+            "y,-x-y-z+1/2,z",
+            "y,x,-x-y-z+1/2",
+            "y,z,x",
+            "z,-x-y-z+1/2,x",
+            "z,x,y",
+            "z,y,-x-y-z+1/2"
+          ]
+        },
+        {
+          "index": 2,
+          "order": 24,
+          "operations": [
+            "-x-y-z+1/2,x,y",
+            "-x-y-z+1/2,x,z",
+            "-x-y-z+1/2,y,x",
+            "-x-y-z+1/2,y,z",
+            "-x-y-z+1/2,z,x",
+            "-x-y-z+1/2,z,y",
+            "x,-x-y-z+1/2,y",
+            "x,-x-y-z+1/2,z",
+            "x,y,-x-y-z+1/2",
+            "x,y,z",
+            "x,z,-x-y-z+1/2",
+            "x,z,y",
+            "y,-x-y-z+1/2,x",
+            "y,-x-y-z+1/2,z",
+            "y,x,-x-y-z+1/2",
+            "y,x,z",
+            "y,z,-x-y-z+1/2",
+            "y,z,x",
+            "z,-x-y-z+1/2,x",
+            "z,-x-y-z+1/2,y",
+            "z,x,-x-y-z+1/2",
+            "z,x,y",
+            "z,y,-x-y-z+1/2",
+            "z,y,x"
+          ]
+        },
+        {
+          "index": 3,
+          "order": 16,
+          "operations": [
+            "-x,-y,-z",
+            "-x,-y,x+y+z+1/2",
+            "-x-y-z+1/2,z,x",
+            "-x-y-z+1/2,z,y",
+            "-y,-x,-z",
+            "-y,-x,x+y+z+1/2",
+            "-z,x+y+z+1/2,-x",
+            "-z,x+y+z+1/2,-y",
+            "x+y+z+1/2,-z,-x",
+            "x+y+z+1/2,-z,-y",
+            "x,y,-x-y-z+1/2",
+            "x,y,z",
+            "y,x,-x-y-z+1/2",
+            "y,x,z",
+            "z,-x-y-z+1/2,x",
+            "z,-x-y-z+1/2,y"
+          ]
+        },
+        {
+          "index": 4,
+          "order": 12,
+          "operations": [
+            "-x,-y,-z",
+            "-x,-y,x+y+z+1/2",
+            "-x,-z,-y",
+            "-x,-z,x+y+z+1/2",
+            "-x,x+y+z+1/2,-y",
+            "-x,x+y+z+1/2,-z",
+            "x,-x-y-z+1/2,y",
+            "x,-x-y-z+1/2,z",
+            "x,y,-x-y-z+1/2",
+            "x,y,z",
+            "x,z,-x-y-z+1/2",
+            "x,z,y"
+          ]
+        }
+      ]
+    }
+  ]
+}
