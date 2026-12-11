@@ -72,7 +72,7 @@ pub(crate) fn mof_deconstruct(text: &str, format_hint: Option<&str>) -> PyResult
     json_value(&xtalforge::mof::deconstruct(&load(text, format_hint)?).map_err(crate::map_error)?)
 }
 
-/// MOFid and MOFkey identity.
+/// MOFid and MOFkey identity (deterministic subset, not the reference MOFid tool).
 #[pyfunction]
 #[pyo3(signature = (text, format_hint = None))]
 pub(crate) fn mof_mofid(text: &str, format_hint: Option<&str>) -> PyResult<Py<PyAny>> {
@@ -102,7 +102,7 @@ pub(crate) fn mof_descriptors(text: &str, format_hint: Option<&str>) -> PyResult
     )
 }
 
-/// Native pore descriptors.
+/// Grid screening pore descriptors: PLD is a voxel threshold, not Zeo++'s value.
 #[pyfunction]
 #[pyo3(signature = (text, spacing = 0.8, probe = 1.2, format_hint = None))]
 pub(crate) fn mof_pores(
@@ -163,7 +163,7 @@ pub(crate) fn mof_widom(
     )
 }
 
-/// Single-component GCMC isotherm.
+/// Henry/Langmuir GCMC screening estimate (not calibrated against RASPA).
 #[pyfunction]
 #[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressures = vec![1.0, 5.0], steps = 1000, seed = 0, format_hint = None))]
 #[allow(clippy::too_many_arguments)]
@@ -210,7 +210,7 @@ pub(crate) fn mof_energy_grid(
     }))
 }
 
-/// RASPA input set.
+/// RASPA input skeleton; runnability is not yet validated.
 #[pyfunction]
 #[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressure = 1.0, format_hint = None))]
 pub(crate) fn mof_raspa(
