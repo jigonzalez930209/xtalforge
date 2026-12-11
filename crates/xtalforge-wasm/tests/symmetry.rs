@@ -12,10 +12,11 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    asymmetrize_info, brillouin_zone, change_setting_info, detect_symmetry, diagnose_info,
-    kpath_info, layer_group_info, lower_to_subgroup_info, magnetic_group_info, pointgroup_info,
-    primitive_info, reduce_info, set_space_group_info, standardize_info, standardize_text,
-    subgroups_info, to_p1_info, tolerance_ladder_info, wyckoff_info,
+    asymmetrize_info, asymmetrize_text, brillouin_zone, change_setting_info, change_setting_text,
+    detect_symmetry, diagnose_info, kpath_info, layer_group_info, lower_to_subgroup_info,
+    magnetic_group_info, pointgroup_info, primitive_info, reduce_info, set_space_group_info,
+    set_space_group_text, standardize_info, standardize_text, subgroups_info, to_p1_info,
+    tolerance_ladder_info, wyckoff_info,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -50,8 +51,18 @@ fn symmetry_workflow_exports() {
 
     let asymmetric = asymmetrize_info(NACL_CIF, 0.001).expect("asymmetrize");
     assert_eq!(property(&asymmetric, "n_sites").as_f64(), Some(2.0));
+    assert!(
+        asymmetrize_text(NACL_CIF, 0.001)
+            .expect("asymmetrize text")
+            .starts_with("data_")
+    );
 
     let report = set_space_group_info(NACL_CIF, "225", "impose").expect("set");
+    assert!(
+        set_space_group_text(NACL_CIF, "225", "impose")
+            .expect("set text")
+            .starts_with("data_")
+    );
     let set_report = property(&report, "set_report");
     assert!(property(&set_report, "max_displacement").as_f64().is_some());
     assert!(set_space_group_info(NACL_CIF, "225", "bad-mode").is_err());
@@ -121,6 +132,11 @@ fn magnetic_group_export() {
 #[wasm_bindgen_test]
 fn change_setting_export() {
     let value = change_setting_info(SI_CIF, 526).expect("setting");
+    assert!(
+        change_setting_text(SI_CIF, 526)
+            .expect("setting text")
+            .starts_with("data_")
+    );
     assert_eq!(
         property(&value, "hall").as_string().as_deref(),
         Some("-F 4vw 2vw 3")
