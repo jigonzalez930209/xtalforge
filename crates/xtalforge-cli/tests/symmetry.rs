@@ -171,8 +171,22 @@ fn symmetry_subgroups_and_lowering() {
     let value: serde_json::Value =
         serde_json::from_slice(&output.stdout).expect("stdout must be JSON");
     let groups = value.as_array().expect("array");
-    assert!(!groups.is_empty());
-    assert!(groups.iter().any(|group| group["subgroup_number"] == 216));
+    let maximal = groups
+        .iter()
+        .filter(|group| group["depth"] == 1 && group["index"].as_u64().unwrap_or(0) > 1)
+        .collect::<Vec<_>>();
+    let mut indices = maximal
+        .iter()
+        .map(|group| group["index"].as_u64().unwrap())
+        .collect::<Vec<_>>();
+    indices.sort_unstable();
+    assert_eq!(indices, vec![2, 2, 2, 3, 4]);
+    let mut numbers = maximal
+        .iter()
+        .map(|group| group["subgroup_number"].as_u64().unwrap())
+        .collect::<Vec<_>>();
+    numbers.sort_unstable();
+    assert_eq!(numbers, vec![141, 166, 203, 210, 216]);
 
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
     let output = run(&[
@@ -186,6 +200,36 @@ fn symmetry_subgroups_and_lowering() {
     let value: serde_json::Value =
         serde_json::from_slice(&output.stdout).expect("stdout must be JSON");
     assert_eq!(value["structure"]["hall"], "F -4 2 3");
+
+    let tetragonal = std::fs::read_to_string(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../tests/reference/symmetry/lowering/tetragonal.cif"),
+    )
+    .expect("tetragonal fixture");
+    let detected = run_with_stdin(
+        &["--json", "symmetry", "detect", "-", "--symprec", "0.001"],
+        &tetragonal,
+    );
+    assert!(detected.status.success());
+    let detected: serde_json::Value =
+        serde_json::from_slice(&detected.stdout).expect("stdout must be JSON");
+    assert_eq!(detected["number"], 123);
+    let lowered = run_with_stdin(
+        &[
+            "--json",
+            "symmetry",
+            "lower",
+            "-",
+            "123",
+            "--tolerance",
+            "0.001",
+        ],
+        &tetragonal,
+    );
+    assert!(lowered.status.success());
+    let lowered: serde_json::Value =
+        serde_json::from_slice(&lowered.stdout).expect("stdout must be JSON");
+    assert_eq!(lowered["structure"]["hall"], "-P 4 2");
 }
 
 #[test]
@@ -242,11 +286,17 @@ fn symmetry_analysis_commands() {
 
     let output = run(&["--json", "symmetry", "scan", &path]);
     assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let ranges = value.as_array().expect("array");
+    assert_eq!(ranges.len(), 1);
+    assert_eq!(ranges[0]["number"], 227);
+    assert_eq!(ranges[0]["hall_number"], 525);
 
     let output = run(&["--json", "symmetry", "diagnose", &path, "227"]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
     assert!(value["max_displacement"].as_f64().expect("max") < 1e-6);
+    assert_eq!(value["atoms"].as_array().expect("atoms").len(), 8);
 }
 
 #[test]
