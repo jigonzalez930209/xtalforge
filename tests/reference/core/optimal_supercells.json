@@ -1,0 +1,460 @@
+{
+  "generator": "scripts/reference/core/optimal_supercells.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "numpy": "2.5.5"
+  },
+  "command": "python scripts/reference/core/optimal_supercells.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/simple/NaCl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/corpus/simple/TiO2.cif",
+      "sha256": "cc2a7010508f50f6cf6f29e82ecdb4ec392f229643a034f88fd69633ced0aae4"
+    },
+    {
+      "path": "tests/corpus/simple/graphite.cif",
+      "sha256": "35d1661c3131acc9b1c33dad65358d094b93105d6aae711465ac4352ae809748"
+    },
+    {
+      "path": "tests/corpus/simple/quartz.cif",
+      "sha256": "1f25a1829bb47405a6b991ab83c771d3867e77e3d076e93dd326467e4ebd2cc0"
+    },
+    {
+      "path": "tests/materials/gypsum.cif",
+      "sha256": "214910ce5873be22c65aeab22e68f3cf39fdd48aaea7805a2facac741d72ec2c"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "determinant_exact": 0.0,
+    "score_absolute": 1e-09
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "cells": 2,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "score": 0.21211048967078916
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "cells": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "score": 0.20280881585401403
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "cells": 8,
+      "matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "score": 0.0
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "cells": 12,
+      "matrix": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "score": 0.07729372339188588
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "cells": 2,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "score": 0.21211048967078916
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "cells": 4,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "score": 0.15783076727343315
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "cells": 9,
+      "matrix": [
+        [
+          2,
+          -1,
+          0
+        ],
+        [
+          0,
+          2,
+          -1
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "score": 0.12988538138958877
+    },
+    {
+      "file": "tests/corpus/simple/TiO2.cif",
+      "cells": 2,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "score": 0.15466501679110845
+    },
+    {
+      "file": "tests/corpus/simple/TiO2.cif",
+      "cells": 6,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "score": 0.041532888313210024
+    },
+    {
+      "file": "tests/corpus/simple/TiO2.cif",
+      "cells": 12,
+      "matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "score": 0.02798629454743479
+    },
+    {
+      "file": "tests/corpus/simple/quartz.cif",
+      "cells": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "score": 0.08240214328534347
+    },
+    {
+      "file": "tests/corpus/simple/quartz.cif",
+      "cells": 8,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "score": 0.06246946902869453
+    },
+    {
+      "file": "tests/corpus/simple/quartz.cif",
+      "cells": 12,
+      "matrix": [
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          0,
+          -2,
+          1
+        ]
+      ],
+      "score": 0.022945361092762722
+    },
+    {
+      "file": "tests/corpus/simple/graphite.cif",
+      "cells": 4,
+      "matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "score": 0.29868831573481075
+    },
+    {
+      "file": "tests/corpus/simple/graphite.cif",
+      "cells": 9,
+      "matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "score": 0.09597729537586279
+    },
+    {
+      "file": "tests/corpus/simple/graphite.cif",
+      "cells": 16,
+      "matrix": [
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "score": 0.034369260717436435
+    },
+    {
+      "file": "tests/materials/gypsum.cif",
+      "cells": 2,
+      "matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "score": 0.5437539311744748
+    },
+    {
+      "file": "tests/materials/gypsum.cif",
+      "cells": 5,
+      "matrix": [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "score": 0.22446477373215962
+    },
+    {
+      "file": "tests/materials/gypsum.cif",
+      "cells": 12,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          3,
+          0,
+          3
+        ]
+      ],
+      "score": 0.049307134997616915
+    }
+  ]
+}
