@@ -23,20 +23,52 @@ OUTPUT = common.ROOT / "tests" / "materials" / "hall"
 SYMPREC = 1e-5
 
 
-def lattice_for(number: int):
+def lattice_for(number: int, hall: int):
     from pymatgen.core import Lattice
 
+    kind = __import__("spglib").get_spacegroup_type(hall)
+    choice = str(kind.choice).lower() if kind is not None else ""
     if number <= 2:
         return Lattice.from_parameters(5.1, 6.2, 7.3, 80.0, 85.0, 95.0)
     if number <= 15:
+        if "c" in choice:
+            return Lattice.from_parameters(5.1, 6.2, 7.3, 90.0, 90.0, 105.0)
+        if "a" in choice:
+            return Lattice.from_parameters(5.1, 6.2, 7.3, 105.0, 90.0, 90.0)
         return Lattice.from_parameters(5.1, 6.2, 7.3, 90.0, 105.0, 90.0)
     if number <= 74:
         return Lattice.from_parameters(5.1, 6.2, 7.3, 90.0, 90.0, 90.0)
     if number <= 142:
         return Lattice.from_parameters(5.1, 5.1, 7.3, 90.0, 90.0, 90.0)
     if number <= 194:
+        if choice == "r":
+            return Lattice.rhombohedral(7.3, 75.0)
         return Lattice.from_parameters(5.1, 5.1, 7.3, 90.0, 90.0, 120.0)
     return Lattice.from_parameters(5.1, 5.1, 5.1, 90.0, 90.0, 90.0)
+
+
+def invariant(structure, operations, tolerance=1e-4):
+    import numpy as np
+
+    fracs = np.asarray(structure.frac_coords)
+    species = [site.specie.symbol for site in structure]
+    matrix = np.asarray(structure.lattice.matrix)
+    for rotation, translation in zip(operations["rotations"], operations["translations"]):
+        mapped = (rotation @ fracs.T).T + translation
+        for index, point in enumerate(mapped):
+            distances = []
+            for candidate in fracs:
+                delta = point - candidate
+                delta -= np.round(delta)
+                cart = delta @ matrix
+                distances.append(np.linalg.norm(cart))
+            order = np.argsort(distances)
+            if not any(
+                species[other] == species[index] and distances[other] <= tolerance
+                for other in order[:4]
+            ):
+                return False
+    return True
 
 
 def unique_positions(positions):
@@ -61,7 +93,7 @@ def build(hall: int) -> dict | None:
     operations = spglib.get_symmetry_from_database(hall)
     if operations is None:
         return None
-    lattice = lattice_for(int(kind.number))
+    lattice = lattice_for(int(kind.number), hall)
     for attempt in range(8):
         shift = 0.013 * (attempt + 1)
         seeds = [
@@ -82,15 +114,20 @@ def build(hall: int) -> dict | None:
             (structure.lattice.matrix, structure.frac_coords, structure.atomic_numbers),
             symprec=SYMPREC,
         )
-        if dataset is not None and int(dataset.hall_number) == hall:
+        if (
+            dataset is not None
+            and int(dataset.number) == int(kind.number)
+            and invariant(structure, operations)
+        ):
             return {
-                "hall_number": hall,
+                "hall_number": int(dataset.hall_number),
+                "requested_hall": hall,
                 "number": int(kind.number),
                 "international": str(kind.international_short),
                 "hall_symbol": str(kind.hall_symbol),
                 "choice": str(kind.choice),
                 "pointgroup": str(kind.pointgroup_international),
-                "n_operations": len(operations["rotations"]),
+                "n_operations": len(dataset.rotations),
                 "n_atoms": len(structure),
                 "file": f"tests/materials/hall/hall_{hall:03}.cif",
                 "structure": structure,
