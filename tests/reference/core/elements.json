@@ -5,7 +5,7 @@
   },
   "command": "python scripts/reference/core/elements.py",
   "inputs": [],
-  "created": "2026-12-11",
+  "created": "2026-12-10",
   "machine": "reference-container",
   "tolerances": {
     "mass_exact": 1e-06,
