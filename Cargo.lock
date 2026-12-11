@@ -2903,6 +2903,7 @@ dependencies = [
  "xtalforge-core",
  "xtalforge-io",
  "xtalforge-symmetry",
+ "xtalforge-testkit",
 ]
 
 [[package]]
@@ -2948,6 +2949,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "thiserror",
+ "xtalforge-testkit",
 ]
 
 [[package]]
@@ -2977,6 +2979,7 @@ dependencies = [
  "xtalforge-build",
  "xtalforge-core",
  "xtalforge-io",
+ "xtalforge-testkit",
 ]
 
 [[package]]
@@ -3003,6 +3006,7 @@ dependencies = [
  "serde_json",
  "xtalforge-core",
  "xtalforge-symmetry",
+ "xtalforge-testkit",
  "zip",
 ]
 
@@ -3051,6 +3055,7 @@ dependencies = [
  "xtalforge-ff",
  "xtalforge-io",
  "xtalforge-symmetry",
+ "xtalforge-testkit",
 ]
 
 [[package]]
@@ -3081,11 +3086,18 @@ dependencies = [
  "serde",
  "serde_json",
  "xtalforge-core",
+ "xtalforge-io",
+ "xtalforge-testkit",
 ]
 
 [[package]]
 name = "xtalforge-testkit"
 version = "1.14.2"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+]
 
 [[package]]
 name = "xtalforge-view"

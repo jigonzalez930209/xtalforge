@@ -285,8 +285,12 @@ publishes, and runs no tests. Never create a tag before this gate passes.
 - Remote: https://github.com/jigonzalez930209/xtalforge (public). GitHub
   Actions are enabled (2026-11-08); only the tag-driven release workflow is
   kept. CI runs locally before each tag (section 5.4).
-- Current phase: Phase 22 — 2.0 redesign and freeze
-  (`docs/roadmap/phase-22-v2.md`, target `2.0.0`). Phase 21 shipped as
+- Current phase: Phase 23 — Road to 2.0 (`docs/roadmap/phase-23-road-to-2.md`)
+  together with Phase 24 — Strict validation
+  (`docs/roadmap/phase-24-validation.md`), decided on 2026-12-10 after the
+  full project review recorded at the top of Phase 23. Both run before
+  Phase 22 — 2.0 redesign and freeze (`docs/roadmap/phase-22-v2.md`, target
+  `2.0.0`), which starts only when they are complete. Phase 21 shipped as
   `1.14.0` and the validation gaps closed in `1.14.1`; `1.14.2` records the
   wider external campaign. The recorded DScribe
   fixtures, the PyTorch ONNX model and the ML verbs are part of the release.

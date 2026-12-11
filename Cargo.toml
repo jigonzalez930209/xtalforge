@@ -52,6 +52,7 @@ xtalforge-build = { version = "=1.14.2", path = "crates/xtalforge-build" }
 xtalforge-commands = { version = "=1.14.2", path = "crates/xtalforge-commands" }
 xtalforge-symmetry = { version = "=1.14.2", path = "crates/xtalforge-symmetry" }
 xtalforge-view = { version = "=1.14.2", path = "crates/xtalforge-view" }
+xtalforge-testkit = { path = "crates/xtalforge-testkit" }
 
 # External crates shared by more than one crate.
 nalgebra = { version = "0.35", default-features = false, features = ["std"] }

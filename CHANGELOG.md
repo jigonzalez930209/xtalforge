@@ -5,6 +5,55 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/) (pre-1.0: `0.0.x` until the first
 essential release, then `0.x.y`).
 
+## [Unreleased]
+
+### Added
+
+- Phase 24 validation harness (Tasks 24.0.1-24.0.7): the pinned reference
+  environment and `check-env.sh`, the JSON Schema and provenance loader with
+  input SHA-256 verification, testkit comparators for periodic structures,
+  patterns, block statistics, graphs and sets plus the measurement recorder,
+  `scripts/validate.sh` (`unit`/`ci`/`full`/`campaign`), the campaign drivers
+  with real CoRE MOF/QMOF/tmQM checksums, the assertion-strength lint with its
+  baseline, and the 907-row validation matrix generated from the real CLI,
+  Python, WASM and parity exports.
+- Committed reference fixtures for cell geometry against gemmi, ASE and
+  pymatgen; spglib datasets for the corpus; PXRD against pymatgen; and the
+  17-CIF campaign summary with its schema test.
+- The missing parity rows for `ff_energy`, `ff_optimize`, `ff_charges`,
+  `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
+  `script`, `trajectory` and `spacegroup`.
+
+### Changed
+
+- `mof_gcmc` is now a Metropolis grand-canonical Monte Carlo with
+  translation, rotation, insertion and deletion moves, host-guest and
+  guest-guest Lennard-Jones plus direct Coulomb energy, block-average errors,
+  mol/kg and cm^3(STP)/g output. The former pressure-insensitive estimator is
+  available as `mof::henry_screening`. On HKUST-1/CH4 at 298 K the loading now
+  responds to pressure (2.3, 13.5 and 26 molecules/cell at 1, 10 and 100 bar);
+  Ewald, Peng-Robinson and the RASPA 3-sigma acceptance remain open.
+- `mof_widom` reports block-average `henry_error` and `mean_energy_error`.
+- Phase 23.1 roadmap and documentation hygiene: stale subtasks reconciled,
+  Phase 0 CI subtasks struck, the status page rewritten, and the GCMC, RASPA,
+  MOFid and PLD results labelled as screening estimates or subsets.
+
+### Documentation
+
+- New roadmap Phase 23 (road to 2.0) with the 2026-12-10 project review:
+  stale subtasks, wrong-by-design adsorption/porosity/MOFid results, binding
+  debts and the 1.x deprecation release required before 2.0.
+
+- New roadmap Phase 23 (road to 2.0) with the 2026-12-10 project review:
+  stale subtasks, wrong-by-design adsorption/porosity/MOFid results, binding
+  debts and the 1.x deprecation release required before 2.0.
+- New roadmap Phase 24 (strict validation): every capability against
+  standard libraries and measured data on a reference materials catalogue,
+  with a validation matrix, test-strength lint, fuzzing, property tests and
+  coverage/mutation floors.
+- Phase 22 gains a start condition and subtasks 22.1.4-22.1.6, 22.2.3,
+  22.3.3 and 22.4.4.
+
 ## [1.14.2] - 2026-11-18
 
 Validation and correctness patch: the full corpus/archive campaign, real
