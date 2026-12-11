@@ -467,6 +467,11 @@ Rules:
   periodic wrapping (1e-12); `edit_structure` and `script` command lists
   against hand-built expected structures, with undo restoring the input
   exactly.
+  Note: `validation_edits.rs` checks `deform` against `x' = F x` (1e-12),
+  volume/density targets (1e-12) and rattle determinism/statistics; the
+  density mode had a 3e-10 constant mismatch, now fixed. `interpolate`,
+  `edit_structure`, `script` and the 10^4-atom rattle distribution remain
+  open.
 
 ## Task 24.5 — X-ray diffraction and powder refinement
 
