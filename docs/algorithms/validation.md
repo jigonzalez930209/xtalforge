@@ -13,6 +13,7 @@ must record the reason in the algorithm page.
 | Element reference data | exact | 0 (copied from Crystal-Builder) | 1 |
 | Cell parameters | absolute | 1e-6 Angstrom / 1e-6 degree | 1 |
 | Cell volume | relative | 1e-9 | 1 |
+| Optimal supercell score | absolute against ASE | 1e-9 | 2 |
 | Fractional coordinates | absolute | 1e-6 | 1 |
 | Atom sets | up to translation and permutation | 1e-6 fractional | 1 |
 | Bond length | absolute | 1e-4 Angstrom | 1 |
@@ -129,7 +130,8 @@ fails when an export has no row or a `done` row has no test.
 | CIF/POSCAR/XYZ round trip | `crates/xtalforge-io/tests/validation_roundtrip.rs` | xtalforge L0 | 1e-5 A positions | `crates/xtalforge-io/tests/validation_roundtrip.rs` |
 | CIF read/P1 | `tests/reference/core/read_p1.json` | gemmi 0.7.5, pymatgen 2026.10.24 | 1e-4 A, density 1e-3 relative | `crates/xtalforge-io/tests/validation_read_p1.rs` |
 | Primitive cell | `tests/materials/variants/*/primitive.cif` | spglib 2.8.0 `standardize_cell` | volume 1e-6, atom count exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
-| Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
+| Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
+| Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
 | Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
@@ -146,6 +148,16 @@ four highly skewed cells and 512 fractional displacements each; generated
 moderate cells repeat the 7^3 check. Stronger skew can place the true image
 outside that window (the implementation's own search bound is wider), so the
 generated extreme cells are used for the volume campaign instead.
+
+Task 24.2.5 compares four diagonal and non-diagonal matrices on Si, NaCl,
+TiO2 and quartz with both pymatgen and ASE supercells, and 19 optimal
+supercells across cubic, tetragonal, trigonal, hexagonal-layer and monoclinic
+cells. The optimal score is ASE's default length deviation,
+`sqrt(sum((l_i / a_0 - 1)^2))`, not the earlier mixed length/angle heuristic;
+the matrix itself is not unique, so tied scores break lexicographically while
+ASE prefers the orientation closest to its ideal matrix. The test validates
+the score to 1e-9 and the determinant exactly; two distinct matrices with the
+same score are an accepted tie.
 
 The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
