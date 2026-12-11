@@ -70,6 +70,13 @@ fn spacegroup_show_and_list() {
         value["operations"].as_array().expect("operations").len(),
         192
     );
+    assert_eq!(value["wyckoffs"].as_array().expect("wyckoffs").len(), 12);
+    assert!(
+        !value["reflection_conditions"]["absent"]
+            .as_array()
+            .expect("absences")
+            .is_empty()
+    );
 
     let output = run(&[
         "--json",
