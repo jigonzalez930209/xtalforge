@@ -49,9 +49,15 @@ essential release, then `0.x.y`).
 - Supercell matrices validated against pymatgen and ASE, and 19 optimal
   supercells against ASE's length score across five crystal systems
   (Task 24.2.5), with the row marked done.
+- Runtime deprecation assertions on the CLI, Python and WASM surfaces,
+  covering the deprecated name, the replacement and the once-per-process/page
+  rule (Task 23.4.2).
 
 ### Fixed
 
+- Python emits one `DeprecationWarning` per process and name, and the CLI
+  warns for `--angle-tol=value` as well as for the separated flag
+  (Task 23.4.2).
 - `optimal_supercell` now minimizes ASE `find_optimal_cell_shape`'s length
   deviation around the rounded ideal matrix. The previous score mixed length
   and angle deviations and could return a different supercell with a higher
