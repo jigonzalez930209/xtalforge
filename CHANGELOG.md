@@ -65,6 +65,10 @@ essential release, then `0.x.y`).
 - Scene counts and bounds against the P1 cell, trimesh mesh round trips and
   committed SVG/PNG render goldens, with the Khronos validator and composite
   watertightness recorded as explicit exceptions (Task 24.2.10).
+- Full spglib datasets at 1e-5, 1e-3, 1e-2 and 1e-1 A, 294 setting variants,
+  645 Hall cases and the Python `get_symmetry_dataset` adapter, with the
+  standardized-cell axis/origin tie recorded as an explicit exception
+  (Task 24.3.1). The dataset now exposes `choice` and `point_group`.
 
 ### Fixed
 
