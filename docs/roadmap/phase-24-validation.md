@@ -260,6 +260,10 @@ Rules:
   (D2d), H2O2 (C2), CHFClBr (C1), cyclohexane chair (D3d), BDC and BTC
   linkers, a porphyrin; experimental geometries from NIST CCCBDB with
   citations.
+  Note: `scripts/reference/materials/molecules.py` commits 13 generated
+  molecules plus analytic SF6 and ferrocene (RDKit ETKDGv3/MMFF94, fixed
+  seed) and their pymatgen point groups. The NIST CCCBDB geometries and the
+  missing C60/CO2/HCN linear cases are still open.
 - [ ] 24.1.5 Measured data sets (licence check first)
   Description: NIST SRM 640 (Si), 660 (LaB6) and 676 (Al2O3) certificate
   values; measured powder patterns (the CPD Rietveld round-robin PbSO4 data,
@@ -391,6 +395,10 @@ Rules:
   version provides it) on graphene, h-BN, MoS2 and generated layers;
   `molecular_point_group` against pymatgen `PointGroupAnalyzer` on the
   reference molecules, including linear and icosahedral cases (exact).
+  Note: `validation_molecules.rs` now matches pymatgen for 14 molecules
+  (including Oh, Td, D2d, D5d, D6h and C3h) and the classifier gained D2d,
+  D4d, D5d, D6d, C3h, C5h and C6h. Layer groups, the 80 pyxtal groups and the
+  icosahedral C60 case are not yet covered by this test.
 - [ ] 24.3.8 Space-group catalogue
   Description: `spacegroup` browsing output for all 230 groups and 530
   settings against spglib/cctbx (symbols, operations, Wyckoff tables,
