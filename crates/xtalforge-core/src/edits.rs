@@ -109,7 +109,7 @@ pub fn scale_to_density(structure: &Structure, density: f64) -> Result<Structure
         )));
     }
     let mass = structure.cell_mass()?;
-    let volume = mass / (density * 0.602_214_076_9);
+    let volume = mass * 1.660_539_066_60 / density;
     scale_to_volume(structure, volume)
 }
 
