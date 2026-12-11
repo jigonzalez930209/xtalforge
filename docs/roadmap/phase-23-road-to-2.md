@@ -214,7 +214,11 @@ named in the acceptance line.
   errors are now LCD 0.00-1.96 A and PLD 0.18-1.77 A (they were
   0.12-6.76 A). At 0.2 A with the Zeo radii, HKUST-1 and MOF-5 have exact
   LCD and 0.14-0.25 A PLD errors, so the 0.05 A acceptance is still open.
-  The radical Voronoi network and the explicit `pld_voxel` naming remain.
+  `crates/xtalforge-mof/src/platform/porosity_refine.rs` now adds the
+  sub-voxel pattern search; with `zeo_radii` and spacing 0.8 the LCD is
+  exact for HKUST-1, MOF-5, MOF-74 and UiO-66 (ZIF-8 is 0.50 A off), while
+  the PLD errors are 0.11-0.20 A. The radical Voronoi edge graph, the ZIF-8
+  discrepancy and the final 0.05 A are still open.
 - [ ] 23.2.5 MOFid and MOFkey parity
   Description: port the MOFid decomposition (SingleNode and AllNode
   simplifications, linker/node SMILES via the in-tree SMILES writer,
