@@ -132,8 +132,8 @@ fails when an export has no row or a `done` row has no test.
 | Twist/ribbon Python | analytic formulas | L1 | 1e-9 deg angle and 1e-9 A cell through Python | `crates/xtalforge-python/tests/test_phase1_surface.py` |
 | Ribbon | analytic honeycomb strip | L1 | 1e-9 A cell and 2 * width * length atoms | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
 | Polymer | `tests/reference/materials/polymers.json` | RDKit 2026.9.3 and target density | 1 % density, exact composition, 1.0 A clashes and RDKit sanitization | `crates/xtalforge-build/tests/validation_polymer.rs` |
-| ASE adapter | `tests/corpus` | ASE 3.29.0 | 1e-9 A cell, species and positions on 70 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
-| pymatgen adapter | `tests/corpus` | pymatgen 2026.10.24 | 1e-9 A cell, species and positions on 64 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
+| ASE adapter | `tests/corpus` | ASE 3.29.0 | 1e-9 A cell, species, positions and occupancies on 71 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
+| pymatgen adapter | `tests/corpus` | pymatgen 2026.10.24 | 1e-9 A cell, species, positions and occupancies on 71 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
 | Phonopy/RDKit adapters | representative objects | phonopy 4.14.0, RDKit 2026.9.3 | exact cell, positions, bonds and charges | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
 | Polymer WASM | same fixture | target density | 1 % density and CIF round-trip | `crates/xtalforge-wasm/tests/phase6_extra.rs` |
 | ZTC | `tests/reference/materials/schwarzites.json` | recorded gyroid golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
