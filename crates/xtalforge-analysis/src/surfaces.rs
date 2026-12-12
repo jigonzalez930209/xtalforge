@@ -75,8 +75,12 @@ pub fn unique_miller_indices(
                 let mut family = BTreeSet::new();
                 for rotation in &rotations {
                     for sign in [1, -1] {
-                        let transformed =
-                            multiply_rotation(*rotation, [h * sign, k * sign, l * sign]);
+                        // A reciprocal vector transforms with the transpose of
+                        // the direct-space rotation.
+                        let transformed = multiply_rotation(
+                            transpose_rotation(*rotation),
+                            [h * sign, k * sign, l * sign],
+                        );
                         family.insert(transformed);
                     }
                 }
@@ -356,6 +360,14 @@ fn canonical_direction(vector: [i32; 3]) -> [i32; 3] {
         }
     }
     vector
+}
+
+fn transpose_rotation(rotation: [[i32; 3]; 3]) -> [[i32; 3]; 3] {
+    [
+        [rotation[0][0], rotation[1][0], rotation[2][0]],
+        [rotation[0][1], rotation[1][1], rotation[2][1]],
+        [rotation[0][2], rotation[1][2], rotation[2][2]],
+    ]
 }
 
 fn multiply_rotation(rotation: [[i32; 3]; 3], hkl: [i32; 3]) -> [i32; 3] {
