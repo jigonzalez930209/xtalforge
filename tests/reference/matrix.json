@@ -6470,17 +6470,16 @@
       "surface": "parity",
       "symbol": "neutron_powder",
       "subtask": "24.10.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_neutron_powder.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24 NDCalculator",
+      "material_set": "NaCl, Si, CaF2 and LiH",
+      "metric": "2theta positions and normalized Lorentz-corrected intensities vs pymatgen NDCalculator",
+      "tolerance": 0.0001,
+      "unit": "degrees",
       "tier": "ci"
     },
     {

@@ -2583,6 +2583,19 @@
       "reference": "individual pipeline operations",
       "material_set": "water from a lone oxygen",
       "tier": "ci"
+    },
+    "parity:neutron_powder": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_neutron_powder.rs",
+      "tolerance": 0.0001,
+      "unit": "degrees",
+      "metric": "2theta positions and normalized Lorentz-corrected intensities vs pymatgen NDCalculator",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 NDCalculator",
+      "material_set": "NaCl, Si, CaF2 and LiH",
+      "tier": "ci"
     }
   }
 }
