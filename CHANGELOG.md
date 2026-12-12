@@ -49,8 +49,8 @@ essential release, then `0.x.y`).
   match the analytic angle, atom-count and three-fold coordination formulas;
   ribbons match the analytic cell and 2 * width * length atom count; the dia
   disordered-carbon recipe matches the Crystal-Builder golden density, edge
-  chemistry and ring census. The Rust and CLI twist/ribbon surfaces are
-  covered.
+  chemistry and ring census. The Rust, CLI and Python twist/ribbon surfaces
+  are covered.
 - C20 and C60 fullerenes (Task 24.11.3): both are generated from their
   icosahedral constructions with exact Ih symmetry. C20 has 30 bonds at
   1.450 Angstrom and 12 pentagons; C60 has 30 6:6 bonds at 1.401 Angstrom,
