@@ -1168,16 +1168,28 @@ Rules:
   subset and is moved to Task 24.7.15. `validation_prepare.rs` reproduces
   the hydrogens, minimize, charges and vibrations steps with the individual
   functions and matches the pipeline sites, optimizer, charge total and
-  frequencies exactly. The acetate O- gains a spurious H and ethene/acetylene
-  use the tetrahedral C angle; charge- and hybridization-aware placement is
-  moved to Task 24.7.15.
-- [ ] 24.7.15 Charge-aware hydrogens and MOF strip-restore
+  frequencies exactly. The charge-aware and hybridization-aware placement
+  fixes are recorded under Task 24.7.15.
+- [x] 24.7.15 Charge- and hybridization-aware hydrogens
   Description: reduce the target valence by the formal charge so carboxylate
   O- receives no hydrogen, use the bond order to choose the sp/sp2/sp3
   angle, and validate a strip-restore pass on a curated H-bearing MOF and
   molecular-crystal subset (counts exact, 0.1 Å). The neutral-molecule
   counts and the planar positions already match RDKit in
   `validation_hydrogens_rdkit.rs`.
+  Result: `add_hydrogens` now reads a near-integer site charge, so the
+  acetate O- keeps zero hydrogens, and it picks the X-H angle from the
+  strongest bond: 180 degrees for sp, 120 for sp2 and the element default
+  for sp3. The RDKit fixture grew to 15 molecules including acetate,
+  ethene and acetylene; counts, X-H bonds and the benzene/pyridine/
+  naphthalene positions still pass. The MOF strip-restore needs explicit
+  bond orders that a CIF does not carry, so it is moved to Task 24.7.16.
+- [ ] 24.7.16 MOF strip-restore with explicit bond orders
+  Description: validate the strip-restore pass on a curated H-bearing MOF
+  and molecular-crystal subset (counts exact, 0.1 Å) using structures that
+  carry aromatic and double bond orders, or add bond-order inference from
+  bond lengths. A P1 CIF strip-restore overfills aromatic C and carboxylate
+  O because every perceived bond is single.
 - [ ] 24.7.8 Real external engines
   Description: `ff external`, `ff engines` and the quantum adapter with real
   DFTB+ (mio) and xTB on methane, water, benzene, an 8-atom Si cell and a MOF
