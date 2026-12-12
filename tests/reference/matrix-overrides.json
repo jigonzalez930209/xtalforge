@@ -2563,12 +2563,12 @@
       "test": "crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs",
       "tolerance": 0.05,
       "unit": "angstrom",
-      "metric": "counts exact; X-H bonds and planar H positions vs RDKit",
+      "metric": "counts exact; X-H bonds and planar H positions vs RDKit; charge and sp/sp2 cases",
       "oracle": [
         "L2"
       ],
       "reference": "RDKit 2026.9.3 AddHs",
-      "material_set": "14 molecules",
+      "material_set": "15 molecules",
       "tier": "ci"
     },
     "parity:prepare": {

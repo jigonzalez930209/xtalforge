@@ -4061,8 +4061,8 @@
         "L2"
       ],
       "reference": "RDKit 2026.9.3 AddHs",
-      "material_set": "14 molecules",
-      "metric": "counts exact; X-H bonds and planar H positions vs RDKit",
+      "material_set": "15 molecules",
+      "metric": "counts exact; X-H bonds and planar H positions vs RDKit; charge and sp/sp2 cases",
       "tolerance": 0.05,
       "unit": "angstrom",
       "tier": "ci"
