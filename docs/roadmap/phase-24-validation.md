@@ -1565,6 +1565,9 @@ Rules:
   reference case per matrix row on CLI, Python and WASM (`1e-9` relative),
   including error codes and categories; recorded exceptions only where the
   parity matrix records them.
+  Result: the `ff_vibrations`, `ff_thermo`, `ff_optimize` and `ff_types`
+  parity rows are now backed by their Rust tests. The remaining rows still
+  need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
