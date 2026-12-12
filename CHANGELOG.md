@@ -42,6 +42,10 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Embedded molecule geometry (Task 24.11.8): 11 molecules embedded through
+  the CLI match RDKit ETKDG+MMFF at 0.049 Angstrom for the bond lengths and
+  4.03 degrees for the angles. Carboxylates, benzoic acid, propyne and CO2
+  exceed the 0.05 A/5 degree bound and stay open with the full campaign.
 - SMILES graph validation (Task 24.11.1/24.11.8): 22 RDKit molecules,
   including aromatic, charged, branched and ring-closure cases, parse with
   exact atom and bond graphs, and all 22 round-trip through the sketch
