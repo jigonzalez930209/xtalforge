@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- CIF read and P1 validation (Task 24.2.3): all 52 readable corpus and
+  catalogue CIFs match the gemmi-expanded sites at 5e-4 A (special-position
+  rounding), pymatgen density at 1e-3 relative, and the full-cell formula,
+  labels and occupancies exactly.
 - Element table validation (Task 24.2.1): the IT92 X-ray form factors of all
   98 embedded elements match cctbx on 21 `sinθ/λ` points to 1e-4 relative,
   the 75 neutron scattering lengths match the NIST/News 1992 table to 1e-9 fm,
