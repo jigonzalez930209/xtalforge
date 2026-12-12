@@ -4154,17 +4154,16 @@
       "surface": "parity",
       "symbol": "ase_adapter",
       "subtask": "24.12.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "corpus and representative objects",
+      "metric": "cell, species, positions, charges, moments and properties round trip",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -6631,17 +6630,16 @@
       "surface": "parity",
       "symbol": "phonopy_adapter",
       "subtask": "24.12.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "phonopy 4.14.0",
+      "material_set": "corpus and representative objects",
+      "metric": "cell, species, positions, charges, moments and properties round trip",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -6864,17 +6862,16 @@
       "surface": "parity",
       "symbol": "pymatgen_adapter",
       "subtask": "24.12.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "corpus and representative objects",
+      "metric": "cell, species, positions, charges, moments and properties round trip",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -6988,17 +6985,16 @@
       "surface": "parity",
       "symbol": "rdkit_adapter",
       "subtask": "24.12.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "RDKit 2026.9.3",
+      "material_set": "corpus and representative objects",
+      "metric": "cell, species, positions, charges, moments and properties round trip",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
