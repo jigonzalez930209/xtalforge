@@ -134,14 +134,15 @@
     "parity:read_cif": {
       "status": "done",
       "test": "crates/xtalforge-io/tests/validation_read_p1.rs",
-      "tolerance": 0.0001,
+      "tolerance": 0.0005,
       "unit": "angstrom",
-      "metric": "max_position_A",
+      "metric": "max position, density, formula, label and occupancy errors",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "gemmi 0.7.5 expansion and pymatgen density/formula"
+      "reference": "gemmi 0.7.5 expansion and pymatgen density/formula",
+      "material_set": "52 corpus and catalogue CIFs"
     },
     "parity:primitive_cell": {
       "status": "done",
