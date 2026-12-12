@@ -2438,6 +2438,20 @@
       "reference": "pymatgen 2026.10.24 SlabGenerator",
       "material_set": "11 cubic, tetragonal, hexagonal and trigonal surfaces",
       "tier": "ci"
+    },
+    "parity:wulff": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_wulff.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "volume, area, shape factor and anisotropy",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "analytic cube and pymatgen 2026.10.24 WulffShape",
+      "material_set": "cube and tetragonal energy sets",
+      "tier": "ci"
     }
   }
 }

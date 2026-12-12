@@ -7923,18 +7923,18 @@
       "surface": "parity",
       "symbol": "wulff",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_wulff.rs",
       "oracle": [
-        "L0",
+        "L1",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
+      "reference": "analytic cube and pymatgen 2026.10.24 WulffShape",
+      "material_set": "cube and tetragonal energy sets",
+      "metric": "volume, area, shape factor and anisotropy",
       "tolerance": 1e-06,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "parity:wyckoff_assignments",
