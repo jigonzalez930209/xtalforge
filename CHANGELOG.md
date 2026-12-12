@@ -22,6 +22,10 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Elastic derived moduli (Task 24.7.3): `ElasticTensor::from_stiffness` and
+  the Voigt/Reuss/Hill bulk and shear moduli, Young modulus and Poisson ratio
+  match pymatgen at 1e-9 relative on cubic, hexagonal and triclinic C_ij.
+  The LJ/LAMMPS/L3 checks are tracked as Task 24.7.10.
 - Ewald against pymatgen (Task 24.7.2): NaCl, CsCl, ZnS, CaF2, ZnO and
   MgO match `EwaldSummation` at 1e-7 relative. The QEq/EQeq/EEQ charge
   comparison is tracked as Task 24.7.9.
@@ -82,6 +86,10 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Elastic derived moduli (Task 24.7.3): `ElasticTensor::from_stiffness` and
+  the Voigt/Reuss/Hill bulk and shear moduli, Young modulus and Poisson ratio
+  match pymatgen at 1e-9 relative on cubic, hexagonal and triclinic C_ij.
+  The LJ/LAMMPS/L3 checks are tracked as Task 24.7.10.
 - Ewald against pymatgen (Task 24.7.2): NaCl, CsCl, ZnS, CaF2, ZnO and
   MgO match `EwaldSummation` at 1e-7 relative. The QEq/EQeq/EEQ charge
   comparison is tracked as Task 24.7.9.
