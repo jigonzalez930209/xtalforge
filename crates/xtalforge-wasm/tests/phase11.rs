@@ -11,8 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    Structure, deprecation_warning, fragment_library_info, mesh_buffers, molecule_from_smiles,
-    pxrd_buffers, read, scene_buffers, sketch_roundtrip, substitute_info,
+    Structure, deprecation_warning, fragment_info, fragment_library_info, mesh_buffers,
+    molecule_from_smiles, place_guest_info, pxrd_buffers, read, scene_buffers, sketch_roundtrip,
+    substitute_info,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -31,13 +32,29 @@ fn sketch_and_fragments_and_substitution() {
     assert!(!sketch_roundtrip("c1ccccc1").unwrap_or_default().is_empty());
     let fragments = fragment_library_info().expect("fragments");
     let fragments: Value = serde_json::from_str(&fragments).expect("json");
-    assert!(fragments.as_array().is_some_and(|list| !list.is_empty()));
+    assert_eq!(fragments.as_array().map(Vec::len), Some(49));
+    let phenyl = fragment_info("Phenyl", "{}").expect("fragment");
+    let phenyl: Value = serde_json::from_str(&phenyl).expect("json");
+    let sites = phenyl["structure"]["sites"].as_array().expect("sites");
+    assert_eq!(sites.len(), 7);
+    assert_eq!(
+        sites.iter().filter(|site| site["element"] == "X").count(),
+        1
+    );
     let replaced = substitute_info(SI_CIF, "cif", 0, "Ge").expect("substitute");
     let replaced: Value = serde_json::from_str(&replaced).expect("json");
     assert!(
         replaced["structure"]["sites"]
             .as_array()
             .is_some_and(|list| list.iter().any(|site| site["element"] == "Ge"))
+    );
+    let guest =
+        place_guest_info(SI_CIF, "cif", r#"[["O",[0.0,0.0,0.0]]]"#, 4.0, 1.0).expect("guest");
+    let guest: Value = serde_json::from_str(&guest).expect("json");
+    assert!(
+        guest["structure"]["sites"]
+            .as_array()
+            .is_some_and(|list| list.iter().any(|site| site["element"] == "O"))
     );
     deprecation_warning("old_name", "new_name");
 }
