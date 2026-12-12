@@ -194,18 +194,24 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
             }
             Action::Subtree(index) => {
                 let children = tree.children.get(index).map(Vec::as_slice).unwrap_or(&[]);
-                for (position, (child, order)) in children.iter().enumerate().rev() {
-                    if position > 0 {
-                        actions.push(Action::Text(")"));
-                    }
+                // The main child is emitted last and the branches before it, so
+                // every branch attaches to this atom rather than to the main
+                // child. Ring closings sit between the atom and the branches.
+                if let Some((child, order)) = children.first() {
                     actions.push(Action::Subtree(*child));
                     actions.push(Action::Text(bond_symbol(*order)?));
                     for edge in openings_for(tree, index, *child).iter().rev() {
                         actions.push(Action::Open(*edge));
                     }
-                    if position > 0 {
-                        actions.push(Action::Text("("));
+                }
+                for (child, order) in children.iter().skip(1) {
+                    actions.push(Action::Text(")"));
+                    actions.push(Action::Subtree(*child));
+                    actions.push(Action::Text(bond_symbol(*order)?));
+                    for edge in openings_for(tree, index, *child).iter().rev() {
+                        actions.push(Action::Open(*edge));
                     }
+                    actions.push(Action::Text("("));
                 }
                 let closings = tree.closings.get(index).map(Vec::as_slice).unwrap_or(&[]);
                 for edge in closings.iter().rev() {
