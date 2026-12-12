@@ -1,0 +1,6 @@
+# Route Linux host test, bench and run binaries through the resource guard.
+# The runner re-enters scripts/resource-guard.sh when the process is outside the
+# cgroup, so `cargo test` and `cargo run` cannot execute unguarded. CI and
+# non-Linux hosts are exempt; see docs/guide/resource-guard.md.
+[target.'cfg(target_os = "linux")']
+runner = "./scripts/guard-runner.sh"
