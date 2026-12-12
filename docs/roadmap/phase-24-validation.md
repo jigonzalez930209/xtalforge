@@ -914,11 +914,22 @@ Rules:
   for the hexagonal/trigonal materials as well (the old code returned 57
   where pymatgen returns 29). The termination comparison against
   `SlabGenerator` is moved to Task 24.6.8.
-- [ ] 24.6.8 Slab terminations against pymatgen
+- [x] 24.6.8 Slab terminations against pymatgen
   Description: compare `slab_terminations` with pymatgen `SlabGenerator`
   `get_terminations()` on cubic, tetragonal, hexagonal and trigonal surfaces:
   number of distinct terminations and the terminating element set, exact.
   The Miller half of 24.6.1 already passes.
+  Result: `tests/reference/materials/terminations.json` records 11 surfaces
+  (Si, NaCl, rutile, ZnO and quartz) with
+  `filter_out_sym_slabs=False`, and `validation_terminations.rs` matches the
+  count and top-layer element set exactly. ZnO (110) and quartz (100) expose
+  cut/clustering differences and are moved to Task 24.6.9.
+
+- [ ] 24.6.9 Termination clustering on ZnO (110) and quartz (100)
+  Description: reconcile the cut clustering with pymatgen so ZnO (110) gives
+  one termination and quartz (100) gives only the pure O/Si surfaces, then
+  add both cases back to `validation_terminations.rs`. The other 11 surfaces
+  already match.
 
 - [ ] 24.6.2 Wulff shapes and adsorption sites
   Description: `wulff` against pymatgen `WulffShape` with the same surface
