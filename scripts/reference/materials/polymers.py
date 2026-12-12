@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-CASES = [("CC", 10, 1.0), ("C=C", 10, 1.0), ("CCO", 10, 1.0)]
+CASES = [("CC", 10, 1.0), ("C=C", 10, 1.0), ("CCO", 10, 0.98)]
 CUTOFF = 1.8
 TOLERANCES = {
     "density_relative": 1e-6,
