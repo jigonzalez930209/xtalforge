@@ -1524,7 +1524,7 @@ Rules:
   against DScribe on the whole catalogue and the CoRE subset (not only the
   recorded fixtures): SOAP 5e-4, ACSF/MBTR 5e-6; invariance under the
   24.1.2 rotations, permutations and supercells (L0).
-- [ ] 24.13.3 Datasets, splits and imports
+- [x] 24.13.3 Datasets, splits and imports
   Description: `ml_split`: no StructureMatcher cluster or prototype crosses
   a split (exact); `ml_import` extxyz/OPTIMADE round trips against ASE;
   `dataset`, `dataset_dedup`, `dataset_parquet` read by pyarrow and pandas
@@ -1532,11 +1532,15 @@ Rules:
   Result: JSON Lines and dedup round-trip deterministically; Parquet is read
   by pyarrow 26.0.1 and pandas 3.1.1 with the same rows; extxyz import
   matches ASE at 1e-9 A through the CLI and Python; the cluster split keeps
-  every group in one split. The OPTIMADE import is covered by the Rust test
-  but not yet compared with ASE/pymatgen, tracked in Task 24.13.8.
-- [ ] 24.13.8 OPTIMADE import against ASE and pymatgen
+  every group in one split. OPTIMADE partial occupancies are expanded into
+  disorder groups and compared with pymatgen and ASE. The WASM import/split
+  exports are covered too.
+- [x] 24.13.8 OPTIMADE import against ASE and pymatgen
   Description: compare the `ml_import` OPTIMADE structures with ASE and
   pymatgen on the same documents, including partial occupancies and species.
+  Result: the OPTIMADE `species` definitions are expanded into occupancy-
+  weighted disorder groups; Fe0.5Mn0.5 and O match the pymatgen structure
+  and the ASE atom list, through the Rust, Python and WASM surfaces.
 - [ ] 24.13.4 Inference and active learning
   Description: `onnx_inference` against onnxruntime on the same model and
   inputs (1e-6); `ml_predict`, `ml_select`, `ml_active_workflow`
