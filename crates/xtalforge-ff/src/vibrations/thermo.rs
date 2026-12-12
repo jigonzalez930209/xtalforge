@@ -271,7 +271,9 @@ pub fn ideal_gas_thermochemistry(
     let s_trans = BOLTZMANN_EV_K * (q_trans.ln() + 2.5);
     let u_trans = 1.5 * BOLTZMANN_EV_K * temperature;
     result.thermal_u += u_trans;
-    result.thermal_h += u_trans + BOLTZMANN_EV_K * temperature;
+    // `thermochemistry` already includes the ideal-gas k_B T term in
+    // `thermal_h`, so the translational contribution must not add it again.
+    result.thermal_h += u_trans;
     result.entropy += s_trans;
 
     if n_atoms > 1 {
