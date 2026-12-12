@@ -15,8 +15,13 @@ xtalforge-core = { path = "../crates/xtalforge-core" }
 [workspace]
 members = ["."]
 
+[profile.dev]
+debug = false
+incremental = false
+
 [profile.release]
-debug = 1
+debug = false
+incremental = false
 
 [[bin]]
 name = "cgd"
