@@ -22,6 +22,9 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Point-defect orbit validation (Task 24.6.3): vacancy and substitution
+  counts match the pymatgen/spglib orbits on all 35 catalogue materials,
+  including per-element counts. Interstitials are tracked as Task 24.6.11.
 - Wulff shape validation (Task 24.6.2): the construction now places faces
   at the unit normal, matching pymatgen volume, area, shape factor,
   anisotropy and energy-resolved fractions on cube and tetragonal sets.
@@ -72,6 +75,9 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Point-defect orbit validation (Task 24.6.3): vacancy and substitution
+  counts match the pymatgen/spglib orbits on all 35 catalogue materials,
+  including per-element counts. Interstitials are tracked as Task 24.6.11.
 - Wulff shape validation (Task 24.6.2): the construction now places faces
   at the unit normal, matching pymatgen volume, area, shape factor,
   anisotropy and energy-resolved fractions on cube and tetragonal sets.
