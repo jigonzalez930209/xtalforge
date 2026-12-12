@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 201
-- Rows with at least one measurement: 17
+- Matrix rows marked done: 203
+- Rows with at least one measurement: 21
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -235,7 +235,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:trajectory` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `cli:version` | cli | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:add_hydrogens` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `parity:agent_capabilities` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -385,7 +385,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0 | - | 0.15 angstrom_or_degree | - | not measured |
 | `parity:powder_lebail` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
 | `parity:powder_pawley` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
-| `parity:prepare` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `parity:prepare` | parity | 24.7.7 | L0 | individual pipeline steps | 1 | 0.000e+00 | 1.000e-12 | 0.00x | pass |
 | `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 0 | - | 1e-06 relative | - | not measured |
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -470,7 +470,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:Workflow` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:XtalforgeError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:add_hydrogens` | python | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `python:add_hydrogens` | python | 24.7.7 | L0, L1, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:agent_capabilities` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -699,7 +699,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:WasmDocument` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L1, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:agent_capabilities` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:agent_run` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |

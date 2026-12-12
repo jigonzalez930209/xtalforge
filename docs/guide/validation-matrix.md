@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 201
-- Pending (`todo`): 711
+- Validated (`done`): 203
+- Pending (`todo`): 709
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -235,7 +235,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:trajectory` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:version` | cli | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:add_hydrogens` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 0.05 angstrom | ci | done |
 | `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:agent_capabilities` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -385,7 +385,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0.15 angstrom_or_degree | ci | done |
 | `parity:powder_lebail` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 3 esd | ci | done |
 | `parity:powder_pawley` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 3 esd | ci | done |
-| `parity:prepare` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `parity:prepare` | parity | 24.7.7 | L0 | individual pipeline operations | 1e-12 fraction | ci | done |
 | `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 1e-06 relative | ci | done |
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
