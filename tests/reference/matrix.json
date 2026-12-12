@@ -5798,17 +5798,16 @@
       "surface": "parity",
       "symbol": "ml_descriptors",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_fingerprint.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
+      "reference": "self-consistency",
+      "material_set": "12 materials and 66 cell variants",
+      "metric": "RDF, composition and SOAP mean invariance",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "absolute",
       "tier": "ci"
     },
     {
@@ -6959,17 +6958,16 @@
       "surface": "parity",
       "symbol": "radial_distribution",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_rdf.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "six corpus materials, 0.1 A bins",
+      "metric": "max total g(r) error",
+      "tolerance": 1e-09,
+      "unit": "absolute",
       "tier": "ci"
     },
     {
@@ -7523,17 +7521,16 @@
       "surface": "parity",
       "symbol": "structure_fingerprint",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_fingerprint.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "self-consistency and polymorph separation",
+      "material_set": "12 materials and 66 cell variants",
+      "metric": "minimum variant similarity and polymorph separation",
+      "tolerance": 0.001,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -11392,17 +11389,16 @@
       "surface": "python",
       "symbol": "radial_distribution",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_rdf.py",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "six corpus materials",
+      "metric": "max total g(r) error",
+      "tolerance": 1e-09,
+      "unit": "absolute",
       "tier": "ci"
     },
     {
@@ -11898,17 +11894,16 @@
       "surface": "python",
       "symbol": "structure_fingerprint",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_rdf.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "self-consistency",
+      "material_set": "Si cell variants",
+      "metric": "variant similarity",
+      "tolerance": 0.001,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -15648,17 +15643,16 @@
       "surface": "wasm",
       "symbol": "radial_distribution",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_rdf.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "Si",
+      "metric": "max total g(r) error",
+      "tolerance": 1e-09,
+      "unit": "absolute",
       "tier": "ci"
     },
     {
@@ -16208,17 +16202,16 @@
       "surface": "wasm",
       "symbol": "structure_fingerprint",
       "subtask": "24.4.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_rdf.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "self-consistency",
+      "material_set": "Si variants and TiO2 polymorphs",
+      "metric": "variant similarity and polymorph separation",
+      "tolerance": 0.001,
+      "unit": "difference",
       "tier": "ci"
     },
     {

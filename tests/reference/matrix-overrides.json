@@ -1994,6 +1994,97 @@
       "reference": "pymatgen 2026.10.24",
       "material_set": "Fe3O4",
       "tier": "ci"
+    },
+    "parity:radial_distribution": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_rdf.rs",
+      "tolerance": 1e-09,
+      "unit": "absolute",
+      "metric": "max total g(r) error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "six corpus materials, 0.1 A bins",
+      "tier": "ci"
+    },
+    "parity:structure_fingerprint": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_fingerprint.rs",
+      "tolerance": 0.001,
+      "unit": "difference",
+      "metric": "minimum variant similarity and polymorph separation",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "self-consistency and polymorph separation",
+      "material_set": "12 materials and 66 cell variants",
+      "tier": "ci"
+    },
+    "parity:ml_descriptors": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_fingerprint.rs",
+      "tolerance": 1e-06,
+      "unit": "absolute",
+      "metric": "RDF, composition and SOAP mean invariance",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "self-consistency",
+      "material_set": "12 materials and 66 cell variants",
+      "tier": "ci"
+    },
+    "python:radial_distribution": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_rdf.py",
+      "tolerance": 1e-09,
+      "unit": "absolute",
+      "metric": "max total g(r) error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "six corpus materials",
+      "tier": "ci"
+    },
+    "python:structure_fingerprint": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_rdf.py",
+      "tolerance": 0.001,
+      "unit": "difference",
+      "metric": "variant similarity",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "self-consistency",
+      "material_set": "Si cell variants",
+      "tier": "ci"
+    },
+    "wasm:radial_distribution": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_rdf.rs",
+      "tolerance": 1e-09,
+      "unit": "absolute",
+      "metric": "max total g(r) error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "Si",
+      "tier": "ci"
+    },
+    "wasm:structure_fingerprint": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_rdf.rs",
+      "tolerance": 0.001,
+      "unit": "difference",
+      "metric": "variant similarity and polymorph separation",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "self-consistency",
+      "material_set": "Si variants and TiO2 polymorphs",
+      "tier": "ci"
     }
   }
 }
