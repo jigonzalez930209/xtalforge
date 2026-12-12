@@ -1147,12 +1147,20 @@ Rules:
   wrapped-position atomic virial (now the calculator stress when available).
   The RDF, diffusion coefficient and Johnson EOS comparison are moved to
   Task 24.7.14.
-- [ ] 24.7.14 RDF, diffusion and LJ equation of state
+- [x] 24.7.14 RDF, diffusion and LJ equation of state
   Description: compare the radial distribution function and the diffusion
   coefficient of the LJ argon liquid with ASE/LAMMPS on long trajectories,
   and the pressure-density-temperature points with the Johnson et al. (1993)
   LJ equation of state. The NVE/NVT/NPT invariants and the ASE trajectory
   already match in `validation_md_ase.rs`.
+  Result: `validation_md_transport.rs` starts from the same equilibrated
+  liquid configuration, runs 100 ps of Langevin dynamics and matches ASE's
+  RDF within 0.133 absolute (tolerance 0.3) and the diffusion coefficient
+  within 3.0 % (tolerance 30 %). `validation_lj_eos.rs` implements the
+  Johnson, Zollweg and Gubbins (1993) MBWR equation of state: 25
+  pressure-density-temperature points match the independent Python
+  reference at 3.3e-11 relative, and the critical point (rho* 0.3100,
+  T* 1.3130, P* 0.12994) has |dP/drho| and |d2P/drho2| below 3.4e-4.
 - [x] 24.7.7 Preparation and hydrogens
   Description: `add_hydrogens`/`hydrogens` against RDKit `AddHs` on the
   molecules (counts exact, positions 0.05 Å after the same geometry rule);
