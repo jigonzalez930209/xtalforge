@@ -191,73 +191,6 @@ impl FormFactor {
     }
 }
 
-/// Rotates a Cartesian anisotropic displacement tensor into the frame of one
-/// symmetry image.
-fn rotate_anisotropic_u(lattice: &Lattice, u: [f64; 6], rotation: [[i32; 3]; 3]) -> [f64; 6] {
-    let cartesian = cartesian_rotation(lattice.matrix(), rotation);
-    let tensor = [[u[0], u[3], u[4]], [u[3], u[1], u[5]], [u[4], u[5], u[2]]];
-    let rotated = multiply(cartesian, multiply(tensor, transpose(cartesian)));
-    [
-        rotated[0][0],
-        rotated[1][1],
-        rotated[2][2],
-        rotated[0][1],
-        rotated[0][2],
-        rotated[1][2],
-    ]
-}
-
-fn cartesian_rotation(matrix: [[f64; 3]; 3], rotation: [[i32; 3]; 3]) -> [[f64; 3]; 3] {
-    let rotation = rotation.map(|row| row.map(f64::from));
-    multiply(
-        multiply(transpose(matrix), rotation),
-        transpose(inverse(matrix)),
-    )
-}
-
-fn transpose(matrix: [[f64; 3]; 3]) -> [[f64; 3]; 3] {
-    [
-        [matrix[0][0], matrix[1][0], matrix[2][0]],
-        [matrix[0][1], matrix[1][1], matrix[2][1]],
-        [matrix[0][2], matrix[1][2], matrix[2][2]],
-    ]
-}
-
-fn multiply(left: [[f64; 3]; 3], right: [[f64; 3]; 3]) -> [[f64; 3]; 3] {
-    let mut out = [[0.0; 3]; 3];
-    for row in 0..3 {
-        for column in 0..3 {
-            for k in 0..3 {
-                out[row][column] += left[row][k] * right[k][column];
-            }
-        }
-    }
-    out
-}
-
-fn inverse(matrix: [[f64; 3]; 3]) -> [[f64; 3]; 3] {
-    let [[a, b, c], [d, e, f], [g, h, i]] = matrix;
-    let determinant = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
-    let scale = 1.0 / determinant;
-    [
-        [
-            (e * i - f * h) * scale,
-            (c * h - b * i) * scale,
-            (b * f - c * e) * scale,
-        ],
-        [
-            (f * g - d * i) * scale,
-            (a * i - c * g) * scale,
-            (c * d - a * f) * scale,
-        ],
-        [
-            (d * h - e * g) * scale,
-            (b * g - a * h) * scale,
-            (a * e - b * d) * scale,
-        ],
-    ]
-}
-
 fn it92_value(coefficients: [f64; 9], s2: f64) -> f64 {
     coefficients[0] * (-coefficients[4] * s2).exp()
         + coefficients[1] * (-coefficients[5] * s2).exp()
@@ -377,19 +310,7 @@ pub(crate) fn build(
         };
         let site = structure.sites().get(atom.site_idx);
         let debye = match site.and_then(Site::u_aniso) {
-            Some(u) => {
-                // The P1 expansion repeats the parent site's Cartesian U
-                // tensor for every symmetry image; rotate it into the image
-                // frame before using it, otherwise anisotropic sites break
-                // systematic absences.
-                let rotated = structure
-                    .operations()
-                    .get(atom.op_idx)
-                    .map_or(u, |operation| {
-                        rotate_anisotropic_u(structure.lattice(), u, operation.rotation())
-                    });
-                DebyeWaller::Anisotropic { u: rotated }
-            }
+            Some(u) => DebyeWaller::Anisotropic { u },
             None => DebyeWaller::Isotropic {
                 b: 8.0 * PI * PI * site.and_then(Site::u_iso).unwrap_or(0.0),
             },
