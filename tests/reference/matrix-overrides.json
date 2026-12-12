@@ -3140,6 +3140,123 @@
       "reference": "target density within 1 %",
       "material_set": "CC, ten monomers",
       "tier": "ci"
+    },
+    "python:fragment_library": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "49 library entries and the Phenyl attachment-point SMILES",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "python:fragment_names": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Water is present in the name list",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "python:fragment_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Water formula and the Phenyl dummy atom",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "python:substitute_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Si to Ge replacement",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "python:place_guest_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "O guest placement",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "wasm:fragment_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Phenyl 7 sites and one dummy atom",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "wasm:fragment_library_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "49 library entries",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "wasm:place_guest_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "O guest placement",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
+    },
+    "wasm:substitute_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Si to Ge replacement",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "tier": "ci"
     }
   }
 }

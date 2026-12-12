@@ -9450,15 +9450,14 @@
       "surface": "python",
       "symbol": "fragment_library",
       "subtask": "24.11.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "49 library entries and the Phenyl attachment-point SMILES",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -9468,15 +9467,14 @@
       "surface": "python",
       "symbol": "fragment_names",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "Water is present in the name list",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -9486,15 +9484,14 @@
       "surface": "python",
       "symbol": "fragment_structure",
       "subtask": "24.11.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "Water formula and the Phenyl dummy atom",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -10978,15 +10975,14 @@
       "surface": "python",
       "symbol": "place_guest_structure",
       "subtask": "24.11.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "O guest placement",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -11940,15 +11936,14 @@
       "surface": "python",
       "symbol": "substitute_structure",
       "subtask": "24.11.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "Si to Ge replacement",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -13713,15 +13708,14 @@
       "surface": "wasm",
       "symbol": "fragment_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "Phenyl 7 sites and one dummy atom",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -13731,15 +13725,14 @@
       "surface": "wasm",
       "symbol": "fragment_library_info",
       "subtask": "24.11.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "49 library entries",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -15169,15 +15162,14 @@
       "surface": "wasm",
       "symbol": "place_guest_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "O guest placement",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -16169,15 +16161,14 @@
       "surface": "wasm",
       "symbol": "substitute_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "RDKit 2026.9.3 sanitization",
+      "material_set": "49 fragments",
+      "metric": "Si to Ge replacement",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
