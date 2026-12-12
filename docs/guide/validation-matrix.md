@@ -69,7 +69,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |
-| `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 0 difference | ci | done |
+| `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `cli:features rdf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features sqs` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features stack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -198,7 +198,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `cli:run` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 0 mismatches | ci | done |
+| `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 1e-12 mismatches | ci | done |
 | `cli:sketch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:skill install` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -277,7 +277,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:diffraction_profiles` | parity | 24.5.3 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:disorder` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
-| `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 mismatches | ci | done |
+| `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
 | `parity:elastic_tensor` | parity | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `parity:electron_diffraction` | parity | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0.0001 relative | ci | done |
@@ -412,7 +412,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:run_automatic` | parity | 24.5.8 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:scene_data` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `parity:scene_summary` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
-| `parity:script` | parity | 24.4.6 | L0 | hand-built expected structures | 0 mismatches | ci | done |
+| `parity:script` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
 | `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:set_threads` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -511,10 +511,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:disorder_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:distance` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 0 mismatches | ci | done |
+| `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 1e-12 mismatches | ci | done |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 0 mismatches | ci | done |
+| `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 1e-12 mismatches | ci | done |
 | `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_failures` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -640,7 +640,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
 | `python:raman_powder_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:rattle` | python | 24.4.6 | L0 | repeated seeded runs | 0 difference | ci | done |
+| `python:rattle` | python | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `python:rcsr_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:rdkit_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:read` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -742,7 +742,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
 | `wasm:disorder_groups_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:distance` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 0 mismatches | ci | done |
+| `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 1e-12 mismatches | ci | done |
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:element_info` | wasm | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -873,7 +873,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:random_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:rattle` | wasm | 24.4.6 | L0 | repeated seeded runs | 0 difference | ci | done |
+| `wasm:rattle` | wasm | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `wasm:read` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:read_cif` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:read_structure` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |

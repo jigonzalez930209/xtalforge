@@ -24,6 +24,8 @@ Start here:
 - [Data bundles](./data) and the embedded-versus-external policy
 - [Validation campaign](./validation-campaign): the 2026-11-17 full external
   validation, dataset results and known gaps
+- [Validation report](./validation-report): the generated per-capability
+  oracle, measured error, tolerance and margin table
 - [Contributing](./contributing) and the local check list
 - [Resource guard](./resource-guard): the mandatory 8 GiB local build guard,
   its prerequisites and troubleshooting
