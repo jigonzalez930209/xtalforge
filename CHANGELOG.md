@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Automatic pipeline validation (Task 24.5.8): the full peaks/index/
+  leading-cell/Le Bail/Pawley/Rietveld run recovers the tetragonal TiO2 cell.
+  Cubic/hexagonal family ranking and the 200-seed calibration are tracked as
+  Task 24.5.16.
 - Rietveld synthetic-truth validation (Task 24.5.7): a 1 % wrong cell and
   ADP are refined to within 3 esd, scale and background to 1e-6, and a
   displaced coordinate to within 3 esd at Rwp below 0.05. GSAS-II and the
@@ -46,6 +50,10 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Automatic pipeline validation (Task 24.5.8): the full peaks/index/
+  leading-cell/Le Bail/Pawley/Rietveld run recovers the tetragonal TiO2 cell.
+  Cubic/hexagonal family ranking and the 200-seed calibration are tracked as
+  Task 24.5.16.
 - Rietveld synthetic-truth validation (Task 24.5.7): a 1 % wrong cell and
   ADP are refined to within 3 esd, scale and background to 1e-6, and a
   displaced coordinate to within 3 esd at Rwp below 0.05. GSAS-II and the
