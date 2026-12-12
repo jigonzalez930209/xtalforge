@@ -42,6 +42,11 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Electron diffraction (Task 24.10.2): Cu [001]/[011], Si [001]/[110] and
+  NaCl [001] at 200 kV match pymatgen's `TEMCalculator` spot positions at
+  5.0e-5 1/Angstrom and normalized kinematic intensities within 3.1 %. The
+  remaining intensity gap from the IT92 versus Waasmaier-Kirfel table is
+  tracked as Task 24.10.8.
 - Neutron powder diffraction (Task 24.10.1): NaCl, Si, CaF2 and LiH match
   pymatgen's `NDCalculator` at 1.5406 Angstrom, with reflection positions
   exact to 7.1e-14 degrees and Lorentz-corrected normalized intensities to
