@@ -34,6 +34,12 @@ essential release, then `0.x.y`).
   the harmonic and ideal-gas thermochemistry match ASE at 1e-6 relative
   (1e-5 for the entropy, limited by the CODATA 2018 Boltzmann constant).
   The phonopy force-constant and dispersion checks are tracked as 24.7.12.
+- Phonopy dispersion and thermal properties (Task 24.7.12): an fcc LJ argon
+  crystal matches phonopy 4.14.0 at 2.6e-3 cm^-1 along Gamma, an interior
+  point, L and X, the Gamma acoustic modes stay below 1e-3 cm^-1, the
+  analytic 1D chain matches `sqrt(4k/m) sin(pi q)` at 7.5e-12 cm^-1, and
+  the 4x4x4 mesh free energy and entropy match at 1.6e-6 and 1e-5 relative.
+  Even supercells need the boundary-image distribution tracked as 24.7.13.
 - Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
   image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
   boundary images are tracked as Task 24.13.7.
