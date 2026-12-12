@@ -60,6 +60,7 @@ compares this table with the symbols each surface actually exports.
 | `ff_thermo` | 4 | done | done | done | done | Ideal-gas thermochemistry (Task 4.8); CLI `ff thermo`, WASM `ff_thermo_info` |
 | `ff_types` | 4 | done | done | done | done | UFF/UFF4MOF atom types (Task 4.2); CLI `ff types`, WASM `ff_types_info` |
 | `ff_ir` | 4 | done | done | done | done | IR spectrum from charges (Task 19.4); CLI `ff ir`, WASM `ff_ir_info` |
+| `ff_selection_rules` | 4 | done | done | done | done | IR/Raman selection rules from the point group (Task 24.10.9); CLI `ff selection`, WASM `ff_selection_rules_info` |
 | `ff_ir_born` | 4 | done | done | todo | todo | Born-charge IR (Task 19.4); Python and WASM still expose only the scalar-charge path |
 | `render` | 8 | done | done | todo | todo | SVG/PNG renderer (Task 8.2); CLI `render`, Python and WASM pending in Task 24.14.1 |
 | `script` | 3 | done | done | todo | todo | JSON command lists (Task 3.9); CLI `script`, Python and WASM pending in Task 24.14.1 |
