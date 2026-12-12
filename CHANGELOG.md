@@ -22,6 +22,9 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- LJ cluster optimization (Task 24.7.4): an in-test Lennard-Jones
+  calculator and FIRE/L-BFGS match ASE on the LJ13 energy and sorted pair
+  distances at 1e-3. LJ38 and variable-cell checks are tracked as 24.7.11.
 - Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
   image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
   boundary images are tracked as Task 24.13.7.
@@ -89,6 +92,9 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- LJ cluster optimization (Task 24.7.4): an in-test Lennard-Jones
+  calculator and FIRE/L-BFGS match ASE on the LJ13 energy and sorted pair
+  distances at 1e-3. LJ38 and variable-cell checks are tracked as 24.7.11.
 - Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
   image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
   boundary images are tracked as Task 24.13.7.
