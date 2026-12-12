@@ -96,10 +96,19 @@ the BVS comparison still covers them.
 
 ## RDF, PDF and fingerprints
 
-The RDF is a pair histogram with the normalization
-`g(r) = n(r) / (N rho 4 pi r^2 dr)`; partial functions use the concentration
-of the second element. A moving average can smooth every curve. The running
-coordination number integrates `rho g(r)` from zero. Bond angles use all
-neighbor pairs of every atom. The fingerprint stores the element fractions,
-the six cell parameters and the smoothed total RDF; its similarity is
-`0.4 * composition + 0.2 * cell + 0.4 * RDF` cosine terms.
+The RDF is a pair histogram with the exact ASE bin convention: a distance is
+placed in `ceil(d / dr)` and the shell volume is
+`4 pi / 3 ((i+1)^3 - i^3) dr^3`. Partial functions use the concentration of
+the second element. A moving average can smooth every curve. The running
+coordination number integrates `rho g(r)` from zero. A self-image pair
+`i == i` contributes one neighbor, not two; before Task 24.4.5 this
+double-counted the lattice images in small primitive cells, which made the
+RDF of a primitive and a conventional cell disagree by a factor two on the
+second shell. Bond angles use all neighbor pairs of every atom.
+
+The fingerprint stores the element fractions, the input cell parameters for
+reporting, the cell volume per atom and the smoothed total RDF; its
+similarity is `0.4 * composition + 0.2 * volume_per_atom + 0.4 * RDF` cosine
+terms. The volume and RDF terms are invariant under the 24.1.2 cell variants
+(primitive/conventional, supercell, origin shift, rotation and axis
+permutation); polymorphs stay separated (Task 24.4.5).
