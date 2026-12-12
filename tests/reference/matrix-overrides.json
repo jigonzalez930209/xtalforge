@@ -2622,6 +2622,19 @@
       "reference": "RDKit 2026.9.3 MolFromSmiles",
       "material_set": "22 molecules",
       "tier": "ci"
+    },
+    "parity:sketch_roundtrip": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_smiles_rdkit.rs",
+      "tolerance": 1e-12,
+      "unit": "mismatches",
+      "metric": "exact graph isomorphism after from_smiles/to_smiles on 22 molecules",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 MolFromSmiles",
+      "material_set": "22 molecules",
+      "tier": "ci"
     }
   }
 }
