@@ -9,7 +9,7 @@ use crate::md::barostat::Barostat;
 use crate::md::random::SeededRng;
 use crate::md::sampling::{Recorder, SampleInput};
 use crate::md::thermostat::Thermostat;
-use crate::md::{AMU_TO_EV_FS2_PER_A2, KB_EV_PER_K, MdOptions, MdResult, degrees_of_freedom};
+use crate::md::{AMU_TO_EV_FS2_PER_A2, KB_EV_PER_K, MdOptions, MdResult};
 use crate::run::{ProgressEvent, RunControl};
 use crate::structure_util::with_frac;
 
@@ -60,7 +60,6 @@ pub(crate) fn run(
     let mut positions = structure.cart_sites();
     let mut velocities = initial_velocities(&masses, options.initial_temperature, &mut rng);
     remove_com_momentum(&masses, &mut velocities);
-    let dof = degrees_of_freedom(n_atoms);
     let mut state = evaluate(calculator, structure, lattice, &positions)?;
     let mut kinetic = kinetic_energy(&velocities, &masses);
     let initial_energy = state.energy + kinetic;
@@ -81,7 +80,6 @@ pub(crate) fn run(
             options,
             &state,
             kinetic,
-            dof,
             pressure,
         );
     }
@@ -140,7 +138,6 @@ pub(crate) fn run(
                 options,
                 &state,
                 kinetic,
-                dof,
                 pressure,
             );
         }
@@ -171,10 +168,10 @@ fn record_step(
     options: &MdOptions,
     state: &State,
     kinetic: f64,
-    dof: f64,
     pressure_gpa: f64,
 ) {
     let volume = state.lattice.volume().abs();
+    let dof = crate::md::degrees_of_freedom(state.positions.len());
     let temperature = 2.0 * kinetic / (dof * KB_EV_PER_K);
     let max_force = state
         .forces
