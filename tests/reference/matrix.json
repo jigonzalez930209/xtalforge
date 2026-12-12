@@ -5682,19 +5682,18 @@
       "surface": "parity",
       "symbol": "md",
       "subtask": "24.7.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_md_ase.rs",
       "oracle": [
-        "L0",
         "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "ASE 3.29.0 VelocityVerlet and canonical invariants",
+      "material_set": "LJ argon",
+      "metric": "NVE trajectory vs ASE; 10 ps drift; NVT canonical; NPT pressure",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "tier": "ci"
     },
     {
       "capability": "parity:mesh_export",

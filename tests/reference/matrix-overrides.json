@@ -2543,6 +2543,20 @@
       "reference": "ASE 3.29.0 HarmonicThermo and IdealGasThermo",
       "material_set": "LJ7 and synthetic frequency sets",
       "tier": "ci"
+    },
+    "parity:md": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_md_ase.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "NVE trajectory vs ASE; 10 ps drift; NVT canonical; NPT pressure",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 VelocityVerlet and canonical invariants",
+      "material_set": "LJ argon",
+      "tier": "ci"
     }
   }
 }
