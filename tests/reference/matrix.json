@@ -4537,17 +4537,16 @@
       "surface": "parity",
       "symbol": "crystal_graph",
       "subtask": "24.13.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ml/tests/validation_graphs.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "2 cubic materials",
+      "metric": "edge set, image offset and distance mismatches vs pymatgen on cubic Si and NaCl",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

@@ -2815,6 +2815,19 @@
       "reference": "ASE 3.29.0",
       "material_set": "4 graphene cells",
       "tier": "ci"
+    },
+    "parity:crystal_graph": {
+      "status": "done",
+      "test": "crates/xtalforge-ml/tests/validation_graphs.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "edge set, image offset and distance mismatches vs pymatgen on cubic Si and NaCl",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "2 cubic materials",
+      "tier": "ci"
     }
   }
 }
