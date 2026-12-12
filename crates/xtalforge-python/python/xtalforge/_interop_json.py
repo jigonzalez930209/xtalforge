@@ -76,6 +76,7 @@ def build_document(name, entries, periodic, lattice, interop_data, cartesian=Fal
         interop_data["cart_origin"] = origin
         interop_data["padding"] = MOLECULE_PADDING
     for site, entry in zip(document_data["sites"], entries):
+        site["element"] = entry["element"]
         site["label"] = entry["label"]
         site["occupancy"] = min(max(float(entry["occupancy"]), 0.0), 1.0)
         site["charge"] = entry["charge"]

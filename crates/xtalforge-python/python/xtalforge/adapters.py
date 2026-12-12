@@ -106,10 +106,13 @@ def _ase_calculator_results(calculator):
 def ase_to_structure_json(atoms):
     """Returns a structure document for an ASE ``Atoms`` object."""
     symbols = [str(symbol) for symbol in atoms.get_chemical_symbols()]
+    arrays = getattr(atoms, "arrays", None) or {}
+    stored = arrays.get("xtalforge_elements")
+    if stored is not None and len(stored) == len(symbols):
+        symbols = [str(symbol) for symbol in stored]
     positions = [[float(value) for value in point] for point in atoms.get_positions()]
     cell = _ase_cell(atoms)
     pbc = _ase_pbc(atoms)
-    arrays = getattr(atoms, "arrays", None) or {}
     charges = _optional_array(arrays, ("initial_charges", "charges"))
     moments = _optional_array(
         arrays, ("initial_magmoms", "initial_magnetic_moments", "magnetic_moments")
@@ -177,6 +180,7 @@ def structure_to_ase(structure_json):
     interop = _interop(document)
     lattice = document["lattice"]
     symbols = [site["element"] for site in sites]
+    ase_symbols = ["H" if symbol in ("D", "T") else symbol for symbol in symbols]
     positions = [_cart(site["frac"], lattice) for site in sites]
     if interop.get("molecule"):
         origin = interop.get("cart_origin") or [0.0, 0.0, 0.0]
@@ -188,7 +192,9 @@ def structure_to_ase(structure_json):
     else:
         cell = lattice
         pbc = interop.get("pbc") or [True, True, True]
-    atoms = Atoms(symbols=symbols, positions=positions, cell=cell, pbc=pbc)
+    atoms = Atoms(symbols=ase_symbols, positions=positions, cell=cell, pbc=pbc)
+    if any(symbol != ase for symbol, ase in zip(symbols, ase_symbols)):
+        atoms.set_array("xtalforge_elements", numpy.asarray(symbols))
 
     count = len(sites)
     charges = _aligned(interop.get("charges"), count)
@@ -203,6 +209,8 @@ def structure_to_ase(structure_json):
     if tags is not None:
         atoms.set_tags([int(value) for value in tags])
     occupancy = _aligned(interop.get("occupancy"), count)
+    if occupancy is None:
+        occupancy = [float(site.get("occupancy", 1.0)) for site in sites]
     if occupancy is not None:
         atoms.set_array("occupancy", numpy.asarray(occupancy, dtype=float))
     labels = _aligned(interop.get("labels"), count)
@@ -230,7 +238,8 @@ def _pymatgen_species(site):
     entries = []
     if hasattr(species, "items"):
         for key, value in species.items():
-            element = getattr(key, "element", key)
+            text = str(key)
+            element = text if text in ("D", "T") else getattr(key, "element", key)
             if not isinstance(element, str):
                 element = getattr(key, "symbol", str(element))
             entries.append((str(element), float(value), getattr(key, "oxi_state", None)))
@@ -271,7 +280,10 @@ def pymatgen_to_structure_json(value):
         species = _pymatgen_species(site)
         group = index + 1 if len(species) > 1 else None
         props = properties[index]
+        stored_element = props.get("xtalforge_element")
         for element, occupancy, charge in species:
+            if stored_element is not None and len(species) == 1:
+                element = str(stored_element)
             formal = charge if charge is not None else props.get("xtalforge_charge")
             entry_properties.append(props)
             entries.append(
@@ -305,7 +317,11 @@ def _pymatgen_groups(sites):
     order, groups = [], {}
     for index, site in enumerate(sites):
         group = site.get("disorder_group")
-        key = ("group", group) if group is not None else ("site", index)
+        if group is not None:
+            position = tuple(round(float(value), 6) for value in site["frac"])
+            key = ("group", group, position)
+        else:
+            key = ("site", index)
         if key not in groups:
             groups[key] = []
             order.append(key)
@@ -352,6 +368,7 @@ def structure_to_pymatgen(structure_json):
         if moments is not None and len(moments) == len(sites) and moments[index]:
             site_properties["xtalforge_magnetic_moment"] = float(moments[index])
         site_properties["xtalforge_label"] = first["label"]
+        site_properties["xtalforge_element"] = first["element"]
         species_list.append(entries)
         properties.append(site_properties)
         point = _cart(first["frac"], lattice)
