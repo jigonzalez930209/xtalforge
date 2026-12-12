@@ -92,7 +92,7 @@ pub use engine_export::{
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 pub use forcefield::{
     ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_optimize_text, ff_prepare_info,
-    ff_thermo_info, ff_types_info, ff_vibrations_info,
+    ff_selection_rules_info, ff_thermo_info, ff_types_info, ff_vibrations_info,
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use lebail_export::powder_lebail_info;

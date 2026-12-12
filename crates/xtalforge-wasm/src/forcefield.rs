@@ -213,6 +213,55 @@ pub fn ff_ir_info(text: &str, fwhm: f64) -> Result<JsValue, JsValue> {
     Ok(object.into())
 }
 
+/// Returns the IR/Raman selection rules from the molecular point group.
+///
+/// # Errors
+///
+/// Returns a JavaScript `Error` for invalid text, a failed Hessian or an
+/// unsupported point group.
+#[wasm_bindgen]
+pub fn ff_selection_rules_info(text: &str, tolerance: f64) -> Result<JsValue, JsValue> {
+    let (p1, modes) = p1_modes(text, 0.005)?;
+    let rules = xtalforge::ff::selection_rules(&p1, &modes, tolerance).map_err(ff_error)?;
+    let object = js_sys::Object::new();
+    set(
+        &object,
+        "point_group",
+        JsValue::from_str(&rules.point_group),
+    );
+    set(&object, "order", JsValue::from_f64(rules.order as f64));
+    set(
+        &object,
+        "has_inversion",
+        JsValue::from_bool(rules.has_inversion),
+    );
+    set(
+        &object,
+        "ir_active",
+        JsValue::from_f64(rules.ir_active as f64),
+    );
+    set(
+        &object,
+        "raman_active",
+        JsValue::from_f64(rules.raman_active as f64),
+    );
+    set(
+        &object,
+        "mutual_exclusion",
+        JsValue::from_bool(rules.mutual_exclusion),
+    );
+    let activities = js_sys::Array::new();
+    for activity in &rules.activities {
+        let item = js_sys::Object::new();
+        set(&item, "mode", JsValue::from_f64(activity.mode as f64));
+        set(&item, "ir", JsValue::from_bool(activity.ir));
+        set(&item, "raman", JsValue::from_bool(activity.raman));
+        activities.push(&item.into());
+    }
+    set(&object, "activities", activities.into());
+    Ok(object.into())
+}
+
 /// Returns harmonic thermochemistry.
 ///
 /// # Errors
