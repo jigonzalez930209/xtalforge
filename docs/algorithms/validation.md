@@ -127,6 +127,8 @@ fails when an export has no row or a `done` row has no test.
 | LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
 | Vibrations | `tests/reference/materials/vibrations.json` | ASE 3.29.0 Vibrations | 0.1 cm^-1 on LJ7; six zero modes | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
+| Molecular dynamics NVE | `tests/reference/materials/md_argon.json` | ASE 3.29.0 VelocityVerlet | trajectory 1e-6 A; 10 ps drift 1e-3 eV | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
+| Molecular dynamics NVT/NPT | analytic canonical and barostat targets | L1 | kinetic mean/variance 3 SE; pressure 0.1 GPa | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
 | Phonon dispersion | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 | 0.01 cm^-1 on LJ argon (3x3x3) | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Phonon thermal properties | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 ThermalProperties | 2e-6 relative free energy; 1e-5 entropy | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Analytic 1D chain | `sqrt(4k/m) sin(pi q)` | L1 | 1e-8 cm^-1 | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
