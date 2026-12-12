@@ -1,0 +1,67 @@
+{
+  "generator": "scripts/reference/materials/polymers.py",
+  "tool_versions": {
+    "rdkit": "2026.9.3",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/polymers.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "atom_count_exact": 0.0,
+    "density_relative": 1e-06,
+    "distance_angstrom": 1e-09
+  },
+  "cases": [
+    {
+      "smiles": "CC",
+      "monomers": 10,
+      "target_density": 1.0,
+      "atoms": 20,
+      "elements": {
+        "C": 20
+      },
+      "density": 0.9999999996544212,
+      "min_pair_distance": 1.4600000381469673,
+      "min_nonbond_distance": 3.000000038146966,
+      "bond_count": 20,
+      "mean_bond": 1.5000000190734848,
+      "rdkit_valid": true,
+      "rdkit_smiles": "C1CCCCCCCCCCCCCCCCCCC1"
+    },
+    {
+      "smiles": "C=C",
+      "monomers": 10,
+      "target_density": 1.0,
+      "atoms": 20,
+      "elements": {
+        "C": 20
+      },
+      "density": 0.9999999996544211,
+      "min_pair_distance": 1.3397999999999997,
+      "min_nonbond_distance": 2.79980003814697,
+      "bond_count": 20,
+      "mean_bond": 1.399900019073487,
+      "rdkit_valid": true,
+      "rdkit_smiles": "C1=CC=CC=CC=CC=CC=CC=CC=CC=CC=C1"
+    },
+    {
+      "smiles": "CCO",
+      "monomers": 10,
+      "target_density": 1.0,
+      "atoms": 30,
+      "elements": {
+        "C": 20,
+        "O": 10
+      },
+      "density": 0.9817813180597995,
+      "min_pair_distance": 1.3900000452995234,
+      "min_nonbond_distance": 2.4258263196967174,
+      "bond_count": 30,
+      "mean_bond": 1.4533333484331765,
+      "rdkit_valid": true,
+      "rdkit_smiles": "C1COCCOCCOCCOCCOCCOCCOCCOCCOCCO1"
+    }
+  ]
+}
