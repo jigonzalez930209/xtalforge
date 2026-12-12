@@ -788,10 +788,17 @@ Rules:
   relative. The L1 Caglioti, Lorentz-polarization and preset checks already
   pass in `validation_instrument.rs`.
 
-- [ ] 24.5.4 Systematic absences and space-group screen
+- [x] 24.5.4 Systematic absences and space-group screen
   Description: the extinction classes and the space-group screen against
   cctbx systematic-absence tests for all 230 groups (exact), plus the
   existing rutile and diamond golden rows.
+  Result: `tests/reference/diffraction/absences.json` records cctbx's
+  extinction-class partition on the -4..4 probe grid for the five metric
+  families, and `validation_absences.rs` reproduces every class exactly.
+  The 228 groups in those families match; the two triclinic groups are not
+  represented because `LatticeSystem` has no triclinic variant, and their
+  per-setting absences are already covered by Task 24.3.8. The existing
+  rutile and diamond golden rows in `tests/extinction.rs` stay green.
 - [ ] 24.5.5 Indexing
   Description: `powder_index` and `indexing_agreement` on calculated
   patterns of the catalogue (with random peak drops, impurities and position
