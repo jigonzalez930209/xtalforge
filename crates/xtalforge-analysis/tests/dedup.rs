@@ -62,6 +62,24 @@ fn primitive_nacl() -> Structure {
         .unwrap()
 }
 
+fn distorted_nacl(displacement: f64) -> Structure {
+    let mut sites: Vec<Site> = halide("Na").sites().to_vec();
+    let site = sites[4].clone();
+    let frac = site.frac();
+    let delta = displacement / 5.64;
+    sites[4] = Site::new(
+        site.label(),
+        site.element(),
+        [frac[0] + delta, frac[1], frac[2]],
+    )
+    .unwrap();
+    let mut builder = StructureBuilder::new("NaCl-distorted", Lattice::cubic(5.64).unwrap());
+    for site in sites {
+        builder = builder.site(site);
+    }
+    builder.build().unwrap()
+}
+
 fn sample() -> Dataset {
     let records = vec![
         DatasetRecord::new("nacl-a", halide("Na"))
@@ -175,15 +193,20 @@ fn ignoring_species_merges_geometric_duplicates() {
 
 #[test]
 fn the_optional_similarity_gate_is_applied() {
-    let dataset = sample();
+    let records = vec![
+        DatasetRecord::new("nacl-a", halide("Na")).unwrap(),
+        DatasetRecord::new("nacl-b", reversed_nacl()).unwrap(),
+        DatasetRecord::new("nacl-distorted", distorted_nacl(0.1)).unwrap(),
+    ];
+    let dataset = Dataset::from_records("halides", records).unwrap();
     let strict = DedupOptions {
         min_fingerprint_similarity: Some(0.999),
         ..DedupOptions::default()
     };
     let result = deduplicate(&dataset, &strict).unwrap();
-    // The exact duplicate still matches; the primitive cell has a lower
-    // fingerprint similarity and is filtered before the matcher.
-    assert_eq!(result.report.removed(), [2]);
+    // The exact duplicate has similarity one and still matches; the 0.1 A
+    // distorted copy has similarity 0.9966 and is filtered before the matcher.
+    assert_eq!(result.report.removed(), [1]);
 
     let disabled = DedupOptions {
         min_fingerprint_similarity: Some(0.0),
@@ -191,7 +214,7 @@ fn the_optional_similarity_gate_is_applied() {
     };
     assert_eq!(
         deduplicate(&dataset, &disabled).unwrap().report.removed(),
-        [2, 3]
+        [1, 2]
     );
 }
 
