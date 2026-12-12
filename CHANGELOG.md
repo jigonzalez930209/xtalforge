@@ -18,11 +18,27 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Instrument L1 validation (Task 24.5.3): Caglioti FWHM and the
+  Lorentz-polarization factors match their analytic laws at 1e-12, and the
+  seven presets are checked against their documented coefficients. GSAS-II
+  point-by-point profiles are tracked as Task 24.5.12.
+- Anisotropic U convention (Task 24.5.11): the CIF tensor is applied unchanged
+  to every P1 image, matching cctbx/gemmi; a controlled two-image test freezes
+  the convention. The non-symmetry-invariant Al2O3/calcite CIF tensors remain
+  an external-data deviation.
 - Anisotropic structure-factor reference (Task 24.5.11): an image rotation
   `R U R^T` was implemented and proved analytically, but it changes the
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Instrument L1 validation (Task 24.5.3): Caglioti FWHM and the
+  Lorentz-polarization factors match their analytic laws at 1e-12, and the
+  seven presets are checked against their documented coefficients. GSAS-II
+  point-by-point profiles are tracked as Task 24.5.12.
+- Anisotropic U convention (Task 24.5.11): the CIF tensor is applied unchanged
+  to every P1 image, matching cctbx/gemmi; a controlled two-image test freezes
+  the convention. The non-symmetry-invariant Al2O3/calcite CIF tensors remain
+  an external-data deviation.
 - Anisotropic structure-factor reference (Task 24.5.11): recorded that
   cctbx/gemmi expanded sites repeat the unrotated `U_ij` tensor, so the
   anisotropic oracle and the engine rotation still need a common validated
