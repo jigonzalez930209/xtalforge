@@ -130,12 +130,13 @@ pub fn add_hydrogens(structure: &Structure, options: &HydrogenOptions) -> Result
         let Some(valence) = target_valence(site.element()) else {
             continue;
         };
-        let (directions, used_order) = bonded_directions(&p1, &graph, atom_index)?;
-        let missing = usize::from(valence).saturating_sub(round_order(used_order));
+        let (directions, used_order, max_order) = bonded_directions(&p1, &graph, atom_index)?;
+        let missing = inference_missing(site.element(), formal_charge(site), used_order)
+            .unwrap_or_else(|| usize::from(valence).saturating_sub(round_order(used_order)));
         if missing == 0 {
             continue;
         }
-        let angle = ideal_angle(site.element(), &angles);
+        let angle = hybrid_angle(site.element(), max_order, &angles);
         let targets = hydrogen_directions(&directions, missing, angle)?;
         let length = bond_length(site.element(), options);
         let Some(atom) = p1.atoms.get(atom_index) else {
@@ -214,6 +215,29 @@ fn bond_length(element: &str, options: &HydrogenOptions) -> f64 {
     }
 }
 
+/// Formal charge of a site when the stored charge is a near-integer value.
+fn formal_charge(site: &Site) -> i32 {
+    let Some(charge) = site.charge() else {
+        return 0;
+    };
+    if !charge.is_finite() || (charge - charge.round()).abs() > 1e-6 {
+        return 0;
+    }
+    charge.round() as i32
+}
+
+/// X-H angle selected from the strongest bond: 180 for sp, 120 for sp2 and
+/// the element default otherwise.
+fn hybrid_angle(element: &str, max_order: f64, angles: &BTreeMap<String, f64>) -> f64 {
+    if max_order >= 2.5 {
+        180.0
+    } else if max_order >= 1.5 {
+        TRIGONAL
+    } else {
+        ideal_angle(element, angles)
+    }
+}
+
 /// Ideal X-H angle for one element.
 fn ideal_angle(element: &str, angles: &BTreeMap<String, f64>) -> f64 {
     if let Some(angle) = angles.get(element) {
@@ -275,7 +299,7 @@ fn bonded_directions(
     p1: &P1Cell,
     graph: &BondGraph,
     index: usize,
-) -> Result<(Vec<[f64; 3]>, f64), Error> {
+) -> Result<(Vec<[f64; 3]>, f64, f64), Error> {
     let Some(atom) = p1.atoms.get(index) else {
         return Err(Error::InvalidInput(format!(
             "atom {index} is outside the P1 cell"
@@ -283,11 +307,13 @@ fn bonded_directions(
     };
     let mut directions = Vec::new();
     let mut used_order = 0.0;
+    let mut max_order = 0.0_f64;
     for bond_index in graph.bonds_of(index) {
         let Some(bond) = graph.bonds.get(*bond_index) else {
             continue;
         };
         used_order += bond.order;
+        max_order = max_order.max(bond.order);
         let other = if bond.i == index { bond.j } else { bond.i };
         let Some(neighbour) = p1.atoms.get(other) else {
             continue;
@@ -305,5 +331,5 @@ fn bonded_directions(
         }
         directions.push(normalized(p1.lattice.to_cart(image))?);
     }
-    Ok((directions, used_order))
+    Ok((directions, used_order, max_order))
 }
