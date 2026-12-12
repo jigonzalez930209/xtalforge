@@ -1,29 +1,24 @@
-"""Single-crystal structure factors on the IT92 model (Task 24.5.2).
+"""Single-crystal structure factors on the IT92 model (Task 24.5.2/24.5.11).
 
-The reference is an independent Python sum over the P1 atoms with cctbx's
-IT92 form factors, the same model as the Rust engine. It stores every
-reflection in the 5-80 degree Cu K-alpha window: hkl, d, 2-theta, real and
-imaginary parts and |F|^2. The Rust test compares the same hkl and the HKL
-export.
+gemmi supplies the symmetry expansion and rotates each site's Cartesian
+anisotropic `U_ij` into the image frame (`R_cart U R_cart^T`); cctbx supplies
+the IT92 form factors. The sum is an independent Python implementation of the
+same model as the Rust engine. The fixture stores every reflection in the
+5-80 degree Cu K-alpha window.
 """
 
 from __future__ import annotations
 
 import argparse
 import math
-import re
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-from cctbx import xray  # noqa: E402
 from cctbx.eltbx import xray_scattering  # noqa: E402
-
-CHARGE = re.compile(r"\b([A-Z][a-z]?)(?:\d*[+-])")
-ELEMENT = re.compile(r"[A-Z][a-z]?")
+import gemmi  # noqa: E402
 
 FILES = [
     common.ROOT / "tests" / "corpus" / "simple" / name
@@ -41,67 +36,65 @@ def form_factor(symbol: str, s: float) -> float:
     return float(xray_scattering.it1992(symbol).fetch().at_x(s))
 
 
-def expanded_sites(path: Path):
-    text = CHARGE.sub(r"\1", path.read_text())
-    with tempfile.NamedTemporaryFile("w", suffix=".cif", delete=False) as handle:
-        handle.write(text)
-        temporary = Path(handle.name)
-    try:
-        structure = list(xray.structure.from_cif(file_path=str(temporary)).values())[0]
-    finally:
-        temporary.unlink(missing_ok=True)
-    sites = []
-    for scatterer in structure.expand_to_p1().scatterers():
-        u_star = tuple(float(value) for value in scatterer.u_star)
-        anisotropic = all(value >= 0.0 for value in u_star)
-        sites.append(
-            (
-                ELEMENT.match(scatterer.scattering_type).group(0),
-                tuple(scatterer.site),
-                max(0.0, float(scatterer.u_iso)),
-                u_star if anisotropic else None,
+def expanded_atoms(path: Path):
+    small = gemmi.read_small_structure(str(path))
+    cell = small.cell
+    orthogonal = cell.orth.mat
+    inverse = orthogonal.inverse()
+    operations = small.spacegroup.operations()
+    atoms = []
+    for site in small.sites:
+        for operation in operations:
+            position = operation.apply_to_xyz(
+                [site.fract.x, site.fract.y, site.fract.z]
             )
-        )
-    return sites
-
-
-def site_parameters(symbol, frac, sites):
-    best = (0.0, None)
-    distance = 1.0
-    for candidate, position, u_iso, u_star in sites:
-        if candidate != symbol:
-            continue
-        value = sum(
-            ((coordinate - target + 0.5) % 1.0 - 0.5) ** 2
-            for coordinate, target in zip(frac, position)
-        )
-        if value < distance:
-            best = (u_iso, u_star)
-            distance = value
-    return best
+            frac = tuple(value % 1.0 for value in position)
+            rotation = gemmi.Mat33(
+                [
+                    [operation.rot[row][column] / 24.0 for column in range(3)]
+                    for row in range(3)
+                ]
+            )
+            cartesian = orthogonal.multiply(rotation).multiply(inverse)
+            aniso = (
+                site.aniso.transformed_by(cartesian)
+                if site.aniso.nonzero()
+                else None
+            )
+            atoms.append(
+                (
+                    site.element.name,
+                    frac,
+                    float(site.occ),
+                    None if aniso is None else float(site.u_iso),
+                    aniso,
+                )
+            )
+    unique = {}
+    for atom in atoms:
+        key = (atom[0], tuple(round(value, 5) for value in atom[1]))
+        unique.setdefault(key, atom)
+    return cell, list(unique.values())
 
 
 def case_for(path: Path) -> dict:
-    from pymatgen.core import Structure
-
-    structure = Structure.from_file(str(path))
-    lattice = structure.lattice
+    cell, atoms = expanded_atoms(path)
     total_scattering = sum(
-        fraction * form_factor(species.symbol, 0.0)
-        for site in structure
-        for species, fraction in site.species.items()
+        occupancy * form_factor(element, 0.0)
+        for element, _, occupancy, _, _ in atoms
     )
-    sites = expanded_sites(path)
     d_min = WAVELENGTH / (2.0 * math.sin(math.radians(40.0)))
-    lengths = lattice.abc
-    limits = [int(math.ceil(length / d_min)) + 1 for length in lengths]
+    limits = [
+        int(math.ceil(length / d_min)) + 1
+        for length in (cell.a, cell.b, cell.c)
+    ]
     reflections = []
     for h in range(-limits[0], limits[0] + 1):
         for k in range(-limits[1], limits[1] + 1):
             for l in range(-limits[2], limits[2] + 1):
                 if h == 0 and k == 0 and l == 0:
                     continue
-                d = lattice.d_hkl((h, k, l))
+                d = cell.calculate_d((h, k, l))
                 sine = WAVELENGTH / (2.0 * d)
                 if sine >= 1.0:
                     continue
@@ -110,33 +103,27 @@ def case_for(path: Path) -> dict:
                     continue
                 s = 1.0 / (2.0 * d)
                 total = 0.0 + 0.0j
-                for site in structure:
-                    for species, fraction in site.species.items():
-                        u_iso, u_star = site_parameters(
-                            species.symbol, site.frac_coords, sites
+                for element, frac, occupancy, u_iso, aniso in atoms:
+                    phase = 2.0 * math.pi * (
+                        h * frac[0] + k * frac[1] + l * frac[2]
+                    )
+                    if aniso is None:
+                        exponent = 8.0 * math.pi * math.pi * (u_iso or 0.0) * s * s
+                    else:
+                        exponent = 2.0 * math.pi * math.pi * (
+                            h * h * aniso.u11
+                            + k * k * aniso.u22
+                            + l * l * aniso.u33
+                            + 2.0 * h * k * aniso.u12
+                            + 2.0 * h * l * aniso.u13
+                            + 2.0 * k * l * aniso.u23
                         )
-                        if u_star is None:
-                            exponent = 8.0 * math.pi * math.pi * u_iso * s * s
-                        else:
-                            exponent = 2.0 * math.pi * math.pi * (
-                                h * h * u_star[0]
-                                + k * k * u_star[1]
-                                + l * l * u_star[2]
-                                + 2.0 * h * k * u_star[3]
-                                + 2.0 * h * l * u_star[4]
-                                + 2.0 * k * l * u_star[5]
-                            )
-                        phase = 2.0 * math.pi * (
-                            h * site.frac_coords[0]
-                            + k * site.frac_coords[1]
-                            + l * site.frac_coords[2]
-                        )
-                        total += (
-                            fraction
-                            * form_factor(species.symbol, s)
-                            * math.exp(-exponent)
-                            * complex(math.cos(phase), math.sin(phase))
-                        )
+                    total += (
+                        occupancy
+                        * form_factor(element, s)
+                        * math.exp(-exponent)
+                        * complex(math.cos(phase), math.sin(phase))
+                    )
                 if abs(total) <= 1e-6 * total_scattering:
                     continue
                 reflections.append(
@@ -165,7 +152,7 @@ def main() -> int:
         generator="scripts/reference/diffraction/structure_factors.py",
         command="python scripts/reference/diffraction/structure_factors.py",
         inputs=FILES,
-        tool_versions=common.versions("cctbx-base", "pymatgen"),
+        tool_versions=common.versions("cctbx-base", "gemmi"),
         tolerances=TOLERANCES,
         cases=cases,
     )
