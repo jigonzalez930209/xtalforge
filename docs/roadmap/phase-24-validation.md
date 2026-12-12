@@ -1346,6 +1346,17 @@ Rules:
   centrosymmetric cases); intensities from Born charges and polarizability
   tensors against phonopy-spectroscopy recorded values; neutron-weighted DOS
   against phonopy with the same weights.
+  Result: the neutron-weighted DOS of LJ argon on a 4x4x4 mesh matches
+  phonopy at 4.2e-6 absolute (tolerance 1e-4) in
+  `validation_phonopy.rs`, and the mode weights are covered by the
+  closed-form `phonon_dos.rs` test. The IR/Raman selection rules and the
+  phonopy-spectroscopy intensities remain open in Task 24.10.9.
+- [ ] 24.10.9 IR/Raman selection rules and phonopy-spectroscopy
+  Description: validate the IR-active and Raman-active mode counts against
+  group-theory tables, the mutual exclusion rule in centrosymmetric cases,
+  and the Born-charge/polarizability intensities against recorded
+  phonopy-spectroscopy values. The neutron-weighted DOS already matches
+  phonopy in `validation_phonopy.rs`.
 - [ ] 24.10.6 Magnetic orderings
   Description: `magnetic_orderings` counts and symmetry-distinct
   configurations against pymatgen `MagneticStructureEnumerator` (exact).
