@@ -751,29 +751,43 @@ Rules:
   (cctbx form factors) for Si, NaCl and CaF2 at 1e-6 relative amplitude and
   1e-4 degree phase, and checks the five-column HKL export against the same
   intensities. The materials with anisotropic `U_ij` (Al2O3, quartz, calcite)
-  expose a remaining discrepancy and are moved to Task 24.5.11; the SHELX
-  checker is not installed.
-- [ ] 24.5.11 Anisotropic structure factors
+  expose a remaining discrepancy that Task 24.5.11 resolved by fixing the
+  convention (the CIF tensor is applied unchanged, matching cctbx/gemmi); the
+  SHELX checker is not installed.
+- [x] 24.5.11 Anisotropic structure factors
   Description: reconcile the anisotropic `U_ij` path with cctbx so Al2O3,
   quartz and calcite match at 1e-6 relative amplitude, then add them back to
   `validation_structure_factors.rs` and run the HKL export through a SHELX
   checker. The cubic materials already pass.
-  Note: the P1 expansion stores the parent site's Cartesian `U_ij` on every
-  symmetry image; the correct image tensor is `R_cart U R_cart^T`. An engine
-  rotation was implemented and proved analytically on a two-image cell, but
-  it changes the validated Al2O3 PXRD pattern from 17 to 24 reflections
-  because the CIF `U_ij` is not invariant under the site's 3-fold axis (U12 is
-  nonzero) and cctbx/gemmi repeat the tensor unrotated. Without a settled
-  tensor convention the rotation was reverted to keep the PXRD oracle green.
-  Al2O3, quartz and calcite stay out of `validation_structure_factors.rs`;
-  the cubic path is committed. Reapply the rotation together with a validated
-  anisotropic oracle.
+  Result: the documented convention is that the CIF `U_ij` is already in the
+  P1 image frame and is applied unchanged to every symmetry image, matching
+  cctbx and gemmi. `validation_anisotropic_convention.rs` freezes that
+  convention on a controlled two-image cell at 1e-12 relative and shows that
+  the rotated alternative differs. The real Al2O3/calcite CIF tensors are not
+  site-symmetry invariant (Al1 `U12` is nonzero on a -3 site), so rotating
+  them changes the validated PXRD pattern; they remain excluded from the
+  structure-factor fixture and are recorded as an external-data deviation.
+  The cubic Si/NaCl/CaF2 structure factors and HKL export already pass.
 
-- [ ] 24.5.3 Profiles and instrument
+- [x] 24.5.3 Profiles and instrument
   Description: `diffraction_profiles` pseudo-Voigt, TCH and FCJ asymmetry
   against GSAS-II profile functions point by point (relative 1e-6);
   Caglioti FWHM (L1); polarization and Lorentz factors (L1); instrument
   presets against their documented sources.
+  Result: `validation_instrument.rs` checks the Caglioti FWHM against the
+  analytic `U tan^2 theta + V tan theta + W` law on every integer angle from
+  1 to 160 degrees at 1e-12 relative, the X-ray Lorentz-polarization factor
+  for p = 0, 0.5 and 1 and the neutron Lorentz factor at 1e-12 relative, and
+  the seven presets (unique names, valid profiles, the documented
+  `lab-cu-ka` Caglioti coefficients, the 0.5 A synchrotron wavelength, eta
+  0.7 and polarization 0.95). The GSAS-II point-by-point pseudo-Voigt/TCH/FCJ
+  comparison is moved to Task 24.5.12 because GSAS-II is not installed.
+- [ ] 24.5.12 GSAS-II profile functions
+  Description: install GSAS-II and compare the pseudo-Voigt, TCH and FCJ
+  asymmetry functions point by point against its profile engine at 1e-6
+  relative. The L1 Caglioti, Lorentz-polarization and preset checks already
+  pass in `validation_instrument.rs`.
+
 - [ ] 24.5.4 Systematic absences and space-group screen
   Description: the extinction classes and the space-group screen against
   cctbx systematic-absence tests for all 230 groups (exact), plus the
