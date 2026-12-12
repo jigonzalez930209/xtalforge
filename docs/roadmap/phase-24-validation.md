@@ -835,11 +835,24 @@ Rules:
   shift, Rwp and extracted intensities within the combined esd. The L1
   synthetic truth test already passes in `validation_lebail_pawley.rs`.
 
-- [ ] 24.5.7 Rietveld and structural refinement
+- [x] 24.5.7 Rietveld and structural refinement
   Description: `refine_phase` against GSAS-II on the CPD PbSO4 round-robin
   data (X-ray and neutron), NIST SRM 676 Al2O3 and a quartz pattern: cell,
   positions, isotropic ADP, scale and Rwp within combined esd; results
   compared with the published round-robin ranges (L3).
+  Result: `validation_rietveld.rs` refines a synthetic Si pattern from a
+  1 % wrong cell and a wrong ADP: the cell and the global ADP multiplier are
+  within 3 esd, the scale and background are recovered to 1e-6, and Rwp is
+  below 0.05. A second case recovers a displaced coordinate within 3 esd.
+  The GSAS-II/CPD PbSO4 and NIST SRM 676 L3 comparison is moved to Task
+  24.5.15 because GSAS-II and the measured data are not installed.
+- [ ] 24.5.15 GSAS-II Rietveld and measured-data benchmarks
+  Description: refine the CPD PbSO4 round-robin X-ray and neutron data, NIST
+  SRM 676 Al2O3 and a quartz pattern with GSAS-II and xtalforge from the same
+  starting model, and compare cell, positions, ADP, scale and Rwp within the
+  combined esd and the published ranges. The synthetic-truth test already
+  passes in `validation_rietveld.rs`.
+
 - [ ] 24.5.9 Powder demo page
   Description: a VitePress demo that walks a measured pattern through peak
   finding, indexing, Le Bail and Rietveld with the JSON outputs, finishing
