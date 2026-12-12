@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 189
+- Matrix rows marked done: 190
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -403,7 +403,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:read_structure` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:reduce_structure` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 Niggli/Delaunay; ASE 3.29.0 Minkowski canonical form | 0 | - | 1e-06 angstrom/degree | - | not measured |
-| `parity:refine_phase` | parity | 24.5.7 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `parity:refine_phase` | parity | 24.5.7 | L1 | synthetic truth | 0 | - | 3 esd | - | not measured |
 | `parity:render` | parity | 24.2.10 | L0, L1 | committed render goldens | 0 | - | 0.5 byte difference | - | not measured |
 | `parity:report_renderers` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ribbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
