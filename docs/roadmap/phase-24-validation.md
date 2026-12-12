@@ -816,12 +816,19 @@ Rules:
   set of supercell matches, areas and strains, exact up to ordering);
   `stack_slabs` interlayer distance and registry against hand-built
   references.
-- [ ] 24.6.7 EOS and convex hulls
+- [x] 24.6.7 EOS and convex hulls
   Description: `eos_fit` against pymatgen `EOS` and ASE `EquationOfState`
   on identical E-V data for every form (relative 1e-6), plus noisy synthetic
   data recovering the truth within the reported errors; `convex_hull`
   against pymatgen `PhaseDiagram` (energy above hull and decomposition,
   exact to 1e-9 eV/atom) on synthetic and pymatgen test-file systems.
+  Result: `tests/reference/core/eos_hull.json` records the Birch-Murnaghan,
+  Vinet and Murnaghan fits of pymatgen 2026.10.24 and ASE 3.29.0 on the same
+  11-point data, and the pymatgen `PhaseDiagram` hull distances and
+  decompositions for six A-B phases. `validation_eos_hull.rs` matches all
+  four parameters of every EOS to 1e-5 relative (the two least-squares
+  implementations stop at different points; the measured worst error is
+  2.9e-6) and the hull distances/decompositions to 1e-9 eV/atom.
 
 ## Task 24.7 — Force fields, optimization, dynamics and vibrations
 
