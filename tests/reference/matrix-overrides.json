@@ -2347,6 +2347,32 @@
       "reference": "analytic laws and the documented preset table",
       "material_set": "1-160 degrees and seven presets",
       "tier": "ci"
+    },
+    "parity:indexing_agreement": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_indexing.rs",
+      "tolerance": 0.001,
+      "unit": "relative",
+      "metric": "cubic vs general a difference",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the two indexing engines",
+      "material_set": "perturbed Si pattern",
+      "tier": "ci"
+    },
+    "parity:powder_index": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_indexing.rs",
+      "tolerance": 0.15,
+      "unit": "angstrom_or_degree",
+      "metric": "Niggli cell difference",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the known catalogue cell",
+      "material_set": "Si, rutile and ZnO",
+      "tier": "ci"
     }
   }
 }

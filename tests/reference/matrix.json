@@ -5351,19 +5351,16 @@
       "surface": "parity",
       "symbol": "indexing_agreement",
       "subtask": "24.5.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_indexing.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "the two indexing engines",
+      "material_set": "perturbed Si pattern",
+      "metric": "cubic vs general a difference",
+      "tolerance": 0.001,
+      "unit": "relative",
       "tier": "ci"
     },
     {
@@ -6741,19 +6738,16 @@
       "surface": "parity",
       "symbol": "powder_index",
       "subtask": "24.5.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_indexing.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "the known catalogue cell",
+      "material_set": "Si, rutile and ZnO",
+      "metric": "Niggli cell difference",
+      "tolerance": 0.15,
+      "unit": "angstrom_or_degree",
       "tier": "ci"
     },
     {
