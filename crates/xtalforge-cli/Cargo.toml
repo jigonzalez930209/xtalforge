@@ -57,3 +57,6 @@ assets = [
 
 [package.metadata.docs.rs]
 all-features = true
+
+[dev-dependencies]
+xtalforge-testkit = { workspace = true }
