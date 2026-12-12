@@ -124,6 +124,7 @@ fails when an export has no row or a `done` row has no test.
 | Automatic run | `validation_automatic.rs` | tetragonal TiO2 synthetic pattern | cell within 0.05 Angstrom; all six steps present | `crates/xtalforge-analysis/tests/validation_automatic.rs` |
 | Rietveld | `validation_rietveld.rs` | synthetic Si and displaced-coordinate truth | cell/ADP/position within 3 esd; scale/background 1e-6; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_rietveld.rs` |
 | Le Bail and Pawley | `validation_lebail_pawley.rs` | synthetic CsCl truth with noise | cell/zero within 3 esd; intensities within 3 combined esd; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_lebail_pawley.rs` |
+| Ewald | `tests/reference/materials/ewald.json` | pymatgen 2026.10.24 EwaldSummation | 1e-7 relative on six ionic crystals | `crates/xtalforge-ff/tests/validation_ewald_pymatgen.rs` |
 | Interstitials | `tests/reference/materials/interstitials.json` | pymatgen-analysis-defects 2026.10.24 | count and symmetry-equivalent positions 1e-2 Angstrom on six materials | `crates/xtalforge-analysis/tests/validation_interstitials.rs` |
 | Point defects | `tests/reference/materials/defects.json` | pymatgen 2026.10.24 and spglib 2.8.0 orbits | exact per-element orbit counts on 35 materials | `crates/xtalforge-analysis/tests/validation_defects.rs` |
 | Wulff shape | `tests/reference/materials/wulff.json` | pymatgen 2026.10.24 WulffShape | 1e-6 relative volume/area/shape factor/anisotropy; cube exact | `crates/xtalforge-analysis/tests/validation_wulff.rs` |
@@ -173,6 +174,7 @@ fails when an export has no row or a `done` row has no test.
 | Deform/rattle | analytic `x' = F x`, target volume/density, half-normal radial CDF | L0/L1 on Si and a 10,648-atom cell | 1e-12; 3 binomial standard errors | `crates/xtalforge-core/tests/validation_edits.rs` |
 | Interpolation and edits | `tests/reference/core/interpolate.json` | pymatgen 2026.10.24 on a triclinic cell | 1e-12 fractional; hand-built command lists and exact undo | `crates/xtalforge-core/tests/validation_interpolate.rs`, `crates/xtalforge-commands/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
+| Ewald | `tests/reference/materials/ewald.json` | pymatgen 2026.10.24 EwaldSummation | 1e-7 relative on six ionic crystals | `crates/xtalforge-ff/tests/validation_ewald_pymatgen.rs` |
 | Interstitials | `tests/reference/materials/interstitials.json` | pymatgen-analysis-defects 2026.10.24 | count and symmetry-equivalent positions 1e-2 Angstrom on six materials | `crates/xtalforge-analysis/tests/validation_interstitials.rs` |
 | Point defects | `tests/reference/materials/defects.json` | pymatgen 2026.10.24 and spglib 2.8.0 orbits | exact per-element orbit counts on 35 materials | `crates/xtalforge-analysis/tests/validation_defects.rs` |
 | Wulff shape | `tests/reference/materials/wulff.json` | pymatgen 2026.10.24 WulffShape | 1e-6 relative volume/area/shape factor/anisotropy; cube exact | `crates/xtalforge-analysis/tests/validation_wulff.rs` |

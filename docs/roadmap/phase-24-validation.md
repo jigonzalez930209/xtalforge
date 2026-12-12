@@ -1029,8 +1029,17 @@ Rules:
   DDEC-derived charges shipped in the CoRE `pacman` files.
   Note: `validation_ewald.rs` matches the analytic NaCl (1.747565), CsCl
   (1.762675) and zinc-blende (1.638055) constants and shows independence of
-  the Ewald split to 1e-6. Fluorite, wurtzite, QEq/EQeq/EEQ and the DDEC
+  the Ewald split to 1e-6. `validation_ewald_pymatgen.rs` now matches
+  pymatgen `EwaldSummation` on NaCl, CsCl, ZnS, CaF2, ZnO and MgO at 1e-7
+  relative (the remaining difference is a constant self-energy convention).
+  QEq/EQeq/EEQ and the DDEC
   report remain open.
+- [ ] 24.7.9 Charge models QEq, EQeq and EEQ
+  Description: compare `ff charges` QEq with Open Babel/RASPA, EQeq with the
+  authors' program on the CoRE subset, and EEQ with dftd4/xtb at 1e-6 e;
+  report the DDEC-derived charges from the CoRE `pacman` files. The Ewald
+  half of 24.7.2 already passes against pymatgen.
+
 - [ ] 24.7.3 Elastic constants
   Description: `elastic_tensor` on a Lennard-Jones fcc crystal: analytic
   C11, C12, C44 and the Cauchy relation C12 = C44 (L1, 1e-6 relative);
