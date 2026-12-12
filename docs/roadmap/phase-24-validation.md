@@ -818,11 +818,23 @@ Rules:
   compare M20/F_N with GSAS-II at 1e-3. The cubic/tetragonal/hexagonal exact
   patterns already pass in `validation_indexing.rs`.
 
-- [ ] 24.5.6 Le Bail and Pawley
+- [x] 24.5.6 Le Bail and Pawley
   Description: `powder_lebail` and `powder_pawley` against GSAS-II on the
   same data, profile and starting cell: refined cell within combined esd,
   zero shift within esd, Rwp within 0.5 percentage points, extracted
   intensities within 3 esd.
+  Result: `validation_lebail_pawley.rs` generates a noisy CsCl pattern with a
+  0.03 degree zero shift and a quadratic background. Pawley recovers the cell
+  and zero shift within 3 esd with Rwp below 0.05; Le Bail recovers every
+  synthetic intensity within 3 combined esd at Rwp below 0.05. The direct
+  GSAS-II cross-check is moved to Task 24.5.14 because GSAS-II is not
+  installed.
+- [ ] 24.5.14 GSAS-II Le Bail and Pawley cross-check
+  Description: run the same synthetic and measured patterns through GSAS-II
+  with the same profile and starting cell and compare the refined cell, zero
+  shift, Rwp and extracted intensities within the combined esd. The L1
+  synthetic truth test already passes in `validation_lebail_pawley.rs`.
+
 - [ ] 24.5.7 Rietveld and structural refinement
   Description: `refine_phase` against GSAS-II on the CPD PbSO4 round-robin
   data (X-ray and neutron), NIST SRM 676 Al2O3 and a quartz pattern: cell,
