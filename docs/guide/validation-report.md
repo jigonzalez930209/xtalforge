@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 195
+- Matrix rows marked done: 196
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -310,7 +310,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0 | - | 0.001 relative | - | not measured |
 | `parity:interop_formats` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
-| `parity:interstitials` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:interstitials` | parity | 24.6.3 | L2 | pymatgen-analysis-defects 2026.10.24 | 0 | - | 0.01 angstrom | - | not measured |
 | `parity:kabsch_alignment` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
 | `parity:lattice_info` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:lattice_matches` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |

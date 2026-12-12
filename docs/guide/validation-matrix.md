@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 195
-- Pending (`todo`): 717
+- Validated (`done`): 196
+- Pending (`todo`): 716
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -310,7 +310,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0.001 relative | ci | done |
 | `parity:interop_formats` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
-| `parity:interstitials` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:interstitials` | parity | 24.6.3 | L2 | pymatgen-analysis-defects 2026.10.24 | 0.01 angstrom | ci | done |
 | `parity:kabsch_alignment` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `parity:lattice_info` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:lattice_matches` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
