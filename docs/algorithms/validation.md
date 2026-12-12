@@ -130,6 +130,8 @@ fails when an export has no row or a `done` row has no test.
 | Hydrogen placement | `tests/reference/materials/hydrogens_rdkit.json` | RDKit 2026.9.3 AddHs | counts exact; X-H 0.05 A; planar H 0.05 A; 15 molecules | `crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs` |
 | Preparation pipeline | individual operations | L0 | exact sites, optimizer, charges and frequencies | `crates/xtalforge-ff/tests/validation_prepare.rs` |
 | Molecular dynamics NVE | `tests/reference/materials/md_argon.json` | ASE 3.29.0 VelocityVerlet | trajectory 1e-6 A; 10 ps drift 1e-3 eV | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
+| LJ transport | `tests/reference/materials/md_transport.json` | ASE 3.29.0 Langevin 100 ps | RDF 0.3 absolute; diffusion 30 % relative | `crates/xtalforge-ff/tests/validation_md_transport.rs` |
+| Johnson LJ EOS | `tests/reference/materials/lj_eos.json` | Johnson, Zollweg and Gubbins 1993 | 1e-10 relative on 25 state points; critical derivatives 1e-3 | `crates/xtalforge-ff/tests/validation_lj_eos.rs` |
 | Molecular dynamics NVT/NPT | analytic canonical and barostat targets | L1 | kinetic mean/variance 3 SE; pressure 0.1 GPa | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
 | Phonon dispersion | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 | 0.01 cm^-1 on LJ argon (3x3x3) | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Phonon thermal properties | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 ThermalProperties | 2e-6 relative free energy; 1e-5 entropy | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
