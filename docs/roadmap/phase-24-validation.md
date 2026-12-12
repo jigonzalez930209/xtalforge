@@ -1529,6 +1529,14 @@ Rules:
   a split (exact); `ml_import` extxyz/OPTIMADE round trips against ASE;
   `dataset`, `dataset_dedup`, `dataset_parquet` read by pyarrow and pandas
   with identical values and schema.
+  Result: JSON Lines and dedup round-trip deterministically; Parquet is read
+  by pyarrow 26.0.1 and pandas 3.1.1 with the same rows; extxyz import
+  matches ASE at 1e-9 A through the CLI and Python; the cluster split keeps
+  every group in one split. The OPTIMADE import is covered by the Rust test
+  but not yet compared with ASE/pymatgen, tracked in Task 24.13.8.
+- [ ] 24.13.8 OPTIMADE import against ASE and pymatgen
+  Description: compare the `ml_import` OPTIMADE structures with ASE and
+  pymatgen on the same documents, including partial occupancies and species.
 - [ ] 24.13.4 Inference and active learning
   Description: `onnx_inference` against onnxruntime on the same model and
   inputs (1e-6); `ml_predict`, `ml_select`, `ml_active_workflow`
