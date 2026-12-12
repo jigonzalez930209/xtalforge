@@ -96,6 +96,13 @@ fn cli_ir_born_and_raman_spectra_are_physical() {
     }
     assert!(!raman["points"].as_array().unwrap().is_empty());
 
+    let selection = document(&run(&["--json", "ff", "selection", WATER]));
+    assert_eq!(selection["point_group"], "C2v");
+    assert_eq!(selection["ir_active"].as_f64(), Some(3.0));
+    assert_eq!(selection["raman_active"].as_f64(), Some(3.0));
+    assert_eq!(selection["activities"].as_array().unwrap().len(), 3);
+    assert_eq!(selection["mutual_exclusion"].as_bool(), Some(false));
+
     let _ = std::fs::remove_file(born_path);
     let _ = std::fs::remove_file(raman_path);
     let _ = record(Measurement::new(
@@ -112,6 +119,15 @@ fn cli_ir_born_and_raman_spectra_are_physical() {
         "water Born-charge IR through the CLI",
         "L0",
         "three positive-intensity modes",
+        "mode_count_error",
+        0.0,
+        1e-6,
+    ));
+    let _ = record(Measurement::new(
+        "ff_selection",
+        "water selection rules through the CLI",
+        "L1",
+        "C2v 3 IR and 3 Raman modes",
         "mode_count_error",
         0.0,
         1e-6,
