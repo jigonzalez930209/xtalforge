@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 225
-- Pending (`todo`): 687
+- Validated (`done`): 227
+- Pending (`todo`): 685
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -483,8 +483,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:bonds` | python | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
 | `python:born_diagonal_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0.5 difference | ci | done |
-| `python:build_c20` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:build_c60` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_c20` | python | 24.11.3 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
+| `python:build_c60` | python | 24.11.3 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
 | `python:build_carbon` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_graphene` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
