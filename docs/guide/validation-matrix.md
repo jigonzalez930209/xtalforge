@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 192
-- Pending (`todo`): 720
+- Validated (`done`): 193
+- Pending (`todo`): 719
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -448,7 +448,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:workflow` | parity | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 1e-05 angstrom | ci | done |
-| `parity:wulff` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 1e-06 relative | ci | done |
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `python:AgentSession` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |

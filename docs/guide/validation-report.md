@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 192
+- Matrix rows marked done: 193
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -448,7 +448,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:workflow` | parity | 24.13.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 0 | - | 1e-05 angstrom | - | not measured |
-| `parity:wulff` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 0 | - | 1e-06 relative | - | not measured |
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:AgentSession` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
