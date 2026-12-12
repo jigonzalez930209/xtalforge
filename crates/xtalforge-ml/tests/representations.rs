@@ -189,6 +189,41 @@ fn json_and_optimade_imports_work() {
 }
 
 #[test]
+fn optimade_partial_occupancy_expands_species() {
+    let optimade = serde_json::json!({
+        "data": [{
+            "id": "disordered",
+            "attributes": {
+                "lattice_vectors": [[5.0,0.0,0.0],[0.0,5.0,0.0],[0.0,0.0,5.0]],
+                "cartesian_site_positions": [[0.0,0.0,0.0],[2.5,2.5,2.5]],
+                "species": [
+                    {"name": "FeMn", "chemical_symbols": ["Fe", "Mn"], "concentration": [0.5, 0.5]},
+                    {"name": "O", "chemical_symbols": ["O"], "concentration": [1.0]}
+                ],
+                "species_at_sites": ["FeMn", "O"]
+            }
+        }]
+    });
+    let report = import_dataset(
+        &optimade.to_string(),
+        &ImportOptions::new(ImportFormat::Optimade, "optimade"),
+    )
+    .expect("optimade");
+    let record = report.dataset.iter().next().expect("record");
+    let sites = record.structure.sites();
+    assert_eq!(sites.len(), 3);
+    assert_eq!(sites[0].element(), "Fe");
+    assert_eq!(sites[0].occupancy(), 0.5);
+    assert_eq!(sites[0].disorder_group(), Some(1));
+    assert_eq!(sites[1].element(), "Mn");
+    assert_eq!(sites[1].occupancy(), 0.5);
+    assert_eq!(sites[1].disorder_group(), Some(1));
+    assert_eq!(sites[2].element(), "O");
+    assert_eq!(sites[2].occupancy(), 1.0);
+    assert_eq!(sites[2].disorder_group(), None);
+}
+
+#[test]
 fn invalid_imports_are_typed() {
     assert!(import_extxyz("not a frame", "bad", None).is_err());
     assert!(import_dataset("not json", &ImportOptions::new(ImportFormat::Json, "bad")).is_err());
