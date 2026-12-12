@@ -55,10 +55,10 @@ pub(crate) fn write_frames(
         }
         return Ok(());
     }
-    if let Some(first) = frames.first() {
-        if !cli.json {
-            emit_structure(cli, first, out, None)?;
-        }
+    if let Some(first) = frames.first()
+        && !cli.json
+    {
+        emit_structure(cli, first, out, None)?;
     }
     Ok(())
 }
