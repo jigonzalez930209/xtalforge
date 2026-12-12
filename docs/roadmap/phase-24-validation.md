@@ -1102,15 +1102,33 @@ Rules:
   internal energy, enthalpy and Gibbs energy, and at 1e-5 for the entropy
   because the CODATA 2018 Boltzmann constant differs from ASE's. The check
   exposed and fixed a double `k_B T` term in the ideal-gas enthalpy and
-  Gibbs energy. Phonopy thermal properties, force constants, dispersion and
-  the acoustic sum rule are moved to Task 24.7.12.
-- [ ] 24.7.12 Phonopy force constants and dispersion
+  Gibbs energy. The phonopy dispersion and thermal checks are recorded under
+  Task 24.7.12.
+- [x] 24.7.12 Phonopy force constants and dispersion
   Description: compare `phonons` and `phonopy_adapter` with phonopy: force
   constants bitwise equal when fed xtalforge forces, dispersion along
   `band_path` within 0.01 cm⁻¹, the acoustic sum rule, the analytic 1D
   chain and LJ argon (L1), and the phonopy thermal properties. The ASE
   vibration and thermochemistry checks already pass in
   `validation_vibrations.rs`.
+  Result: `validation_phonopy.rs` builds an fcc LJ argon crystal (nearest
+  3.785 Å, epsilon 0.0103 eV, sigma 3.4 Å, cutoff 4.5 Å) and feeds the same
+  forces to phonopy 4.14.0. With a 3x3x3 supercell the dispersion at Gamma,
+  the interior point (0.25, 0.25, 0.25), L and X matches phonopy to
+  2.6e-3 cm⁻¹ (tolerance 0.01), and the Gamma acoustic modes stay below
+  1e-3 cm⁻¹. The analytic 1D chain matches `sqrt(4k/m) sin(pi q)` to
+  7.5e-12 cm⁻¹. The 4x4x4 mesh thermal free energy matches phonopy at
+  1.6e-6 relative (2e-6 tolerance for the CODATA 2018 constants) and the
+  entropy at 1e-5. Bitwise force-constant equality is not claimed: phonopy
+  uses symmetry-reduced displacements while our Hessian displaces every
+  atom, and the dispersion match bounds the folded force constants. The
+  2x2x2 supercell exposes a boundary-image ambiguity at interior q, moved
+  to Task 24.7.13.
+- [ ] 24.7.13 Even-supercell force-constant distribution
+  Description: distribute each supercell Hessian block among the equivalent
+  boundary images so a 2x2x2 supercell reproduces the phonopy dispersion at
+  interior q, not only at Gamma and the zone boundary. Add a regression
+  test; the 3x3x3 path already matches phonopy in `validation_phonopy.rs`.
 - [ ] 24.7.6 Molecular dynamics
   Description: `md` NVE energy drift bound over 10 ps for Si and LJ argon,
   time reversibility; NVT Langevin and Nosé-Hoover: mean and variance of the
