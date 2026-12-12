@@ -314,17 +314,16 @@
       "surface": "cli",
       "symbol": "build ribbon",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_twist_ribbon.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "analytic honeycomb strip",
+      "material_set": "two ribbons",
+      "metric": "analytic cell and atom count through the CLI",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -350,17 +349,16 @@
       "surface": "cli",
       "symbol": "build twist",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_twist_ribbon.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2)",
+      "material_set": "two moire cells",
+      "metric": "commensurate angle and atom count through the CLI",
+      "tolerance": 1e-09,
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -4317,17 +4315,16 @@
       "surface": "parity",
       "symbol": "build_carbon",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/carbon_golden.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "Crystal-Builder golden statistics",
+      "material_set": "dia recipe",
+      "metric": "density error against the Crystal-Builder dia golden statistics",
+      "tolerance": 0.03,
+      "unit": "g/cm3",
       "tier": "ci"
     },
     {
@@ -7142,17 +7139,16 @@
       "surface": "parity",
       "symbol": "ribbon",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_twist_ribbon.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "analytic honeycomb strip",
+      "material_set": "three ribbons",
+      "metric": "2 * width * length atoms, analytic cell and vacuum-invariant Cartesian positions",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -7701,17 +7697,16 @@
       "surface": "parity",
       "symbol": "twist",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_twist_ribbon.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2)",
+      "material_set": "five moire cells",
+      "metric": "commensurate angle formula, exact atom count and three-fold coordination",
+      "tolerance": 1e-09,
+      "unit": "degree",
       "tier": "ci"
     },
     {

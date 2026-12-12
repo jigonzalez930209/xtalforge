@@ -2906,6 +2906,71 @@
       "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
       "material_set": "C60 truncated icosahedron",
       "tier": "ci"
+    },
+    "parity:twist": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_twist_ribbon.rs",
+      "tolerance": 1e-09,
+      "unit": "degree",
+      "metric": "commensurate angle formula, exact atom count and three-fold coordination",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2)",
+      "material_set": "five moire cells",
+      "tier": "ci"
+    },
+    "parity:ribbon": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_twist_ribbon.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "2 * width * length atoms, analytic cell and vacuum-invariant Cartesian positions",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic honeycomb strip",
+      "material_set": "three ribbons",
+      "tier": "ci"
+    },
+    "cli:build twist": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_twist_ribbon.rs",
+      "tolerance": 1e-09,
+      "unit": "degree",
+      "metric": "commensurate angle and atom count through the CLI",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2)",
+      "material_set": "two moire cells",
+      "tier": "ci"
+    },
+    "cli:build ribbon": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_twist_ribbon.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "analytic cell and atom count through the CLI",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic honeycomb strip",
+      "material_set": "two ribbons",
+      "tier": "ci"
+    },
+    "parity:build_carbon": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/carbon_golden.rs",
+      "tolerance": 0.03,
+      "unit": "g/cm3",
+      "metric": "density error against the Crystal-Builder dia golden statistics",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "Crystal-Builder golden statistics",
+      "material_set": "dia recipe",
+      "tier": "ci"
     }
   }
 }
