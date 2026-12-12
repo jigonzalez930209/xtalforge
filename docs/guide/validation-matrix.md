@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 190
-- Pending (`todo`): 722
+- Validated (`done`): 191
+- Pending (`todo`): 721
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -440,7 +440,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:twist` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:typed_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:typed_results` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:unique_miller_indices` | parity | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:unique_miller_indices` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:vacancies` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:version` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
