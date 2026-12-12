@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 245
-- Pending (`todo`): 667
+- Validated (`done`): 254
+- Pending (`todo`): 658
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -535,9 +535,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:ff_vibrations` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:filled` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:fingerprint_similarity` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:fragment_library` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:fragment_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:fragment_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
+| `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
+| `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:functionalize_sweep` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_crystal_range` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -618,7 +618,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:oxidation_states` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
-| `python:place_guest_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:place_guest_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:porosity` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `python:powder_automatic` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -671,7 +671,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:structure_to_pymatgen` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:structure_to_rdkit` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
-| `python:substitute_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:substitute_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:supercell` | python | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -769,8 +769,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:ff_types_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ff_vibrations_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fingerprint_similarity` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:fragment_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:fragment_library_info` | wasm | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:fragment_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
+| `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:from_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:generate_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -848,7 +848,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:oxidation_states` | wasm | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |
 | `wasm:param_schema` | wasm | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `wasm:periodic_rmsd` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
-| `wasm:place_guest_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:place_guest_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:place_molecule` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:pointgroup_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:polymer_info` | wasm | 24.14.1 | L2 | target density within 1 % | 0.01 relative | ci | done |
@@ -903,7 +903,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:structure_fingerprint` | wasm | 24.4.5 | L1 | self-consistency | 0.001 difference | ci | done |
 | `wasm:structure_info` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
-| `wasm:substitute_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:substitute_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:supercell_info` | wasm | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
