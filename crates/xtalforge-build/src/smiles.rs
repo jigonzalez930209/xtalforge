@@ -38,8 +38,10 @@ pub struct SmilesMolecule {
 ///
 /// Supports atoms `B C N O P S F Cl Br I`, aromatic lower-case atoms, branches
 /// `()`, ring closures `1`-`9`, bond symbols `- = # : / \` and charge in
-/// brackets (`[NH4+]`). A bond between two aromatic atoms without an explicit
-/// symbol receives the aromatic order `1.5`; explicit symbols keep their order.
+/// brackets (`[NH4+]`). Attachment points `*` and `[*:n]` become the dummy
+/// species `X`, so the fragment library can be parsed and embedded. A bond
+/// between two aromatic atoms without an explicit symbol receives the aromatic
+/// order `1.5`; explicit symbols keep their order.
 /// The 3D embedding (Task 6.1.2) is not implemented here.
 ///
 /// # Errors
@@ -132,6 +134,18 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 let atom = bracket_atom(&inner)?;
                 let index = atoms.len();
                 atoms.push(atom);
+                attach(previous, index, order, explicit, &atoms, &mut bonds);
+                previous = Some(index);
+                order = 1.0;
+                explicit = false;
+            }
+            '*' => {
+                let index = atoms.len();
+                atoms.push(SmilesAtom {
+                    element: "X".to_owned(),
+                    aromatic: false,
+                    charge: 0,
+                });
                 attach(previous, index, order, explicit, &atoms, &mut bonds);
                 previous = Some(index);
                 order = 1.0;
@@ -249,6 +263,13 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
     let first = characters
         .next()
         .ok_or_else(|| Error::InvalidInput("empty bracket atom".to_owned()))?;
+    if first == '*' {
+        return Ok(SmilesAtom {
+            element: "X".to_owned(),
+            aromatic: false,
+            charge: 0,
+        });
+    }
     if !first.is_ascii_alphabetic() {
         return Err(Error::InvalidInput("bad bracket element".to_owned()));
     }
