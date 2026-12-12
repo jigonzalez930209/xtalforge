@@ -499,17 +499,16 @@
       "surface": "cli",
       "symbol": "deform",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "analytic target volume",
+      "material_set": "silicon POSCAR",
+      "metric": "target cell volume",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
       "tier": "ci"
     },
     {
@@ -914,17 +913,16 @@
       "surface": "cli",
       "symbol": "features interpolate",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "triclinic interpolation fixture",
+      "metric": "max Cartesian frame error",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -1058,17 +1056,16 @@
       "surface": "cli",
       "symbol": "features rattle",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "repeated seeded runs",
+      "material_set": "silicon POSCAR",
+      "metric": "deterministic report and rms <= max",
+      "tolerance": 0.0,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -3396,17 +3393,16 @@
       "surface": "cli",
       "symbol": "script",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "hand-built expected structure",
+      "material_set": "two-site silicon CIF",
+      "metric": "declarative command-list result",
+      "tolerance": 0.0,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {
@@ -4821,17 +4817,16 @@
       "surface": "parity",
       "symbol": "edit_structure",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-commands/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "hand-built expected structures",
+      "material_set": "two-site silicon cell",
+      "metric": "whole-structure mismatch and undo restoration",
+      "tolerance": 0.0,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {
@@ -5402,17 +5397,16 @@
       "surface": "parity",
       "symbol": "interpolate",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_interpolate.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "linear and periodic cases in a triclinic cell",
+      "metric": "max fractional error after wrapping",
+      "tolerance": 1e-12,
+      "unit": "fractional",
       "tier": "ci"
     },
     {
@@ -7305,17 +7299,16 @@
       "surface": "parity",
       "symbol": "script",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-commands/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "hand-built expected structures",
+      "material_set": "two-site silicon cell",
+      "metric": "command-list result and exact undo",
+      "tolerance": 0.0,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {
@@ -8913,17 +8906,16 @@
       "surface": "python",
       "symbol": "deform",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
+      "reference": "analytic target volume",
+      "material_set": "silicon CIF",
+      "metric": "target cell volume",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom^3",
       "tier": "ci"
     },
     {
@@ -9092,17 +9084,17 @@
       "surface": "python",
       "symbol": "edit_structure",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_edits.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24 and hand-built structures",
+      "material_set": "silicon and triclinic fixture",
+      "metric": "site edits and interpolation frames",
+      "tolerance": 0.0,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {
@@ -9779,17 +9771,16 @@
       "surface": "python",
       "symbol": "interpolate",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_edits.py",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "triclinic interpolation fixture",
+      "metric": "max fractional frame error",
+      "tolerance": 1e-12,
+      "unit": "fractional",
       "tier": "ci"
     },
     {
@@ -11460,17 +11451,16 @@
       "surface": "python",
       "symbol": "rattle",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "repeated seeded runs",
+      "material_set": "silicon CIF",
+      "metric": "deterministic report",
+      "tolerance": 0.0,
+      "unit": "difference",
       "tier": "ci"
     },
     {
@@ -13182,17 +13172,16 @@
       "surface": "wasm",
       "symbol": "deform",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "analytic target volume",
+      "material_set": "silicon CIF",
+      "metric": "target cell volume",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
       "tier": "ci"
     },
     {
@@ -13309,17 +13298,16 @@
       "surface": "wasm",
       "symbol": "edit_structure",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "hand-built structures",
+      "material_set": "silicon CIF",
+      "metric": "site edits",
+      "tolerance": 0.0,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {
@@ -14051,17 +14039,16 @@
       "surface": "wasm",
       "symbol": "interpolate",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "triclinic interpolation fixture",
+      "metric": "max fractional frame error",
+      "tolerance": 1e-12,
+      "unit": "fractional",
       "tier": "ci"
     },
     {
@@ -15714,17 +15701,16 @@
       "surface": "wasm",
       "symbol": "rattle",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "repeated seeded runs",
+      "material_set": "silicon CIF",
+      "metric": "deterministic output",
+      "tolerance": 0.0,
+      "unit": "difference",
       "tier": "ci"
     },
     {

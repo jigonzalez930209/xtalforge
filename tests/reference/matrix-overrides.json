@@ -2085,6 +2085,202 @@
       "reference": "self-consistency",
       "material_set": "Si variants and TiO2 polymorphs",
       "tier": "ci"
+    },
+    "parity:interpolate": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_interpolate.rs",
+      "tolerance": 1e-12,
+      "unit": "fractional",
+      "metric": "max fractional error after wrapping",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "linear and periodic cases in a triclinic cell",
+      "tier": "ci"
+    },
+    "parity:edit_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-commands/tests/validation_edits.rs",
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "metric": "whole-structure mismatch and undo restoration",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "hand-built expected structures",
+      "material_set": "two-site silicon cell",
+      "tier": "ci"
+    },
+    "parity:script": {
+      "status": "done",
+      "test": "crates/xtalforge-commands/tests/validation_edits.rs",
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "metric": "command-list result and exact undo",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "hand-built expected structures",
+      "material_set": "two-site silicon cell",
+      "tier": "ci"
+    },
+    "cli:deform": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "metric": "target cell volume",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "analytic target volume",
+      "material_set": "silicon POSCAR",
+      "tier": "ci"
+    },
+    "cli:features interpolate": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "max Cartesian frame error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "triclinic interpolation fixture",
+      "tier": "ci"
+    },
+    "cli:features rattle": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 0.0,
+      "unit": "difference",
+      "metric": "deterministic report and rms <= max",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "repeated seeded runs",
+      "material_set": "silicon POSCAR",
+      "tier": "ci"
+    },
+    "cli:script": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features.rs",
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "metric": "declarative command-list result",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "hand-built expected structure",
+      "material_set": "two-site silicon CIF",
+      "tier": "ci"
+    },
+    "python:deform": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "tolerance": 1e-06,
+      "unit": "angstrom^3",
+      "metric": "target cell volume",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "analytic target volume",
+      "material_set": "silicon CIF",
+      "tier": "ci"
+    },
+    "python:edit_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_edits.py",
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "metric": "site edits and interpolation frames",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and hand-built structures",
+      "material_set": "silicon and triclinic fixture",
+      "tier": "ci"
+    },
+    "python:interpolate": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_edits.py",
+      "tolerance": 1e-12,
+      "unit": "fractional",
+      "metric": "max fractional frame error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "triclinic interpolation fixture",
+      "tier": "ci"
+    },
+    "python:rattle": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "tolerance": 0.0,
+      "unit": "difference",
+      "metric": "deterministic report",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "repeated seeded runs",
+      "material_set": "silicon CIF",
+      "tier": "ci"
+    },
+    "wasm:deform": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "metric": "target cell volume",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "analytic target volume",
+      "material_set": "silicon CIF",
+      "tier": "ci"
+    },
+    "wasm:edit_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "metric": "site edits",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "hand-built structures",
+      "material_set": "silicon CIF",
+      "tier": "ci"
+    },
+    "wasm:interpolate": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
+      "tolerance": 1e-12,
+      "unit": "fractional",
+      "metric": "max fractional frame error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "triclinic interpolation fixture",
+      "tier": "ci"
+    },
+    "wasm:rattle": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
+      "tolerance": 0.0,
+      "unit": "difference",
+      "metric": "deterministic output",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "repeated seeded runs",
+      "material_set": "silicon CIF",
+      "tier": "ci"
     }
   }
 }
