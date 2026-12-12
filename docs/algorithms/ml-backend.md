@@ -43,7 +43,7 @@ The decision above is implemented as a Python bridge, not as a native backend:
   JSON document to an ASE `Atoms` (P1 cell, `pbc` from the constructor), runs
   the calculator, and returns energy in eV, forces in eV/Angstrom and the
   stress tensor in GPa. The ASE six-component Voigt order is mapped to a 3x3
-  tensor and multiplied by 160.21766208 (1 eV/Angstrom^3 in GPa).
+  tensor and multiplied by 160.2176634 (1 eV/Angstrom^3 in GPa).
 - `xtalforge.ml_backends()` probes `torch`, `ase`, `mace`, `orb_models` and
   `mattersim` and reports their versions.
 - `xtalforge_ff::models` and the CLI `models` command manage the weights:

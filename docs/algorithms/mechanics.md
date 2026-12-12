@@ -41,7 +41,7 @@ Three models are fitted with Levenberg-Marquardt and numerical Jacobians:
 - Vinet: the universal equation with `x = (V/V0)^(1/3)`.
 - Murnaghan: the linear pressure derivative form.
 
-`B0` is reported in GPa (1 eV/Angstrom^3 = 160.21766208 GPa), `B0'` is
+`B0` is reported in GPa (1 eV/Angstrom^3 = 160.2176634 GPa), `B0'` is
 dimensionless and the parameter errors come from `sigma^2 (J^T J)^-1` with
 `sigma^2 = RSS/(n-4)`. The initial guess uses the minimum-energy point, a
 three-point curvature for `B0` and `B0' = 4`.
