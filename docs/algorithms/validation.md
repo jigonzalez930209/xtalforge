@@ -131,6 +131,7 @@ fails when an export has no row or a `done` row has no test.
 | Twist | analytic commensurate formula | L1 | 1e-9 deg angle, exact atom count and three-fold coordination | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
 | Twist/ribbon Python | analytic formulas | L1 | 1e-9 deg angle and 1e-9 A cell through Python | `crates/xtalforge-python/tests/test_phase1_surface.py` |
 | Ribbon | analytic honeycomb strip | L1 | 1e-9 A cell and 2 * width * length atoms | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
+| Polymer | `tests/reference/materials/polymers.json` | RDKit 2026.9.3 and target density | 1 % density, exact composition, 1.0 A clashes and RDKit sanitization | `crates/xtalforge-build/tests/validation_polymer.rs` |
 | ZTC | `tests/reference/materials/schwarzites.json` | recorded gyroid golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Schwarzite | `tests/reference/materials/schwarzites.json` | recorded Schwarz P golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Disordered carbon | `tests/golden/phase-6/carbon/dia.json` | Crystal-Builder | 0.03 g/cm3 density, edge chemistry and ring census | `crates/xtalforge-build/tests/carbon_golden.rs` |
