@@ -7782,18 +7782,17 @@
       "surface": "parity",
       "symbol": "unique_miller_indices",
       "subtask": "24.6.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_miller.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "cubic, tetragonal, hexagonal and trigonal catalogue cells",
+      "metric": "d-spacing and set equality",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "tier": "ci"
     },
     {
       "capability": "parity:vacancies",

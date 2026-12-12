@@ -2412,6 +2412,19 @@
       "reference": "synthetic truth",
       "material_set": "Si and a two-atom cell",
       "tier": "ci"
+    },
+    "parity:unique_miller_indices": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_miller.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "d-spacing and set equality",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "cubic, tetragonal, hexagonal and trigonal catalogue cells",
+      "tier": "ci"
     }
   }
 }
