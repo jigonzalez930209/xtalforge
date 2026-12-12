@@ -29,6 +29,11 @@ essential release, then `0.x.y`).
   path difference. UFF silicon relaxed at 1 GPa holds the angles and
   `stress = -P I` to 5.3e-3 GPa; a variable cell with no free quantity is
   rejected.
+- Vibrations and thermochemistry (Task 24.7.5): the LJ7 frequencies match
+  ASE `Vibrations` to 0.0012 cm^-1 (tolerance 0.1) with six zero modes, and
+  the harmonic and ideal-gas thermochemistry match ASE at 1e-6 relative
+  (1e-5 for the entropy, limited by the CODATA 2018 Boltzmann constant).
+  The phonopy force-constant and dispersion checks are tracked as 24.7.12.
 - Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
   image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
   boundary images are tracked as Task 24.13.7.
@@ -255,6 +260,9 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- Ideal-gas enthalpy and Gibbs energy (Task 24.7.5): the translational
+  contribution added a second `k_B T` term to `thermal_h` and `gibbs`; it now
+  reuses the one already present in `thermochemistry`, matching ASE.
 - The eV/Å³ to GPa conversion is the exact CODATA 2018 value
   `160.2176634` in the EOS, ML and Python paths, and the vibrational
   wavenumber factor uses the CODATA-derived `521.4708980082235`.
