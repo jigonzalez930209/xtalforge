@@ -90,12 +90,13 @@ pub use vibrations::{
     BornCharges, Broadening, CM_PER_SQRT_EV_PER_A2_AMU, CM_TO_EV, DEFAULT_HESSIAN_STEP,
     DEFAULT_IR_FWHM, DEFAULT_IR_STEP, DEFAULT_RAMAN_FWHM, DEFAULT_RAMAN_STEP, DisplacementMode,
     DosOptions, Hessian, HessianOptions, IMAGINARY_BELOW_CM, InelasticNeutronDos, IrOptions,
-    IrPeak, IrSpectrum, MAX_IR_POINTS, MAX_RAMAN_POINTS, NeutronWeights, PhononDos, PhononOptions,
-    PhononResult, QhaFreeEnergy, QhaPoint, QhaResult, RamanOptions, RamanPeak, RamanSpectrum,
-    RamanTensorSet, TensorFile, ThermoOptions, ThermoResult, VibrationalModes,
-    ZERO_MODE_TOLERANCE_CM, hessian, ideal_gas_thermochemistry, inelastic_neutron_dos, ir_spectrum,
-    ir_spectrum_with_born, mode_neutron_weights, parse_tensor_file, phonon_dos, phonons,
-    powder_average, quasi_harmonic_free_energy, raman_spectrum, thermochemistry, vibrational_modes,
+    IrPeak, IrSpectrum, MAX_IR_POINTS, MAX_RAMAN_POINTS, ModeActivity, NeutronWeights, PhononDos,
+    PhononOptions, PhononResult, QhaFreeEnergy, QhaPoint, QhaResult, RamanOptions, RamanPeak,
+    RamanSpectrum, RamanTensorSet, SelectionRules, TensorFile, ThermoOptions, ThermoResult,
+    VibrationalModes, ZERO_MODE_TOLERANCE_CM, hessian, ideal_gas_thermochemistry,
+    inelastic_neutron_dos, ir_spectrum, ir_spectrum_with_born, mode_neutron_weights,
+    parse_tensor_file, phonon_dos, phonons, powder_average, quasi_harmonic_free_energy,
+    raman_spectrum, selection_rules, thermochemistry, vibrational_modes,
 };
 
 /// Errors returned by force-field operations.
