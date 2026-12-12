@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Powder indexing validation (Task 24.5.5): exact calculated patterns for
+  Si, rutile and ZnO recover the Niggli cell, and the cubic and general
+  engines agree to 1e-3. Orthorhombic/monoclinic and perturbation robustness
+  are tracked as Task 24.5.13.
 - Extinction classes against cctbx (Task 24.5.4): the -4..4 systematic
   absence partition matches for all 228 groups in the five metric families;
   the two triclinic groups remain covered by the per-setting absence test.
@@ -34,6 +38,10 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Powder indexing validation (Task 24.5.5): exact calculated patterns for
+  Si, rutile and ZnO recover the Niggli cell, and the cubic and general
+  engines agree to 1e-3. Orthorhombic/monoclinic and perturbation robustness
+  are tracked as Task 24.5.13.
 - Extinction classes against cctbx (Task 24.5.4): the -4..4 systematic
   absence partition matches for all 228 groups in the five metric families;
   the two triclinic groups remain covered by the per-setting absence test.
