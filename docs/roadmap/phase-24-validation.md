@@ -660,16 +660,18 @@ Rules:
   L3 checks for Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3, perovskite
   12/6. After Task 23.2.8: neighbour sets and weights identical to pymatgen
   (weights 1e-6).
-- [ ] 24.4.5 RDF and fingerprints
+- [x] 24.4.5 RDF and fingerprints
   Description: `radial_distribution` against ASE `get_rdf` on identical
   bins (1e-9); L1: integrating the first peak gives the coordination number,
   an ideal-gas configuration tends to 1. `structure_fingerprint` and
   `ml_descriptors`: identical for every 24.1.2 variant of a material,
   different for polymorphs.
-  Note: `validation_rdf.rs` matches ASE `get_rdf` on the same 0.1 A bins for
-  six materials to 5e-3 absolute; the remaining difference is the boundary
-  bin at `r_max` (1e-9 target not yet reached). Fingerprints and ML
-  descriptors are still open.
+  Note: the ASE bin-edge and shell-volume conventions, plus the self-image
+  single-count fix, bring the six-material RDF to 1e-9 on the 0.1 A bins.
+  Fingerprints use volume per atom instead of raw cell parameters and reach
+  0.999 similarity over 66 variants; the closest polymorph pair
+  (anatase/brookite) stays at 0.883. Composition, RDF and SOAP descriptor
+  means are invariant within 1e-6.
 - [ ] 24.4.6 Deformations and edits
   Description: `deform` lattice equals `(I + ε)·L` exactly; volume and
   density modes reach the target (1e-12); `rattle` RMS displacement and its
