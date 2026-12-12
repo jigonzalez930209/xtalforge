@@ -23,8 +23,9 @@ MOLECULES = [
     ("pyridine", "c1ccncc1", True, False),
     ("naphthalene", "c1ccc2ccccc2c1", True, False),
     ("benzoic-acid", "O=C(O)c1ccccc1", False, False),
-    ("ethene", "C=C", False, True),
-    ("acetylene", "C#C", False, True),
+    ("ethene", "C=C", False, False),
+    ("acetylene", "C#C", False, False),
+    ("acetate", "CC(=O)[O-]", False, False),
     ("tetramethylammonium", "C[N+](C)(C)C", False, False),
 ]
 TOLERANCES = {
