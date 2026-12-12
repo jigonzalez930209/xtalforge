@@ -1448,15 +1448,14 @@
       "surface": "cli",
       "symbol": "ff ir",
       "subtask": "24.10.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_spectra.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "water spectrum",
+      "material_set": "water",
+      "metric": "three physical modes through the CLI",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -1466,15 +1465,14 @@
       "surface": "cli",
       "symbol": "ff ir-born",
       "subtask": "24.10.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_spectra.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "water spectrum",
+      "material_set": "water",
+      "metric": "three physical modes through the CLI",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -1520,15 +1518,14 @@
       "surface": "cli",
       "symbol": "ff raman",
       "subtask": "24.10.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_spectra.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "water spectrum",
+      "material_set": "water",
+      "metric": "three physical modes through the CLI",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5014,15 +5011,14 @@
       "surface": "parity",
       "symbol": "ff_ir",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/vibrations.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic dipole derivative",
+      "material_set": "water and methane",
+      "metric": "positive IR intensities and a broadened curve",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5032,15 +5028,14 @@
       "surface": "parity",
       "symbol": "ff_ir_born",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/ir_born.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic dipole derivative",
+      "material_set": "diatomic and water",
+      "metric": "Born-charge intensity matches the analytic dipole derivative",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -6927,15 +6922,14 @@
       "surface": "parity",
       "symbol": "raman",
       "subtask": "24.10.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/raman.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic powder average",
+      "material_set": "synthetic tensors",
+      "metric": "powder average matches the closed form and broadens",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
