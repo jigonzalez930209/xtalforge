@@ -2557,6 +2557,32 @@
       "reference": "ASE 3.29.0 VelocityVerlet and canonical invariants",
       "material_set": "LJ argon",
       "tier": "ci"
+    },
+    "parity:add_hydrogens": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs",
+      "tolerance": 0.05,
+      "unit": "angstrom",
+      "metric": "counts exact; X-H bonds and planar H positions vs RDKit",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 AddHs",
+      "material_set": "14 molecules",
+      "tier": "ci"
+    },
+    "parity:prepare": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_prepare.rs",
+      "tolerance": 1e-12,
+      "unit": "fraction",
+      "metric": "pipeline sites, optimizer, charges and frequencies vs the individual steps",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "individual pipeline operations",
+      "material_set": "water from a lone oxygen",
+      "tier": "ci"
     }
   }
 }

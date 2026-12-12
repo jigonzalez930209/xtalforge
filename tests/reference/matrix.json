@@ -4055,19 +4055,17 @@
       "surface": "parity",
       "symbol": "add_hydrogens",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs",
       "oracle": [
-        "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "RDKit 2026.9.3 AddHs",
+      "material_set": "14 molecules",
+      "metric": "counts exact; X-H bonds and planar H positions vs RDKit",
+      "tolerance": 0.05,
+      "unit": "angstrom",
+      "tier": "ci"
     },
     {
       "capability": "parity:adsorption_sites",
@@ -6779,19 +6777,17 @@
       "surface": "parity",
       "symbol": "prepare",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_prepare.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "individual pipeline operations",
+      "material_set": "water from a lone oxygen",
+      "metric": "pipeline sites, optimizer, charges and frequencies vs the individual steps",
+      "tolerance": 1e-12,
+      "unit": "fraction",
+      "tier": "ci"
     },
     {
       "capability": "parity:primitive_cell",
