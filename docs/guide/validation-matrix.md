@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 196
-- Pending (`todo`): 716
+- Validated (`done`): 197
+- Pending (`todo`): 715
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -278,7 +278,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:disorder` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
-| `parity:elastic_tensor` | parity | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 1e-09 relative | ci | done |
 | `parity:electron_diffraction` | parity | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0.0001 relative | ci | done |
 | `parity:engine_electronic` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
