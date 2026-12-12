@@ -3354,11 +3354,11 @@
       "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "tolerance": 1e-09,
       "unit": "angstrom",
-      "metric": "extxyz import matches ASE positions and cell",
+      "metric": "extxyz and OPTIMADE partial-occupancy import matches ASE and pymatgen",
       "oracle": [
         "L2"
       ],
-      "reference": "ASE 3.29.0",
+      "reference": "ASE 3.29.0 and pymatgen 2026.10.24",
       "material_set": "corpus and synthetic datasets",
       "tier": "ci"
     },
@@ -3380,11 +3380,11 @@
       "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "tolerance": 1e-09,
       "unit": "angstrom",
-      "metric": "extxyz import matches ASE through Python",
+      "metric": "extxyz and OPTIMADE partial-occupancy import matches ASE and pymatgen",
       "oracle": [
         "L2"
       ],
-      "reference": "ASE 3.29.0",
+      "reference": "ASE 3.29.0 and pymatgen 2026.10.24",
       "material_set": "corpus and synthetic datasets",
       "tier": "ci"
     },
@@ -3399,6 +3399,32 @@
       ],
       "reference": "cluster split groups",
       "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "wasm:ml_import_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "extxyz and OPTIMADE import through the WASM export",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 and cluster split",
+      "material_set": "synthetic datasets",
+      "tier": "ci"
+    },
+    "wasm:ml_split_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "extxyz import and cluster split through the WASM exports",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 and cluster split",
+      "material_set": "synthetic datasets",
       "tier": "ci"
     }
   }

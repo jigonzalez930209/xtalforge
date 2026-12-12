@@ -5772,9 +5772,9 @@
       "oracle": [
         "L2"
       ],
-      "reference": "ASE 3.29.0",
+      "reference": "ASE 3.29.0 and pymatgen 2026.10.24",
       "material_set": "corpus and synthetic datasets",
-      "metric": "extxyz import matches ASE positions and cell",
+      "metric": "extxyz and OPTIMADE partial-occupancy import matches ASE and pymatgen",
       "tolerance": 1e-09,
       "unit": "angstrom",
       "tier": "ci"
@@ -10073,9 +10073,9 @@
       "oracle": [
         "L2"
       ],
-      "reference": "ASE 3.29.0",
+      "reference": "ASE 3.29.0 and pymatgen 2026.10.24",
       "material_set": "corpus and synthetic datasets",
-      "metric": "extxyz import matches ASE through Python",
+      "metric": "extxyz and OPTIMADE partial-occupancy import matches ASE and pymatgen",
       "tolerance": 1e-09,
       "unit": "angstrom",
       "tier": "ci"
@@ -14363,17 +14363,16 @@
       "surface": "wasm",
       "symbol": "ml_import_info",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0 and cluster split",
+      "material_set": "synthetic datasets",
+      "metric": "extxyz and OPTIMADE import through the WASM export",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -14453,17 +14452,16 @@
       "surface": "wasm",
       "symbol": "ml_split_info",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0 and cluster split",
+      "material_set": "synthetic datasets",
+      "metric": "extxyz import and cluster split through the WASM exports",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
