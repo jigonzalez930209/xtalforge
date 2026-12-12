@@ -1,4 +1,4 @@
-//! Lennard-Jones cluster optimization against ASE (Task 24.7.4).
+//! Lennard-Jones cluster optimization against ASE (Task 24.7.4/24.7.11).
 
 #![allow(
     clippy::unwrap_used,
@@ -139,46 +139,50 @@ fn fire_and_lbfgs_reach_the_ase_lj_minima() {
     let mut worst_energy = 0.0_f64;
     let mut worst_distance = 0.0_f64;
     for case in &reference.cases {
-        let start = structure(case["name"].as_str().unwrap(), &case["start"]);
-        let expected_energy = case["energy"].as_f64().unwrap();
-        let expected_distances = case["pair_distances"]
+        let name = case["name"].as_str().unwrap();
+        let start = structure(name, &case["start"]);
+        let expected_energy = case["fire_energy"].as_f64().unwrap();
+        let expected_distances = case["fire_pair_distances"]
             .as_array()
             .unwrap()
             .iter()
             .map(|value| value.as_f64().unwrap())
             .collect::<Vec<_>>();
-        let mut best_energy = f64::INFINITY;
-        let mut best_distances = Vec::new();
-        for result in [
-            fire(&calculator, &start, &options).unwrap(),
-            lbfgs(&calculator, &start, &options).unwrap(),
-        ] {
-            if result.energy < best_energy {
-                best_energy = result.energy;
-                best_distances = pair_distances(&result.structure);
-            }
-        }
-        let energy_error = (best_energy - expected_energy).abs();
+        let fire_result = fire(&calculator, &start, &options).unwrap();
+        let lbfgs_result = lbfgs(&calculator, &start, &options).unwrap();
+        assert!(
+            fire_result.converged && lbfgs_result.converged,
+            "{name}: optimizer did not converge"
+        );
+        let energy_error = (fire_result.energy - expected_energy).abs();
         worst_energy = worst_energy.max(energy_error);
         assert!(
             energy_error <= energy_tolerance,
-            "{}: energy {best_energy} vs {expected_energy}",
-            case["name"]
+            "{name}: FIRE energy {} vs {expected_energy}",
+            fire_result.energy
         );
-        assert_eq!(best_distances.len(), expected_distances.len());
-        for (actual, expected) in best_distances.iter().zip(&expected_distances) {
+        let distances = pair_distances(&fire_result.structure);
+        assert_eq!(distances.len(), expected_distances.len());
+        for (actual, expected) in distances.iter().zip(&expected_distances) {
             let error = (actual - expected).abs();
             worst_distance = worst_distance.max(error);
             assert!(
                 error <= distance_tolerance,
-                "{}: distance {actual} vs {expected}",
-                case["name"]
+                "{name}: FIRE distance {actual} vs {expected}"
             );
         }
+        // L-BFGS may follow a different path, but it must not end above the
+        // FIRE minimum. For LJ38 ASE BFGS reaches a deeper local minimum than
+        // both FIRE implementations, which is a path difference, not an error.
+        assert!(
+            lbfgs_result.energy <= expected_energy + energy_tolerance,
+            "{name}: L-BFGS energy {} above the FIRE minimum {expected_energy}",
+            lbfgs_result.energy
+        );
     }
     let _ = record(Measurement::new(
         "lj_clusters",
-        "LJ13",
+        "LJ13 and LJ38",
         "L2",
         "ASE 3.29.0 FIRE",
         "max_energy_error_ev",
@@ -187,7 +191,7 @@ fn fire_and_lbfgs_reach_the_ase_lj_minima() {
     ));
     let _ = record(Measurement::new(
         "lj_clusters",
-        "LJ13",
+        "LJ13 and LJ38",
         "L2",
         "ASE 3.29.0 FIRE",
         "max_pair_distance_error_A",
