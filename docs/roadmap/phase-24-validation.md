@@ -1414,9 +1414,9 @@ Rules:
   generated from their icosahedral constructions with exact `Ih` symmetry:
   C20 has 30 bonds at 1.450 Å and 12 pentagons; C60 has 30 bonds at 1.401 Å,
   60 at 1.458 Å, 12 pentagons and 20 hexagons. Covered by
-  `validation_carbon_ase.rs`, `fullerene.rs` and `validation_fullerene.rs`.
-  The twist, ribbon, ZTC, schwarzite and disordered-carbon builders remain
-  open.
+  `validation_carbon_ase.rs`, `fullerene.rs`, `validation_fullerene.rs` and
+  the Python surface test. The twist, ribbon, ZTC, schwarzite and
+  disordered-carbon builders remain open.
 - [ ] 24.11.4 Polymers
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
