@@ -42,6 +42,10 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Magnetic form factors (Task 24.10.4): the International Tables C 4.4.5
+  `<j0>`/`<j2>` coefficients for 70 ions are embedded and exposed through
+  the new ion functions; 19 ions match the published table exactly in the
+  coefficients and at 2.2e-16 relative on a `sin(theta)/lambda` grid.
 - Electron diffraction (Task 24.10.2/24.10.8): Cu [001]/[011],
   Si [001]/[110] and NaCl [001] at 200 kV match pymatgen's `TEMCalculator`
   spot positions at 5.0e-5 1/Angstrom. The Peng, Ren, Dudarev and Whelan
@@ -296,6 +300,10 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- Deduplication similarity-gate test (Task 16.3.2): the test used the
+  conventional/primitive NaCl pair, whose fingerprint similarity is one, so
+  no threshold below one could filter it. It now uses a 0.1 Angstrom
+  distorted duplicate (similarity 0.9966) with a 0.999 gate.
 - Charge- and hybridization-aware hydrogens (Task 24.7.15): a near-integer
   site charge now lowers the target valence, so a carboxylate O- receives
   no hydrogen, and the X-H angle follows the strongest bond (180 degrees
