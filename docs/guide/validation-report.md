@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 205
-- Rows with at least one measurement: 25
+- Matrix rows marked done: 206
+- Rows with at least one measurement: 31
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -364,7 +364,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_stack_layers` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_widom` | parity | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
-| `parity:molecule_from_smiles` | parity | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:net_contraction` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:net_invariants` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
@@ -416,7 +416,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `parity:set_threads` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:sketch_roundtrip` | parity | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:sketch_roundtrip` | parity | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 1.300e+01 | 1.300e+01 | 1.00x | pass |
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 0 | - | 1e-06 angstrom | - | not measured |
 | `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -606,7 +606,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_topologies` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
-| `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `python:neighbors` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:net_overlay` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -656,7 +656,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `python:set_threads` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 1.300e+01 | 1.300e+01 | 1.00x | pass |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -836,7 +836,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:mof_stack_layers` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_topologies_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:mof_widom` | wasm | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -890,7 +890,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
-| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 1.300e+01 | 1.300e+01 | 1.00x | pass |
 | `wasm:slab_info` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
