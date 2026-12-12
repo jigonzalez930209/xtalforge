@@ -42,11 +42,12 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
-- SMILES graph validation (Task 24.11.1): 22 RDKit molecules, including
-  aromatic, charged, branched and ring-closure cases, parse with exact atom
-  and bond graphs, and 13 unbranched/ring molecules round-trip through the
-  sketch writer. The writer now emits lower-case aromatic atoms; the
-  branched writer and the full campaign are tracked as Task 24.11.8.
+- SMILES graph validation (Task 24.11.1/24.11.8): 22 RDKit molecules,
+  including aromatic, charged, branched and ring-closure cases, parse with
+  exact atom and bond graphs, and all 22 round-trip through the sketch
+  writer. The writer now emits lower-case aromatic atoms and places branches
+  on the parent atom; the full 1,000-molecule campaign and the embedded
+  geometry are tracked as Task 24.11.8.
 - Magnetic form factors (Task 24.10.4): the International Tables C 4.4.5
   `<j0>`/`<j2>` coefficients for 70 ions are embedded and exposed through
   the new ion functions; 19 ions match the published table exactly in the
