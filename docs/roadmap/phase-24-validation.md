@@ -910,9 +910,16 @@ Rules:
   catalogue (exact sets); `slab_terminations` against `SlabGenerator`
   (number and composition of distinct terminations, exact).
   Note: `validation_miller.rs` matches pymatgen for the cubic Si, Cu and Fe
-  sets (13 each) and d-spacings; pymatgen returns 29 indices for the
-  hexagonal/trigonal materials where xtalforge returns 57, so those are not
-  claimed. Termination comparison is still open.
+  sets and, after the reciprocal-transpose fix in `unique_miller_indices`,
+  for the hexagonal/trigonal materials as well (the old code returned 57
+  where pymatgen returns 29). The termination comparison against
+  `SlabGenerator` is moved to Task 24.6.8.
+- [ ] 24.6.8 Slab terminations against pymatgen
+  Description: compare `slab_terminations` with pymatgen `SlabGenerator`
+  `get_terminations()` on cubic, tetragonal, hexagonal and trigonal surfaces:
+  number of distinct terminations and the terminating element set, exact.
+  The Miller half of 24.6.1 already passes.
+
 - [ ] 24.6.2 Wulff shapes and adsorption sites
   Description: `wulff` against pymatgen `WulffShape` with the same surface
   energies (area fractions, volume, shape factor, anisotropy; 1e-6); L1: a

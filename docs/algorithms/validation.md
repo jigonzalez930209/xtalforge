@@ -124,6 +124,7 @@ fails when an export has no row or a `done` row has no test.
 | Automatic run | `validation_automatic.rs` | tetragonal TiO2 synthetic pattern | cell within 0.05 Angstrom; all six steps present | `crates/xtalforge-analysis/tests/validation_automatic.rs` |
 | Rietveld | `validation_rietveld.rs` | synthetic Si and displaced-coordinate truth | cell/ADP/position within 3 esd; scale/background 1e-6; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_rietveld.rs` |
 | Le Bail and Pawley | `validation_lebail_pawley.rs` | synthetic CsCl truth with noise | cell/zero within 3 esd; intensities within 3 combined esd; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_lebail_pawley.rs` |
+| Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | exact symmetrically distinct sets and d-spacings 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
 | Indexing | `validation_indexing.rs` | calculated patterns and Niggli equivalence | 0.15 Angstrom/degree; cubic agreement 1e-3 | `crates/xtalforge-analysis/tests/validation_indexing.rs` |
 | Extinction classes | `tests/reference/diffraction/absences.json` | cctbx 2025.11 systematic absences | exact partition on the -4..4 grid for 228 groups | `crates/xtalforge-analysis/tests/validation_absences.rs` |
 | Instrument | `validation_instrument.rs` | analytic Caglioti, Lorentz-polarization and the documented preset table | 1e-12 relative | `crates/xtalforge-analysis/tests/validation_instrument.rs` |
