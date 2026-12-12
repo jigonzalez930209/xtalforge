@@ -1359,6 +1359,15 @@ Rules:
   and the Born-charge/polarizability intensities against recorded
   phonopy-spectroscopy values. The neutron-weighted DOS already matches
   phonopy in `validation_phonopy.rs`.
+  Result: `selection_rules` projects each real mode onto the vector and
+  symmetric rank-2 representations using the point-group operations and atom
+  permutations. Water (C2v) gives 3 IR and 3 Raman modes, methane (Td) gives
+  6 IR and 9 Raman modes, and SF6 (Oh) gives 6/6 with mutual exclusion. The
+  Rust, CLI, Python and WASM surfaces are covered. The
+  phonopy-spectroscopy intensities remain open in Task 24.10.10.
+- [ ] 24.10.10 Phonopy-spectroscopy intensities
+  Description: compare the Born-charge and polarizability intensities with
+  recorded phonopy-spectroscopy values once that package is available.
 - [ ] 24.10.6 Magnetic orderings
   Description: `magnetic_orderings` counts and symmetry-distinct
   configurations against pymatgen `MagneticStructureEnumerator` (exact).
@@ -1709,6 +1718,7 @@ machine-checked version of this table.
 | 24.10.3 | `magnetic_powder` |
 | 24.10.4 | magnetic form factors |
 | 24.10.5 | `ff ir`, `ff ir-born`, `raman`, `phonon_dos_neutron` |
+| 24.10.9 | `ff_selection_rules`, `ff selection` |
 | 24.10.6 | `magnetic_orderings` |
 | 24.11.1 | `molecule_from_smiles`, `molecule`, `sketch_roundtrip` |
 | 24.11.2 | `fragment_library`, `fragment_structure`, `substitute_structure`, `place_guest_structure`, `guest` |
