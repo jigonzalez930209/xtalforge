@@ -59,6 +59,26 @@ fn explicit_bond_symbols_override_the_aromatic_order() {
 }
 
 #[test]
+fn attachment_points_become_dummy_atoms() {
+    let linker = parse_smiles("[*:1]c1ccc([*:2])cc1").unwrap();
+    assert_eq!(linker.atoms.len(), 8);
+    assert_eq!(
+        linker
+            .atoms
+            .iter()
+            .filter(|atom| atom.element == "X")
+            .count(),
+        2
+    );
+    let chain = parse_smiles("*CC*").unwrap();
+    assert_eq!(chain.atoms.len(), 4);
+    assert_eq!(chain.atoms[0].element, "X");
+    assert_eq!(chain.atoms[3].element, "X");
+    assert_eq!(chain.bonds.len(), 3);
+    assert!(parse_smiles("[*:1]").unwrap().atoms[0].element == "X");
+}
+
+#[test]
 fn branches_charges_and_errors() {
     let graph = parse_smiles("C(C)(N)O").unwrap();
     assert_eq!(graph.atoms.len(), 4);
