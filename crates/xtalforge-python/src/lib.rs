@@ -46,7 +46,8 @@ use phase3::{
     workspace_read_archive, workspace_read_run, workspace_runs, workspace_write_run,
 };
 use phase4::{
-    ff_charges, ff_energy, ff_ir, ff_optimize, ff_prepare, ff_thermo, ff_types, ff_vibrations,
+    ff_charges, ff_energy, ff_ir, ff_optimize, ff_prepare, ff_selection_rules, ff_thermo, ff_types,
+    ff_vibrations,
 };
 use phase5::{
     add_hydrogens, net_invariants, net_overlay, porosity, rcsr_names, zeo_parse, zeo_run,
@@ -391,6 +392,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ff_charges, module)?)?;
     module.add_function(wrap_pyfunction!(ff_vibrations, module)?)?;
     module.add_function(wrap_pyfunction!(ff_ir, module)?)?;
+    module.add_function(wrap_pyfunction!(ff_selection_rules, module)?)?;
     module.add_function(wrap_pyfunction!(ff_thermo, module)?)?;
     module.add_function(wrap_pyfunction!(ff_types, module)?)?;
     module.add_function(wrap_pyfunction!(ff_prepare, module)?)?;

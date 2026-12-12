@@ -163,6 +163,41 @@ pub(crate) fn ff_ir<'py>(
     Ok(dict)
 }
 
+/// Returns the IR/Raman selection rules from the molecular point group.
+#[pyfunction]
+#[pyo3(signature = (text, tolerance = 0.1, format_hint = None))]
+pub(crate) fn ff_selection_rules<'py>(
+    py: Python<'py>,
+    text: &str,
+    tolerance: f64,
+    format_hint: Option<&str>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let structure = load_structure(text, format_hint)?;
+    let p1 = xtalforge::symmetry::to_p1(&structure).map_err(crate::map_error)?;
+    let options = HessianOptions::default();
+    let matrix = hessian(&calculator()?, &p1, &options).map_err(crate::map_ff_error)?;
+    let modes = vibrational_modes(&matrix, &p1, &options).map_err(crate::map_ff_error)?;
+    let rules =
+        xtalforge::ff::selection_rules(&p1, &modes, tolerance).map_err(crate::map_ff_error)?;
+    let dict = PyDict::new(py);
+    dict.set_item("point_group", rules.point_group)?;
+    dict.set_item("order", rules.order)?;
+    dict.set_item("has_inversion", rules.has_inversion)?;
+    dict.set_item("ir_active", rules.ir_active)?;
+    dict.set_item("raman_active", rules.raman_active)?;
+    dict.set_item("mutual_exclusion", rules.mutual_exclusion)?;
+    let activities = PyList::empty(py);
+    for activity in &rules.activities {
+        let item = PyDict::new(py);
+        item.set_item("mode", activity.mode)?;
+        item.set_item("ir", activity.ir)?;
+        item.set_item("raman", activity.raman)?;
+        activities.append(item)?;
+    }
+    dict.set_item("activities", activities)?;
+    Ok(dict)
+}
+
 /// Returns harmonic thermochemistry.
 #[pyfunction]
 #[pyo3(signature = (text, temperature = 298.15, pressure = 1.0, format_hint = None))]
