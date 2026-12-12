@@ -23,16 +23,23 @@
 //!
 //! # Electrons
 //!
-//! The Mott-Bethe relation gives the electron scattering factor from the
-//! X-ray one,
+//! The Peng, Ren, Dudarev and Whelan (1996) four-Gaussian electron scattering
+//! factors of `data/peng_electron.json` are used when the element is present,
 //!
 //! ```text
-//! f_e(s) = 0.023934 (Z - f_x(s)) / s^2   [Angstrom],
+//! f_e(s) = sum_{i=1..4} a_i exp(-b_i s^2)   [Angstrom],
 //! ```
 //!
-//! with `s` in `1/Angstrom`. The expression is capped at
-//! `s^2 = 1e-6 1/Angstrom^2` so the `s -> 0` limit stays finite. It is a
-//! kinematic approximation; dynamical scattering is out of scope.
+//! with `s` in `1/Angstrom`. Elements outside the table fall back to the
+//! Mott-Bethe relation from the X-ray one,
+//!
+//! ```text
+//! f_e(s) = 0.023934 (Z - f_x(s)) / s^2   [Angstrom].
+//! ```
+//!
+//! The expression is capped at `s^2 = 1e-6 1/Angstrom^2` so the `s -> 0`
+//! limit stays finite. It is a kinematic approximation; dynamical scattering
+//! is out of scope.
 //!
 //! # Debye-Waller
 //!
@@ -58,6 +65,8 @@ use crate::instrument::RadiationKind;
 
 /// The embedded IT92 coefficient table.
 const IT92: &str = include_str!("../data/it92.json");
+/// The embedded Peng electron scattering table.
+const PENG: &str = include_str!("../data/peng_electron.json");
 /// The embedded neutron scattering-length table.
 const NEUTRON: &str = include_str!("../data/neutron.json");
 /// Mott-Bethe prefactor for `s` in `1/Angstrom` and `f_e` in Angstrom.
@@ -71,6 +80,11 @@ struct It92Table {
 }
 
 #[derive(Deserialize)]
+struct PengTable {
+    coefficients: BTreeMap<String, [f64; 8]>,
+}
+
+#[derive(Deserialize)]
 struct NeutronTable {
     lengths: BTreeMap<String, f64>,
 }
@@ -80,6 +94,17 @@ fn it92_table() -> Option<&'static BTreeMap<String, [f64; 9]>> {
     TABLE
         .get_or_init(|| {
             serde_json::from_str::<It92Table>(IT92)
+                .ok()
+                .map(|table| table.coefficients)
+        })
+        .as_ref()
+}
+
+fn peng_table() -> Option<&'static BTreeMap<String, [f64; 8]>> {
+    static TABLE: OnceLock<Option<BTreeMap<String, [f64; 8]>>> = OnceLock::new();
+    TABLE
+        .get_or_init(|| {
+            serde_json::from_str::<PengTable>(PENG)
                 .ok()
                 .map(|table| table.coefficients)
         })
@@ -117,8 +142,11 @@ pub fn neutron_scattering_length(symbol: &str) -> Result<f64, Error> {
     Ok(femtometre * 1e-5)
 }
 
-/// Mott-Bethe electron scattering factor of an element at `s = sin(theta) /
-/// lambda` in `1/Angstrom`.
+/// Electron scattering factor of an element at `s = sin(theta) / lambda` in
+/// `1/Angstrom`.
+///
+/// The Peng, Ren, Dudarev and Whelan (1996) four-Gaussian table is used when
+/// the element is present; otherwise the Mott-Bethe IT92 fallback applies.
 ///
 /// # Errors
 ///
@@ -131,10 +159,20 @@ pub fn electron_scattering_factor(symbol: &str, s: f64) -> Result<f64, Error> {
             "s must be non-negative and finite, got {s}"
         )));
     }
+    let s2 = s * s;
+    if let Some(values) = peng_table().and_then(|table| table.get(&element.symbol)) {
+        let mut sum = 0.0;
+        for index in 0..4 {
+            let a = values.get(2 * index).copied().unwrap_or(0.0);
+            let b = values.get(2 * index + 1).copied().unwrap_or(0.0);
+            sum += a * (-b * s2).exp();
+        }
+        return Ok(sum);
+    }
     let z = f64::from(element.z);
     let coefficients = it92_table().and_then(|table| table.get(&element.symbol).copied());
     let fallback_b = 0.5 * z.powf(2.0 / 3.0);
-    Ok(electron_value(z, coefficients, fallback_b, s * s))
+    Ok(electron_value(z, coefficients, fallback_b, s2))
 }
 
 /// X-ray form factor of an element at `s = sin(theta) / lambda` in
@@ -168,6 +206,8 @@ enum FormFactor {
     Gaussian { z: f64, b: f64 },
     /// Constant neutron scattering length in Angstrom.
     Constant(f64),
+    /// Peng electron four-Gaussian `[a1, b1, ..., a4, b4]`.
+    Peng([f64; 8]),
     /// Mott-Bethe electron form factor with an optional IT92 X-ray part.
     Electron {
         z: f64,
@@ -182,6 +222,13 @@ impl FormFactor {
             Self::It92(coefficients) => it92_value(coefficients, s2),
             Self::Gaussian { z, b } => z * (-b * s2).exp(),
             Self::Constant(length) => length,
+            Self::Peng(values) => (0..4)
+                .map(|index| {
+                    let a = values.get(2 * index).copied().unwrap_or(0.0);
+                    let b = values.get(2 * index + 1).copied().unwrap_or(0.0);
+                    a * (-b * s2).exp()
+                })
+                .sum(),
             Self::Electron {
                 z,
                 coefficients,
@@ -299,14 +346,19 @@ pub(crate) fn build(
                 let length = neutron_scattering_length(&element.symbol)?;
                 (FormFactor::Constant(length), length.abs())
             }
-            RadiationKind::Electron => (
-                FormFactor::Electron {
-                    z,
-                    coefficients,
-                    fallback_b,
-                },
-                z,
-            ),
+            RadiationKind::Electron => {
+                let form = peng_table()
+                    .and_then(|values| values.get(&element.symbol).copied())
+                    .map_or(
+                        FormFactor::Electron {
+                            z,
+                            coefficients,
+                            fallback_b,
+                        },
+                        FormFactor::Peng,
+                    );
+                (form, z)
+            }
         };
         let site = structure.sites().get(atom.site_idx);
         let debye = match site.and_then(Site::u_aniso) {
