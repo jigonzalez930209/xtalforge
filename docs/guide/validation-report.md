@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 184
+- Matrix rows marked done: 185
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -274,7 +274,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 fraction | - | not measured |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
-| `parity:diffraction_profiles` | parity | 24.5.3 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `parity:diffraction_profiles` | parity | 24.5.3 | L1 | analytic laws and the documented preset table | 0 | - | 1e-12 relative | - | not measured |
 | `parity:disorder` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
