@@ -95,7 +95,11 @@ pub fn wulff(lattice: &Lattice, energies: &[SurfaceEnergy]) -> Result<WulffShape
                 surface.hkl
             )));
         }
-        planes.push(HalfSpace::new(normal, surface.energy)?);
+        let unit = [normal[0] / length, normal[1] / length, normal[2] / length];
+        // The Wulff theorem places each face at `energy` along its unit
+        // normal; using the raw reciprocal vector would scale the shape by
+        // the lattice spacing and make it hkl-dependent.
+        planes.push(HalfSpace::new(unit, surface.energy)?);
         normals.push((
             [normal[0] / length, normal[1] / length, normal[2] / length],
             surface.hkl,
