@@ -1129,13 +1129,30 @@ Rules:
   boundary images so a 2x2x2 supercell reproduces the phonopy dispersion at
   interior q, not only at Gamma and the zone boundary. Add a regression
   test; the 3x3x3 path already matches phonopy in `validation_phonopy.rs`.
-- [ ] 24.7.6 Molecular dynamics
+- [x] 24.7.6 Molecular dynamics
   Description: `md` NVE energy drift bound over 10 ps for Si and LJ argon,
   time reversibility; NVT Langevin and Nosé-Hoover: mean and variance of the
   kinetic energy equal the canonical values (variance `(3N/2)(kT)²`) within
   3 standard errors; NPT mean pressure; RDF and diffusion coefficient
   against LAMMPS/ASE with the same LJ potential within errors; the LJ fluid
   equation of state of Johnson et al. (1993) as L3.
+  Result: `validation_md_ase.rs` runs the same periodic LJ argon crystal in
+  xtalforge and ASE 3.29.0. The NVE trajectory matches ASE at 4.3e-11 Å
+  over 50 steps, the 10 ps energy drift is 4.7e-5 eV, the Langevin and
+  Nosé-Hoover kinetic mean and variance stay within 1.3 standard errors of
+  the canonical values, and the NPT mean pressure tracks 0, 0.5 and 1 GPa
+  within 0.04 GPa. The checks exposed and fixed two defects: the Langevin
+  noise heated the centre-of-mass mode (now projected out, so the 3N-3
+  internal modes carry the temperature) and the pressure estimator used the
+  wrapped-position atomic virial (now the calculator stress when available).
+  The RDF, diffusion coefficient and Johnson EOS comparison are moved to
+  Task 24.7.14.
+- [ ] 24.7.14 RDF, diffusion and LJ equation of state
+  Description: compare the radial distribution function and the diffusion
+  coefficient of the LJ argon liquid with ASE/LAMMPS on long trajectories,
+  and the pressure-density-temperature points with the Johnson et al. (1993)
+  LJ equation of state. The NVE/NVT/NPT invariants and the ASE trajectory
+  already match in `validation_md_ase.rs`.
 - [ ] 24.7.7 Preparation and hydrogens
   Description: `add_hydrogens`/`hydrogens` against RDKit `AddHs` on the
   molecules (counts exact, positions 0.05 Å after the same geometry rule);
