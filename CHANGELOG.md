@@ -45,12 +45,11 @@ essential release, then `0.x.y`).
 - Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
   offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
   The non-cubic boundary-image reconciliation stays in Task 24.13.7.
-- Adapter round trips (Task 24.12.4): 70 of 72 corpus CIFs round-trip
-  through ASE and 64 of 72 through pymatgen at 1e-9 Angstrom, with
-  representative objects preserving charges, moments, tags, constraints and
-  site properties; phonopy and RDKit preserve cell, positions, bonds and
-  charges. Deuterium and partial-occupancy coverage is tracked in Task
-  24.12.6.
+- Adapter round trips (Tasks 24.12.4/24.12.6): all 71 valid corpus CIFs
+  round-trip through ASE and pymatgen at 1e-9 Angstrom, including MIL-53
+  deuterium and the partial-occupancy structures. Representative objects
+  preserve charges, moments, tags, constraints and site properties; phonopy
+  and RDKit preserve cell, positions, bonds and charges.
 - Polymers (Task 24.11.4): polyethylene and polyacetylene reach the target
   density with a 3.5e-10 relative error; CCO records its 0.982 g/cm3
   widening. Composition is exact, no pair is closer than 1.34 Angstrom and
