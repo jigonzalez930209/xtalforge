@@ -1,0 +1,230 @@
+{
+  "generator": "scripts/reference/materials/wulff.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24"
+  },
+  "command": "python scripts/reference/materials/wulff.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "relative": 1e-06
+  },
+  "cases": [
+    {
+      "name": "cube",
+      "lattice": [
+        [
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          5.0
+        ]
+      ],
+      "energies": [
+        {
+          "hkl": [
+            -1,
+            0,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            -1,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            0,
+            -1
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            0,
+            1
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            1,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            1,
+            0,
+            0
+          ],
+          "energy": 1.0
+        }
+      ],
+      "volume": 8.0,
+      "surface_area": 24.0,
+      "shape_factor": 6.000000000000001,
+      "anisotropy": 0.0,
+      "area_fractions": {
+        "1 0 0": 1.0
+      },
+      "energy_fractions": [
+        {
+          "energy": 1.0,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "name": "tetragonal",
+      "lattice": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.0
+        ]
+      ],
+      "energies": [
+        {
+          "hkl": [
+            1,
+            0,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            -1,
+            0,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            1,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            -1,
+            0
+          ],
+          "energy": 1.0
+        },
+        {
+          "hkl": [
+            0,
+            0,
+            1
+          ],
+          "energy": 1.2
+        },
+        {
+          "hkl": [
+            0,
+            0,
+            -1
+          ],
+          "energy": 1.2
+        },
+        {
+          "hkl": [
+            1,
+            1,
+            0
+          ],
+          "energy": 1.1
+        },
+        {
+          "hkl": [
+            -1,
+            -1,
+            0
+          ],
+          "energy": 1.1
+        },
+        {
+          "hkl": [
+            1,
+            -1,
+            0
+          ],
+          "energy": 1.1
+        },
+        {
+          "hkl": [
+            -1,
+            1,
+            0
+          ],
+          "energy": 1.1
+        }
+      ],
+      "volume": 8.652190437319769,
+      "surface_area": 23.91124953264967,
+      "shape_factor": 5.673506522264724,
+      "anisotropy": 0.07853384080021864,
+      "area_fractions": {
+        "1 0 0": 0.4461577979332643,
+        "-1 0 0": 0.0,
+        "0 1 0": 0.0,
+        "0 -1 0": 0.0,
+        "0 0 1": 0.30153834863047807,
+        "0 0 -1": 0.0,
+        "1 1 0": 0.25230385343625744,
+        "-1 -1 0": 0.0,
+        "1 -1 0": 0.0,
+        "-1 1 0": 0.0
+      },
+      "energy_fractions": [
+        {
+          "energy": 1.0,
+          "fraction": 0.4461577979332643
+        },
+        {
+          "energy": 1.1,
+          "fraction": 0.25230385343625744
+        },
+        {
+          "energy": 1.2,
+          "fraction": 0.30153834863047807
+        }
+      ]
+    }
+  ]
+}
