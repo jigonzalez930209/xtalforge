@@ -125,6 +125,8 @@ fails when an export has no row or a `done` row has no test.
 | Rietveld | `validation_rietveld.rs` | synthetic Si and displaced-coordinate truth | cell/ADP/position within 3 esd; scale/background 1e-6; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_rietveld.rs` |
 | Le Bail and Pawley | `validation_lebail_pawley.rs` | synthetic CsCl truth with noise | cell/zero within 3 esd; intensities within 3 combined esd; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_lebail_pawley.rs` |
 | LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
+| Vibrations | `tests/reference/materials/vibrations.json` | ASE 3.29.0 Vibrations | 0.1 cm^-1 on LJ7; six zero modes | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
+| Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | Crystal graphs | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 get_all_neighbors | exact cubic edge sets and distances 1e-9 A | `crates/xtalforge-ml/tests/validation_graphs.rs` |
 | Elastic moduli | `tests/reference/materials/elastic.json` | pymatgen 2026.10.24 ElasticTensor | 1e-9 relative on cubic, hexagonal and triclinic C_ij | `crates/xtalforge-ff/tests/validation_elastic.rs` |
 | Optimizer pressure | analytic `stress = -P I` | L0 on UFF silicon at 1 GPa | 0.01 GPa; held angles exact | `crates/xtalforge-ff/tests/validation_cell_pressure.rs` |
