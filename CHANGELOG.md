@@ -45,6 +45,11 @@ essential release, then `0.x.y`).
 - Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
   offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
   The non-cubic boundary-image reconciliation stays in Task 24.13.7.
+- Datasets, splits and imports (Task 24.13.3): JSON Lines and dedup round
+  trips are deterministic, Parquet is read by pyarrow 26.0.1 and pandas
+  3.1.1 with the same rows, extxyz import matches ASE at 1e-9 Angstrom
+  through the CLI and Python, and the cluster split keeps every group in one
+  split. The OPTIMADE external comparison is tracked as Task 24.13.8.
 - Adapter round trips (Tasks 24.12.4/24.12.6): all 71 valid corpus CIFs
   round-trip through ASE and pymatgen at 1e-9 Angstrom, including MIL-53
   deuterium and the partial-occupancy structures. Representative objects
