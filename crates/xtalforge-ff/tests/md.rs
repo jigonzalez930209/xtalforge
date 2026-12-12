@@ -114,8 +114,8 @@ fn langevin_and_nose_hoover_hold_the_target_temperature() {
                 temperature: 300.0,
                 friction: 0.01,
             },
-            time_step_fs: 0.5,
-            steps: 600,
+            time_step_fs: 0.25,
+            steps: 2000,
             seed: 7,
             ..MdOptions::default()
         },
@@ -142,8 +142,8 @@ fn langevin_and_nose_hoover_hold_the_target_temperature() {
                 temperature: 300.0,
                 relaxation_fs: 50.0,
             },
-            time_step_fs: 0.5,
-            steps: 600,
+            time_step_fs: 0.25,
+            steps: 2000,
             seed: 7,
             ..MdOptions::default()
         },
