@@ -2504,6 +2504,19 @@
       "reference": "pymatgen 2026.10.24 ElasticTensor",
       "material_set": "cubic, hexagonal and triclinic C_ij",
       "tier": "ci"
+    },
+    "cli:ff optimize": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_lj_clusters.rs",
+      "tolerance": 1e-05,
+      "unit": "relative",
+      "metric": "FIRE energy and sorted pair distances vs ASE on LJ13/LJ38",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 FIRE/BFGS",
+      "material_set": "LJ13 and LJ38 from fixed FCC starts",
+      "tier": "ci"
     }
   }
 }

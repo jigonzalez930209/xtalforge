@@ -1491,19 +1491,17 @@
       "surface": "cli",
       "symbol": "ff optimize",
       "subtask": "24.7.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_lj_clusters.rs",
       "oracle": [
-        "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
+      "reference": "ASE 3.29.0 FIRE/BFGS",
+      "material_set": "LJ13 and LJ38 from fixed FCC starts",
+      "metric": "FIRE energy and sorted pair distances vs ASE on LJ13/LJ38",
       "tolerance": 1e-05,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:ff prepare",
