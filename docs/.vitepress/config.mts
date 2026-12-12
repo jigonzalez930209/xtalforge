@@ -251,6 +251,7 @@ export default defineConfig({
             { text: 'Cell volume', link: '/demos/cell-volume' },
             { text: 'CIF inspector', link: '/demos/cif-inspector' },
             { text: 'Structure editor', link: '/demos/editor' },
+            { text: 'Powder pipeline', link: '/demos/powder' },
           ],
         },
       ],
