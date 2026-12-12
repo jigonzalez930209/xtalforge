@@ -1094,6 +1094,23 @@ Rules:
   force constants bitwise equal to phonopy's when fed xtalforge forces,
   dispersion along `band_path` within 0.01 cm⁻¹, acoustic sum rule, the
   analytic 1D chain and LJ argon (L1).
+  Note: `validation_vibrations.rs` validates the LJ7 pentagonal bipyramid
+  against ASE 3.29.0 `Vibrations` at the same 0.01 Å displacement: six zero
+  modes, 15 physical modes and a maximum frequency error of 0.0012 cm⁻¹
+  (tolerance 0.1). Thermochemistry matches ASE `HarmonicThermo` and
+  `IdealGasThermo` on the same frequencies at 1e-6 relative for the ZPE,
+  internal energy, enthalpy and Gibbs energy, and at 1e-5 for the entropy
+  because the CODATA 2018 Boltzmann constant differs from ASE's. The check
+  exposed and fixed a double `k_B T` term in the ideal-gas enthalpy and
+  Gibbs energy. Phonopy thermal properties, force constants, dispersion and
+  the acoustic sum rule are moved to Task 24.7.12.
+- [ ] 24.7.12 Phonopy force constants and dispersion
+  Description: compare `phonons` and `phonopy_adapter` with phonopy: force
+  constants bitwise equal when fed xtalforge forces, dispersion along
+  `band_path` within 0.01 cm⁻¹, the acoustic sum rule, the analytic 1D
+  chain and LJ argon (L1), and the phonopy thermal properties. The ASE
+  vibration and thermochemistry checks already pass in
+  `validation_vibrations.rs`.
 - [ ] 24.7.6 Molecular dynamics
   Description: `md` NVE energy drift bound over 10 ps for Si and LJ argon,
   time reversibility; NVT Langevin and Nosé-Hoover: mean and variance of the
