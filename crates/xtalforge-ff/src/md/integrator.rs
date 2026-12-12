@@ -73,7 +73,17 @@ pub(crate) fn run(
     let mut cancelled = false;
 
     if recorder.sample_due(0, options.steps) {
-        record_step(&mut recorder, control, 0, options, &state, kinetic, dof);
+        let pressure = pressure_gpa(calculator, &state, kinetic)?;
+        record_step(
+            &mut recorder,
+            control,
+            0,
+            options,
+            &state,
+            kinetic,
+            dof,
+            pressure,
+        );
     }
 
     for step in 1..=options.steps {
@@ -83,6 +93,9 @@ pub(crate) fn run(
         }
         half_kick(&mut velocities, &state.forces, &masses, 0.5 * dt);
         thermostat.pre(&mut velocities, &masses, dt, &mut rng);
+        // The Langevin noise also acts on the centre-of-mass mode; project it
+        // out so the temperature uses the 3N - 3 internal degrees of freedom.
+        remove_com_momentum(&masses, &mut velocities);
         for (position, velocity) in positions.iter_mut().zip(&velocities) {
             *position = add(*position, scale(*velocity, dt));
         }
@@ -119,7 +132,17 @@ pub(crate) fn run(
         kinetic = kinetic_energy(&velocities, &masses);
         steps = step;
         if recorder.sample_due(step, options.steps) {
-            record_step(&mut recorder, control, step, options, &state, kinetic, dof);
+            let pressure = pressure_gpa(calculator, &state, kinetic)?;
+            record_step(
+                &mut recorder,
+                control,
+                step,
+                options,
+                &state,
+                kinetic,
+                dof,
+                pressure,
+            );
         }
     }
 
@@ -149,10 +172,9 @@ fn record_step(
     state: &State,
     kinetic: f64,
     dof: f64,
+    pressure_gpa: f64,
 ) {
     let volume = state.lattice.volume().abs();
-    let pressure_gpa =
-        pressure_ev_per_a3(&state.positions, &state.forces, kinetic, volume) * GPA_PER_EV_PER_A3;
     let temperature = 2.0 * kinetic / (dof * KB_EV_PER_K);
     let max_force = state
         .forces
@@ -296,6 +318,20 @@ fn wrap_positions(positions: &mut [[f64; 3]], lattice: &Lattice) {
 }
 
 /// Molecular virial pressure in eV/Angstrom^3.
+/// Pressure in GPa, using the calculator stress when it provides one.
+///
+/// The atomic virial of wrapped positions is origin dependent for a periodic
+/// cell, so an analytic stress is preferred; the force-only fallback remains
+/// for calculators without stress.
+fn pressure_gpa(calculator: &dyn Calculator, state: &State, kinetic: f64) -> Result<f64, Error> {
+    let volume = state.lattice.volume().abs();
+    if let Some(stress) = calculator.stress(&state.structure)? {
+        let trace = stress[0][0] + stress[1][1] + stress[2][2];
+        return Ok(-trace / 3.0 + 2.0 * kinetic / (3.0 * volume) * GPA_PER_EV_PER_A3);
+    }
+    Ok(pressure_ev_per_a3(&state.positions, &state.forces, kinetic, volume) * GPA_PER_EV_PER_A3)
+}
+
 fn pressure_ev_per_a3(
     positions: &[[f64; 3]],
     forces: &[[f64; 3]],
