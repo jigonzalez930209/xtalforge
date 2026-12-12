@@ -131,7 +131,7 @@
       "file": "tests/materials/molecules/c60.xyz",
       "n_atoms": 60,
       "schoenflies": "Ih",
-      "source": "xtalforge-build data/c60.json"
+      "source": "ideal truncated icosahedron (equal bonds)"
     }
   ]
 }
