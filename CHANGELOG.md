@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Miller indices on non-cubic cells (Task 24.6.1): the reciprocal family
+  now uses the transpose of the direct-space rotation, so hexagonal and
+  trigonal sets match pymatgen (29 instead of the old 57). Slab terminations
+  are tracked as Task 24.6.8.
 - Powder demo page (Task 24.5.9): `docs/demos/powder.md` walks peak
   finding, indexing, Le Bail, Pawley and Rietveld through the WASM panel,
   documents the five CLI commands and is covered by the Playwright battery.
@@ -53,6 +57,10 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Miller indices on non-cubic cells (Task 24.6.1): the reciprocal family
+  now uses the transpose of the direct-space rotation, so hexagonal and
+  trigonal sets match pymatgen (29 instead of the old 57). Slab terminations
+  are tracked as Task 24.6.8.
 - Powder demo page (Task 24.5.9): `docs/demos/powder.md` walks peak
   finding, indexing, Le Bail, Pawley and Rietveld through the WASM panel,
   documents the five CLI commands and is covered by the Playwright battery.
