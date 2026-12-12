@@ -3556,6 +3556,58 @@
       "reference": "UFF and analytic references",
       "material_set": "water, methane, diamond and argon",
       "tier": "ci"
+    },
+    "parity:ff_selection_rules": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/selection.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "C2v 3/3, Td 6/9 and Oh 6/6 mode counts with mutual exclusion",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water, methane and SF6",
+      "tier": "ci"
+    },
+    "cli:ff selection": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_spectra.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "C2v 3 IR and 3 Raman modes through the CLI",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water",
+      "tier": "ci"
+    },
+    "python:ff_selection_rules": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_selection.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "C2v, Td and Oh mode counts through Python",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water, methane and SF6",
+      "tier": "ci"
+    },
+    "wasm:ff_selection_rules_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "C2v mode counts through the WASM export",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water",
+      "tier": "ci"
     }
   }
 }

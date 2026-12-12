@@ -1531,6 +1531,23 @@
       "tier": "ci"
     },
     {
+      "capability": "cli:ff selection",
+      "surface": "cli",
+      "symbol": "ff selection",
+      "subtask": "24.10.9",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_spectra.rs",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water",
+      "metric": "C2v 3 IR and 3 Raman modes through the CLI",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
+    },
+    {
       "capability": "cli:ff thermo",
       "surface": "cli",
       "symbol": "ff thermo",
@@ -5053,6 +5070,23 @@
       "reference": "UFF and analytic references",
       "material_set": "water, methane, diamond and argon",
       "metric": "FIRE/L-BFGS minima, cell relaxation and the EOS minimum",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
+    },
+    {
+      "capability": "parity:ff_selection_rules",
+      "surface": "parity",
+      "symbol": "ff_selection_rules",
+      "subtask": "24.10.9",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/selection.rs",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water, methane and SF6",
+      "metric": "C2v 3/3, Td 6/9 and Oh 6/6 mode counts with mutual exclusion",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -9337,6 +9371,23 @@
       "tier": "full"
     },
     {
+      "capability": "python:ff_selection_rules",
+      "surface": "python",
+      "symbol": "ff_selection_rules",
+      "subtask": "24.10.9",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_selection.py",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water, methane and SF6",
+      "metric": "C2v, Td and Oh mode counts through Python",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
+    },
+    {
       "capability": "python:ff_thermo",
       "surface": "python",
       "symbol": "ff_thermo",
@@ -13606,6 +13657,23 @@
       "reference": "COD and NIST certificates",
       "material_set": "catalogue",
       "metric": "cell and provenance",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
+    },
+    {
+      "capability": "wasm:ff_selection_rules_info",
+      "surface": "wasm",
+      "symbol": "ff_selection_rules_info",
+      "subtask": "24.10.9",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic group theory",
+      "material_set": "water",
+      "metric": "C2v mode counts through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
