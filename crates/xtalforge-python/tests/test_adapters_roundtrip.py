@@ -122,15 +122,8 @@ def test_rdkit_round_trip() -> None:
 
 ROOT = Path(__file__).parents[3]
 CORPUS = sorted((ROOT / "tests" / "corpus").rglob("*.cif"))
-ASE_SKIP = {"edge/malformed.cif", "cod/MIL-53.cif"}
-PYMATGEN_SKIP = ASE_SKIP | {
-    "CFA1.cif",
-    "cod/MOF-808.cif",
-    "cod/PCN-224.cif",
-    "cod/UiO-66.cif",
-    "cod/UiO-67.cif",
-    "cod/cubic-EuHOTP.cif",
-}
+ASE_SKIP = {"edge/malformed.cif"}
+PYMATGEN_SKIP = {"edge/malformed.cif"}
 
 
 def _relative(path: Path) -> str:
@@ -148,6 +141,11 @@ def _compare(original: dict, rebuilt: dict, path: Path) -> None:
     delta = second - first
     delta -= np.round(delta)
     assert np.max(np.abs(delta)) <= 1e-9, path
+    assert np.allclose(
+        [site["occupancy"] for site in original["sites"]],
+        [site["occupancy"] for site in rebuilt["sites"]],
+        atol=1e-9,
+    ), path
 
 
 def test_ase_round_trip_on_the_corpus() -> None:
@@ -164,6 +162,14 @@ def test_ase_round_trip_on_the_corpus() -> None:
         _compare(original, rebuilt, path)
         compared += 1
     assert compared == len(CORPUS) - len(ASE_SKIP)
+    assert any(
+        site["element"] == "D"
+        for path in CORPUS
+        if _relative(path) == "cod/MIL-53.cif"
+        for site in __import__("json").loads(
+            xtalforge.read_structure(path.read_text(encoding="utf-8"), "cif")["json"]
+        )["structure"]["sites"]
+    )
 
 
 def test_pymatgen_round_trip_on_the_corpus() -> None:
