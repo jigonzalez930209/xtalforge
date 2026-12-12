@@ -734,6 +734,15 @@ Rules:
   parameters. L3: NIST SRM 640 Si and SRM 660 LaB6 line positions from the
   certified cells (exact by construction) and measured patterns after a zero
   shift within the certified uncertainty.
+  Note: `validation_pxrd.rs` covers five corpus materials at Cu Kα;
+  `validation_pxrd_radiations.rs` adds Si, NaCl and CaF2 at Cu Kα, Cu Kα1,
+  Mo Kα, Co Kα, Cr Kα and a 0.5 Å synchrotron wavelength, with positions at
+  1e-4°, exact multiplicities and normalized intensities at 2e-2 (pymatgen
+  uses a different scattering table; the same-model IT92 intensity is covered
+  by the cctbx element fixture). GSAS-II and the NIST SRM measured patterns
+  remain open. The rhombohedral/trigonal reflection multiplicity is wrong
+  (Al2O3 returns 6 where pymatgen/spglib return 12), so those materials are
+  excluded from the multi-radiation test and moved to Task 24.5.10.
 - [ ] 24.5.2 Structure factors and single-crystal data
   Description: `|F|` and phases against cctbx on the catalogue including
   `U_ij` (relative 1e-6); HKL export read by cctbx and SHELX-format checkers
@@ -769,6 +778,14 @@ Rules:
   finding, indexing, Le Bail and Rietveld with the JSON outputs, finishing
   the powder demo that Task 14.1.5 left open. Acceptance: the page builds and
   the commands run in the browser battery.
+
+- [ ] 24.5.10 Hexagonal and trigonal reflection multiplicity
+  Description: fix the reciprocal-orbit transformation for the rhombohedral
+  and hexagonal settings so `pxrd` reports the same reflection multiplicity as
+  pymatgen and spglib (Al2O3 `(1,0,-2)` is 12, not 6), then add those
+  materials back to `validation_pxrd_radiations.rs`. The current
+  `reflection_orbit` applies the stored rotations without the reciprocal
+  transpose and halves the orbit for R-centred groups.
 
 - [ ] 24.5.8 Synthetic truth recovery and esd calibration
   Description: 200 seeded synthetic patterns with Poisson noise from known
