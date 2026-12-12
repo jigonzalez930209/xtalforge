@@ -806,6 +806,18 @@ Rules:
   top solution for cubic, tetragonal, hexagonal and orthorhombic, within the
   top five for monoclinic and triclinic; M20/F_N against GSAS-II on the same
   peak list (relative 1e-3).
+  Note: `validation_indexing.rs` recovers the Niggli cell on exact calculated
+  patterns for Si (cubic), rutile (tetragonal) and ZnO (hexagonal), and the
+  cubic/general engines agree to 1e-3. LiFePO4 (orthorhombic) and gypsum
+  (monoclinic) expose a subcell/supercell ambiguity, and peak drops or
+  impurities can prefer a subcell; the robustness, the missing families and
+  the GSAS-II M20/F_N comparison are moved to Task 24.5.13.
+- [ ] 24.5.13 Indexing robustness and figures of merit
+  Description: resolve the orthorhombic/monoclinic subcell ambiguity, keep
+  the true cell in the top five with dropped peaks and impurities, and
+  compare M20/F_N with GSAS-II at 1e-3. The cubic/tetragonal/hexagonal exact
+  patterns already pass in `validation_indexing.rs`.
+
 - [ ] 24.5.6 Le Bail and Pawley
   Description: `powder_lebail` and `powder_pawley` against GSAS-II on the
   same data, profile and starting cell: refined cell within combined esd,
