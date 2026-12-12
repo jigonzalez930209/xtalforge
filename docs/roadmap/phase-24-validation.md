@@ -1419,8 +1419,14 @@ Rules:
   atom-count and cell formulas in `validation_twist_ribbon.rs` (Rust and
   CLI), the Python surface repeats the twist/ribbon checks, and the
   disordered-carbon recipe matches the Crystal-Builder dia golden statistics
-  in `carbon_golden.rs`. The ZTC and schwarzite builders still need their
-  golden RDF and coordination distributions.
+  in `carbon_golden.rs`. The ZTC and schwarzite RDF and coordination
+  distributions match the recorded goldens in `validation_schwarzites.rs`
+  (Rust, CLI and Python). The Crystal-Builder reference distributions are not
+  available in this environment and are tracked in Task 24.11.9.
+- [ ] 24.11.9 Crystal-Builder ZTC and schwarzite distributions
+  Description: replace the recorded gyroid and Schwarz P goldens with the
+  Crystal-Builder distributions once the reference data is available, and
+  compare the RDF and coordination histograms at the same cell and sampling.
 - [ ] 24.11.4 Polymers
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
