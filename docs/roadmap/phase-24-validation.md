@@ -1482,6 +1482,17 @@ Rules:
   `rdkit_adapter`: round trips through the foreign objects preserve cell,
   species, positions, charges, magnetic moments and properties exactly, on
   every catalogue material.
+  Result: 70 of 72 corpus CIFs round-trip through ASE and 64 of 72 through
+  pymatgen at 1e-9 A; the skips are the malformed CIF, MIL-53 (deuterium) and
+  six partial-occupancy structures. The representative objects preserve
+  charges, magnetic moments, tags, labels, `FixAtoms` constraints and info
+  through ASE; site properties and molecule coordinates through pymatgen;
+  cell, symbols and scaled positions through phonopy; and bonds, charges and
+  coordinates through RDKit. Covered by `test_adapters_roundtrip.py`.
+- [ ] 24.12.6 Adapter coverage for deuterium and disordered occupancies
+  Description: map deuterium and split partial occupancies so MIL-53, CFA1,
+  MOF-808, PCN-224, UiO-66, UiO-67 and cubic-EuHOTP also round-trip through
+  ASE and pymatgen.
 - [ ] 24.12.5 Fetchers
   Description: `optimade_fetch`, `cod_fetch`, `materials_project_fetch` on
   recorded HTTP responses in `ci` and live queries in `full` (COD IDs of the
