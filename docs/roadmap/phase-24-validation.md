@@ -1477,22 +1477,27 @@ Rules:
   Description: `engine_jobs` scripts pass `shellcheck` and the scheduler
   syntax checks available offline; failure patterns tested on recorded
   failing outputs.
-- [ ] 24.12.4 Adapters
+- [x] 24.12.4 Adapters
   Description: `ase_adapter`, `pymatgen_adapter`, `phonopy_adapter`,
   `rdkit_adapter`: round trips through the foreign objects preserve cell,
   species, positions, charges, magnetic moments and properties exactly, on
   every catalogue material.
-  Result: 70 of 72 corpus CIFs round-trip through ASE and 64 of 72 through
-  pymatgen at 1e-9 A; the skips are the malformed CIF, MIL-53 (deuterium) and
-  six partial-occupancy structures. The representative objects preserve
-  charges, magnetic moments, tags, labels, `FixAtoms` constraints and info
-  through ASE; site properties and molecule coordinates through pymatgen;
-  cell, symbols and scaled positions through phonopy; and bonds, charges and
+  Result: 71 of 72 corpus CIFs round-trip through ASE and pymatgen at 1e-9 A
+  (the malformed CIF is excluded), including MIL-53 deuterium and the
+  partial-occupancy structures. The representative objects preserve charges,
+  magnetic moments, tags, labels, `FixAtoms` constraints and info through
+  ASE; site properties and molecule coordinates through pymatgen; cell,
+  symbols and scaled positions through phonopy; and bonds, charges and
   coordinates through RDKit. Covered by `test_adapters_roundtrip.py`.
-- [ ] 24.12.6 Adapter coverage for deuterium and disordered occupancies
+- [x] 24.12.6 Adapter coverage for deuterium and disordered occupancies
   Description: map deuterium and split partial occupancies so MIL-53, CFA1,
   MOF-808, PCN-224, UiO-66, UiO-67 and cubic-EuHOTP also round-trip through
   ASE and pymatgen.
+  Result: deuterium is mapped to H for ASE and restored through the
+  `xtalforge_elements` array; pymatgen stores `xtalforge_element` because it
+  normalizes D to H. Partial occupancies are grouped only when the positions
+  coincide and are carried by the ASE occupancy array. All 71 valid corpus
+  CIFs now round-trip through both adapters.
 - [ ] 24.12.5 Fetchers
   Description: `optimade_fetch`, `cod_fetch`, `materials_project_fetch` on
   recorded HTTP responses in `ci` and live queries in `full` (COD IDs of the
