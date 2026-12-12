@@ -1410,10 +1410,13 @@ Rules:
   Result: all 230 `(n,m)` pairs up to `(20,20)` match ASE 3.29.0 at
   4.7e-11 Å maximum position error after the documented rigid alignment, with
   exact atom counts, diameters and chiral angles; four graphene supercells
-  match the ASE lattice and bond length at 6.7e-16 Å. Covered by
-  `validation_carbon_ase.rs` in `xtalforge-build` and `xtalforge-cli`.
-  The C60/C20, twist, ribbon, ZTC, schwarzite and disordered-carbon builders
-  remain open.
+  match the ASE lattice and bond length at 6.7e-16 Å. C20 and C60 are
+  generated from their icosahedral constructions with exact `Ih` symmetry:
+  C20 has 30 bonds at 1.450 Å and 12 pentagons; C60 has 30 bonds at 1.401 Å,
+  60 at 1.458 Å, 12 pentagons and 20 hexagons. Covered by
+  `validation_carbon_ase.rs`, `fullerene.rs` and `validation_fullerene.rs`.
+  The twist, ribbon, ZTC, schwarzite and disordered-carbon builders remain
+  open.
 - [ ] 24.11.4 Polymers
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
