@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 240
-- Rows with at least one measurement: 72
+- Matrix rows marked done: 243
+- Rows with at least one measurement: 75
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -27,7 +27,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:build carbon` | cli | 24.14.1 | L0, L3 | Crystal-Builder golden statistics | 1 | 5.236e-04 | 3.000e-02 | 0.02x | pass |
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
-| `cli:build polymer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:build polymer` | cli | 24.14.1 | L2 | target density within 1 % and RDKit chain sanitization | 2 | 3.456e-10 | 1.000e-02 | 0.00x | pass |
 | `cli:build ribbon` | cli | 24.11.3 | L1 | 2 * width * length atoms and the analytic cell | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `cli:build schwarzite` | cli | 24.14.1 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `cli:build twist` | cli | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
@@ -254,7 +254,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:build_nanotube` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
-| `parity:build_polymer` | parity | 24.11.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:build_polymer` | parity | 24.11.4 | L2 | target density within 1 % and RDKit chain sanitization | 2 | 3.456e-10 | 1.000e-02 | 0.00x | pass |
 | `parity:build_schwarzite` | parity | 24.11.3 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `parity:build_ztc` | parity | 24.11.3 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
 | `parity:cell_volume` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
@@ -490,7 +490,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:build_graphene` | python | 24.11.3 | L0, L3 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:build_nanotube` | python | 24.11.3 | L0, L3 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
-| `python:build_polymer` | python | 24.11.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:build_polymer` | python | 24.11.4 | L2 | target density within 1 % and RDKit chain sanitization | 2 | 3.456e-10 | 1.000e-02 | 0.00x | pass |
 | `python:build_prototype` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |

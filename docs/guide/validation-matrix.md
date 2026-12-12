@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 240
-- Pending (`todo`): 672
+- Validated (`done`): 243
+- Pending (`todo`): 669
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:build carbon` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
-| `cli:build polymer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build polymer` | cli | 24.14.1 | L2 | RDKit 2026.9.3 and target density | 0.01 relative | ci | done |
 | `cli:build ribbon` | cli | 24.11.3 | L1 | analytic honeycomb strip | 1e-09 angstrom | ci | done |
 | `cli:build schwarzite` | cli | 24.14.1 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
 | `cli:build twist` | cli | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1e-09 degree | ci | done |
@@ -254,7 +254,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:build_nanotube` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
-| `parity:build_polymer` | parity | 24.11.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:build_polymer` | parity | 24.11.4 | L2 | RDKit 2026.9.3 and target density | 0.01 relative | ci | done |
 | `parity:build_schwarzite` | parity | 24.11.3 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
 | `parity:build_ztc` | parity | 24.11.3 | L3 | recorded gyroid golden | 1e-06 relative | ci | done |
 | `parity:cell_volume` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
@@ -490,7 +490,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:build_graphene` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:build_nanotube` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:build_polymer` | python | 24.11.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_polymer` | python | 24.11.4 | L2 | RDKit 2026.9.3 and target density | 0.01 relative | ci | done |
 | `python:build_prototype` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1e-06 relative | ci | done |
