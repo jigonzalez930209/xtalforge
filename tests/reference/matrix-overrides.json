@@ -2602,7 +2602,7 @@
       "test": "crates/xtalforge-analysis/tests/validation_electron_diffraction.rs",
       "tolerance": 0.0001,
       "unit": "1/angstrom",
-      "metric": "aligned spot positions; normalized intensities within 5% (IT92 table)",
+      "metric": "aligned spot positions; normalized intensities within 1e-3 (Peng table)",
       "oracle": [
         "L2"
       ],
