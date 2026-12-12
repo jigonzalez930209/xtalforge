@@ -1386,7 +1386,7 @@ Rules:
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
   they, the 1,000-molecule set, the OpenSMILES cases and the stereo/isotope
   coverage remain open.
-- [ ] 24.11.2 Fragments, substitution and guests
+- [x] 24.11.2 Fragments, substitution and guests
   Description: `fragment_library`, `fragment_structure`,
   `substitute_structure`, `place_guest_structure`, `guest`: composition
   exact, clearance threshold respected (L0), and RDKit sanitization of every
@@ -1397,7 +1397,7 @@ Rules:
   minimum distance is 1.016 A (bound 0.4 A). Substitution and guest placement
   preserve the cell and composition, and the guest clearance is enforced.
   Covered by `validation_fragments_guests.rs` in `xtalforge-build` and
-  `xtalforge-cli`. The Python and WASM surface rows remain pending.
+  `xtalforge-cli`, `test_usability.py` in Python and `phase11.rs` in WASM.
 - [ ] 24.11.3 Carbon builders
   Description: `build_graphene`, `build_nanotube` (against ASE `nanotube`
   for (n,m) up to (20,20): atom count and positions 1e-6 Å, diameter and
