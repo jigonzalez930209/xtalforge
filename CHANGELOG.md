@@ -34,13 +34,14 @@ essential release, then `0.x.y`).
   the harmonic and ideal-gas thermochemistry match ASE at 1e-6 relative
   (1e-5 for the entropy, limited by the CODATA 2018 Boltzmann constant).
   The phonopy force-constant and dispersion checks are tracked as 24.7.12.
-- Hydrogen placement and preparation (Task 24.7.7): 14 RDKit molecules
-  keep exact hydrogen counts, the X-H bonds match within 0.0011 Angstrom
-  and the benzene, pyridine and naphthalene hydrogen positions within
-  0.0030 Angstrom after a hydrogen-only UFF relaxation. The preparation
-  pipeline matches its individual hydrogens, minimize, charges and
-  vibrations steps exactly. Charge-aware carboxylate and sp/sp2 placement,
-  plus the MOF strip-restore pass, are tracked as Task 24.7.15.
+- Hydrogen placement and preparation (Task 24.7.7/24.7.15): 15 RDKit
+  molecules, including acetate, ethene and acetylene, keep exact hydrogen
+  counts; the X-H bonds match within 0.0011 Angstrom and the benzene,
+  pyridine and naphthalene hydrogen positions within 0.0030 Angstrom after
+  a hydrogen-only UFF relaxation. The preparation pipeline matches its
+  individual hydrogens, minimize, charges and vibrations steps exactly. The
+  MOF strip-restore pass needs explicit bond orders and is tracked as
+  Task 24.7.16.
 - Molecular dynamics validation (Task 24.7.6): the periodic LJ argon NVE
   trajectory matches ASE 3.29.0 at 4.3e-11 Angstrom over 50 steps, the 10 ps
   energy drift is 4.7e-5 eV, the Langevin and Nose-Hoover kinetic mean and
@@ -279,6 +280,10 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- Charge- and hybridization-aware hydrogens (Task 24.7.15): a near-integer
+  site charge now lowers the target valence, so a carboxylate O- receives
+  no hydrogen, and the X-H angle follows the strongest bond (180 degrees
+  for sp, 120 for sp2).
 - Langevin centre-of-mass heating (Task 24.7.6): the thermostat noise also
   acted on the centre-of-mass mode while the temperature used the 3N-3
   internal degrees of freedom; the momentum is now projected out each step.
