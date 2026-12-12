@@ -5,8 +5,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 `docs/api/parity.md`). Do not edit by hand; `scripts/check-validation-matrix.sh`
 fails when this page, the JSON matrix and the exports disagree.
 
-- Capabilities: 912
-- Validated (`done`): 277
+- Capabilities: 916
+- Validated (`done`): 281
 - Pending (`todo`): 635
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
@@ -96,6 +96,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 1e-05 relative | ci | done |
 | `cli:ff prepare` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff raman` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
+| `cli:ff selection` | cli | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-05 relative | ci | done |
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0.1 cm^-1 | ci | done |
@@ -293,6 +294,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:ff_ir` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
 | `parity:ff_ir_born` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
 | `parity:ff_optimize` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
+| `parity:ff_selection_rules` | parity | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
 | `parity:ff_thermo` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
 | `parity:ff_types` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
 | `parity:ff_vibrations` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
@@ -530,6 +532,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:ff_ir` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ff_optimize` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ff_prepare` | python | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `python:ff_selection_rules` | python | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
 | `python:ff_thermo` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ff_types` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ff_vibrations` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -765,6 +768,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:ff_optimize_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ff_optimize_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ff_prepare_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ff_selection_rules_info` | wasm | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
 | `wasm:ff_thermo_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ff_types_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ff_vibrations_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
