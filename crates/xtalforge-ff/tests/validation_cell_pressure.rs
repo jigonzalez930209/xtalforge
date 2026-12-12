@@ -57,10 +57,10 @@ fn variable_cell_relaxation_reaches_stress_minus_pressure() {
     assert!(result.converged);
     let stress = calculator.stress(&result.structure).unwrap().unwrap();
     let mut worst = 0.0_f64;
-    for row in 0..3 {
-        for column in 0..3 {
+    for (row, values) in stress.iter().enumerate() {
+        for (column, value) in values.iter().enumerate() {
             let expected = if row == column { -pressure } else { 0.0 };
-            worst = worst.max((stress[row][column] - expected).abs());
+            worst = worst.max((value - expected).abs());
         }
     }
     let angles = result.structure.lattice().parameters();

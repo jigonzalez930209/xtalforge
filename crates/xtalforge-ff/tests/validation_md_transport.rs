@@ -252,11 +252,11 @@ fn rdf_and_diffusion_match_ase() {
         let mut sum = 0.0;
         let mut count = 0.0;
         for start in 0..positions.len() - lag {
-            for atom in 0..positions[start].len() {
+            for (current, previous) in positions[start + lag].iter().zip(&positions[start]) {
                 let delta = [
-                    positions[start + lag][atom][0] - positions[start][atom][0],
-                    positions[start + lag][atom][1] - positions[start][atom][1],
-                    positions[start + lag][atom][2] - positions[start][atom][2],
+                    current[0] - previous[0],
+                    current[1] - previous[1],
+                    current[2] - previous[2],
                 ];
                 sum += delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
                 count += 1.0;

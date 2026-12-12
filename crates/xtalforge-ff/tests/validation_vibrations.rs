@@ -117,7 +117,7 @@ fn fixture() -> ReferenceFile {
     ReferenceFile::load(repository.join("tests/reference/materials/vibrations.json")).unwrap()
 }
 
-fn lj7<'a>(reference: &'a ReferenceFile) -> &'a serde_json::Value {
+fn lj7(reference: &ReferenceFile) -> &serde_json::Value {
     reference
         .cases
         .iter()
