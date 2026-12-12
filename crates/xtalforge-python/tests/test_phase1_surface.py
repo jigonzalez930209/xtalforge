@@ -481,6 +481,20 @@ def test_mof_surface() -> None:
     assert isinstance(built["warnings"], list)
 
 
+def test_twist_and_ribbon_formulas() -> None:
+    twist = xtalforge.twist(1, 1, 21.786789, 2)
+    assert twist["n_sites"] == 28
+    document = json.loads(twist["json"])
+    assert document["structure"]["metadata"]["twist_angle"] == pytest.approx(
+        21.78678929826181, abs=1e-9
+    )
+    ribbon = xtalforge.ribbon(2, 3, 12.0)
+    assert ribbon["n_sites"] == 12
+    graphene = 1.42 * math.sqrt(3.0)
+    assert ribbon["lattice"]["a"] == pytest.approx(graphene * 3.0, abs=1e-9)
+    assert ribbon["lattice"]["b"] == pytest.approx(graphene * 2.0 + 12.0, abs=1e-9)
+
+
 def _bond_distances(structure: dict) -> list[float]:
     points = [site["cart"] for site in structure["sites"]]
     distances = []
