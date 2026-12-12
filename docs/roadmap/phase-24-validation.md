@@ -735,14 +735,14 @@ Rules:
   certified cells (exact by construction) and measured patterns after a zero
   shift within the certified uncertainty.
   Note: `validation_pxrd.rs` covers five corpus materials at Cu Kα;
-  `validation_pxrd_radiations.rs` adds Si, NaCl and CaF2 at Cu Kα, Cu Kα1,
-  Mo Kα, Co Kα, Cr Kα and a 0.5 Å synchrotron wavelength, with positions at
-  1e-4°, exact multiplicities and normalized intensities at 2e-2 (pymatgen
-  uses a different scattering table; the same-model IT92 intensity is covered
-  by the cctbx element fixture). GSAS-II and the NIST SRM measured patterns
-  remain open. The rhombohedral/trigonal reflection multiplicity is wrong
-  (Al2O3 returns 6 where pymatgen/spglib return 12), so those materials are
-  excluded from the multi-radiation test and moved to Task 24.5.10.
+  `validation_pxrd_radiations.rs` covers Si, NaCl, Al2O3, quartz and CaF2 at
+  Cu Kα, Cu Kα1, Mo Kα, Co Kα, Cr Kα and a 0.5 Å synchrotron wavelength, with
+  positions at 1e-4°, exact cctbx multiplicities and normalized intensities
+  at 2e-2 (pymatgen uses a different scattering table; the same-model IT92
+  intensity is covered by the cctbx element fixture). GSAS-II and the NIST
+  SRM measured patterns remain open. The multiplicity oracle is cctbx:
+  pymatgen's four-index conversion doubles the R-centred families (Al2O3
+  `(1,0,-2)` is 6, not 12), recorded under Task 24.5.10.
 - [ ] 24.5.2 Structure factors and single-crystal data
   Description: `|F|` and phases against cctbx on the catalogue including
   `U_ij` (relative 1e-6); HKL export read by cctbx and SHELX-format checkers
@@ -779,13 +779,22 @@ Rules:
   the powder demo that Task 14.1.5 left open. Acceptance: the page builds and
   the commands run in the browser battery.
 
-- [ ] 24.5.10 Hexagonal and trigonal reflection multiplicity
+- [x] 24.5.10 Hexagonal and trigonal reflection multiplicity
   Description: fix the reciprocal-orbit transformation for the rhombohedral
   and hexagonal settings so `pxrd` reports the same reflection multiplicity as
   pymatgen and spglib (Al2O3 `(1,0,-2)` is 12, not 6), then add those
   materials back to `validation_pxrd_radiations.rs`. The current
   `reflection_orbit` applies the stored rotations without the reciprocal
   transpose and halves the orbit for R-centred groups.
+  Result: the premise was wrong. The reciprocal vector transforms as
+  `h @ R^-1`, which is what `reflection_orbit` already does; `h @ R^T` is only
+  correct when the rotation is orthogonal in the fractional basis. cctbx
+  `multiplicities()` and spglib with `h @ R^-1` both give 6 for Al2O3
+  `(1,0,-2)`, matching the engine. pymatgen's four-index conversion labels the
+  peak `(1,0,-1,2)` and doubles the family to 12, so its multiplicity is not a
+  valid oracle for R-centred groups. The multi-radiation fixture now takes
+  multiplicities from cctbx (merging accidental degeneracies), Al2O3 and
+  quartz are back in the 30-case set, and the test passes against cctbx.
 
 - [ ] 24.5.8 Synthetic truth recovery and esd calibration
   Description: 200 seeded synthetic patterns with Poisson noise from known
