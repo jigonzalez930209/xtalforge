@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Element table validation (Task 24.2.1): the IT92 X-ray form factors of all
+  98 embedded elements match cctbx on 21 `sinθ/λ` points to 1e-4 relative,
+  the 75 neutron scattering lengths match the NIST/News 1992 table to 1e-9 fm,
+  and the derived constants match CODATA 2018 at 1e-12 relative.
 - Phase 24 validation harness (Tasks 24.0.1-24.0.7): the pinned reference
   environment and `check-env.sh`, the JSON Schema and provenance loader with
   input SHA-256 verification, testkit comparators for periodic structures,
@@ -151,6 +155,9 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- The eV/Å³ to GPa conversion is the exact CODATA 2018 value
+  `160.2176634` in the EOS, ML and Python paths, and the vibrational
+  wavenumber factor uses the CODATA-derived `521.4708980082235`.
 - The RDF double-counted self-image pairs in small primitive cells, which
   doubled the second-shell height relative to a conventional cell; each
   self-image now contributes one neighbor.
