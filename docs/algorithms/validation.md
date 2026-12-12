@@ -129,6 +129,7 @@ fails when an export has no row or a `done` row has no test.
 | Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | SMILES graphs || Crystal graph | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 | 1e-9 A edges, images and distances on cubic Si and NaCl | `crates/xtalforge-ml/tests/validation_graphs.rs` |
 | Twist | analytic commensurate formula | L1 | 1e-9 deg angle, exact atom count and three-fold coordination | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
+| Twist/ribbon Python | analytic formulas | L1 | 1e-9 deg angle and 1e-9 A cell through Python | `crates/xtalforge-python/tests/test_phase1_surface.py` |
 | Ribbon | analytic honeycomb strip | L1 | 1e-9 A cell and 2 * width * length atoms | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
 | Disordered carbon | `tests/golden/phase-6/carbon/dia.json` | Crystal-Builder | 0.03 g/cm3 density, edge chemistry and ring census | `crates/xtalforge-build/tests/carbon_golden.rs` |
 | C20 | analytic dodecahedron | experimental 1.450 A | 1e-6 A bonds and Ih point group | `crates/xtalforge-build/tests/fullerene.rs` |
