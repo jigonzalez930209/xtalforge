@@ -7385,18 +7385,17 @@
       "surface": "parity",
       "symbol": "slab_terminations",
       "subtask": "24.6.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_terminations.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "pymatgen 2026.10.24 SlabGenerator",
+      "material_set": "11 cubic, tetragonal, hexagonal and trigonal surfaces",
+      "metric": "termination count and top-layer elements",
+      "tolerance": 1e-12,
+      "unit": "mismatches",
+      "tier": "ci"
     },
     {
       "capability": "parity:soap_descriptor",

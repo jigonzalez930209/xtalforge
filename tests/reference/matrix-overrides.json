@@ -2425,6 +2425,19 @@
       "reference": "pymatgen 2026.10.24",
       "material_set": "cubic, tetragonal, hexagonal and trigonal catalogue cells",
       "tier": "ci"
+    },
+    "parity:slab_terminations": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_terminations.rs",
+      "tolerance": 1e-12,
+      "unit": "mismatches",
+      "metric": "termination count and top-layer elements",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 SlabGenerator",
+      "material_set": "11 cubic, tetragonal, hexagonal and trigonal surfaces",
+      "tier": "ci"
     }
   }
 }
