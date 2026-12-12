@@ -49,7 +49,8 @@ essential release, then `0.x.y`).
   trips are deterministic, Parquet is read by pyarrow 26.0.1 and pandas
   3.1.1 with the same rows, extxyz import matches ASE at 1e-9 Angstrom
   through the CLI and Python, and the cluster split keeps every group in one
-  split. The OPTIMADE external comparison is tracked as Task 24.13.8.
+  split. OPTIMADE partial occupancies are expanded into disorder groups and
+  compared with pymatgen and ASE; the WASM import/split exports are covered.
 - Adapter round trips (Tasks 24.12.4/24.12.6): all 71 valid corpus CIFs
   round-trip through ASE and pymatgen at 1e-9 Angstrom, including MIL-53
   deuterium and the partial-occupancy structures. Representative objects
