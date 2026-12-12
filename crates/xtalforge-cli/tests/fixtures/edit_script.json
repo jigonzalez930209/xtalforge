@@ -1,0 +1,21 @@
+{
+  "structure": "# generated using pymatgen\ndata_Si\n_symmetry_space_group_name_H-M   'P 1'\n_cell_length_a   3.80494159\n_cell_length_b   3.80494159\n_cell_length_c   3.80494159\n_cell_angle_alpha   60.00000000\n_cell_angle_beta   60.00000000\n_cell_angle_gamma   60.00000000\n_symmetry_Int_Tables_number   1\n_chemical_formula_structural   Si\n_chemical_formula_sum   Si2\n_cell_volume   38.95193034\n_cell_formula_units_Z   2\nloop_\n _symmetry_equiv_pos_site_id\n _symmetry_equiv_pos_as_xyz\n  1  'x, y, z'\nloop_\n _atom_site_type_symbol\n _atom_site_label\n _atom_site_symmetry_multiplicity\n _atom_site_fract_x\n _atom_site_fract_y\n _atom_site_fract_z\n _atom_site_occupancy\n  Si  Si0  1  0.00000000  0.00000000  0.00000000  1\n  Si  Si1  1  0.25000000  0.25000000  0.25000000  1\n",
+  "commands": [
+    {
+      "type": "set_element",
+      "site": 0,
+      "element": "Ge"
+    },
+    {
+      "type": "move",
+      "sites": [
+        1
+      ],
+      "delta": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

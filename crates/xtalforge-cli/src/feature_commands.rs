@@ -50,13 +50,15 @@ pub(crate) fn write_frames(
             text.push_str(&xtalforge::io::write_structure(frame, "xyz").map_err(CliError::core)?);
         }
         output::write_destination(path, &text)?;
-        if !cli.quiet {
+        if !cli.quiet && !cli.json {
             println!("wrote {} frames to {path}", frames.len());
         }
         return Ok(());
     }
     if let Some(first) = frames.first() {
-        emit_structure(cli, first, out, None)?;
+        if !cli.json {
+            emit_structure(cli, first, out, None)?;
+        }
     }
     Ok(())
 }

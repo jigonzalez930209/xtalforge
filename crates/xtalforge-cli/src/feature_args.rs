@@ -11,7 +11,7 @@ pub enum FeatureAction {
     Rattle {
         /// Input structure.
         path: String,
-        /// Gaussian standard deviation in Angstrom.
+        /// RMS displacement in Angstrom.
         #[arg(long, default_value_t = 0.05)]
         amplitude: f64,
         /// Deterministic seed.

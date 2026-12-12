@@ -1,6 +1,6 @@
 //! Phase 9 edit commands: rattle, site edits, interpolation and optimal cells.
 
-use xtalforge::core::{RattleOptions, StructureSummary};
+use xtalforge::core::RattleOptions;
 
 use crate::feature_args::FeatureAction;
 use crate::feature_commands::{core_error, edit, emit_structure, load, write_frames};
@@ -88,11 +88,23 @@ pub(crate) fn run(cli: &Cli, action: &FeatureAction) -> Result<(), CliError> {
             let frames = xtalforge::symmetry::interpolate_matched(&start, &end, *images, &options)
                 .map_err(core_error)?;
             if cli.json {
-                let summaries: Vec<StructureSummary> = frames
+                let summaries = frames
                     .iter()
-                    .map(|frame| frame.summary())
-                    .collect::<Result<_, _>>()
-                    .map_err(core_error)?;
+                    .map(|frame| {
+                        let summary = frame.summary().map_err(core_error)?;
+                        let p1 = frame.p1().map_err(core_error)?;
+                        let mut value = serde_json::to_value(summary).map_err(|error| {
+                            CliError::new("json_error", format!("could not serialize: {error}"))
+                        })?;
+                        if let Some(object) = value.as_object_mut() {
+                            object.insert(
+                                "n_atoms".to_owned(),
+                                serde_json::Value::from(p1.n_atoms()),
+                            );
+                        }
+                        Ok(value)
+                    })
+                    .collect::<Result<Vec<_>, CliError>>()?;
                 println!(
                     "{}",
                     serde_json::json!({
