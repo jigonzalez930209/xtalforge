@@ -214,7 +214,7 @@ fn lj7_thermochemistry_matches_ase_on_the_same_frequencies() {
     ] {
         let expected = expected[key].as_f64().unwrap();
         let error = relative(actual, expected);
-        worst = worst.max(error / limit);
+        worst = worst.max(error);
         assert!(
             error <= limit,
             "harmonic {key}: {actual} vs {expected} (relative {error})"
@@ -230,7 +230,7 @@ fn lj7_thermochemistry_matches_ase_on_the_same_frequencies() {
     ] {
         let expected = expected[key].as_f64().unwrap();
         let error = relative(actual, expected);
-        worst = worst.max(error / limit);
+        worst = worst.max(error);
         assert!(
             error <= limit,
             "ideal-gas {key}: {actual} vs {expected} (relative {error})"
@@ -241,9 +241,9 @@ fn lj7_thermochemistry_matches_ase_on_the_same_frequencies() {
         "LJ7 harmonic and ideal gas",
         "L2",
         "ASE 3.29.0 HarmonicThermo and IdealGasThermo",
-        "max_relative_error_over_tolerance",
+        "max_relative_error",
         worst,
-        1.0,
+        entropy_tolerance,
     ));
 }
 
@@ -281,7 +281,7 @@ fn synthetic_thermochemistry_cases_match_ase() {
         ] {
             let expected = case[key].as_f64().unwrap();
             let error = relative(actual, expected);
-            worst = worst.max(error / limit);
+            worst = worst.max(error);
             assert!(
                 error <= limit,
                 "{} {key}: {actual} vs {expected} (relative {error})",
@@ -296,8 +296,8 @@ fn synthetic_thermochemistry_cases_match_ase() {
         "synthetic frequency sets",
         "L2",
         "ASE 3.29.0 HarmonicThermo",
-        "max_relative_error_over_tolerance",
+        "max_relative_error",
         worst,
-        1.0,
+        entropy_tolerance,
     ));
 }
