@@ -13,7 +13,7 @@ import common  # noqa: E402
 VOLTAGE_KV = 200.0
 CAMERA_LENGTH_CM = 50.0
 FIELD_OF_VIEW_MM = 40.0
-TOLERANCES = {"reciprocal_angstrom": 1e-4, "intensity_relative": 5e-2}
+TOLERANCES = {"reciprocal_angstrom": 1e-4, "intensity_relative": 1e-3}
 
 STRUCTURES = [
     (
