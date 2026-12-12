@@ -42,6 +42,9 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
+  offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
+  The non-cubic boundary-image reconciliation stays in Task 24.13.7.
 - Carbon builders (Task 24.11.3): all 230 `(n,m)` nanotubes up to `(20,20)`
   match ASE 3.29.0 at 4.7e-11 Angstrom maximum position error, with exact
   atom counts, diameters and chiral angles; four graphene supercells match
