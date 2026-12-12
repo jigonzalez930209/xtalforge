@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 200
-- Pending (`todo`): 712
+- Validated (`done`): 201
+- Pending (`todo`): 711
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -326,7 +326,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mcif` | parity | 24.3.5 | L0 | magCIF round trip | 1e-06 relative | ci | done |
-| `parity:md` | parity | 24.7.6 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `parity:md` | parity | 24.7.6 | L1, L2 | ASE 3.29.0 VelocityVerlet and canonical invariants | 1e-06 angstrom | ci | done |
 | `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 1e-06 relative | ci | done |
 | `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |

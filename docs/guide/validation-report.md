@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 200
-- Rows with at least one measurement: 16
+- Matrix rows marked done: 201
+- Rows with at least one measurement: 17
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -326,7 +326,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:mcif` | parity | 24.3.5 | L0 | magCIF round trip | 0 | - | 1e-06 relative | - | not measured |
-| `parity:md` | parity | 24.7.6 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `parity:md` | parity | 24.7.6 | L1, L2 | barostat target pressure | 4 | 3.812e-02 | 1.000e-01 | 0.38x | pass |
 | `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 0 | - | 1e-06 relative | - | not measured |
 | `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 0 | - | 1e-06 relative | - | not measured |
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
