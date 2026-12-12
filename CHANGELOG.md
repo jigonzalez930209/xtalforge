@@ -45,6 +45,10 @@ essential release, then `0.x.y`).
 - Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
   offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
   The non-cubic boundary-image reconciliation stays in Task 24.13.7.
+- ZTC and schwarzite distributions (Task 24.11.3): the gyroid and Schwarz P
+  carbon networks match the recorded RDF and coordination goldens in the
+  Rust, CLI and Python surfaces. The Crystal-Builder reference distributions
+  are tracked as Task 24.11.9 because they are not available here.
 - Twists, ribbons and disordered carbon (Task 24.11.3): commensurate twists
   match the analytic angle, atom-count and three-fold coordination formulas;
   ribbons match the analytic cell and 2 * width * length atom count; the dia
