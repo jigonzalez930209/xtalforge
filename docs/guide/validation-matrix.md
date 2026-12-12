@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 182
-- Pending (`todo`): 730
+- Validated (`done`): 184
+- Pending (`todo`): 728
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -260,7 +260,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:cell_volume` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `parity:change_setting` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:convex_hull` | parity | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 1e-09 ev_per_atom | ci | done |
 | `parity:coordination` | parity | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:crystal_graph` | parity | 24.13.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:database_fetch` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -285,7 +285,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:engine_inputs` | parity | 24.12.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:engine_jobs` | parity | 24.12.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:engine_outputs` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:eos_fit` | parity | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 1e-05 relative | ci | done |
 | `parity:error_category` | parity | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0.0001 relative | ci | done |
