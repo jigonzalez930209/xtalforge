@@ -88,6 +88,129 @@ fn compare(graph: &SmilesMolecule, case: &serde_json::Value, label: &str) -> (us
     (atom_errors, bond_errors)
 }
 
+#[derive(Clone)]
+struct ReferenceAtom {
+    element: String,
+    charge: i32,
+    aromatic: bool,
+}
+
+fn reference_graph(case: &serde_json::Value) -> (Vec<ReferenceAtom>, Vec<Vec<(usize, u64)>>) {
+    let atoms = case["atoms"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|atom| ReferenceAtom {
+            element: atom["element"].as_str().unwrap().to_owned(),
+            charge: atom["charge"].as_i64().unwrap() as i32,
+            aromatic: atom["aromatic"].as_bool().unwrap(),
+        })
+        .collect::<Vec<_>>();
+    let mut adjacency = vec![Vec::new(); atoms.len()];
+    for bond in case["bonds"].as_array().unwrap() {
+        let a = bond["a"].as_u64().unwrap() as usize;
+        let b = bond["b"].as_u64().unwrap() as usize;
+        let order = (bond["order"].as_f64().unwrap() * 2.0).round() as u64;
+        adjacency[a].push((b, order));
+        adjacency[b].push((a, order));
+    }
+    (atoms, adjacency)
+}
+
+fn isomorphic(graph: &SmilesMolecule, case: &serde_json::Value) -> bool {
+    let (reference_atoms, reference_adjacency) = reference_graph(case);
+    let count = graph.atoms.len();
+    if reference_atoms.len() != count {
+        return false;
+    }
+    let mut adjacency = vec![Vec::new(); count];
+    for bond in &graph.bonds {
+        let order = (bond.order * 2.0).round() as u64;
+        adjacency[bond.a].push((bond.b, order));
+        adjacency[bond.b].push((bond.a, order));
+    }
+    fn recurse(
+        index: usize,
+        graph: &SmilesMolecule,
+        adjacency: &[Vec<(usize, u64)>],
+        reference_atoms: &[ReferenceAtom],
+        reference_adjacency: &[Vec<(usize, u64)>],
+        mapping: &mut [Option<usize>],
+        used: &mut [bool],
+    ) -> bool {
+        if index == graph.atoms.len() {
+            return true;
+        }
+        for candidate in 0..reference_atoms.len() {
+            if used[candidate] {
+                continue;
+            }
+            let atom = &graph.atoms[index];
+            let reference = &reference_atoms[candidate];
+            if atom.element != reference.element
+                || atom.charge != reference.charge
+                || atom.aromatic != reference.aromatic
+                || adjacency[index].len() != reference_adjacency[candidate].len()
+            {
+                continue;
+            }
+            let mut compatible = true;
+            for (neighbour, order) in &adjacency[index] {
+                if let Some(mapped) = mapping[*neighbour]
+                    && !reference_adjacency[candidate]
+                        .iter()
+                        .any(|(other, other_order)| *other == mapped && other_order == order)
+                {
+                    compatible = false;
+                    break;
+                }
+            }
+            if compatible {
+                for (other, order) in &reference_adjacency[candidate] {
+                    if let Some(mapped) = mapping.iter().position(|value| *value == Some(*other))
+                        && !adjacency[index].iter().any(|(neighbour, other_order)| {
+                            *neighbour == mapped && other_order == order
+                        })
+                    {
+                        compatible = false;
+                        break;
+                    }
+                }
+            }
+            if !compatible {
+                continue;
+            }
+            mapping[index] = Some(candidate);
+            used[candidate] = true;
+            if recurse(
+                index + 1,
+                graph,
+                adjacency,
+                reference_atoms,
+                reference_adjacency,
+                mapping,
+                used,
+            ) {
+                return true;
+            }
+            mapping[index] = None;
+            used[candidate] = false;
+        }
+        false
+    }
+    let mut mapping = vec![None; count];
+    let mut used = vec![false; count];
+    recurse(
+        0,
+        graph,
+        &adjacency,
+        &reference_atoms,
+        &reference_adjacency,
+        &mut mapping,
+        &mut used,
+    )
+}
+
 #[test]
 fn smiles_graphs_and_roundtrips_match_rdkit() {
     let reference = fixture();
@@ -106,11 +229,10 @@ fn smiles_graphs_and_roundtrips_match_rdkit() {
             let sketch = from_smiles(smiles).unwrap();
             let text = sketch.to_smiles().unwrap();
             let roundtrip = parse_smiles(&text).unwrap();
-            let (atoms, bonds) = compare(&roundtrip, case, "roundtrip");
-            worst_atoms = worst_atoms.max(atoms);
-            worst_bonds = worst_bonds.max(bonds);
-            assert_eq!(atoms, 0, "{smiles}: roundtrip atom mismatch via {text}");
-            assert_eq!(bonds, 0, "{smiles}: roundtrip bond mismatch via {text}");
+            assert!(
+                isomorphic(&roundtrip, case),
+                "{smiles}: roundtrip graph mismatch via {text}"
+            );
             roundtrips += 1;
         }
     }
@@ -149,7 +271,7 @@ fn smiles_graphs_and_roundtrips_match_rdkit() {
     ));
     let _ = record(Measurement::new(
         "sketch_roundtrip",
-        &format!("{eligible} unbranched RDKit molecules"),
+        &format!("{eligible} RDKit molecules"),
         "L2",
         "RDKit 2026.9.3 MolFromSmiles",
         "roundtrips",
