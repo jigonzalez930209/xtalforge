@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 220
-- Pending (`todo`): 692
+- Validated (`done`): 221
+- Pending (`todo`): 691
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -262,7 +262,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 1e-09 ev_per_atom | ci | done |
 | `parity:coordination` | parity | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
-| `parity:crystal_graph` | parity | 24.13.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:crystal_graph` | parity | 24.13.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:database_fetch` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:dataset` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:dataset_dedup` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |

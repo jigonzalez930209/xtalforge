@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 220
-- Rows with at least one measurement: 50
+- Matrix rows marked done: 221
+- Rows with at least one measurement: 51
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -262,7 +262,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 0 | - | 1e-09 ev_per_atom | - | not measured |
 | `parity:coordination` | parity | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
-| `parity:crystal_graph` | parity | 24.13.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:crystal_graph` | parity | 24.13.1 | L2 | pymatgen 2026.10.24 get_all_neighbors | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `parity:database_fetch` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:dataset` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:dataset_dedup` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
