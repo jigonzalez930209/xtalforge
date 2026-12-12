@@ -42,6 +42,11 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Fragment library and guests (Task 24.11.2): SMILES attachment points
+  `*`/`[*:n]` now parse as the dummy species `X`, so all 49 fragments embed.
+  RDKit sanitizes every entry with exact atom and bond counts, substitution
+  keeps the cell and composition, and guest placement enforces the clearance
+  threshold in the Rust and CLI surfaces.
 - Embedded molecule geometry (Task 24.11.8): 11 molecules embedded through
   the CLI match RDKit ETKDG+MMFF at 0.049 Angstrom for the bond lengths and
   4.03 degrees for the angles. Carboxylates, benzoic acid, propyne and CO2
