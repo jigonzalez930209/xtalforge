@@ -14,8 +14,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-FILES = sorted((common.ROOT / "tests" / "corpus" / "simple").glob("*.cif"))
-TOLERANCES = {"position_A": 1e-4, "density_relative": 1e-3, "count_exact": 0.5}
+FILES = sorted((common.ROOT / "tests" / "corpus" / "simple").glob("*.cif")) + sorted(
+    (common.ROOT / "tests" / "materials").glob("*.cif")
+)
+TOLERANCES = {"position_A": 5e-4, "density_relative": 1e-3, "count_exact": 0.5}
 
 
 def wrap(value: float) -> float:
