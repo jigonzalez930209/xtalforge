@@ -2880,6 +2880,32 @@
       "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
       "material_set": "C60 truncated icosahedron",
       "tier": "ci"
+    },
+    "python:build_c20": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "30 C20 bonds at 1.450 A through the Python surface",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "experimental C20 1.450 A",
+      "material_set": "C20 dodecahedron",
+      "tier": "ci"
+    },
+    "python:build_c60": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "30/60 C60 bonds at 1.401/1.458 A through the Python surface",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
+      "material_set": "C60 truncated icosahedron",
+      "tier": "ci"
     }
   }
 }
