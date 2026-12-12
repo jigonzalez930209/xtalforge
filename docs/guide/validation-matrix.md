@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 209
-- Pending (`todo`): 703
+- Validated (`done`): 216
+- Pending (`todo`): 696
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0.1 cm^-1 | ci | done |
 | `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:fragment` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:generate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate crystal` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate crystal-range` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -120,7 +120,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate workflow` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
-| `cli:guest` | cli | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:guest` | cli | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:hydrogens` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:info` | cli | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -210,7 +210,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:spacegroup list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:spacegroup search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:substitute` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:supercell` | cli | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
@@ -296,8 +296,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:ff_thermo` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_types` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_vibrations` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:fragment_library` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:fragment_library` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
+| `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:functionalization_sweep` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:generate_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:generate_layer_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -379,7 +379,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
 | `parity:phonon_dos_neutron` | parity | 24.10.5 | L2 | phonopy 4.14.0 | 0.0001 density | ci | done |
 | `parity:phonopy_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0.15 angstrom_or_degree | ci | done |
@@ -429,7 +429,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:structure_handle` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:structure_info` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0.5 difference | ci | done |
-| `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:substitutions` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 1e-12 mismatches | ci | done |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0.0005 angstrom | ci | done |

@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 209
-- Rows with at least one measurement: 33
+- Matrix rows marked done: 216
+- Rows with at least one measurement: 44
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -100,7 +100,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
 | `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:fragment` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:generate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate crystal` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate crystal-range` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -120,7 +120,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:generate workflow` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
-| `cli:guest` | cli | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:guest` | cli | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:hydrogens` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:info` | cli | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -210,7 +210,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:spacegroup list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:spacegroup search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:substitute` | cli | 24.14.1 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:supercell` | cli | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
@@ -296,8 +296,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:ff_thermo` | parity | 24.14.1 | L0, L3 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
 | `parity:ff_types` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ff_vibrations` | parity | 24.14.1 | L0, L3 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
-| `parity:fragment_library` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:fragment_library` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
+| `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:functionalization_sweep` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:generate_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:generate_layer_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -379,7 +379,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
 | `parity:phonon_dos_neutron` | parity | 24.10.5 | L2 | phonopy 4.14.0 | 1 | 4.239e-06 | 1.000e-04 | 0.04x | pass |
 | `parity:phonopy_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0 | - | 0.15 angstrom_or_degree | - | not measured |
@@ -429,7 +429,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:structure_handle` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:structure_info` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
-| `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:substitutions` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0 | - | 0.0005 angstrom | - | not measured |
@@ -535,9 +535,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:ff_vibrations` | python | 24.14.1 | L0, L3 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
 | `python:filled` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:fingerprint_similarity` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:fragment_library` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:fragment_library` | python | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:fragment_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:fragment_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:fragment_structure` | python | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:functionalize_sweep` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:generate_crystal_range` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -618,7 +618,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:oxidation_states` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
-| `python:place_guest_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:place_guest_structure` | python | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:porosity` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:powder_automatic` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -671,7 +671,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:structure_to_pymatgen` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:structure_to_rdkit` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
-| `python:substitute_structure` | python | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:substitute_structure` | python | 24.11.2 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:supercell` | python | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
