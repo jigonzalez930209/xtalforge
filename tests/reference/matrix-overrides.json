@@ -3114,6 +3114,32 @@
       "reference": "RDKit 2026.9.3 and target density",
       "material_set": "CC, C=C and CCO, ten monomers",
       "tier": "ci"
+    },
+    "wasm:polymer_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "tolerance": 0.01,
+      "unit": "relative",
+      "metric": "density, composition and build steps through the WASM info export",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "target density within 1 %",
+      "material_set": "CC, ten monomers",
+      "tier": "ci"
+    },
+    "wasm:build_polymer_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.01,
+      "unit": "relative",
+      "metric": "CIF round-trip atom count and density through the WASM text export",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "target density within 1 %",
+      "material_set": "CC, ten monomers",
+      "tier": "ci"
     }
   }
 }

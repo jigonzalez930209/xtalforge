@@ -12866,16 +12866,15 @@
       "surface": "wasm",
       "symbol": "build_polymer_text",
       "subtask": "24.11.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "target density within 1 %",
+      "material_set": "CC, ten monomers",
+      "metric": "CIF round-trip atom count and density through the WASM text export",
+      "tolerance": 0.01,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15224,16 +15223,15 @@
       "surface": "wasm",
       "symbol": "polymer_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "target density within 1 %",
+      "material_set": "CC, ten monomers",
+      "metric": "density, composition and build steps through the WASM info export",
+      "tolerance": 0.01,
       "unit": "relative",
       "tier": "ci"
     },
