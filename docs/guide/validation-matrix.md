@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 258
-- Pending (`todo`): 654
+- Validated (`done`): 265
+- Pending (`todo`): 647
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -264,9 +264,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:coordination` | parity | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `parity:crystal_graph` | parity | 24.13.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:database_fetch` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:dataset` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:dataset_dedup` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:dataset_parquet` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:dataset` | parity | 24.13.3 | L0 | Crystal-Builder dataset schema | 1e-06 relative | ci | done |
+| `parity:dataset_dedup` | parity | 24.13.3 | L0 | exact duplicate groups | 1e-06 relative | ci | done |
+| `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 1e-06 relative | ci | done |
 | `parity:deform` | parity | 24.4.6 | L0 | x = F x analytic | 1e-12 angstrom | ci | done |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -332,10 +332,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_descriptors` | parity | 24.4.5 | L1 | self-consistency | 1e-06 absolute | ci | done |
-| `parity:ml_import` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `parity:ml_predict` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_select` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ml_split` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ml_split` | parity | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
 | `parity:models` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mof_charge_balance` | parity | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_check` | parity | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -570,12 +570,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ml_import` | python | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `python:ml_predict` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_read_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_select` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ml_split` | python | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
 | `python:ml_write_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mof_blocks` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mof_charge_balance` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
