@@ -18,6 +18,11 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Rhombohedral/trigonal PXRD multiplicity (Task 24.5.10): the engine's
+  `h @ R^-1` reciprocal orbit is correct; cctbx and spglib confirm 6 for
+  Al2O3 `(1,0,-2)`, while pymatgen's four-index conversion doubles it to 12.
+  The multi-radiation fixture now takes multiplicities from cctbx and includes
+  Al2O3 and quartz again.
 - Multi-radiation PXRD validation (Task 24.5.1): Si, NaCl and CaF2 match
   pymatgen at Cu Kα, Cu Kα1, Mo Kα, Co Kα, Cr Kα and a 0.5 Å synchrotron
   wavelength at 1e-4° with exact multiplicities; the rhombohedral/trigonal
