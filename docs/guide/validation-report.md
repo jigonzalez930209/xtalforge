@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 232
+- Matrix rows marked done: 234
 - Rows with at least one measurement: 66
 - Failing measurements: 0
 
@@ -647,7 +647,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:read_cif` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `python:read_structure` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `python:reduce_structure` | python | 24.3.2 | L0, L2 | spglib 2.8.0, ASE 3.29.0 | 0 | - | 1e-06 relative | - | not measured |
-| `python:ribbon` | python | 24.11.3 | L0, L3 | 2 * width * length atoms and the analytic cell | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
+| `python:ribbon` | python | 24.11.3 | L1 | 2 * width * length atoms and the analytic cell | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `python:rietx` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ring_paths` | python | 24.2.8 | L0, L2 | xtalforge core ring paths | 0 | - | 0.5 path difference | - | not measured |
 | `python:rings` | python | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
@@ -678,7 +678,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:to_p1` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
 | `python:torsion` | python | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
-| `python:twist` | python | 24.11.3 | L0, L3 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
+| `python:twist` | python | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:vacancies` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:version` | python | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
