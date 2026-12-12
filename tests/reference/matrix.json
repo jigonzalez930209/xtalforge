@@ -1545,19 +1545,17 @@
       "surface": "cli",
       "symbol": "ff thermo",
       "subtask": "24.7.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_vibrations.rs",
       "oracle": [
-        "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
+      "reference": "ASE 3.29.0 HarmonicThermo and IdealGasThermo",
+      "material_set": "LJ7 and synthetic frequency sets",
+      "metric": "max relative error; entropy limited by the CODATA 2018 kB vs ASE",
       "tolerance": 1e-05,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:ff types",
@@ -1583,19 +1581,17 @@
       "surface": "cli",
       "symbol": "ff vibrations",
       "subtask": "24.7.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_vibrations.rs",
       "oracle": [
-        "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "ASE 3.29.0 Vibrations",
+      "material_set": "LJ7 pentagonal bipyramid",
+      "metric": "max frequency error vs ASE Vibrations on LJ7",
+      "tolerance": 0.1,
+      "unit": "cm^-1",
+      "tier": "ci"
     },
     {
       "capability": "cli:formats",

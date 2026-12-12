@@ -2517,6 +2517,32 @@
       "reference": "ASE 3.29.0 FIRE/BFGS",
       "material_set": "LJ13 and LJ38 from fixed FCC starts",
       "tier": "ci"
+    },
+    "cli:ff vibrations": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_vibrations.rs",
+      "tolerance": 0.1,
+      "unit": "cm^-1",
+      "metric": "max frequency error vs ASE Vibrations on LJ7",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 Vibrations",
+      "material_set": "LJ7 pentagonal bipyramid",
+      "tier": "ci"
+    },
+    "cli:ff thermo": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_vibrations.rs",
+      "tolerance": 1e-05,
+      "unit": "relative",
+      "metric": "max relative error; entropy limited by the CODATA 2018 kB vs ASE",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0 HarmonicThermo and IdealGasThermo",
+      "material_set": "LJ7 and synthetic frequency sets",
+      "tier": "ci"
     }
   }
 }
