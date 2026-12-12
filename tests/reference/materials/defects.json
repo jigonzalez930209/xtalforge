@@ -1,0 +1,443 @@
+{
+  "generator": "scripts/reference/materials/defects.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24",
+    "spglib": "2.8.0"
+  },
+  "command": "python scripts/reference/materials/defects.py",
+  "inputs": [
+    {
+      "path": "tests/materials/al2o3.cif",
+      "sha256": "05decfce59dcc8d8d2cc0cd37d1362ee3920195fe8903ed46294cd8e060b923c"
+    },
+    {
+      "path": "tests/materials/anatase.cif",
+      "sha256": "8d3b11eb083e86f3369fe016fe16fcfb16ae212a774979e5d6437a148f097c71"
+    },
+    {
+      "path": "tests/materials/batio3.cif",
+      "sha256": "efa4c8b3468987ec3aa7505039a4a4dff1e1992d3932553e1ddd73f674b660ad"
+    },
+    {
+      "path": "tests/materials/benzene.cif",
+      "sha256": "30c912fb9238e0cde45486e383169a642fba8b638e1923c309016aa91d16cd32"
+    },
+    {
+      "path": "tests/materials/brookite.cif",
+      "sha256": "1ee3a063ef0e5596be57d4aaa7c4627e23396227128fae3804fe7aa99179bc5d"
+    },
+    {
+      "path": "tests/materials/caf2.cif",
+      "sha256": "728fc6eeed04bd9f81515d4a6dd5de3af2c3265de76e14b86f5bdf0836e30e6f"
+    },
+    {
+      "path": "tests/materials/calcite.cif",
+      "sha256": "42f8be79e2ad1b664090948598ce4fea4860cd70bc8467fd0bb9e23f481f288c"
+    },
+    {
+      "path": "tests/materials/catio3.cif",
+      "sha256": "304cfc14e23010c5c2aea28cef4032ecc76da83c90eef6f5dedbd326a0a77fb7"
+    },
+    {
+      "path": "tests/materials/cr2o3.cif",
+      "sha256": "6baa40da121252a248b8333514017c71965b779785330c6959dfbca83de17e63"
+    },
+    {
+      "path": "tests/materials/cscl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/materials/cu.cif",
+      "sha256": "65447378bdb758281b86778ccc7af29d1eae8a72890df9ed25f854b304c23aaf"
+    },
+    {
+      "path": "tests/materials/diamond.cif",
+      "sha256": "5a47f911cad2139404772103b9beabbc4330083512a475105c7033f0b9b33361"
+    },
+    {
+      "path": "tests/materials/fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/materials/fe2o3.cif",
+      "sha256": "334a0478c965b8b865afb62d2d91723825e460c8496fe7d59ef0753020448834"
+    },
+    {
+      "path": "tests/materials/fe3o4.cif",
+      "sha256": "48c63bddb9996893562841f752d1ae1a63169d0eb9790e2fc1b8ed053cb59e85"
+    },
+    {
+      "path": "tests/materials/glycine.cif",
+      "sha256": "93a4e86602a05991bc698b67f4977c9eaf09301359dd832a7124bf723ea734aa"
+    },
+    {
+      "path": "tests/materials/graphite.cif",
+      "sha256": "cf9afdba99fd21906062bcab45188a0c8da22f116e490e987c538766e07892b9"
+    },
+    {
+      "path": "tests/materials/gypsum.cif",
+      "sha256": "214910ce5873be22c65aeab22e68f3cf39fdd48aaea7805a2facac741d72ec2c"
+    },
+    {
+      "path": "tests/materials/licoo2.cif",
+      "sha256": "8522eb852805d0790d692a2ac0db9c32cd399cc0b4c66035ae061afb1646b0fe"
+    },
+    {
+      "path": "tests/materials/lifepo4.cif",
+      "sha256": "d2668ba8b1119e3867acb5aee5b6daf5f112039d4ae41248fe0a7573a8e9bf87"
+    },
+    {
+      "path": "tests/materials/mg.cif",
+      "sha256": "4dda83765c57bed4db19c8c703964f57f4e519748a25e106df0fb7a20ab9b36f"
+    },
+    {
+      "path": "tests/materials/mgal2o4.cif",
+      "sha256": "aa77fbf2a4a0ddbc474daad90c9c227e5ecdf7c51506f0db6c247ef443a77c1a"
+    },
+    {
+      "path": "tests/materials/mgo.cif",
+      "sha256": "6b8a6c0f29d71af8b08258855b1f391bd90ee1289ccf4c41a159a9a48acf8429"
+    },
+    {
+      "path": "tests/materials/mno.cif",
+      "sha256": "79a293ae413343c79bfa97fc1788caa750d387af3b5d3e267cdbb22aef864976"
+    },
+    {
+      "path": "tests/materials/mos2.cif",
+      "sha256": "f1e9030b1e9feb6817fd2572074f224abd001d22c56557996e38c23cef52df00"
+    },
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/materials/nio.cif",
+      "sha256": "21b83835ee5860f0aca645ef908fe66a5665b50527ab55fbeeb2524998502338"
+    },
+    {
+      "path": "tests/materials/paracetamol.cif",
+      "sha256": "ab0bbf3fbd8820b5568899a316599bfe6f08b938cf61b39d1bb11b106c59e02d"
+    },
+    {
+      "path": "tests/materials/quartz.cif",
+      "sha256": "a4b8e3e732e7067c6edc0e47e3ceda318defff59c62eb740cbef13efe5ce4da2"
+    },
+    {
+      "path": "tests/materials/rutile.cif",
+      "sha256": "2fba49cbe59f5e371b8ccf50dcdf08673603285d7a48df405caa3bc32a59929b"
+    },
+    {
+      "path": "tests/materials/si.cif",
+      "sha256": "7e77ca17bd07dd2f6f4797dc026adc0029071737e4cac6e86f291f6a320d3891"
+    },
+    {
+      "path": "tests/materials/srtio3.cif",
+      "sha256": "b1fa09adce5cce6ea642ae12c760a646bc2498ee0976556706f8aa600ebb7e71"
+    },
+    {
+      "path": "tests/materials/w.cif",
+      "sha256": "2036d8222cb802f6edc373bfb317c219da1b0d0d61bebfaf0964a6b9ea0bbfde"
+    },
+    {
+      "path": "tests/materials/zno.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    },
+    {
+      "path": "tests/materials/zns.cif",
+      "sha256": "5bd2697c4be04a8aa458f82d85e0a2dc81474c724c80a8d6f159d3a7197efb51"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "orbits_exact": 0.5
+  },
+  "cases": [
+    {
+      "file": "tests/materials/al2o3.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Al": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/anatase.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "O": 1,
+        "Ti": 1
+      }
+    },
+    {
+      "file": "tests/materials/batio3.cif",
+      "n_orbits": 4,
+      "orbits": {
+        "Ba": 1,
+        "O": 2,
+        "Ti": 1
+      }
+    },
+    {
+      "file": "tests/materials/benzene.cif",
+      "n_orbits": 6,
+      "orbits": {
+        "C": 3,
+        "H": 3
+      }
+    },
+    {
+      "file": "tests/materials/brookite.cif",
+      "n_orbits": 3,
+      "orbits": {
+        "O": 2,
+        "Ti": 1
+      }
+    },
+    {
+      "file": "tests/materials/caf2.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Ca": 1,
+        "F": 1
+      }
+    },
+    {
+      "file": "tests/materials/calcite.cif",
+      "n_orbits": 3,
+      "orbits": {
+        "C": 1,
+        "Ca": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/catio3.cif",
+      "n_orbits": 4,
+      "orbits": {
+        "Ca": 1,
+        "O": 2,
+        "Ti": 1
+      }
+    },
+    {
+      "file": "tests/materials/cr2o3.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Cr": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/cscl.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Cl": 1,
+        "Cs": 1
+      }
+    },
+    {
+      "file": "tests/materials/cu.cif",
+      "n_orbits": 1,
+      "orbits": {
+        "Cu": 1
+      }
+    },
+    {
+      "file": "tests/materials/diamond.cif",
+      "n_orbits": 1,
+      "orbits": {
+        "C": 1
+      }
+    },
+    {
+      "file": "tests/materials/fe.cif",
+      "n_orbits": 1,
+      "orbits": {
+        "Fe": 1
+      }
+    },
+    {
+      "file": "tests/materials/fe2o3.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Fe": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/fe3o4.cif",
+      "n_orbits": 3,
+      "orbits": {
+        "Fe": 2,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/glycine.cif",
+      "n_orbits": 10,
+      "orbits": {
+        "C": 2,
+        "H": 5,
+        "N": 1,
+        "O": 2
+      }
+    },
+    {
+      "file": "tests/materials/graphite.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "C": 2
+      }
+    },
+    {
+      "file": "tests/materials/gypsum.cif",
+      "n_orbits": 5,
+      "orbits": {
+        "Ca": 1,
+        "O": 3,
+        "S": 1
+      }
+    },
+    {
+      "file": "tests/materials/licoo2.cif",
+      "n_orbits": 3,
+      "orbits": {
+        "Co": 1,
+        "Li": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/lifepo4.cif",
+      "n_orbits": 6,
+      "orbits": {
+        "Fe": 1,
+        "Li": 1,
+        "O": 3,
+        "P": 1
+      }
+    },
+    {
+      "file": "tests/materials/mg.cif",
+      "n_orbits": 1,
+      "orbits": {
+        "Mg": 1
+      }
+    },
+    {
+      "file": "tests/materials/mgal2o4.cif",
+      "n_orbits": 3,
+      "orbits": {
+        "Al": 1,
+        "Mg": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/mgo.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Mg": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/mno.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Mn": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/mos2.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Mo": 1,
+        "S": 1
+      }
+    },
+    {
+      "file": "tests/materials/nacl.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Cl": 1,
+        "Na": 1
+      }
+    },
+    {
+      "file": "tests/materials/nio.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "Ni": 1,
+        "O": 1
+      }
+    },
+    {
+      "file": "tests/materials/paracetamol.cif",
+      "n_orbits": 20,
+      "orbits": {
+        "C": 8,
+        "H": 9,
+        "N": 1,
+        "O": 2
+      }
+    },
+    {
+      "file": "tests/materials/quartz.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "O": 1,
+        "Si": 1
+      }
+    },
+    {
+      "file": "tests/materials/rutile.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "O": 1,
+        "Ti": 1
+      }
+    },
+    {
+      "file": "tests/materials/si.cif",
+      "n_orbits": 1,
+      "orbits": {
+        "Si": 1
+      }
+    },
+    {
+      "file": "tests/materials/srtio3.cif",
+      "n_orbits": 3,
+      "orbits": {
+        "O": 1,
+        "Sr": 1,
+        "Ti": 1
+      }
+    },
+    {
+      "file": "tests/materials/w.cif",
+      "n_orbits": 1,
+      "orbits": {
+        "W": 1
+      }
+    },
+    {
+      "file": "tests/materials/zno.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "O": 1,
+        "Zn": 1
+      }
+    },
+    {
+      "file": "tests/materials/zns.cif",
+      "n_orbits": 2,
+      "orbits": {
+        "S": 1,
+        "Zn": 1
+      }
+    }
+  ]
+}
