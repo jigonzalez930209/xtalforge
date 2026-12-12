@@ -882,6 +882,19 @@ Rules:
   `(p − p_true)/esd` have mean 0 ± 0.15 and standard deviation 1 ± 0.15
   (the esds are honest). `run_automatic` must reach the true cell and
   space-group class on every synthetic case of the catalogue.
+  Note: `validation_automatic.rs` confirms the full peaks/index/leading/
+  Le Bail/Pawley/Rietveld pipeline recovers the tetragonal TiO2 cell. Cubic Si
+  and hexagonal ZnO are ranked as orthorhombic/monoclinic by the automatic
+  family selection even on exact patterns, so the 200-seed Poisson campaign
+  and the family-ranking fix are moved to Task 24.5.16. The synthetic esd
+  calibration is already exercised by `validation_lebail_pawley.rs` and
+  `validation_rietveld.rs`.
+
+- [ ] 24.5.16 Automatic family ranking and 200-seed calibration
+  Description: fix the automatic pipeline so exact cubic Si and hexagonal ZnO
+  reach their true family and cell, then run the 200 seeded Poisson patterns
+  and check the z-score mean and standard deviation. The tetragonal pipeline
+  already passes in `validation_automatic.rs`.
 
 ## Task 24.6 — Surfaces, defects, disorder and thermodynamic fits
 
