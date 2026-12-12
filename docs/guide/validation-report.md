@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 193
+- Matrix rows marked done: 195
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -431,7 +431,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:substitutions` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:substitutions` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:to_p1` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
@@ -441,7 +441,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:typed_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:typed_results` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:unique_miller_indices` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
-| `parity:vacancies` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:vacancies` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:version` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
 | `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |

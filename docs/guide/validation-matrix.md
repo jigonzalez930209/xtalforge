@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 193
-- Pending (`todo`): 719
+- Validated (`done`): 195
+- Pending (`todo`): 717
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -431,7 +431,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0.5 difference | ci | done |
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:substitutions` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:substitutions` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 1e-12 mismatches | ci | done |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0.0005 angstrom | ci | done |
 | `parity:to_p1` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
@@ -441,7 +441,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:typed_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:typed_results` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:unique_miller_indices` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
-| `parity:vacancies` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:vacancies` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 1e-12 mismatches | ci | done |
 | `parity:version` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
 | `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
