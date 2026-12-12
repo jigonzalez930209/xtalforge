@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Single-crystal structure factors (Task 24.5.2): Si, NaCl and CaF2 match
+  the independent IT92 sum with cctbx form factors at 1e-6 relative
+  amplitude and 1e-4 degree phase, and the HKL export is checked against the
+  same intensities. Anisotropic U_ij cases are recorded under Task 24.5.11.
 - Rhombohedral/trigonal PXRD multiplicity (Task 24.5.10): the engine's
   `h @ R^-1` reciprocal orbit is correct; cctbx and spglib confirm 6 for
   Al2O3 `(1,0,-2)`, while pymatgen's four-index conversion doubles it to 12.
