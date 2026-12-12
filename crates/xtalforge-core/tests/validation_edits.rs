@@ -122,3 +122,129 @@ fn rattle_is_deterministic_and_reports_its_own_statistics() {
     ));
     assert!((rms - first.rms_displacement).abs() <= 1e-12);
 }
+
+#[test]
+fn rattle_rms_matches_the_requested_sigma_over_ten_thousand_atoms() {
+    let mut builder = StructureBuilder::new("cubic", Lattice::cubic(20.0).unwrap());
+    for x in 0..22 {
+        for y in 0..22 {
+            for z in 0..22 {
+                let frac = [
+                    f64::from(x) / 22.0,
+                    f64::from(y) / 22.0,
+                    f64::from(z) / 22.0,
+                ];
+                builder = builder.site(Site::new(format!("Si{x}-{y}-{z}"), "Si", frac).unwrap());
+            }
+        }
+    }
+    let structure = builder.build().unwrap();
+    let amplitude = 0.02;
+    let report = rattle(
+        &structure,
+        &RattleOptions {
+            amplitude,
+            seed: 11,
+            ..RattleOptions::default()
+        },
+    )
+    .unwrap();
+    let standard_error = amplitude / (2.0 * report.n_atoms as f64).sqrt();
+    let error = (report.rms_displacement - amplitude).abs();
+    let _ = record(Measurement::new(
+        "rattle",
+        "10,648-atom cubic cell",
+        "L1",
+        "requested sigma",
+        "rms_error_A",
+        error,
+        3.0 * standard_error,
+    ));
+    assert!(report.n_atoms >= 10_000);
+    assert!(
+        error <= 3.0 * standard_error,
+        "rms {} vs sigma {amplitude}, error {error}, 3 SE {}",
+        report.rms_displacement,
+        3.0 * standard_error
+    );
+}
+
+/// Abramowitz and Stegun 7.1.26, maximum absolute error 1.5e-7.
+fn erf(value: f64) -> f64 {
+    let sign = if value < 0.0 { -1.0 } else { 1.0 };
+    let x = value.abs();
+    let t = 1.0 / (1.0 + 0.327_591_1 * x);
+    let poly = 0.254_829_592
+        + t * (-0.284_496_736 + t * (1.421_413_741 + t * (-1.453_152_027 + t * 1.061_405_429)));
+    sign * (1.0 - poly * t * (-x * x).exp())
+}
+
+#[test]
+fn rattle_radial_distribution_is_half_normal() {
+    let mut builder = StructureBuilder::new("cubic", Lattice::cubic(20.0).unwrap());
+    for x in 0..22 {
+        for y in 0..22 {
+            for z in 0..22 {
+                let frac = [
+                    f64::from(x) / 22.0,
+                    f64::from(y) / 22.0,
+                    f64::from(z) / 22.0,
+                ];
+                builder = builder.site(Site::new(format!("Si{x}-{y}-{z}"), "Si", frac).unwrap());
+            }
+        }
+    }
+    let structure = builder.build().unwrap();
+    let sigma = 0.02;
+    let report = rattle(
+        &structure,
+        &RattleOptions {
+            amplitude: sigma,
+            seed: 23,
+            ..RattleOptions::default()
+        },
+    )
+    .unwrap();
+    let p1 = structure.p1().unwrap();
+    let rattled = report.structure.p1().unwrap();
+    let mut bin_counts = Vec::new();
+    // Fixed thresholds in units of sigma partition the radial magnitude.
+    let thresholds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
+    let mut counts = vec![0_usize; thresholds.len() + 1];
+    for (index, atom) in rattled.atoms.iter().enumerate() {
+        let distance = p1.lattice.distance(atom.frac, p1.atoms[index].frac);
+        let slot = thresholds
+            .iter()
+            .position(|threshold| distance <= threshold * sigma)
+            .unwrap_or(thresholds.len());
+        counts[slot] += 1;
+    }
+    let total = report.n_atoms as f64;
+    let mut worst = 0.0_f64;
+    let mut cumulative_observed = 0.0;
+    for (slot, threshold) in thresholds.iter().enumerate() {
+        cumulative_observed += counts[slot] as f64;
+        let expected = erf(threshold / std::f64::consts::SQRT_2);
+        let probability = cumulative_observed / total;
+        let standard_error = (expected * (1.0 - expected) / total).sqrt();
+        let deviation = (probability - expected).abs();
+        let z = if standard_error > 0.0 {
+            deviation / standard_error
+        } else {
+            0.0
+        };
+        worst = worst.max(z);
+        bin_counts.push(counts[slot]);
+    }
+    let _ = record(Measurement::new(
+        "rattle",
+        "10,648-atom cubic cell",
+        "L1",
+        "half-normal radial CDF",
+        "max_z",
+        worst,
+        3.0,
+    ));
+    assert_eq!(bin_counts.len(), thresholds.len());
+    assert!(worst <= 3.0, "maximum half-normal CDF z-score {worst}");
+}
