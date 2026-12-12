@@ -8,9 +8,9 @@
 //! tree in atom order, marks the remaining edges as ring closures with digits
 //! `1`-`9`, and writes charged or non-organic atoms in brackets. Aromaticity is
 //! carried as bond order `1.5`, because [`SketchAtom`] has no aromatic flag;
-//! writing an aromatic ring therefore produces explicit `:` bonds instead of
-//! lower-case atoms. More than nine simultaneously open ring closures is a
-//! typed error, since the parser accepts only single digits.
+//! the writer infers lower-case aromatic atoms from those bonds and keeps the
+//! explicit `:` bond symbols. More than nine simultaneously open ring closures
+//! is a typed error, since the parser accepts only single digits.
 //!
 //! [`RDKIT_BEHAVIOUR_INVENTORY`] records what the Crystal-Builder RDKit layer
 //! asks for and what this crate actually provides.

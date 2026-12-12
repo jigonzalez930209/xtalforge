@@ -158,6 +158,17 @@ enum Action {
 }
 
 pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
+    let mut aromatic = vec![false; sketch.atoms.len()];
+    for bond in &sketch.bonds {
+        if (bond.order - 1.5).abs() < 1e-9 {
+            if let Some(slot) = aromatic.get_mut(bond.a) {
+                *slot = true;
+            }
+            if let Some(slot) = aromatic.get_mut(bond.b) {
+                *slot = true;
+            }
+        }
+    }
     let mut actions = Vec::new();
     let mut components = Vec::new();
     for (index, root) in tree.roots.iter().enumerate() {
@@ -176,7 +187,10 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                 let atom = sketch.atoms.get(index).ok_or_else(|| {
                     Error::InvalidInput(format!("sketch atom {index} is missing"))
                 })?;
-                output.push_str(&atom_symbol(atom));
+                output.push_str(&atom_symbol(
+                    atom,
+                    aromatic.get(index).copied().unwrap_or(false),
+                ));
             }
             Action::Subtree(index) => {
                 let children = tree.children.get(index).map(Vec::as_slice).unwrap_or(&[]);
@@ -237,10 +251,19 @@ fn free_digit(open: &BTreeMap<usize, usize>) -> Option<usize> {
     (1..=9).find(|candidate| !open.values().any(|digit| digit == candidate))
 }
 
-fn atom_symbol(atom: &SketchAtom) -> String {
+fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
     if atom.charge == 0 && organic(&atom.element) {
-        return atom.element.clone();
+        return if aromatic {
+            atom.element.to_lowercase()
+        } else {
+            atom.element.clone()
+        };
     }
+    let element = if aromatic {
+        atom.element.to_lowercase()
+    } else {
+        atom.element.clone()
+    };
     let charge = match atom.charge {
         0 => String::new(),
         value if value > 0 => {
@@ -258,7 +281,7 @@ fn atom_symbol(atom: &SketchAtom) -> String {
             }
         }
     };
-    format!("[{}{charge}]", atom.element)
+    format!("[{element}{charge}]")
 }
 
 fn organic(element: &str) -> bool {
