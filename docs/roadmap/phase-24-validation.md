@@ -1358,6 +1358,20 @@ Rules:
   (including aromatic, charged, stereo and ring-closure cases; exact); the
   OpenSMILES test cases; embedded geometries with bond lengths and angles
   within RDKit ETKDG+MMFF tolerance (0.05 Å, 5°) and no clashes.
+  Result: `validation_smiles_rdkit.rs` parses 22 RDKit molecules (aromatic,
+  charged, branched and ring-closure cases) with exact atom and bond graphs;
+  13 unbranched/ring molecules also round-trip through
+  `from_smiles`/`to_smiles`. The writer now emits lower-case aromatic atoms.
+  Branched writer placement, stereo, isotopes, ring closures above 9, the
+  1,000-molecule set and the ETKDG+MMFF geometry comparison remain open in
+  Task 24.11.8.
+- [ ] 24.11.8 Sketch writer branches and full SMILES campaign
+  Description: fix the branch placement of the depth-first SMILES writer so
+  branched molecules round-trip, then extend the RDKit comparison to the
+  1,000-molecule set, the OpenSMILES cases, stereo/isotopes/large ring
+  closures, and the embedded-geometry check (0.05 Å, 5°). The exact graph
+  comparison on 22 molecules and the 13 unbranched round-trips already pass
+  in `validation_smiles_rdkit.rs`.
 - [ ] 24.11.2 Fragments, substitution and guests
   Description: `fragment_library`, `fragment_structure`,
   `substitute_structure`, `place_guest_structure`, `guest`: composition
