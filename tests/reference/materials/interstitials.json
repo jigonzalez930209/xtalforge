@@ -1,0 +1,143 @@
+{
+  "generator": "scripts/reference/materials/interstitials.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24",
+    "pymatgen-analysis-defects": "2026.10.24"
+  },
+  "command": "python scripts/reference/materials/interstitials.py",
+  "inputs": [
+    {
+      "path": "tests/materials/diamond.cif",
+      "sha256": "5a47f911cad2139404772103b9beabbc4330083512a475105c7033f0b9b33361"
+    },
+    {
+      "path": "tests/materials/fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/materials/mg.cif",
+      "sha256": "4dda83765c57bed4db19c8c703964f57f4e519748a25e106df0fb7a20ab9b36f"
+    },
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/materials/si.cif",
+      "sha256": "7e77ca17bd07dd2f6f4797dc026adc0029071737e4cac6e86f291f6a320d3891"
+    },
+    {
+      "path": "tests/materials/zno.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "position_A": 0.01
+  },
+  "cases": [
+    {
+      "file": "tests/materials/si.cif",
+      "species": "H",
+      "n_sites": 2,
+      "positions": [
+        [
+          0.6249999999999999,
+          0.6250000000000002,
+          0.6250000000000002
+        ],
+        [
+          0.7500000000000001,
+          0.75,
+          0.7500000000000001
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/nacl.cif",
+      "species": "H",
+      "n_sites": 1,
+      "positions": [
+        [
+          0.24999999999999994,
+          0.75,
+          0.2500000000000002
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/mg.cif",
+      "species": "H",
+      "n_sites": 2,
+      "positions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.666666666666667,
+          0.3333333333333334,
+          0.12662752712031564
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/fe.cif",
+      "species": "H",
+      "n_sites": 1,
+      "positions": [
+        [
+          3.437412292221157e-17,
+          0.75,
+          0.5000000000000001
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/zno.cif",
+      "species": "H",
+      "n_sites": 3,
+      "positions": [
+        [
+          7.767311633146386e-17,
+          0.0,
+          0.9409500000000004
+        ],
+        [
+          2.220446049250313e-16,
+          0.0,
+          0.6909500000000002
+        ],
+        [
+          0.15121929990630745,
+          0.8487807000936924,
+          0.6909500000000001
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/diamond.cif",
+      "species": "H",
+      "n_sites": 3,
+      "positions": [
+        [
+          0.49999999999999994,
+          0.5000000000000001,
+          0.49999999999999994
+        ],
+        [
+          0.5,
+          0.5,
+          0.335
+        ],
+        [
+          0.6250000000000001,
+          0.6250000000000001,
+          0.6250000000000001
+        ]
+      ]
+    }
+  ]
+}
