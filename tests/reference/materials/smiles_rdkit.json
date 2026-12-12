@@ -341,7 +341,7 @@
     {
       "smiles": "c1ccc2ccccc2c1",
       "canonical": "c1ccc2ccccc2c1",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
@@ -455,7 +455,7 @@
     {
       "smiles": "CC(=O)[O-]",
       "canonical": "CC(=O)[O-]",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
@@ -499,7 +499,7 @@
     {
       "smiles": "C[N+](C)(C)C",
       "canonical": "C[N+](C)(C)C",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
@@ -566,7 +566,7 @@
     {
       "smiles": "O=C(O)c1ccccc1",
       "canonical": "O=C(O)c1ccccc1",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "O",
@@ -781,7 +781,7 @@
     {
       "smiles": "CC(C)C",
       "canonical": "CC(C)C",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
@@ -825,7 +825,7 @@
     {
       "smiles": "CCOC(=O)C",
       "canonical": "CCOC(C)=O",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
@@ -889,7 +889,7 @@
     {
       "smiles": "c1ccc(cc1)C(=O)O",
       "canonical": "O=C(O)c1ccccc1",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
@@ -988,7 +988,7 @@
     {
       "smiles": "O=C([O-])c1ccccc1",
       "canonical": "O=C([O-])c1ccccc1",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "O",
@@ -1087,7 +1087,7 @@
     {
       "smiles": "C1CC2CCC1CC2",
       "canonical": "C1CC2CCC1CC2",
-      "roundtrip": false,
+      "roundtrip": true,
       "atoms": [
         {
           "element": "C",
