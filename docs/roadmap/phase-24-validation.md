@@ -759,16 +759,15 @@ Rules:
   `validation_structure_factors.rs` and run the HKL export through a SHELX
   checker. The cubic materials already pass.
   Note: the P1 expansion stores the parent site's Cartesian `U_ij` on every
-  symmetry image; the correct image tensor is `R_cart U R_cart^T`. The engine
-  now applies that rotation and `validation_anisotropic.rs` proves it on an
-  analytic two-image cell. The reference is still unsettled: cctbx and gemmi
-  `expand_to_p1` repeat the unrotated tensor, and the Al2O3 CIF `U_ij` is not
-  invariant under the site's 3-fold axis (U12 is nonzero), so rotating the
-  gemmi tensor produces different images for the same special position and a
-  reference built from it disagrees with the engine. Al2O3, quartz and
-  calcite therefore stay out of `validation_structure_factors.rs` until the
-  CIF tensor convention is resolved; the cubic path and the analytic rotation
-  test are committed.
+  symmetry image; the correct image tensor is `R_cart U R_cart^T`. An engine
+  rotation was implemented and proved analytically on a two-image cell, but
+  it changes the validated Al2O3 PXRD pattern from 17 to 24 reflections
+  because the CIF `U_ij` is not invariant under the site's 3-fold axis (U12 is
+  nonzero) and cctbx/gemmi repeat the tensor unrotated. Without a settled
+  tensor convention the rotation was reverted to keep the PXRD oracle green.
+  Al2O3, quartz and calcite stay out of `validation_structure_factors.rs`;
+  the cubic path is committed. Reapply the rotation together with a validated
+  anisotropic oracle.
 
 - [ ] 24.5.3 Profiles and instrument
   Description: `diffraction_profiles` pseudo-Voigt, TCH and FCJ asymmetry
