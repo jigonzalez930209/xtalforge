@@ -20,7 +20,7 @@ use serde_json::{Value, json};
 use crate::XtalforgeError;
 
 /// `1 eV/Angstrom^3` in GPa.
-const EV_PER_A3_TO_GPA: f64 = 160.217_662_08;
+const EV_PER_A3_TO_GPA: f64 = 160.217_663_4;
 
 /// Reports which Python ML modules are importable.
 #[pyfunction]
