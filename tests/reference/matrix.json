@@ -262,17 +262,17 @@
       "surface": "cli",
       "symbol": "build graphene",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_carbon_ase.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1",
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "4 graphene cells",
+      "metric": "lattice constant vs ASE on four supercells",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -280,17 +280,17 @@
       "surface": "cli",
       "symbol": "build nanotube",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_carbon_ase.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1",
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "ASE 3.29.0",
+      "material_set": "4 nanotubes",
+      "metric": "diameter and translation vs ASE on four (n,m) pairs",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -4339,17 +4339,17 @@
       "surface": "parity",
       "symbol": "build_graphene",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_carbon_ase.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1",
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "ASE 3.29.0",
+      "material_set": "4 graphene cells",
+      "metric": "max bond error vs ASE graphene on four supercells",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -4376,17 +4376,17 @@
       "surface": "parity",
       "symbol": "build_nanotube",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_carbon_ase.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1",
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "ASE 3.29.0",
+      "material_set": "230 nanotubes",
+      "metric": "max position error vs ASE over 230 (n,m) pairs up to (20,20)",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

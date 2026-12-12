@@ -2759,6 +2759,62 @@
       "status": "done",
       "test": "crates/xtalforge-cli/tests/validation_fragments_guests.rs",
       "metric": "O guest placement and clash rejection"
+    },
+    "parity:build_nanotube": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_carbon_ase.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "max position error vs ASE over 230 (n,m) pairs up to (20,20)",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "230 nanotubes",
+      "tier": "ci"
+    },
+    "parity:build_graphene": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_carbon_ase.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "max bond error vs ASE graphene on four supercells",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "4 graphene cells",
+      "tier": "ci"
+    },
+    "cli:build nanotube": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_carbon_ase.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "diameter and translation vs ASE on four (n,m) pairs",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "4 nanotubes",
+      "tier": "ci"
+    },
+    "cli:build graphene": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_carbon_ase.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "lattice constant vs ASE on four supercells",
+      "oracle": [
+        "L1",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "4 graphene cells",
+      "tier": "ci"
     }
   }
 }
