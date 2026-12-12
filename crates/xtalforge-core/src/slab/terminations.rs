@@ -89,7 +89,16 @@ pub fn slab_cut_shifts(
 ) -> Result<Vec<f64>, Error> {
     validate(options)?;
     let basis = surface_basis(hkl)?;
-    let heights = plane_heights(structure, &basis, options.layer_tolerance)?;
+    // Pymatgen clusters planes within 0.1 Angstrom along the normal. Keep the
+    // fractional option as an override, but translate the default to that
+    // physical tolerance so close planes are not split into extra cuts.
+    let spacing = structure.lattice().d_spacing(hkl.map(f64::from))?;
+    let tolerance = if (options.layer_tolerance - DEFAULT_LAYER_TOLERANCE).abs() <= 1e-12 {
+        (0.1 / spacing).clamp(1e-6, 0.5)
+    } else {
+        options.layer_tolerance
+    };
+    let heights = plane_heights(structure, &basis, tolerance)?;
     let Some(&first_height) = heights.first() else {
         return Err(Error::InvalidInput(
             "the structure has no layers in this direction".to_owned(),
