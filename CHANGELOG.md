@@ -22,6 +22,10 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Interstitial validation (Task 24.6.11): six materials match the
+  pymatgen-analysis-defects Voronoi sites in count and symmetry-equivalent
+  position at 1e-2 Angstrom. Rutile and quartz clustering is tracked as
+  24.6.12.
 - Point-defect orbit validation (Task 24.6.3): vacancy and substitution
   counts match the pymatgen/spglib orbits on all 35 catalogue materials,
   including per-element counts. Interstitials are tracked as Task 24.6.11.
@@ -75,6 +79,10 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Interstitial validation (Task 24.6.11): six materials match the
+  pymatgen-analysis-defects Voronoi sites in count and symmetry-equivalent
+  position at 1e-2 Angstrom. Rutile and quartz clustering is tracked as
+  24.6.12.
 - Point-defect orbit validation (Task 24.6.3): vacancy and substitution
   counts match the pymatgen/spglib orbits on all 35 catalogue materials,
   including per-element counts. Interstitials are tracked as Task 24.6.11.
