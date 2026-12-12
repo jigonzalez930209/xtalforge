@@ -1417,9 +1417,10 @@ Rules:
   `validation_carbon_ase.rs`, `fullerene.rs`, `validation_fullerene.rs` and
   the Python surface test. Twists and ribbons match their analytic angle,
   atom-count and cell formulas in `validation_twist_ribbon.rs` (Rust and
-  CLI), and the disordered-carbon recipe matches the Crystal-Builder dia
-  golden statistics in `carbon_golden.rs`. The ZTC and schwarzite builders
-  still need their golden RDF and coordination distributions.
+  CLI), the Python surface repeats the twist/ribbon checks, and the
+  disordered-carbon recipe matches the Crystal-Builder dia golden statistics
+  in `carbon_golden.rs`. The ZTC and schwarzite builders still need their
+  golden RDF and coordination distributions.
 - [ ] 24.11.4 Polymers
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
