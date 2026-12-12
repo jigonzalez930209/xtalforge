@@ -12,8 +12,10 @@
 #                              build and benchmark regression
 #   scripts/gate.sh --list     print the commands without running them
 #
-# Every step runs even after a failure, so the table shows the complete state.
-# The exit status is 1 when any step failed and 0 only when all of them passed.
+# Every step runs through scripts/resource-guard.sh (8 GiB RAM, no swap, all
+# CPUs); `--list` shows the underlying command. Every step runs even after a
+# failure, so the table shows the complete state. The exit status is 1 when any
+# step failed and 0 only when all of them passed.
 set -u
 
 root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
@@ -108,7 +110,7 @@ for index in "${!names[@]}"; do
   command=${commands[$index]}
   printf '[%d/%d] %s\n' "$((index + 1))" "${#names[@]}" "$name"
   started=$(date +%s)
-  if bash -c "$command" >"/tmp/xtalforge-gate-${name}.log" 2>&1; then
+  if scripts/resource-guard.sh -- bash -c "$command" >"/tmp/xtalforge-gate-${name}.log" 2>&1; then
     results+=("PASS")
   else
     results+=("FAIL")

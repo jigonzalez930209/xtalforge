@@ -2,6 +2,7 @@
 # Enforces the repository rules from AGENTS.md:
 #   1. No code file longer than 500 lines (Markdown is exempt).
 #   2. No dead-code, unused or warnings suppression attributes in Rust code.
+#   3. No unsafe code outside the documented pyo3 allow and no explicit leaks.
 #
 # Usage: scripts/check-rules.sh [ROOT]
 #   ROOT defaults to the repository root (the parent of this script).
@@ -48,6 +49,11 @@ while IFS= read -r f; do
     status=1
   fi
 done < <(list_files -name '*.rs')
+
+echo "== Rule 3: no unsafe code or explicit leak APIs =="
+if ! "$SCRIPT_DIR/check-safety.sh" "$ROOT"; then
+  status=1
+fi
 
 if [ "$status" -eq 0 ]; then echo "OK: all rules satisfied"; fi
 exit "$status"
