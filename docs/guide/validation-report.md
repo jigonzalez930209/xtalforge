@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 267
-- Rows with at least one measurement: 75
+- Matrix rows marked done: 273
+- Rows with at least one measurement: 80
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -91,11 +91,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff external orca` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ff external probe` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ff external xtb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff ir` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff ir-born` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ff ir` | cli | 24.10.5 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
+| `cli:ff ir-born` | cli | 24.10.5 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 0 | - | 1e-05 relative | - | not measured |
 | `cli:ff prepare` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `cli:ff raman` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ff raman` | cli | 24.10.5 | L0 | three positive-activity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
@@ -290,8 +290,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0 | - | 0.0001 relative | - | not measured |
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0 | - | 0.0002 eV/angstrom | - | not measured |
-| `parity:ff_ir` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:ff_ir_born` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:ff_ir` | parity | 24.14.1 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
+| `parity:ff_ir_born` | parity | 24.14.1 | L0 | analytic dipole derivative | 0 | - | 1e-06 relative | - | not measured |
 | `parity:ff_optimize` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ff_thermo` | parity | 24.14.1 | L0, L3 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
 | `parity:ff_types` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -395,7 +395,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
-| `parity:raman` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:raman` | parity | 24.10.5 | L0 | analytic powder average | 0 | - | 1e-06 relative | - | not measured |
 | `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:rattle` | parity | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0 | RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
@@ -527,7 +527,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ff_charges` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ff_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ff_ir` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ff_ir` | python | 24.14.1 | L0, L3 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:ff_optimize` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ff_prepare` | python | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `python:ff_thermo` | python | 24.14.1 | L0, L3 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |

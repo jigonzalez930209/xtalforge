@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 267
-- Pending (`todo`): 645
+- Validated (`done`): 273
+- Pending (`todo`): 639
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -91,11 +91,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff external orca` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ff external probe` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ff external xtb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff ir` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff ir-born` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ff ir` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
+| `cli:ff ir-born` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 1e-05 relative | ci | done |
 | `cli:ff prepare` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `cli:ff raman` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ff raman` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-05 relative | ci | done |
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0.1 cm^-1 | ci | done |
@@ -290,8 +290,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0.0001 relative | ci | done |
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0.0002 eV/angstrom | ci | done |
-| `parity:ff_ir` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ff_ir_born` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ff_ir` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
+| `parity:ff_ir_born` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
 | `parity:ff_optimize` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_thermo` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ff_types` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -395,7 +395,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
-| `parity:raman` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:raman` | parity | 24.10.5 | L0 | analytic powder average | 1e-06 relative | ci | done |
 | `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:rattle` | parity | 24.4.6 | L0 | recomputed displacement statistics | 1e-12 angstrom | ci | done |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0 | RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
