@@ -25,7 +25,7 @@ fn birch_murnaghan_fit_recovers_the_synthetic_parameters() {
     let fit = fit_eos(&points, EosKind::BirchMurnaghan).unwrap();
     assert!((fit.v0 - truth[0]).abs() < 1e-3, "v0 {}", fit.v0);
     assert!((fit.e0 - truth[1]).abs() < 1e-4, "e0 {}", fit.e0);
-    assert!((fit.b0 - truth[2] * 160.217_662_08).abs() < 0.01);
+    assert!((fit.b0 - truth[2] * 160.217_663_4).abs() < 0.01);
     assert!((fit.b0_prime - truth[3]).abs() < 1e-3);
     assert!(fit.rms < 1e-8);
 }
