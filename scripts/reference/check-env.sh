@@ -81,7 +81,7 @@ package pymatgen
 package pymatgen-analysis-defects
 package phonopy
 package seekpath
-package cctbx
+package cctbx-base
 package dscribe
 package rdkit
 package pyxtal
