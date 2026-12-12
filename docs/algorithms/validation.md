@@ -130,6 +130,7 @@ fails when an export has no row or a `done` row has no test.
 | SMILES graphs || Crystal graph | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 | 1e-9 A edges, images and distances on cubic Si and NaCl | `crates/xtalforge-ml/tests/validation_graphs.rs` |
 | C20 | analytic dodecahedron | experimental 1.450 A | 1e-6 A bonds and Ih point group | `crates/xtalforge-build/tests/fullerene.rs` |
 | C60 | analytic truncated icosahedron | experimental 6:6 1.401 A and 5:6 1.458 A | 1e-6 A bonds, Ih point group and 12/20 rings | `crates/xtalforge-build/tests/fullerene.rs` |
+| C20/C60 Python | analytic constructions | experimental bonds | 1e-6 A bonds through the Python surface | `crates/xtalforge-python/tests/test_phase1_surface.py` |
 | Graphene | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A bonds on four supercells | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
 | Nanotube | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A positions on 230 (n,m) pairs up to (20,20) | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
 | Carbon CLI | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A diameter/translation; 1e-9 A lattice | `crates/xtalforge-cli/tests/validation_carbon_ase.rs` |
