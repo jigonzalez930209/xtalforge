@@ -139,6 +139,10 @@ fails when an export has no row or a `done` row has no test.
 | pymatgen adapter | `tests/corpus` | pymatgen 2026.10.24 | 1e-9 A cell, species, positions and occupancies on 71 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
 | Phonopy/RDKit adapters | representative objects | phonopy 4.14.0, RDKit 2026.9.3 | exact cell, positions, bonds and charges | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
 | Polymer WASM | same fixture | target density | 1 % density and CIF round-trip | `crates/xtalforge-wasm/tests/phase6_extra.rs` |
+| IR spectrum | water and methane | analytic dipole derivative | positive intensities and broadened curve | `crates/xtalforge-ff/tests/vibrations.rs` |
+| Born-charge IR | diatomic and water | analytic dipole derivative | 1e-6 intensity match | `crates/xtalforge-ff/tests/ir_born.rs` |
+| Raman powder | synthetic tensors | analytic powder average | closed-form activity and broadening | `crates/xtalforge-ff/tests/raman.rs` |
+| Spectra CLI | water | water spectrum | three physical modes | `crates/xtalforge-cli/tests/validation_spectra.rs` |
 | ZTC | `tests/reference/materials/schwarzites.json` | recorded gyroid golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Schwarzite | `tests/reference/materials/schwarzites.json` | recorded Schwarz P golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Disordered carbon | `tests/golden/phase-6/carbon/dia.json` | Crystal-Builder | 0.03 g/cm3 density, edge chemistry and ring census | `crates/xtalforge-build/tests/carbon_golden.rs` |
