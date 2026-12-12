@@ -27,6 +27,15 @@ pub struct MolecularPointGroup {
     pub mirrors: usize,
 }
 
+/// One point-group operation with its atom permutation.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct MolecularOperation {
+    /// Cartesian 3x3 matrix about the centroid.
+    pub matrix: [[f64; 3]; 3],
+    /// `permutation[i]` is the atom that `matrix * vector[i]` maps onto.
+    pub permutation: Vec<usize>,
+}
+
 /// Detects the point group of a finite molecule.
 ///
 /// The points are Cartesian coordinates in Angstrom; elements are used to
@@ -40,6 +49,94 @@ pub fn molecular_point_group(
     points: &[(String, [f64; 3])],
     tolerance: f64,
 ) -> Result<MolecularPointGroup, Error> {
+    Ok(detect(points, tolerance)?.0)
+}
+
+/// Returns the 3x3 matrices of the detected molecular point group.
+///
+/// The operations are expressed in the same Cartesian frame as the input
+/// points, about their centroid. They include the identity and both proper
+/// and improper operations, in the order the detector found them.
+///
+/// # Errors
+///
+/// Returns the errors of [`molecular_point_group`].
+pub fn molecular_point_group_operations(
+    points: &[(String, [f64; 3])],
+    tolerance: f64,
+) -> Result<Vec<[[f64; 3]; 3]>, Error> {
+    let (_, operations) = detect(points, tolerance)?;
+    Ok(operations
+        .iter()
+        .map(|operation| {
+            [
+                [
+                    operation.matrix.m11,
+                    operation.matrix.m12,
+                    operation.matrix.m13,
+                ],
+                [
+                    operation.matrix.m21,
+                    operation.matrix.m22,
+                    operation.matrix.m23,
+                ],
+                [
+                    operation.matrix.m31,
+                    operation.matrix.m32,
+                    operation.matrix.m33,
+                ],
+            ]
+        })
+        .collect())
+}
+
+/// Detects the point group and returns its summary and operations.
+///
+/// # Errors
+///
+/// Returns the errors of [`molecular_point_group`].
+pub fn molecular_point_group_with_operations(
+    points: &[(String, [f64; 3])],
+    tolerance: f64,
+) -> Result<(MolecularPointGroup, Vec<MolecularOperation>), Error> {
+    let (summary, operations) = detect(points, tolerance)?;
+    Ok((
+        summary,
+        operations
+            .into_iter()
+            .map(|operation| MolecularOperation {
+                matrix: [
+                    [
+                        operation.matrix.m11,
+                        operation.matrix.m12,
+                        operation.matrix.m13,
+                    ],
+                    [
+                        operation.matrix.m21,
+                        operation.matrix.m22,
+                        operation.matrix.m23,
+                    ],
+                    [
+                        operation.matrix.m31,
+                        operation.matrix.m32,
+                        operation.matrix.m33,
+                    ],
+                ],
+                permutation: operation.permutation,
+            })
+            .collect(),
+    ))
+}
+
+struct DetectedOperation {
+    matrix: Matrix3<f64>,
+    permutation: Vec<usize>,
+}
+
+fn detect(
+    points: &[(String, [f64; 3])],
+    tolerance: f64,
+) -> Result<(MolecularPointGroup, Vec<DetectedOperation>), Error> {
     if points.len() < 2 {
         return Err(Error::Symmetry(
             "a point group needs at least two atoms".to_owned(),
@@ -67,7 +164,7 @@ pub fn molecular_point_group(
         .fold(0.0_f64, f64::max)
         .max(1e-6);
     let dedupe = (tolerance / radius * 2.0).clamp(1e-4, 0.5);
-    let mut operations: Vec<Matrix3<f64>> = Vec::new();
+    let mut operations: Vec<DetectedOperation> = Vec::new();
     for first in 0..points.len() {
         for second in 0..points.len() {
             if first == second {
@@ -83,17 +180,47 @@ pub fn molecular_point_group(
                 };
                 if operations
                     .iter()
-                    .any(|existing| (existing - candidate).norm() < dedupe)
+                    .any(|existing| (existing.matrix - candidate).norm() < dedupe)
                 {
                     continue;
                 }
-                if maps_molecule(&vectors, &candidate, points, tolerance) {
-                    operations.push(candidate);
+                if maps_molecule(&vectors, &candidate, points, tolerance)
+                    && let Some(permutation) = permutation(&vectors, &candidate, tolerance)
+                {
+                    operations.push(DetectedOperation {
+                        matrix: candidate,
+                        permutation,
+                    });
                 }
             }
         }
     }
-    classify(&operations)
+    let summary = classify(
+        &operations
+            .iter()
+            .map(|operation| operation.matrix)
+            .collect::<Vec<_>>(),
+    )?;
+    Ok((summary, operations))
+}
+
+fn permutation(
+    vectors: &[Vector3<f64>],
+    operation: &Matrix3<f64>,
+    tolerance: f64,
+) -> Option<Vec<usize>> {
+    let mut permutation = Vec::with_capacity(vectors.len());
+    for vector in vectors {
+        let target = operation * vector;
+        let index = vectors
+            .iter()
+            .position(|candidate| (candidate - target).norm() <= tolerance)?;
+        if permutation.contains(&index) {
+            return None;
+        }
+        permutation.push(index);
+    }
+    Some(permutation)
 }
 
 fn reference_pair(vectors: &[Vector3<f64>], tolerance: f64) -> Result<[usize; 2], Error> {

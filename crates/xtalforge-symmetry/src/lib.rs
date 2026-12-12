@@ -44,7 +44,10 @@ pub use matcher::{
     MatcherOptions, SpeciesComparator, StructureMatch, classify_structures, group_structures,
     interpolate_matched, match_structures,
 };
-pub use molecular::{MolecularPointGroup, molecular_point_group};
+pub use molecular::{
+    MolecularOperation, MolecularPointGroup, molecular_point_group,
+    molecular_point_group_operations, molecular_point_group_with_operations,
+};
 pub use reduction::{
     ReducedStructure, Reduction, lattices_equivalent, reduce_lattice, reduce_structure,
 };
