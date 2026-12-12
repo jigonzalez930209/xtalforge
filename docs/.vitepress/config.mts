@@ -119,6 +119,7 @@ export default defineConfig({
             { text: 'End-to-end audit', link: '/guide/audit' },
             { text: 'Validation campaign', link: '/guide/validation-campaign' },
             { text: 'Validation matrix', link: '/guide/validation-matrix' },
+            { text: 'Validation report', link: '/guide/validation-report' },
             { text: 'Contributing', link: '/guide/contributing' },
             { text: 'Cargo features', link: '/guide/features' },
             { text: 'Data bundles', link: '/guide/data' },
