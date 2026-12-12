@@ -237,7 +237,7 @@ fn smiles_graphs_and_roundtrips_match_rdkit() {
         }
     }
     assert_eq!(
-        roundtrips + 0,
+        roundtrips,
         reference.cases.len()
             - reference
                 .cases
@@ -253,7 +253,7 @@ fn smiles_graphs_and_roundtrips_match_rdkit() {
         .count();
     let _ = record(Measurement::new(
         "molecule_from_smiles",
-        &format!("{case_count} RDKit molecules"),
+        format!("{case_count} RDKit molecules"),
         "L2",
         "RDKit 2026.9.3 MolFromSmiles",
         "max_atom_mismatches",
@@ -262,7 +262,7 @@ fn smiles_graphs_and_roundtrips_match_rdkit() {
     ));
     let _ = record(Measurement::new(
         "molecule_from_smiles",
-        &format!("{case_count} RDKit molecules"),
+        format!("{case_count} RDKit molecules"),
         "L2",
         "RDKit 2026.9.3 MolFromSmiles",
         "max_bond_mismatches",
@@ -271,7 +271,7 @@ fn smiles_graphs_and_roundtrips_match_rdkit() {
     ));
     let _ = record(Measurement::new(
         "sketch_roundtrip",
-        &format!("{eligible} RDKit molecules"),
+        format!("{eligible} RDKit molecules"),
         "L2",
         "RDKit 2026.9.3 MolFromSmiles",
         "roundtrips",
