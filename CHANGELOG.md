@@ -22,6 +22,11 @@ essential release, then `0.x.y`).
   98 embedded elements match cctbx on 21 `sinθ/λ` points to 1e-4 relative,
   the 75 neutron scattering lengths match the NIST/News 1992 table to 1e-9 fm,
   and the derived constants match CODATA 2018 at 1e-12 relative.
+- Generated validation report (Task 24.15.1): `scripts/reference/report.py`
+  joins the 912-row matrix with the measurement log and
+  `scripts/validate.sh` refreshes `docs/guide/validation-report.md`, which
+  shows the oracle, cases, worst measured error, tolerance and margin for
+  every capability and marks unmeasured rows as pending.
 - Phase 24 validation harness (Tasks 24.0.1-24.0.7): the pinned reference
   environment and `check-env.sh`, the JSON Schema and provenance loader with
   input SHA-256 verification, testkit comparators for periodic structures,
