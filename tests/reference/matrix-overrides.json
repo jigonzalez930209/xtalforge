@@ -3309,6 +3309,97 @@
       "reference": "RDKit 2026.9.3",
       "material_set": "corpus and representative objects",
       "tier": "ci"
+    },
+    "parity:dataset": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/dataset.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "JSON Lines round trip with identical records and properties",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Crystal-Builder dataset schema",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "parity:dataset_dedup": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/dedup.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "exact fingerprint groups and deterministic reports",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "exact duplicate groups",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "parity:dataset_parquet": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "Parquet read by pyarrow and pandas with the same rows",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pyarrow 26.0.1 and pandas 3.1.1",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "parity:ml_import": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "extxyz import matches ASE positions and cell",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "parity:ml_split": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "cluster split keeps every group in one split",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "cluster split groups",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "python:ml_import": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "extxyz import matches ASE through Python",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
+    },
+    "python:ml_split": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "cluster split keeps every group in one split through Python",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "cluster split groups",
+      "material_set": "corpus and synthetic datasets",
+      "tier": "ci"
     }
   }
 }

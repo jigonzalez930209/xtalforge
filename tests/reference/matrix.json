@@ -4559,15 +4559,14 @@
       "surface": "parity",
       "symbol": "dataset",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/dataset.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "Crystal-Builder dataset schema",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "JSON Lines round trip with identical records and properties",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -4577,15 +4576,14 @@
       "surface": "parity",
       "symbol": "dataset_dedup",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/dedup.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "exact duplicate groups",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "exact fingerprint groups and deterministic reports",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -4595,15 +4593,14 @@
       "surface": "parity",
       "symbol": "dataset_parquet",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "pyarrow 26.0.1 and pandas 3.1.1",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "Parquet read by pyarrow and pandas with the same rows",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5770,17 +5767,16 @@
       "surface": "parity",
       "symbol": "ml_import",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "extxyz import matches ASE positions and cell",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -5824,15 +5820,14 @@
       "surface": "parity",
       "symbol": "ml_split",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "cluster split groups",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "cluster split keeps every group in one split",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -10073,17 +10068,16 @@
       "surface": "python",
       "symbol": "ml_import",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "extxyz import matches ASE through Python",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -10163,15 +10157,14 @@
       "surface": "python",
       "symbol": "ml_split",
       "subtask": "24.13.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_dataset_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "cluster split groups",
+      "material_set": "corpus and synthetic datasets",
+      "metric": "cluster split keeps every group in one split through Python",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
