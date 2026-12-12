@@ -74,6 +74,10 @@ essential release, then `0.x.y`).
   variance stay within 1.3 standard errors of the canonical values, and the
   NPT mean pressure tracks 0, 0.5 and 1 GPa within 0.04 GPa. The RDF,
   diffusion and Johnson EOS comparison are tracked as Task 24.7.14.
+- Neutron-weighted phonon DOS (Task 24.10.5): the LJ argon 4x4x4 DOS
+  matches phonopy at 4.2e-6 absolute, and the mode weights remain covered by
+  the closed-form test. The IR/Raman selection rules and the
+  phonopy-spectroscopy intensities are tracked as Task 24.10.9.
 - Phonopy dispersion and thermal properties (Task 24.7.12): an fcc LJ argon
   crystal matches phonopy 4.14.0 at 2.6e-3 cm^-1 along Gamma, an interior
   point, L and X, the Gamma acoustic modes stay below 1e-3 cm^-1, the
