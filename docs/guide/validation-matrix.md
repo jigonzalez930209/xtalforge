@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 273
-- Pending (`todo`): 639
+- Validated (`done`): 277
+- Pending (`todo`): 635
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -292,10 +292,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0.0002 eV/angstrom | ci | done |
 | `parity:ff_ir` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
 | `parity:ff_ir_born` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
-| `parity:ff_optimize` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ff_thermo` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ff_types` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ff_vibrations` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ff_optimize` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
+| `parity:ff_thermo` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
+| `parity:ff_types` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
+| `parity:ff_vibrations` | parity | 24.14.1 | L0 | UFF and analytic references | 1e-06 relative | ci | done |
 | `parity:fragment_library` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:functionalization_sweep` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |

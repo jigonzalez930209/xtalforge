@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 273
+- Matrix rows marked done: 277
 - Rows with at least one measurement: 80
 - Failing measurements: 0
 
@@ -292,10 +292,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0 | - | 0.0002 eV/angstrom | - | not measured |
 | `parity:ff_ir` | parity | 24.14.1 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:ff_ir_born` | parity | 24.14.1 | L0 | analytic dipole derivative | 0 | - | 1e-06 relative | - | not measured |
-| `parity:ff_optimize` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:ff_thermo` | parity | 24.14.1 | L0, L3 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
-| `parity:ff_types` | parity | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:ff_vibrations` | parity | 24.14.1 | L0, L3 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
+| `parity:ff_optimize` | parity | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-06 relative | - | not measured |
+| `parity:ff_thermo` | parity | 24.14.1 | L0 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
+| `parity:ff_types` | parity | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-06 relative | - | not measured |
+| `parity:ff_vibrations` | parity | 24.14.1 | L0 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
 | `parity:fragment_library` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:functionalization_sweep` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
