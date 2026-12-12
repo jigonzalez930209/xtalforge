@@ -747,6 +747,18 @@ Rules:
   Description: `|F|` and phases against cctbx on the catalogue including
   `U_ij` (relative 1e-6); HKL export read by cctbx and SHELX-format checkers
   (exact indices, 1e-4 intensities).
+  Note: `validation_structure_factors.rs` matches the independent IT92 sum
+  (cctbx form factors) for Si, NaCl and CaF2 at 1e-6 relative amplitude and
+  1e-4 degree phase, and checks the five-column HKL export against the same
+  intensities. The materials with anisotropic `U_ij` (Al2O3, quartz, calcite)
+  expose a remaining discrepancy and are moved to Task 24.5.11; the SHELX
+  checker is not installed.
+- [ ] 24.5.11 Anisotropic structure factors
+  Description: reconcile the anisotropic `U_ij` path with cctbx so Al2O3,
+  quartz and calcite match at 1e-6 relative amplitude, then add them back to
+  `validation_structure_factors.rs` and run the HKL export through a SHELX
+  checker. The cubic materials already pass.
+
 - [ ] 24.5.3 Profiles and instrument
   Description: `diffraction_profiles` pseudo-Voigt, TCH and FCJ asymmetry
   against GSAS-II profile functions point by point (relative 1e-6);
