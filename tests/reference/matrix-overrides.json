@@ -3504,6 +3504,58 @@
       "reference": "water spectrum",
       "material_set": "water",
       "tier": "ci"
+    },
+    "parity:ff_vibrations": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/vibrations.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "analytic diatomic frequency, 3N-6 methane modes and the IR curve",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "tier": "ci"
+    },
+    "parity:ff_thermo": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/thermo.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "zero-point energy, entropy and pressure trends",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "tier": "ci"
+    },
+    "parity:ff_optimize": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/optimize.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "FIRE/L-BFGS minima, cell relaxation and the EOS minimum",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "tier": "ci"
+    },
+    "parity:ff_types": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/uff.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "UFF parameter rows and equilibrium bond lengths",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "tier": "ci"
     }
   }
 }

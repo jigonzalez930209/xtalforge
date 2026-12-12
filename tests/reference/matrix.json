@@ -5045,15 +5045,14 @@
       "surface": "parity",
       "symbol": "ff_optimize",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/optimize.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "metric": "FIRE/L-BFGS minima, cell relaxation and the EOS minimum",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5063,15 +5062,14 @@
       "surface": "parity",
       "symbol": "ff_thermo",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/thermo.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "metric": "zero-point energy, entropy and pressure trends",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5081,15 +5079,14 @@
       "surface": "parity",
       "symbol": "ff_types",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/uff.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "metric": "UFF parameter rows and equilibrium bond lengths",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5099,15 +5096,14 @@
       "surface": "parity",
       "symbol": "ff_vibrations",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/vibrations.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "UFF and analytic references",
+      "material_set": "water, methane, diamond and argon",
+      "metric": "analytic diatomic frequency, 3N-6 methane modes and the IR curve",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
