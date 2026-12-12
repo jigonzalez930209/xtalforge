@@ -298,7 +298,7 @@ Rules:
 
 ## Task 24.2 — Core model, elements, I/O and geometry
 
-- [ ] 24.2.1 Element and constant tables
+- [x] 24.2.1 Element and constant tables
   Description: `element_info` against mendeleev and the CIAAW 2021 atomic
   weights (exact to the published digits), Pyykkö covalent and Bondi/Alvarez
   vdW radii (exact, every deviation listed), IT92/Waasmaier-Kirfel X-ray
@@ -306,11 +306,20 @@ Rules:
   element and common ion (relative 1e-4), neutron scattering lengths against
   the NIST/Sears table (exact), physical constants against CODATA 2018
   (exact).
-  Note: the atomic weights now carry the full CIAAW digits (the old table
-  rounded Bi, Th, Pa, U and several rare earths) and the Pyykko/Bondi values
-  are compared against mendeleev in `validation_elements.rs`; Li and Br vdW
-  deviations are recorded. IT92/Waasmaier-Kirfel form factors, neutron
-  lengths and CODATA constants still need their own fixtures.
+  Result: `validation_elements.rs` keeps the CIAAW weights, Pyykkö covalent
+  radii and Bondi/Alvarez vdW radii against mendeleev (Li and Br vdW
+  deviations recorded). `scripts/reference/core/element_tables.py` records
+  cctbx `it1992` form factors for all 98 embedded elements on 21
+  `sinθ/λ` points from 0 to 2 Å⁻¹ and the NIST/News 1992 neutron lengths;
+  `validation_element_tables.rs` matches the form factors to 1e-4 relative
+  and the 75 embedded neutron lengths to 1e-9 fm, and checks the error paths.
+  `validation_constants.rs` matches `CM_TO_EV` and
+  `CM_PER_SQRT_EV_PER_A2_AMU` to CODATA 2018 (scipy) at 1e-12 relative; the
+  GPa conversion in the EOS and ML paths is now the exact CODATA 2018
+  `160.2176634`. The implementation uses the IT92 table only; a
+  Waasmaier-Kirfel option is not implemented and is recorded as a deviation.
+  `scripts/reference/check-env.sh` now looks up the installed `cctbx-base`
+  distribution name.
 - [x] 24.2.2 Lattice and cell geometry
   Description: `cell_volume`, `lattice_info`, `cell` and reciprocal metrics
   against gemmi and ASE on the catalogue and 10⁴ proptest cells
