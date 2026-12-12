@@ -89,3 +89,26 @@ unwrap_used = "warn"
 expect_used = "warn"
 panic = "warn"
 indexing_slicing = "warn"
+# Leaking memory is safe but it is never an acceptable implementation strategy
+# here. The source-level guard also rejects the explicit leak APIs.
+mem_forget = "deny"
+
+# Keep build artifacts small: no incremental state and no debug information in
+# development, test and benchmark profiles. Release builds are already free of
+# debug info; disabling incremental there is explicit. The resource guard also
+# exports CARGO_INCREMENTAL=0 for nested tools and for the fuzz workspace.
+[profile.dev]
+debug = false
+incremental = false
+
+[profile.test]
+debug = false
+incremental = false
+
+[profile.bench]
+debug = false
+incremental = false
+
+[profile.release]
+debug = false
+incremental = false

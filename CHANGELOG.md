@@ -9,6 +9,15 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Resource guard and build hygiene (Task 24.0.11): every local build, test,
+  bench and run goes through `scripts/resource-guard.sh`, which enforces an
+  8 GiB cgroup memory ceiling with zero swap, leaves all CPUs available and
+  verifies the limits before exec. The dev, test and bench profiles drop debug
+  information and incremental state, the guard disables incremental
+  compilation and `scripts/check-safety.sh` rejects `unsafe` outside the pyo3
+  allow and explicit leak APIs. The Cargo runner re-enters the guard for
+  prebuilt test and run binaries. Disk bandwidth is not throttled; the
+  100 MB/s write cap was dropped on 2026-12-12.
 - Phase 24 validation harness (Tasks 24.0.1-24.0.7): the pinned reference
   environment and `check-env.sh`, the JSON Schema and provenance loader with
   input SHA-256 verification, testkit comparators for periodic structures,
@@ -34,6 +43,13 @@ essential release, then `0.x.y`).
   edge and shell-volume conventions now match `get_rdf` at 1e-9, self-image
   pairs count once, and fingerprints use volume per atom so all 66 cell
   variants reach 0.999 similarity while polymorphs stay separated.
+- Deformation, rattle, interpolation and edit-command validation (Task
+  24.4.6): the analytic deformation gradient and volume/density targets are
+  exact to 1e-12, the rattle amplitude is the RMS displacement and its radial
+  distribution is checked against the half-normal CDF over 10,648 atoms,
+  interpolation matches pymatgen on a triclinic cell, and the scripted
+  move/set-element lists undo and redo exactly. The run uses the resource
+  guard described under Task 24.0.11.
 - Bond-valence sums on all 35 catalogue materials and site-resolved
   oxidation states on the 24 materials pymatgen can assign (Task 24.4.3),
   including the Fe3O4 eight Fe2+/sixteen Fe3+ split and the 8/3 average.

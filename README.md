@@ -80,10 +80,15 @@ npm install xtalforge-wasm@1.14.2
 ## Working on the project
 
 ```bash
-scripts/check-rules.sh                 # 500-line limit and warning-suppression checks
-cargo clippy --workspace --all-targets -- -D warnings
-cd docs && npm install && npm run docs:dev
+scripts/resource-guard.sh -- scripts/check-rules.sh   # 500-line, safety and suppression checks
+scripts/resource-guard.sh -- cargo clippy --workspace --all-targets -- -D warnings
+scripts/resource-guard.sh -- bash -c 'cd docs && npm install && npm run docs:dev'
 ```
+
+Every local build, test, benchmark and run goes through
+`scripts/resource-guard.sh` (8 GiB RAM, no swap, all CPUs, no incremental
+compilation); see [`docs/guide/resource-guard.md`](docs/guide/resource-guard.md)
+for the prerequisites and troubleshooting.
 
 See [`docs/guide/validation-campaign.md`](docs/guide/validation-campaign.md) for
 the 2026-11-17 full validation, and
