@@ -44,8 +44,17 @@ def test_molecule_and_sketch() -> None:
     assert xtalforge.sketch_roundtrip("c1ccccc1")
     names = xtalforge.fragment_names()
     assert "Water" in names
+    library = xtalforge.fragment_library()
+    assert len(library) == 49
+    assert any(
+        entry["name"] == "Phenyl" and entry["smiles"] == "[*:1]c1ccccc1"
+        for entry in library
+    )
     fragment = xtalforge.fragment_structure("Water")
     assert fragment["formula"] == "O"
+    phenyl = xtalforge.fragment_structure("Phenyl")
+    assert phenyl["n_sites"] == 7
+    assert sum(site["element"] == "X" for site in phenyl["sites"]) == 1
 
 
 def test_substitute_and_guest() -> None:
