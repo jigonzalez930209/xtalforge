@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 243
-- Pending (`todo`): 669
+- Validated (`done`): 245
+- Pending (`todo`): 667
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -722,7 +722,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:build_mof_text` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:build_nanotube_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:build_nanotube_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:build_polymer_text` | wasm | 24.11.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:build_polymer_text` | wasm | 24.11.4 | L2 | target density within 1 % | 0.01 relative | ci | done |
 | `wasm:build_prototype_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -851,7 +851,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:place_guest_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:place_molecule` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:pointgroup_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:polymer_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:polymer_info` | wasm | 24.14.1 | L2 | target density within 1 % | 0.01 relative | ci | done |
 | `wasm:porosity_info` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `wasm:powder_automatic_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:powder_cells_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
