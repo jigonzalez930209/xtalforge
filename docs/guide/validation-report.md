@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 198
+- Matrix rows marked done: 200
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -96,9 +96,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 0 | - | 1e-05 relative | - | not measured |
 | `cli:ff prepare` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff raman` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff thermo` | cli | 24.7.5 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 0 | - | 1e-05 relative | - | not measured |
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `cli:ff vibrations` | cli | 24.7.5 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0 | - | 0.1 cm^-1 | - | not measured |
 | `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
