@@ -34,6 +34,12 @@ essential release, then `0.x.y`).
   the harmonic and ideal-gas thermochemistry match ASE at 1e-6 relative
   (1e-5 for the entropy, limited by the CODATA 2018 Boltzmann constant).
   The phonopy force-constant and dispersion checks are tracked as 24.7.12.
+- Molecular dynamics validation (Task 24.7.6): the periodic LJ argon NVE
+  trajectory matches ASE 3.29.0 at 4.3e-11 Angstrom over 50 steps, the 10 ps
+  energy drift is 4.7e-5 eV, the Langevin and Nose-Hoover kinetic mean and
+  variance stay within 1.3 standard errors of the canonical values, and the
+  NPT mean pressure tracks 0, 0.5 and 1 GPa within 0.04 GPa. The RDF,
+  diffusion and Johnson EOS comparison are tracked as Task 24.7.14.
 - Phonopy dispersion and thermal properties (Task 24.7.12): an fcc LJ argon
   crystal matches phonopy 4.14.0 at 2.6e-3 cm^-1 along Gamma, an interior
   point, L and X, the Gamma acoustic modes stay below 1e-3 cm^-1, the
@@ -266,6 +272,13 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- Langevin centre-of-mass heating (Task 24.7.6): the thermostat noise also
+  acted on the centre-of-mass mode while the temperature used the 3N-3
+  internal degrees of freedom; the momentum is now projected out each step.
+- Periodic-cell pressure (Task 24.7.6): the NPT pressure estimator used the
+  atomic virial of wrapped positions, which is origin dependent; it now uses
+  the calculator stress when available, and the NPT mean pressure tracks the
+  barostat target.
 - Ideal-gas enthalpy and Gibbs energy (Task 24.7.5): the translational
   contribution added a second `k_B T` term to `thermal_h` and `gibbs`; it now
   reuses the one already present in `thermochemistry`, matching ASE.
