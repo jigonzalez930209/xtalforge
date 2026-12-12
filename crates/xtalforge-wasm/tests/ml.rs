@@ -11,8 +11,8 @@
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    crystal_graph_info, ml_parquet_read_info, ml_parquet_write_info, onnx_energy_info,
-    onnx_predict_info, soap_descriptor_info,
+    crystal_graph_info, ml_import_info, ml_parquet_read_info, ml_parquet_write_info, ml_split_info,
+    onnx_energy_info, onnx_predict_info, soap_descriptor_info,
 };
 
 const MODEL: &[u8] = include_bytes!("../../xtalforge-ml/data/onnx_linear.onnx");
@@ -56,4 +56,25 @@ fn onnx_exports_run() {
     let poscar = "C2\n1.0\n20 0 0\n0 20 0\n0 0 20\nC\n2\nDirect\n0 0 0\n0.1 0 0\n";
     let energy = onnx_energy_info(poscar, MODEL, 6, 0.001).expect("energy");
     assert!((energy - 0.2).abs() < 1e-5);
+}
+
+#[wasm_bindgen_test]
+fn ml_import_and_split_exports() {
+    let extxyz = "2\nLattice=\"5.43 0 0 0 5.43 0 0 0 5.43\" Properties=species:S:1:pos:R:3 pbc=\"T T T\"\nSi 0 0 0\nSi 1.35 1.35 1.35\n";
+    let imported = ml_import_info(extxyz, "extxyz", "si").expect("import");
+    assert_eq!(property(&imported, "n_records").as_f64(), Some(1.0));
+    let dataset = property(&imported, "dataset").as_string().expect("dataset");
+    let split = ml_split_info(&dataset, "cluster", 0.5, 0.25, 0.25, 7.0).expect("split");
+    let labels = property(&split, "labels");
+    assert_eq!(js_sys::Array::from(&labels).length(), 1);
+    let groups = property(&split, "groups");
+    assert_eq!(js_sys::Array::from(&groups).length(), 1);
+
+    let optimade = r#"{"data":[{"id":"disordered","attributes":{"lattice_vectors":[[5,0,0],[0,5,0],[0,0,5]],"cartesian_site_positions":[[0,0,0],[2.5,2.5,2.5]],"species":[{"name":"FeMn","chemical_symbols":["Fe","Mn"],"concentration":[0.5,0.5]},{"name":"O","chemical_symbols":["O"],"concentration":[1.0]}],"species_at_sites":["FeMn","O"]}}]}"#;
+    let imported = ml_import_info(optimade, "optimade", "disordered").expect("optimade");
+    assert_eq!(property(&imported, "n_records").as_f64(), Some(1.0));
+    let dataset = property(&imported, "dataset").as_string().expect("dataset");
+    assert!(dataset.contains("\"element\":\"Fe\""));
+    assert!(dataset.contains("\"element\":\"Mn\""));
+    assert!(dataset.contains("\"occupancy\":0.5"));
 }
