@@ -45,6 +45,11 @@ essential release, then `0.x.y`).
 - Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
   offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
   The non-cubic boundary-image reconciliation stays in Task 24.13.7.
+- Polymers (Task 24.11.4): polyethylene and polyacetylene reach the target
+  density with a 3.5e-10 relative error; CCO records its 0.982 g/cm3
+  widening. Composition is exact, no pair is closer than 1.34 Angstrom and
+  RDKit sanitizes the extracted chains, including polyacetylene's alternating
+  double bonds. The Rust, CLI and Python surfaces are covered.
 - ZTC and schwarzite distributions (Task 24.11.3): the gyroid and Schwarz P
   carbon networks match the recorded RDF and coordination goldens in the
   Rust, CLI and Python surfaces. The Crystal-Builder reference distributions
