@@ -1,0 +1,1182 @@
+{
+  "generator": "scripts/reference/materials/smiles_rdkit.py",
+  "tool_versions": {
+    "rdkit": "2026.9.3"
+  },
+  "command": "python scripts/reference/materials/smiles_rdkit.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "atoms_exact": 0.0,
+    "bonds_exact": 0.0
+  },
+  "cases": [
+    {
+      "smiles": "C",
+      "canonical": "C",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": []
+    },
+    {
+      "smiles": "CC",
+      "canonical": "CC",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "CCO",
+      "canonical": "CCO",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "C=C",
+      "canonical": "C=C",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 2.0
+        }
+      ]
+    },
+    {
+      "smiles": "C#C",
+      "canonical": "C#C",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 3.0
+        }
+      ]
+    },
+    {
+      "smiles": "C1CCCCC1",
+      "canonical": "C1CCCCC1",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.0
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "c1ccccc1",
+      "canonical": "c1ccccc1",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.5
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "order": 1.5
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.5
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.5
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.5
+        }
+      ]
+    },
+    {
+      "smiles": "c1ccncc1",
+      "canonical": "c1ccncc1",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "N",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.5
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "order": 1.5
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.5
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.5
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.5
+        }
+      ]
+    },
+    {
+      "smiles": "c1ccc2ccccc2c1",
+      "canonical": "c1ccc2ccccc2c1",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.5
+        },
+        {
+          "a": 9,
+          "b": 0,
+          "order": 1.5
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.5
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.5
+        },
+        {
+          "a": 8,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.5
+        },
+        {
+          "a": 5,
+          "b": 6,
+          "order": 1.5
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "order": 1.5
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "order": 1.5
+        },
+        {
+          "a": 8,
+          "b": 9,
+          "order": 1.5
+        }
+      ]
+    },
+    {
+      "smiles": "CC(=O)[O-]",
+      "canonical": "CC(=O)[O-]",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": -1,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 2.0
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "C[N+](C)(C)C",
+      "canonical": "C[N+](C)(C)C",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "N",
+          "charge": 1,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 4,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "[NH4+]",
+      "canonical": "[NH4+]",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "N",
+          "charge": 1,
+          "aromatic": false
+        }
+      ],
+      "bonds": []
+    },
+    {
+      "smiles": "O=C(O)c1ccccc1",
+      "canonical": "O=C(O)c1ccccc1",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 2.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "order": 1.0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.5
+        },
+        {
+          "a": 8,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.5
+        },
+        {
+          "a": 5,
+          "b": 6,
+          "order": 1.5
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "order": 1.5
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "order": 1.5
+        }
+      ]
+    },
+    {
+      "smiles": "ClCCl",
+      "canonical": "ClCCl",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "Cl",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "Cl",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "BrCBr",
+      "canonical": "BrCBr",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "Br",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "Br",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "IC",
+      "canonical": "CI",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "I",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "N#N",
+      "canonical": "N#N",
+      "roundtrip": true,
+      "atoms": [
+        {
+          "element": "N",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "N",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 3.0
+        }
+      ]
+    },
+    {
+      "smiles": "CC(C)C",
+      "canonical": "CC(C)C",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "CCOC(=O)C",
+      "canonical": "CCOC(C)=O",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 2.0
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "c1ccc(cc1)C(=O)O",
+      "canonical": "O=C(O)c1ccccc1",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.5
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "order": 1.5
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.5
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.5
+        },
+        {
+          "a": 3,
+          "b": 6,
+          "order": 1.0
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.5
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "order": 2.0
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "order": 1.0
+        }
+      ]
+    },
+    {
+      "smiles": "O=C([O-])c1ccccc1",
+      "canonical": "O=C([O-])c1ccccc1",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "O",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "O",
+          "charge": -1,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": true
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 2.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "order": 1.0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.5
+        },
+        {
+          "a": 8,
+          "b": 3,
+          "order": 1.5
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.5
+        },
+        {
+          "a": 5,
+          "b": 6,
+          "order": 1.5
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "order": 1.5
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "order": 1.5
+        }
+      ]
+    },
+    {
+      "smiles": "C1CC2CCC1CC2",
+      "canonical": "C1CC2CCC1CC2",
+      "roundtrip": false,
+      "atoms": [
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        },
+        {
+          "element": "C",
+          "charge": 0,
+          "aromatic": false
+        }
+      ],
+      "bonds": [
+        {
+          "a": 0,
+          "b": 1,
+          "order": 1.0
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "order": 1.0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "order": 1.0
+        },
+        {
+          "a": 7,
+          "b": 2,
+          "order": 1.0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "order": 1.0
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "order": 1.0
+        },
+        {
+          "a": 5,
+          "b": 6,
+          "order": 1.0
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "order": 1.0
+        }
+      ]
+    }
+  ]
+}
