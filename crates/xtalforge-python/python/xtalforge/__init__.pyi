@@ -387,6 +387,11 @@ def ff_ir(
     fwhm: float = 10.0,
     format_hint: str | None = None,
 ) -> dict[str, object]: ...
+def ff_selection_rules(
+    text: str,
+    tolerance: float = 0.1,
+    format_hint: str | None = None,
+) -> dict[str, object]: ...
 def ff_thermo(
     text: str,
     temperature: float = 298.15,
