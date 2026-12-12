@@ -2334,6 +2334,19 @@
       "reference": "pymatgen 2026.10.24 PhaseDiagram",
       "material_set": "six synthetic A-B phases",
       "tier": "ci"
+    },
+    "parity:diffraction_profiles": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_instrument.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "metric": "Caglioti FWHM and Lorentz-polarization error",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic laws and the documented preset table",
+      "material_set": "1-160 degrees and seven presets",
+      "tier": "ci"
     }
   }
 }

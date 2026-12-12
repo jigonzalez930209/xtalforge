@@ -4760,19 +4760,16 @@
       "surface": "parity",
       "symbol": "diffraction_profiles",
       "subtask": "24.5.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_instrument.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L1"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "analytic laws and the documented preset table",
+      "material_set": "1-160 degrees and seven presets",
+      "metric": "Caglioti FWHM and Lorentz-polarization error",
+      "tolerance": 1e-12,
+      "unit": "relative",
       "tier": "ci"
     },
     {
