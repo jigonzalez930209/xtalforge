@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Multi-radiation PXRD validation (Task 24.5.1): Si, NaCl and CaF2 match
+  pymatgen at Cu Kα, Cu Kα1, Mo Kα, Co Kα, Cr Kα and a 0.5 Å synchrotron
+  wavelength at 1e-4° with exact multiplicities; the rhombohedral/trigonal
+  multiplicity discrepancy is recorded under Task 24.5.10.
 - EOS and convex-hull validation (Task 24.6.7): the Birch-Murnaghan,
   Vinet and Murnaghan fits match pymatgen and ASE to 1e-5 relative, and the
   pymatgen `PhaseDiagram` hull distances and decompositions match to
