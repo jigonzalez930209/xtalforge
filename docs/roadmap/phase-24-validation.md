@@ -1407,6 +1407,13 @@ Rules:
   width), `build_ztc`, `build_schwarzite`, `build_carbon` (RDF and
   coordination statistics against the Crystal-Builder golden distributions
   and, as L3, published amorphous-carbon RDFs).
+  Result: all 230 `(n,m)` pairs up to `(20,20)` match ASE 3.29.0 at
+  4.7e-11 Å maximum position error after the documented rigid alignment, with
+  exact atom counts, diameters and chiral angles; four graphene supercells
+  match the ASE lattice and bond length at 6.7e-16 Å. Covered by
+  `validation_carbon_ase.rs` in `xtalforge-build` and `xtalforge-cli`.
+  The C60/C20, twist, ribbon, ZTC, schwarzite and disordered-carbon builders
+  remain open.
 - [ ] 24.11.4 Polymers
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
