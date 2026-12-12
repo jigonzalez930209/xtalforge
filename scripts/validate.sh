@@ -13,4 +13,9 @@ elif command -v python3 >/dev/null 2>&1; then
 else
   python_command=python
 fi
-exec "$python_command" scripts/reference/validate.py "$@"
+"$python_command" scripts/reference/validate.py "$@"
+status=$?
+if [ "$status" -eq 0 ]; then
+  "$python_command" scripts/reference/report.py
+fi
+exit "$status"
