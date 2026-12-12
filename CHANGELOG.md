@@ -63,6 +63,10 @@ essential release, then `0.x.y`).
   double bonds. The Rust, CLI, Python and WASM surfaces are covered; CCO at
   1.000 g/cm3 is documented as geometrically infeasible and widens to
   0.982 g/cm3.
+- IR, Born-charge IR and Raman spectra (Task 24.10.5): the Rust and CLI
+  surfaces produce the expected water modes with positive intensities and
+  activities; the Raman powder average matches the closed form. The
+  selection-rule engine remains open in Task 24.10.9.
 - ZTC and schwarzite distributions (Task 24.11.3): the gyroid and Schwarz P
   carbon networks match the recorded RDF and coordination goldens in the
   Rust, CLI and Python surfaces. The Crystal-Builder reference distributions
