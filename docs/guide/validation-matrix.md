@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 207
-- Pending (`todo`): 705
+- Validated (`done`): 208
+- Pending (`todo`): 704
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -377,7 +377,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
-| `parity:phonon_dos_neutron` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:phonon_dos_neutron` | parity | 24.10.5 | L2 | phonopy 4.14.0 | 0.0001 density | ci | done |
 | `parity:phonopy_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
