@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 191
-- Pending (`todo`): 721
+- Validated (`done`): 192
+- Pending (`todo`): 720
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -418,7 +418,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:set_threads` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:sketch_roundtrip` | parity | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 1e-06 angstrom | ci | done |
-| `parity:slab_terminations` | parity | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 1e-12 mismatches | ci | done |
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:spacegroup` | parity | 24.3.8 | L2 | cctbx 2025.11, spglib 2.8.0 | 0.5 difference | ci | done |
 | `parity:special_quasirandom` | parity | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
