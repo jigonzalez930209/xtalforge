@@ -22,6 +22,10 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Wulff shape validation (Task 24.6.2): the construction now places faces
+  at the unit normal, matching pymatgen volume, area, shape factor,
+  anisotropy and energy-resolved fractions on cube and tetragonal sets.
+  Adsorption sites are tracked as Task 24.6.10.
 - Slab terminations against pymatgen (Task 24.6.8): 11 surfaces across
   cubic, tetragonal, hexagonal and trigonal cells match the termination count
   and top-layer elements. ZnO (110) and quartz (100) are tracked as 24.6.9.
@@ -68,6 +72,10 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
+- Wulff shape validation (Task 24.6.2): the construction now places faces
+  at the unit normal, matching pymatgen volume, area, shape factor,
+  anisotropy and energy-resolved fractions on cube and tetragonal sets.
+  Adsorption sites are tracked as Task 24.6.10.
 - Slab terminations against pymatgen (Task 24.6.8): 11 surfaces across
   cubic, tetragonal, hexagonal and trigonal cells match the termination count
   and top-layer elements. ZnO (110) and quartz (100) are tracked as 24.6.9.
