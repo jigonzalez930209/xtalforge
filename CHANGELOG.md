@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Rietveld synthetic-truth validation (Task 24.5.7): a 1 % wrong cell and
+  ADP are refined to within 3 esd, scale and background to 1e-6, and a
+  displaced coordinate to within 3 esd at Rwp below 0.05. GSAS-II and the
+  measured CPD/NIST benchmarks are tracked as Task 24.5.15.
 - Le Bail and Pawley validation (Task 24.5.6): a noisy CsCl pattern with
   a zero shift recovers the cell and zero within 3 esd, and every extracted
   intensity within 3 combined esd at Rwp below 0.05. GSAS-II cross-checks are
@@ -42,6 +46,10 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Rietveld synthetic-truth validation (Task 24.5.7): a 1 % wrong cell and
+  ADP are refined to within 3 esd, scale and background to 1e-6, and a
+  displaced coordinate to within 3 esd at Rwp below 0.05. GSAS-II and the
+  measured CPD/NIST benchmarks are tracked as Task 24.5.15.
 - Le Bail and Pawley validation (Task 24.5.6): a noisy CsCl pattern with
   a zero shift recovers the cell and zero within 3 esd, and every extracted
   intensity within 3 combined esd at Rwp below 0.05. GSAS-II cross-checks are
