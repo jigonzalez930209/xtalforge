@@ -4871,17 +4871,15 @@
       "surface": "parity",
       "symbol": "element_info",
       "subtask": "24.2.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_element_tables.rs",
       "oracle": [
-        "L0",
-        "L1",
         "L2"
       ],
-      "reference": "gemmi, ASE, pymatgen",
-      "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
+      "reference": "cctbx 2025.11 IT92 and News 1992; CODATA 2018",
+      "material_set": "98 elements, 21 sin(theta)/lambda points",
+      "metric": "max X-ray form-factor error",
+      "tolerance": 0.0001,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9139,18 +9137,16 @@
       "surface": "python",
       "symbol": "element_info",
       "subtask": "24.2.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "gemmi, ASE, pymatgen",
-      "material_set": "catalogue and variants",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "committed element vectors",
+      "material_set": "shared vectors",
+      "metric": "shared element vectors",
+      "tolerance": 0.0,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {

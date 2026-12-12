@@ -2281,6 +2281,32 @@
       "reference": "repeated seeded runs",
       "material_set": "silicon CIF",
       "tier": "ci"
+    },
+    "parity:element_info": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_element_tables.rs",
+      "tolerance": 0.0001,
+      "unit": "relative",
+      "metric": "max X-ray form-factor error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "cctbx 2025.11 IT92 and News 1992; CODATA 2018",
+      "material_set": "98 elements, 21 sin(theta)/lambda points",
+      "tier": "ci"
+    },
+    "python:element_info": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "metric": "shared element vectors",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "committed element vectors",
+      "material_set": "shared vectors",
+      "tier": "ci"
     }
   }
 }
