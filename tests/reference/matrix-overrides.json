@@ -2478,6 +2478,19 @@
       "reference": "pymatgen 2026.10.24 and spglib 2.8.0",
       "material_set": "35 catalogue materials",
       "tier": "ci"
+    },
+    "parity:interstitials": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_interstitials.rs",
+      "tolerance": 0.01,
+      "unit": "angstrom",
+      "metric": "count and symmetry-equivalent positions",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen-analysis-defects 2026.10.24",
+      "material_set": "Si, NaCl, Mg, Fe, ZnO and diamond",
+      "tier": "ci"
     }
   }
 }

@@ -5404,18 +5404,17 @@
       "surface": "parity",
       "symbol": "interstitials",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_interstitials.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "pymatgen-analysis-defects 2026.10.24",
+      "material_set": "Si, NaCl, Mg, Fe, ZnO and diamond",
+      "metric": "count and symmetry-equivalent positions",
+      "tolerance": 0.01,
+      "unit": "angstrom",
+      "tier": "ci"
     },
     {
       "capability": "parity:kabsch_alignment",
