@@ -25,6 +25,8 @@ Start here:
 - [Validation campaign](./validation-campaign): the 2026-11-17 full external
   validation, dataset results and known gaps
 - [Contributing](./contributing) and the local check list
+- [Resource guard](./resource-guard): the mandatory 8 GiB local build guard,
+  its prerequisites and troubleshooting
 - [Release and deployment](./release): tokens, tag flow, CLI packages and
   caches
 
