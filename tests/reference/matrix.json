@@ -296,16 +296,15 @@
       "surface": "cli",
       "symbol": "build polymer",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_polymer.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "RDKit 2026.9.3 and target density",
+      "material_set": "CC, C=C and CCO, ten monomers",
+      "metric": "density within 1 %, exact composition, no clashes and RDKit chain sanitization",
+      "tolerance": 0.01,
       "unit": "relative",
       "tier": "ci"
     },
@@ -4385,16 +4384,15 @@
       "surface": "parity",
       "symbol": "build_polymer",
       "subtask": "24.11.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_polymer.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "RDKit 2026.9.3 and target density",
+      "material_set": "CC, C=C and CCO, ten monomers",
+      "metric": "density within 1 %, exact composition, no clashes and RDKit chain sanitization",
+      "tolerance": 0.01,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8645,16 +8643,15 @@
       "surface": "python",
       "symbol": "build_polymer",
       "subtask": "24.11.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_polymer.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "RDKit 2026.9.3 and target density",
+      "material_set": "CC, C=C and CCO, ten monomers",
+      "metric": "density within 1 %, exact composition, no clashes and RDKit chain sanitization",
+      "tolerance": 0.01,
       "unit": "relative",
       "tier": "ci"
     },

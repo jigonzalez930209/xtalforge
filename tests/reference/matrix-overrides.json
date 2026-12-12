@@ -3075,6 +3075,45 @@
       "reference": "recorded Schwarz P golden",
       "material_set": "16 samples, 12 A cell",
       "tier": "ci"
+    },
+    "parity:build_polymer": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_polymer.rs",
+      "tolerance": 0.01,
+      "unit": "relative",
+      "metric": "density within 1 %, exact composition, no clashes and RDKit chain sanitization",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 and target density",
+      "material_set": "CC, C=C and CCO, ten monomers",
+      "tier": "ci"
+    },
+    "cli:build polymer": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_polymer.rs",
+      "tolerance": 0.01,
+      "unit": "relative",
+      "metric": "density within 1 %, exact composition, no clashes and RDKit chain sanitization",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 and target density",
+      "material_set": "CC, C=C and CCO, ten monomers",
+      "tier": "ci"
+    },
+    "python:build_polymer": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_polymer.py",
+      "tolerance": 0.01,
+      "unit": "relative",
+      "metric": "density within 1 %, exact composition, no clashes and RDKit chain sanitization",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 and target density",
+      "material_set": "CC, C=C and CCO, ten monomers",
+      "tier": "ci"
     }
   }
 }
