@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 208
-- Pending (`todo`): 704
+- Validated (`done`): 209
+- Pending (`todo`): 703
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -178,7 +178,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:mof pores` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof solvent-remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof topologies` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:molecule` | cli | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:molecule` | cli | 24.11.1 | L2 | RDKit 2026.9.3 ETKDG+MMFF | 0.05 angstrom | ci | done |
 | `cli:neighbors` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:params` | cli | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `cli:powder` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |

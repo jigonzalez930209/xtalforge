@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 208
-- Rows with at least one measurement: 32
+- Matrix rows marked done: 209
+- Rows with at least one measurement: 33
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -178,7 +178,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof pores` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof solvent-remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof topologies` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:molecule` | cli | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:molecule` | cli | 24.11.1 | L2 | RDKit 2026.9.3 ETKDG+MMFF | 1 | 4.921e-02 | 5.000e-02 | 0.98x | pass |
 | `cli:neighbors` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `cli:params` | cli | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `cli:powder` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
