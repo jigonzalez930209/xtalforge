@@ -48,8 +48,8 @@ essential release, then `0.x.y`).
 - C20 and C60 fullerenes (Task 24.11.3): both are generated from their
   icosahedral constructions with exact Ih symmetry. C20 has 30 bonds at
   1.450 Angstrom and 12 pentagons; C60 has 30 6:6 bonds at 1.401 Angstrom,
-  60 5:6 bonds at 1.458 Angstrom, 12 pentagons and 20 hexagons. The Rust and
-  CLI surfaces are covered.
+  60 5:6 bonds at 1.458 Angstrom, 12 pentagons and 20 hexagons. The Rust,
+  CLI and Python surfaces are covered.
 - Carbon builders (Task 24.11.3): all 230 `(n,m)` nanotubes up to `(20,20)`
   match ASE 3.29.0 at 4.7e-11 Angstrom maximum position error, with exact
   atom counts, diameters and chiral angles; four graphene supercells match
