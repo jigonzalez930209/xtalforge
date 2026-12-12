@@ -11,8 +11,8 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_thermo_info, ff_types_info,
-    ff_vibrations_info,
+    ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_selection_rules_info,
+    ff_thermo_info, ff_types_info, ff_vibrations_info,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -52,4 +52,20 @@ fn force_field_exports() {
     assert!(property(&charges, "total").as_f64().unwrap_or(1.0).abs() < 1e-6);
     assert!(ff_charges_info(NACL_CIF, "bad", 0.0).is_err());
     assert!(ff_energy("not a structure").is_err());
+}
+
+#[wasm_bindgen_test]
+fn selection_rules_export() {
+    let water = "3\nwater\nO 0 0 0\nH 0.96 0 0\nH -0.24 0.93 0\n";
+    let rules = ff_selection_rules_info(water, 0.1).expect("selection rules");
+    assert_eq!(
+        property(&rules, "point_group").as_string(),
+        Some("C2v".to_owned())
+    );
+    assert_eq!(property(&rules, "ir_active").as_f64(), Some(3.0));
+    assert_eq!(property(&rules, "raman_active").as_f64(), Some(3.0));
+    assert_eq!(property(&rules, "mutual_exclusion").as_bool(), Some(false));
+    let activities = property(&rules, "activities");
+    let activities: js_sys::Array = activities.unchecked_into();
+    assert_eq!(activities.length(), 3);
 }
