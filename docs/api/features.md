@@ -114,8 +114,10 @@ site-weighted average state per element, the total charge and the score.
 ### `radial_distribution` and `structure_fingerprint`
 
 Total and partial RDF/PDF with optional smoothing, running coordination
-numbers, bond-angle distributions and a composition + cell + RDF fingerprint
-with a cosine similarity.
+numbers, bond-angle distributions and a composition + volume per atom + RDF
+fingerprint with a cosine similarity. The fingerprint is invariant under
+primitive/conventional, supercell, origin, rotation and axis-permutation
+variants.
 
 ## Surfaces
 
