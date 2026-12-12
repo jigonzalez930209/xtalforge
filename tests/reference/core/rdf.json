@@ -35,7 +35,7 @@
   "created": "2026-12-10",
   "machine": "reference-container",
   "tolerances": {
-    "rdf_absolute": 0.005
+    "rdf_absolute": 1e-09
   },
   "cases": [
     {
