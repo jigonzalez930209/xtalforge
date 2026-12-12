@@ -156,6 +156,7 @@ pub use lebail::{
 };
 pub use magnetic_diffraction::{
     MagneticOptions, MagneticPattern, MagneticReflection, MagneticSite, magnetic_form_factor,
+    magnetic_form_factor_coefficients, magnetic_form_factor_ion, magnetic_form_factor_j2,
     magnetic_moment_cartesian, magnetic_powder, site_moment,
 };
 pub use merge::merge_nets;
