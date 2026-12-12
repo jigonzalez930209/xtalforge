@@ -11,8 +11,8 @@ use std::path::{Path, PathBuf};
 
 use xtalforge_core::{Error as CoreError, Lattice, Site, Structure, StructureBuilder};
 use xtalforge_ff::{
-    CM_PER_SQRT_EV_PER_A2_AMU, Calculator, Error as FfError, PhononOptions, ThermoOptions, phonons,
-    thermochemistry,
+    CM_PER_SQRT_EV_PER_A2_AMU, Calculator, DosOptions, Error as FfError, NeutronWeights,
+    PhononOptions, ThermoOptions, inelastic_neutron_dos, phonons, thermochemistry,
 };
 use xtalforge_testkit::{Measurement, ReferenceFile, record};
 
@@ -318,5 +318,61 @@ fn analytic_chain_dispersion_matches_the_sine_law() {
         "max_frequency_error_cm",
         worst,
         1e-8,
+    ));
+}
+
+#[test]
+fn lj_argon_neutron_dos_matches_phonopy() {
+    let reference = fixture();
+    let (case, calculator, structure) = argon(&reference);
+    let result = phonons(
+        &calculator,
+        &structure,
+        &PhononOptions {
+            supercell: [3, 3, 3],
+            q_grid: [4, 4, 4],
+            ..PhononOptions::default()
+        },
+    )
+    .unwrap();
+    let dos = &case["dos"];
+    let options = DosOptions {
+        bins: dos["bins"].as_u64().unwrap() as usize,
+        sigma: dos["sigma"].as_f64().unwrap(),
+        min: Some(dos["min"].as_f64().unwrap()),
+        max: Some(dos["max"].as_f64().unwrap()),
+    };
+    let lengths = vec![1.909e-5; structure.sites().len()];
+    let weights = NeutronWeights::from_lengths(lengths).unwrap();
+    let inelastic = inelastic_neutron_dos(&structure, &result, &weights, &options).unwrap();
+    let mut worst = 0.0_f64;
+    for (actual, expected) in inelastic
+        .dos
+        .density
+        .iter()
+        .zip(dos["unweighted"].as_array().unwrap())
+    {
+        let error = (actual - expected.as_f64().unwrap()).abs();
+        worst = worst.max(error);
+        assert!(error <= 1e-4, "unweighted DOS {actual} vs {expected}");
+    }
+    for (actual, expected) in inelastic
+        .weighted
+        .density
+        .iter()
+        .zip(dos["weighted"].as_array().unwrap())
+    {
+        let error = (actual - expected.as_f64().unwrap()).abs();
+        worst = worst.max(error);
+        assert!(error <= 1e-4, "weighted DOS {actual} vs {expected}");
+    }
+    let _ = record(Measurement::new(
+        "phonon_dos_neutron",
+        "LJ argon 4x4x4",
+        "L2",
+        "phonopy 4.14.0",
+        "max_absolute_dos_error",
+        worst,
+        1e-4,
     ));
 }
