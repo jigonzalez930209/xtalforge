@@ -481,6 +481,35 @@ def test_mof_surface() -> None:
     assert isinstance(built["warnings"], list)
 
 
+def _coordination(structure: dict) -> list[int]:
+    lattice = structure["lattice"]["matrix"]
+    frac = [site["frac"] for site in structure["sites"]]
+    degree = [0] * len(frac)
+    for first in range(len(frac)):
+        for second in range(first + 1, len(frac)):
+            delta = [frac[second][axis] - frac[first][axis] for axis in range(3)]
+            delta = [value - round(value) for value in delta]
+            cart = [
+                sum(delta[k] * lattice[k][axis] for k in range(3))
+                for axis in range(3)
+            ]
+            distance = math.sqrt(sum(value * value for value in cart))
+            if distance < 1.82:
+                degree[first] += 1
+                degree[second] += 1
+    return [degree.count(value) for value in range(5)]
+
+
+def test_schwarzite_coordination() -> None:
+    for build, expected in [
+        (xtalforge.build_ztc, [0, 0, 0, 282, 6]),
+        (xtalforge.build_schwarzite, [0, 0, 0, 190, 2]),
+    ]:
+        structure = build()
+        assert structure["n_sites"] == sum(expected)
+        assert _coordination(structure) == expected
+
+
 def test_twist_and_ribbon_formulas() -> None:
     twist = xtalforge.twist(1, 1, 21.786789, 2)
     assert twist["n_sites"] == 28
