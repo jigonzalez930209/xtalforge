@@ -84,6 +84,14 @@ pub(crate) enum FfAction {
         #[arg(long, default_value_t = 10.0)]
         fwhm: f64,
     },
+    /// IR and Raman selection rules from the molecular point group.
+    Selection {
+        /// Input path, or `-` for standard input.
+        path: String,
+        /// Point-group tolerance in Angstrom.
+        #[arg(long, default_value_t = 0.1)]
+        tolerance: f64,
+    },
     /// Gamma-point IR spectrum.
     Ir {
         /// Input path, or `-` for standard input.
@@ -193,6 +201,7 @@ pub(crate) fn run(cli: &Cli, action: &FfAction) -> Result<(), CliError> {
             crate::phase19_commands::ir_born(cli, path, born, *fwhm)
         }
         FfAction::Ir { path, fwhm } => ir(cli, path, *fwhm),
+        FfAction::Selection { path, tolerance } => selection(cli, path, *tolerance),
         FfAction::Thermo {
             path,
             temperature,
@@ -369,6 +378,42 @@ fn vibrations(cli: &Cli, path: &str, step: f64) -> Result<(), CliError> {
     } else {
         for (index, frequency) in modes.frequencies.iter().enumerate() {
             println!("mode {index}: {frequency:.3} cm^-1");
+        }
+    }
+    Ok(())
+}
+
+fn selection(cli: &Cli, path: &str, tolerance: f64) -> Result<(), CliError> {
+    let (structure, modes) = modes_for(path, 0.005)?;
+    let rules =
+        xtalforge::ff::selection_rules(&structure, &modes, tolerance).map_err(CliError::ff)?;
+    if cli.json {
+        println!(
+            "{}",
+            json!({
+                "point_group": rules.point_group,
+                "order": rules.order,
+                "has_inversion": rules.has_inversion,
+                "ir_active": rules.ir_active,
+                "raman_active": rules.raman_active,
+                "mutual_exclusion": rules.mutual_exclusion,
+                "activities": rules.activities,
+            })
+        );
+    } else {
+        println!(
+            "{} (order {}): {} IR-active, {} Raman-active, mutual exclusion {}",
+            rules.point_group,
+            rules.order,
+            rules.ir_active,
+            rules.raman_active,
+            rules.mutual_exclusion
+        );
+        for activity in &rules.activities {
+            println!(
+                "mode {}: IR {}, Raman {}",
+                activity.mode, activity.ir, activity.raman
+            );
         }
     }
     Ok(())
