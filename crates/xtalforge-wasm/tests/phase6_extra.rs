@@ -14,11 +14,12 @@ use xtalforge_wasm::{
     build_c20_info, polymer_info, ribbon_info, schwarzite_info, twist_info, ztc_info,
 };
 
+fn property(value: &JsValue, name: &str) -> JsValue {
+    js_sys::Reflect::get(value, &JsValue::from_str(name)).expect(name)
+}
+
 fn sites(value: &JsValue) -> f64 {
-    js_sys::Reflect::get(value, &JsValue::from_str("n_sites"))
-        .expect("n_sites")
-        .as_f64()
-        .expect("number")
+    property(value, "n_sites").as_f64().expect("number")
 }
 
 #[wasm_bindgen_test]
@@ -28,7 +29,11 @@ fn extra_builders_export() {
     assert!(sites(&ribbon_info(2, 3, 12.0).expect("ribbon")) > 0.0);
     assert!(sites(&ztc_info(8, 12.0, 0.0).expect("ztc")) > 0.0);
     assert!(sites(&schwarzite_info(8, 12.0, 0.0).expect("schwarzite")) > 0.0);
-    let polymer = polymer_info("C=C", 3, 1.0).expect("polymer");
-    assert!(sites(&polymer) > 0.0);
+    let polymer = polymer_info("CC", 10, 1.0).expect("polymer");
+    assert_eq!(sites(&polymer), 20.0);
+    let density = property(&polymer, "density").as_f64().expect("density");
+    assert!((density - 1.0).abs() <= 0.01, "density {density}");
+    let steps = property(&polymer, "steps");
+    assert!(js_sys::Array::from(&steps).length() >= 4);
     assert!(ztc_info(1, 12.0, 0.0).is_err());
 }

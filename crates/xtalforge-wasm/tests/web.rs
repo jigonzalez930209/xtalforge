@@ -398,8 +398,12 @@ fn phase_one_exports_reject_invalid_input() {
 fn builder_text_variants_return_cif() {
     let ribbon = build_ribbon_text(4, 4, 12.0).expect("ribbon text");
     assert!(ribbon.starts_with("data_"));
-    let polymer = build_polymer_text("C=C", 3, 1.0).expect("polymer text");
+    let polymer = build_polymer_text("CC", 10, 1.0).expect("polymer text");
     assert!(polymer.starts_with("data_"));
+    let structure = xtalforge::io::read_cif(&polymer).expect("polymer cif");
+    assert_eq!(structure.sites().len(), 20);
+    let density = structure.density().expect("density");
+    assert!((density - 1.0).abs() <= 0.01, "density {density}");
     let filled = hydrogens_text(METHANOL_XYZ, 1.0).expect("hydrogens text");
     assert!(filled.starts_with("data_"));
     assert!(filled.contains("H"));
