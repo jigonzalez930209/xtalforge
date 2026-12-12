@@ -42,6 +42,12 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- LJ transport and equation of state (Task 24.7.14): a 100 ps Langevin
+  trajectory reproduces ASE's liquid-argon RDF within 0.133 and the
+  diffusion coefficient within 3.0 %. The Johnson, Zollweg and Gubbins
+  (1993) MBWR equation of state matches an independent implementation on 25
+  state points at 3.3e-11 relative and locates the critical point at
+  rho* 0.3100, T* 1.3130 and P* 0.12994.
 - Molecular dynamics validation (Task 24.7.6): the periodic LJ argon NVE
   trajectory matches ASE 3.29.0 at 4.3e-11 Angstrom over 50 steps, the 10 ps
   energy drift is 4.7e-5 eV, the Langevin and Nose-Hoover kinetic mean and
