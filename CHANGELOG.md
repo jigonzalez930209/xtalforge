@@ -22,9 +22,13 @@ essential release, then `0.x.y`).
   tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
   fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
   quartz (100) cut shifts remain open.
-- LJ cluster optimization (Task 24.7.4): an in-test Lennard-Jones
-  calculator and FIRE/L-BFGS match ASE on the LJ13 energy and sorted pair
-  distances at 1e-3. LJ38 and variable-cell checks are tracked as 24.7.11.
+- LJ cluster optimization (Task 24.7.4/24.7.11): an in-test Lennard-Jones
+  calculator and FIRE match ASE FIRE on the LJ13 and LJ38 energies and sorted
+  pair distances at 1e-5, and L-BFGS never ends above the FIRE minimum. ASE
+  BFGS finds a deeper LJ38 local minimum from the same start, a documented
+  path difference. UFF silicon relaxed at 1 GPa holds the angles and
+  `stress = -P I` to 5.3e-3 GPa; a variable cell with no free quantity is
+  rejected.
 - Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
   image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
   boundary images are tracked as Task 24.13.7.
@@ -88,75 +92,6 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
-- Physical slab layer clustering (Task 24.6.9): the default plane
-  tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
-  fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
-  quartz (100) cut shifts remain open.
-- LJ cluster optimization (Task 24.7.4): an in-test Lennard-Jones
-  calculator and FIRE/L-BFGS match ASE on the LJ13 energy and sorted pair
-  distances at 1e-3. LJ38 and variable-cell checks are tracked as 24.7.11.
-- Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
-  image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
-  boundary images are tracked as Task 24.13.7.
-- Elastic derived moduli (Task 24.7.3): `ElasticTensor::from_stiffness` and
-  the Voigt/Reuss/Hill bulk and shear moduli, Young modulus and Poisson ratio
-  match pymatgen at 1e-9 relative on cubic, hexagonal and triclinic C_ij.
-  The LJ/LAMMPS/L3 checks are tracked as Task 24.7.10.
-- Ewald against pymatgen (Task 24.7.2): NaCl, CsCl, ZnS, CaF2, ZnO and
-  MgO match `EwaldSummation` at 1e-7 relative. The QEq/EQeq/EEQ charge
-  comparison is tracked as Task 24.7.9.
-- Interstitial validation (Task 24.6.11): six materials match the
-  pymatgen-analysis-defects Voronoi sites in count and symmetry-equivalent
-  position at 1e-2 Angstrom. Rutile and quartz clustering is tracked as
-  24.6.12.
-- Point-defect orbit validation (Task 24.6.3): vacancy and substitution
-  counts match the pymatgen/spglib orbits on all 35 catalogue materials,
-  including per-element counts. Interstitials are tracked as Task 24.6.11.
-- Wulff shape validation (Task 24.6.2): the construction now places faces
-  at the unit normal, matching pymatgen volume, area, shape factor,
-  anisotropy and energy-resolved fractions on cube and tetragonal sets.
-  Adsorption sites are tracked as Task 24.6.10.
-- Slab terminations against pymatgen (Task 24.6.8): 11 surfaces across
-  cubic, tetragonal, hexagonal and trigonal cells match the termination count
-  and top-layer elements. ZnO (110) and quartz (100) are tracked as 24.6.9.
-- Miller indices on non-cubic cells (Task 24.6.1): the reciprocal family
-  now uses the transpose of the direct-space rotation, so hexagonal and
-  trigonal sets match pymatgen (29 instead of the old 57). Slab terminations
-  are tracked as Task 24.6.8.
-- Powder demo page (Task 24.5.9): `docs/demos/powder.md` walks peak
-  finding, indexing, Le Bail, Pawley and Rietveld through the WASM panel,
-  documents the five CLI commands and is covered by the Playwright battery.
-- Automatic pipeline validation (Task 24.5.8): the full peaks/index/
-  leading-cell/Le Bail/Pawley/Rietveld run recovers the tetragonal TiO2 cell.
-  Cubic/hexagonal family ranking and the 200-seed calibration are tracked as
-  Task 24.5.16.
-- Rietveld synthetic-truth validation (Task 24.5.7): a 1 % wrong cell and
-  ADP are refined to within 3 esd, scale and background to 1e-6, and a
-  displaced coordinate to within 3 esd at Rwp below 0.05. GSAS-II and the
-  measured CPD/NIST benchmarks are tracked as Task 24.5.15.
-- Le Bail and Pawley validation (Task 24.5.6): a noisy CsCl pattern with
-  a zero shift recovers the cell and zero within 3 esd, and every extracted
-  intensity within 3 combined esd at Rwp below 0.05. GSAS-II cross-checks are
-  tracked as Task 24.5.14.
-- Powder indexing validation (Task 24.5.5): exact calculated patterns for
-  Si, rutile and ZnO recover the Niggli cell, and the cubic and general
-  engines agree to 1e-3. Orthorhombic/monoclinic and perturbation robustness
-  are tracked as Task 24.5.13.
-- Extinction classes against cctbx (Task 24.5.4): the -4..4 systematic
-  absence partition matches for all 228 groups in the five metric families;
-  the two triclinic groups remain covered by the per-setting absence test.
-- Instrument L1 validation (Task 24.5.3): Caglioti FWHM and the
-  Lorentz-polarization factors match their analytic laws at 1e-12, and the
-  seven presets are checked against their documented coefficients. GSAS-II
-  point-by-point profiles are tracked as Task 24.5.12.
-- Anisotropic U convention (Task 24.5.11): the CIF tensor is applied unchanged
-  to every P1 image, matching cctbx/gemmi; a controlled two-image test freezes
-  the convention. The non-symmetry-invariant Al2O3/calcite CIF tensors remain
-  an external-data deviation.
-- Anisotropic structure-factor reference (Task 24.5.11): recorded that
-  cctbx/gemmi expanded sites repeat the unrotated `U_ij` tensor, so the
-  anisotropic oracle and the engine rotation still need a common validated
-  reference before Al2O3, quartz and calcite can join the cubic test.
 - Single-crystal structure factors (Task 24.5.2): Si, NaCl and CaF2 match
   the independent IT92 sum with cctbx form factors at 1e-6 relative
   amplitude and 1e-4 degree phase, and the HKL export is checked against the
