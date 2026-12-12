@@ -1381,6 +1381,11 @@ Rules:
   OpenSMILES cases, stereo/isotopes/large ring closures, and the
   embedded-geometry check (0.05 Å, 5°). The writer branch placement and the
   22-molecule round-trip already pass in `validation_smiles_rdkit.rs`.
+  Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
+  CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
+  Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
+  they, the 1,000-molecule set, the OpenSMILES cases and the stereo/isotope
+  coverage remain open.
 - [ ] 24.11.2 Fragments, substitution and guests
   Description: `fragment_library`, `fragment_structure`,
   `substitute_structure`, `place_guest_structure`, `guest`: composition
