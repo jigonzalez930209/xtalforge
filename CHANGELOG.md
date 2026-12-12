@@ -45,6 +45,12 @@ essential release, then `0.x.y`).
 - Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
   offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
   The non-cubic boundary-image reconciliation stays in Task 24.13.7.
+- Twists, ribbons and disordered carbon (Task 24.11.3): commensurate twists
+  match the analytic angle, atom-count and three-fold coordination formulas;
+  ribbons match the analytic cell and 2 * width * length atom count; the dia
+  disordered-carbon recipe matches the Crystal-Builder golden density, edge
+  chemistry and ring census. The Rust and CLI twist/ribbon surfaces are
+  covered.
 - C20 and C60 fullerenes (Task 24.11.3): both are generated from their
   icosahedral constructions with exact Ih symmetry. C20 has 30 bonds at
   1.450 Angstrom and 12 pentagons; C60 has 30 6:6 bonds at 1.401 Angstrom,
