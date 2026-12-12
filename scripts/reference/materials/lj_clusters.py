@@ -1,4 +1,4 @@
-"""Lennard-Jones cluster minima from ASE (Task 24.7.4)."""
+"""Lennard-Jones cluster minima from ASE (Task 24.7.4/24.7.11)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-TOLERANCES = {"energy_absolute": 1e-3, "distance_absolute": 1e-3}
+TOLERANCES = {"energy_absolute": 1e-5, "distance_absolute": 1e-5}
 
 
 def fcc_fragment(count: int, spacing: float) -> list[list[float]]:
@@ -38,24 +38,23 @@ def case_for(count: int) -> dict:
     from ase.optimize import BFGS, FIRE
 
     start = np.array(fcc_fragment(count, 1.15))
-    best_energy = None
-    best_positions = None
+    minima = {}
     for optimizer in (FIRE, BFGS):
         atoms = Atoms(f"H{count}", positions=start)
         atoms.calc = LennardJones(epsilon=1.0, sigma=1.0, rc=3.0)
-        optimizer(atoms, logfile=None).run(fmax=1e-4, steps=10000)
-        energy = float(atoms.get_potential_energy())
-        if best_energy is None or energy < best_energy:
-            best_energy = energy
-            best_positions = atoms.get_positions()
-    energy = best_energy
-    positions = best_positions
+        optimizer(atoms, logfile=None).run(fmax=1e-4, steps=20000)
+        minima[optimizer.__name__] = {
+            "energy": float(atoms.get_potential_energy()),
+            "positions": atoms.get_positions(),
+        }
+    fire = minima["FIRE"]
     return {
         "name": f"lj{count}",
         "start": start.tolist(),
-        "energy": energy,
-        "positions": positions.tolist(),
-        "pair_distances": pair_distances(positions),
+        "fire_energy": fire["energy"],
+        "bfgs_energy": minima["BFGS"]["energy"],
+        "fire_positions": fire["positions"].tolist(),
+        "fire_pair_distances": pair_distances(fire["positions"]),
     }
 
 
@@ -63,7 +62,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     common.add_check_argument(parser)
     arguments = parser.parse_args()
-    cases = [case_for(13)]
+    cases = [case_for(13), case_for(38)]
     document = common.envelope(
         generator="scripts/reference/materials/lj_clusters.py",
         command="python scripts/reference/materials/lj_clusters.py",
