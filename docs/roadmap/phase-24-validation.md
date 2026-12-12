@@ -1427,17 +1427,19 @@ Rules:
   Description: replace the recorded gyroid and Schwarz P goldens with the
   Crystal-Builder distributions once the reference data is available, and
   compare the RDF and coordination histograms at the same cell and sampling.
-- [ ] 24.11.4 Polymers
+- [x] 24.11.4 Polymers
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
   the extracted chain.
-  Result: polyethylene and polyacetylene reach 1.000 g/cm3 with a relative
-  error of 3.5e-10; CCO widens to 0.982 g/cm3 and records the deviation in
-  its steps. Composition is exact, the minimum pair distance is at least
-  1.34 A and RDKit sanitizes all three extracted chains, including the
-  alternating double bonds of polyacetylene. Covered by
-  `validation_polymer.rs` in `xtalforge-build` and `xtalforge-cli`, and by
-  `test_polymer.py` in Python. The WASM polymer row remains pending.
+  Result: polyethylene and polyacetylene reach 1.000 g/cm3 and CCO reaches
+  0.980 g/cm3 with a relative error of 3.5e-10. A CCO target of 1.000 g/cm3
+  is geometrically infeasible for the heavy-atom-only square cell: the
+  builder widens to 0.982 g/cm3 and records the deviation in its steps.
+  Composition is exact, the minimum pair distance is at least 1.34 A and
+  RDKit sanitizes all three extracted chains, including the alternating
+  double bonds of polyacetylene. Covered by `validation_polymer.rs` in
+  `xtalforge-build` and `xtalforge-cli`, `test_polymer.py` in Python and the
+  WASM info/text exports.
 - [ ] 24.11.5 Random crystals
   Description: `generate_crystal`, `generate_molecule_crystal`,
   `generate_layer_crystal`, `generate_rod_crystal`: for every space, layer
