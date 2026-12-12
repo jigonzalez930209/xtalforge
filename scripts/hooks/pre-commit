@@ -2,8 +2,9 @@
 # xtalforge-managed hook (installed by scripts/install-hooks.sh).
 #
 # Runs the repository rules, the formatting check and clippy on the crates
-# touched by the commit. CI runs the full matrix; this hook is a fast local
-# guard. Remove it or run `git commit --no-verify` to skip it.
+# touched by the commit. Clippy runs through scripts/resource-guard.sh. This
+# hook is a fast local guard; run `git commit --no-verify` only when the
+# maintainer explicitly asks for it.
 set -eu
 
 root=$(git rev-parse --show-toplevel)
@@ -40,10 +41,10 @@ root_inputs=$(printf '%s\n' "$changed" \
   || true)
 
 if [ -n "$root_inputs" ]; then
-  cargo clippy --workspace --all-targets -- -D warnings
+  scripts/resource-guard.sh -- cargo clippy --workspace --all-targets -- -D warnings
 elif [ -n "$crates" ]; then
   for crate in $crates; do
     [ -d "crates/$crate" ] || continue
-    cargo clippy -p "$crate" --all-targets -- -D warnings
+    scripts/resource-guard.sh -- cargo clippy -p "$crate" --all-targets -- -D warnings
   done
 fi
