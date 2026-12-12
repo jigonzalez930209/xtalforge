@@ -66,6 +66,12 @@ essential release, then `0.x.y`).
 - FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
   and UFF typing are now marked validated against their existing analytic
   and UFF reference tests.
+- IR/Raman selection rules (Task 24.10.9): a new `selection_rules` analysis
+  projects each real mode onto the vector and symmetric rank-2
+  representations using the point-group operations and atom permutations.
+  Water, methane and SF6 match the group-theory counts, including the
+  centrosymmetric mutual-exclusion rule. Rust, CLI, Python and WASM expose
+  the analysis; phonopy-spectroscopy intensities remain in Task 24.10.10.
 - IR, Born-charge IR and Raman spectra (Task 24.10.5): the Rust and CLI
   surfaces produce the expected water modes with positive intensities and
   activities; the Raman powder average matches the closed form. The

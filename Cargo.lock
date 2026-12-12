@@ -3076,6 +3076,7 @@ dependencies = [
  "xtalforge-build",
  "xtalforge-core",
  "xtalforge-io",
+ "xtalforge-symmetry",
  "xtalforge-testkit",
 ]
 
