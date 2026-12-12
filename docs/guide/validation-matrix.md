@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 158
-- Pending (`todo`): 754
+- Validated (`done`): 165
+- Pending (`todo`): 747
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -331,7 +331,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ml_descriptors` | parity | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `parity:ml_descriptors` | parity | 24.4.5 | L1 | self-consistency | 1e-06 absolute | ci | done |
 | `parity:ml_import` | parity | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_predict` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_select` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -393,7 +393,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0.02 relative | ci | done |
 | `parity:pymatgen_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:radial_distribution` | parity | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
 | `parity:raman` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -424,7 +424,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:special_quasirandom` | parity | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:stack_slabs` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:standardize` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 1e-06 relative | ci | done |
-| `parity:structure_fingerprint` | parity | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `parity:structure_fingerprint` | parity | 24.4.5 | L1 | self-consistency and polymorph separation | 0.001 difference | ci | done |
 | `parity:structure_from_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:structure_handle` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:structure_info` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -636,7 +636,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:provenance` | python | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:pxrd` | python | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:radial_distribution` | python | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
 | `python:raman_powder_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -664,7 +664,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:special_quasirandom` | python | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:stack_slabs` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:standardize` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
-| `python:structure_fingerprint` | python | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `python:structure_fingerprint` | python | 24.4.5 | L1 | self-consistency | 0.001 difference | ci | done |
 | `python:structure_info` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:structure_to_ase` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:structure_to_phonopy_atoms` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -869,7 +869,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:pxrd` | wasm | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `wasm:pxrd_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:pxrd_info` | wasm | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
-| `wasm:radial_distribution` | wasm | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:random_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -900,7 +900,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:stack_slabs` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:standardize_info` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:standardize_text` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
-| `wasm:structure_fingerprint` | wasm | 24.4.5 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `wasm:structure_fingerprint` | wasm | 24.4.5 | L1 | self-consistency | 0.001 difference | ci | done |
 | `wasm:structure_info` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:substitute_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
