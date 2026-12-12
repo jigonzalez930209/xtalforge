@@ -1349,7 +1349,9 @@ Rules:
   Result: the neutron-weighted DOS of LJ argon on a 4x4x4 mesh matches
   phonopy at 4.2e-6 absolute (tolerance 1e-4) in
   `validation_phonopy.rs`, and the mode weights are covered by the
-  closed-form `phonon_dos.rs` test. The IR/Raman selection rules and the
+  closed-form `phonon_dos.rs` test. The fixed-charge IR, Born-charge IR and
+  Raman powder spectra are now validated through the Rust and CLI surfaces
+  (`validation_spectra.rs`). The selection-rule engine and the
   phonopy-spectroscopy intensities remain open in Task 24.10.9.
 - [ ] 24.10.9 IR/Raman selection rules and phonopy-spectroscopy
   Description: validate the IR-active and Raman-active mode counts against
