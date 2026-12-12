@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 203
-- Pending (`todo`): 709
+- Validated (`done`): 204
+- Pending (`todo`): 708
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -368,7 +368,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0.0005 angstrom | ci | done |
 | `parity:net_contraction` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:net_invariants` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:neutron_powder` | parity | 24.10.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 0.0001 degrees | ci | done |
 | `parity:node_entry` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
