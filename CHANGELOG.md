@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Anisotropic structure-factor reference (Task 24.5.11): recorded that
+  cctbx/gemmi expanded sites repeat the unrotated `U_ij` tensor, so the
+  anisotropic oracle and the engine rotation still need a common validated
+  reference before Al2O3, quartz and calcite can join the cubic test.
 - Single-crystal structure factors (Task 24.5.2): Si, NaCl and CaF2 match
   the independent IT92 sum with cctbx form factors at 1e-6 relative
   amplitude and 1e-4 degree phase, and the HKL export is checked against the
