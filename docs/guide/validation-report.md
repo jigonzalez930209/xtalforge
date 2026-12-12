@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 265
+- Matrix rows marked done: 267
 - Rows with at least one measurement: 75
 - Failing measurements: 0
 
@@ -332,7 +332,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ml_descriptors` | parity | 24.4.5 | L1 | self-consistency | 0 | - | 1e-06 absolute | - | not measured |
-| `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 | 0 | - | 1e-09 angstrom | - | not measured |
+| `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:ml_predict` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ml_select` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ml_split` | parity | 24.13.3 | L0 | cluster split groups | 0 | - | 1e-06 relative | - | not measured |
@@ -570,7 +570,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 0 | - | 1e-06 relative | - | not measured |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 | 0 | - | 1e-09 angstrom | - | not measured |
+| `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:ml_predict` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ml_read_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -806,12 +806,12 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:mesh_obj` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:mesh_stl` | wasm | 24.2.10 | L0, L2 | xtalforge view mesh | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:ml_active_workflow_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ml_import_info` | wasm | 24.13.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ml_import_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:ml_parquet_read_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:ml_parquet_write_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:ml_predict_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:ml_select_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ml_split_info` | wasm | 24.13.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ml_split_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:mof_blocks_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:mof_charge_balance` | wasm | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_check` | wasm | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |

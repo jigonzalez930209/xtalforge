@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 265
-- Pending (`todo`): 647
+- Validated (`done`): 267
+- Pending (`todo`): 645
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -332,7 +332,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_descriptors` | parity | 24.4.5 | L1 | self-consistency | 1e-06 absolute | ci | done |
-| `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
+| `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:ml_predict` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_select` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_split` | parity | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
@@ -570,7 +570,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
+| `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `python:ml_predict` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_read_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -806,12 +806,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mesh_obj` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_stl` | wasm | 24.2.10 | L0, L2 | xtalforge view mesh | 1e-06 relative | ci | done |
 | `wasm:ml_active_workflow_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ml_import_info` | wasm | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ml_import_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 1e-09 angstrom | ci | done |
 | `wasm:ml_parquet_read_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ml_parquet_write_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ml_predict_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ml_select_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ml_split_info` | wasm | 24.13.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ml_split_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 1e-09 angstrom | ci | done |
 | `wasm:mof_blocks_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mof_charge_balance` | wasm | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_check` | wasm | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
