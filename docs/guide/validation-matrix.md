@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 197
-- Pending (`todo`): 715
+- Validated (`done`): 198
+- Pending (`todo`): 714
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff external xtb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ff ir` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ff ir-born` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff optimize` | cli | 24.7.4 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 1e-05 relative | ci | done |
 | `cli:ff prepare` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff raman` | cli | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ff thermo` | cli | 24.7.5 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
