@@ -2452,6 +2452,32 @@
       "reference": "analytic cube and pymatgen 2026.10.24 WulffShape",
       "material_set": "cube and tetragonal energy sets",
       "tier": "ci"
+    },
+    "parity:vacancies": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_defects.rs",
+      "tolerance": 1e-12,
+      "unit": "mismatches",
+      "metric": "per-element orbit counts",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and spglib 2.8.0",
+      "material_set": "35 catalogue materials",
+      "tier": "ci"
+    },
+    "parity:substitutions": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_defects.rs",
+      "tolerance": 1e-12,
+      "unit": "mismatches",
+      "metric": "per-element orbit counts",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and spglib 2.8.0",
+      "material_set": "35 catalogue materials",
+      "tier": "ci"
     }
   }
 }
