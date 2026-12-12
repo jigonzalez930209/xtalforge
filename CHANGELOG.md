@@ -42,6 +42,10 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Carbon builders (Task 24.11.3): all 230 `(n,m)` nanotubes up to `(20,20)`
+  match ASE 3.29.0 at 4.7e-11 Angstrom maximum position error, with exact
+  atom counts, diameters and chiral angles; four graphene supercells match
+  the ASE lattice and bond length. The Rust and CLI surfaces are covered.
 - Fragment library and guests (Task 24.11.2): SMILES attachment points
   `*`/`[*:n]` now parse as the dummy species `X`, so all 49 fragments embed.
   RDKit sanitizes every entry with exact atom and bond counts, substitution
