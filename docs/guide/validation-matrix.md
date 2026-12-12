@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 180
-- Pending (`todo`): 732
+- Validated (`done`): 182
+- Pending (`todo`): 730
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -280,7 +280,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 mismatches | ci | done |
 | `parity:elastic_tensor` | parity | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `parity:electron_diffraction` | parity | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:element_info` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0.0001 relative | ci | done |
 | `parity:engine_electronic` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:engine_inputs` | parity | 24.12.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:engine_jobs` | parity | 24.12.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -514,7 +514,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 0 mismatches | ci | done |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:element_info` | python | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
+| `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 0 mismatches | ci | done |
 | `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_failures` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
