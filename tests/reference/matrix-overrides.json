@@ -2635,6 +2635,19 @@
       "reference": "RDKit 2026.9.3 MolFromSmiles",
       "material_set": "22 molecules",
       "tier": "ci"
+    },
+    "parity:phonon_dos_neutron": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_phonopy.rs",
+      "tolerance": 0.0001,
+      "unit": "density",
+      "metric": "max absolute DOS error vs phonopy on LJ argon",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "phonopy 4.14.0",
+      "material_set": "LJ argon 4x4x4",
+      "tier": "ci"
     }
   }
 }

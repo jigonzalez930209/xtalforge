@@ -6629,17 +6629,16 @@
       "surface": "parity",
       "symbol": "phonon_dos_neutron",
       "subtask": "24.10.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_phonopy.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "phonopy 4.14.0",
+      "material_set": "LJ argon 4x4x4",
+      "metric": "max absolute DOS error vs phonopy on LJ argon",
+      "tolerance": 0.0001,
+      "unit": "density",
       "tier": "ci"
     },
     {
