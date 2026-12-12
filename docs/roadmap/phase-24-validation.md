@@ -853,11 +853,17 @@ Rules:
   combined esd and the published ranges. The synthetic-truth test already
   passes in `validation_rietveld.rs`.
 
-- [ ] 24.5.9 Powder demo page
+- [x] 24.5.9 Powder demo page
   Description: a VitePress demo that walks a measured pattern through peak
   finding, indexing, Le Bail and Rietveld with the JSON outputs, finishing
   the powder demo that Task 14.1.5 left open. Acceptance: the page builds and
   the commands run in the browser battery.
+  Result: `docs/demos/powder.md` embeds `PowderDemo.vue`, which loads the
+  rutile sample and the synthetic Cu Kα pattern and runs the existing powder
+  refinement panel through `xtalforge-wasm`. The page documents the five CLI
+  commands and the six stages. `npm run docs:build` succeeds, and the new
+  Playwright test `test_powder_demo_page_runs_the_pipeline` matches the
+  browser Rietveld Rwp to the Python surface.
 
 - [x] 24.5.10 Hexagonal and trigonal reflection multiplicity
   Description: fix the reciprocal-orbit transformation for the rhombohedral
