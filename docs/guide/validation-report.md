@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 216
-- Rows with at least one measurement: 44
+- Matrix rows marked done: 220
+- Rows with at least one measurement: 50
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -25,8 +25,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:build c20` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:build c60` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:build carbon` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:build graphene` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:build nanotube` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
+| `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
 | `cli:build polymer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:build ribbon` | cli | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:build schwarzite` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -251,9 +251,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:build_c20` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:build_c60` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:build_carbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:build_graphene` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:build_nanotube` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:build_nanotube` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
 | `parity:build_polymer` | parity | 24.11.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:build_schwarzite` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:build_ztc` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -487,9 +487,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:build_c60` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_carbon` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:build_graphene` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:build_graphene` | python | 24.11.3 | L0, L3 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:build_nanotube` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:build_nanotube` | python | 24.11.3 | L0, L3 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
 | `python:build_polymer` | python | 24.11.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_prototype` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_schwarzite` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |

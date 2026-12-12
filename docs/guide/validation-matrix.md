@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 216
-- Pending (`todo`): 696
+- Validated (`done`): 220
+- Pending (`todo`): 692
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -25,8 +25,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:build c20` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:build c60` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:build carbon` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:build graphene` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:build nanotube` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
+| `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `cli:build polymer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:build ribbon` | cli | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:build schwarzite` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -251,9 +251,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:build_c20` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_c60` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_carbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:build_graphene` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:build_nanotube` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:build_nanotube` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `parity:build_polymer` | parity | 24.11.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_schwarzite` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_ztc` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
