@@ -127,7 +127,8 @@ fails when an export has no row or a `done` row has no test.
 | LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
 | Vibrations | `tests/reference/materials/vibrations.json` | ASE 3.29.0 Vibrations | 0.1 cm^-1 on LJ7; six zero modes | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
-| SMILES graphs || Graphene | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A bonds on four supercells | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
+| SMILES graphs || Crystal graph | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 | 1e-9 A edges, images and distances on cubic Si and NaCl | `crates/xtalforge-ml/tests/validation_graphs.rs` |
+| Graphene | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A bonds on four supercells | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
 | Nanotube | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A positions on 230 (n,m) pairs up to (20,20) | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
 | Carbon CLI | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A diameter/translation; 1e-9 A lattice | `crates/xtalforge-cli/tests/validation_carbon_ase.rs` |
 | Fragment library | `tests/reference/materials/fragments_rdkit.json` | RDKit 2026.9.3 | 49 fragments sanitized; atom and bond counts exact; 0.4 A minimum distance | `crates/xtalforge-build/tests/validation_fragments_guests.rs` |
