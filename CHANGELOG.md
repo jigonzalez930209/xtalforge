@@ -18,6 +18,11 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Anisotropic Debye-Waller rotation (Task 24.5.11): symmetry images now
+  rotate the parent Cartesian `U_ij` as `R U R^T`; an analytic two-image test
+  proves the rotation. The Al2O3/quartz/calcite reference remains open because
+  the CIF tensors are not site-symmetry invariant and cctbx/gemmi repeat them
+  unrotated.
 - Anisotropic structure-factor reference (Task 24.5.11): recorded that
   cctbx/gemmi expanded sites repeat the unrotated `U_ij` tensor, so the
   anisotropic oracle and the engine rotation still need a common validated
