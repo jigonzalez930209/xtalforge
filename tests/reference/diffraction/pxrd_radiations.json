@@ -1,0 +1,1861 @@
+{
+  "generator": "scripts/reference/diffraction/pxrd_radiations.py",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "pymatgen": "2026.10.24"
+  },
+  "command": "python scripts/reference/diffraction/pxrd_radiations.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/simple/CaF2.cif",
+      "sha256": "ed4fc6d25246923cf64ea4346cefd9f57073d05f00feba581fc5b378666e89a1"
+    },
+    {
+      "path": "tests/corpus/simple/NaCl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "intensity_relative": 0.02,
+    "position_deg": 0.0001
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "radiation": "cu-ka",
+      "wavelength": 1.54184,
+      "peaks": [
+        {
+          "two_theta": 28.465792497986456,
+          "intensity": 100.0,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 47.34323654959157,
+          "intensity": 66.64900843406639,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 56.17164916740556,
+          "intensity": 39.585547938050546,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 69.19369747296255,
+          "intensity": 10.712752110380196,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 76.44895098885286,
+          "intensity": 16.34099616118558,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "radiation": "cu-ka1",
+      "wavelength": 1.54056,
+      "peaks": [
+        {
+          "two_theta": 28.4416631054029,
+          "intensity": 100.0,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 47.301536359350415,
+          "intensity": 66.66180401315314,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 56.12089004032207,
+          "intensity": 39.59519628490451,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 69.12809147895543,
+          "intensity": 10.714204628760333,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 76.37404351501122,
+          "intensity": 16.339456498688094,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "radiation": "mo-ka",
+      "wavelength": 0.71073,
+      "peaks": [
+        {
+          "two_theta": 13.015083392370626,
+          "intensity": 100.0,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 21.330851291014195,
+          "intensity": 74.11707486453614,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 25.06790078817335,
+          "intensity": 46.35162043031753,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 30.34591116143589,
+          "intensity": 13.19623974931209,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 33.143715678305,
+          "intensity": 20.134208658920215,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 37.39321955281033,
+          "intensity": 27.08967306973914,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 39.75398968369344,
+          "intensity": 14.52750060526316,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 43.44940076345673,
+          "intensity": 7.759692394373435,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 45.549499764442984,
+          "intensity": 12.814107529372027,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 48.89222578162593,
+          "intensity": 9.49068342894178,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 50.81781642095379,
+          "intensity": 4.007889266582411,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 53.91583807183463,
+          "intensity": 2.054001172151698,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 55.716800239352665,
+          "intensity": 5.3199111897039115,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 58.63631837303185,
+          "intensity": 8.474515662580238,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 60.344802205175284,
+          "intensity": 5.600094379907348,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 63.13023914138332,
+          "intensity": 0.7675331261012666,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 64.76861972556958,
+          "intensity": 1.3768848515461845,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 67.45186400922326,
+          "intensity": 3.4912639913316474,
+          "multiplicity": 36
+        },
+        {
+          "two_theta": 69.03667516530332,
+          "intensity": 2.472574716735211,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 71.64190429901291,
+          "intensity": 1.8327180808086128,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 73.1859951506887,
+          "intensity": 2.5345782264354364,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 75.73243164180931,
+          "intensity": 1.4889683791751531,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 77.24624920320198,
+          "intensity": 1.3869351665609706,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 79.74985882849973,
+          "intensity": 1.2413116116952,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "radiation": "co-ka",
+      "wavelength": 1.79026,
+      "peaks": [
+        {
+          "two_theta": 33.17476827465576,
+          "intensity": 100.0,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 55.57356420907585,
+          "intensity": 64.31763137814696,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 66.27464085298293,
+          "intensity": 38.13100243023332,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "radiation": "cr-ka",
+      "wavelength": 2.291,
+      "peaks": [
+        {
+          "two_theta": 42.85529897552831,
+          "intensity": 100.0,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 73.24997445682328,
+          "intensity": 62.51890739646843,
+          "multiplicity": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "radiation": "synchrotron",
+      "wavelength": 0.5,
+      "peaks": [
+        {
+          "two_theta": 9.146172529090205,
+          "intensity": 100.0,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 14.96226243469218,
+          "intensity": 75.31066011359256,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 17.563685808244884,
+          "intensity": 47.54487827679102,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 21.220845369887865,
+          "intensity": 13.746431953943384,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 23.150082020993832,
+          "intensity": 21.16402999095094,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 26.066029087855412,
+          "intensity": 28.894224758192177,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 27.677723060573513,
+          "intensity": 15.62667768979582,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 30.187520171946193,
+          "intensity": 8.459854843239013,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 31.606183565794687,
+          "intensity": 14.077527690886289,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 33.85187825658575,
+          "intensity": 10.551381797544346,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 35.1381706554233,
+          "intensity": 4.4852840727756185,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 37.19558352129686,
+          "intensity": 2.321596189195519,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 38.38439973613518,
+          "intensity": 6.044663958698783,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 40.29962118319026,
+          "intensity": 9.70096383123057,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 41.41320484621255,
+          "intensity": 6.433678724743824,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 43.2167317086041,
+          "intensity": 0.8856768987784482,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 44.27029548551443,
+          "intensity": 1.5913796906804119,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 45.983557165638906,
+          "intensity": 4.03832503237154,
+          "multiplicity": 36
+        },
+        {
+          "two_theta": 46.98805546639573,
+          "intensity": 2.8578866203245155,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 48.62680489824094,
+          "intensity": 2.1110656179435394,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 49.590444453456705,
+          "intensity": 2.9094586202791795,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 51.166677954782074,
+          "intensity": 1.6951791809609402,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 52.09580410937573,
+          "intensity": 1.5687785301382833,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 53.618921875905436,
+          "intensity": 1.385118301001281,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 54.51856949636839,
+          "intensity": 1.9326969104976275,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 55.996114344966685,
+          "intensity": 3.4375393166599224,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 56.870366499177244,
+          "intensity": 1.6045852570323802,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 59.16074490174577,
+          "intensity": 0.89470447157008,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 60.56464195820369,
+          "intensity": 1.6045673561138896,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 61.3976850572121,
+          "intensity": 0.7520309797498597,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 62.77168672370194,
+          "intensity": 0.33791696300842816,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 63.58795837052443,
+          "intensity": 1.5854564747997648,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 64.93580276089394,
+          "intensity": 1.1415345043219247,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 65.7373902876758,
+          "intensity": 0.8039798392561908,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 67.06232722353079,
+          "intensity": 0.6036273412117654,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 67.85105644848635,
+          "intensity": 0.5293548347453375,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 69.15594527428763,
+          "intensity": 1.2274755732373597,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 69.9334319232922,
+          "intensity": 0.7692932440487161,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 71.22081706242925,
+          "intensity": 0.3471772974175077,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 71.98850684112732,
+          "intensity": 0.16328621494326712,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 73.260677171656,
+          "intensity": 0.5901709155983313,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 74.01987752153012,
+          "intensity": 0.6944497799712235,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 75.27891381267966,
+          "intensity": 0.2513550999531381,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 76.03081949051612,
+          "intensity": 0.5921138010374909,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 77.27863292158007,
+          "intensity": 0.4294288622835412,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 78.02434694216907,
+          "intensity": 0.2025776445012128,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 79.2627108997721,
+          "intensity": 0.06136368822845628,
+          "multiplicity": 8
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "radiation": "cu-ka",
+      "wavelength": 1.54184,
+      "peaks": [
+        {
+          "two_theta": 27.489040317629595,
+          "intensity": 8.06302197598422,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 31.84641589760492,
+          "intensity": 100.0,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 45.6586957181351,
+          "intensity": 65.5198826734145,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 54.12419874741497,
+          "intensity": 1.9409862004728855,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 56.74291993436284,
+          "intensity": 21.170873651588117,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 66.55540489873898,
+          "intensity": 9.293293545742891,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 73.44346893627423,
+          "intensity": 0.912766225495426,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 75.68056996183387,
+          "intensity": 24.698386112201202,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "radiation": "cu-ka1",
+      "wavelength": 1.54056,
+      "peaks": [
+        {
+          "two_theta": 27.465772064948357,
+          "intensity": 8.06267836210956,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 31.819276294499236,
+          "intensity": 100.0,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 45.61865180890719,
+          "intensity": 65.52926933884265,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 54.07560226094564,
+          "intensity": 1.941382236120137,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 56.69155008948998,
+          "intensity": 21.17534625671178,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 66.49297947454842,
+          "intensity": 9.294695203478275,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 73.3725205011893,
+          "intensity": 0.9127535144077943,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 75.60668989068641,
+          "intensity": 24.696017321711707,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "radiation": "mo-ka",
+      "wavelength": 0.71073,
+      "peaks": [
+        {
+          "two_theta": 12.575453569318148,
+          "intensity": 7.89372535851642,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 14.530663277161066,
+          "intensity": 100.0,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 20.60529614974071,
+          "intensity": 70.92544477212545,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 24.211595472720827,
+          "intensity": 2.209914990867845,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 25.305635159063215,
+          "intensity": 24.45434075327994,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 29.301785864878113,
+          "intensity": 11.190116161134858,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 31.998264537365184,
+          "intensity": 1.1095546365513225,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 32.85274943852006,
+          "intensity": 29.96697404957045,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 36.09113589534204,
+          "intensity": 21.315259688595262,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 38.3633007381705,
+          "intensity": 1.21782431202249,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 41.91745685990141,
+          "intensity": 6.072764596950294,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 43.93576277040178,
+          "intensity": 1.5871769270651992,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 44.59220703623701,
+          "intensity": 11.94671449591287,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 47.14580309637523,
+          "intensity": 7.67543108067369,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 48.99345972706826,
+          "intensity": 0.6552373470029962,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 49.597844476019006,
+          "intensity": 6.268742141221611,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 51.96359411830398,
+          "intensity": 1.7312389408166575,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 53.68869507858541,
+          "intensity": 1.027090721133248,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 54.255231591687,
+          "intensity": 4.35717211425639,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 56.48267808315796,
+          "intensity": 7.392724718005712,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 58.11613791420036,
+          "intensity": 1.1680527927083744,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 60.776603454307796,
+          "intensity": 0.685005008459804,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 62.33984535207697,
+          "intensity": 0.2910636213433422,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 62.855924619291486,
+          "intensity": 4.78132767921517,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 64.89723759346393,
+          "intensity": 3.1541093918402083,
+          "multiplicity": 36
+        },
+        {
+          "two_theta": 66.40599112939714,
+          "intensity": 0.5085720058693769,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 66.90501609735414,
+          "intensity": 1.8635108957424016,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 68.88321579814638,
+          "intensity": 1.6632416876534066,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 70.34959371827375,
+          "intensity": 0.49655049599413936,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 70.83537015915748,
+          "intensity": 2.988816207787987,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 72.76466647749955,
+          "intensity": 1.351140831474407,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 74.1983933208118,
+          "intensity": 0.2572590559820652,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 76.56605946452008,
+          "intensity": 1.1237951561135455,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 77.97524779561176,
+          "intensity": 0.30880051842695266,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 78.44329749485998,
+          "intensity": 1.2914210575373346,
+          "multiplicity": 30
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "radiation": "co-ka",
+      "wavelength": 1.79026,
+      "peaks": [
+        {
+          "two_theta": 32.0281849213948,
+          "intensity": 8.133207107675563,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 37.150708948955106,
+          "intensity": 100.0,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 53.55153527755689,
+          "intensity": 63.80121457700525,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 63.775669920219165,
+          "intensity": 1.8795491039671768,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 66.97397115773411,
+          "intensity": 20.545850909949067,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 79.15230043809005,
+          "intensity": 9.350765257045788,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "radiation": "cr-ka",
+      "wavelength": 2.291,
+      "peaks": [
+        {
+          "two_theta": 41.34628752890051,
+          "intensity": 8.28258434119016,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 48.11474974661657,
+          "intensity": 100.00000000000001,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 70.4103221178848,
+          "intensity": 62.45360784384768,
+          "multiplicity": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "radiation": "synchrotron",
+      "wavelength": 0.5,
+      "peaks": [
+        {
+          "two_theta": 8.837869476360883,
+          "intensity": 7.8700411173714375,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 10.208476078701716,
+          "intensity": 100.0,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 14.456191129997704,
+          "intensity": 71.77681865483252,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 16.968402023312795,
+          "intensity": 2.2563025637409813,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 17.7288634035687,
+          "intensity": 25.04074358384179,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 20.49911469943168,
+          "intensity": 11.591622260661788,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 22.361083643691902,
+          "intensity": 1.1591801573115652,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 22.94977661024365,
+          "intensity": 31.395018764627345,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 25.174507978438175,
+          "intensity": 22.578001556078462,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 26.729051281357908,
+          "intensity": 1.3003566379765328,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 29.149092146433784,
+          "intensity": 6.568231009318095,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 30.516580499102716,
+          "intensity": 1.729367070233596,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 30.96022892432702,
+          "intensity": 13.048159154222372,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 32.68056338405966,
+          "intensity": 8.460741647414777,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 33.919640008467205,
+          "intensity": 0.7270030579859013,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 34.323875207934165,
+          "intensity": 6.969901169820242,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 35.9008637131077,
+          "intensity": 1.940202581736787,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 37.04526137839433,
+          "intensity": 1.1573548178901931,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 37.42003365130059,
+          "intensity": 4.918217119123259,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 38.888278406735814,
+          "intensity": 8.397567057766153,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 39.95949645464148,
+          "intensity": 1.3323167038403312,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 41.69377944950569,
+          "intensity": 0.7857449005085,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 42.70651725410259,
+          "intensity": 0.3347213214928989,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 43.03979829885488,
+          "intensity": 5.502367983911507,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 44.35276845173591,
+          "intensity": 3.637185667356284,
+          "multiplicity": 36
+        },
+        {
+          "two_theta": 45.3176061353553,
+          "intensity": 0.5868627305825155,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 45.635654132177486,
+          "intensity": 2.1505046703494646,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 46.891035881814055,
+          "intensity": 1.9181086059272967,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 47.81589481975974,
+          "intensity": 0.5717908584174162,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 48.121177332742,
+          "intensity": 3.4393284058329434,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 49.32807779482685,
+          "intensity": 1.5489485582514715,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 50.219077532585324,
+          "intensity": 0.2937636004240325,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 51.679074762139145,
+          "intensity": 1.272041833049826,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 52.5410656392838,
+          "intensity": 0.3472160265571772,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 52.82618672234043,
+          "intensity": 1.4485093520030197,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 53.95613868834836,
+          "intensity": 3.176460381035798,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 54.79304857524233,
+          "intensity": 0.28054395326236686,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 55.07009946507601,
+          "intensity": 1.2933836805481775,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 56.98420241832272,
+          "intensity": 0.15504423293389,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 57.2542147218643,
+          "intensity": 2.459220186693845,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 58.32623621428179,
+          "intensity": 1.5114888898670569,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 59.12217946962582,
+          "intensity": 0.13171067019773033,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 60.434329912213016,
+          "intensity": 0.32269505212072785,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 61.213456401313685,
+          "intensity": 0.2859373418495082,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 61.471867718086536,
+          "intensity": 1.1952310280087033,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 62.499290132544665,
+          "intensity": 1.1080357028737944,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 63.2635880483487,
+          "intensity": 0.15180399159746089,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 63.517208565064884,
+          "intensity": 1.028274062782673,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 64.52619479431556,
+          "intensity": 0.5969760196921211,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 65.27739647939019,
+          "intensity": 0.10608134668155082,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 65.52678498171908,
+          "intensity": 0.4440126406410652,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 66.519483206326,
+          "intensity": 1.2394254729838097,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 67.25911459861342,
+          "intensity": 0.1653413843840413,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 68.48307807461806,
+          "intensity": 0.35851309547311855,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 69.21249713356022,
+          "intensity": 0.037912960392101694,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 69.45484888890904,
+          "intensity": 1.3373577825079814,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 70.42048076436362,
+          "intensity": 0.6240446340411804,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 71.14090780431425,
+          "intensity": 0.1749264259208587,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 71.38035791654593,
+          "intensity": 0.29140813346410344,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 72.33484683240681,
+          "intensity": 0.27235936146616296,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 73.04738882434025,
+          "intensity": 0.16203199012740513,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 73.28429788516755,
+          "intensity": 0.7642566876386716,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 74.22904679896882,
+          "intensity": 0.47694970593434993,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 74.93471711997174,
+          "intensity": 0.06015233172507629,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 76.10571574396248,
+          "intensity": 0.06983742330018225,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 76.80545045580091,
+          "intensity": 0.11170719336962692,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 77.0382454128211,
+          "intensity": 0.442462743375916,
+          "multiplicity": 54
+        },
+        {
+          "two_theta": 77.96729436157409,
+          "intensity": 0.6466664282956557,
+          "multiplicity": 84
+        },
+        {
+          "two_theta": 78.66196582231291,
+          "intensity": 0.10365331498924622,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 78.8931429573037,
+          "intensity": 0.3475528851607807,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 79.81606344104864,
+          "intensity": 0.16362863490520346,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "radiation": "cu-ka",
+      "wavelength": 1.54184,
+      "peaks": [
+        {
+          "two_theta": 28.30054160146838,
+          "intensity": 84.37286919424355,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 32.79324154760572,
+          "intensity": 0.12075961300588667,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 47.057739827745365,
+          "intensity": 100.0,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 55.8242089901914,
+          "intensity": 31.734553894517106,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 58.54078548432913,
+          "intensity": 0.21844617206087508,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 68.74483927909807,
+          "intensity": 12.877047405549616,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 75.93663312542603,
+          "intensity": 11.613190328189473,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 78.27863166242423,
+          "intensity": 0.5919219237183312,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "radiation": "cu-ka1",
+      "wavelength": 1.54056,
+      "peaks": [
+        {
+          "two_theta": 28.276558157864223,
+          "intensity": 84.35675323616442,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 32.7652499948985,
+          "intensity": 0.12074194238858359,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 47.016321823682055,
+          "intensity": 100.0,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 55.77381970857927,
+          "intensity": 31.736251674703375,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 58.48747187600519,
+          "intensity": 0.21845830358807342,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 68.67978140891039,
+          "intensity": 12.876475510473071,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 75.86241186540552,
+          "intensity": 11.610144285290058,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 78.20123339204545,
+          "intensity": 0.5917048616622981,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "radiation": "mo-ka",
+      "wavelength": 0.71073,
+      "peaks": [
+        {
+          "two_theta": 12.940757557523007,
+          "intensity": 75.94421584588308,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 14.953361504576613,
+          "intensity": 0.11115516483404934,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 21.208147662726535,
+          "intensity": 100.0,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 24.923057282301908,
+          "intensity": 33.40952482917189,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 26.050339460061082,
+          "intensity": 0.23327672261327312,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 30.169239468399034,
+          "intensity": 14.276802949532488,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 32.94985915472398,
+          "intensity": 12.901124813805914,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 33.83125151918949,
+          "intensity": 0.6540359752778806,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 37.172775994140956,
+          "intensity": 24.885972506654294,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 39.51849299277749,
+          "intensity": 8.738421961329898,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 43.18988467061116,
+          "intensity": 6.734588570668133,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 45.2760622782661,
+          "intensity": 7.9128555118035475,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 45.95479837731278,
+          "intensity": 0.49763056847166154,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 48.59618286213958,
+          "intensity": 8.474767369837137,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 50.508482566184355,
+          "intensity": 2.7193564465289954,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 51.134228641694044,
+          "intensity": 0.3423205083086621,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 53.58467120689205,
+          "intensity": 1.9771505710009019,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 55.372668082397986,
+          "intensity": 4.094857545098094,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 55.960079919582014,
+          "intensity": 0.31143372322448837,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 58.270706663545845,
+          "intensity": 8.925526227368927,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 59.966338288309,
+          "intensity": 4.903741295458113,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 62.73033988327725,
+          "intensity": 0.880728170281804,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 64.35581576494172,
+          "intensity": 1.3519511652870384,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 64.89267932477948,
+          "intensity": 0.5395471624170037,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 67.0174160194696,
+          "intensity": 4.308378866542935,
+          "multiplicity": 36
+        },
+        {
+          "two_theta": 68.5891281471482,
+          "intensity": 2.6635906289002445,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 69.10923054330604,
+          "intensity": 0.24775700089581906,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 71.17227857437342,
+          "intensity": 2.395852086658992,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 72.70294417628799,
+          "intensity": 2.9272793510960566,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 73.21029026262968,
+          "intensity": 0.44681723017991143,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 75.22664935281573,
+          "intensity": 2.0337871121354945,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 76.72658389896094,
+          "intensity": 1.681431769294053,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 79.20658553696788,
+          "intensity": 1.7521052016491638,
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "radiation": "co-ka",
+      "wavelength": 1.79026,
+      "peaks": [
+        {
+          "two_theta": 32.980719667320315,
+          "intensity": 87.42871299146549,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 38.266520312732595,
+          "intensity": 0.12400580148773017,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 55.23047093202832,
+          "intensity": 100.0,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 65.84976914890295,
+          "intensity": 31.654058951281442,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 69.18110821072123,
+          "intensity": 0.21878012100955274,
+          "multiplicity": 8
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "radiation": "cr-ka",
+      "wavelength": 2.291,
+      "peaks": [
+        {
+          "two_theta": 42.59968428104352,
+          "intensity": 90.13649272806846,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 49.59890743855276,
+          "intensity": 0.1254990716354372,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 72.76636151883149,
+          "intensity": 100.0,
+          "multiplicity": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "radiation": "synchrotron",
+      "wavelength": 0.5,
+      "peaks": [
+        {
+          "two_theta": 9.09405415299519,
+          "intensity": 74.75388150233128,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 10.504596214814379,
+          "intensity": 0.1097613765095814,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 14.876698707208217,
+          "intensity": 100.0,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 17.463029348411315,
+          "intensity": 33.723009114683656,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 18.246023779328958,
+          "intensity": 0.23619321142308922,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 21.098789151499815,
+          "intensity": 14.632466674619234,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 23.016637164477277,
+          "intensity": 13.34132298549863,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 23.62307394553924,
+          "intensity": 0.6783439493266097,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 25.915220232862925,
+          "intensity": 26.110204725576637,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 27.517230979149566,
+          "intensity": 9.245410591589433,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 30.01181442452904,
+          "intensity": 7.221120230226983,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 31.421800168271314,
+          "intensity": 8.549238129869195,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 31.87929754637971,
+          "intensity": 0.5389746493257696,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 33.65363351232823,
+          "intensity": 9.265672039972952,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 34.93191303371893,
+          "intensity": 2.9927817636047855,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 35.34899597166757,
+          "intensity": 0.3775309607813291,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 36.97639056121552,
+          "intensity": 2.197722250042725,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 38.157662176714254,
+          "intensity": 4.57585589542169,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 38.544566041062275,
+          "intensity": 0.3485884019551891,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 40.06061415771634,
+          "intensity": 10.049674478894035,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 41.1669955497102,
+          "intensity": 5.5418558443918124,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 42.958745415090014,
+          "intensity": 0.9999666855376594,
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 44.00536229099982,
+          "intensity": 1.537731965661461,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 44.34984616867975,
+          "intensity": 0.6139468677052873,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 45.707216161961135,
+          "intensity": 4.90610254754724,
+          "multiplicity": 36
+        },
+        {
+          "two_theta": 46.70495942147819,
+          "intensity": 3.0316794745597018,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 47.03390752468985,
+          "intensity": 0.28189231579353724,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 48.332578072996505,
+          "intensity": 2.719034928838452,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 49.28960592336039,
+          "intensity": 3.3119097334633185,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 49.60555998428497,
+          "intensity": 0.5048885586050457,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 50.85491388324355,
+          "intensity": 2.2837423445258134,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 51.777533167486695,
+          "intensity": 1.8767315132366316,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 53.28987270464411,
+          "intensity": 1.9309340591795565,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 54.18308671683243,
+          "intensity": 2.387414681483834,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 54.47858922047571,
+          "intensity": 0.23325703397213146,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 55.64995243094353,
+          "intensity": 4.920564302256376,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 56.51781757433004,
+          "intensity": 2.0179532487395857,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 56.80517033957297,
+          "intensity": 0.20552705852536968,
+          "multiplicity": 32
+        },
+        {
+          "two_theta": 58.79121110766721,
+          "intensity": 1.1331349033749922,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 59.07148148334149,
+          "intensity": 0.3724160605665862,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 60.184508384848286,
+          "intensity": 2.391080006465559,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 61.01119081771085,
+          "intensity": 0.9514545640927783,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 62.374581597144456,
+          "intensity": 0.512638113906107,
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 63.18447672011207,
+          "intensity": 1.992439194710123,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 63.45315089155483,
+          "intensity": 0.149696589463712,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 64.52166905586066,
+          "intensity": 1.7638412774393502,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 65.3168467605194,
+          "intensity": 0.9998479086930119,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 65.58077372673623,
+          "intensity": 0.11216074718848121,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 66.63106220817136,
+          "intensity": 0.9513382988438199,
+          "multiplicity": 30
+        },
+        {
+          "two_theta": 67.41333174725405,
+          "intensity": 0.6500857231742371,
+          "multiplicity": 56
+        },
+        {
+          "two_theta": 67.67309561806357,
+          "intensity": 0.04102017574319849,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 68.70740254402445,
+          "intensity": 1.9773390704520195,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 69.47836360826649,
+          "intensity": 0.932175456790461,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 70.75480770345362,
+          "intensity": 0.5730495836630608,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 71.51589020279027,
+          "intensity": 0.19527700698730083,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 71.76882784336166,
+          "intensity": 0.08135253375572757,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 72.77697018120412,
+          "intensity": 1.00075500189003,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 73.52946574539564,
+          "intensity": 0.8206064307179143,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 73.77964272095655,
+          "intensity": 0.0137357252492328,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 74.77723585855394,
+          "intensity": 0.4390014298434296,
+          "multiplicity": 24
+        },
+        {
+          "two_theta": 75.52232318297912,
+          "intensity": 0.6926303905050039,
+          "multiplicity": 120
+        },
+        {
+          "two_theta": 75.77012407699742,
+          "intensity": 0.026964713904121793,
+          "multiplicity": 72
+        },
+        {
+          "two_theta": 76.75866748957804,
+          "intensity": 0.7743306050532036,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 77.4974330552846,
+          "intensity": 0.23515438235694955,
+          "multiplicity": 48
+        },
+        {
+          "two_theta": 78.7240968506963,
+          "intensity": 0.11446581745620389,
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 79.45755213997865,
+          "intensity": 0.40196465976227597,
+          "multiplicity": 96
+        },
+        {
+          "two_theta": 79.70164331072273,
+          "intensity": 0.007740069084159541,
+          "multiplicity": 54
+        }
+      ]
+    }
+  ]
+}
