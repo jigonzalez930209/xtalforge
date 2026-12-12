@@ -14,6 +14,7 @@
 
 use serde_json::Value;
 use xtalforge_build::carbon_recipe::{CarbonRecipe, build_carbon};
+use xtalforge_testkit::{Measurement, record};
 
 const GOLDEN: &str = include_str!("../../../tests/golden/phase-6/carbon/dia.json");
 
@@ -33,8 +34,9 @@ fn dia_recipe_matches_the_reference_statistics() {
         "atoms {atoms} vs {expected_atoms}"
     );
     let expected_density = golden["built_density"].as_f64().unwrap();
+    let density_error = (build.density - expected_density).abs();
     assert!(
-        (build.density - expected_density).abs() <= 0.03,
+        density_error <= 0.03,
         "density {} vs {expected_density}",
         build.density
     );
@@ -86,4 +88,13 @@ fn dia_recipe_matches_the_reference_statistics() {
         .max()
         .unwrap_or(0);
     assert_eq!(sixes, largest, "six-membered rings are not the mode");
+    let _ = record(Measurement::new(
+        "build_carbon",
+        "dia recipe",
+        "L2",
+        "Crystal-Builder golden statistics",
+        "density_error",
+        density_error,
+        0.03,
+    ));
 }
