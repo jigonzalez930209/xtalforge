@@ -324,6 +324,48 @@ pub(crate) fn property_from_json(value: &serde_json::Value) -> Result<PropertyVa
     })
 }
 
+/// Species definitions of an OPTIMADE entry, keyed by species name.
+fn optimade_species(attributes: &serde_json::Value) -> BTreeMap<String, Vec<(String, f64)>> {
+    let mut definitions = BTreeMap::new();
+    let Some(entries) = attributes
+        .get("species")
+        .and_then(serde_json::Value::as_array)
+    else {
+        return definitions;
+    };
+    for entry in entries {
+        let Some(name) = entry.get("name").and_then(serde_json::Value::as_str) else {
+            continue;
+        };
+        let Some(symbols) = entry
+            .get("chemical_symbols")
+            .and_then(serde_json::Value::as_array)
+        else {
+            continue;
+        };
+        let concentrations = entry
+            .get("concentration")
+            .and_then(serde_json::Value::as_array);
+        let mut list = Vec::new();
+        for (index, symbol) in symbols.iter().enumerate() {
+            let Some(symbol) = symbol.as_str() else {
+                continue;
+            };
+            let concentration = concentrations
+                .and_then(|values| values.get(index))
+                .and_then(serde_json::Value::as_f64)
+                .unwrap_or(1.0 / symbols.len() as f64);
+            if concentration > 0.0 {
+                list.push((symbol.to_owned(), concentration));
+            }
+        }
+        if !list.is_empty() {
+            definitions.insert(name.to_owned(), list);
+        }
+    }
+    definitions
+}
+
 /// Parses an OPTIMADE JSON dump.
 ///
 /// # Errors
@@ -384,15 +426,20 @@ pub fn import_optimade(text: &str, name: &str) -> Result<ImportReport, Error> {
             skipped += 1;
             continue;
         };
+        let definitions = optimade_species(attributes);
         let mut builder = StructureBuilder::new(id.clone(), lattice);
         for (atom_index, position) in positions.iter().enumerate() {
             let Some(coords) = position.as_array() else {
                 continue;
             };
-            let element = species
+            let name = species
                 .get(atom_index)
                 .and_then(serde_json::Value::as_str)
                 .unwrap_or("X");
+            let entries = definitions
+                .get(name)
+                .cloned()
+                .unwrap_or_else(|| vec![(name.to_owned(), 1.0)]);
             let cart = [
                 coords
                     .first()
@@ -407,11 +454,16 @@ pub fn import_optimade(text: &str, name: &str) -> Result<ImportReport, Error> {
                     .and_then(serde_json::Value::as_f64)
                     .unwrap_or(0.0),
             ];
-            builder = builder.site(Site::new(
-                format!("{element}{}", atom_index + 1),
-                element,
-                lattice.to_frac(cart),
-            )?);
+            let frac = lattice.to_frac(cart);
+            let group = entries.len() > 1;
+            for (symbol, concentration) in entries {
+                let mut site = Site::new(format!("{symbol}{}", atom_index + 1), &symbol, frac)?
+                    .with_occupancy(concentration)?;
+                if group {
+                    site = site.with_disorder_group(atom_index as u32 + 1);
+                }
+                builder = builder.site(site);
+            }
         }
         let structure = builder.build()?;
         let mut record = DatasetRecord::new(id, structure)?;
