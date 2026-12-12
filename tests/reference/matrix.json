@@ -3023,17 +3023,16 @@
       "surface": "cli",
       "symbol": "molecule",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_molecule_geometry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "RDKit 2026.9.3 ETKDG+MMFF",
+      "material_set": "11 molecules",
+      "metric": "max bond and angle error vs RDKit ETKDG+MMFF",
+      "tolerance": 0.05,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

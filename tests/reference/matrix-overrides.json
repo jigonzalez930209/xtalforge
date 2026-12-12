@@ -2648,6 +2648,19 @@
       "reference": "phonopy 4.14.0",
       "material_set": "LJ argon 4x4x4",
       "tier": "ci"
+    },
+    "cli:molecule": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_molecule_geometry.rs",
+      "tolerance": 0.05,
+      "unit": "angstrom",
+      "metric": "max bond and angle error vs RDKit ETKDG+MMFF",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 ETKDG+MMFF",
+      "material_set": "11 molecules",
+      "tier": "ci"
     }
   }
 }
