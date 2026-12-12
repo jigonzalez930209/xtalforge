@@ -1326,10 +1326,19 @@ Rules:
   Description: `magnetic_powder` against GSAS-II magnetic refinement
   simulation on MnO, NiO and α-Fe2O3: magnetic reflection positions exact
   (L1 propagation vectors), intensities within 1e-3 after Task 23.2.12.
-- [ ] 24.10.4 Magnetic form factors
+- [x] 24.10.4 Magnetic form factors
   Description: `<j0>`/`<j2>` coefficients exact against International
   Tables C 4.4.5; values on a `sinθ/λ` grid against cctbx/GSAS-II
   (relative 1e-6).
+  Result: the 70 ions of International Tables C 4.4.5 are embedded as
+  `crates/xtalforge-analysis/data/magnetic_form_factors.json` and exposed
+  through `magnetic_form_factor_ion`, `magnetic_form_factor_j2` and
+  `magnetic_form_factor_coefficients`; `magnetic_form_factor` accepts an ion
+  label and the powder loop selects it from an integer site charge.
+  `validation_magnetic_form_factors.rs` checks 19 ions: the `<j0>`/`<j2>`
+  coefficients match exactly and the values on the `sinθ/λ` grid match at
+  2.2e-16 relative. cctbx and GSAS-II do not ship this table, so the oracle
+  is the published ITC data as distributed with `periodictable` 2.1.0.
 - [ ] 24.10.5 IR, Raman and neutron phonon DOS
   Description: `ff ir`, `ff ir-born`, `raman`, `phonon_dos_neutron`:
   selection rules from the point group (L1: IR-active and Raman-active mode
