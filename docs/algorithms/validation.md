@@ -127,7 +127,7 @@ fails when an export has no row or a `done` row has no test.
 | LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
 | Vibrations | `tests/reference/materials/vibrations.json` | ASE 3.29.0 Vibrations | 0.1 cm^-1 on LJ7; six zero modes | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
-| Hydrogen placement | `tests/reference/materials/hydrogens_rdkit.json` | RDKit 2026.9.3 AddHs | counts exact; X-H 0.05 A; planar H 0.05 A | `crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs` |
+| Hydrogen placement | `tests/reference/materials/hydrogens_rdkit.json` | RDKit 2026.9.3 AddHs | counts exact; X-H 0.05 A; planar H 0.05 A; 15 molecules | `crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs` |
 | Preparation pipeline | individual operations | L0 | exact sites, optimizer, charges and frequencies | `crates/xtalforge-ff/tests/validation_prepare.rs` |
 | Molecular dynamics NVE | `tests/reference/materials/md_argon.json` | ASE 3.29.0 VelocityVerlet | trajectory 1e-6 A; 10 ps drift 1e-3 eV | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
 | Molecular dynamics NVT/NPT | analytic canonical and barostat targets | L1 | kinetic mean/variance 3 SE; pressure 0.1 GPa | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
