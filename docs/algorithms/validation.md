@@ -157,9 +157,24 @@ fails when an export has no row or a `done` row has no test.
 | Scene data | P1 cell and bond graph | L1 counts and bounds | exact counts, atoms inside the cell box | `crates/xtalforge-view/tests/validation_scene.rs` |
 | Meshes | trimesh 5.2.4 | volume/area, watertight primitives | 1e-6 relative; glTF f32 1e-5 | `crates/xtalforge-python/tests/test_mesh_validation.py`, `crates/xtalforge-view/tests/export.rs` |
 | Render | `tests/reference/core/render/nacl.svg/png` | committed goldens | byte-identical, deterministic | `crates/xtalforge-agent/tests/validation_render.rs`, `crates/xtalforge-cli/tests/phase3.rs` |
-| Deform/rattle | analytic `x' = F x` and target volume/density | L0 on Si | 1e-12 | `crates/xtalforge-core/tests/validation_edits.rs` |
+| Deform/rattle | analytic `x' = F x`, target volume/density, half-normal radial CDF | L0/L1 on Si and a 10,648-atom cell | 1e-12; 3 binomial standard errors | `crates/xtalforge-core/tests/validation_edits.rs` |
+| Interpolation and edits | `tests/reference/core/interpolate.json` | pymatgen 2026.10.24 on a triclinic cell | 1e-12 fractional; hand-built command lists and exact undo | `crates/xtalforge-core/tests/validation_interpolate.rs`, `crates/xtalforge-commands/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | cubic sets exact, d 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
+
+Task 24.4.6 checks deformation, scaling, rattling, interpolation and the
+undoable edit commands. `deform` is compared with the analytic row form
+`x' = F x` at 1e-12, and the volume and density modes reach their targets at
+1e-12 relative. The rattle amplitude is the RMS displacement: a 10,648-atom
+cell reproduces the requested sigma at 1e-12 and the radial magnitudes follow
+the half-normal CDF within three binomial standard errors at every threshold,
+with the same seed giving the same structure. Interpolation matches pymatgen
+`Structure.interpolate` for a linear and a periodic case in a triclinic cell
+at 1e-12 fractional after wrapping the lattice translations. The command
+tests apply a move/set-element list to a hand-built structure, compare the
+whole result, undo and redo it exactly, and prove that an invalid edit leaves
+the document untouched. The CLI, Python and WASM tests consume the same
+pymatgen fixture and the same edit expectations.
 
 Task 24.2.2 now compares the 18-file simple corpus and the 37-file catalogue
 (55 CIFs) against gemmi, ASE and pymatgen for the direct and reciprocal cell.
