@@ -30,6 +30,10 @@ essential release, then `0.x.y`).
 - The missing parity rows for `ff_energy`, `ff_optimize`, `ff_charges`,
   `ff_vibrations`, `ff_thermo`, `ff_types`, `ff_ir`, `ff_ir_born`, `render`,
   `script`, `trajectory` and `spacegroup`.
+- RDF, fingerprint and ML-descriptor validation (Task 24.4.5): the ASE bin
+  edge and shell-volume conventions now match `get_rdf` at 1e-9, self-image
+  pairs count once, and fingerprints use volume per atom so all 66 cell
+  variants reach 0.999 similarity while polymorphs stay separated.
 - Bond-valence sums on all 35 catalogue materials and site-resolved
   oxidation states on the 24 materials pymatgen can assign (Task 24.4.3),
   including the Fe3O4 eight Fe2+/sixteen Fe3+ split and the 8/3 average.
@@ -51,6 +55,9 @@ essential release, then `0.x.y`).
 
 - `MagneticDataset` gained the `bns_number` field; Rust struct literals must
   set it. The Python, WASM and CLI JSON outputs only gained a field.
+- `StructureFingerprint` gained the `volume_per_atom` field; Rust struct
+  literals must set it. The similarity now uses that invariant volume instead
+  of the raw input cell parameters.
 - `OxidationReport` gained the `average_by_element` field and its site states
   are now resolved per symmetry orbit instead of once per element; Rust
   struct literals must set the new field, while the bindings only gained a
@@ -128,6 +135,9 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- The RDF double-counted self-image pairs in small primitive cells, which
+  doubled the second-shell height relative to a conventional cell; each
+  self-image now contributes one neighbor.
 - `ParamSet::schema()` now emits valid JSON Schema draft 2020-12: `Choice`
   uses `enum` instead of the invalid `type: choice`, and bounds use
   `minimum`/`maximum` instead of `min`/`max`.
