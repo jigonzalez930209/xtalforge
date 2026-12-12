@@ -1431,6 +1431,13 @@ Rules:
   Description: `build_polymer` density reaches the target within 1 %,
   composition exact, no clashes, repeat-unit bonding checked by RDKit on
   the extracted chain.
+  Result: polyethylene and polyacetylene reach 1.000 g/cm3 with a relative
+  error of 3.5e-10; CCO widens to 0.982 g/cm3 and records the deviation in
+  its steps. Composition is exact, the minimum pair distance is at least
+  1.34 A and RDKit sanitizes all three extracted chains, including the
+  alternating double bonds of polyacetylene. Covered by
+  `validation_polymer.rs` in `xtalforge-build` and `xtalforge-cli`, and by
+  `test_polymer.py` in Python. The WASM polymer row remains pending.
 - [ ] 24.11.5 Random crystals
   Description: `generate_crystal`, `generate_molecule_crystal`,
   `generate_layer_crystal`, `generate_rod_crystal`: for every space, layer
