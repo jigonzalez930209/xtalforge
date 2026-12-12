@@ -89,6 +89,21 @@ fn p1_expansion_matches_gemmi_and_pymatgen() {
                 Some((index, distance)) if distance <= position_tolerance => {
                     used[index] = true;
                     worst = worst.max(distance);
+                    let expected = &expected_atoms[index];
+                    let occupancy = expected["occupancy"].as_f64().unwrap_or(1.0);
+                    if (atom.occupancy - occupancy).abs() > 1e-6 {
+                        failures.push(format!(
+                            "{file}: atom {element} occupancy {} vs {occupancy}",
+                            atom.occupancy
+                        ));
+                    }
+                    let label = expected["label"].as_str().unwrap_or("");
+                    if !label.is_empty() && atom.label != label {
+                        failures.push(format!(
+                            "{file}: atom {element} label {:?} vs {label:?}",
+                            atom.label
+                        ));
+                    }
                 }
                 other => {
                     failures.push(format!("{file}: atom {element} mismatch {other:?}"));
