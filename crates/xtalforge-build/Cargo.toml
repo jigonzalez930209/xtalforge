@@ -28,4 +28,5 @@ workspace = true
 all-features = true
 
 [dev-dependencies]
+xtalforge-symmetry = { workspace = true }
 xtalforge-testkit = { workspace = true }

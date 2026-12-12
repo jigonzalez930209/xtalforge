@@ -3008,6 +3008,7 @@ dependencies = [
  "xtalforge-analysis",
  "xtalforge-core",
  "xtalforge-io",
+ "xtalforge-symmetry",
  "xtalforge-testkit",
 ]
 
