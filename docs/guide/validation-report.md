@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 206
+- Matrix rows marked done: 207
 - Rows with at least one measurement: 31
 - Failing measurements: 0
 
@@ -416,7 +416,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `parity:set_threads` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:sketch_roundtrip` | parity | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 1.300e+01 | 1.300e+01 | 1.00x | pass |
+| `parity:sketch_roundtrip` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 0 | - | 1e-06 angstrom | - | not measured |
 | `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -656,7 +656,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `python:set_threads` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 1.300e+01 | 1.300e+01 | 1.00x | pass |
+| `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -890,7 +890,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
-| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 1.300e+01 | 1.300e+01 | 1.00x | pass |
+| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `wasm:slab_info` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |

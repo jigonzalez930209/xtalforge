@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 206
-- Pending (`todo`): 706
+- Validated (`done`): 207
+- Pending (`todo`): 705
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -416,7 +416,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:set_threads` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:sketch_roundtrip` | parity | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:sketch_roundtrip` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1e-12 mismatches | ci | done |
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 1e-06 angstrom | ci | done |
 | `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 1e-12 mismatches | ci | done |
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
