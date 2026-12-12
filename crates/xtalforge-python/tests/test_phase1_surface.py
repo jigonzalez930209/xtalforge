@@ -481,6 +481,25 @@ def test_mof_surface() -> None:
     assert isinstance(built["warnings"], list)
 
 
+def _bond_distances(structure: dict) -> list[float]:
+    points = [site["cart"] for site in structure["sites"]]
+    distances = []
+    for index, first in enumerate(points):
+        for second in points[index + 1 :]:
+            distances.append(math.dist(first, second))
+    return distances
+
+
+def test_fullerene_bond_lengths() -> None:
+    c20 = xtalforge.build_c20()
+    c20_bonds = _bond_distances(c20)
+    assert sum(abs(distance - 1.450) < 1e-6 for distance in c20_bonds) == 30
+    c60 = xtalforge.build_c60()
+    c60_bonds = _bond_distances(c60)
+    assert sum(abs(distance - 1.401) < 1e-6 for distance in c60_bonds) == 30
+    assert sum(abs(distance - 1.458) < 1e-6 for distance in c60_bonds) == 60
+
+
 def test_extra_builders_surface() -> None:
     c20 = xtalforge.build_c20()
     assert c20["n_sites"] == 20
