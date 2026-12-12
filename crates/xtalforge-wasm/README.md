@@ -63,7 +63,7 @@ parsed on first use: `uff.json.gz` (force field), `rcsr_facts.tsv.gz`,
 (symmetry). The remaining tables stay embedded uncompressed because each is
 under 10 KiB: `elements.json.gz` (already gzip), `eeq2019.json`,
 `bvparam_1991.json`, `it92.json`, `neutron.json`, `blocks.json`,
-`topologies.json`, `guests.json`, `solvents.json`, `c60.json`,
+`topologies.json`, `guests.json`, `solvents.json`,
 `fragments.json` and `polymer_protocol.json`. A host that wants to supply a
 bundle at runtime can use `xtalforge_core::data::load_external_gzip`; wiring
 that into an automatic first-use download is still open.
