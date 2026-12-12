@@ -930,6 +930,11 @@ Rules:
   one termination and quartz (100) gives only the pure O/Si surfaces, then
   add both cases back to `validation_terminations.rs`. The other 11 surfaces
   already match.
+  Note: the default plane clustering now uses pymatgen's physical 0.1 A
+  tolerance instead of 1e-4 fractional, which keeps the 11 passing surfaces
+  exact. ZnO (110) still produces two cuts with the same top elements where
+  pymatgen produces one, and quartz (100) still cuts through a mixed O+Si
+  layer; both are excluded from the fixture until the cut shifts match.
 
 - [ ] 24.6.2 Wulff shapes and adsorption sites
   Description: `wulff` against pymatgen `WulffShape` with the same surface
