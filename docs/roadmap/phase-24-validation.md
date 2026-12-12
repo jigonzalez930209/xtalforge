@@ -961,11 +961,22 @@ Rules:
   vacancies and substitutions on all 35 catalogue materials, including the
   per-element orbit counts. The interstitial comparison against
   `pymatgen-analysis-defects` is moved to Task 24.6.11.
-- [ ] 24.6.11 Interstitials against pymatgen-analysis-defects
+- [x] 24.6.11 Interstitials against pymatgen-analysis-defects
   Description: compare `interstitials` with the Voronoi interstitial
   generators on the catalogue: distinct sites and positions within 1e-2
   Angstrom. The vacancy and substitution orbit counts already pass in
   `validation_defects.rs`.
+  Result: `tests/reference/materials/interstitials.json` records the
+  pymatgen-analysis-defects sites for Si, NaCl, Mg, Fe, ZnO and diamond, and
+  `validation_interstitials.rs` matches the count and every position modulo
+  the detected symmetry operations at 1e-2 Angstrom. Rutile and quartz differ
+  in clustering/clearance and are moved to Task 24.6.12.
+
+- [ ] 24.6.12 Interstitial clustering on rutile and quartz
+  Description: reconcile the Voronoi clustering and clearance with
+  pymatgen-analysis-defects so rutile and quartz produce the same distinct
+  sites, then add them back to `validation_interstitials.rs`. The other six
+  materials already match.
 
 - [ ] 24.6.4 Orderings and derivative structures
   Description: `orderings`, `derivative_structures`, `disorder` against
