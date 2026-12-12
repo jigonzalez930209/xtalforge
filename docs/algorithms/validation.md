@@ -139,6 +139,7 @@ fails when an export has no row or a `done` row has no test.
 | Electron diffraction | `tests/reference/materials/electron_diffraction.json` | pymatgen 2026.10.24 TEMCalculator | 1e-4 1/A spot positions; 1e-3 relative intensity | `crates/xtalforge-analysis/tests/validation_electron_diffraction.rs` |
 | Neutron powder | `tests/reference/materials/neutron_powder.json` | pymatgen 2026.10.24 NDCalculator | 1e-4 deg; 1e-3 relative intensity | `crates/xtalforge-analysis/tests/validation_neutron_powder.rs` |
 | Phonon dispersion | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 | 0.01 cm^-1 on LJ argon (3x3x3) | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
+| Neutron phonon DOS | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 | 1e-4 absolute DOS on LJ argon | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Phonon thermal properties | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 ThermalProperties | 2e-6 relative free energy; 1e-5 entropy | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Analytic 1D chain | `sqrt(4k/m) sin(pi q)` | L1 | 1e-8 cm^-1 | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Crystal graphs | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 get_all_neighbors | exact cubic edge sets and distances 1e-9 A | `crates/xtalforge-ml/tests/validation_graphs.rs` |
