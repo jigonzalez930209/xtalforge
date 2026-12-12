@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 227
-- Pending (`todo`): 685
+- Validated (`done`): 232
+- Pending (`todo`): 680
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -28,9 +28,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `cli:build polymer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:build ribbon` | cli | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build ribbon` | cli | 24.11.3 | L1 | analytic honeycomb strip | 1e-09 angstrom | ci | done |
 | `cli:build schwarzite` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:build twist` | cli | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build twist` | cli | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1e-09 degree | ci | done |
 | `cli:build ztc` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:capabilities` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:cell` | cli | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -250,7 +250,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:brillouin_zone` | parity | 24.3.6 | L1, L2 | SciPy Voronoi, seekpath/ASE | 1e-10 relative | ci | done |
 | `parity:build_c20` | parity | 24.11.3 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
 | `parity:build_c60` | parity | 24.11.3 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
-| `parity:build_carbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:build_carbon` | parity | 24.11.3 | L2 | Crystal-Builder golden statistics | 0.03 g/cm3 | ci | done |
 | `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:build_nanotube` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
@@ -406,7 +406,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:refine_phase` | parity | 24.5.7 | L1 | synthetic truth | 3 esd | ci | done |
 | `parity:render` | parity | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `parity:report_renderers` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ribbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ribbon` | parity | 24.11.3 | L1 | analytic honeycomb strip | 1e-09 angstrom | ci | done |
 | `parity:ring_paths` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SSSR | 0.5 path difference | ci | done |
 | `parity:rings` | parity | 24.2.8 | L0, L2, L3 | RDKit 2026.9.3; IZA channel sizes | 0.5 ring difference | ci | done |
 | `parity:run_automatic` | parity | 24.5.8 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
@@ -437,7 +437,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `parity:torsion` | parity | 24.2.7 | L0, L2 | RDKit 2026.9.3 GetDihedralDeg; ASE normalized from [0, 360) to [-180, 180) | 1e-09 degrees | ci | done |
 | `parity:trajectory` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:twist` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:twist` | parity | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1e-09 degree | ci | done |
 | `parity:typed_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:typed_results` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:unique_miller_indices` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
