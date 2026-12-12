@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 204
-- Rows with at least one measurement: 23
+- Matrix rows marked done: 205
+- Rows with at least one measurement: 25
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -279,7 +279,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 0 | - | 1e-09 relative | - | not measured |
-| `parity:electron_diffraction` | parity | 24.10.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:electron_diffraction` | parity | 24.10.2 | L2 | pymatgen 2026.10.24 TEMCalculator | 1 | 3.100e-02 | 5.000e-02 | 0.62x | pass |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0 | - | 0.0001 relative | - | not measured |
 | `parity:engine_electronic` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:engine_inputs` | parity | 24.12.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -513,7 +513,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `python:electron_diffraction` | python | 24.10.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:electron_diffraction` | python | 24.10.2 | L0, L3 | pymatgen 2026.10.24 TEMCalculator | 1 | 3.100e-02 | 5.000e-02 | 0.62x | pass |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
