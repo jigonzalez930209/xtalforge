@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Physical slab layer clustering (Task 24.6.9): the default plane
+  tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
+  fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
+  quartz (100) cut shifts remain open.
 - Slab terminations against pymatgen (Task 24.6.8): 11 surfaces across
   cubic, tetragonal, hexagonal and trigonal cells match the termination count
   and top-layer elements. ZnO (110) and quartz (100) are tracked as 24.6.9.
@@ -60,6 +64,10 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Physical slab layer clustering (Task 24.6.9): the default plane
+  tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
+  fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
+  quartz (100) cut shifts remain open.
 - Slab terminations against pymatgen (Task 24.6.8): 11 surfaces across
   cubic, tetragonal, hexagonal and trigonal cells match the termination count
   and top-layer elements. ZnO (110) and quartz (100) are tracked as 24.6.9.
