@@ -400,7 +400,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:rattle` | parity | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:read` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
-| `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0 | - | 0.0001 angstrom | - | not measured |
+| `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:read_structure` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:reduce_structure` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 Niggli/Delaunay; ASE 3.29.0 Minkowski canonical form | 0 | - | 1e-06 angstrom/degree | - | not measured |
 | `parity:refine_phase` | parity | 24.5.7 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
