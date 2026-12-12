@@ -1285,6 +1285,15 @@ Rules:
   to ASE `neighbor_list` and pymatgen `get_all_neighbors` on the catalogue
   and the CoRE subset (exact edge sets, 1e-9 Å); kNN truncation ties
   documented.
+  Note: `validation_graphs.rs` matches pymatgen edge sets, image offsets and
+  distances for cubic Si and NaCl at 1e-9 A. Rutile, ZnO and quartz expose
+  boundary-image and edge-count differences (rutile 312 vs 276 edges), moved
+  to Task 24.13.7.
+- [ ] 24.13.7 Crystal-graph images on non-cubic cells
+  Description: reconcile the boundary-image enumeration with pymatgen so
+  rutile, ZnO and quartz have identical edge sets and counts, then add them
+  back to `validation_graphs.rs`. The cubic Si and NaCl sets already match.
+
 - [ ] 24.13.2 Descriptors on real materials
   Description: `soap_descriptor`, `acsf_descriptor`, `mbtr_descriptor`
   against DScribe on the whole catalogue and the CoRE subset (not only the
