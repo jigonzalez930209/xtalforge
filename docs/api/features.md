@@ -58,9 +58,12 @@ xtalforge deform a.cif --density 3.2 --out scaled.cif
 
 ### `rattle`
 
-Draws Gaussian or bounded displacements with an explicit seed. The report
-has `max_displacement` and `rms_displacement`; the same seed always gives the
-same structure.
+Draws Gaussian radial or bounded fixed-norm displacements with an explicit
+seed. `amplitude` is the RMS displacement in Angstrom, not one Cartesian
+Gaussian component. The report has `max_displacement` and
+`rms_displacement`; the same seed always gives the same structure. The
+validation suite checks the RMS and the radial half-normal distribution on a
+10,648-atom cell.
 
 ### `edit_structure`
 
