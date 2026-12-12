@@ -201,6 +201,28 @@ Rules:
   Result: `fuzz/` with 15 targets (one per text/binary parser), a valid seed
   corpus and `scripts/reference/fuzz.sh`; the full tier calls it. No 10-minute
   session was run in this change.
+- [x] 24.0.11 Resource guard and build hygiene
+  Description: every local build, test, bench and run goes through
+  `scripts/resource-guard.sh`, which starts a cgroup v2 scope with
+  `MemoryMax=8 GiB`, `MemorySwapMax=0` and no CPU quota, verifies the limits
+  before exec, disables incremental compilation and runs
+  `scripts/check-safety.sh`. Dev/test/bench profiles drop debug info and
+  incremental state. The Cargo runner re-enters the guard for prebuilt test and
+  run binaries; the local gate and pre-commit hook use the guard. Disk
+  bandwidth is not throttled (the 100 MB/s write cap was dropped on
+  2026-12-12) and disk use is not checked.
+  Acceptance: `scripts/tests/run-guard-selftest.sh` passes, the guard refuses a
+  command when `memory.max`/`memory.swap.max` are not active, and
+  `cargo check -v` shows `strip=debuginfo` and no `-C incremental`.
+  Result: `scripts/resource-guard.sh`, `guard-verify.sh`,
+  `guard-rustc.sh`, `guard-rustdoc.sh`, `guard-runner.sh` and
+  `scripts/check-safety.sh`; the 15-case self-test passes, including the
+  unsafe/leak refusals, the unguarded-command refusal and the 8 GiB/no-swap,
+  unquotaed-CPU scope. The `xtalforge-testkit` check run through the guard shows
+  `guard-rustc.sh`, `-C strip=debuginfo` and `--deny=clippy::mem_forget`, with
+  no `-C incremental`. `scripts/gate.sh` and the pre-commit clippy step now use
+  the guard; the guide page, README and AGENTS.md record the policy and the
+  dropped disk-bandwidth cap.
 
 ## Task 24.1 — Reference materials catalogue
 
@@ -672,7 +694,7 @@ Rules:
   0.999 similarity over 66 variants; the closest polymorph pair
   (anatase/brookite) stays at 0.883. Composition, RDF and SOAP descriptor
   means are invariant within 1e-6.
-- [ ] 24.4.6 Deformations and edits
+- [x] 24.4.6 Deformations and edits
   Description: `deform` lattice equals `(I + ε)·L` exactly; volume and
   density modes reach the target (1e-12); `rattle` RMS displacement and its
   distribution match the requested σ within 3 standard errors over 10⁴
@@ -680,11 +702,17 @@ Rules:
   periodic wrapping (1e-12); `edit_structure` and `script` command lists
   against hand-built expected structures, with undo restoring the input
   exactly.
-  Note: `validation_edits.rs` checks `deform` against `x' = F x` (1e-12),
-  volume/density targets (1e-12) and rattle determinism/statistics; the
-  density mode had a 3e-10 constant mismatch, now fixed. `interpolate`,
-  `edit_structure`, `script` and the 10^4-atom rattle distribution remain
-  open.
+  Result: `validation_edits.rs` checks `deform` against `x' = F x` (1e-12),
+  volume/density targets (1e-12), the reported rattle RMS (1e-12) and the
+  radial half-normal CDF over 10,648 atoms (every threshold within 3 binomial
+  standard errors); the rattle amplitude is now the RMS displacement instead
+  of a Gaussian component. `validation_interpolate.rs` matches both pymatgen
+  cases on a triclinic cell to 1e-12 after periodic wrapping.
+  `crates/xtalforge-commands/tests/validation_edits.rs` applies a scripted
+  move/set-element list to the hand-built structure, undoes and redoes it
+  exactly, and leaves the document untouched on an invalid edit. The CLI
+  `script` and `features edit/interpolate/rattle` paths and the Python and
+  WASM surfaces are covered by their surface tests against the same fixture.
 
 ## Task 24.5 — X-ray diffraction and powder refinement
 
