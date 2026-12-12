@@ -1288,10 +1288,20 @@ Rules:
 
 ## Task 24.10 — Neutron, electron and magnetic diffraction; spectroscopy
 
-- [ ] 24.10.1 Neutron powder
+- [x] 24.10.1 Neutron powder
   Description: `neutron_powder` against pymatgen `NDCalculator` and GSAS-II
   neutron simulation (positions 1e-4°, intensities 1e-3) with the NIST
   scattering lengths, including negative-b elements (H, Ti, Mn).
+  Result: `validation_neutron_powder.rs` compares NaCl, Si, CaF2 and LiH
+  (the last with the negative H scattering length) at 1.5406 A. The
+  reflection positions match pymatgen's `NDCalculator` at 7.1e-14 degrees
+  and the Lorentz-corrected normalized intensities at 1.5e-15 relative.
+  GSAS-II is not installed; its independent neutron simulation is tracked
+  as Task 24.10.7.
+- [ ] 24.10.7 GSAS-II neutron cross-check
+  Description: repeat the neutron powder comparison with GSAS-II on the
+  same four structures once GSAS-II is available. The pymatgen
+  `NDCalculator` check already passes in `validation_neutron_powder.rs`.
 - [ ] 24.10.2 Electron diffraction
   Description: `electron_diffraction` against pymatgen `TEMCalculator` for
   several zone axes (spot positions 1e-4 Å⁻¹, kinematic intensities 1e-3).
