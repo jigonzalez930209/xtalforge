@@ -7,7 +7,7 @@ import pytest
 xtalforge = pytest.importorskip("xtalforge")
 Chem = pytest.importorskip("rdkit.Chem")
 
-CASES = [("CC", 10, 1.0), ("C=C", 10, 1.0), ("CCO", 10, 1.0)]
+CASES = [("CC", 10, 1.0), ("C=C", 10, 1.0), ("CCO", 10, 0.98)]
 
 
 def _minimum_image(frac: list[list[float]], lattice: list[list[float]]) -> list[float]:
@@ -49,10 +49,7 @@ def test_polymer_density_composition_and_rdkit_bonding() -> None:
     for smiles, monomers, target in CASES:
         build = xtalforge.build_polymer(smiles, monomers, target)
         assert build["n_sites"] == len(Chem.MolFromSmiles(smiles).GetAtoms()) * monomers
-        if smiles != "CCO":
-            assert build["density"] == pytest.approx(target, rel=0.01)
-        else:
-            assert any("widened" in step for step in build["steps"])
+        assert build["density"] == pytest.approx(target, rel=0.01)
         lattice = build["lattice"]["matrix"]
         frac = [site["frac"] for site in build["sites"]]
         distances = _minimum_image(frac, lattice)
@@ -60,3 +57,6 @@ def test_polymer_density_composition_and_rdkit_bonding() -> None:
         molecule = _chain_molecule(smiles, monomers)
         assert molecule.GetNumAtoms() == build["n_sites"]
         assert Chem.MolToSmiles(molecule)
+    widened = xtalforge.build_polymer("CCO", 10, 1.0)
+    assert widened["density"] < 1.0
+    assert any("widened" in step for step in widened["steps"])
