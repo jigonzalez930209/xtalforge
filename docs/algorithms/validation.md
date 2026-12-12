@@ -143,6 +143,7 @@ fails when an export has no row or a `done` row has no test.
 | FF thermochemistry | analytic ZPE and entropy | L0 | ZPE, entropy and pressure trends | `crates/xtalforge-ff/tests/thermo.rs` |
 | FF optimization | UFF minima and EOS | L0 | FIRE/L-BFGS minima and cell relaxation | `crates/xtalforge-ff/tests/optimize.rs` |
 | FF atom types | UFF reference rows | L0 | parameter rows and equilibrium bonds | `crates/xtalforge-ff/tests/uff.rs` |
+| IR/Raman selection rules | analytic group theory | C2v, Td and Oh | 3/3, 6/9 and 6/6 modes; mutual exclusion | `crates/xtalforge-ff/tests/selection.rs` |
 | IR spectrum | water and methane | analytic dipole derivative | positive intensities and broadened curve | `crates/xtalforge-ff/tests/vibrations.rs` |
 | Born-charge IR | diatomic and water | analytic dipole derivative | 1e-6 intensity match | `crates/xtalforge-ff/tests/ir_born.rs` |
 | Raman powder | synthetic tensors | analytic powder average | closed-form activity and broadening | `crates/xtalforge-ff/tests/raman.rs` |
