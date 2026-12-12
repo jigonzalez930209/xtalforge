@@ -63,6 +63,9 @@ essential release, then `0.x.y`).
   double bonds. The Rust, CLI, Python and WASM surfaces are covered; CCO at
   1.000 g/cm3 is documented as geometrically infeasible and widens to
   0.982 g/cm3.
+- FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
+  and UFF typing are now marked validated against their existing analytic
+  and UFF reference tests.
 - IR, Born-charge IR and Raman spectra (Task 24.10.5): the Rust and CLI
   surfaces produce the expected water modes with positive intensities and
   activities; the Raman powder average matches the closed form. The
