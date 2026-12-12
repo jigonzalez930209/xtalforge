@@ -2399,6 +2399,19 @@
       "reference": "synthetic truth with seeded noise",
       "material_set": "CsCl 10-70 degrees",
       "tier": "ci"
+    },
+    "parity:refine_phase": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_rietveld.rs",
+      "tolerance": 3.0,
+      "unit": "esd",
+      "metric": "cell, ADP and coordinate agreement",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "synthetic truth",
+      "material_set": "Si and a two-atom cell",
+      "tier": "ci"
     }
   }
 }

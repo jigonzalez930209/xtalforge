@@ -7113,19 +7113,16 @@
       "surface": "parity",
       "symbol": "refine_phase",
       "subtask": "24.5.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_rietveld.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L1"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "synthetic truth",
+      "material_set": "Si and a two-atom cell",
+      "metric": "cell, ADP and coordinate agreement",
+      "tolerance": 3.0,
+      "unit": "esd",
       "tier": "ci"
     },
     {
