@@ -2828,6 +2828,58 @@
       "reference": "pymatgen 2026.10.24",
       "material_set": "2 cubic materials",
       "tier": "ci"
+    },
+    "parity:build_c20": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/fullerene.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "Ih point group, 12 pentagons and 30 bonds at 1.450 A",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "experimental C20 1.450 A",
+      "material_set": "C20 dodecahedron",
+      "tier": "ci"
+    },
+    "parity:build_c60": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/fullerene.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "Ih point group, 12 pentagons, 20 hexagons and 30/60 bonds at 1.401/1.458 A",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
+      "material_set": "C60 truncated icosahedron",
+      "tier": "ci"
+    },
+    "cli:build c20": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fullerene.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "30 C20 bonds at 1.450 A through the CLI",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "experimental C20 1.450 A",
+      "material_set": "C20 dodecahedron",
+      "tier": "ci"
+    },
+    "cli:build c60": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fullerene.rs",
+      "tolerance": 1e-06,
+      "unit": "angstrom",
+      "metric": "30/60 C60 bonds at 1.401/1.458 A through the CLI",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
+      "material_set": "C60 truncated icosahedron",
+      "tier": "ci"
     }
   }
 }

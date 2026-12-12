@@ -208,17 +208,16 @@
       "surface": "cli",
       "symbol": "build c20",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fullerene.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "experimental C20 1.450 A",
+      "material_set": "C20 dodecahedron",
+      "metric": "30 C20 bonds at 1.450 A through the CLI",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -226,17 +225,16 @@
       "surface": "cli",
       "symbol": "build c60",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fullerene.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
+      "material_set": "C60 truncated icosahedron",
+      "metric": "30/60 C60 bonds at 1.401/1.458 A through the CLI",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -4285,17 +4283,16 @@
       "surface": "parity",
       "symbol": "build_c20",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/fullerene.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "experimental C20 1.450 A",
+      "material_set": "C20 dodecahedron",
+      "metric": "Ih point group, 12 pentagons and 30 bonds at 1.450 A",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -4303,17 +4300,16 @@
       "surface": "parity",
       "symbol": "build_c60",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/fullerene.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "experimental C60 6:6 1.401 A and 5:6 1.458 A",
+      "material_set": "C60 truncated icosahedron",
+      "metric": "Ih point group, 12 pentagons, 20 hexagons and 30/60 bonds at 1.401/1.458 A",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
