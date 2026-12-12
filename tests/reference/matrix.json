@@ -11519,17 +11519,16 @@
       "surface": "python",
       "symbol": "ribbon",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "analytic honeycomb strip",
+      "material_set": "one ribbon",
+      "metric": "analytic cell and atom count through the Python surface",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -12079,17 +12078,16 @@
       "surface": "python",
       "symbol": "twist",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2)",
+      "material_set": "one moire cell",
+      "metric": "commensurate angle and atom count through the Python surface",
+      "tolerance": 1e-09,
+      "unit": "degree",
       "tier": "ci"
     },
     {

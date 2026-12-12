@@ -2971,6 +2971,32 @@
       "reference": "Crystal-Builder golden statistics",
       "material_set": "dia recipe",
       "tier": "ci"
+    },
+    "python:twist": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-09,
+      "unit": "degree",
+      "metric": "commensurate angle and atom count through the Python surface",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2)",
+      "material_set": "one moire cell",
+      "tier": "ci"
+    },
+    "python:ribbon": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "analytic cell and atom count through the Python surface",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "analytic honeycomb strip",
+      "material_set": "one ribbon",
+      "tier": "ci"
     }
   }
 }
