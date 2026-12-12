@@ -758,6 +758,16 @@ Rules:
   quartz and calcite match at 1e-6 relative amplitude, then add them back to
   `validation_structure_factors.rs` and run the HKL export through a SHELX
   checker. The cubic materials already pass.
+  Note: the P1 expansion stores the parent site's Cartesian `U_ij` on every
+  symmetry image; the correct image tensor is `R_cart U R_cart^T`. cctbx and
+  gemmi `expand_to_p1` both repeat the unrotated tensor, so a reference built
+  from their expanded sites is not a valid oracle and can break systematic
+  absences (Al2O3 `(-3,0,-3)`). A Python reference that rotates the gemmi
+  tensor (dividing `Op.rot` by its internal 24 denominator and using
+  `O R O^-1`) gives nonzero intensities where cctbx omits the reflection, so
+  the reference itself is not yet settled. The cubic path is committed; the
+  aniso reference and the engine rotation need a common validated oracle
+  before Al2O3/quartz/calcite can be re-added.
 
 - [ ] 24.5.3 Profiles and instrument
   Description: `diffraction_profiles` pseudo-Voigt, TCH and FCJ asymmetry
