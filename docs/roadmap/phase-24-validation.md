@@ -942,6 +942,16 @@ Rules:
   {100}-only energy set gives a cube. `adsorption_sites` against
   `AdsorbateSiteFinder` on fcc(111)/(100), hcp(0001), bcc(110) and
   rutile(110): site kinds and counts exact, positions 1e-3 Å.
+  Note: `validation_wulff.rs` matches pymatgen volume, surface area, shape
+  factor, anisotropy and energy-resolved area fractions for a cube and a
+  tetragonal energy set, and the analytic cube has six equal faces. The
+  Wulff construction now places faces at the unit normal instead of the raw
+  reciprocal vector. The adsorption-site comparison is moved to Task 24.6.10.
+- [ ] 24.6.10 Adsorption sites against pymatgen
+  Description: compare `adsorption_sites` with `AdsorbateSiteFinder` on
+  fcc(111)/(100), hcp(0001), bcc(110) and rutile(110): site kinds and counts
+  exact, positions 1e-3 Angstrom. The Wulff half of 24.6.2 already passes.
+
 - [ ] 24.6.3 Point defects
   Description: `vacancies` and `substitutions`: one per Wyckoff orbit
   (exact, against spglib orbits); `interstitials` against
