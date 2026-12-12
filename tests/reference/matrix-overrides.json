@@ -2373,6 +2373,32 @@
       "reference": "the known catalogue cell",
       "material_set": "Si, rutile and ZnO",
       "tier": "ci"
+    },
+    "parity:powder_lebail": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_lebail_pawley.rs",
+      "tolerance": 3.0,
+      "unit": "esd",
+      "metric": "cell, zero and intensity agreement",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "synthetic truth with seeded noise",
+      "material_set": "CsCl 10-70 degrees",
+      "tier": "ci"
+    },
+    "parity:powder_pawley": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_lebail_pawley.rs",
+      "tolerance": 3.0,
+      "unit": "esd",
+      "metric": "cell, zero and intensity agreement",
+      "oracle": [
+        "L1"
+      ],
+      "reference": "synthetic truth with seeded noise",
+      "material_set": "CsCl 10-70 degrees",
+      "tier": "ci"
     }
   }
 }

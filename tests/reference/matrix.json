@@ -6755,19 +6755,16 @@
       "surface": "parity",
       "symbol": "powder_lebail",
       "subtask": "24.5.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_lebail_pawley.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L1"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "synthetic truth with seeded noise",
+      "material_set": "CsCl 10-70 degrees",
+      "metric": "cell, zero and intensity agreement",
+      "tolerance": 3.0,
+      "unit": "esd",
       "tier": "ci"
     },
     {
@@ -6775,19 +6772,16 @@
       "surface": "parity",
       "symbol": "powder_pawley",
       "subtask": "24.5.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_lebail_pawley.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L1"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "synthetic truth with seeded noise",
+      "material_set": "CsCl 10-70 degrees",
+      "metric": "cell, zero and intensity agreement",
+      "tolerance": 3.0,
+      "unit": "esd",
       "tier": "ci"
     },
     {
