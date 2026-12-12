@@ -4511,18 +4511,17 @@
       "surface": "parity",
       "symbol": "convex_hull",
       "subtask": "24.6.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_eos_hull.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "pymatgen 2026.10.24 PhaseDiagram",
+      "material_set": "six synthetic A-B phases",
+      "metric": "max hull-distance and decomposition error",
+      "tolerance": 1e-09,
+      "unit": "ev_per_atom",
+      "tier": "ci"
     },
     {
       "capability": "parity:coordination",
@@ -4960,18 +4959,17 @@
       "surface": "parity",
       "symbol": "eos_fit",
       "subtask": "24.6.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_eos_hull.rs",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0",
+      "material_set": "three EOS forms, 11 points each",
+      "metric": "max fitted-parameter error",
+      "tolerance": 1e-05,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "parity:error_category",

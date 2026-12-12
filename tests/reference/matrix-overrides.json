@@ -2308,6 +2308,32 @@
       "reference": "committed element vectors",
       "material_set": "shared vectors",
       "tier": "ci"
+    },
+    "parity:eos_fit": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_eos_hull.rs",
+      "tolerance": 1e-05,
+      "unit": "relative",
+      "metric": "max fitted-parameter error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0",
+      "material_set": "three EOS forms, 11 points each",
+      "tier": "ci"
+    },
+    "parity:convex_hull": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/validation_eos_hull.rs",
+      "tolerance": 1e-09,
+      "unit": "ev_per_atom",
+      "metric": "max hull-distance and decomposition error",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 PhaseDiagram",
+      "material_set": "six synthetic A-B phases",
+      "tier": "ci"
     }
   }
 }
