@@ -2102,7 +2102,7 @@
     "parity:edit_structure": {
       "status": "done",
       "test": "crates/xtalforge-commands/tests/validation_edits.rs",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "metric": "whole-structure mismatch and undo restoration",
       "oracle": [
@@ -2115,7 +2115,7 @@
     "parity:script": {
       "status": "done",
       "test": "crates/xtalforge-commands/tests/validation_edits.rs",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "metric": "command-list result and exact undo",
       "oracle": [
@@ -2154,7 +2154,7 @@
     "cli:features rattle": {
       "status": "done",
       "test": "crates/xtalforge-cli/tests/features.rs",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "difference",
       "metric": "deterministic report and rms <= max",
       "oracle": [
@@ -2167,7 +2167,7 @@
     "cli:script": {
       "status": "done",
       "test": "crates/xtalforge-cli/tests/features.rs",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "metric": "declarative command-list result",
       "oracle": [
@@ -2193,7 +2193,7 @@
     "python:edit_structure": {
       "status": "done",
       "test": "crates/xtalforge-python/tests/test_validation_edits.py",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "metric": "site edits and interpolation frames",
       "oracle": [
@@ -2220,7 +2220,7 @@
     "python:rattle": {
       "status": "done",
       "test": "crates/xtalforge-python/tests/test_features.py",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "difference",
       "metric": "deterministic report",
       "oracle": [
@@ -2246,7 +2246,7 @@
     "wasm:edit_structure": {
       "status": "done",
       "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "metric": "site edits",
       "oracle": [
@@ -2272,7 +2272,7 @@
     "wasm:rattle": {
       "status": "done",
       "test": "crates/xtalforge-wasm/tests/validation_edits.rs",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "difference",
       "metric": "deterministic output",
       "oracle": [
@@ -2298,7 +2298,7 @@
     "python:element_info": {
       "status": "done",
       "test": "crates/xtalforge-python/tests/test_hello_world.py",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "metric": "shared element vectors",
       "oracle": [

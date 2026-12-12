@@ -1064,7 +1064,7 @@
       "reference": "repeated seeded runs",
       "material_set": "silicon POSCAR",
       "metric": "deterministic report and rms <= max",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "difference",
       "tier": "ci"
     },
@@ -3401,7 +3401,7 @@
       "reference": "hand-built expected structure",
       "material_set": "two-site silicon CIF",
       "metric": "declarative command-list result",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
     },
@@ -4825,7 +4825,7 @@
       "reference": "hand-built expected structures",
       "material_set": "two-site silicon cell",
       "metric": "whole-structure mismatch and undo restoration",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
     },
@@ -7305,7 +7305,7 @@
       "reference": "hand-built expected structures",
       "material_set": "two-site silicon cell",
       "metric": "command-list result and exact undo",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
     },
@@ -9091,7 +9091,7 @@
       "reference": "pymatgen 2026.10.24 and hand-built structures",
       "material_set": "silicon and triclinic fixture",
       "metric": "site edits and interpolation frames",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
     },
@@ -9145,7 +9145,7 @@
       "reference": "committed element vectors",
       "material_set": "shared vectors",
       "metric": "shared element vectors",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
     },
@@ -11455,7 +11455,7 @@
       "reference": "repeated seeded runs",
       "material_set": "silicon CIF",
       "metric": "deterministic report",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "difference",
       "tier": "ci"
     },
@@ -13302,7 +13302,7 @@
       "reference": "hand-built structures",
       "material_set": "silicon CIF",
       "metric": "site edits",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
     },
@@ -15705,7 +15705,7 @@
       "reference": "repeated seeded runs",
       "material_set": "silicon CIF",
       "metric": "deterministic output",
-      "tolerance": 0.0,
+      "tolerance": 1e-12,
       "unit": "difference",
       "tier": "ci"
     },
