@@ -49,8 +49,10 @@ fn caglioti_fwhm_matches_the_analytic_law() {
 
 #[test]
 fn lorentz_polarization_matches_the_analytic_factor() {
-    let mut profile = InstrumentProfile::default();
-    profile.radiation = RadiationSource::xray(1.54184).unwrap();
+    let mut profile = InstrumentProfile {
+        radiation: RadiationSource::xray(1.54184).unwrap(),
+        ..InstrumentProfile::default()
+    };
     for polarization in [0.0, 0.5, 1.0] {
         profile.monochromator = Monochromator { polarization };
         for step in 1..=160 {
