@@ -4839,17 +4839,16 @@
       "surface": "parity",
       "symbol": "electron_diffraction",
       "subtask": "24.10.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_electron_diffraction.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24 TEMCalculator",
+      "material_set": "Cu 001/011, Si 001/110, NaCl 001",
+      "metric": "aligned spot positions; normalized intensities within 5% (IT92 table)",
+      "tolerance": 0.0001,
+      "unit": "1/angstrom",
       "tier": "ci"
     },
     {

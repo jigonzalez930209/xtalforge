@@ -2596,6 +2596,19 @@
       "reference": "pymatgen 2026.10.24 NDCalculator",
       "material_set": "NaCl, Si, CaF2 and LiH",
       "tier": "ci"
+    },
+    "parity:electron_diffraction": {
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/validation_electron_diffraction.rs",
+      "tolerance": 0.0001,
+      "unit": "1/angstrom",
+      "metric": "aligned spot positions; normalized intensities within 5% (IT92 table)",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 TEMCalculator",
+      "material_set": "Cu 001/011, Si 001/110, NaCl 001",
+      "tier": "ci"
     }
   }
 }
