@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from itertools import product
 from pathlib import Path
@@ -82,6 +83,24 @@ def case() -> dict:
     mesh_frequencies = [
         [float(value) * THzToCm for value in row] for row in phonon.mesh.frequencies
     ]
+    mesh_weights = [int(value) for value in phonon.mesh.weights]
+    bins = 100
+    sigma = 5.0
+    low = 0.0
+    high = 80.0
+    step = (high - low) / bins
+    density = [0.0] * bins
+    for row, weight in zip(mesh_frequencies, mesh_weights):
+        for frequency in row:
+            for index in range(bins):
+                center = low + (index + 0.5) * step
+                offset = center - frequency
+                density[index] += weight * math.exp(
+                    -offset * offset / (2.0 * sigma * sigma)
+                )
+    area = sum(density) * step
+    if area > 0.0:
+        density = [value / area for value in density]
     return {
         "name": "lj-argon",
         "nearest": NEAREST,
@@ -93,6 +112,15 @@ def case() -> dict:
         "frequencies": frequencies,
         "force_constant_00": phonon.force_constants[0, 0].tolist(),
         "mesh_frequencies": mesh_frequencies,
+        "mesh_weights": mesh_weights,
+        "dos": {
+            "bins": bins,
+            "sigma": sigma,
+            "min": low,
+            "max": high,
+            "unweighted": density,
+            "weighted": density,
+        },
         "thermal": {
             "temperature": TEMPERATURE,
             "free_energy_ev": float(thermal["free_energy"][0]) / KJMOL_PER_EV,
