@@ -6395,17 +6395,16 @@
       "surface": "parity",
       "symbol": "molecule_from_smiles",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_smiles_rdkit.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "RDKit 2026.9.3 MolFromSmiles",
+      "material_set": "22 molecules",
+      "metric": "exact atom and bond graph vs RDKit",
+      "tolerance": 1e-12,
+      "unit": "mismatches",
       "tier": "ci"
     },
     {
