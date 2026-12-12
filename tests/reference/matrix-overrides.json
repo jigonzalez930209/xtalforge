@@ -2491,6 +2491,19 @@
       "reference": "pymatgen-analysis-defects 2026.10.24",
       "material_set": "Si, NaCl, Mg, Fe, ZnO and diamond",
       "tier": "ci"
+    },
+    "parity:elastic_tensor": {
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_elastic.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "bulk, shear, Young and Poisson moduli",
+      "oracle": [
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 ElasticTensor",
+      "material_set": "cubic, hexagonal and triclinic C_ij",
+      "tier": "ci"
     }
   }
 }

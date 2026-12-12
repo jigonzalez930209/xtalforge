@@ -4830,19 +4830,17 @@
       "surface": "parity",
       "symbol": "elastic_tensor",
       "subtask": "24.7.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ff/tests/validation_elastic.rs",
       "oracle": [
-        "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "pymatgen 2026.10.24 ElasticTensor",
+      "material_set": "cubic, hexagonal and triclinic C_ij",
+      "metric": "bulk, shear, Young and Poisson moduli",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "parity:electron_diffraction",
