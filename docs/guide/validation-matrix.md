@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 254
-- Pending (`todo`): 658
+- Validated (`done`): 258
+- Pending (`todo`): 654
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -241,7 +241,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:agent_verbs` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:angle` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case | 1e-09 degrees | ci | done |
-| `parity:ase_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ase_adapter` | parity | 24.12.4 | L0 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `parity:asymmetrize` | parity | 24.3.3 | L0 | input P1 cell | 0.001 angstrom | ci | done |
 | `parity:band_path` | parity | 24.3.6 | L0, L2 | pymatgen 2026.10.24, seekpath 2.2.2 | 1e-06 angstrom^-1 | ci | done |
 | `parity:batch_api` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -378,7 +378,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
 | `parity:phonon_dos_neutron` | parity | 24.10.5 | L2 | phonopy 4.14.0 | 0.0001 density | ci | done |
-| `parity:phonopy_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:phonopy_adapter` | parity | 24.12.4 | L0 | phonopy 4.14.0 | 1e-09 angstrom | ci | done |
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
@@ -391,14 +391,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:provenance` | parity | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0.02 relative | ci | done |
-| `parity:pymatgen_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
 | `parity:raman` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:rattle` | parity | 24.4.6 | L0 | recomputed displacement statistics | 1e-12 angstrom | ci | done |
-| `parity:rdkit_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:rdkit_adapter` | parity | 24.12.4 | L0 | RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `parity:read` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0.0005 angstrom | ci | done |
 | `parity:read_structure` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |

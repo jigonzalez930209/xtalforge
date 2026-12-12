@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 254
+- Matrix rows marked done: 258
 - Rows with at least one measurement: 75
 - Failing measurements: 0
 
@@ -241,7 +241,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:agent_verbs` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:angle` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case | 0 | - | 1e-09 degrees | - | not measured |
-| `parity:ase_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:ase_adapter` | parity | 24.12.4 | L0 | ASE 3.29.0 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:asymmetrize` | parity | 24.3.3 | L0 | input P1 cell | 0 | - | 0.001 angstrom | - | not measured |
 | `parity:band_path` | parity | 24.3.6 | L0, L2 | pymatgen 2026.10.24, seekpath 2.2.2 | 0 | - | 1e-06 angstrom^-1 | - | not measured |
 | `parity:batch_api` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -378,7 +378,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
 | `parity:phonon_dos_neutron` | parity | 24.10.5 | L2 | phonopy 4.14.0 | 1 | 4.239e-06 | 1.000e-04 | 0.04x | pass |
-| `parity:phonopy_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:phonopy_adapter` | parity | 24.12.4 | L0 | phonopy 4.14.0 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
@@ -391,14 +391,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:provenance` | parity | 24.13.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0 | - | 0.02 relative | - | not measured |
-| `parity:pymatgen_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
 | `parity:raman` | parity | 24.10.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:rattle` | parity | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
-| `parity:rdkit_adapter` | parity | 24.12.4 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:rdkit_adapter` | parity | 24.12.4 | L0 | RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:read` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:read_cif` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5 expansion and pymatgen density/formula | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:read_structure` | parity | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
