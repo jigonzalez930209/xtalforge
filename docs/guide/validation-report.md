@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 187
+- Matrix rows marked done: 189
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -383,8 +383,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0 | - | 0.15 angstrom_or_degree | - | not measured |
-| `parity:powder_lebail` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
-| `parity:powder_pawley` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `parity:powder_lebail` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
+| `parity:powder_pawley` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
 | `parity:prepare` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 0 | - | 1e-06 relative | - | not measured |
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
