@@ -957,6 +957,16 @@ Rules:
   (exact, against spglib orbits); `interstitials` against
   `pymatgen-analysis-defects` generators after Task 23.2.10 (distinct sites
   and positions 1e-2 Å).
+  Note: `validation_defects.rs` matches the pymatgen/spglib orbit counts for
+  vacancies and substitutions on all 35 catalogue materials, including the
+  per-element orbit counts. The interstitial comparison against
+  `pymatgen-analysis-defects` is moved to Task 24.6.11.
+- [ ] 24.6.11 Interstitials against pymatgen-analysis-defects
+  Description: compare `interstitials` with the Voronoi interstitial
+  generators on the catalogue: distinct sites and positions within 1e-2
+  Angstrom. The vacancy and substitution orbit counts already pass in
+  `validation_defects.rs`.
+
 - [ ] 24.6.4 Orderings and derivative structures
   Description: `orderings`, `derivative_structures`, `disorder` against
   enumlib (pymatgen `EnumerateStructureTransformation`) for fcc, bcc and hcp
