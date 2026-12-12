@@ -18,6 +18,9 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Extinction classes against cctbx (Task 24.5.4): the -4..4 systematic
+  absence partition matches for all 228 groups in the five metric families;
+  the two triclinic groups remain covered by the per-setting absence test.
 - Instrument L1 validation (Task 24.5.3): Caglioti FWHM and the
   Lorentz-polarization factors match their analytic laws at 1e-12, and the
   seven presets are checked against their documented coefficients. GSAS-II
@@ -31,6 +34,9 @@ essential release, then `0.x.y`).
   validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
   convention is not settled; the rotation was reverted until a validated
   anisotropic oracle exists.
+- Extinction classes against cctbx (Task 24.5.4): the -4..4 systematic
+  absence partition matches for all 228 groups in the five metric families;
+  the two triclinic groups remain covered by the per-setting absence test.
 - Instrument L1 validation (Task 24.5.3): Caglioti FWHM and the
   Lorentz-polarization factors match their analytic laws at 1e-12, and the
   seven presets are checked against their documented coefficients. GSAS-II
