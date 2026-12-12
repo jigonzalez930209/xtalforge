@@ -344,12 +344,13 @@ Rules:
   weights).
   Note: uppercase X/Y/Z in symmetry triplets are now parsed (the COD glycine
   and paracetamol entries failed before), and coordinates outside [0,1) are
-  wrapped. The full campaigns and label/occupancy comparisons remain open. Campaign tier: full CoRE MOF, QMOF and tmQM with zero accepted
-  differences other than the recorded tolerance-boundary list.
-  Note: `validation_read_p1.rs` compares all 17 corpus CIF against the
-  gemmi-expanded sites (1e-4 A), pymatgen density (1e-3 relative, different
-  atomic-weight tables) and the full-cell formula; labels, occupancies, Z and
-  the full campaigns are not yet compared.
+  wrapped. `validation_read_p1.rs` now compares all 52 readable corpus and
+  catalogue CIFs against the gemmi-expanded sites (5e-4 A for the Mg and MoS2
+  special-position rounding, 1e-4 A otherwise), pymatgen density (1e-3
+  relative, different atomic-weight tables), the full-cell formula, labels and
+  occupancies (1e-6). The full CoRE MOF, QMOF and tmQM campaigns with zero
+  accepted differences other than the recorded tolerance-boundary list remain
+  open under Task 24.0.7.
 - [ ] 24.2.4 Writers and every format
   Description: for each registered format (CIF, mCIF, POSCAR, XYZ/extxyz,
   pmg-json, CSSR, GEN, LAMMPS data, SHELX, PDB, mmCIF, SDF, CUBE, XDATCAR and
