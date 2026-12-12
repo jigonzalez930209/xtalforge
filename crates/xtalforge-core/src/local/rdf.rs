@@ -94,13 +94,14 @@ pub fn radial_distribution(
         let (Some(a), Some(b)) = (p1.atoms.get(pair.i), p1.atoms.get(pair.j)) else {
             continue;
         };
+        let contribution = if pair.i == pair.j { 1.0 } else { 2.0 };
         if let Some(entry) = total.get_mut(bin) {
-            *entry += 2.0;
+            *entry += contribution;
         }
         let key = pair_key(&a.element, &b.element);
         if a.element == b.element {
             if let Some(entry) = partial.get_mut(&key).and_then(|data| data.get_mut(bin)) {
-                *entry += 2.0;
+                *entry += contribution;
             }
         } else {
             if let Some(entry) = partial.get_mut(&key).and_then(|data| data.get_mut(bin)) {
@@ -116,9 +117,10 @@ pub fn radial_distribution(
     let mut coordination = Vec::with_capacity(bins);
     let mut running = 0.0;
     for index in 0..bins {
-        let radius = (index as f64 + 0.5) * options.bin_width;
-        r.push(radius);
-        let shell = 4.0 * std::f64::consts::PI * radius * radius * options.bin_width;
+        let lower = index as f64 * options.bin_width;
+        let upper = lower + options.bin_width;
+        r.push(0.5 * (lower + upper));
+        let shell = 4.0 * std::f64::consts::PI / 3.0 * (upper.powi(3) - lower.powi(3));
         if let Some(entry) = total.get_mut(index) {
             *entry /= p1.atoms.len() as f64 * density * shell;
             running += *entry * density * shell;
@@ -274,8 +276,10 @@ pub fn bond_angle_distribution(
 pub struct StructureFingerprint {
     /// Element fractions in the cell.
     pub composition: BTreeMap<String, f64>,
-    /// Cell parameters `a b c alpha beta gamma`.
+    /// Input cell parameters `a b c alpha beta gamma` (reported only).
     pub cell: [f64; 6],
+    /// Cell volume divided by the number of P1 atoms.
+    pub volume_per_atom: f64,
     /// Smoothed total `g(r)` sampled at a fixed grid.
     pub rdf: Vec<f64>,
 }
@@ -285,9 +289,9 @@ impl StructureFingerprint {
     #[must_use]
     pub fn similarity(&self, other: &Self) -> f64 {
         let composition = composition_similarity(&self.composition, &other.composition);
-        let cell = cell_similarity(self.cell, other.cell);
+        let volume = volume_similarity(self.volume_per_atom, other.volume_per_atom);
         let rdf = cosine(&self.rdf, &other.rdf);
-        0.4 * composition + 0.2 * cell + 0.4 * rdf
+        0.4 * composition + 0.2 * volume + 0.4 * rdf
     }
 }
 
@@ -314,6 +318,7 @@ pub fn fingerprint(
     Ok(StructureFingerprint {
         composition,
         cell: structure.lattice().parameters(),
+        volume_per_atom: p1.lattice.volume() / total,
         rdf: distribution.total,
     })
 }
@@ -331,13 +336,9 @@ fn composition_similarity(first: &BTreeMap<String, f64>, second: &BTreeMap<Strin
     cosine(&left, &right)
 }
 
-fn cell_similarity(first: [f64; 6], second: [f64; 6]) -> f64 {
-    let mut difference = 0.0;
-    for (a, b) in first.iter().zip(second.iter()) {
-        let scale = a.abs().max(b.abs()).max(1e-6);
-        difference += ((a - b) / scale).abs();
-    }
-    (1.0 - difference / 6.0).clamp(0.0, 1.0)
+fn volume_similarity(first: f64, second: f64) -> f64 {
+    let scale = first.abs().max(second.abs()).max(1e-12);
+    (1.0 - (first - second).abs() / scale).clamp(0.0, 1.0)
 }
 
 fn cosine(first: &[f64], second: &[f64]) -> f64 {
@@ -394,8 +395,12 @@ fn bin_of(distance: f64, width: f64, bins: usize) -> Option<usize> {
     if !distance.is_finite() || distance <= 0.0 {
         return None;
     }
-    let index = (distance / width).floor() as usize;
-    if index < bins { Some(index) } else { None }
+    let index = (distance / width).ceil() as usize;
+    if (1..=bins).contains(&index) {
+        Some(index - 1)
+    } else {
+        None
+    }
 }
 
 fn p1_structure(p1: &crate::P1Cell) -> Result<Structure, Error> {
