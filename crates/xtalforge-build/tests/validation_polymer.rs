@@ -116,7 +116,7 @@ fn polymers_match_the_density_composition_and_clash_goldens() {
     }
     let _ = record(Measurement::new(
         "build_polymer",
-        "CC and C=C, ten monomers",
+        "CC, C=C and CCO, ten monomers",
         "L2",
         "target density within 1 % and RDKit chain sanitization",
         "max_density_relative_error",
