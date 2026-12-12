@@ -107,6 +107,10 @@ fn electron_diffraction_matches_pymatgen() {
     let reference = fixture();
     let reciprocal_tolerance = reference.tolerance("reciprocal_angstrom").unwrap();
     let intensity_tolerance = reference.tolerance("intensity_relative").unwrap();
+    println!(
+        "Cu f_e(0.5) = {}",
+        xtalforge_analysis::electron_scattering_factor("Cu", 0.5).unwrap()
+    );
     let mut worst_position = 0.0_f64;
     let mut worst_intensity = 0.0_f64;
     for case in &reference.cases {
