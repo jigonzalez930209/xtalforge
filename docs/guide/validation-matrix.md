@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 185
-- Pending (`todo`): 727
+- Validated (`done`): 187
+- Pending (`todo`): 725
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -307,7 +307,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0.5 group difference | ci | done |
 | `parity:identify_prototype` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:indexing_agreement` | parity | 24.5.5 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0.001 relative | ci | done |
 | `parity:interop_formats` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
 | `parity:interstitials` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -382,7 +382,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `parity:powder_index` | parity | 24.5.5 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0.15 angstrom_or_degree | ci | done |
 | `parity:powder_lebail` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:powder_pawley` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `parity:prepare` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |

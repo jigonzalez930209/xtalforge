@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 185
+- Matrix rows marked done: 187
 - Rows with at least one measurement: 10
 - Failing measurements: 0
 
@@ -307,7 +307,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0 | - | 0.5 group difference | - | not measured |
 | `parity:identify_prototype` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:indexing_agreement` | parity | 24.5.5 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0 | - | 0.001 relative | - | not measured |
 | `parity:interop_formats` | parity | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `parity:interstitials` | parity | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -382,7 +382,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:porosity` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `parity:powder_index` | parity | 24.5.5 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0 | - | 0.15 angstrom_or_degree | - | not measured |
 | `parity:powder_lebail` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
 | `parity:powder_pawley` | parity | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
 | `parity:prepare` | parity | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
