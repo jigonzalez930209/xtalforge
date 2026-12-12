@@ -2997,6 +2997,84 @@
       "reference": "analytic honeycomb strip",
       "material_set": "one ribbon",
       "tier": "ci"
+    },
+    "parity:build_ztc": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_schwarzites.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "RDF and coordination distributions",
+      "oracle": [
+        "L3"
+      ],
+      "reference": "recorded gyroid golden",
+      "material_set": "16 samples, 12 A cell",
+      "tier": "ci"
+    },
+    "parity:build_schwarzite": {
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_schwarzites.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "RDF and coordination distributions",
+      "oracle": [
+        "L3"
+      ],
+      "reference": "recorded Schwarz P golden",
+      "material_set": "16 samples, 12 A cell",
+      "tier": "ci"
+    },
+    "cli:build ztc": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_schwarzites.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "coordination histogram through the CLI",
+      "oracle": [
+        "L3"
+      ],
+      "reference": "recorded gyroid golden",
+      "material_set": "16 samples, 12 A cell",
+      "tier": "ci"
+    },
+    "cli:build schwarzite": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_schwarzites.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "coordination histogram through the CLI",
+      "oracle": [
+        "L3"
+      ],
+      "reference": "recorded Schwarz P golden",
+      "material_set": "16 samples, 12 A cell",
+      "tier": "ci"
+    },
+    "python:build_ztc": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "coordination histogram through the Python surface",
+      "oracle": [
+        "L3"
+      ],
+      "reference": "recorded gyroid golden",
+      "material_set": "16 samples, 12 A cell",
+      "tier": "ci"
+    },
+    "python:build_schwarzite": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "coordination histogram through the Python surface",
+      "oracle": [
+        "L3"
+      ],
+      "reference": "recorded Schwarz P golden",
+      "material_set": "16 samples, 12 A cell",
+      "tier": "ci"
     }
   }
 }
