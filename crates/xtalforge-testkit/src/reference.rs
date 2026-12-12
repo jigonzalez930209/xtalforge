@@ -33,6 +33,9 @@ pub struct ReferenceFile {
     pub tolerances: BTreeMap<String, f64>,
     /// Domain-specific case list.
     pub cases: Vec<serde_json::Value>,
+    /// Additional domain-specific top-level fields.
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, serde_json::Value>,
 }
 
 impl ReferenceFile {
