@@ -1391,6 +1391,13 @@ Rules:
   `substitute_structure`, `place_guest_structure`, `guest`: composition
   exact, clearance threshold respected (L0), and RDKit sanitization of every
   fragment.
+  Result: the SMILES parser now maps `*` and `[*:n]` attachment points to the
+  dummy species `X`, so all 49 library entries parse and embed. RDKit
+  sanitizes every entry and the atom/bond counts match exactly; the embedded
+  minimum distance is 1.016 A (bound 0.4 A). Substitution and guest placement
+  preserve the cell and composition, and the guest clearance is enforced.
+  Covered by `validation_fragments_guests.rs` in `xtalforge-build` and
+  `xtalforge-cli`. The Python and WASM surface rows remain pending.
 - [ ] 24.11.3 Carbon builders
   Description: `build_graphene`, `build_nanotube` (against ASE `nanotube`
   for (n,m) up to (20,20): atom count and positions 1e-6 Å, diameter and
