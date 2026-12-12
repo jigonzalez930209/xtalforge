@@ -110,3 +110,78 @@ def test_python_split_keeps_clusters_whole() -> None:
     for label, group in zip(split["labels"], split["groups"]):
         assignment.setdefault(group, set()).add(label)
     assert all(len(labels) == 1 for labels in assignment.values())
+
+
+def test_optimade_partial_occupancy_matches_pymatgen_and_ase() -> None:
+    document = {
+        "data": [
+            {
+                "id": "disordered",
+                "attributes": {
+                    "lattice_vectors": [
+                        [5.0, 0.0, 0.0],
+                        [0.0, 5.0, 0.0],
+                        [0.0, 0.0, 5.0],
+                    ],
+                    "cartesian_site_positions": [
+                        [0.0, 0.0, 0.0],
+                        [2.5, 2.5, 2.5],
+                    ],
+                    "species": [
+                        {
+                            "name": "FeMn",
+                            "chemical_symbols": ["Fe", "Mn"],
+                            "concentration": [0.5, 0.5],
+                        },
+                        {
+                            "name": "O",
+                            "chemical_symbols": ["O"],
+                            "concentration": [1.0],
+                        },
+                    ],
+                    "species_at_sites": ["FeMn", "O"],
+                },
+            }
+        ]
+    }
+    report = xtalforge.ml_import(json.dumps(document), format="optimade", name="optimade")
+    lines = [json.loads(line) for line in report["dataset"].splitlines()]
+    structure = lines[1]["structure"]
+    sites = structure["sites"]
+    assert len(sites) == 3
+    lattice = np.array(structure["lattice"])
+    grouped: dict[tuple[float, ...], list[tuple[str, float]]] = {}
+    for site in sites:
+        key = tuple(round(value, 9) for value in site["frac"])
+        grouped.setdefault(key, []).append((site["element"], site["occupancy"]))
+    assert sorted(grouped[(0.0, 0.0, 0.0)]) == [("Fe", 0.5), ("Mn", 0.5)]
+    assert grouped[(0.5, 0.5, 0.5)] == [("O", 1.0)]
+
+    pymatgen = pytest.importorskip("pymatgen.core")
+    reference = pymatgen.Structure(
+        pymatgen.Lattice(lattice),
+        [{"Fe": 0.5, "Mn": 0.5}, {"O": 1.0}],
+        [[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]],
+        validate_proximity=False,
+    )
+    for site in reference.sites:
+        key = tuple(round(value, 9) for value in site.frac_coords)
+        expected = sorted(
+            (str(species), float(occupancy))
+            for species, occupancy in site.species.items()
+        )
+        assert sorted(grouped[key]) == expected
+
+    from ase import Atoms
+
+    atoms = Atoms(
+        "FeMnO",
+        positions=[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [2.5, 2.5, 2.5]],
+        cell=lattice,
+        pbc=True,
+    )
+    cart = np.array([site["frac"] for site in sites]) @ lattice
+    assert sorted(atoms.get_chemical_symbols()) == sorted(
+        site["element"] for site in sites
+    )
+    assert cart == pytest.approx(atoms.get_positions(), abs=1e-9)
