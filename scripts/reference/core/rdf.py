@@ -15,7 +15,7 @@ import common  # noqa: E402
 
 MATERIALS = ["Si.cif", "NaCl.cif", "TiO2.cif", "quartz.cif", "graphite.cif", "Cu.cif"]
 BIN_WIDTH = 0.1
-TOLERANCES = {"rdf_absolute": 5e-3}
+TOLERANCES = {"rdf_absolute": 1e-9}
 
 
 def case_for(name: str) -> dict:
