@@ -2661,6 +2661,104 @@
       "reference": "RDKit 2026.9.3 ETKDG+MMFF",
       "material_set": "11 molecules",
       "tier": "ci"
+    },
+    "parity:fragment_library": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_fragments_guests.rs",
+      "metric": "RDKit sanitization and atom/bond counts of the 49 fragments"
+    },
+    "parity:fragment_structure": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_fragments_guests.rs",
+      "metric": "embedded composition and minimum atom distance of the 49 fragments"
+    },
+    "parity:substitute_structure": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_fragments_guests.rs",
+      "metric": "one-site replacement with cell and composition invariants"
+    },
+    "parity:place_guest_structure": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-build/tests/validation_fragments_guests.rs",
+      "metric": "guest clearance threshold and composition"
+    },
+    "cli:fragment": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fragments_guests.rs",
+      "metric": "49 library entries and dummy-atom embedding through the CLI"
+    },
+    "cli:substitute": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fragments_guests.rs",
+      "metric": "Si to Ge replacement and out-of-range rejection"
+    },
+    "cli:guest": {
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "49 fragments",
+      "tier": "ci",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fragments_guests.rs",
+      "metric": "O guest placement and clash rejection"
     }
   }
 }
