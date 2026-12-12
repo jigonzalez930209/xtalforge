@@ -139,6 +139,10 @@ fails when an export has no row or a `done` row has no test.
 | pymatgen adapter | `tests/corpus` | pymatgen 2026.10.24 | 1e-9 A cell, species, positions and occupancies on 71 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
 | Phonopy/RDKit adapters | representative objects | phonopy 4.14.0, RDKit 2026.9.3 | exact cell, positions, bonds and charges | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
 | Polymer WASM | same fixture | target density | 1 % density and CIF round-trip | `crates/xtalforge-wasm/tests/phase6_extra.rs` |
+| FF vibrations | analytic harmonic and methane | L0 | 3N-6 modes and positive IR intensities | `crates/xtalforge-ff/tests/vibrations.rs` |
+| FF thermochemistry | analytic ZPE and entropy | L0 | ZPE, entropy and pressure trends | `crates/xtalforge-ff/tests/thermo.rs` |
+| FF optimization | UFF minima and EOS | L0 | FIRE/L-BFGS minima and cell relaxation | `crates/xtalforge-ff/tests/optimize.rs` |
+| FF atom types | UFF reference rows | L0 | parameter rows and equilibrium bonds | `crates/xtalforge-ff/tests/uff.rs` |
 | IR spectrum | water and methane | analytic dipole derivative | positive intensities and broadened curve | `crates/xtalforge-ff/tests/vibrations.rs` |
 | Born-charge IR | diatomic and water | analytic dipole derivative | 1e-6 intensity match | `crates/xtalforge-ff/tests/ir_born.rs` |
 | Raman powder | synthetic tensors | analytic powder average | closed-form activity and broadening | `crates/xtalforge-ff/tests/raman.rs` |
