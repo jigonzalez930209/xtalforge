@@ -18,6 +18,10 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- EOS and convex-hull validation (Task 24.6.7): the Birch-Murnaghan,
+  Vinet and Murnaghan fits match pymatgen and ASE to 1e-5 relative, and the
+  pymatgen `PhaseDiagram` hull distances and decompositions match to
+  1e-9 eV/atom.
 - CIF read and P1 validation (Task 24.2.3): all 52 readable corpus and
   catalogue CIFs match the gemmi-expanded sites at 5e-4 A (special-position
   rounding), pymatgen density at 1e-3 relative, and the full-cell formula,
