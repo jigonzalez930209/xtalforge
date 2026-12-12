@@ -42,6 +42,10 @@ essential release, then `0.x.y`).
   individual hydrogens, minimize, charges and vibrations steps exactly. The
   MOF strip-restore pass needs explicit bond orders and is tracked as
   Task 24.7.16.
+- Neutron powder diffraction (Task 24.10.1): NaCl, Si, CaF2 and LiH match
+  pymatgen's `NDCalculator` at 1.5406 Angstrom, with reflection positions
+  exact to 7.1e-14 degrees and Lorentz-corrected normalized intensities to
+  1.5e-15 relative. The GSAS-II cross-check is tracked as Task 24.10.7.
 - LJ transport and equation of state (Task 24.7.14): a 100 ps Langevin
   trajectory reproduces ASE's liquid-argon RDF within 0.133 and the
   diffusion coefficient within 3.0 %. The Johnson, Zollweg and Gubbins
