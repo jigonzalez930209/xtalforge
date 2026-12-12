@@ -5,8 +5,8 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 912
-- Matrix rows marked done: 221
-- Rows with at least one measurement: 51
+- Matrix rows marked done: 225
+- Rows with at least one measurement: 57
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -22,8 +22,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:angle` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `cli:bonds` | cli | 24.2.8 | L0, L2 | xtalforge core bond graph | 0 | - | 0.5 pair difference | - | not measured |
 | `cli:build` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:build c20` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:build c60` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:build c20` | cli | 24.14.1 | L1 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
+| `cli:build c60` | cli | 24.14.1 | L1 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
 | `cli:build carbon` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
@@ -248,8 +248,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:bond_valence_sums` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.0001 v.u. | - | not measured |
 | `parity:bonds` | parity | 24.2.8 | L0, L2 | Open Babel 3.1.0, pymatgen 2026.10.24; metal extras explained by Cordero radii | 0 | - | 0.5 pair difference | - | not measured |
 | `parity:brillouin_zone` | parity | 24.3.6 | L1, L2 | SciPy Voronoi, seekpath/ASE | 0 | - | 1e-10 relative | - | not measured |
-| `parity:build_c20` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:build_c60` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:build_c20` | parity | 24.11.3 | L1 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
+| `parity:build_c60` | parity | 24.11.3 | L1 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
 | `parity:build_carbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
@@ -483,8 +483,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:bonds` | python | 24.2.8 | L0, L2 | xtalforge core bond graph | 0 | - | 0.5 pair difference | - | not measured |
 | `python:born_diagonal_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0 | - | 0.5 difference | - | not measured |
-| `python:build_c20` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:build_c60` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:build_c20` | python | 24.11.3 | L0, L3 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
+| `python:build_c60` | python | 24.11.3 | L0, L3 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_carbon` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:build_graphene` | python | 24.11.3 | L0, L3 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |

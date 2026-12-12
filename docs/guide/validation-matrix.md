@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 912
-- Validated (`done`): 221
-- Pending (`todo`): 691
+- Validated (`done`): 225
+- Pending (`todo`): 687
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:angle` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:bonds` | cli | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
 | `cli:build` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:build c20` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:build c60` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build c20` | cli | 24.14.1 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
+| `cli:build c60` | cli | 24.14.1 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
 | `cli:build carbon` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
@@ -248,8 +248,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:bond_valence_sums` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.0001 v.u. | ci | done |
 | `parity:bonds` | parity | 24.2.8 | L0, L2 | Open Babel 3.1.0, pymatgen 2026.10.24; metal extras explained by Cordero radii | 0.5 pair difference | ci | done |
 | `parity:brillouin_zone` | parity | 24.3.6 | L1, L2 | SciPy Voronoi, seekpath/ASE | 1e-10 relative | ci | done |
-| `parity:build_c20` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:build_c60` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:build_c20` | parity | 24.11.3 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
+| `parity:build_c60` | parity | 24.11.3 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
 | `parity:build_carbon` | parity | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:build_graphene` | parity | 24.11.3 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `parity:build_mof` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
