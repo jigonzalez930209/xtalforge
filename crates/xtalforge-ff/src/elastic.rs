@@ -55,6 +55,71 @@ pub struct ElasticTensor {
     pub evaluations: usize,
 }
 
+impl ElasticTensor {
+    /// Builds the tensor and its derived moduli from a stiffness matrix.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::InvalidInput`] when the matrix is singular or not
+    /// finite.
+    pub fn from_stiffness(stiffness: [[f64; 6]; 6]) -> Result<Self, Error> {
+        if !stiffness.iter().flatten().all(|value| value.is_finite()) {
+            return Err(Error::InvalidInput(
+                "the stiffness matrix must be finite".to_owned(),
+            ));
+        }
+        let Some(compliance) = inverse6(stiffness) else {
+            return Err(Error::InvalidInput(
+                "the stiffness matrix is singular".to_owned(),
+            ));
+        };
+        let bulk_voigt = (stiffness[0][0]
+            + stiffness[1][1]
+            + stiffness[2][2]
+            + 2.0 * (stiffness[0][1] + stiffness[0][2] + stiffness[1][2]))
+            / 9.0;
+        let shear_voigt = (stiffness[0][0] + stiffness[1][1] + stiffness[2][2]
+            - (stiffness[0][1] + stiffness[0][2] + stiffness[1][2])
+            + 3.0 * (stiffness[3][3] + stiffness[4][4] + stiffness[5][5]))
+            / 15.0;
+        let bulk_reuss = 1.0
+            / (compliance[0][0]
+                + compliance[1][1]
+                + compliance[2][2]
+                + 2.0 * (compliance[0][1] + compliance[0][2] + compliance[1][2]));
+        let shear_reuss = 15.0
+            / (4.0 * (compliance[0][0] + compliance[1][1] + compliance[2][2])
+                - 4.0 * (compliance[0][1] + compliance[0][2] + compliance[1][2])
+                + 3.0 * (compliance[3][3] + compliance[4][4] + compliance[5][5]));
+        let bulk_hill = 0.5 * (bulk_voigt + bulk_reuss);
+        let shear_hill = 0.5 * (shear_voigt + shear_reuss);
+        let young = if shear_hill.abs() > 1e-12 {
+            9.0 * bulk_hill * shear_hill / (3.0 * bulk_hill + shear_hill)
+        } else {
+            0.0
+        };
+        let poisson = if bulk_hill.abs() > 1e-12 {
+            (3.0 * bulk_hill - 2.0 * shear_hill) / (2.0 * (3.0 * bulk_hill + shear_hill))
+        } else {
+            0.0
+        };
+        Ok(Self {
+            stiffness,
+            compliance,
+            bulk_modulus_voigt: bulk_voigt,
+            bulk_modulus_reuss: bulk_reuss,
+            bulk_modulus_hill: bulk_hill,
+            shear_modulus_voigt: shear_voigt,
+            shear_modulus_reuss: shear_reuss,
+            shear_modulus_hill: shear_hill,
+            young_modulus: young,
+            poisson_ratio: poisson,
+            stable: cholesky(stiffness).is_some(),
+            evaluations: 0,
+        })
+    }
+}
+
 /// Computes the elastic tensor by central differences of the stress.
 ///
 /// # Errors
