@@ -2615,7 +2615,7 @@
       "test": "crates/xtalforge-build/tests/validation_smiles_rdkit.rs",
       "tolerance": 1e-12,
       "unit": "mismatches",
-      "metric": "22-molecule exact graphs plus the 1,000-molecule ChemBL campaign (1000 parsed, 999 graph, 68 isomeric)",
+      "metric": "22-molecule exact graphs plus the 1,000-molecule ChemBL campaign (1000 parsed, 1000 graph, 77 isomeric)",
       "oracle": [
         "L2"
       ],
@@ -2628,7 +2628,7 @@
       "test": "crates/xtalforge-build/tests/validation_smiles_rdkit.rs",
       "tolerance": 1e-12,
       "unit": "mismatches",
-      "metric": "22-molecule exact graphs plus the 1,000-molecule ChemBL campaign (1000 parsed, 999 graph, 68 isomeric)",
+      "metric": "22-molecule exact graphs plus the 1,000-molecule ChemBL campaign (1000 parsed, 1000 graph, 77 isomeric)",
       "oracle": [
         "L2"
       ],
