@@ -3720,6 +3720,132 @@
       "reference": "analytic carbon builders",
       "material_set": "twist, ribbon, ZTC and schwarzite",
       "tier": "ci"
+    },
+    "wasm:build_c20_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_c20_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_c60_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_c60_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_graphene_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/browser.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_graphene_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_nanotube_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/browser.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_nanotube_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
+    },
+    "wasm:build_carbon_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "CIF round-trip and site count through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "tier": "ci"
     }
   }
 }

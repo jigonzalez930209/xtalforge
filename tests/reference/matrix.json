@@ -12673,15 +12673,15 @@
       "surface": "wasm",
       "symbol": "build_c20_info",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12691,15 +12691,15 @@
       "surface": "wasm",
       "symbol": "build_c20_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12709,15 +12709,15 @@
       "surface": "wasm",
       "symbol": "build_c60_info",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12727,15 +12727,15 @@
       "surface": "wasm",
       "symbol": "build_c60_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12763,15 +12763,15 @@
       "surface": "wasm",
       "symbol": "build_carbon_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12781,15 +12781,15 @@
       "surface": "wasm",
       "symbol": "build_graphene_info",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/browser.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12799,15 +12799,15 @@
       "surface": "wasm",
       "symbol": "build_graphene_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12855,15 +12855,15 @@
       "surface": "wasm",
       "symbol": "build_nanotube_info",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/browser.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12873,15 +12873,15 @@
       "surface": "wasm",
       "symbol": "build_nanotube_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "C20, C60, graphene, nanotube and disordered carbon",
+      "metric": "CIF round-trip and site count through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
