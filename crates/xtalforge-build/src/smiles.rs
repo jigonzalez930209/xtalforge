@@ -29,6 +29,8 @@ pub struct SmilesBond {
     pub b: usize,
     /// Bond order (`1`, `2`, `3` or `1.5` for aromatic).
     pub order: f64,
+    /// Directional single-bond marker: `Some(true)` for `/`, `Some(false)` for `\`.
+    pub direction: Option<bool>,
 }
 
 /// A parsed molecular graph.
@@ -65,9 +67,11 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
     let mut bonds = Vec::new();
     let mut stack = Vec::new();
     let mut previous: Option<usize> = None;
-    let mut rings: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
+    let mut rings: std::collections::BTreeMap<String, (usize, Option<bool>)> =
+        std::collections::BTreeMap::new();
     let mut order = 1.0;
     let mut explicit = false;
+    let mut direction = None;
     let mut characters = text.chars().peekable();
     while let Some(character) = characters.next() {
         match character {
@@ -79,6 +83,7 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 stack.push(current);
                 order = 1.0;
                 explicit = false;
+                direction = None;
             }
             ')' => {
                 let Some(parent) = stack.pop() else {
@@ -87,6 +92,7 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 previous = Some(parent);
                 order = 1.0;
                 explicit = false;
+                direction = None;
             }
             '-' => {
                 order = 1.0;
@@ -104,9 +110,15 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 order = 1.5;
                 explicit = true;
             }
-            '/' | '\\' => {
+            '/' => {
                 order = 1.0;
                 explicit = true;
+                direction = Some(true);
+            }
+            '\\' => {
+                order = 1.0;
+                explicit = true;
+                direction = Some(false);
             }
             '.' => {
                 if previous.is_none() || !rings.is_empty() {
@@ -117,6 +129,7 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 previous = None;
                 order = 1.0;
                 explicit = false;
+                direction = None;
             }
             '1'..='9' => {
                 let Some(current) = previous else {
@@ -125,12 +138,21 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     ));
                 };
                 let key = character.to_string();
-                if let Some(other) = rings.remove(&key) {
-                    push_bond(other, current, order, explicit, &atoms, &mut bonds);
+                if let Some((other, opening)) = rings.remove(&key) {
+                    push_bond(
+                        other,
+                        current,
+                        order,
+                        explicit,
+                        direction.or(opening),
+                        &atoms,
+                        &mut bonds,
+                    );
                     order = 1.0;
                     explicit = false;
+                    direction = None;
                 } else {
-                    rings.insert(key, current);
+                    rings.insert(key, (current, direction));
                 }
             }
             '%' => {
@@ -155,12 +177,21 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     ));
                 };
                 let key = format!("%{first}{second}");
-                if let Some(other) = rings.remove(&key) {
-                    push_bond(other, current, order, explicit, &atoms, &mut bonds);
+                if let Some((other, opening)) = rings.remove(&key) {
+                    push_bond(
+                        other,
+                        current,
+                        order,
+                        explicit,
+                        direction.or(opening),
+                        &atoms,
+                        &mut bonds,
+                    );
                     order = 1.0;
                     explicit = false;
+                    direction = None;
                 } else {
-                    rings.insert(key, current);
+                    rings.insert(key, (current, direction));
                 }
             }
             '[' => {
@@ -174,10 +205,13 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 let atom = bracket_atom(&inner)?;
                 let index = atoms.len();
                 atoms.push(atom);
-                attach(previous, index, order, explicit, &atoms, &mut bonds);
+                attach(
+                    previous, index, order, explicit, direction, &atoms, &mut bonds,
+                );
                 previous = Some(index);
                 order = 1.0;
                 explicit = false;
+                direction = None;
             }
             '*' => {
                 let index = atoms.len();
@@ -189,19 +223,25 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     isotope: None,
                     stereo: None,
                 });
-                attach(previous, index, order, explicit, &atoms, &mut bonds);
+                attach(
+                    previous, index, order, explicit, direction, &atoms, &mut bonds,
+                );
                 previous = Some(index);
                 order = 1.0;
                 explicit = false;
+                direction = None;
             }
             _ => {
                 let (atom, width) = organic_atom(character, &mut characters)?;
                 let index = atoms.len();
                 atoms.push(atom);
-                attach(previous, index, order, explicit, &atoms, &mut bonds);
+                attach(
+                    previous, index, order, explicit, direction, &atoms, &mut bonds,
+                );
                 previous = Some(index);
                 order = 1.0;
                 explicit = false;
+                direction = None;
                 let _ = width;
             }
         }
@@ -222,11 +262,12 @@ fn attach(
     index: usize,
     order: f64,
     explicit: bool,
+    direction: Option<bool>,
     atoms: &[SmilesAtom],
     bonds: &mut Vec<SmilesBond>,
 ) {
     if let Some(previous) = previous {
-        push_bond(previous, index, order, explicit, atoms, bonds);
+        push_bond(previous, index, order, explicit, direction, atoms, bonds);
     }
 }
 
@@ -235,6 +276,7 @@ fn push_bond(
     b: usize,
     order: f64,
     explicit: bool,
+    direction: Option<bool>,
     atoms: &[SmilesAtom],
     bonds: &mut Vec<SmilesBond>,
 ) {
@@ -242,6 +284,7 @@ fn push_bond(
         a,
         b,
         order: inferred_order(atoms, a, b, order, explicit),
+        direction,
     });
 }
 
