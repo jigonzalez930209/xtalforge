@@ -73,6 +73,27 @@ fn doctor_reports_capabilities_and_diagnostics() {
 }
 
 #[test]
+fn hydrogens_adds_four_atoms_to_methane() {
+    let path =
+        std::env::temp_dir().join(format!("xtalforge-cli-methane-{}.xyz", std::process::id()));
+    std::fs::write(&path, "1\nmethane\nC 0 0 0\n").expect("write methane");
+    let output = run(&["--json", "hydrogens", &path.to_string_lossy()]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let sites = value["structure"]["sites"].as_array().expect("sites");
+    assert_eq!(sites.len(), 5);
+    assert_eq!(
+        sites.iter().filter(|site| site["element"] == "H").count(),
+        4
+    );
+    let _ = std::fs::remove_file(path);
+}
+
+#[test]
 fn a_pipeline_reads_stdin_and_writes_stdout() {
     let first = run(&["supercell", SILICON, "2", "2", "2", "--out", "-"]);
     assert!(first.status.success());

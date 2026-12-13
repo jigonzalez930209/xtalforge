@@ -41,6 +41,30 @@ fn ff_energy_and_types() {
 }
 
 #[test]
+fn ff_prepare_reports_the_skipped_stages() {
+    let path = corpus("simple/Si.cif");
+    let output = run(&[
+        "--json",
+        "ff",
+        "prepare",
+        &path,
+        "--no-minimize",
+        "--no-charges",
+    ]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let steps = value["steps"].as_array().expect("steps");
+    assert_eq!(steps.len(), 10);
+    assert_eq!(steps[4]["name"], "minimize");
+    assert_eq!(steps[4]["done"], false);
+    assert!(value["structure"].is_object());
+}
+
+#[test]
 fn ff_engines_lists_uff() {
     let output = run(&["--json", "ff", "engines"]);
     assert!(output.status.success());
