@@ -86,6 +86,8 @@ impl AcsfDescriptor {
 struct Neighbor {
     index: usize,
     distance: f64,
+    /// Cartesian position of the periodic image, relative to the cell origin.
+    position: [f64; 3],
 }
 
 /// Computes ACSF features for a structure.
@@ -115,31 +117,36 @@ pub fn acsf(structure: &Structure, options: &AcsfOptions) -> Result<AcsfDescript
     for (index, element) in elements.iter().enumerate() {
         element_index.insert(element.clone(), index);
     }
-    let positions: Vec<[f64; 3]> = p1
-        .atoms
-        .iter()
-        .map(|atom| p1.lattice.to_cart(atom.frac))
-        .collect();
     let raw = neighbors(structure, options.cutoff)?;
     let mut lists: Vec<Vec<Neighbor>> = vec![Vec::new(); p1.atoms.len()];
     for neighbor in &raw {
-        if neighbor.i == neighbor.j {
-            continue;
-        }
-        let from = p1.lattice.to_cart(p1.atoms[neighbor.i].frac);
+        let reverse = p1.lattice.to_cart([
+            p1.atoms[neighbor.i].frac[0] - neighbor.image[0] as f64,
+            p1.atoms[neighbor.i].frac[1] - neighbor.image[1] as f64,
+            p1.atoms[neighbor.i].frac[2] - neighbor.image[2] as f64,
+        ]);
         let to = p1.lattice.to_cart([
             p1.atoms[neighbor.j].frac[0] + neighbor.image[0] as f64,
             p1.atoms[neighbor.j].frac[1] + neighbor.image[1] as f64,
             p1.atoms[neighbor.j].frac[2] + neighbor.image[2] as f64,
         ]);
-        let _ = (to, from);
+        if neighbor.i == neighbor.j {
+            lists[neighbor.i].push(Neighbor {
+                index: neighbor.i,
+                distance: neighbor.distance,
+                position: to,
+            });
+            continue;
+        }
         lists[neighbor.i].push(Neighbor {
             index: neighbor.j,
             distance: neighbor.distance,
+            position: to,
         });
         lists[neighbor.j].push(Neighbor {
             index: neighbor.i,
             distance: neighbor.distance,
+            position: reverse,
         });
     }
     let n_elements = elements.len();
@@ -161,13 +168,10 @@ pub fn acsf(structure: &Structure, options: &AcsfOptions) -> Result<AcsfDescript
             names.push(format!("G3_{element}_{index}"));
         }
     }
-    for first in 0..n_elements {
-        for second in first..n_elements {
+    for high in 0..n_elements {
+        for low in 0..=high {
             for (index, _) in options.g4.iter().enumerate() {
-                names.push(format!(
-                    "G4_{}_{}_{}",
-                    elements[first], elements[second], index
-                ));
+                names.push(format!("G4_{}_{}_{}", elements[high], elements[low], index));
             }
         }
     }
@@ -213,63 +217,56 @@ pub fn acsf(structure: &Structure, options: &AcsfOptions) -> Result<AcsfDescript
             }
             let _ = target_index;
         }
-        for first in 0..n_elements {
-            for second in first..n_elements {
-                let mut g4 = vec![0.0; n_g4];
-                for neighbor_j in list {
-                    if element_index
-                        .get(&p1.atoms[neighbor_j.index].element)
-                        .copied()
-                        != Some(first)
-                    {
-                        continue;
-                    }
-                    for neighbor_k in list {
-                        if neighbor_k.index >= neighbor_j.index {
-                            continue;
-                        }
-                        if element_index
-                            .get(&p1.atoms[neighbor_k.index].element)
-                            .copied()
-                            != Some(second)
-                        {
-                            continue;
-                        }
-                        let jk = [
-                            positions[neighbor_k.index][0] - positions[neighbor_j.index][0],
-                            positions[neighbor_k.index][1] - positions[neighbor_j.index][1],
-                            positions[neighbor_k.index][2] - positions[neighbor_j.index][2],
-                        ];
-                        let r_jk = (jk[0] * jk[0] + jk[1] * jk[1] + jk[2] * jk[2]).sqrt();
-                        if r_jk > options.cutoff {
-                            continue;
-                        }
-                        let costheta = 0.5 / (neighbor_j.distance * neighbor_k.distance)
+        let mut blocks = vec![vec![0.0; n_g4]; pair_count];
+        for (j_position, neighbor_j) in list.iter().enumerate() {
+            let Some(j_element) = element_index
+                .get(&p1.atoms[neighbor_j.index].element)
+                .copied()
+            else {
+                continue;
+            };
+            for neighbor_k in &list[..j_position] {
+                let Some(k_element) = element_index
+                    .get(&p1.atoms[neighbor_k.index].element)
+                    .copied()
+                else {
+                    continue;
+                };
+                let jk = [
+                    neighbor_k.position[0] - neighbor_j.position[0],
+                    neighbor_k.position[1] - neighbor_j.position[1],
+                    neighbor_k.position[2] - neighbor_j.position[2],
+                ];
+                let r_jk = (jk[0] * jk[0] + jk[1] * jk[1] + jk[2] * jk[2]).sqrt();
+                if r_jk > options.cutoff {
+                    continue;
+                }
+                let costheta = 0.5 / (neighbor_j.distance * neighbor_k.distance)
+                    * (neighbor_j.distance * neighbor_j.distance
+                        + neighbor_k.distance * neighbor_k.distance
+                        - r_jk * r_jk);
+                let fc4 = cutoff_function(neighbor_j.distance, options.cutoff)
+                    * cutoff_function(neighbor_k.distance, options.cutoff)
+                    * cutoff_function(r_jk, options.cutoff);
+                if fc4 == 0.0 {
+                    continue;
+                }
+                let block = pair_block(j_element, k_element);
+                for (index, [eta, zeta, lambda]) in options.g4.iter().enumerate() {
+                    blocks[block][index] += 2.0
+                        * (0.5 * (1.0 + lambda * costheta)).powf(*zeta)
+                        * (-eta
                             * (neighbor_j.distance * neighbor_j.distance
                                 + neighbor_k.distance * neighbor_k.distance
-                                - r_jk * r_jk);
-                        let fc4 = cutoff_function(neighbor_j.distance, options.cutoff)
-                            * cutoff_function(neighbor_k.distance, options.cutoff)
-                            * cutoff_function(r_jk, options.cutoff);
-                        if fc4 == 0.0 {
-                            continue;
-                        }
-                        for (index, [eta, zeta, lambda]) in options.g4.iter().enumerate() {
-                            g4[index] += 2.0
-                                * (0.5 * (1.0 + lambda * costheta)).powf(*zeta)
-                                * (-eta
-                                    * (neighbor_j.distance * neighbor_j.distance
-                                        + neighbor_k.distance * neighbor_k.distance
-                                        + r_jk * r_jk))
-                                    .exp()
-                                * fc4;
-                        }
-                    }
+                                + r_jk * r_jk))
+                            .exp()
+                        * fc4;
                 }
-                let block = first * n_elements - first * (first + 1) / 2 + second;
-                for (index, value) in g4.iter().enumerate() {
-                    row[offset + block * n_g4 + index] = *value;
-                }
+            }
+        }
+        for (block, values) in blocks.iter().enumerate() {
+            for (index, value) in values.iter().enumerate() {
+                row[offset + block * n_g4 + index] = *value;
             }
         }
         rows.push(row);
@@ -290,6 +287,15 @@ pub fn acsf(structure: &Structure, options: &AcsfOptions) -> Result<AcsfDescript
         n_features,
         names,
     })
+}
+
+fn pair_block(first: usize, second: usize) -> usize {
+    let (low, high) = if first <= second {
+        (first, second)
+    } else {
+        (second, first)
+    };
+    high * (high + 1) / 2 + low
 }
 
 fn cutoff_function(distance: f64, cutoff: f64) -> f64 {

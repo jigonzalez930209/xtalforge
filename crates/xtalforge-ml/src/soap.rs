@@ -110,8 +110,10 @@ pub fn soap_power_spectrum(
     }
     let basis = RadialBasis::new(options);
     let mut per_centre: Vec<Option<Vec<f64>>> = vec![None; p1.atoms.len()];
-    let raw = neighbors(structure, options.cutoff)?;
-    let mut neighbour_lists: Vec<Vec<([f64; 3], f64)>> = vec![Vec::new(); p1.atoms.len()];
+    let padding = options.sigma * (-2.0 * 1e-3_f64.ln()).sqrt();
+    let neighbour_radius = options.cutoff + padding;
+    let raw = neighbors(structure, neighbour_radius)?;
+    let mut neighbour_lists: Vec<Vec<([f64; 3], f64, bool)>> = vec![Vec::new(); p1.atoms.len()];
     for neighbor in &raw {
         if neighbor.i == neighbor.j && neighbor.distance < 1e-8 {
             continue;
@@ -146,12 +148,13 @@ pub fn soap_power_spectrum(
             target[1] - from[1],
             target[2] - from[2],
         ];
+        let self_image = neighbor.i == neighbor.j;
         if let Some(list) = neighbour_lists.get_mut(neighbor.i) {
-            list.push((delta, neighbor.distance));
+            list.push((delta, neighbor.distance, self_image));
         }
         let reverse = [-delta[0], -delta[1], -delta[2]];
         if let Some(list) = neighbour_lists.get_mut(neighbor.j) {
-            list.push((reverse, neighbor.distance));
+            list.push((reverse, neighbor.distance, self_image));
         }
     }
     let mut layout = Vec::new();
@@ -165,8 +168,8 @@ pub fn soap_power_spectrum(
     for (index, list) in neighbour_lists.iter().enumerate() {
         let mut coefficients = vec![0.0; (options.n_max) * (options.l_max + 1).pow(2)];
         basis.accumulate_self(&mut coefficients);
-        for (delta, distance) in list {
-            if *distance < 1e-10 || *distance >= options.cutoff {
+        for (delta, distance, self_image) in list {
+            if *distance < 1e-10 || *distance >= neighbour_radius {
                 continue;
             }
             let unit = [
@@ -174,7 +177,9 @@ pub fn soap_power_spectrum(
                 delta[1] / distance,
                 delta[2] / distance,
             ];
-            basis.accumulate(unit, *distance, &mut coefficients);
+            // DScribe counts the two images of a centre atom as one.
+            let weight = if *self_image { 0.5 } else { 1.0 };
+            basis.accumulate(unit, *distance, weight, &mut coefficients);
         }
         let mut row = Vec::with_capacity(layout.len());
         for [l, k, kd] in &layout {
@@ -313,7 +318,7 @@ impl RadialBasis {
         }
     }
 
-    fn accumulate(&self, unit: [f64; 3], distance: f64, coefficients: &mut [f64]) {
+    fn accumulate(&self, unit: [f64; 3], distance: f64, weight: f64, coefficients: &mut [f64]) {
         let r2 = distance * distance;
         let x = unit[0] * distance;
         let y = unit[1] * distance;
@@ -339,7 +344,7 @@ impl RadialBasis {
                     for k in 0..self.n_max {
                         radial += self.betas[l][n][k] * exp_terms[k];
                     }
-                    coefficients[n * degree + l * l + m] += radial * harmonic;
+                    coefficients[n * degree + l * l + m] += radial * harmonic * weight;
                 }
             }
         }
