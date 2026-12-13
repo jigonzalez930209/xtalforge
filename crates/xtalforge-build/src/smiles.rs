@@ -95,27 +95,45 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 direction = None;
             }
             '-' => {
+                if explicit {
+                    return Err(Error::InvalidInput("consecutive bond symbols".to_owned()));
+                }
                 order = 1.0;
                 explicit = true;
             }
             '=' => {
+                if explicit {
+                    return Err(Error::InvalidInput("consecutive bond symbols".to_owned()));
+                }
                 order = 2.0;
                 explicit = true;
             }
             '#' => {
+                if explicit {
+                    return Err(Error::InvalidInput("consecutive bond symbols".to_owned()));
+                }
                 order = 3.0;
                 explicit = true;
             }
             ':' => {
+                if explicit {
+                    return Err(Error::InvalidInput("consecutive bond symbols".to_owned()));
+                }
                 order = 1.5;
                 explicit = true;
             }
             '/' => {
+                if explicit {
+                    return Err(Error::InvalidInput("consecutive bond symbols".to_owned()));
+                }
                 order = 1.0;
                 explicit = true;
                 direction = Some(true);
             }
             '\\' => {
+                if explicit {
+                    return Err(Error::InvalidInput("consecutive bond symbols".to_owned()));
+                }
                 order = 1.0;
                 explicit = true;
                 direction = Some(false);
@@ -153,6 +171,9 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     direction = None;
                 } else {
                     rings.insert(key, (current, direction));
+                    order = 1.0;
+                    explicit = false;
+                    direction = None;
                 }
             }
             '%' => {
@@ -192,15 +213,23 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     direction = None;
                 } else {
                     rings.insert(key, (current, direction));
+                    order = 1.0;
+                    explicit = false;
+                    direction = None;
                 }
             }
             '[' => {
                 let mut inner = String::new();
+                let mut closed = false;
                 for next in characters.by_ref() {
                     if next == ']' {
+                        closed = true;
                         break;
                     }
                     inner.push(next);
+                }
+                if !closed {
+                    return Err(Error::InvalidInput("unclosed bracket atom".to_owned()));
                 }
                 let atom = bracket_atom(&inner)?;
                 let index = atoms.len();
@@ -435,18 +464,22 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
             }
             '+' => {
                 if sign == 0 {
+                    charge = 1;
+                } else {
                     charge += 1;
                 }
                 sign = 1;
             }
             '-' => {
                 if sign == 0 {
+                    charge = -1;
+                } else {
                     charge -= 1;
                 }
                 sign = -1;
             }
             value if value.is_ascii_digit() && sign != 0 => {
-                charge += sign * value.to_digit(10).unwrap_or(0) as i32;
+                charge = sign * value.to_digit(10).unwrap_or(0) as i32;
                 sign = 0;
             }
             _ => {}
