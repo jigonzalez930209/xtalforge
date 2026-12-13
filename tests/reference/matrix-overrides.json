@@ -9225,6 +9225,149 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/agent.rs",
       "metric": "load and info script answers"
+    },
+    "cli:capabilities": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the installation report",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
+      "metric": "version, feature flags and engine probes"
+    },
+    "cli:completions": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the shell completion contract",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/docs.rs",
+      "metric": "all shell completion scripts are generated"
+    },
+    "cli:man": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the manual page contract",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/docs.rs",
+      "metric": "roff manual starts with the header"
+    },
+    "cli:formats": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the format registry",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "format registry entries are listed"
+    },
+    "cli:modules": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the module registry",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/interop.rs",
+      "metric": "builtin module registry is listed"
+    },
+    "cli:models": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the model catalogue",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "model catalogue is non-empty"
+    },
+    "parity:deprecation_warning": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the deprecation inventory",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge/tests/deprecations.rs",
+      "metric": "the 1.15 deprecation inventory is frozen"
+    },
+    "python:deprecation_warning": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the deprecation inventory",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_deprecations.py",
+      "metric": "Python warns once per deprecated name"
+    },
+    "wasm:deprecation_warning": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the deprecation inventory",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "WASM warns for the deprecated name"
+    },
+    "python:set_threads": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the threading contract",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "metric": "set_threads(1) reports success"
+    },
+    "python:ml_backends": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the ML backend report",
+      "material_set": "the CLI and deprecation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_ml.py",
+      "metric": "backend report lists torch, ase, mace, orb and mattersim"
     }
   }
 }

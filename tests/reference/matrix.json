@@ -370,17 +370,16 @@
       "surface": "cli",
       "symbol": "capabilities",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the installation report",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "version, feature flags and engine probes",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -442,17 +441,16 @@
       "surface": "cli",
       "symbol": "completions",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/docs.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the shell completion contract",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "all shell completion scripts are generated",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1566,17 +1564,16 @@
       "surface": "cli",
       "symbol": "formats",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the format registry",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "format registry entries are listed",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1984,17 +1981,16 @@
       "surface": "cli",
       "symbol": "man",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/docs.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the manual page contract",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "roff manual starts with the header",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -2291,17 +2287,16 @@
       "surface": "cli",
       "symbol": "models",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the model catalogue",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "model catalogue is non-empty",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2380,17 +2375,16 @@
       "surface": "cli",
       "symbol": "modules",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/interop.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the module registry",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "builtin module registry is listed",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -4495,17 +4489,16 @@
       "surface": "parity",
       "symbol": "deprecation_warning",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge/tests/deprecations.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the deprecation inventory",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "the 1.15 deprecation inventory is frozen",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8681,17 +8674,16 @@
       "surface": "python",
       "symbol": "deprecation_warning",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_deprecations.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the deprecation inventory",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "Python warns once per deprecated name",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9874,17 +9866,16 @@
       "surface": "python",
       "symbol": "ml_backends",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the ML backend report",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "backend report lists torch, ase, mace, orb and mattersim",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -11429,17 +11420,16 @@
       "surface": "python",
       "symbol": "set_threads",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the threading contract",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "set_threads(1) reports success",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -12866,17 +12856,16 @@
       "surface": "wasm",
       "symbol": "deprecation_warning",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the deprecation inventory",
+      "material_set": "the CLI and deprecation fixtures",
+      "metric": "WASM warns for the deprecated name",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
