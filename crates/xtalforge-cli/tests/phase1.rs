@@ -171,6 +171,37 @@ fn supercell_out_infers_the_format_from_the_extension() {
 }
 
 #[test]
+fn optimal_supercell_reports_the_requested_cells() {
+    let output = run(&[
+        "--json",
+        "features",
+        "optimal-supercell",
+        &corpus("simple/Si.cif"),
+        "8",
+    ]);
+    let stdout = String::from_utf8(output.stdout).expect("stdout");
+    let first = stdout.lines().next().expect("summary line");
+    let value: serde_json::Value = serde_json::from_str(first).expect("summary JSON");
+    assert_eq!(value["cells"], 8);
+    assert!(value["n_atoms"].as_u64().expect("n_atoms") > 8);
+    let matrix = value["matrix"].as_array().expect("matrix");
+    let rows = matrix
+        .iter()
+        .map(|row| {
+            row.as_array()
+                .expect("row")
+                .iter()
+                .map(|entry| entry.as_f64().expect("entry"))
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let determinant = rows[0][0] * (rows[1][1] * rows[2][2] - rows[1][2] * rows[2][1])
+        - rows[0][1] * (rows[1][0] * rows[2][2] - rows[1][2] * rows[2][0])
+        + rows[0][2] * (rows[1][0] * rows[2][1] - rows[1][1] * rows[2][0]);
+    assert!((determinant.abs() - 8.0).abs() < 1e-9);
+}
+
+#[test]
 fn slab_json_contains_the_cut_structure() {
     let output = run(&[
         "--json",
