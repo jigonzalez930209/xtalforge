@@ -1392,6 +1392,19 @@ Rules:
   OpenSMILES cases, stereo/isotopes/large ring closures, and the
   embedded-geometry check (0.05 Å, 5°). The writer branch placement and the
   22-molecule round-trip already pass in `validation_smiles_rdkit.rs`.
+  Result: the ChemBL 1,000-molecule campaign parses 983/1,000, matches the
+  RDKit heavy-atom graph in 570 cases and the isomeric graph in 39. The gaps
+  are 15 `%` ring closures, one `[3H]` isotope, one molecule with more than
+  nine open rings, stereo `@`/`@@` (ignored by the parser) and 396 writer
+  round-trips that RDKit cannot parse, mostly large fused-ring peptides.
+  Covered by `test_smiles_campaign.py` and the recorded fixture. The
+  remaining parser/writer work is tracked in Tasks 24.11.9 and 24.11.10.
+- [ ] 24.11.9 `%nn` ring closures and isotope prefixes
+  Description: parse `%10`-style ring closures and `[2H]`/`[3H]` isotope
+  prefixes, then re-run the 1,000-molecule campaign.
+- [ ] 24.11.10 Writer validity for large fused-ring molecules
+  Description: make the depth-first SMILES writer emit RDKit-parseable
+  strings for the 396 large ChemBL molecules that currently fail.
   Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
   CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
