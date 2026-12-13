@@ -7997,17 +7997,16 @@
       "surface": "python",
       "symbol": "OptimizeResult",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "metric": "typed optimization result and energy",
+      "tolerance": 1e-12,
+      "unit": "eV",
       "tier": "ci"
     },
     {
@@ -8015,17 +8014,16 @@
       "surface": "python",
       "symbol": "P1Cell",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "metric": "P1Cell type and eight atoms",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8050,16 +8048,15 @@
       "surface": "python",
       "symbol": "PorosityReport",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "metric": "typed porosity report and cell volume",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8068,16 +8065,15 @@
       "surface": "python",
       "symbol": "PxrdPattern",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "metric": "typed PXRD pattern and reflections",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

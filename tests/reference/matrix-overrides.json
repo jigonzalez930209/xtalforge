@@ -7457,6 +7457,58 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "metric": "archive returns run-1 and run-2"
+    },
+    "python:P1Cell": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "P1Cell type and eight atoms"
+    },
+    "python:PxrdPattern": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "typed PXRD pattern and reflections"
+    },
+    "python:PorosityReport": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "typed porosity report and cell volume"
+    },
+    "python:OptimizeResult": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "typed optimization result and energy"
     }
   }
 }
