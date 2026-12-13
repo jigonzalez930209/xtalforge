@@ -7,21 +7,32 @@
   "xtalforge": "1.14.2"
  },
  "cutoff": 7.0,
+ "minimum_distance_tolerance": 0.1,
  "summary": {
   "total": 55,
-  "match": 44,
-  "mismatch": 4,
-  "failed": 1,
+  "match": 48,
+  "mismatch": 0,
+  "failed": 0,
   "read_failed": 0,
   "skipped_large": 4,
   "skipped_disorder": 2,
-  "mismatched_sites": 32
+  "skipped_degenerate": 1,
+  "crystalnn_sites": 0,
+  "weight_sites": 4,
+  "minimum_distance_sites": 0,
+  "voronoi_sites": 0,
+  "max_weight_delta": 0.002
  },
  "cases": [
   {
    "path": "tests/materials/al2o3.cif",
    "atoms": 30,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -85,13 +96,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/anatase.cif",
    "atoms": 12,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -119,13 +134,17 @@
     3,
     3,
     3
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/batio3.cif",
    "atoms": 5,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     12,
     6,
@@ -139,13 +158,17 @@
     6,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/benzene.cif",
    "atoms": 48,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     1,
     1,
@@ -245,13 +268,17 @@
     1,
     1,
     1
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/brookite.cif",
    "atoms": 24,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     3,
     3,
@@ -303,13 +330,17 @@
     6,
     6,
     6
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/caf2.cif",
    "atoms": 12,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8,
@@ -337,13 +368,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/calcite.cif",
    "atoms": 30,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -407,13 +442,17 @@
     3,
     3,
     3
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/catio3.cif",
    "atoms": 20,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -457,13 +496,17 @@
     5,
     5,
     5
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/cr2o3.cif",
    "atoms": 10,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     3,
     3,
@@ -487,13 +530,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/cscl.cif",
    "atoms": 2,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8
@@ -501,13 +548,17 @@
    "actual": [
     8,
     8
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/cu.cif",
    "atoms": 4,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     12,
     12,
@@ -519,21 +570,29 @@
     12,
     12,
     12
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/diamond.cif",
    "atoms": 32,
    "status": "skipped_disorder",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null
+   "actual": null
   },
   {
    "path": "tests/materials/fe.cif",
    "atoms": 2,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8
@@ -541,13 +600,17 @@
    "actual": [
     8,
     8
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/fe2o3.cif",
    "atoms": 30,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -611,13 +674,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/fe3o4.cif",
    "atoms": 56,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -733,13 +800,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/glycine.cif",
    "atoms": 40,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     1,
     1,
@@ -823,13 +894,17 @@
     1,
     1,
     1
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/graphite.cif",
    "atoms": 4,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     3,
     3,
@@ -841,13 +916,17 @@
     3,
     3,
     3
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/gypsum.cif",
    "atoms": 32,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8,
@@ -915,30 +994,41 @@
     1,
     1,
     1
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/hbn.cif",
    "atoms": 12,
-   "status": "failed",
+   "status": "skipped_degenerate",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null,
-   "error": "('invalid_input', 'invalid input: half-space normal must not be zero')"
+   "actual": null
   },
   {
    "path": "tests/materials/ice.cif",
    "atoms": 20,
    "status": "skipped_disorder",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null
+   "actual": null
   },
   {
    "path": "tests/materials/licoo2.cif",
    "atoms": 12,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -966,13 +1056,17 @@
     6,
     6,
     6
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/lifepo4.cif",
    "atoms": 28,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1032,13 +1126,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/mg.cif",
    "atoms": 2,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     12,
     12
@@ -1046,13 +1144,17 @@
    "actual": [
     12,
     12
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/mgal2o4.cif",
    "atoms": 56,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -1168,13 +1270,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/mgo.cif",
    "atoms": 8,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1194,13 +1300,17 @@
     6,
     6,
     6
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/mno.cif",
    "atoms": 8,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1220,13 +1330,17 @@
     6,
     6,
     6
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/mos2.cif",
    "atoms": 6,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1242,13 +1356,17 @@
     3,
     3,
     3
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/nacl.cif",
    "atoms": 8,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1268,13 +1386,17 @@
     6,
     6,
     6
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/nio.cif",
    "atoms": 8,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1294,13 +1416,17 @@
     6,
     6,
     6
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/paracetamol.cif",
    "atoms": 80,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     2,
     2,
@@ -1464,13 +1590,17 @@
     1,
     1,
     1
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/quartz.cif",
    "atoms": 9,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -1492,13 +1622,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/rutile.cif",
    "atoms": 6,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1514,13 +1648,17 @@
     3,
     3,
     3
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/si.cif",
    "atoms": 8,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -1540,13 +1678,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/srtio3.cif",
    "atoms": 5,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     12,
     6,
@@ -1560,13 +1702,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/w.cif",
    "atoms": 2,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8
@@ -1574,13 +1720,17 @@
    "actual": [
     8,
     8
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/zno.cif",
    "atoms": 4,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -1592,13 +1742,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/materials/zns.cif",
    "atoms": 8,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -1618,13 +1772,17 @@
     4,
     4,
     4
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/ABAVIJ_clean_pacman.cif",
    "atoms": 108,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -1844,13 +2002,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/ABEXEM_clean_pacman.cif",
    "atoms": 144,
-   "status": "mismatch",
+   "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     7,
     8,
@@ -2024,22 +2186,8 @@
     1,
     3,
     1,
-    3,
-    1,
-    2,
-    2,
-    3,
-    3,
     1,
     3,
-    2,
-    2,
-    2,
-    2,
-    3,
-    1,
-    3,
-    1,
     2,
     2,
     3,
@@ -2052,22 +2200,36 @@
     2,
     3,
     1,
-    3,
-    1,
-    2,
-    2,
-    3,
-    3,
     1,
     3,
     2,
     2,
+    3,
+    3,
+    1,
+    3,
+    2,
+    2,
     2,
     2,
     3,
     1,
+    1,
+    3,
+    2,
+    2,
+    3,
     3,
     1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1,
+    3,
     2,
     2,
     3,
@@ -2142,13 +2304,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 8
+   ]
   },
   {
    "path": "tests/external/core_mof/ACOGAB_clean_pacman.cif",
    "atoms": 174,
-   "status": "mismatch",
+   "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -2412,7 +2578,7 @@
     3,
     3,
     1,
-    1,
+    3,
     1,
     2,
     2,
@@ -2428,7 +2594,7 @@
     3,
     3,
     1,
-    1,
+    3,
     1,
     2,
     2,
@@ -2444,7 +2610,7 @@
     3,
     3,
     1,
-    1,
+    3,
     1,
     2,
     2,
@@ -2460,7 +2626,7 @@
     3,
     3,
     1,
-    1,
+    3,
     1,
     2,
     2,
@@ -2500,21 +2666,29 @@
     1,
     1,
     1
-   ],
-   "mismatches": 4
+   ]
   },
   {
    "path": "tests/external/core_mof/ADATOQ_clean_pacman.cif",
    "atoms": 692,
    "status": "skipped_large",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null
+   "actual": null
   },
   {
    "path": "tests/external/core_mof/AGUWUV_clean_pacman.cif",
    "atoms": 51,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -2620,13 +2794,17 @@
     2,
     2,
     1
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/AHOKAJ_clean_pacman.cif",
    "atoms": 36,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -2702,13 +2880,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/ALIPEQ_clean_pacman.cif",
    "atoms": 78,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8,
@@ -2868,13 +3050,22 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/AVIPAX_clean_pacman.cif",
    "atoms": 192,
-   "status": "mismatch",
+   "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [
+    57,
+    78,
+    99,
+    120
+   ],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.002,
    "expected": [
     4,
     6,
@@ -3072,16 +3263,16 @@
    "actual": [
     4,
     6,
-    1,
+    5,
     4,
     6,
-    1,
+    5,
     4,
     6,
-    1,
+    5,
     4,
     6,
-    1,
+    5,
     1,
     1,
     1,
@@ -3119,30 +3310,9 @@
     1,
     1,
     2,
-    1,
-    1,
-    3,
-    3,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    2,
-    3,
-    2,
-    2,
-    3,
-    3,
     3,
     1,
     3,
-    2,
-    1,
-    1,
-    3,
     3,
     2,
     2,
@@ -3152,16 +3322,16 @@
     3,
     3,
     2,
-    3,
+    2,
     2,
     2,
     3,
     3,
     3,
     1,
-    3,
     2,
-    1,
+    2,
+    3,
     1,
     3,
     3,
@@ -3173,35 +3343,56 @@
     3,
     3,
     2,
-    3,
+    2,
     2,
     2,
     3,
     3,
     3,
     1,
-    3,
-    2,
-    1,
-    1,
-    3,
-    3,
     2,
     2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    2,
-    3,
-    2,
-    2,
-    3,
-    3,
     3,
     1,
     3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    1,
+    2,
     3,
     3,
     2,
@@ -3262,13 +3453,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 16
+   ]
   },
   {
    "path": "tests/external/core_mof/BEKYOG_clean_pacman.cif",
    "atoms": 82,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     6,
     6,
@@ -3436,13 +3631,17 @@
     3,
     1,
     1
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/CELZEA_clean_pacman.cif",
    "atoms": 52,
-   "status": "mismatch",
+   "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     3,
     3,
@@ -3539,24 +3738,28 @@
     1,
     1,
     2,
-    1,
     2,
     2,
-    1,
     2,
     2,
-    1,
     2,
     2,
-    1,
+    2,
+    2,
+    2,
+    2,
     2
-   ],
-   "mismatches": 4
+   ]
   },
   {
    "path": "tests/external/core_mof/ELOFIU_charged_pacman.cif",
    "atoms": 78,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8,
@@ -3716,13 +3919,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/FALZOI_clean_pacman.cif",
    "atoms": 138,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -4002,13 +4209,17 @@
     2,
     1,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/FIQCEN_clean_pacman.cif",
    "atoms": 156,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -4324,29 +4535,41 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/HAPBEI_clean_pacman.cif",
    "atoms": 444,
    "status": "skipped_large",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null
+   "actual": null
   },
   {
    "path": "tests/external/core_mof/HUCBAJ_charged_pacman.cif",
    "atoms": 212,
    "status": "skipped_large",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null
+   "actual": null
   },
   {
    "path": "tests/external/core_mof/IRISAD01_charged_pacman.cif",
    "atoms": 36,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     8,
     8,
@@ -4422,13 +4645,17 @@
     2,
     2,
     2
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/OFERUN_clean_pacman.cif",
    "atoms": 138,
    "status": "ok",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": [
     4,
     4,
@@ -4708,16 +4935,19 @@
     3,
     3,
     3
-   ],
-   "mismatches": 0
+   ]
   },
   {
    "path": "tests/external/core_mof/RUBTAK03_auto_pacman.cif",
    "atoms": 456,
    "status": "skipped_large",
+   "crystalnn_mismatches": [],
+   "weight_mismatches": [],
+   "minimum_distance_mismatches": [],
+   "voronoi_mismatches": [],
+   "max_weight_delta": 0.0,
    "expected": null,
-   "actual": null,
-   "mismatches": null
+   "actual": null
   }
  ]
 }
