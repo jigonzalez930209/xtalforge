@@ -42,7 +42,7 @@ wasm-bindgen-test = { workspace = true }
 [features]
 default = ["full"]
 core = []
-symmetry = ["core"]
+symmetry = ["core", "xtalforge/analysis"]
 workflow = ["core", "xtalforge/agent"]
 engines = ["core", "xtalforge/engines"]
 generation = ["core", "xtalforge/generation", "xtalforge/mof"]
