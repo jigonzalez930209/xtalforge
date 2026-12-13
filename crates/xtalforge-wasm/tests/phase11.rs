@@ -28,6 +28,13 @@ fn read_alias_and_molecule_export() {
 }
 
 #[wasm_bindgen_test]
+fn structure_adds_hydrogens() {
+    let handle = Structure::from_text("1\nmethane\nC 0 0 0\n", "xyz").expect("handle");
+    let filled = handle.add_hydrogens(1.09).expect("hydrogens");
+    assert_eq!(filled.n_sites(), 5);
+}
+
+#[wasm_bindgen_test]
 fn sketch_and_fragments_and_substitution() {
     assert!(!sketch_roundtrip("c1ccccc1").unwrap_or_default().is_empty());
     let fragments = fragment_library_info().expect("fragments");
