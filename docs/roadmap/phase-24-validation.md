@@ -1458,6 +1458,12 @@ Rules:
   Description: stream the 1,000 ChemBL molecules through RDKit ETKDG+MMFF and
   the xtalforge embedder, recording the bond-length and angle pass rates
   without holding all conformers in memory.
+  Result: the streaming machinery is implemented and a 100-molecule sample
+  records 55 embedded, 43 skipped above 200 atoms, 1 ETKDG failure and 0
+  geometry passes; the maximum bond errors are about 0.13-0.20 A and the
+  angle errors 23-48 degrees. The simple embedder does not match ETKDG+MMFF
+  on these large flexible molecules. The full 1,000-molecule run is a
+  long-running job and remains open.
   Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
   CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
