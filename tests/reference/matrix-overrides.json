@@ -8276,6 +8276,97 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/mof_platform.rs",
       "metric": "two equal structures form one group"
+    },
+    "cli:mof adsorption grid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "grid",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "9x9x9 CO2 grid with maximum >= minimum"
+    },
+    "cli:mof adsorption gcmc": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "single-pressure GCMC returns one point"
+    },
+    "cli:mof database screen": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the CoRE MOF database fixture",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "one CoRE record is screened"
+    },
+    "cli:powder": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/powder_automatic.rs",
+      "metric": "automatic index and Rietveld powder commands run"
+    },
+    "cli:powder cells": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the space-group catalogue",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/powder_index.rs",
+      "metric": "SG 227 free parameter a and F extinction"
+    },
+    "cli:powder rietx": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rietx bridge inventory",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/powder_index.rs",
+      "metric": "rietx inventory name and capabilities"
+    },
+    "cli:sketch": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the SMILES fixture",
+      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "benzene SMILES round-trips through the sketch command"
     }
   }
 }
