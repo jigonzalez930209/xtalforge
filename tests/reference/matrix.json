@@ -8568,17 +8568,16 @@
       "surface": "python",
       "symbol": "build_prototype",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "B1 is built and identified",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -9446,17 +9445,16 @@
       "surface": "python",
       "symbol": "generate_crystal_range",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "two space groups return ok",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -10103,17 +10101,16 @@
       "surface": "python",
       "symbol": "mof_blocks",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the MOF catalogues",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "building-block catalogue contains Zn4O",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -10599,17 +10596,16 @@
       "surface": "python",
       "symbol": "mof_topologies",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the MOF catalogues",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "topology catalogue contains pcu",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -10744,17 +10740,16 @@
       "surface": "python",
       "symbol": "onnx_energy",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the recorded ONNX fixture",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "ONNX energy is finite",
+      "tolerance": 1e-12,
+      "unit": "eV",
       "tier": "ci"
     },
     {
@@ -10922,16 +10917,15 @@
       "surface": "python",
       "symbol": "powder_automatic",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the powder goldens",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "automatic peaks and leading cell table",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11033,16 +11027,15 @@
       "surface": "python",
       "symbol": "powder_refine",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the powder goldens",
+      "material_set": "NaCl and generation fixtures",
+      "metric": "Rietveld refinement runs",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

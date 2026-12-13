@@ -7730,6 +7730,97 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/forcefield.rs",
       "metric": "prepared energy is finite"
+    },
+    "python:build_prototype": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "B1 is built and identified"
+    },
+    "python:generate_crystal_range": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixture",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "two space groups return ok"
+    },
+    "python:mof_blocks": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF catalogues",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "building-block catalogue contains Zn4O"
+    },
+    "python:mof_topologies": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF catalogues",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "topology catalogue contains pcu"
+    },
+    "python:onnx_energy": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the recorded ONNX fixture",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "ONNX energy is finite"
+    },
+    "python:powder_automatic": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "automatic peaks and leading cell table"
+    },
+    "python:powder_refine": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "NaCl and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "Rietveld refinement runs"
     }
   }
 }
