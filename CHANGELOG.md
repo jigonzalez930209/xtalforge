@@ -474,8 +474,9 @@ essential release, then `0.x.y`).
   by the same suite. The CLI grid, GCMC, database-screen, powder-cell,
   powder-rietx and sketch rows are backed by the MOF, powder and usability
   tests. The CLI skill list/path/show/install and model-list rows are backed by
-  the skill and model catalogue test. The matrix now records 639 done and 277
-  pending.
+  the skill and model catalogue test. The CLI generation prototype, identify,
+  layer, rod, crystal, crystal-range and functionalize rows are backed by the
+  generation command test. The matrix now records 649 done and 267 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
