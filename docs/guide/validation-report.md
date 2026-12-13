@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 453
+- Matrix rows marked done: 494
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -454,23 +454,23 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `python:AgentSession` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:AseCalculator` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:InputError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Lattice` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:MlCalculator` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:AseCalculator` | python | 24.14.1 | L0 | ASE 3.29.0 | 0 | - | 1e-12 class | - | not measured |
+| `python:Dataset` | python | 24.14.1 | L0 | the Phase 16 dataset contract | 0 | - | 1e-12 class | - | not measured |
+| `python:Document` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
+| `python:InputError` | python | 24.14.1 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
+| `python:Lattice` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
+| `python:MlCalculator` | python | 24.14.1 | L0 | the Calculator trait | 0 | - | 1e-12 class | - | not measured |
 | `python:OptimizeResult` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:P1Cell` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Plugins` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:Plugins` | python | 24.14.1 | L0 | the plugin registry contract | 0 | - | 1e-12 class | - | not measured |
 | `python:PorosityReport` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:PxrdPattern` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Site` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Structure` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:StructureWidget` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:SymmetryDataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:Workflow` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:XtalforgeError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:Site` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
+| `python:Structure` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
+| `python:StructureWidget` | python | 24.14.1 | L0 | the widget contract | 0 | - | 1e-12 class | - | not measured |
+| `python:SymmetryDataset` | python | 24.14.1 | L0 | the symmetry dataset contract | 0 | - | 1e-12 class | - | not measured |
+| `python:Workflow` | python | 24.14.1 | L0 | the Phase 16 workflow contract | 0 | - | 1e-12 class | - | not measured |
+| `python:XtalforgeError` | python | 24.14.1 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
@@ -478,7 +478,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:agent_verbs` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:angle` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
-| `python:ase_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ase_to_structure_json` | python | 24.14.1 | L0 | ASE 3.29.0 | 0 | - | 1e-12 relative | - | not measured |
 | `python:asymmetrize` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
 | `python:band_path` | python | 24.3.6 | L0, L2 | pymatgen 2026.10.24 | 0 | - | 1e-06 angstrom^-1 | - | not measured |
 | `python:bond_valence_sums` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 v.u. | - | not measured |
@@ -510,19 +510,19 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 angstrom | - | not measured |
-| `python:disorder_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:disorder_groups` | python | 24.14.1 | L0 | the disorder fixture | 0 | - | 1e-12 class | - | not measured |
 | `python:distance` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen 2026.10.24 TEMCalculator | 1 | 5.002e-05 | 1.000e-04 | 0.50x | pass |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 0 | - | 1e-12 mismatches | - | not measured |
-| `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:engine_bands` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:engine_failures` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:engine_input_set` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:engine_parse` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:engine_presets` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:engine_failures` | python | 24.14.1 | L0 | the failure catalogue | 0 | - | 1e-12 code | - | not measured |
+| `python:engine_input_set` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture and preset catalogue | 0 | - | 1e-12 relative | - | not measured |
+| `python:engine_parse` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
+| `python:engine_presets` | python | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
 | `python:engine_script` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `python:error_category` | python | 24.14.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -536,8 +536,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:ff_thermo` | python | 24.14.1 | L0 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
 | `python:ff_types` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `python:ff_vibrations` | python | 24.14.1 | L0 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
-| `python:filled` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:fingerprint_similarity` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:filled` | python | 24.14.1 | L0 | the hydrogen placement fixture | 0 | - | 1e-12 class | - | not measured |
+| `python:fingerprint_similarity` | python | 24.14.1 | L0, L2 | Task 24.4.5 fingerprint fixture | 0 | - | 1e-12 similarity | - | not measured |
 | `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -553,7 +553,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:interop` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
-| `python:interpolate_structures` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:jsonable` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
@@ -568,18 +568,18 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:magnetic_powder` | python | 24.10.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.0001 angstrom | - | not measured |
 | `python:mbtr_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
-| `python:mesh_gltf` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:mesh_obj` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:mesh_gltf` | python | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
+| `python:mesh_obj` | python | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 0 | - | 1e-06 relative | - | not measured |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 document | - | not measured |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 relative | - | not measured |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ml_read_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ml_read_parquet` | python | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 relative | - | not measured |
 | `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 index | - | not measured |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 0 | - | 1e-06 relative | - | not measured |
-| `python:ml_write_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ml_write_parquet` | python | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 relative | - | not measured |
 | `python:mof_blocks` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:mof_charge_balance` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_check` | python | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
@@ -612,7 +612,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:net_overlay` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
 | `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
@@ -634,18 +634,18 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
-| `python:project_read` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `python:prototype_library` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
 | `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
-| `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:pymatgen_to_structure_json` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-12 relative | - | not measured |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
 | `python:raman_powder_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 0 | - | 1e-12 relative | - | not measured |
 | `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:rattle` | python | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
-| `python:rcsr_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:rdkit_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:rcsr_names` | python | 24.14.1 | L0 | the RCSR bundle | 0 | - | 1e-12 relative | - | not measured |
+| `python:rdkit_to_structure_json` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 0 | - | 1e-12 relative | - | not measured |
 | `python:read` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `python:read_cif` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `python:read_structure` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
@@ -669,10 +669,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:standardize` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:structure_fingerprint` | python | 24.4.5 | L1 | self-consistency | 0 | - | 0.001 difference | - | not measured |
 | `python:structure_info` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
-| `python:structure_to_ase` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:structure_to_phonopy_atoms` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:structure_to_pymatgen` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:structure_to_rdkit` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:structure_to_ase` | python | 24.14.1 | L0 | ASE 3.29.0 | 0 | - | 1e-12 relative | - | not measured |
+| `python:structure_to_phonopy_atoms` | python | 24.14.1 | L0 | phonopy 2.x | 0 | - | 1e-12 relative | - | not measured |
+| `python:structure_to_pymatgen` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-12 relative | - | not measured |
+| `python:structure_to_rdkit` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 0 | - | 1e-12 relative | - | not measured |
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `python:substitute_structure` | python | 24.11.2 | L0 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -687,11 +687,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:version` | python | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `python:voronoi` | python | 24.4.2 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
 | `python:workspace_archive` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
-| `python:workspace_open` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:workspace_read_archive` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:workspace_read_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:workspace_runs` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:workspace_write_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:workspace_open` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
+| `python:workspace_read_archive` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
+| `python:workspace_read_run` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
+| `python:workspace_runs` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
+| `python:workspace_write_run` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:write` | python | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |

@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 453
-- Pending (`todo`): 463
+- Validated (`done`): 494
+- Pending (`todo`): 422
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -454,23 +454,23 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `python:AgentSession` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:AseCalculator` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:InputError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Lattice` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:MlCalculator` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:AseCalculator` | python | 24.14.1 | L0 | ASE 3.29.0 | 1e-12 class | ci | done |
+| `python:Dataset` | python | 24.14.1 | L0 | the Phase 16 dataset contract | 1e-12 class | ci | done |
+| `python:Document` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
+| `python:InputError` | python | 24.14.1 | L0 | the error taxonomy | 1e-12 code | ci | done |
+| `python:Lattice` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
+| `python:MlCalculator` | python | 24.14.1 | L0 | the Calculator trait | 1e-12 class | ci | done |
 | `python:OptimizeResult` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:P1Cell` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Plugins` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:Plugins` | python | 24.14.1 | L0 | the plugin registry contract | 1e-12 class | ci | done |
 | `python:PorosityReport` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:PxrdPattern` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Site` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Structure` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:StructureWidget` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:SymmetryDataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:Workflow` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:XtalforgeError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:Site` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
+| `python:Structure` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
+| `python:StructureWidget` | python | 24.14.1 | L0 | the widget contract | 1e-12 class | ci | done |
+| `python:SymmetryDataset` | python | 24.14.1 | L0 | the symmetry dataset contract | 1e-12 class | ci | done |
+| `python:Workflow` | python | 24.14.1 | L0 | the Phase 16 workflow contract | 1e-12 class | ci | done |
+| `python:XtalforgeError` | python | 24.14.1 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
@@ -478,7 +478,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:agent_verbs` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:angle` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
-| `python:ase_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ase_to_structure_json` | python | 24.14.1 | L0 | ASE 3.29.0 | 1e-12 relative | ci | done |
 | `python:asymmetrize` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `python:band_path` | python | 24.3.6 | L0, L2 | pymatgen 2026.10.24 | 1e-06 angstrom^-1 | ci | done |
 | `python:bond_valence_sums` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.001 v.u. | ci | done |
@@ -510,19 +510,19 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
-| `python:disorder_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:disorder_groups` | python | 24.14.1 | L0 | the disorder fixture | 1e-12 class | ci | done |
 | `python:distance` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 1e-12 mismatches | ci | done |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 1e-12 mismatches | ci | done |
-| `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:engine_bands` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:engine_failures` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:engine_input_set` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:engine_parse` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:engine_presets` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:engine_failures` | python | 24.14.1 | L0 | the failure catalogue | 1e-12 code | ci | done |
+| `python:engine_input_set` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture and preset catalogue | 1e-12 relative | ci | done |
+| `python:engine_parse` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
+| `python:engine_presets` | python | 24.14.1 | L0 | the preset catalogue | 1e-12 count | ci | done |
 | `python:engine_script` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `python:error_category` | python | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -536,8 +536,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:ff_thermo` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 eV | ci | done |
 | `python:ff_types` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `python:ff_vibrations` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
-| `python:filled` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:fingerprint_similarity` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:filled` | python | 24.14.1 | L0 | the hydrogen placement fixture | 1e-12 class | ci | done |
+| `python:fingerprint_similarity` | python | 24.14.1 | L0, L2 | Task 24.4.5 fingerprint fixture | 1e-12 similarity | ci | done |
 | `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
@@ -553,7 +553,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:interop` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
-| `python:interpolate_structures` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 1e-12 relative | ci | done |
 | `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:jsonable` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
@@ -568,18 +568,18 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:magnetic_powder` | python | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `python:mbtr_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
-| `python:mesh_gltf` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:mesh_obj` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:mesh_gltf` | python | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
+| `python:mesh_obj` | python | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 document | ci | done |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 relative | ci | done |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ml_read_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_read_parquet` | python | 24.14.1 | L0 | the Arrow schema | 1e-12 relative | ci | done |
 | `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 index | ci | done |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
-| `python:ml_write_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_write_parquet` | python | 24.14.1 | L0 | the Arrow schema | 1e-12 relative | ci | done |
 | `python:mof_blocks` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mof_charge_balance` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_check` | python | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -612,7 +612,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `python:net_overlay` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 1e-12 relative | ci | done |
 | `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
@@ -634,18 +634,18 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
-| `python:project_read` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `python:prototype_library` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
-| `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:pymatgen_to_structure_json` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 1e-12 relative | ci | done |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
 | `python:raman_powder_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 1e-12 relative | ci | done |
 | `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:rattle` | python | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
-| `python:rcsr_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:rdkit_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:rcsr_names` | python | 24.14.1 | L0 | the RCSR bundle | 1e-12 relative | ci | done |
+| `python:rdkit_to_structure_json` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 1e-12 relative | ci | done |
 | `python:read` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `python:read_cif` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `python:read_structure` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
@@ -669,10 +669,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:standardize` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:structure_fingerprint` | python | 24.4.5 | L1 | self-consistency | 0.001 difference | ci | done |
 | `python:structure_info` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
-| `python:structure_to_ase` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:structure_to_phonopy_atoms` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:structure_to_pymatgen` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:structure_to_rdkit` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:structure_to_ase` | python | 24.14.1 | L0 | ASE 3.29.0 | 1e-12 relative | ci | done |
+| `python:structure_to_phonopy_atoms` | python | 24.14.1 | L0 | phonopy 2.x | 1e-12 relative | ci | done |
+| `python:structure_to_pymatgen` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 1e-12 relative | ci | done |
+| `python:structure_to_rdkit` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 1e-12 relative | ci | done |
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:substitute_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -687,11 +687,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:version` | python | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `python:voronoi` | python | 24.4.2 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
 | `python:workspace_archive` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
-| `python:workspace_open` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:workspace_read_archive` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:workspace_read_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:workspace_runs` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:workspace_write_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:workspace_open` | python | 24.14.1 | L0 | the workspace archive contract | 1e-12 relative | ci | done |
+| `python:workspace_read_archive` | python | 24.14.1 | L0 | the workspace archive contract | 1e-12 relative | ci | done |
+| `python:workspace_read_run` | python | 24.14.1 | L0 | the workspace archive contract | 1e-12 relative | ci | done |
+| `python:workspace_runs` | python | 24.14.1 | L0 | the workspace archive contract | 1e-12 relative | ci | done |
+| `python:workspace_write_run` | python | 24.14.1 | L0 | the workspace archive contract | 1e-12 relative | ci | done |
 | `python:write` | python | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
