@@ -3608,6 +3608,118 @@
       "reference": "analytic group theory",
       "material_set": "water",
       "tier": "ci"
+    },
+    "wasm:twist_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:ribbon_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:ztc_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:schwarzite_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:build_ribbon_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:build_twist_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:build_ztc_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
+    },
+    "wasm:build_schwarzite_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "metric": "structure summary or CIF round-trip through the WASM export",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "tier": "ci"
     }
   }
 }

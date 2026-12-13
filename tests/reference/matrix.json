@@ -12926,15 +12926,15 @@
       "surface": "wasm",
       "symbol": "build_ribbon_text",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12944,15 +12944,15 @@
       "surface": "wasm",
       "symbol": "build_schwarzite_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12962,15 +12962,15 @@
       "surface": "wasm",
       "symbol": "build_twist_text",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -12980,15 +12980,15 @@
       "surface": "wasm",
       "symbol": "build_ztc_text",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -15775,15 +15775,15 @@
       "surface": "wasm",
       "symbol": "ribbon_info",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -15901,15 +15901,15 @@
       "surface": "wasm",
       "symbol": "schwarzite_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -16372,15 +16372,15 @@
       "surface": "wasm",
       "symbol": "twist_info",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -16554,15 +16554,15 @@
       "surface": "wasm",
       "symbol": "ztc_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L1"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "analytic carbon builders",
+      "material_set": "twist, ribbon, ZTC and schwarzite",
+      "metric": "structure summary or CIF round-trip through the WASM export",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
