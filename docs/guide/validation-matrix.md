@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 281
-- Pending (`todo`): 635
+- Validated (`done`): 289
+- Pending (`todo`): 627
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -727,10 +727,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:build_nanotube_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:build_polymer_text` | wasm | 24.11.4 | L2 | target density within 1 % | 0.01 relative | ci | done |
 | `wasm:build_prototype_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:build_twist_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:build_ztc_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
+| `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
+| `wasm:build_twist_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
+| `wasm:build_ztc_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
 | `wasm:cell_volume` | wasm | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:change_setting_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:change_setting_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
@@ -883,14 +883,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:read_structure` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:reduce_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:reduce_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ribbon_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
 | `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
-| `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
@@ -916,7 +916,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:to_p1_text` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `wasm:tolerance_ladder_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `wasm:torsion` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `wasm:twist_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:twist_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
 | `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:vacancies` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:version` | wasm | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
@@ -926,4 +926,4 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:wulff` | wasm | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:wyckoff_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:zeo_parse_info` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `wasm:ztc_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ztc_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |

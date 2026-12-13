@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 281
+- Matrix rows marked done: 289
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -727,10 +727,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:build_nanotube_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:build_polymer_text` | wasm | 24.11.4 | L2 | target density within 1 % | 0 | - | 0.01 relative | - | not measured |
 | `wasm:build_prototype_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_twist_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_ztc_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_twist_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_ztc_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:cell_volume` | wasm | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `wasm:change_setting_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:change_setting_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
@@ -883,14 +883,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:read_structure` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `wasm:reduce_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:reduce_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ribbon_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
 | `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
-| `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
@@ -916,7 +916,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:to_p1_text` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `wasm:tolerance_ladder_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:torsion` | wasm | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
-| `wasm:twist_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:twist_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:vacancies` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:version` | wasm | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
@@ -926,4 +926,4 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:wulff` | wasm | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:wyckoff_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:zeo_parse_info` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `wasm:ztc_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ztc_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
