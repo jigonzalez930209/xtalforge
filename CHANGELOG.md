@@ -415,7 +415,9 @@ essential release, then `0.x.y`).
   surface tests, with the Python torsion and neighbour distances pinned to
   the ASE/RDKit-validated values. The `version`/`element`, cell/lattice and
   supercell/optimal-supercell rows are backed by the shared-vector and
-  catalogue tests, raising the validated count by 21.
+  catalogue tests, raising the validated count by 21. The read/info,
+  `convert`, `trajectory` and `write` rows add 23 more, including the
+  project, MOF-database and P1 text surfaces.
 - The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
   and the NaCl density expectation follows Cl = 35.45, so the stale
   hello-world vectors match the current element table.
