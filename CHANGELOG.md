@@ -427,7 +427,9 @@ essential release, then `0.x.y`).
   and the two-layer slab fixtures. The `neutron_powder` and
   `electron_diffraction` Python/WASM rows add four more, backed by the NaCl
   patterns. The `eos_fit` and `convex_hull` Python/WASM rows add four more,
-  backed by the pymatgen/ASE EOS and hull fixtures.
+  backed by the pymatgen/ASE EOS and hull fixtures. The porosity, Zeo++
+  channel and MOF pore rows add nine more, backed by the Zeo++ reference
+  tables and the platform fixtures.
 - The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
   and the NaCl density expectation follows Cl = 35.45, so the stale
   hello-world vectors match the current element table.
