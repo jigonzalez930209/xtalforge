@@ -450,6 +450,10 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Interface rows (Task 24.6.6): the Rust, Python and WASM `lattice_matches`
+  and `stack_slabs` contracts are backed by their tests, and Python now
+  exports `stack_slabs` from the package namespace. The matrix now records
+  742 done and 174 pending.
 - Additional surface rows: the CLI force-field energy/types/charges and
   engine-script rows, the Python engine-script, molecule/SMILES and graphene/
   nanotube builders, and the WASM molecule/sketch rows are backed by their
