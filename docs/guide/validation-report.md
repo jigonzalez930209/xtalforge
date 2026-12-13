@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 721
+- Matrix rows marked done: 724
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -287,7 +287,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:engine_jobs` | parity | 24.12.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:engine_outputs` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 0 | - | 1e-05 relative | - | not measured |
-| `parity:error_category` | parity | 24.14.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:error_category` | parity | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0 | - | 0.0001 relative | - | not measured |
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0 | - | 0.0002 eV/angstrom | - | not measured |
@@ -525,7 +525,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:engine_presets` | python | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
 | `python:engine_script` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
-| `python:error_category` | python | 24.14.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:error_category` | python | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ff_charges` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 elementary charge | - | not measured |
 | `python:ff_energy` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
@@ -757,7 +757,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:engine_presets_info` | wasm | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
 | `wasm:engine_script_info` | wasm | 24.14.1 | L0 | the scheduler contract | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
-| `wasm:error_category` | wasm | 24.14.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:error_category` | wasm | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
