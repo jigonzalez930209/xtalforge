@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 432
-- Pending (`todo`): 484
+- Validated (`done`): 435
+- Pending (`todo`): 481
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -355,7 +355,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_guests` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_mixed` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:mof_ml_features` | parity | 24.8.8 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `parity:mof_mofid` | parity | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_open_metal_sites` | parity | 24.8.3 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_pores` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
@@ -597,7 +597,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_guests` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `python:mof_interpenetrate` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_mixed` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `python:mof_ml_features` | python | 24.8.8 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `python:mof_mofid` | python | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_open_metal_sites` | python | 24.8.3 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_pores` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
@@ -831,7 +831,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_guests` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `wasm:mof_interpenetrate` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_mixed` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `wasm:mof_mofid` | wasm | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_open_metal_sites` | wasm | 24.8.3 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_pores` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
