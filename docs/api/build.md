@@ -29,8 +29,8 @@ become sites and edges become topology bonds, kept separate from chemistry.
 `parse_smiles` returns a `SmilesMolecule` with `SmilesAtom` and `SmilesBond`
 entries: atoms, aromatic atoms, branches, ring closures (including `%nn`),
 bond orders, charges, explicit bracket hydrogens and `.`-separated components.
-Isotope prefixes such as `[2H]` and `[13C]` are mapped to their element; the
-isotope label itself is not retained.
+Isotope prefixes such as `[2H]` and `[13C]` are retained as an isotope mass
+number, and `@`/`@@` tetrahedral markers are retained as a stereo flag.
 `embed_smiles(&SmilesMolecule, &EmbedOptions)` produces deterministic 3D
 coordinates with ideal bond lengths and a spring relaxation; rings close
 within the documented tolerance and no stereochemistry is claimed.
