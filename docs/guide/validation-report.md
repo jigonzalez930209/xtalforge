@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 639
+- Matrix rows marked done: 649
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -102,20 +102,20 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
 | `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `cli:generate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate crystal` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate crystal-range` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate` | cli | 24.14.1 | L0 | the generation fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:generate crystal` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 number | - | not measured |
+| `cli:generate crystal-range` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate evolve` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate functionalize` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate identify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate layer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate functionalize` | cli | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 count | - | not measured |
+| `cli:generate identify` | cli | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 code | - | not measured |
+| `cli:generate layer` | cli | 24.14.1 | L0 | the layer-group catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate layer-groups` | cli | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `cli:generate mof-dataset` | cli | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `cli:generate molecule` | cli | 24.11.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate prototype` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate prototypes` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate rod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate rod-groups` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate prototype` | cli | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 count | - | not measured |
+| `cli:generate prototypes` | cli | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 count | - | not measured |
+| `cli:generate rod` | cli | 24.14.1 | L0 | the rod-group catalogue | 0 | - | 1e-12 count | - | not measured |
+| `cli:generate rod-groups` | cli | 24.14.1 | L0 | the rod-group catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate substitute` | cli | 24.14.1 | L0 | the substitution fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |

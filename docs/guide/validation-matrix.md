@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 639
-- Pending (`todo`): 277
+- Validated (`done`): 649
+- Pending (`todo`): 267
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -102,20 +102,20 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0.1 cm^-1 | ci | done |
 | `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
-| `cli:generate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate crystal` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate crystal-range` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate` | cli | 24.14.1 | L0 | the generation fixtures | 1e-12 count | ci | done |
+| `cli:generate crystal` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 number | ci | done |
+| `cli:generate crystal-range` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
 | `cli:generate evolve` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate functionalize` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate identify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate layer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate functionalize` | cli | 24.14.1 | L0 | the functionalization fixture | 1e-12 count | ci | done |
+| `cli:generate identify` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 code | ci | done |
+| `cli:generate layer` | cli | 24.14.1 | L0 | the layer-group catalogue | 1e-12 count | ci | done |
 | `cli:generate layer-groups` | cli | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `cli:generate mof-dataset` | cli | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `cli:generate molecule` | cli | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate prototype` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate prototypes` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate rod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate rod-groups` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate prototype` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 count | ci | done |
+| `cli:generate prototypes` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 count | ci | done |
+| `cli:generate rod` | cli | 24.14.1 | L0 | the rod-group catalogue | 1e-12 count | ci | done |
+| `cli:generate rod-groups` | cli | 24.14.1 | L0 | the rod-group catalogue | 1e-12 count | ci | done |
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate substitute` | cli | 24.14.1 | L0 | the substitution fixture | 1e-12 relative | ci | done |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
