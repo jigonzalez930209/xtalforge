@@ -1,0 +1,2079 @@
+{
+ "schema_version": 1,
+ "generator": "scripts/reference/workflow/yaml_suite.py",
+ "source": "https://github.com/yaml/yaml-test-suite (MIT)",
+ "suite_commit": "da267a5c4782e7361e82889e76c0dc7df0e1e870",
+ "tool_versions": {
+  "pyyaml": "6.0.4"
+ },
+ "summary": {
+  "supported": 31,
+  "skipped": 375,
+  "total": 406
+ },
+ "supported": [
+  {
+   "id": "229Q",
+   "name": "Spec Example 2.4. Sequence of Mappings",
+   "yaml": "-\n  name: Mark McGwire\n  hr:   65\n  avg:  0.278\n-\n  name: Sammy Sosa\n  hr:   63\n  avg:  0.288\n",
+   "json": "[\n  {\n    \"name\": \"Mark McGwire\",\n    \"hr\": 65,\n    \"avg\": 0.278\n  },\n  {\n    \"name\": \"Sammy Sosa\",\n    \"hr\": 63,\n    \"avg\": 0.288\n  }\n]\n"
+  },
+  {
+   "id": "3ALJ",
+   "name": "Block Sequence in Block Sequence",
+   "yaml": "- - s1_i1\n  - s1_i2\n- s2\n",
+   "json": "[\n  [\n    \"s1_i1\",\n    \"s1_i2\"\n  ],\n  \"s2\"\n]\n"
+  },
+  {
+   "id": "3UYS",
+   "name": "Escaped slash in double quotes",
+   "yaml": "escaped slash: \"a\\/b\"\n",
+   "json": "{\n  \"escaped slash\": \"a/b\"\n}\n"
+  },
+  {
+   "id": "4GC6",
+   "name": "Spec Example 7.7. Single Quoted Characters",
+   "yaml": "'here''s to \"quotes\"'\n",
+   "json": "\"here's to \\\"quotes\\\"\"\n"
+  },
+  {
+   "id": "54T7",
+   "name": "Flow Mapping",
+   "yaml": "{foo: you, bar: far}\n",
+   "json": "{\n  \"foo\": \"you\",\n  \"bar\": \"far\"\n}\n"
+  },
+  {
+   "id": "5C5M",
+   "name": "Spec Example 7.15. Flow Mappings",
+   "yaml": "- { one : two , three: four , }\n- {five: six,seven : eight}\n",
+   "json": "[\n  {\n    \"one\": \"two\",\n    \"three\": \"four\"\n  },\n  {\n    \"five\": \"six\",\n    \"seven\": \"eight\"\n  }\n]\n"
+  },
+  {
+   "id": "5KJE",
+   "name": "Spec Example 7.13. Flow Sequence",
+   "yaml": "- [ one, two, ]\n- [three ,four]\n",
+   "json": "[\n  [\n    \"one\",\n    \"two\"\n  ],\n  [\n    \"three\",\n    \"four\"\n  ]\n]\n"
+  },
+  {
+   "id": "5NYZ",
+   "name": "Spec Example 6.9. Separated Comment",
+   "yaml": "key:    # Comment\n  value\n",
+   "json": "{\n  \"key\": \"value\"\n}\n"
+  },
+  {
+   "id": "65WH",
+   "name": "Single Entry Block Sequence",
+   "yaml": "- foo\n",
+   "json": "[\n  \"foo\"\n]\n"
+  },
+  {
+   "id": "8QBE",
+   "name": "Block Sequence in Block Mapping",
+   "yaml": "key:\n - item1\n - item2\n",
+   "json": "{\n  \"key\": [\n    \"item1\",\n    \"item2\"\n  ]\n}\n"
+  },
+  {
+   "id": "93JH",
+   "name": "Block Mappings in Block Sequence",
+   "yaml": " - key: value\n   key2: value2\n -\n   key3: value3\n",
+   "json": "[\n  {\n    \"key\": \"value\",\n    \"key2\": \"value2\"\n  },\n  {\n    \"key3\": \"value3\"\n  }\n]\n"
+  },
+  {
+   "id": "98YD",
+   "name": "Spec Example 5.5. Comment Indicator",
+   "yaml": "# Comment only.\n",
+   "json": ""
+  },
+  {
+   "id": "9FMG",
+   "name": "Multi-level Mapping Indent",
+   "yaml": "a:\n  b:\n    c: d\n  e:\n    f: g\nh: i\n",
+   "json": "{\n  \"a\": {\n    \"b\": {\n      \"c\": \"d\"\n    },\n    \"e\": {\n      \"f\": \"g\"\n    }\n  },\n  \"h\": \"i\"\n}\n"
+  },
+  {
+   "id": "9J7A",
+   "name": "Simple Mapping Indent",
+   "yaml": "foo:\n  bar: baz\n",
+   "json": "{\n  \"foo\": {\n    \"bar\": \"baz\"\n  }\n}\n"
+  },
+  {
+   "id": "9SHH",
+   "name": "Spec Example 5.8. Quoted Scalar Indicators",
+   "yaml": "single: 'text'\ndouble: \"text\"\n",
+   "json": "{\n  \"single\": \"text\",\n  \"double\": \"text\"\n}\n"
+  },
+  {
+   "id": "AZ63",
+   "name": "Sequence With Same Indentation as Parent Mapping",
+   "yaml": "one:\n- 2\n- 3\nfour: 5\n",
+   "json": "{\n  \"one\": [\n    2,\n    3\n  ],\n  \"four\": 5\n}\n"
+  },
+  {
+   "id": "D88J",
+   "name": "Flow Sequence in Block Mapping",
+   "yaml": "a: [b, c]\n",
+   "json": "{\n  \"a\": [\n    \"b\",\n    \"c\"\n  ]\n}\n"
+  },
+  {
+   "id": "D9TU",
+   "name": "Single Pair Block Mapping",
+   "yaml": "foo: bar\n",
+   "json": "{\n  \"foo\": \"bar\"\n}\n"
+  },
+  {
+   "id": "DHP8",
+   "name": "Flow Sequence",
+   "yaml": "[foo, bar, 42]\n",
+   "json": "[\n  \"foo\",\n  \"bar\",\n  42\n]\n"
+  },
+  {
+   "id": "FUP4",
+   "name": "Flow Sequence in Flow Sequence",
+   "yaml": "[a, [b, c]]\n",
+   "json": "[\n  \"a\",\n  [\n    \"b\",\n    \"c\"\n  ]\n]\n"
+  },
+  {
+   "id": "J5UC",
+   "name": "Multiple Pair Block Mapping",
+   "yaml": "foo: blue\nbar: arrr\nbaz: jazz\n",
+   "json": "{\n  \"foo\": \"blue\",\n  \"bar\": \"arrr\",\n  \"baz\": \"jazz\"\n}\n"
+  },
+  {
+   "id": "J7VC",
+   "name": "Empty Lines Between Mapping Elements",
+   "yaml": "one: 2\n\n\nthree: 4\n",
+   "json": "{\n  \"one\": 2,\n  \"three\": 4\n}\n"
+  },
+  {
+   "id": "K4SU",
+   "name": "Multiple Entry Block Sequence",
+   "yaml": "- foo\n- bar\n- 42\n",
+   "json": "[\n  \"foo\",\n  \"bar\",\n  42\n]\n"
+  },
+  {
+   "id": "KMK3",
+   "name": "Block Submapping",
+   "yaml": "foo:\n  bar: 1\nbaz: 2\n",
+   "json": "{\n  \"foo\": {\n    \"bar\": 1\n  },\n  \"baz\": 2\n}\n"
+  },
+  {
+   "id": "MXS3",
+   "name": "Flow Mapping in Block Sequence",
+   "yaml": "- {a: b}\n",
+   "json": "[\n  {\n    \"a\": \"b\"\n  }\n]\n"
+  },
+  {
+   "id": "Q88A",
+   "name": "Spec Example 7.23. Flow Content",
+   "yaml": "- [ a, b ]\n- { a: b }\n- \"a\"\n- 'b'\n- c\n",
+   "json": "[\n  [\n    \"a\",\n    \"b\"\n  ],\n  {\n    \"a\": \"b\"\n  },\n  \"a\",\n  \"b\",\n  \"c\"\n]\n"
+  },
+  {
+   "id": "RLU9",
+   "name": "Sequence Indent",
+   "yaml": "foo:\n- 42\nbar:\n  - 44\n",
+   "json": "{\n  \"foo\": [\n    42\n  ],\n  \"bar\": [\n    44\n  ]\n}\n"
+  },
+  {
+   "id": "SYW4",
+   "name": "Spec Example 2.2. Mapping Scalars to Scalars",
+   "yaml": "hr:  65    # Home runs\navg: 0.278 # Batting average\nrbi: 147   # Runs Batted In\n",
+   "json": "{\n  \"hr\": 65,\n  \"avg\": 0.278,\n  \"rbi\": 147\n}\n"
+  },
+  {
+   "id": "TE2A",
+   "name": "Spec Example 8.16. Block Mappings",
+   "yaml": "block mapping:\n key: value\n",
+   "json": "{\n  \"block mapping\": {\n    \"key\": \"value\"\n  }\n}\n"
+  },
+  {
+   "id": "UDR7",
+   "name": "Spec Example 5.4. Flow Collection Indicators",
+   "yaml": "sequence: [ one, two, ]\nmapping: { sky: blue, sea: green }\n",
+   "json": "{\n  \"sequence\": [\n    \"one\",\n    \"two\"\n  ],\n  \"mapping\": {\n    \"sky\": \"blue\",\n    \"sea\": \"green\"\n  }\n}\n"
+  },
+  {
+   "id": "YD5X",
+   "name": "Spec Example 2.5. Sequence of Sequences",
+   "yaml": "- [name        , hr, avg  ]\n- [Mark McGwire, 65, 0.278]\n- [Sammy Sosa  , 63, 0.288]\n",
+   "json": "[\n  [\n    \"name\",\n    \"hr\",\n    \"avg\"\n  ],\n  [\n    \"Mark McGwire\",\n    65,\n    0.278\n  ],\n  [\n    \"Sammy Sosa\",\n    63,\n    0.288\n  ]\n]\n"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "236B",
+   "name": "Invalid value after mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "26DV",
+   "name": "Whitespace around colon in mappings",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "27NA",
+   "name": "Spec Example 5.9. Directive Indicator",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "2AUY",
+   "name": "Tags in Block Sequence",
+   "reason": "tags"
+  },
+  {
+   "id": "2CMS",
+   "name": "Invalid mapping in plain multiline",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "2EBW",
+   "name": "Allowed characters in keys",
+   "reason": "tags"
+  },
+  {
+   "id": "2G84",
+   "name": "Literal modifers",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "2G84",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "2G84",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "2G84",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "2JQS",
+   "name": "Block Mapping with Missing Keys",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "2LFX",
+   "name": "Spec Example 6.13. Reserved Directives [1.3]",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "2SXE",
+   "name": "Anchors With Colon in Name",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "2XXW",
+   "name": "Spec Example 2.25. Unordered Sets",
+   "reason": "tags"
+  },
+  {
+   "id": "33X3",
+   "name": "Three explicit integers in a block sequence",
+   "reason": "tags"
+  },
+  {
+   "id": "35KP",
+   "name": "Tags for Root Objects",
+   "reason": "tags"
+  },
+  {
+   "id": "36F6",
+   "name": "Multiline plain scalar with empty line",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "3GZX",
+   "name": "Spec Example 7.1. Alias Nodes",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "3HFZ",
+   "name": "Invalid content after document end marker",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "3MYT",
+   "name": "Plain Scalar looking like key, comment, anchor and tag",
+   "reason": "tags"
+  },
+  {
+   "id": "3R3P",
+   "name": "Single block sequence with anchor",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "3RLN",
+   "name": "Leading tabs in double quoted",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "3RLN",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "3RLN",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "3RLN",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "3RLN",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "3RLN",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "4ABK",
+   "name": "Flow Mapping Separate Values",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "4CQQ",
+   "name": "Spec Example 2.18. Multi-line Flow Scalars",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "4EJS",
+   "name": "Invalid tabs as indendation in a mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "4FJ6",
+   "name": "Nested implicit complex keys",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "4H7K",
+   "name": "Flow sequence with invalid extra closing bracket",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "4HVU",
+   "name": "Wrong indendation in Sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "4JVG",
+   "name": "Scalar value with two anchors",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "4MUZ",
+   "name": "Flow mapping colon on line after key",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "4MUZ",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "4MUZ",
+   "name": "",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "4Q9F",
+   "name": "Folded Block Scalar [1.3]",
+   "reason": "block scalars"
+  },
+  {
+   "id": "4QFQ",
+   "name": "Spec Example 8.2. Block Indentation Indicator [1.3]",
+   "reason": "block scalars"
+  },
+  {
+   "id": "4RWC",
+   "name": "Trailing spaces after flow collection",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "4UYU",
+   "name": "Colon in Double Quoted String",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "4V8U",
+   "name": "Plain scalar with backslashes",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "4WA9",
+   "name": "Literal scalars",
+   "reason": "block scalars"
+  },
+  {
+   "id": "4ZYM",
+   "name": "Spec Example 6.4. Line Prefixes",
+   "reason": "block scalars"
+  },
+  {
+   "id": "52DL",
+   "name": "Explicit Non-Specific Tag [1.3]",
+   "reason": "tags"
+  },
+  {
+   "id": "55WF",
+   "name": "Invalid escape in double quoted string",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "565N",
+   "name": "Construct Binary",
+   "reason": "tags"
+  },
+  {
+   "id": "57H4",
+   "name": "Spec Example 8.22. Block Collection Nodes",
+   "reason": "tags"
+  },
+  {
+   "id": "58MP",
+   "name": "Flow mapping edge cases",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "5BVJ",
+   "name": "Spec Example 5.7. Block Scalar Indicators",
+   "reason": "block scalars"
+  },
+  {
+   "id": "5GBF",
+   "name": "Spec Example 6.5. Empty Lines",
+   "reason": "block scalars"
+  },
+  {
+   "id": "5LLU",
+   "name": "Block scalar with wrong indented line after spaces only",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "5MUD",
+   "name": "Colon and adjacent value on next line",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "5T43",
+   "name": "Colon at the beginning of adjacent flow scalar",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "5TRB",
+   "name": "Invalid document-start marker in doublequoted tring",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "5TYM",
+   "name": "Spec Example 6.21. Local Tag Prefix",
+   "reason": "tags"
+  },
+  {
+   "id": "5U3A",
+   "name": "Sequence on same Line as Mapping Key",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "5WE3",
+   "name": "Spec Example 8.17. Explicit Block Mapping Entries",
+   "reason": "block scalars"
+  },
+  {
+   "id": "62EZ",
+   "name": "Invalid block mapping key on same line as previous key",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "652Z",
+   "name": "Question mark at start of flow key",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "6BCT",
+   "name": "Spec Example 6.3. Separation Spaces",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "6BFJ",
+   "name": "Mapping, key and flow sequence item anchors",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "6CA3",
+   "name": "Tab indented top flow",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "6CK3",
+   "name": "Spec Example 6.26. Tag Shorthands",
+   "reason": "tags"
+  },
+  {
+   "id": "6FWR",
+   "name": "Block Scalar Keep",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "6H3V",
+   "name": "Backslashes in singlequotes",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "6HB6",
+   "name": "Spec Example 6.1. Indentation Spaces",
+   "reason": "block scalars"
+  },
+  {
+   "id": "6JQW",
+   "name": "Spec Example 2.13. In literals, newlines are preserved",
+   "reason": "block scalars"
+  },
+  {
+   "id": "6JTT",
+   "name": "Flow sequence without closing bracket",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "6JWB",
+   "name": "Tags for Block Objects",
+   "reason": "tags"
+  },
+  {
+   "id": "6KGN",
+   "name": "Anchor for empty node",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "6LVF",
+   "name": "Spec Example 6.13. Reserved Directives",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "6M2F",
+   "name": "Aliases in Explicit Block Mapping",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "6PBE",
+   "name": "Zero-indented sequences in explicit mapping keys",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "6S55",
+   "name": "Invalid scalar at the end of sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "6SLA",
+   "name": "Allowed characters in quoted mapping key",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "6VJK",
+   "name": "Spec Example 2.15. Folded newlines are preserved for \"more indented\" and blank lines",
+   "reason": "tags"
+  },
+  {
+   "id": "6WLZ",
+   "name": "Spec Example 6.18. Primary Tag Handle [1.3]",
+   "reason": "tags"
+  },
+  {
+   "id": "6WPF",
+   "name": "Spec Example 6.8. Flow Folding [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "6XDY",
+   "name": "Two document start markers",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "6ZKB",
+   "name": "Spec Example 9.6. Stream",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "735Y",
+   "name": "Spec Example 8.20. Block Node Types",
+   "reason": "tags"
+  },
+  {
+   "id": "74H7",
+   "name": "Tags in Implicit Mapping",
+   "reason": "tags"
+  },
+  {
+   "id": "753E",
+   "name": "Block Scalar Strip [1.3]",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "7A4E",
+   "name": "Spec Example 7.6. Double Quoted Lines",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "7BMT",
+   "name": "Node and Mapping Key Anchors [1.3]",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "7BUB",
+   "name": "Spec Example 2.10. Node for \u201cSammy Sosa\u201d appears twice in this document",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "7FWL",
+   "name": "Spec Example 6.24. Verbatim Tags",
+   "reason": "tags"
+  },
+  {
+   "id": "7LBH",
+   "name": "Multiline double quoted implicit keys",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "7MNF",
+   "name": "Missing colon",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "7T8X",
+   "name": "Spec Example 8.10. Folded Lines - 8.13. Final Empty Lines",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "7TMG",
+   "name": "Comment in flow sequence before comma",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "7W2P",
+   "name": "Block Mapping with Missing Values",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "7Z25",
+   "name": "Bare document after document end marker",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "7ZZ5",
+   "name": "Empty flow collections",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "82AN",
+   "name": "Three dashes and content without space",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "87E4",
+   "name": "Spec Example 7.8. Single Quoted Implicit Keys",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "8CWC",
+   "name": "Plain mapping key ending with colon",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "8G76",
+   "name": "Spec Example 6.10. Comment Lines",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "8KB6",
+   "name": "Multiline plain flow mapping key without value",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "8MK2",
+   "name": "Explicit Non-Specific Tag",
+   "reason": "tags"
+  },
+  {
+   "id": "8UDB",
+   "name": "Spec Example 7.14. Flow Sequence Entries",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "8XDJ",
+   "name": "Comment in plain multiline value",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "8XYN",
+   "name": "Anchor with unicode character",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "93WF",
+   "name": "Spec Example 6.6. Line Folding [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "96L6",
+   "name": "Spec Example 2.14. In the folded scalars, newlines become spaces",
+   "reason": "block scalars"
+  },
+  {
+   "id": "96NN",
+   "name": "Leading tab content in literals",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "96NN",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "9BXH",
+   "name": "Multiline doublequoted flow mapping key without value",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "9C9N",
+   "name": "Wrong indented flow sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9CWY",
+   "name": "Invalid scalar at the end of mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9DXL",
+   "name": "Spec Example 9.6. Stream [1.3]",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "9HCY",
+   "name": "Need document footer before directives",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9JBA",
+   "name": "Invalid comment after end of flow sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9KAX",
+   "name": "Various combinations of tags and anchors",
+   "reason": "tags"
+  },
+  {
+   "id": "9KBC",
+   "name": "Mapping starting at --- line",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9MAG",
+   "name": "Flow sequence with invalid comma at the beginning",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9MMA",
+   "name": "Directive by itself with no document",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9MMW",
+   "name": "Single Pair Implicit Entries",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "9MQT",
+   "name": "Scalar doc with '...' in content",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "9MQT",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "9SA2",
+   "name": "Multiline double quoted flow mapping key",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "9TFX",
+   "name": "Spec Example 7.6. Double Quoted Lines [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "9U5K",
+   "name": "Spec Example 2.12. Compact Nested Mapping",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "9WXW",
+   "name": "Spec Example 6.18. Primary Tag Handle",
+   "reason": "tags"
+  },
+  {
+   "id": "9YRD",
+   "name": "Multiline Scalar at Top Level",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "A2M4",
+   "name": "Spec Example 6.2. Indentation Indicators",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "A6F9",
+   "name": "Spec Example 8.4. Chomping Final Line Break",
+   "reason": "block scalars"
+  },
+  {
+   "id": "A984",
+   "name": "Multiline Scalar in Mapping",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "AB8U",
+   "name": "Sequence entry that looks like two with wrong indentation",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "AVM7",
+   "name": "Empty Stream",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "AZW3",
+   "name": "Lookahead test cases",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "B3HG",
+   "name": "Spec Example 8.9. Folded Scalar [1.3]",
+   "reason": "block scalars"
+  },
+  {
+   "id": "B63P",
+   "name": "Directive without document",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "BD7L",
+   "name": "Invalid mapping after sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "BEC7",
+   "name": "Spec Example 6.14. \u201cYAML\u201d directive",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "BF9H",
+   "name": "Trailing comment in multiline plain scalar",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "BS4K",
+   "name": "Comment between plain scalar lines",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "BU8L",
+   "name": "Node Anchor and Tag on Seperate Lines",
+   "reason": "tags"
+  },
+  {
+   "id": "C2DT",
+   "name": "Spec Example 7.18. Flow Mapping Adjacent Values",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "C2SP",
+   "name": "Flow Mapping Key on two lines",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "C4HZ",
+   "name": "Spec Example 2.24. Global Tags",
+   "reason": "tags"
+  },
+  {
+   "id": "CC74",
+   "name": "Spec Example 6.20. Tag Handles",
+   "reason": "tags"
+  },
+  {
+   "id": "CFD4",
+   "name": "Empty implicit key in single pair flow sequences",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "CML9",
+   "name": "Missing comma in flow",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "CN3R",
+   "name": "Various location of anchors in flow sequence",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "CPZ3",
+   "name": "Doublequoted scalar starting with a tab",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "CQ3W",
+   "name": "Double quoted string without closing quote",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "CT4Q",
+   "name": "Spec Example 7.20. Single Pair Explicit Entry",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "CTN5",
+   "name": "Flow sequence with invalid extra comma",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "CUP7",
+   "name": "Spec Example 5.6. Node Property Indicators",
+   "reason": "tags"
+  },
+  {
+   "id": "CVW2",
+   "name": "Invalid comment after comma",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "CXX2",
+   "name": "Mapping with anchor on document start line",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "D49Q",
+   "name": "Multiline single quoted implicit keys",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "D83L",
+   "name": "Block scalar indicator order",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DBG4",
+   "name": "Spec Example 7.10. Plain Characters",
+   "reason": "tags"
+  },
+  {
+   "id": "DC7X",
+   "name": "Various trailing tabs",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DE56",
+   "name": "Trailing tabs in double quoted",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DE56",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DE56",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DE56",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DE56",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DE56",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DFF7",
+   "name": "Spec Example 7.16. Flow Mapping Entries",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "DK3J",
+   "name": "Zero indented block scalar with line that looks like a comment",
+   "reason": "block scalars"
+  },
+  {
+   "id": "DK4H",
+   "name": "Implicit key followed by newline",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "DK95",
+   "name": "Tabs that look like indentation",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "DK95",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "DMG6",
+   "name": "Wrong indendation in Map",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "DWX9",
+   "name": "Spec Example 8.8. Literal Content",
+   "reason": "block scalars"
+  },
+  {
+   "id": "E76Z",
+   "name": "Aliases in Implicit Block Mapping",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "EB22",
+   "name": "Missing document-end marker before directive",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "EHF6",
+   "name": "Tags for Flow Objects",
+   "reason": "tags"
+  },
+  {
+   "id": "EW3V",
+   "name": "Wrong indendation in mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "EX5H",
+   "name": "Multiline Scalar at Top Level [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "EXG3",
+   "name": "Three dashes and content without space [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "F2C7",
+   "name": "Anchors and Tags",
+   "reason": "tags"
+  },
+  {
+   "id": "F3CP",
+   "name": "Nested flow collections on one line",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "F6MC",
+   "name": "More indented lines at the beginning of folded block scalars",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "F8F9",
+   "name": "Spec Example 8.5. Chomping Trailing Lines",
+   "reason": "block scalars"
+  },
+  {
+   "id": "FBC9",
+   "name": "Allowed characters in plain scalars",
+   "reason": "tags"
+  },
+  {
+   "id": "FH7J",
+   "name": "Tags on Empty Scalars",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "FP8R",
+   "name": "Zero indented block scalar",
+   "reason": "block scalars"
+  },
+  {
+   "id": "FQ7F",
+   "name": "Spec Example 2.1. Sequence of Scalars",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "FRK4",
+   "name": "Spec Example 7.3. Completely Empty Flow Nodes",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "FTA2",
+   "name": "Single block sequence with anchor and explicit document start",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "G4RS",
+   "name": "Spec Example 2.17. Quoted Scalars",
+   "reason": "tags"
+  },
+  {
+   "id": "G5U8",
+   "name": "Plain dashes in flow sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "G7JE",
+   "name": "Multiline implicit keys",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "G992",
+   "name": "Spec Example 8.9. Folded Scalar",
+   "reason": "block scalars"
+  },
+  {
+   "id": "G9HC",
+   "name": "Invalid anchor in zero indented sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "GDY7",
+   "name": "Comment that looks like a mapping key",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "GH63",
+   "name": "Mixed Block Mapping (explicit to implicit)",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "GT5M",
+   "name": "Node anchor in sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "H2RW",
+   "name": "Blank lines",
+   "reason": "block scalars"
+  },
+  {
+   "id": "H3Z8",
+   "name": "Literal unicode",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "H7J7",
+   "name": "Node anchor not indented",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "H7TQ",
+   "name": "Extra words on %YAML directive",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "HM87",
+   "name": "Scalars in flow start with syntax char",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "HM87",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "HMK4",
+   "name": "Spec Example 2.16. Indentation determines scope",
+   "reason": "block scalars"
+  },
+  {
+   "id": "HMQ5",
+   "name": "Spec Example 6.23. Node Properties",
+   "reason": "tags"
+  },
+  {
+   "id": "HRE5",
+   "name": "Double quoted scalar with escaped single quote",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "HS5T",
+   "name": "Spec Example 7.12. Plain Lines",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "HU3P",
+   "name": "Invalid Mapping in plain scalar",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "HWV9",
+   "name": "Document-end marker",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "J3BT",
+   "name": "Spec Example 5.12. Tabs and Spaces",
+   "reason": "tags"
+  },
+  {
+   "id": "J7PZ",
+   "name": "Spec Example 2.26. Ordered Mappings",
+   "reason": "tags"
+  },
+  {
+   "id": "J9HZ",
+   "name": "Spec Example 2.9. Single Document with Two Comments",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "JEF9",
+   "name": "Trailing whitespace in streams",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "JEF9",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "JEF9",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "JHB9",
+   "name": "Spec Example 2.7. Two Documents in a Stream",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "JKF3",
+   "name": "Multiline unidented double quoted block key",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "JQ4R",
+   "name": "Spec Example 8.14. Block Sequence",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "JR7V",
+   "name": "Question marks in scalars",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "JS2J",
+   "name": "Spec Example 6.29. Node Anchors",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "JTV5",
+   "name": "Block Mapping with Multiline Scalars",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "JY7Z",
+   "name": "Trailing content that looks like a mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "K3WX",
+   "name": "Colon and adjacent value after comment on next line",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "K527",
+   "name": "Spec Example 6.6. Line Folding",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "K54U",
+   "name": "Tab after document header",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "K858",
+   "name": "Spec Example 8.6. Empty Scalar Chomping",
+   "reason": "block scalars"
+  },
+  {
+   "id": "KH5V",
+   "name": "Inline tabs in double quoted",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "KH5V",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "KH5V",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "KK5P",
+   "name": "Various combinations of explicit block mappings",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "KS4U",
+   "name": "Invalid item after end of flow sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "KSS4",
+   "name": "Scalars on --- line",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "L24T",
+   "name": "Trailing line of spaces",
+   "reason": "block scalars"
+  },
+  {
+   "id": "L24T",
+   "name": "",
+   "reason": "block scalars"
+  },
+  {
+   "id": "L383",
+   "name": "Two scalar docs with trailing comments",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "L94M",
+   "name": "Tags in Explicit Mapping",
+   "reason": "tags"
+  },
+  {
+   "id": "L9U5",
+   "name": "Spec Example 7.11. Plain Implicit Keys",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "LE5A",
+   "name": "Spec Example 7.24. Flow Nodes",
+   "reason": "tags"
+  },
+  {
+   "id": "LHL4",
+   "name": "Invalid tag",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "LP6E",
+   "name": "Whitespace After Scalars in Flow",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "LQZ7",
+   "name": "Spec Example 7.4. Double Quoted Implicit Keys",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "LX3P",
+   "name": "Implicit Flow Mapping Key on one line",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "M29M",
+   "name": "Literal Block Scalar",
+   "reason": "block scalars"
+  },
+  {
+   "id": "M2N8",
+   "name": "Question mark edge cases",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "M2N8",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "M5C3",
+   "name": "Spec Example 8.21. Block Scalar Nodes",
+   "reason": "tags"
+  },
+  {
+   "id": "M5DY",
+   "name": "Spec Example 2.11. Mapping between Sequences",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "M6YH",
+   "name": "Block sequence indentation",
+   "reason": "block scalars"
+  },
+  {
+   "id": "M7A3",
+   "name": "Spec Example 9.3. Bare Documents",
+   "reason": "tags"
+  },
+  {
+   "id": "M7NX",
+   "name": "Nested flow collections",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "M9B4",
+   "name": "Spec Example 8.7. Literal Scalar",
+   "reason": "block scalars"
+  },
+  {
+   "id": "MJS9",
+   "name": "Spec Example 6.7. Block Folding",
+   "reason": "block scalars"
+  },
+  {
+   "id": "MUS6",
+   "name": "Directive variants",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "MUS6",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "MUS6",
+   "name": "",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "MUS6",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "MUS6",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "MUS6",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "MUS6",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "MYW6",
+   "name": "Block Scalar Strip",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "MZX3",
+   "name": "Non-Specific Tags on Scalars",
+   "reason": "block scalars"
+  },
+  {
+   "id": "N4JP",
+   "name": "Bad indentation in mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "N782",
+   "name": "Invalid document markers in flow style",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "NAT4",
+   "name": "Various empty or newline only quoted strings",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "NB6Z",
+   "name": "Multiline plain value with tabs on empty lines",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "NHX8",
+   "name": "Empty Lines at End of Document",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "NJ66",
+   "name": "Multiline plain flow mapping key",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "NKF9",
+   "name": "Empty keys in block and flow mapping",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "NP9H",
+   "name": "Spec Example 7.5. Double Quoted Line Breaks",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "P2AD",
+   "name": "Spec Example 8.1. Block Scalar Header",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "P2EQ",
+   "name": "Invalid sequene item on same line as previous item",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "P76L",
+   "name": "Spec Example 6.19. Secondary Tag Handle",
+   "reason": "tags"
+  },
+  {
+   "id": "P94K",
+   "name": "Spec Example 6.11. Multi-Line Comments",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "PBJ2",
+   "name": "Spec Example 2.3. Mapping Scalars to Sequences",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "PRH3",
+   "name": "Spec Example 7.9. Single Quoted Lines",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "PUW8",
+   "name": "Document start on last line",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "PW8X",
+   "name": "Anchors on Empty Scalars",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "Q4CL",
+   "name": "Trailing content after quoted value",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Q5MG",
+   "name": "Tab at beginning of line followed by a flow mapping",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "Q8AD",
+   "name": "Spec Example 7.5. Double Quoted Line Breaks [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "Q9WF",
+   "name": "Spec Example 6.12. Separation Spaces",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "QB6E",
+   "name": "Wrong indented multiline quoted scalar",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "QF4Y",
+   "name": "Spec Example 7.19. Single Pair Flow Mappings",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "QLJ7",
+   "name": "Tag shorthand used in documents but only defined in the first",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "QT73",
+   "name": "Comment and document-end marker",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "R4YG",
+   "name": "Spec Example 8.2. Block Indentation Indicator",
+   "reason": "block scalars"
+  },
+  {
+   "id": "R52L",
+   "name": "Nested flow mapping sequence and mappings",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "RHX7",
+   "name": "YAML directive without document end marker",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "RR7F",
+   "name": "Mixed Block Mapping (implicit to explicit)",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "RTP8",
+   "name": "Spec Example 9.2. Document Markers",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "RXY3",
+   "name": "Invalid document-end marker in single quoted string",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "RZP5",
+   "name": "Various Trailing Comments [1.3]",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "RZT7",
+   "name": "Spec Example 2.28. Log File",
+   "reason": "block scalars"
+  },
+  {
+   "id": "S3PD",
+   "name": "Spec Example 8.18. Implicit Block Mapping Entries",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "S4GJ",
+   "name": "Invalid text after block scalar indicator",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "S4JQ",
+   "name": "Spec Example 6.28. Non-Specific Tags",
+   "reason": "tags"
+  },
+  {
+   "id": "S4T7",
+   "name": "Document with footer",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "S7BG",
+   "name": "Colon followed by comma",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "S98Z",
+   "name": "Block scalar with more spaces than first content line",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "S9E8",
+   "name": "Spec Example 5.3. Block Structure Indicators",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "SBG9",
+   "name": "Flow Sequence in Flow Mapping",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "SF5V",
+   "name": "Duplicate YAML directive",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "SKE5",
+   "name": "Anchor before zero indented sequence",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "SM9W",
+   "name": "Single character streams",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "SM9W",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "SR86",
+   "name": "Anchor plus Alias",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "SSW6",
+   "name": "Spec Example 7.7. Single Quoted Characters [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "SU5Z",
+   "name": "Comment without whitespace after doublequoted scalar",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "SU74",
+   "name": "Anchor and alias as mapping key",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "SY6V",
+   "name": "Anchor before sequence entry on same line",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "T26H",
+   "name": "Spec Example 8.8. Literal Content [1.3]",
+   "reason": "block scalars"
+  },
+  {
+   "id": "T4YY",
+   "name": "Spec Example 7.9. Single Quoted Lines [1.3]",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "T5N4",
+   "name": "Spec Example 8.7. Literal Scalar [1.3]",
+   "reason": "block scalars"
+  },
+  {
+   "id": "T833",
+   "name": "Flow mapping missing a separating comma",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "TD5N",
+   "name": "Invalid scalar after sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "TL85",
+   "name": "Spec Example 6.8. Flow Folding",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "TS54",
+   "name": "Folded Block Scalar",
+   "reason": "block scalars"
+  },
+  {
+   "id": "U3C3",
+   "name": "Spec Example 6.16. \u201cTAG\u201d directive",
+   "reason": "tags"
+  },
+  {
+   "id": "U3XV",
+   "name": "Node and Mapping Key Anchors",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "U44R",
+   "name": "Bad indentation in mapping (2)",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "U99R",
+   "name": "Invalid comma in tag",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "U9NS",
+   "name": "Spec Example 2.8. Play by Play Feed from a Game",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "UDM2",
+   "name": "Plain URL in flow mapping",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "UGM3",
+   "name": "Spec Example 2.27. Invoice",
+   "reason": "tags"
+  },
+  {
+   "id": "UKK6",
+   "name": "Syntax character edge cases",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "UKK6",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "UKK6",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "UT92",
+   "name": "Spec Example 9.4. Explicit Documents",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "UV7Q",
+   "name": "Legal tab after indentation",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "V55R",
+   "name": "Aliases in Block Sequence",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "V9D5",
+   "name": "Spec Example 8.19. Compact Block Mappings",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "VJP3",
+   "name": "Flow collections over many lines",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "VJP3",
+   "name": "",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "W42U",
+   "name": "Spec Example 8.15. Block Sequence Entry Types",
+   "reason": "block scalars"
+  },
+  {
+   "id": "W4TN",
+   "name": "Spec Example 9.5. Directives Documents",
+   "reason": "tags"
+  },
+  {
+   "id": "W5VH",
+   "name": "Allowed characters in alias",
+   "reason": "tags"
+  },
+  {
+   "id": "W9L4",
+   "name": "Literal block scalar with more spaces in first line",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "WZ62",
+   "name": "Spec Example 7.2. Empty Content",
+   "reason": "tags"
+  },
+  {
+   "id": "X38W",
+   "name": "Aliases in Flow Objects",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "X4QW",
+   "name": "Comment without whitespace after block scalar indicator",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "X8DW",
+   "name": "Explicit key and value seperated by comment",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "XLQ9",
+   "name": "Multiline scalar that looks like a YAML directive",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "XV9V",
+   "name": "Spec Example 6.5. Empty Lines [1.3]",
+   "reason": "block scalars"
+  },
+  {
+   "id": "XW4D",
+   "name": "Various Trailing Comments",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "Y2GN",
+   "name": "Anchor with colon in the middle",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "Y79Y",
+   "name": "Tabs in various contexts",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "block scalars"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Y79Y",
+   "name": "",
+   "reason": "outside the documented subset"
+  },
+  {
+   "id": "YJV2",
+   "name": "Dash in flow sequence",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "Z67P",
+   "name": "Spec Example 8.21. Block Scalar Nodes [1.3]",
+   "reason": "tags"
+  },
+  {
+   "id": "Z9M4",
+   "name": "Spec Example 6.22. Global Tag Prefix",
+   "reason": "tags"
+  },
+  {
+   "id": "ZCZ6",
+   "name": "Invalid mapping in plain single line value",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "ZF4X",
+   "name": "Spec Example 2.6. Mapping of Mappings",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "ZH7C",
+   "name": "Anchors in Mapping",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "ZK9H",
+   "name": "Nested top level flow mapping",
+   "reason": "multi-line flow collections"
+  },
+  {
+   "id": "ZL4Z",
+   "name": "Invalid nested mapping",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "ZVH3",
+   "name": "Wrong indented sequence item",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "ZWK4",
+   "name": "Key with anchor after missing explicit mapping value",
+   "reason": "anchors and aliases"
+  },
+  {
+   "id": "ZXT5",
+   "name": "Implicit key followed by newline and adjacent value",
+   "reason": "the suite expects this input to fail"
+  },
+  {
+   "id": "ZYU8",
+   "name": "Directive variants",
+   "reason": "multiple documents"
+  },
+  {
+   "id": "ZYU8",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "ZYU8",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  },
+  {
+   "id": "ZYU8",
+   "name": "",
+   "reason": "the suite has no JSON expectation"
+  }
+ ]
+}
