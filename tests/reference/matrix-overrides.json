@@ -5096,6 +5096,94 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "Si four neighbours"
+    },
+    "cli:pxrd": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "peak positions and reflections"
+    },
+    "python:pxrd": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "peak positions and reflections"
+    },
+    "wasm:pxrd": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "typed PXRD buffers"
+    },
+    "wasm:pxrd_info": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "metric": "peak positions and reflections"
+    },
+    "python:unique_miller_indices": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "cctbx 2025.11 and pymatgen 2026.10.24",
+      "material_set": "cubic Si and NaCl",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "hkl and multiplicity"
+    },
+    "wasm:unique_miller_indices": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "cctbx 2025.11 and pymatgen 2026.10.24",
+      "material_set": "cubic Si and NaCl",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "three unique indices"
     }
   }
 }

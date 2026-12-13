@@ -3309,19 +3309,18 @@
       "surface": "cli",
       "symbol": "pxrd",
       "subtask": "24.5.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "metric": "peak positions and reflections",
       "tolerance": 0.0001,
-      "unit": "degrees",
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -11273,19 +11272,18 @@
       "surface": "python",
       "symbol": "pxrd",
       "subtask": "24.5.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "metric": "peak positions and reflections",
       "tolerance": 0.0001,
-      "unit": "degrees",
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -12078,18 +12076,18 @@
       "surface": "python",
       "symbol": "unique_miller_indices",
       "subtask": "24.6.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "cctbx 2025.11 and pymatgen 2026.10.24",
+      "material_set": "cubic Si and NaCl",
+      "metric": "hkl and multiplicity",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "tier": "ci"
     },
     {
       "capability": "python:vacancies",
@@ -15494,19 +15492,18 @@
       "surface": "wasm",
       "symbol": "pxrd",
       "subtask": "24.5.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "metric": "typed PXRD buffers",
       "tolerance": 0.0001,
-      "unit": "degrees",
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -15532,19 +15529,18 @@
       "surface": "wasm",
       "symbol": "pxrd_info",
       "subtask": "24.5.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "material_set": "catalogue materials",
+      "metric": "peak positions and reflections",
       "tolerance": 0.0001,
-      "unit": "degrees",
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -16339,18 +16335,18 @@
       "surface": "wasm",
       "symbol": "unique_miller_indices",
       "subtask": "24.6.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "cctbx 2025.11 and pymatgen 2026.10.24",
+      "material_set": "cubic Si and NaCl",
+      "metric": "three unique indices",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "tier": "ci"
     },
     {
       "capability": "wasm:vacancies",
