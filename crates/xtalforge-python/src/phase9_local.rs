@@ -49,6 +49,7 @@ pub(crate) fn coordination(
             solid_angle_min: solid_angle,
         },
         "crystalnn" | "crystal_nn" => CoordinationStrategy::CrystalNn { cutoff },
+        "crystalnn_exact" | "crystal_nn_exact" => CoordinationStrategy::CrystalNnExact { cutoff },
         other => {
             return Err(crate::invalid_input(format!(
                 "unknown coordination strategy '{other}'"
