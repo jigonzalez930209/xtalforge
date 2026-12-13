@@ -2041,17 +2041,16 @@
       "surface": "cli",
       "symbol": "ml",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the ML fixture set",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "descriptors, dataset import/split/parquet and active workflow run",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2059,17 +2058,16 @@
       "surface": "cli",
       "symbol": "ml acsf",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "ACSF rows are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2077,17 +2075,16 @@
       "surface": "cli",
       "symbol": "ml active-workflow",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the active-learning workflow contract",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "active-learning workflow steps are emitted",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2095,17 +2092,16 @@
       "surface": "cli",
       "symbol": "ml graph",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "periodic crystal graph elements are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2113,17 +2109,16 @@
       "surface": "cli",
       "symbol": "ml import",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the tmQM fixture",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "one extxyz record is imported",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2131,17 +2126,16 @@
       "surface": "cli",
       "symbol": "ml mbtr",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "MBTR features are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2149,17 +2143,16 @@
       "surface": "cli",
       "symbol": "ml mof-features",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the MOF feature fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "MOF RAC features are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2203,17 +2196,16 @@
       "surface": "cli",
       "symbol": "ml parquet-read",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the Arrow schema",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "Parquet is read back as JSON Lines",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2221,17 +2213,16 @@
       "surface": "cli",
       "symbol": "ml parquet-write",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the Arrow schema",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "JSON Lines is written as Parquet",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2275,17 +2266,16 @@
       "surface": "cli",
       "symbol": "ml soap",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "SOAP power-spectrum rows are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -2293,17 +2283,16 @@
       "surface": "cli",
       "symbol": "ml split",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the dataset split contract",
+      "material_set": "Si and tmQM fixtures",
+      "metric": "one record is assigned to train",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {

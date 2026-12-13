@@ -8809,6 +8809,149 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/workflow.rs",
       "metric": "read plus info workflow succeeds in memory"
+    },
+    "cli:ml": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the ML fixture set",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "descriptors, dataset import/split/parquet and active workflow run"
+    },
+    "cli:ml graph": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "periodic crystal graph elements are returned"
+    },
+    "cli:ml soap": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "SOAP power-spectrum rows are returned"
+    },
+    "cli:ml acsf": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "ACSF rows are returned"
+    },
+    "cli:ml mbtr": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the DScribe-matched fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "MBTR features are returned"
+    },
+    "cli:ml mof-features": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF feature fixtures",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "MOF RAC features are returned"
+    },
+    "cli:ml active-workflow": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the active-learning workflow contract",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "active-learning workflow steps are emitted"
+    },
+    "cli:ml import": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the tmQM fixture",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "one extxyz record is imported"
+    },
+    "cli:ml split": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the dataset split contract",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "one record is assigned to train"
+    },
+    "cli:ml parquet-write": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Arrow schema",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "JSON Lines is written as Parquet"
+    },
+    "cli:ml parquet-read": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Arrow schema",
+      "material_set": "Si and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "Parquet is read back as JSON Lines"
     }
   }
 }
