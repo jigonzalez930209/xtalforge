@@ -13,7 +13,7 @@ use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     acsf_descriptor_info, crystal_graph_info, mbtr_descriptor_info, ml_active_workflow_info,
     ml_import_info, ml_parquet_read_info, ml_parquet_write_info, ml_predict_info, ml_select_info,
-    ml_split_info, onnx_energy_info, onnx_predict_info, soap_descriptor_info,
+    ml_split_info, mof_ml_features_info, onnx_energy_info, onnx_predict_info, soap_descriptor_info,
 };
 
 const MODEL: &[u8] = include_bytes!("../../xtalforge-ml/data/onnx_linear.onnx");
@@ -70,6 +70,18 @@ fn crystal_graph_non_cubic_images() {
             assert_eq!(values.length(), expected, "{key}");
         }
     }
+}
+
+#[wasm_bindgen_test]
+fn mof_ml_features_exports_run() {
+    let features = mof_ml_features_info(SI_CIF, 3, false).expect("MOF features");
+    let values = js_sys::Array::from(&property(&features, "features"));
+    assert_eq!(values.length(), 12);
+    assert!(
+        values
+            .iter()
+            .all(|value| value.as_f64().is_some_and(f64::is_finite))
+    );
 }
 
 #[wasm_bindgen_test]
