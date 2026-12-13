@@ -1810,6 +1810,9 @@ Rules:
   Description: every error code has at least one test on each surface;
   `error_category`, CLI exit codes and messages snapshot-tested; limits at,
   below and above each budget on each surface.
+  Result (partial): the `error_category` rows are backed by the Rust limits
+  test, the Python usability test and the WASM phase 11 test. The remaining
+  error-code and limits rows are still open.
 - [ ] 24.14.6 Agent and MCP
   Description: `agent_capabilities`, `agent_verbs`, `agent_run`, `mcp`:
   JSON-RPC 2.0 and MCP protocol conformance (initialize, tools/list,
