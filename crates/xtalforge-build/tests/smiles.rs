@@ -79,6 +79,21 @@ fn attachment_points_become_dummy_atoms() {
 }
 
 #[test]
+fn percent_ring_closures_and_isotopes_parse() {
+    let ring = parse_smiles("C%10CC%10").unwrap();
+    assert_eq!(ring.atoms.len(), 3);
+    assert_eq!(ring.bonds.len(), 3);
+    let water = parse_smiles("[2H]O[3H]").unwrap();
+    assert_eq!(water.atoms.len(), 3);
+    assert_eq!(water.atoms[0].element, "H");
+    assert_eq!(water.atoms[2].element, "H");
+    let carbon = parse_smiles("[13C]").unwrap();
+    assert_eq!(carbon.atoms[0].element, "C");
+    assert!(parse_smiles("C%1").is_err());
+    assert!(parse_smiles("C%1A").is_err());
+}
+
+#[test]
 fn branches_charges_and_errors() {
     let graph = parse_smiles("C(C)(N)O").unwrap();
     assert_eq!(graph.atoms.len(), 4);
