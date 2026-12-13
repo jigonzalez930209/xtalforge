@@ -692,6 +692,11 @@ Rules:
   L3 checks for Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3, perovskite
   12/6. After Task 23.2.8: neighbour sets and weights identical to pymatgen
   (weights 1e-6).
+  Result (partial): `CrystalNnExact` matches the six L3 coordination numbers
+  (Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3, perovskite 12/6) and 44 of the
+  48 measured catalogue/CoRE structures exactly. Four CoRE structures
+  (ABEXEM, ACOGAB, AVIPAX, CELZEA) differ at 32 sites and hBN hits a
+  degenerate half-space; these remain open with the cation/anion logic.
 - [x] 24.4.5 RDF and fingerprints
   Description: `radial_distribution` against ASE `get_rdf` on identical
   bins (1e-9); L1: integrating the first peak gives the coordination number,

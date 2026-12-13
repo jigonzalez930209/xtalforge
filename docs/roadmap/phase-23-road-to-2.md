@@ -251,6 +251,14 @@ named in the acceptance line.
   an option until 2.0.
   Acceptance: Phase 24.4.4 (identical neighbour sets and coordination
   numbers to pymatgen on the materials catalogue and the CoRE subset).
+  Result (partial): `CrystalNnExact` keeps the old approximation and adds
+  exact spherical-polygon Voronoi solid angles, the pymatgen porous and
+  electronegativity weights, covalent-radius distance cutoffs and the
+  semicircle CN bins. The six L3 materials match pymatgen and 44 of the 48
+  measured catalogue/CoRE structures match exactly; four CoRE structures
+  (ABEXEM, ACOGAB, AVIPAX, CELZEA) still differ at 32 sites, and hBN hits a
+  degenerate half-space. Cation/anion oxidation-state targets remain to be
+  ported.
 - [ ] 23.2.9 Multicomponent SQS
   Description: SQS for any number of species and sublattices with pair and
   triplet cluster correlations and the objective of `icet`/`mcsqs`.
