@@ -11,7 +11,7 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_optimize_text,
+    ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_optimize_text, ff_prepare_info,
     ff_selection_rules_info, ff_thermo_info, ff_types_info, ff_vibrations_info,
     raman_powder_average_info,
 };
@@ -75,4 +75,18 @@ fn selection_rules_export() {
     let activities = property(&rules, "activities");
     let activities: js_sys::Array = activities.unchecked_into();
     assert_eq!(activities.length(), 3);
+}
+
+#[wasm_bindgen_test]
+fn prepare_export_reports_the_energy() {
+    let prepared = ff_prepare_info(
+        SI_CIF, true, true, false, false, None, None, None, None, None, None,
+    )
+    .expect("prepare");
+    assert!(
+        property(&prepared, "energy")
+            .as_f64()
+            .unwrap_or(f64::NAN)
+            .is_finite()
+    );
 }

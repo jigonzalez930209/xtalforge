@@ -11,9 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    Structure, deprecation_warning, fragment_info, fragment_library_info, mesh_buffers,
-    molecule_from_smiles, place_guest_info, pxrd_buffers, read, scene_buffers, sketch_roundtrip,
-    substitute_info,
+    Structure, deprecation_warning, fragment_info, fragment_library_info, mesh_buffers, mesh_gltf,
+    mesh_obj, molecule_from_smiles, place_guest_info, pxrd_buffers, read, scene_buffers,
+    sketch_roundtrip, substitute_info,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -83,4 +83,14 @@ fn structure_handle_and_typed_buffers() {
     assert!(!pattern.is_undefined());
     let mesh = mesh_buffers(SI_CIF, "cif").expect("mesh buffers");
     assert!(!mesh.is_undefined());
+}
+
+#[wasm_bindgen_test]
+fn mesh_text_exports_return_obj_and_gltf() {
+    let obj = mesh_obj(SI_CIF, "ball-stick", 0.4).expect("OBJ");
+    assert!(obj.contains("\nv "));
+    assert!(obj.contains("\nvn "));
+    let gltf = mesh_gltf(SI_CIF, "ball-stick", 0.4).expect("glTF");
+    assert!(gltf.contains("\"meshes\""));
+    assert!(mesh_obj(SI_CIF, "unknown", 0.4).is_err());
 }

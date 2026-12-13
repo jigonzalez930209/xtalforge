@@ -11,7 +11,7 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
-use xtalforge_wasm::{powder_lebail_info, powder_pawley_info};
+use xtalforge_wasm::{powder_cells_info, powder_lebail_info, powder_pawley_info};
 
 const CSCL_CIF: &str = "data_CsCl
 _cell_length_a 4.0
@@ -161,4 +161,18 @@ fn powder_automatic_returns_the_leading_cell_table() {
     let group = groups.get(0);
     assert!(property(&group, "number").as_f64().unwrap() > 0.0);
     assert!(!property(&group, "symbol").as_string().unwrap().is_empty());
+}
+
+#[wasm_bindgen_test]
+fn powder_cells_report_the_cubic_free_parameter() {
+    let value = powder_cells_info(227).expect("cells");
+    let free = property(&value, "free_parameters");
+    let free: js_sys::Array = free.unchecked_into();
+    assert_eq!(free.length(), 1);
+    assert_eq!(free.get(0).as_string().as_deref(), Some("a"));
+    assert_eq!(
+        property(&value, "extinction").as_string().as_deref(),
+        Some("F")
+    );
+    assert!(powder_cells_info(0).is_err());
 }

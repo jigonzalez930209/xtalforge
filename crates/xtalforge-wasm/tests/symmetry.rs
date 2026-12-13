@@ -14,9 +14,10 @@ use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     asymmetrize_info, asymmetrize_text, brillouin_zone, change_setting_info, change_setting_text,
     detect_symmetry, diagnose_info, kpath_info, layer_group_info, lower_to_subgroup_info,
-    lower_to_subgroup_text, magnetic_group_info, pointgroup_info, primitive_info, reduce_info,
-    set_space_group_info, set_space_group_text, spacegroup_info, standardize_info,
-    standardize_text, subgroups_info, to_p1_info, to_p1_text, tolerance_ladder_info, wyckoff_info,
+    lower_to_subgroup_text, magnetic_group_info, pointgroup_info, primitive_info, primitive_text,
+    reduce_info, reduce_text, set_space_group_info, set_space_group_text, spacegroup_info,
+    standardize_info, standardize_text, subgroups_info, to_p1_info, to_p1_text,
+    tolerance_ladder_info, wyckoff_info,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -254,4 +255,13 @@ fn molecular_point_group_export() {
         Some("Ih")
     );
     assert_eq!(property(&group, "order").as_f64(), Some(120.0));
+}
+
+#[wasm_bindgen_test]
+fn primitive_and_reduce_text_return_cif() {
+    let primitive = primitive_text(NACL_CIF, 0.001).expect("primitive text");
+    assert!(primitive.starts_with("data_"));
+    let reduced = reduce_text(NACL_CIF, "niggli").expect("reduce text");
+    assert!(reduced.starts_with("data_"));
+    assert!(reduce_text(NACL_CIF, "unknown").is_err());
 }
