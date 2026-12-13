@@ -60,6 +60,7 @@ fn atom_removal_renumbers_bonds() {
             a: 0,
             b: 1,
             order: 1.0,
+            direction: None,
         })
         .unwrap();
     sketch
@@ -67,6 +68,7 @@ fn atom_removal_renumbers_bonds() {
             a: 1,
             b: 2,
             order: 1.0,
+            direction: None,
         })
         .unwrap();
     sketch
@@ -74,6 +76,7 @@ fn atom_removal_renumbers_bonds() {
             a: 2,
             b: 3,
             order: 2.0,
+            direction: None,
         })
         .unwrap();
     sketch.remove_atom(1).unwrap();
@@ -95,6 +98,14 @@ fn charges_survive_the_round_trip() {
     let again = from_smiles(&text).unwrap();
     assert_eq!(again.atoms[0].element, "N");
     assert_eq!(again.atoms[0].charge, 1);
+}
+
+#[test]
+fn double_bond_directions_survive_the_round_trip() {
+    for smiles in ["F/C=C/F", "F/C=C\\F", "C/C=C/C", "C/C=C\\C"] {
+        let sketch = from_smiles(smiles).unwrap();
+        assert_eq!(sketch.to_smiles().unwrap(), smiles);
+    }
 }
 
 #[test]
@@ -159,6 +170,7 @@ fn invalid_operations_are_rejected() {
                 a: 0,
                 b: 1,
                 order: 1.0,
+                direction: None,
             })
             .is_err()
     );
@@ -168,6 +180,7 @@ fn invalid_operations_are_rejected() {
                 a: 0,
                 b: 0,
                 order: 1.0,
+                direction: None,
             })
             .is_err()
     );
@@ -177,6 +190,7 @@ fn invalid_operations_are_rejected() {
                 a: 0,
                 b: 0,
                 order: 1.0,
+                direction: None,
             })
             .is_err()
     );
