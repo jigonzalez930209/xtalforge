@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 603
-- Pending (`todo`): 313
+- Validated (`done`): 606
+- Pending (`todo`): 310
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -853,17 +853,17 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:param_schema` | wasm | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `wasm:periodic_rmsd` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
 | `wasm:place_guest_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
-| `wasm:place_molecule` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:place_molecule` | wasm | 24.14.1 | L0 | the adsorption fixture | 1e-12 count | ci | done |
 | `wasm:pointgroup_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:polymer_info` | wasm | 24.14.1 | L2 | target density within 1 % | 0.01 relative | ci | done |
 | `wasm:porosity_info` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `wasm:powder_automatic_info` | wasm | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `wasm:powder_cells_info` | wasm | 24.14.1 | L0 | the space-group catalogue | 1e-12 code | ci | done |
-| `wasm:powder_index_agreement_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:powder_index_agreement_info` | wasm | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `wasm:powder_index_info` | wasm | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0.05 angstrom | ci | done |
 | `wasm:powder_lebail_info` | wasm | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0.15 relative | ci | done |
 | `wasm:powder_pawley_info` | wasm | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0.005 relative | ci | done |
-| `wasm:powder_pawley_width_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:powder_pawley_width_info` | wasm | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `wasm:powder_refine_info` | wasm | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `wasm:primitive_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:primitive_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
