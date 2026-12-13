@@ -66,6 +66,11 @@ essential release, then `0.x.y`).
 - FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
   and UFF typing are now marked validated against their existing analytic
   and UFF reference tests.
+- OpenSMILES conformance (Task 24.11.13): 39 valid cases round-trip to the
+  same RDKit isomeric SMILES and 7 invalid cases are rejected. The parser now
+  applies `+n`/`-n` bracket charges correctly, rejects unclosed brackets and
+  consecutive bond symbols. The full-set ETKDG+MMFF geometry check is tracked
+  in Task 24.11.16.
 - SMILES campaign (Tasks 24.11.8/24.11.9/24.11.10/24.11.11/24.11.12): the ChemBL
   1,000-molecule set parses 1000/1000, produces RDKit-parseable strings for
   all 1,000 and matches the heavy-atom graph in 1000/1000 cases. Isotope and
