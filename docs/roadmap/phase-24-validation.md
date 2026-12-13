@@ -988,7 +988,7 @@ Rules:
   materials already match.
   Result (partial): the unique Voronoi vertices match pymatgen and the
   candidates use single-linkage clustering. The structure matcher now
-  searches lattice automorphisms and uses a global nearest-pair assignment,
+  searches lattice automorphisms and uses a optimal Hungarian assignment,
   so symmetry-related inserted structures match (`matcher.rs` regression);
   quartz still needs pseudo-symmetry grouping to reduce seven exact groups to
   pymatgen's four.
