@@ -66,9 +66,10 @@ essential release, then `0.x.y`).
 - FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
   and UFF typing are now marked validated against their existing analytic
   and UFF reference tests.
-- Carbon builders on WASM (Task 24.11.3): the twist, ribbon, ZTC and
-  schwarzite info exports and the CIF text variants are now covered by the
-  WASM tests, raising the validated surface rows.
+- Carbon builders on WASM (Task 24.11.3): the twist, ribbon, ZTC,
+  schwarzite, C20, C60, graphene, nanotube and disordered-carbon info and
+  CIF text exports are now covered by the WASM tests, raising the validated
+  surface rows.
 - ChemBL geometry campaign (Task 24.11.16): the full streaming ETKDG+MMFF
   comparison completes with 643 embedded, 343 skipped above 200 atoms, 5
   ETKDG failures and 9 other failures. No molecule meets the 0.05
