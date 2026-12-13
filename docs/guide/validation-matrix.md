@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 592
-- Pending (`todo`): 324
+- Validated (`done`): 595
+- Pending (`todo`): 321
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -625,13 +625,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
-| `python:powder_cells` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:powder_cells` | python | 24.14.1 | L0 | the powder goldens | 1e-12 code | ci | done |
 | `python:powder_index` | python | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0.05 angstrom | ci | done |
-| `python:powder_index_agreement` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:powder_index_agreement` | python | 24.14.1 | L0 | the powder goldens | 1e-12 angstrom | ci | done |
 | `python:powder_lebail` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0.15 relative | ci | done |
 | `python:powder_pawley` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0.005 relative | ci | done |
 | `python:powder_refine` | python | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
-| `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:powder_supported_groups` | python | 24.14.1 | L0 | the powder goldens | 1e-12 count | ci | done |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |

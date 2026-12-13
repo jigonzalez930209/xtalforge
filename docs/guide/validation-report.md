@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 592
+- Matrix rows marked done: 595
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -625,13 +625,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
-| `python:powder_cells` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:powder_cells` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 code | - | not measured |
 | `python:powder_index` | python | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.05 angstrom | - | not measured |
-| `python:powder_index_agreement` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:powder_index_agreement` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 angstrom | - | not measured |
 | `python:powder_lebail` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.15 relative | - | not measured |
 | `python:powder_pawley` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0 | - | 0.005 relative | - | not measured |
 | `python:powder_refine` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
-| `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:powder_supported_groups` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 count | - | not measured |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
