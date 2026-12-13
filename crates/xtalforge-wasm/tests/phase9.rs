@@ -11,11 +11,29 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    coordination, deform, match_structures, optimal_supercell, radial_distribution,
-    unique_miller_indices, voronoi,
+    adsorption_sites, coordination, deform, match_structures, optimal_supercell,
+    radial_distribution, unique_miller_indices, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const SLAB_CIF: &str = "data_slab
+_cell_length_a 10
+_cell_length_b 10
+_cell_length_c 10
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pt1 Pt 0.1 0.1 0.6 1
+Pt2 Pt 0.6 0.1 0.6 1
+O1 O 0.1 0.1 0.3 1
+";
 
 #[wasm_bindgen_test]
 fn matcher_accepts_a_structure_with_itself() {
@@ -53,6 +71,26 @@ fn miller_and_voronoi_exports_return_json() {
     let cells = voronoi(SI_CIF, "cif", 4.0).expect("voronoi");
     let cells: Value = serde_json::from_str(&cells).expect("json");
     assert_eq!(cells["cells"].as_array().map(Vec::len), Some(8));
+}
+
+#[wasm_bindgen_test]
+fn wulff_and_adsorption_exports() {
+    let text = wulff(SI_CIF, "cif", r#"{"surfaces":[[1,0,0,1.0]]}"#).expect("wulff");
+    let value: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(value["facets"].as_array().map(Vec::len), Some(1));
+    assert_eq!(value["vertices"].as_array().map(Vec::len), Some(8));
+    assert!(value["volume"].as_f64().unwrap_or(0.0) > 0.0);
+
+    let sites = adsorption_sites(SLAB_CIF, "cif", 0.05).expect("sites");
+    let sites: Value = serde_json::from_str(&sites).expect("json");
+    assert_eq!(sites.as_array().map(Vec::len), Some(2));
+    assert!(
+        sites
+            .as_array()
+            .expect("sites")
+            .iter()
+            .all(|site| site["kind"] == "top")
+    );
 }
 
 #[wasm_bindgen_test]
