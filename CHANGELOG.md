@@ -459,7 +459,9 @@ essential release, then `0.x.y`).
   substitution and project pack/extract CLI rows are also covered. The WASM
   prototype/functionalization, powder-cell, disorder, primitive/reduce CIF,
   mesh text, carbon recipe and preparation rows are backed by new WASM tests.
-  The matrix now records 585 done and 331 pending.
+  The Python prototype, crystal-range, MOF-catalogue, ONNX-energy,
+  powder-automatic and powder-refine rows are backed by the Phase 20, powder
+  and ML tests. The matrix now records 592 done and 324 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
