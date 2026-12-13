@@ -122,12 +122,7 @@ def case(smiles: str) -> dict:
     return entry
 
 
-def campaign(limit: int | None) -> dict:
-    source = json.loads(SMILES.read_text())
-    smiles = [case["smiles"] for case in source["cases"]]
-    if limit is not None:
-        smiles = smiles[:limit]
-    cases = [case(value) for value in smiles]
+def summarise(cases: list[dict]) -> dict:
     summary = {
         "total": len(cases),
         "ok": sum(entry["status"] == "ok" for entry in cases),
@@ -144,31 +139,50 @@ def campaign(limit: int | None) -> dict:
         summary["pass_rate"] = summary["passed"] / summary["ok"]
     else:
         summary["pass_rate"] = 0.0
+    return summary
+
+
+def document(cases: list[dict]) -> dict:
     return {
         "schema_version": 1,
         "generator": "scripts/reference/materials/chembl_geometry.py",
         "source": "ChemBL 1,000-molecule set, ETKDGv3 + MMFF94",
         "tool_versions": common.versions("rdkit", "xtalforge"),
         "tolerances": TOLERANCES,
-        "summary": summary,
+        "summary": summarise(cases),
         "cases": cases,
     }
+
+
+def campaign(limit: int | None, start: int) -> dict:
+    source = json.loads(SMILES.read_text())
+    smiles = [case["smiles"] for case in source["cases"]]
+    if limit is not None:
+        smiles = smiles[:limit]
+    cases: list[dict] = []
+    for index, value in enumerate(smiles):
+        if index < start:
+            continue
+        cases.append(case(value))
+        OUTPUT.write_text(json.dumps(document(cases), indent=1) + "\n")
+    return document(cases)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--start", type=int, default=0)
     arguments = parser.parse_args()
-    document = campaign(arguments.limit)
+    document_data = campaign(arguments.limit, arguments.start)
     if arguments.check:
-        if json.loads(OUTPUT.read_text()) != document:
+        if json.loads(OUTPUT.read_text()) != document_data:
             print(f"stale {OUTPUT}")
             return 1
         print(f"ok {OUTPUT}")
         return 0
-    OUTPUT.write_text(json.dumps(document, indent=1) + "\n")
-    print(f"wrote {OUTPUT} ({document['summary']})")
+    OUTPUT.write_text(json.dumps(document_data, indent=1) + "\n")
+    print(f"wrote {OUTPUT} ({document_data['summary']})")
     return 0
 
 
