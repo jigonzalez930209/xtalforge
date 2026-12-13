@@ -36,6 +36,10 @@ pub struct SketchAtom {
     pub charge: i32,
     /// Explicit hydrogen count from a bracket atom (`[nH]`, `[NH4+]`).
     pub hydrogens: u8,
+    /// Isotope mass number from a bracket atom (`[2H]`, `[13C]`).
+    pub isotope: Option<u16>,
+    /// Tetrahedral marker: `Some(false)` for `@`, `Some(true)` for `@@`.
+    pub stereo: Option<bool>,
 }
 
 /// One bond of a sketch.
@@ -127,6 +131,8 @@ impl Sketch {
             position,
             charge,
             hydrogens: 0,
+            isotope: None,
+            stereo: None,
         })
     }
 
@@ -240,6 +246,8 @@ pub fn from_smiles(smiles: &str) -> Result<Sketch, Error> {
             position: [point[0], point[1]],
             charge: atom.charge,
             hydrogens: atom.hydrogens,
+            isotope: atom.isotope,
+            stereo: atom.stereo,
         });
     }
     for bond in &graph.bonds {

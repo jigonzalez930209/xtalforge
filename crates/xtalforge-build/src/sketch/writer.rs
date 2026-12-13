@@ -268,22 +268,34 @@ fn free_label(open: &BTreeMap<usize, String>) -> Option<String> {
 }
 
 fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
-    if atom.charge == 0 && atom.hydrogens == 0 && organic(&atom.element) {
+    if atom.charge == 0
+        && atom.hydrogens == 0
+        && atom.isotope.is_none()
+        && atom.stereo.is_none()
+        && organic(&atom.element)
+    {
         return if aromatic {
             atom.element.to_lowercase()
         } else {
             atom.element.clone()
         };
     }
-    let mut element = if aromatic {
+    let mut inner = String::new();
+    if let Some(isotope) = atom.isotope {
+        inner.push_str(&isotope.to_string());
+    }
+    inner.push_str(&if aromatic {
         atom.element.to_lowercase()
     } else {
         atom.element.clone()
-    };
+    });
+    if let Some(double) = atom.stereo {
+        inner.push_str(if double { "@@" } else { "@" });
+    }
     if atom.hydrogens > 0 {
-        element.push('H');
+        inner.push('H');
         if atom.hydrogens > 1 {
-            element.push_str(&atom.hydrogens.to_string());
+            inner.push_str(&atom.hydrogens.to_string());
         }
     }
     let charge = match atom.charge {
@@ -303,7 +315,7 @@ fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
             }
         }
     };
-    format!("[{element}{charge}]")
+    format!("[{inner}{charge}]")
 }
 
 fn organic(element: &str) -> bool {
