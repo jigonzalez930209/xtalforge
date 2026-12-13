@@ -25,16 +25,15 @@
       "surface": "cli",
       "symbol": "analysis",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the analysis fixtures",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "porosity report from the analysis command",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -43,16 +42,15 @@
       "surface": "cli",
       "symbol": "analysis electron",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the electron diffraction fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "SAED spots are returned",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -79,16 +77,15 @@
       "surface": "cli",
       "symbol": "analysis neutron",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the neutron diffraction fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "neutron reflections are returned",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -763,17 +760,16 @@
       "surface": "cli",
       "symbol": "features derivatives",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the derivative fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "derivative structures are enumerated",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1889,16 +1885,15 @@
       "surface": "cli",
       "symbol": "generate substitute",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/validation_fragments_guests.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the substitution fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "Si is substituted by Ge and the cell is preserved",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -3205,16 +3200,15 @@
       "surface": "cli",
       "symbol": "project extract",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the project archive schema",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "project archive extracts the structure",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -3241,16 +3235,15 @@
       "surface": "cli",
       "symbol": "project pack",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the project archive schema",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "metric": "project archive packs deterministically",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

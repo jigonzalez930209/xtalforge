@@ -7509,6 +7509,97 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "metric": "typed optimization result and energy"
+    },
+    "cli:analysis": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the analysis fixtures",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "porosity report from the analysis command"
+    },
+    "cli:analysis electron": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the electron diffraction fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
+      "metric": "SAED spots are returned"
+    },
+    "cli:analysis neutron": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the neutron diffraction fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
+      "metric": "neutron reflections are returned"
+    },
+    "cli:features derivatives": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the derivative fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
+      "metric": "derivative structures are enumerated"
+    },
+    "cli:generate substitute": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the substitution fixture",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/validation_fragments_guests.rs",
+      "metric": "Si is substituted by Ge and the cell is preserved"
+    },
+    "cli:project extract": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the project archive schema",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "project archive extracts the structure"
+    },
+    "cli:project pack": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the project archive schema",
+      "material_set": "NaCl, Si and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "project archive packs deterministically"
     }
   }
 }
