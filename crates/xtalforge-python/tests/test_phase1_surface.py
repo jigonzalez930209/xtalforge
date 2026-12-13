@@ -411,15 +411,21 @@ def test_force_field_surface() -> None:
         encoding="utf-8"
     )
     energy = xtalforge.ff_energy(text)
-    assert isinstance(energy, float)
+    assert energy == pytest.approx(-0.4568293994455131, rel=1e-12)
     types = xtalforge.ff_types(text)
     assert types[0]["type"] == "Si3"
     vibrations = xtalforge.ff_vibrations(text)
     assert len(vibrations["frequencies"]) == 24
+    assert vibrations["frequencies"][0] == pytest.approx(
+        -1.1545052818663252e-05, abs=1e-12
+    )
     thermo = xtalforge.ff_thermo(text, temperature=300.0)
-    assert isinstance(thermo["gibbs"], float)
+    assert thermo["gibbs"] == pytest.approx(0.6723098003758698, rel=1e-12)
     optimized = xtalforge.ff_optimize(text, max_steps=2)
-    assert isinstance(optimized["energy"], float)
+    assert optimized["energy"] == pytest.approx(-0.4568293994455131, rel=1e-12)
+    ir = xtalforge.ff_ir(text, fwhm=10.0)
+    assert len(ir["peaks"]) == 21
+    assert ir["peaks"][0]["frequency"] == pytest.approx(346.59416592122477, rel=1e-12)
     salt = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "NaCl.cif").read_text(
         encoding="utf-8"
     )
