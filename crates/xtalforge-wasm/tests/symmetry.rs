@@ -16,7 +16,7 @@ use xtalforge_wasm::{
     detect_symmetry, diagnose_info, kpath_info, layer_group_info, lower_to_subgroup_info,
     lower_to_subgroup_text, magnetic_group_info, pointgroup_info, primitive_info, reduce_info,
     set_space_group_info, set_space_group_text, spacegroup_info, standardize_info,
-    standardize_text, subgroups_info, to_p1_info, tolerance_ladder_info, wyckoff_info,
+    standardize_text, subgroups_info, to_p1_info, to_p1_text, tolerance_ladder_info, wyckoff_info,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -55,6 +55,15 @@ fn symmetry_workflow_exports() {
     let p1 = to_p1_info(NACL_CIF).expect("p1");
     assert_eq!(property(&p1, "n_sites").as_f64(), Some(8.0));
     assert_eq!(property(&p1, "is_p1").as_bool(), Some(true));
+    let p1_text = to_p1_text(NACL_CIF).expect("p1 text");
+    assert!(p1_text.starts_with("data_"));
+    assert_eq!(
+        xtalforge::io::read_cif(&p1_text)
+            .expect("p1 CIF")
+            .sites()
+            .len(),
+        8
+    );
 
     let asymmetric = asymmetrize_info(NACL_CIF, 0.001).expect("asymmetrize");
     assert_eq!(property(&asymmetric, "n_sites").as_f64(), Some(2.0));
