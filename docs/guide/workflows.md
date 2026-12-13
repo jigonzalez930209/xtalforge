@@ -37,7 +37,15 @@ Inputs are expanded, sorted and deduplicated before execution. Each item gets a
 fresh session, so one failure cannot leak into the next. The report lists every
 item in input order and the process exits with code 3 if any item failed. A
 checkpoint stores the completed item fingerprints; rerunning the same command
-skips them and reports the resumed count.
+skips them and reports the resumed count. A resumed run writes byte-identical
+output files to an uninterrupted run.
+
+## Validation
+
+The YAML reader passes the 31 official yaml-test-suite cases that stay inside
+its documented subset; the 375 remaining cases are listed as skipped, with a
+reason, in `tests/reference/workflow/yaml_test_suite.json`. Workflow documents
+are validated independently by `jsonschema` 4.26.0 against the published schema.
 
 ## From Python
 

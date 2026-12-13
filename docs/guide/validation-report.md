@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 318
+- Matrix rows marked done: 321
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -118,7 +118,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:generate rod-groups` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate workflow` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
 | `cli:guest` | cli | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -198,7 +198,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:pxrd` | cli | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0 | - | 0.5 byte difference | - | not measured |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
-| `cli:run` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 0 | - | 1e-12 mismatches | - | not measured |
 | `cli:sketch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -447,7 +447,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:version` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
 | `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:workflow` | parity | 24.13.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:workflow` | parity | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 0 | - | 1e-05 angstrom | - | not measured |
 | `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 0 | - | 1e-06 relative | - | not measured |

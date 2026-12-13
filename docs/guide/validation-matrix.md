@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 318
-- Pending (`todo`): 598
+- Validated (`done`): 321
+- Pending (`todo`): 595
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -118,7 +118,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate rod-groups` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate workflow` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
 | `cli:guest` | cli | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
@@ -198,7 +198,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:pxrd` | cli | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
-| `cli:run` | cli | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 1e-12 mismatches | ci | done |
 | `cli:sketch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -447,7 +447,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:version` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
 | `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:workflow` | parity | 24.13.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:workflow` | parity | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 1e-05 angstrom | ci | done |
 | `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 1e-06 relative | ci | done |
