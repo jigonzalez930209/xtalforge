@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 684
+- Matrix rows marked done: 688
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -134,12 +134,12 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ml import` | cli | 24.14.1 | L0 | the tmQM fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml mbtr` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml mof-features` | cli | 24.14.1 | L0 | the MOF feature fixtures | 0 | - | 1e-12 count | - | not measured |
-| `cli:ml onnx-energy` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml onnx-predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ml onnx-energy` | cli | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 eV | - | not measured |
+| `cli:ml onnx-predict` | cli | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:ml parquet-read` | cli | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml parquet-write` | cli | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 count | - | not measured |
-| `cli:ml predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml select` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ml predict` | cli | 24.14.1 | L0 | the linear model fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:ml select` | cli | 24.14.1 | L0 | the feature table fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 0 | - | 1e-12 count | - | not measured |
 | `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |

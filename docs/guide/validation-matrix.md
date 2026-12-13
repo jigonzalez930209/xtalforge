@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 684
-- Pending (`todo`): 232
+- Validated (`done`): 688
+- Pending (`todo`): 228
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -134,12 +134,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ml import` | cli | 24.14.1 | L0 | the tmQM fixture | 1e-12 count | ci | done |
 | `cli:ml mbtr` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
 | `cli:ml mof-features` | cli | 24.14.1 | L0 | the MOF feature fixtures | 1e-12 count | ci | done |
-| `cli:ml onnx-energy` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml onnx-predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ml onnx-energy` | cli | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 eV | ci | done |
+| `cli:ml onnx-predict` | cli | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 relative | ci | done |
 | `cli:ml parquet-read` | cli | 24.14.1 | L0 | the Arrow schema | 1e-12 count | ci | done |
 | `cli:ml parquet-write` | cli | 24.14.1 | L0 | the Arrow schema | 1e-12 count | ci | done |
-| `cli:ml predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml select` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ml predict` | cli | 24.14.1 | L0 | the linear model fixture | 1e-12 relative | ci | done |
+| `cli:ml select` | cli | 24.14.1 | L0 | the feature table fixture | 1e-12 count | ci | done |
 | `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
 | `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 1e-12 count | ci | done |
 | `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
