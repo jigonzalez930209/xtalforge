@@ -150,3 +150,28 @@ fn powder_cells_and_rietx_inventory_are_json() {
             .is_some_and(|items| items.iter().any(|item| item == "rietveld"))
     );
 }
+
+#[test]
+fn powder_lebail_extracts_intensities() {
+    let output = run(&[
+        "--json",
+        "powder",
+        "lebail",
+        concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/corpus/simple/TiO2.cif"
+        ),
+        concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/golden/phase-7/rietveld/rutile.xy"
+        ),
+    ]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(
+        value["intensities"]
+            .as_array()
+            .is_some_and(|items| !items.is_empty())
+    );
+    assert!(value["chi_squared"].as_f64().is_some_and(f64::is_finite));
+}

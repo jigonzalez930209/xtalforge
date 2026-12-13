@@ -112,3 +112,45 @@ fn generation_commands_run() {
     ]));
     assert_eq!(functionalized["records"].as_array().map(Vec::len), Some(4));
 }
+
+#[test]
+fn search_and_evolution_commands_run() {
+    let search = json(run(&[
+        "--json",
+        "generate",
+        "search",
+        "--composition",
+        "Na:4,Cl:4",
+        "--space-groups",
+        "225",
+        "--structures",
+        "2",
+        "--seed",
+        "3",
+    ]));
+    assert!(
+        search["hits"]
+            .as_array()
+            .is_some_and(|hits| !hits.is_empty())
+    );
+    let evolve = json(run(&[
+        "--json",
+        "generate",
+        "evolve",
+        "--composition",
+        "Na:4,Cl:4",
+        "--space-groups",
+        "225",
+        "--population",
+        "2",
+        "--generations",
+        "1",
+        "--seed",
+        "3",
+    ]));
+    assert!(
+        evolve["hits"]
+            .as_array()
+            .is_some_and(|hits| !hits.is_empty())
+    );
+}

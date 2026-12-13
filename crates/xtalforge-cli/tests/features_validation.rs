@@ -108,6 +108,16 @@ fn feature_validation_commands_run() {
     ]));
     assert_eq!(adsorption.as_array().map(Vec::len), Some(2));
 
+    let stacked = first_json(run(&[
+        "--json",
+        "features",
+        "stack",
+        slab.to_str().expect("utf8"),
+        slab.to_str().expect("utf8"),
+    ]));
+    assert_eq!(stacked["n_atoms"], 6);
+    assert_eq!(stacked["gap"], 2.0);
+
     let sqs = directory.join("sqs.cif");
     std::fs::write(
         &sqs,
