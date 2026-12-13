@@ -13,9 +13,10 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    angle, bonds, build_c60_info, build_graphene_info, build_nanotube_info, build_polymer_text,
-    build_ribbon_text, build_schwarzite_text, build_twist_text, build_ztc_text, cell_volume,
-    convert_structure, distance, element_info, groups, hydrogens_text, lattice_info,
+    angle, bonds, build_c20_text, build_c60_info, build_c60_text, build_carbon_text,
+    build_graphene_info, build_graphene_text, build_nanotube_info, build_nanotube_text,
+    build_polymer_text, build_ribbon_text, build_schwarzite_text, build_twist_text, build_ztc_text,
+    cell_volume, convert_structure, distance, element_info, groups, hydrogens_text, lattice_info,
     lattice_minimum_image, limits_bounds, limits_check, mesh_stl, neighbors, powder_index_info,
     pxrd_info, read_cif, read_structure, rings, scene_data, scene_summary, slab_info, slab_text,
     structure_info, supercell_info, supercell_text, torsion, version,
@@ -409,6 +410,21 @@ fn builder_text_variants_return_cif() {
     let schwarzite = build_schwarzite_text(8, 12.0, 0.0).expect("schwarzite text");
     let schwarzite_structure = xtalforge::io::read_cif(&schwarzite).expect("schwarzite cif");
     assert!(!schwarzite_structure.sites().is_empty());
+    let c20 = build_c20_text().expect("c20 text");
+    let c20_structure = xtalforge::io::read_cif(&c20).expect("c20 cif");
+    assert_eq!(c20_structure.sites().len(), 20);
+    let c60 = build_c60_text().expect("c60 text");
+    let c60_structure = xtalforge::io::read_cif(&c60).expect("c60 cif");
+    assert_eq!(c60_structure.sites().len(), 60);
+    let graphene = build_graphene_text(2, 2, 1, 3.35, 15.0).expect("graphene text");
+    let graphene_structure = xtalforge::io::read_cif(&graphene).expect("graphene cif");
+    assert_eq!(graphene_structure.sites().len(), 8);
+    let nanotube = build_nanotube_text(5, 5, 2, 10.0).expect("nanotube text");
+    let nanotube_structure = xtalforge::io::read_cif(&nanotube).expect("nanotube cif");
+    assert!(!nanotube_structure.sites().is_empty());
+    let carbon = build_carbon_text("dia", 1, 2.0, 7).expect("carbon text");
+    let carbon_structure = xtalforge::io::read_cif(&carbon).expect("carbon cif");
+    assert!(!carbon_structure.sites().is_empty());
     let polymer = build_polymer_text("CC", 10, 1.0).expect("polymer text");
     assert!(polymer.starts_with("data_"));
     let structure = xtalforge::io::read_cif(&polymer).expect("polymer cif");
