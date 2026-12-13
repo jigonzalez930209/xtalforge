@@ -1396,9 +1396,9 @@ Rules:
   RDKit-parseable strings for all 1,000 and matches the heavy-atom graph in
   **1000/1000** cases. Isotope and stereo markers are preserved and the
   branch-order parity is corrected, so the isomeric match reaches
-  **895/1,000**. The remaining 105 cases involve ring-closure or double-bond
-  stereo, tracked in Task 24.11.14. The OpenSMILES cases and the embedded
-  geometry on the full set remain in Task 24.11.13.
+  **997/1,000**. The remaining three cases involve ring-closure chirality,
+  tracked in Task 24.11.15. The OpenSMILES cases and the embedded geometry on
+  the full set remain in Task 24.11.13.
 - [x] 24.11.9 `%nn` ring closures and isotope prefixes
   Description: parse `%10`-style ring closures and `[2H]`/`[3H]` isotope
   prefixes, then re-run the 1,000-molecule campaign.
@@ -1426,10 +1426,17 @@ Rules:
   Result: the writer flips `@`/`@@` when the branch reordering has odd
   parity. The isomeric match rose from 77 to 895/1,000; the remaining 105
   cases involve ring-closure or double-bond stereo, tracked in Task 24.11.14.
-- [ ] 24.11.14 Ring-closure and double-bond stereo
+- [x] 24.11.14 Ring-closure and double-bond stereo
   Description: correct the parity for chiral atoms on ring closures and
   preserve `/`/`\` double-bond configuration so the isomeric match rises
   above 895/1,000.
+  Result: the parser stores the `/`/`\` direction on each single bond and
+  the writer emits it, including ring closures. The isomeric match rose from
+  895 to 997/1,000. The remaining three ring-closure cases are tracked in
+  Task 24.11.15.
+- [ ] 24.11.15 Ring-closure chirality parity
+  Description: correct the remaining three chiral ring-closure cases so the
+  isomeric match reaches 1000/1000.
 - [ ] 24.11.13 OpenSMILES conformance and full-set geometry
   Description: add the OpenSMILES case set and the ETKDG+MMFF geometry check
   on the 1,000 ChemBL molecules.
