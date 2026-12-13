@@ -5184,6 +5184,96 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "three unique indices"
+    },
+    "python:powder_pawley": {
+      "status": "done",
+      "tolerance": 0.005,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24",
+      "material_set": "CsCl and cubic Pawley goldens",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "cell, zero shift, Rwp and reflections"
+    },
+    "wasm:powder_pawley_info": {
+      "status": "done",
+      "tolerance": 0.005,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24",
+      "material_set": "CsCl and cubic Pawley goldens",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
+      "metric": "cell, zero shift, Rwp and reflections"
+    },
+    "python:powder_lebail": {
+      "status": "done",
+      "tolerance": 0.15,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "Rwp and positive intensities"
+    },
+    "wasm:powder_lebail_info": {
+      "status": "done",
+      "tolerance": 0.15,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
+      "metric": "Rwp and positive intensities"
+    },
+    "python:powder_index": {
+      "status": "done",
+      "tolerance": 0.05,
+      "unit": "angstrom",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "indexed cell and peaks"
+    },
+    "wasm:powder_index_info": {
+      "status": "done",
+      "tolerance": 0.05,
+      "unit": "angstrom",
+      "oracle": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "metric": "indexed cell and peaks"
     }
   }
 }

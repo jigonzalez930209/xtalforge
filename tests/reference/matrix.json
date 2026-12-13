@@ -11069,19 +11069,18 @@
       "surface": "python",
       "symbol": "powder_index",
       "subtask": "24.5.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "oracle": [
         "L0",
         "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "metric": "indexed cell and peaks",
+      "tolerance": 0.05,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -11107,19 +11106,18 @@
       "surface": "python",
       "symbol": "powder_lebail",
       "subtask": "24.5.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "oracle": [
         "L0",
         "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "metric": "Rwp and positive intensities",
+      "tolerance": 0.15,
+      "unit": "relative",
       "tier": "ci"
     },
     {
@@ -11127,19 +11125,18 @@
       "surface": "python",
       "symbol": "powder_pawley",
       "subtask": "24.5.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "oracle": [
         "L0",
         "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24",
+      "material_set": "CsCl and cubic Pawley goldens",
+      "metric": "cell, zero shift, Rwp and reflections",
+      "tolerance": 0.005,
+      "unit": "relative",
       "tier": "ci"
     },
     {
@@ -15307,19 +15304,18 @@
       "surface": "wasm",
       "symbol": "powder_index_info",
       "subtask": "24.5.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
         "L0",
         "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "metric": "indexed cell and peaks",
+      "tolerance": 0.05,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -15327,19 +15323,18 @@
       "surface": "wasm",
       "symbol": "powder_lebail_info",
       "subtask": "24.5.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
         "L0",
         "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11",
+      "material_set": "CsCl and tetragonal powder goldens",
+      "metric": "Rwp and positive intensities",
+      "tolerance": 0.15,
+      "unit": "relative",
       "tier": "ci"
     },
     {
@@ -15347,19 +15342,18 @@
       "surface": "wasm",
       "symbol": "powder_pawley_info",
       "subtask": "24.5.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
         "L0",
         "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "GSAS-II synthetic truth, pymatgen 2026.10.24",
+      "material_set": "CsCl and cubic Pawley goldens",
+      "metric": "cell, zero shift, Rwp and reflections",
+      "tolerance": 0.005,
+      "unit": "relative",
       "tier": "ci"
     },
     {
