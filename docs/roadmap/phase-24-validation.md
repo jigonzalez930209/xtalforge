@@ -1767,7 +1767,9 @@ Rules:
   CLI MOF modification, force-field, RASPA and deduplication rows are backed
   by the same suite. The CLI grid, GCMC, database-screen, powder-cell,
   powder-rietx and sketch rows are backed by the MOF, powder and usability
-  tests. The remaining rows still need one reference case per surface.
+  tests. The CLI skill list/path/show/install and model-list rows are backed by
+  the skill and model catalogue test. The remaining rows still need one
+  reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
