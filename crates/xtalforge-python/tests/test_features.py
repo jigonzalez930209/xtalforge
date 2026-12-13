@@ -63,6 +63,37 @@ def test_eos_and_hull() -> None:
     assert hull["points"][2]["stable"] is True
 
 
+def test_special_quasirandom_surface() -> None:
+    cif = """data_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Zn1 Zn 0 0 0 0.5
+O1 O 0 0 0 0.5
+"""
+    first = xtalforge.special_quasirandom(
+        cif, supercell=(2, 2, 2), seed=7, iterations=200
+    )
+    second = xtalforge.special_quasirandom(
+        cif, supercell=(2, 2, 2), seed=7, iterations=200
+    )
+    assert first["n_sites"] == 8
+    assert first["formula"] == "O4 Zn4"
+    assert len(first["assignment"]) == 8
+    assert first["objective"] >= 0.0
+    assert first["assignment"] == second["assignment"]
+
+
 def test_edits_and_defects() -> None:
     edited = xtalforge.edit_structure(
         CIF, species=[("Si", "Ge")], fraction=0.5, seed=3
