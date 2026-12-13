@@ -271,17 +271,28 @@ named in the acceptance line.
   clustering and a minimum-distance filter, as in
   `pymatgen-analysis-defects` `VoronoiInterstitialGenerator`.
   Acceptance: Phase 24.6.3.
-- [ ] 23.2.11 Magnetic asymmetric unit expansion
+- [x] 23.2.11 Magnetic asymmetric unit expansion
   Description: expand mCIF magnetic asymmetric units under the full magnetic
   space group (time reversal on moments, axial-vector transformation), not
   only P1 operation loops.
   Acceptance: Phase 24.3.5 (MAGNDATA-style cases match the moments obtained
   with spglib/the reference expansion on every site).
-- [ ] 23.2.12 Magnetic form factors
+  Result: `expand_magnetic_asymmetric_unit` applies every magnetic operation
+  from the mCIF, transforms moments as axial vectors with the time-reversal
+  sign and deduplicates coincident images. `validation_magnetic.rs` covers 50
+  MAGNDATA/synthetic cases and matches the reference moments within 1e-4 μB;
+  `mcif.rs` checks the P1 expansion and duplicate-label handling.
+- [x] 23.2.12 Magnetic form factors
   Description: `<j0>` and `<j2>` dipole form factors (International Tables
   C 4.4.5 coefficients) per magnetic ion instead of the normalized X-ray
   shape; data file with provenance.
   Acceptance: Phase 24.10.4.
+  Result: the 70 International Tables C 4.4.5 ions are embedded in
+  `crates/xtalforge-analysis/data/magnetic_form_factors.json`, exposed as
+  `magnetic_form_factor_ion`, `magnetic_form_factor_j2` and
+  `magnetic_form_factor_coefficients`, and validated by
+  `validation_magnetic_form_factors.rs` (19 ions, coefficients exact, grid
+  values at 2.2e-16 relative).
 - [ ] 23.2.13 Angle-tolerance units
   Description: accept the angle tolerance in degrees on every surface
   (AGENTS.md section 8) through a new canonical option; keep the radians
