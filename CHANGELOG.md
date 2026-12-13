@@ -443,6 +443,15 @@ essential release, then `0.x.y`).
   round-trip the exact record text and digest. The CLI and Python extraction
   paths are covered by new tests.
 
+### Added
+
+- Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
+  exact spherical-polygon Voronoi solid angles, the pymatgen porous and
+  electronegativity weights, covalent-radius distance cutoffs and semicircle
+  CN bins, while the previous approximation stays available. The six L3
+  materials match pymatgen and 44 of 48 measured catalogue/CoRE structures
+  match exactly; four CoRE structures and hBN remain documented deviations.
+
 ### Fixed
 
 - Crystal-graph self-images (Task 24.13.7): the graph added a reverse edge
