@@ -219,6 +219,23 @@ fn coordination_crystalnn_reports_six_for_nacl() {
 }
 
 #[test]
+fn wulff_builds_the_analytic_cube() {
+    let output = run(&[
+        "--json",
+        "features",
+        "wulff",
+        &corpus("simple/NaCl.cif"),
+        "--surface",
+        "1,0,0,1",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["facets"].as_array().expect("facets").len(), 6);
+    assert_eq!(value["vertices"].as_array().expect("vertices").len(), 8);
+    assert!((value["volume"].as_f64().expect("volume") - 8.0).abs() < 1e-9);
+    assert!((value["surface_area"].as_f64().expect("area") - 24.0).abs() < 1e-9);
+}
+
+#[test]
 fn slab_json_contains_the_cut_structure() {
     let output = run(&[
         "--json",
