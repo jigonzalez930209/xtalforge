@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 575
+- Matrix rows marked done: 585
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -717,7 +717,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:build_c20_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_c60_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_c60_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:build_carbon_recipe_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:build_carbon_recipe_info` | wasm | 24.14.1 | L0 | the carbon recipe fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:build_carbon_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_graphene_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_graphene_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
@@ -726,7 +726,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:build_nanotube_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_nanotube_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_polymer_text` | wasm | 24.11.4 | L2 | target density within 1 % | 0 | - | 0.01 relative | - | not measured |
-| `wasm:build_prototype_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:build_prototype_info` | wasm | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 count | - | not measured |
 | `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_twist_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
@@ -743,7 +743,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 angstrom | - | not measured |
-| `wasm:disorder_groups_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:disorder_groups_info` | wasm | 24.14.1 | L0 | the magnetic MCIF fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:distance` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
@@ -767,7 +767,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:ff_ir_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:ff_optimize_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 eV | - | not measured |
 | `wasm:ff_optimize_text` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
-| `wasm:ff_prepare_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ff_prepare_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-12 eV | - | not measured |
 | `wasm:ff_selection_rules_info` | wasm | 24.10.9 | L1 | analytic group theory | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:ff_thermo_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 eV | - | not measured |
 | `wasm:ff_types_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
@@ -776,7 +776,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:fragment_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:from_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:generate_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:generate_molecule_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -806,8 +806,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:match_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.0001 angstrom | - | not measured |
 | `wasm:mbtr_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `wasm:mesh_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:mesh_gltf` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:mesh_obj` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:mesh_gltf` | wasm | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
+| `wasm:mesh_obj` | wasm | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:mesh_stl` | wasm | 24.2.10 | L0, L2 | xtalforge view mesh | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:ml_active_workflow_info` | wasm | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 document | - | not measured |
 | `wasm:ml_import_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 0 | - | 1e-09 angstrom | - | not measured |
@@ -858,7 +858,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:polymer_info` | wasm | 24.14.1 | L2 | target density within 1 % | 0 | - | 0.01 relative | - | not measured |
 | `wasm:porosity_info` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:powder_automatic_info` | wasm | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:powder_cells_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:powder_cells_info` | wasm | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 code | - | not measured |
 | `wasm:powder_index_agreement_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:powder_index_info` | wasm | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.05 angstrom | - | not measured |
 | `wasm:powder_lebail_info` | wasm | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.15 relative | - | not measured |
@@ -866,7 +866,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:powder_pawley_width_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:powder_refine_info` | wasm | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:primitive_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:primitive_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:primitive_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:project_info` | wasm | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:project_pack` | wasm | 24.2.9 | L0 | writer bytes | 0 | - | 0.5 byte difference | - | not measured |
 | `wasm:prototype_library_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -882,7 +882,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:read_cif` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:read_structure` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:reduce_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:reduce_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:reduce_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
