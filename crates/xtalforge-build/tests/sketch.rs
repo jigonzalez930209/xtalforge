@@ -50,6 +50,7 @@ fn atom_removal_renumbers_bonds() {
             element: (*element).to_owned(),
             position: [index as f64, 0.0],
             charge: 0,
+            hydrogens: 0,
         });
     }
     sketch
@@ -95,6 +96,24 @@ fn charges_survive_the_round_trip() {
 }
 
 #[test]
+fn aromatic_nh_and_branched_ring_openings_round_trip() {
+    for smiles in [
+        "c1ccc2[nH]ccc2c1",
+        "c1ccc2c(c1)[nH]c1ccccc12",
+        "C1CC2CCC1CC2",
+    ] {
+        let sketch = from_smiles(smiles).unwrap();
+        let text = sketch.to_smiles().unwrap();
+        let again = from_smiles(&text).unwrap();
+        assert_eq!(again.atoms.len(), sketch.atoms.len(), "{smiles} -> {text}");
+        assert_eq!(again.bonds.len(), sketch.bonds.len(), "{smiles} -> {text}");
+        if smiles.contains("[nH]") {
+            assert!(text.contains("[nH]"), "{smiles} -> {text}");
+        }
+    }
+}
+
+#[test]
 fn disconnected_sketches_keep_both_components() {
     let sketch = from_smiles("C.C").unwrap();
     assert_eq!(sketch.atoms.len(), 2);
@@ -110,6 +129,7 @@ fn invalid_operations_are_rejected() {
         element: "C".to_owned(),
         position: [0.0, 0.0],
         charge: 0,
+        hydrogens: 0,
     });
     assert!(
         sketch
