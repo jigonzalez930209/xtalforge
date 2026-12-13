@@ -1736,8 +1736,11 @@ Rules:
   tests. The `special_quasirandom` rows are backed by the pair/triplet
   correlation fixtures and the deterministic Zn/O assignment. The
   `mof_ml_features` rows are backed by the 12-feature RAC fixture in Rust,
-  Python and WASM. The remaining rows still need one reference case per
-  surface.
+  Python and WASM. The force-field Python and WASM rows (`ff_energy`,
+  `ff_types`, `ff_vibrations`, `ff_thermo`, `ff_optimize`, `ff_charges`,
+  `ff_ir`, `ff_optimize_text`) and the Python Born/Raman tensor averages are
+  backed by the deterministic force-field surface tests. The remaining rows
+  still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
