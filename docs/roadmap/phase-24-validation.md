@@ -1747,8 +1747,9 @@ Rules:
   project, powder, feature, symmetry and space-group rows are backed by the
   CLI integration tests. The WASM agent, document, project/workspace,
   symmetry, MOF catalogue, ONNX/Parquet, buffer and powder rows are backed by
-  the WASM integration tests. The remaining rows still need one reference case
-  per surface.
+  the WASM integration tests. The typed `P1Cell`, `PxrdPattern`,
+  `PorosityReport` and `OptimizeResult` wrappers are backed by the object API
+  tests. The remaining rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
