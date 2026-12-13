@@ -289,3 +289,26 @@ fn render_is_deterministic_and_matches_the_golden() {
     assert_eq!(first_bytes, std::fs::read(golden).expect("golden render"));
     std::fs::remove_dir_all(&directory).unwrap();
 }
+
+#[test]
+fn analysis_nets_and_overlay_run() {
+    let directory = temp_dir("nets");
+    let cgd = directory.join("pcu.cgd");
+    std::fs::write(
+        &cgd,
+        "CRYSTAL\nNAME pcu\nGROUP P1\nNODE A 6 0 0 0\nNODE B 6 0.5 0 0\n\
+         EDGE 0 0 0 0.5 0 0\nEND\n",
+    )
+    .expect("CGD");
+    let output = run(&["--json", "analysis", "nets", cgd.to_str().expect("utf8")]);
+    assert!(output.status.success());
+    let nets: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(nets["entries"].as_array().map(Vec::len), Some(1));
+    assert_eq!(nets["entries"][0]["name"], "pcu");
+
+    let output = run(&["--json", "analysis", "overlay", cgd.to_str().expect("utf8")]);
+    assert!(output.status.success());
+    let overlay: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(overlay["sites"].as_array().map(Vec::len), Some(2));
+    let _ = std::fs::remove_dir_all(&directory);
+}
