@@ -18,6 +18,9 @@ use xtalforge_wasm::{
 
 const MODEL: &[u8] = include_bytes!("../../xtalforge-ml/data/onnx_linear.onnx");
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const QUARTZ_CIF: &str = include_str!("../../../tests/materials/quartz.cif");
+const ZNO_CIF: &str = include_str!("../../../tests/materials/zno.cif");
+const RUTILE_CIF: &str = include_str!("../../../tests/materials/rutile.cif");
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect("property")
@@ -56,6 +59,17 @@ fn ml_exports_run() {
     let restored = ml_parquet_read_info(&bytes).expect("parquet read");
     let text = property(&restored, "dataset").as_string().expect("dataset");
     assert!(text.contains("\"id\":\"a\""));
+}
+
+#[wasm_bindgen_test]
+fn crystal_graph_non_cubic_images() {
+    for (text, expected) in [(QUARTZ_CIF, 408), (ZNO_CIF, 188), (RUTILE_CIF, 276)] {
+        let graph = crystal_graph_info(text, 5.0, None).expect("graph");
+        for key in ["edge_index", "edge_images", "distances"] {
+            let values = js_sys::Array::from(&property(&graph, key));
+            assert_eq!(values.length(), expected, "{key}");
+        }
+    }
 }
 
 #[wasm_bindgen_test]
