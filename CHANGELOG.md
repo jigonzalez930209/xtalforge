@@ -66,10 +66,12 @@ essential release, then `0.x.y`).
 - FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
   and UFF typing are now marked validated against their existing analytic
   and UFF reference tests.
-- ChemBL geometry campaign (Task 24.11.16): the streaming ETKDG+MMFF
-  comparison records a 100-molecule sample with 55 embedded, 43 skipped above
-  200 atoms and 0 geometry passes; bond errors are 0.13-0.20 Angstrom and
-  angle errors 23-48 degrees. The full 1,000-molecule run remains open.
+- ChemBL geometry campaign (Task 24.11.16): the full streaming ETKDG+MMFF
+  comparison completes with 643 embedded, 343 skipped above 200 atoms, 5
+  ETKDG failures and 9 other failures. No molecule meets the 0.05
+  Angstrom/5 degree bounds; the median bond error is 0.202 Angstrom and the
+  median angle error 35.5 degrees. The simple embedder is not an ETKDG
+  replacement for large flexible molecules.
 - OpenSMILES conformance (Task 24.11.13): 39 valid cases round-trip to the
   same RDKit isomeric SMILES and 7 invalid cases are rejected. The parser now
   applies `+n`/`-n` bracket charges correctly, rejects unclosed brackets and
