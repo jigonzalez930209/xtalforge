@@ -11,8 +11,8 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    adsorption_sites, coordination, deform, match_structures, optimal_supercell,
-    radial_distribution, unique_miller_indices, voronoi, wulff,
+    adsorption_sites, convex_hull, coordination, deform, eos_fit, match_structures,
+    optimal_supercell, radial_distribution, unique_miller_indices, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -71,6 +71,24 @@ fn miller_and_voronoi_exports_return_json() {
     let cells = voronoi(SI_CIF, "cif", 4.0).expect("voronoi");
     let cells: Value = serde_json::from_str(&cells).expect("json");
     assert_eq!(cells["cells"].as_array().map(Vec::len), Some(8));
+}
+
+#[wasm_bindgen_test]
+fn eos_and_hull_exports() {
+    let fit = eos_fit(
+        r#"{"model":"birch","points":[[18.0,1.0],[19.0,0.4],[20.0,0.0],[21.0,0.5],[22.0,1.6]]}"#,
+    )
+    .expect("eos");
+    let fit: Value = serde_json::from_str(&fit).expect("json");
+    let v0 = fit["v0"].as_f64().expect("v0");
+    assert!((18.0..22.0).contains(&v0));
+
+    let hull = convex_hull(
+        r#"[{"name":"A","composition":{"A":1.0},"energy":0.0},{"name":"B","composition":{"B":1.0},"energy":0.0},{"name":"AB","composition":{"A":1.0,"B":1.0},"energy":-1.0}]"#,
+    )
+    .expect("hull");
+    let hull: Value = serde_json::from_str(&hull).expect("json");
+    assert_eq!(hull["points"][2]["stable"], Value::Bool(true));
 }
 
 #[wasm_bindgen_test]
