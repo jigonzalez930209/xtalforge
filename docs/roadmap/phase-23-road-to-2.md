@@ -293,10 +293,18 @@ named in the acceptance line.
   `magnetic_form_factor_coefficients`, and validated by
   `validation_magnetic_form_factors.rs` (19 ions, coefficients exact, grid
   values at 2.2e-16 relative).
-- [ ] 23.2.13 Angle-tolerance units
+- [x] 23.2.13 Angle-tolerance units
   Description: accept the angle tolerance in degrees on every surface
   (AGENTS.md section 8) through a new canonical option; keep the radians
   option as a deprecated alias (Task 23.4) and remove it in 22.1.4.
+  Result: `SymmetryOptions::angle_tolerance_degrees` is the canonical Rust
+  option; the legacy `angle_tolerance` radians field is retained for source
+  compatibility. Python and the CLI already took degrees and now set the
+  canonical field, and the WASM `detect_symmetry`/`Structure.detect_symmetry`
+  exports accept an optional degrees argument. `angle_tolerance.rs`, the
+  Python detect test, the CLI alias tests and the WASM symmetry test cover
+  the unit and warning paths. The runtime deprecation of the radians field
+  remains in Task 23.4.1.
 
 ## Task 23.3 — Binding and platform debts (`v1.15.0`)
 
