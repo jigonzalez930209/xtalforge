@@ -5414,6 +5414,62 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase19_diffraction.rs",
       "metric": "diffraction spots"
+    },
+    "python:eos_fit": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "v0 and EOS parameters"
+    },
+    "python:convex_hull": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "stable phases"
+    },
+    "wasm:eos_fit": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "v0 and EOS parameters"
+    },
+    "wasm:convex_hull": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "stable phases"
     }
   }
 }

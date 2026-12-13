@@ -8759,18 +8759,18 @@
       "surface": "python",
       "symbol": "convex_hull",
       "subtask": "24.6.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "metric": "stable phases",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:coordination",
@@ -9207,18 +9207,18 @@
       "surface": "python",
       "symbol": "eos_fit",
       "subtask": "24.6.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "metric": "v0 and EOS parameters",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:error_category",
@@ -13029,18 +13029,18 @@
       "surface": "wasm",
       "symbol": "convex_hull",
       "subtask": "24.6.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "metric": "stable phases",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:coordination",
@@ -13407,18 +13407,18 @@
       "surface": "wasm",
       "symbol": "eos_fit",
       "subtask": "24.6.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull",
+      "material_set": "synthetic EOS points and A/B/AB phases",
+      "metric": "v0 and EOS parameters",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:error_category",
