@@ -3972,6 +3972,160 @@
       "tolerance": 5e-06,
       "test": "crates/xtalforge-wasm/tests/ml.rs",
       "metric": "MBTR shape and finite values; numeric parity in the core campaign"
+    },
+    "parity:onnx_inference": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-06,
+      "unit": "absolute",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "max ONNX prediction error"
+    },
+    "python:onnx_predict": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-06,
+      "unit": "absolute",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "max ONNX prediction error"
+    },
+    "parity:ml_predict": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "max linear prediction error"
+    },
+    "python:ml_predict": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "max linear prediction error"
+    },
+    "parity:ml_select": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "exact selected indices"
+    },
+    "python:ml_select": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "exact selected indices"
+    },
+    "parity:ml_active_workflow": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "byte-identical workflow document"
+    },
+    "python:ml_active_workflow": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "byte-identical workflow document"
+    },
+    "wasm:ml_predict_info": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "linear prediction value"
+    },
+    "wasm:ml_select_info": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "index",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "exact selected indices"
+    },
+    "wasm:ml_active_workflow_info": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "workflow seed and verbs"
     }
   }
 }

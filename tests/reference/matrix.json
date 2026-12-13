@@ -5739,17 +5739,17 @@
       "surface": "parity",
       "symbol": "ml_active_workflow",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "byte-identical workflow document",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -5809,16 +5809,16 @@
       "surface": "parity",
       "symbol": "ml_predict",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "max linear prediction error",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -5827,17 +5827,17 @@
       "surface": "parity",
       "symbol": "ml_select",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "exact selected indices",
+      "tolerance": 1e-12,
+      "unit": "index",
       "tier": "ci"
     },
     {
@@ -6507,17 +6507,17 @@
       "surface": "parity",
       "symbol": "onnx_inference",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "max ONNX prediction error",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "absolute",
       "tier": "ci"
     },
     {
@@ -10073,17 +10073,17 @@
       "surface": "python",
       "symbol": "ml_active_workflow",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "byte-identical workflow document",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -10126,16 +10126,16 @@
       "surface": "python",
       "symbol": "ml_predict",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "max linear prediction error",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -10180,17 +10180,17 @@
       "surface": "python",
       "symbol": "ml_select",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "exact selected indices",
+      "tolerance": 1e-12,
+      "unit": "index",
       "tier": "ci"
     },
     {
@@ -10897,17 +10897,17 @@
       "surface": "python",
       "symbol": "onnx_predict",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "max ONNX prediction error",
       "tolerance": 1e-06,
-      "unit": "relative",
+      "unit": "absolute",
       "tier": "ci"
     },
     {
@@ -14403,17 +14403,17 @@
       "surface": "wasm",
       "symbol": "ml_active_workflow_info",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "workflow seed and verbs",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -14474,16 +14474,16 @@
       "surface": "wasm",
       "symbol": "ml_predict_info",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "linear prediction value",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14492,17 +14492,17 @@
       "surface": "wasm",
       "symbol": "ml_select_info",
       "subtask": "24.13.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "onnxruntime 1.32.0, NumPy 2.3.4",
+      "material_set": "ONNX linear model and selection fixtures",
+      "metric": "exact selected indices",
+      "tolerance": 1e-12,
+      "unit": "index",
       "tier": "ci"
     },
     {
