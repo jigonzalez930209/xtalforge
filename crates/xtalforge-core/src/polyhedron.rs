@@ -323,10 +323,9 @@ impl Polyhedron {
 
     /// Exact solid angle of a planar face as seen from `origin`.
     ///
-    /// Triangulates the face from its centroid and sums the
-    /// van Oosterom--Strackee triangle solid angles. The centroid fan is
-    /// independent of the first vertex and robust for faces with many
-    /// vertices.
+    /// Orders the face vertices around a Newell normal and sums the
+    /// van Oosterom--Strackee triangle solid angles, so the result does not
+    /// depend on the stored vertex order or a possibly collinear first edge.
     #[must_use]
     pub fn face_solid_angle_exact(&self, face: usize, origin: [f64; 3]) -> f64 {
         let Some(indices) = self.faces.get(face) else {
@@ -335,7 +334,7 @@ impl Polyhedron {
         if indices.len() < 3 {
             return 0.0;
         }
-        let points: Vec<[f64; 3]> = indices
+        let mut points: Vec<[f64; 3]> = indices
             .iter()
             .filter_map(|index| self.vertices.get(*index).copied())
             .collect();
@@ -349,11 +348,30 @@ impl Polyhedron {
             centroid[1] / count,
             centroid[2] / count,
         ];
-        let a = normalize(subtract(centroid, origin));
-        let mut total = 0.0;
+        let mut normal = [0.0; 3];
         for position in 0..points.len() {
+            let first = subtract(points[position], centroid);
+            let second = subtract(points[(position + 1) % points.len()], centroid);
+            normal = add(normal, cross(first, second));
+        }
+        if norm(normal) < 1e-12 {
+            return 0.0;
+        }
+        let normal = normalize(normal);
+        let u = normalize(subtract(points[0], centroid));
+        let v = cross(normal, u);
+        points.sort_by(|left, right| {
+            let angle = |point: &[f64; 3]| {
+                let delta = subtract(*point, centroid);
+                dot(delta, v).atan2(dot(delta, u))
+            };
+            angle(left).total_cmp(&angle(right))
+        });
+        let mut total = 0.0;
+        for position in 1..points.len() - 1 {
+            let a = normalize(subtract(points[0], origin));
             let b = normalize(subtract(points[position], origin));
-            let c = normalize(subtract(points[(position + 1) % points.len()], origin));
+            let c = normalize(subtract(points[position + 1], origin));
             let numerator = dot(a, cross(b, c)).abs();
             let denominator = 1.0 + dot(a, b) + dot(b, c) + dot(c, a);
             total += 2.0 * numerator.atan2(denominator);
