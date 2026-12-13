@@ -121,3 +121,125 @@ fn mof_identity_descriptors_and_edits_run() {
     let cleaned = first_json(run(&["--json", "mof", "solvent-remove", SILICON]));
     assert!(cleaned["structure"]["sites"].is_array());
 }
+
+#[test]
+fn mof_modifications_adsorption_and_deduplication_run() {
+    let root = std::env::temp_dir().join(format!("xtalforge-mof-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(&root).expect("temp dir");
+    let path = |name: &str| root.join(name).to_string_lossy().to_string();
+
+    for (name, args) in [
+        (
+            "functionalized.cif",
+            vec![
+                "--json",
+                "mof",
+                "modify",
+                "functionalize",
+                MOF5,
+                "--group",
+                "amino",
+                "--fraction",
+                "0.1",
+                "--out",
+            ],
+        ),
+        (
+            "interpenetrated.cif",
+            vec![
+                "--json",
+                "mof",
+                "modify",
+                "interpenetrate",
+                MOF5,
+                "--folds",
+                "2",
+                "--out",
+            ],
+        ),
+        (
+            "stacked.cif",
+            vec![
+                "--json",
+                "mof",
+                "modify",
+                "stack-layers",
+                MOF5,
+                "--layers",
+                "2",
+                "--out",
+            ],
+        ),
+        (
+            "mixed.cif",
+            vec![
+                "--json",
+                "mof",
+                "modify",
+                "mixed",
+                MOF5,
+                "--map",
+                "Zn:Co",
+                "--ordered",
+                "--out",
+            ],
+        ),
+        (
+            "defects.cif",
+            vec![
+                "--json",
+                "mof",
+                "modify",
+                "defects",
+                MOF5,
+                "--linker-fraction",
+                "0",
+                "--cluster-fraction",
+                "0",
+                "--out",
+            ],
+        ),
+    ] {
+        let target = path(name);
+        let mut command = args;
+        command.push(&target);
+        let output = run(&command);
+        assert!(
+            output.status.success(),
+            "{name}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(root.join(name).exists(), "{name} was not written");
+    }
+
+    let force_field = json(run(&["--json", "mof", "adsorption", "force-field", MOF5]));
+    assert!(
+        force_field["hosts"]
+            .as_array()
+            .is_some_and(|hosts| !hosts.is_empty())
+    );
+    let raspa_dir = path("raspa");
+    let raspa = run(&[
+        "--json",
+        "mof",
+        "adsorption",
+        "raspa",
+        MOF5,
+        "--dir",
+        &raspa_dir,
+    ]);
+    assert!(raspa.status.success());
+    assert!(root.join("raspa").exists());
+
+    let groups = json(run(&[
+        "--json",
+        "mof",
+        "database",
+        "deduplicate",
+        MOF5,
+        MOF5,
+    ]));
+    assert_eq!(groups, serde_json::json!([[0, 1]]));
+    let _ = std::fs::remove_dir_all(&root);
+}
