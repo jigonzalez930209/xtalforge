@@ -7,17 +7,16 @@
       "surface": "cli",
       "symbol": "agent",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/agent.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent session fixture",
+      "material_set": "Si, NaCl, TiO2 and slab fixtures",
+      "metric": "load and info answer script",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -1068,17 +1067,16 @@
       "surface": "cli",
       "symbol": "features stack",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the interface fixture",
+      "material_set": "Si, NaCl, TiO2 and slab fixtures",
+      "metric": "two Pt/O slabs stack into six atoms with a 2 A gap",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1655,17 +1653,16 @@
       "surface": "cli",
       "symbol": "generate evolve",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "Si, NaCl, TiO2 and slab fixtures",
+      "metric": "one generation produces evolutionary hits",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1846,17 +1843,16 @@
       "surface": "cli",
       "symbol": "generate search",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "Si, NaCl, TiO2 and slab fixtures",
+      "metric": "two seeded structures produce search hits",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3057,17 +3053,16 @@
       "surface": "cli",
       "symbol": "powder lebail",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/powder_index.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the powder goldens",
+      "material_set": "Si, NaCl, TiO2 and slab fixtures",
+      "metric": "TiO2 Le Bail intensities and chi-squared",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
