@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 405
-- Pending (`todo`): 511
+- Validated (`done`): 409
+- Pending (`todo`): 507
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -515,7 +515,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 1e-12 mismatches | ci | done |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `python:electron_diffraction` | python | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 1e-12 mismatches | ci | done |
 | `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -613,7 +613,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:net_overlay` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:neutron_powder` | python | 24.10.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
@@ -747,7 +747,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:distance` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 1e-12 mismatches | ci | done |
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `wasm:element_info` | wasm | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 1e-12 element | ci | done |
 | `wasm:engine_bands_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:engine_dos_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -843,7 +843,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `wasm:new` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |

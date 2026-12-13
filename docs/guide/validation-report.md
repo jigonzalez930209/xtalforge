@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 405
+- Matrix rows marked done: 409
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -515,7 +515,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `python:electron_diffraction` | python | 24.10.2 | L0, L3 | pymatgen 2026.10.24 TEMCalculator | 1 | 5.002e-05 | 1.000e-04 | 0.50x | pass |
+| `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen 2026.10.24 TEMCalculator | 1 | 5.002e-05 | 1.000e-04 | 0.50x | pass |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:engine_bands` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -613,7 +613,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:net_overlay` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:neutron_powder` | python | 24.10.1 | L0, L3 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
+| `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
 | `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
@@ -747,7 +747,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:distance` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0 | - | 0.0001 degree | - | not measured |
 | `wasm:element_info` | wasm | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 0 | - | 1e-12 element | - | not measured |
 | `wasm:engine_bands_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:engine_dos_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -843,7 +843,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0 | - | 0.0001 degree | - | not measured |
 | `wasm:new` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
