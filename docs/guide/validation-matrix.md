@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 618
-- Pending (`todo`): 298
+- Validated (`done`): 627
+- Pending (`todo`): 289
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -150,30 +150,30 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:modules` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
-| `cli:mof adsorption force-field` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof adsorption force-field` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `cli:mof adsorption gcmc` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof adsorption grid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof adsorption guests` | cli | 24.14.1 | L0 | the TraPPE guest catalogue | 1e-12 relative | ci | done |
-| `cli:mof adsorption raspa` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof adsorption raspa` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof adsorption widom` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof blocks` | cli | 24.14.1 | L0 | the building-block catalogue | 1e-12 count | ci | done |
 | `cli:mof build` | cli | 24.14.1 | L0 | the topology fixture | 1e-12 relative | ci | done |
 | `cli:mof charge-balance` | cli | 24.14.1 | L0 | the MOF-5 charge-balance fixture | 1e-12 relative | ci | done |
 | `cli:mof check` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof database` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 1e-12 relative | ci | done |
-| `cli:mof database deduplicate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof database deduplicate` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 1e-12 count | ci | done |
 | `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 entry | ci | done |
 | `cli:mof database screen` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof descriptors` | cli | 24.14.1 | L0 | the MOF descriptors fixture | 1e-12 relative | ci | done |
 | `cli:mof disorder-resolve` | cli | 24.14.1 | L0 | the disorder fixture | 1e-12 relative | ci | done |
-| `cli:mof modify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof modify defects` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof modify functionalize` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof modify interpenetrate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof modify mixed` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof modify stack-layers` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof modify` | cli | 24.14.1 | L0 | the MOF modification fixtures | 1e-12 count | ci | done |
+| `cli:mof modify defects` | cli | 24.14.1 | L0 | the defect fixture | 1e-12 relative | ci | done |
+| `cli:mof modify functionalize` | cli | 24.14.1 | L0 | the functionalization fixture | 1e-12 relative | ci | done |
+| `cli:mof modify interpenetrate` | cli | 24.14.1 | L0 | the interpenetration fixture | 1e-12 relative | ci | done |
+| `cli:mof modify mixed` | cli | 24.14.1 | L0 | the mixed-framework fixture | 1e-12 relative | ci | done |
+| `cli:mof modify stack-layers` | cli | 24.14.1 | L0 | the stacking fixture | 1e-12 relative | ci | done |
 | `cli:mof mofid` | cli | 24.14.1 | L0 | the MOFid subset | 1e-12 relative | ci | done |
 | `cli:mof open-metal-sites` | cli | 24.14.1 | L0 | the MOF-5 open-metal fixture | 1e-12 count | ci | done |
 | `cli:mof pores` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 angstrom | ci | done |

@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 618
+- Matrix rows marked done: 627
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -150,30 +150,30 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:modules` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `cli:mof adsorption force-field` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof adsorption force-field` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof adsorption gcmc` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof adsorption grid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof adsorption guests` | cli | 24.14.1 | L0 | the TraPPE guest catalogue | 0 | - | 1e-12 relative | - | not measured |
-| `cli:mof adsorption raspa` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof adsorption raspa` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof adsorption widom` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof blocks` | cli | 24.14.1 | L0 | the building-block catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof build` | cli | 24.14.1 | L0 | the topology fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof charge-balance` | cli | 24.14.1 | L0 | the MOF-5 charge-balance fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof check` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof database` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 relative | - | not measured |
-| `cli:mof database deduplicate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof database deduplicate` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 entry | - | not measured |
 | `cli:mof database screen` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof descriptors` | cli | 24.14.1 | L0 | the MOF descriptors fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof disorder-resolve` | cli | 24.14.1 | L0 | the disorder fixture | 0 | - | 1e-12 relative | - | not measured |
-| `cli:mof modify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof modify defects` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof modify functionalize` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof modify interpenetrate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof modify mixed` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof modify stack-layers` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof modify` | cli | 24.14.1 | L0 | the MOF modification fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:mof modify defects` | cli | 24.14.1 | L0 | the defect fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:mof modify functionalize` | cli | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:mof modify interpenetrate` | cli | 24.14.1 | L0 | the interpenetration fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:mof modify mixed` | cli | 24.14.1 | L0 | the mixed-framework fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:mof modify stack-layers` | cli | 24.14.1 | L0 | the stacking fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof mofid` | cli | 24.14.1 | L0 | the MOFid subset | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof open-metal-sites` | cli | 24.14.1 | L0 | the MOF-5 open-metal fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof pores` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 angstrom | - | not measured |
