@@ -450,6 +450,12 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Angle-tolerance units (Task 23.2.13): `SymmetryOptions` gains the canonical
+  `angle_tolerance_degrees` field while keeping the legacy radians field for
+  source compatibility. Python and the CLI use degrees, and the WASM
+  `detect_symmetry`/`Structure.detect_symmetry` exports accept an optional
+  degrees argument. Rust, Python, CLI and WASM tests cover the unit and alias
+  paths.
 - Error taxonomy rows (Task 24.14.5): the Rust, Python and WASM
   `error_category` contracts are backed by the limits, usability and phase 11
   tests. The matrix now records 724 done and 192 pending.
