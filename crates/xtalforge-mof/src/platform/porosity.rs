@@ -17,8 +17,8 @@ static ZEO_RADII_JSON: &str = include_str!("../../data/zeo-radii.json");
 ///
 /// # Errors
 ///
-/// Returns [`Error::Data`] for an unreadable table or [`Error::InvalidInput`]
-/// for an element without a Zeo radius.
+/// Returns [`Error::InvalidInput`] for an unreadable table or an element
+/// without a Zeo radius.
 pub fn zeo_radii(structure: &Structure) -> Result<BTreeMap<String, f64>, Error> {
     static TABLE: std::sync::OnceLock<Result<BTreeMap<String, f64>, String>> =
         std::sync::OnceLock::new();
