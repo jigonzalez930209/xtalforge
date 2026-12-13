@@ -470,7 +470,8 @@ essential release, then `0.x.y`).
   backed by the Phase 20, powder and phase 1 tests. The CLI MOF catalogue,
   adsorption, database, descriptors, charge-balance, disorder-resolve, MOFid,
   open-metal-site and solvent-removal rows are backed by the MOF tests. The
-  matrix now records 618 done and 298 pending.
+  CLI MOF modification, force-field, RASPA and deduplication rows are backed
+  by the same suite. The matrix now records 627 done and 289 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
