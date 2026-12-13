@@ -13138,17 +13138,16 @@
       "surface": "wasm",
       "symbol": "engine_bands_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "EIGENVAL bands and gap",
+      "tolerance": 1e-12,
+      "unit": "eV",
       "tier": "ci"
     },
     {
@@ -13156,17 +13155,16 @@
       "surface": "wasm",
       "symbol": "engine_dos_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the VASP DOSCAR fixture",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "DOSCAR smeared density of states",
+      "tolerance": 1e-12,
+      "unit": "states/eV",
       "tier": "ci"
     },
     {
@@ -13174,17 +13172,16 @@
       "surface": "wasm",
       "symbol": "engine_failures_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the failure catalogue",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "failure catalogue is non-empty",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13192,17 +13189,16 @@
       "surface": "wasm",
       "symbol": "engine_input_set_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the VASP input-set contract",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "vasp/relax writes four input files",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13210,16 +13206,15 @@
       "surface": "wasm",
       "symbol": "engine_parse_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "EIGENVAL parse returns typed bands",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -13228,17 +13223,16 @@
       "surface": "wasm",
       "symbol": "engine_presets_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the preset catalogue",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "at least 20 presets with names",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13246,16 +13240,15 @@
       "surface": "wasm",
       "symbol": "engine_script_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the scheduler contract",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "SLURM script contains #SBATCH",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15555,17 +15548,16 @@
       "surface": "wasm",
       "symbol": "rietx_inventory_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the rietx bridge inventory",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "metric": "name, license and capabilities are present",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {

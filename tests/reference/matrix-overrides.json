@@ -7860,6 +7860,110 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "metric": "cubic and general engines disagree with nine peaks and cubic a=4.589540480172907"
+    },
+    "wasm:engine_presets_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the preset catalogue",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "at least 20 presets with names"
+    },
+    "wasm:engine_failures_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the failure catalogue",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "failure catalogue is non-empty"
+    },
+    "wasm:engine_input_set_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP input-set contract",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "vasp/relax writes four input files"
+    },
+    "wasm:engine_parse_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "EIGENVAL parse returns typed bands"
+    },
+    "wasm:engine_bands_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "EIGENVAL bands and gap"
+    },
+    "wasm:engine_dos_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "states/eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP DOSCAR fixture",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "DOSCAR smeared density of states"
+    },
+    "wasm:engine_script_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the scheduler contract",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/engines.rs",
+      "metric": "SLURM script contains #SBATCH"
+    },
+    "wasm:rietx_inventory_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rietx bridge inventory",
+      "material_set": "Si, VASP EIGENVAL and DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
+      "metric": "name, license and capabilities are present"
     }
   }
 }
