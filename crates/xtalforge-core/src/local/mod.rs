@@ -1,6 +1,7 @@
 //! Local environments: Voronoi, coordination, shape measures and RDF.
 
 pub mod coordination;
+mod crystal_nn;
 pub mod rdf;
 pub mod shapes;
 pub mod voronoi;

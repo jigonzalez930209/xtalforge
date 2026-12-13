@@ -43,13 +43,14 @@
 use serde::{Deserialize, Serialize};
 
 use crate::elements::element_by_symbol;
+use crate::local::crystal_nn::crystal_nn_exact_shell;
 use crate::local::shapes::{ShapeMeasure, shape_measures};
 use crate::local::voronoi::{VoronoiNeighbor, voronoi};
 use crate::{Error, P1Atom, Structure};
 
 /// Width of the Gaussian distance term, in Angstrom.
 const CRYSTAL_NN_SIGMA: f64 = 0.3;
-/// Preference for cation-anion pairs over same-class pairs.
+/// Preference for pairs with a large electronegativity difference.
 const CRYSTAL_NN_X_DIFF_WEIGHT: f64 = 3.0;
 /// Largest Pauling electronegativity difference used by pymatgen.
 const CRYSTAL_NN_MAX_X_DIFF: f64 = 3.3;
@@ -72,6 +73,11 @@ pub enum CoordinationStrategy {
     ///
     /// See the [module documentation](self) for the exact formula.
     CrystalNn {
+        /// Cutoff in Angstrom.
+        cutoff: f64,
+    },
+    /// The pymatgen-compatible CrystalNN weights and coordination bins.
+    CrystalNnExact {
         /// Cutoff in Angstrom.
         cutoff: f64,
     },
@@ -225,6 +231,15 @@ pub fn coordination(
                 .collect();
             (list, true)
         }
+        CoordinationStrategy::CrystalNnExact { cutoff } => {
+            let report = crate::local::voronoi::voronoi_exact(structure, cutoff)?;
+            let Some(cell) = report.cells.get(index) else {
+                return Err(Error::InvalidInput(format!(
+                    "no Voronoi cell for atom {index}"
+                )));
+            };
+            (crystal_nn_exact_shell(cell, &p1.atoms, index), true)
+        }
     };
     let mut neighbors: Vec<CoordinationNeighbor> = neighbors;
     neighbors.sort_by(|first, second| {
@@ -282,7 +297,7 @@ pub fn coordination(
     })
 }
 
-fn to_neighbor(neighbor: &VoronoiNeighbor) -> CoordinationNeighbor {
+pub(crate) fn to_neighbor(neighbor: &VoronoiNeighbor) -> CoordinationNeighbor {
     CoordinationNeighbor {
         index: neighbor.index,
         image: neighbor.image,
@@ -293,7 +308,7 @@ fn to_neighbor(neighbor: &VoronoiNeighbor) -> CoordinationNeighbor {
 }
 
 /// Pauling electronegativity of an element symbol, when the table defines it.
-fn electronegativity(symbol: &str) -> Option<f64> {
+pub(crate) fn electronegativity(symbol: &str) -> Option<f64> {
     element_by_symbol(symbol)
         .ok()
         .and_then(|element| element.electronegativity)
