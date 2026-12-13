@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 595
-- Pending (`todo`): 321
+- Validated (`done`): 603
+- Pending (`todo`): 313
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -749,13 +749,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `wasm:element_info` | wasm | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 1e-12 element | ci | done |
-| `wasm:engine_bands_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:engine_dos_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:engine_failures_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:engine_input_set_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:engine_parse_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:engine_presets_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:engine_script_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:engine_bands_info` | wasm | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 eV | ci | done |
+| `wasm:engine_dos_info` | wasm | 24.14.1 | L0 | the VASP DOSCAR fixture | 1e-12 states/eV | ci | done |
+| `wasm:engine_failures_info` | wasm | 24.14.1 | L0 | the failure catalogue | 1e-12 count | ci | done |
+| `wasm:engine_input_set_info` | wasm | 24.14.1 | L0 | the VASP input-set contract | 1e-12 count | ci | done |
+| `wasm:engine_parse_info` | wasm | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
+| `wasm:engine_presets_info` | wasm | 24.14.1 | L0 | the preset catalogue | 1e-12 count | ci | done |
+| `wasm:engine_script_info` | wasm | 24.14.1 | L0 | the scheduler contract | 1e-12 relative | ci | done |
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `wasm:error_category` | wasm | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -884,7 +884,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:reduce_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:reduce_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
-| `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0 | the rietx bridge inventory | 1e-12 count | ci | done |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 1e-12 relative | ci | done |

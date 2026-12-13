@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 595
+- Matrix rows marked done: 603
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -749,13 +749,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0 | - | 0.0001 degree | - | not measured |
 | `wasm:element_info` | wasm | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 0 | - | 1e-12 element | - | not measured |
-| `wasm:engine_bands_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:engine_dos_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:engine_failures_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:engine_input_set_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:engine_parse_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:engine_presets_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:engine_script_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:engine_bands_info` | wasm | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 eV | - | not measured |
+| `wasm:engine_dos_info` | wasm | 24.14.1 | L0 | the VASP DOSCAR fixture | 0 | - | 1e-12 states/eV | - | not measured |
+| `wasm:engine_failures_info` | wasm | 24.14.1 | L0 | the failure catalogue | 0 | - | 1e-12 count | - | not measured |
+| `wasm:engine_input_set_info` | wasm | 24.14.1 | L0 | the VASP input-set contract | 0 | - | 1e-12 count | - | not measured |
+| `wasm:engine_parse_info` | wasm | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
+| `wasm:engine_presets_info` | wasm | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
+| `wasm:engine_script_info` | wasm | 24.14.1 | L0 | the scheduler contract | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:error_category` | wasm | 24.14.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -884,7 +884,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:reduce_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:reduce_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0 | the rietx bridge inventory | 0 | - | 1e-12 count | - | not measured |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
 | `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 0 | - | 1e-12 relative | - | not measured |
