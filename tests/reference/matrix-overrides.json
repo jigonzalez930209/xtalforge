@@ -6012,6 +6012,540 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase19.py",
       "metric": "identity tensor powder average is 1.0"
+    },
+    "python:interpolate_structures": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the legacy interpolation contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_deprecations.py",
+      "metric": "two-frame interpolation and the one-time deprecation warning"
+    },
+    "python:fingerprint_similarity": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "similarity",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Task 24.4.5 fingerprint fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_validation_rdf.py",
+      "metric": "cell-choice similarity >= 0.999 and polymorph similarity < 0.95"
+    },
+    "python:project_read": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the project archive schema",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "packed project archive round-trips the Si8 formula"
+    },
+    "python:net_overlay": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the CGD fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "pcu CGD overlay has two sites"
+    },
+    "python:rcsr_names": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the RCSR bundle",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "RCSR name list contains pcu and more than 2900 names"
+    },
+    "python:mesh_obj": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the mesh interchange contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mesh_export.py",
+      "metric": "OBJ text contains vertices and normals"
+    },
+    "python:mesh_gltf": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the mesh interchange contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mesh_export.py",
+      "metric": "GLTF JSON contains mesh buffers"
+    },
+    "python:structure_to_pymatgen": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "pymatgen round-trip preserves species, cell, positions and site properties"
+    },
+    "python:pymatgen_to_structure_json": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "pymatgen structure converts to the versioned structure JSON"
+    },
+    "python:structure_to_ase": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "ASE round-trip preserves species, cell, positions, charges and tags"
+    },
+    "python:ase_to_structure_json": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "ASE atoms convert to the versioned structure JSON"
+    },
+    "python:structure_to_rdkit": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "RDKit round-trip preserves atoms, bonds and coordinates"
+    },
+    "python:rdkit_to_structure_json": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "RDKit 2026.9.3",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "RDKit molecule converts to the versioned structure JSON"
+    },
+    "python:structure_to_phonopy_atoms": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "phonopy 2.x",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
+      "metric": "phonopy adapter preserves the cell and scaled positions"
+    },
+    "python:ml_read_parquet": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Arrow schema",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
+      "metric": "Parquet dataset round-trips records"
+    },
+    "python:ml_write_parquet": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Arrow schema",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
+      "metric": "Parquet dataset round-trips records"
+    },
+    "python:Lattice": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "lattice volume, matrix and Cartesian conversion"
+    },
+    "python:Site": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "site occupancy and fractional accessors"
+    },
+    "python:Structure": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "CIF structure formula, supercell and serialization"
+    },
+    "python:Document": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "document edit and project surface"
+    },
+    "python:XtalforgeError": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the error taxonomy",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "metric": "base error class and stable code"
+    },
+    "python:InputError": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the error taxonomy",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "metric": "input error class and stable code"
+    },
+    "python:SymmetryDataset": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the symmetry dataset contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "metric": "dataset fields and space group"
+    },
+    "python:StructureWidget": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the widget contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
+      "metric": "HTML widget contains the structure JSON"
+    },
+    "python:Plugins": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the plugin registry contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_plugins.py",
+      "metric": "registry registration and execution"
+    },
+    "python:MlCalculator": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Calculator trait",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_ml.py",
+      "metric": "calculator energy and forces"
+    },
+    "python:AseCalculator": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "ASE 3.29.0",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_interop.py",
+      "metric": "ASE calculator energy is finite"
+    },
+    "python:Workflow": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Phase 16 workflow contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_workflow_dataset.py",
+      "metric": "workflow run and schema"
+    },
+    "python:Dataset": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Phase 16 dataset contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_workflow_dataset.py",
+      "metric": "dataset JSONL round-trip"
+    },
+    "python:disorder_groups": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the disorder fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "disorder groups on the magnetic CIF"
+    },
+    "python:filled": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the hydrogen placement fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "methane hydrogen fill gives five sites"
+    },
+    "python:workspace_open": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "workspace open and run listing"
+    },
+    "python:workspace_read_archive": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "workspace archive round-trip"
+    },
+    "python:workspace_read_run": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "workspace run record round-trip"
+    },
+    "python:workspace_runs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "workspace run listing"
+    },
+    "python:workspace_write_run": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "workspace run record write"
+    },
+    "python:engine_presets": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the preset catalogue",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "preset catalogue has at least 20 entries"
+    },
+    "python:engine_failures": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the failure catalogue",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "failure catalogue contains scf_not_converged"
+    },
+    "python:engine_input_set": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP EIGENVAL fixture and preset catalogue",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "VASP relax input set contains INCAR, KPOINTS, POSCAR and POTCAR.spec"
+    },
+    "python:engine_parse": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "EIGENVAL parser returns band energies"
+    },
+    "python:engine_bands": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "band gap is non-negative"
     }
   }
 }

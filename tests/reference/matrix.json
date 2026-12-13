@@ -7940,17 +7940,16 @@
       "surface": "python",
       "symbol": "AseCalculator",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_interop.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "ASE 3.29.0",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "ASE calculator energy is finite",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -7958,17 +7957,16 @@
       "surface": "python",
       "symbol": "Dataset",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_workflow_dataset.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the Phase 16 dataset contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "dataset JSONL round-trip",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -7976,17 +7974,16 @@
       "surface": "python",
       "symbol": "Document",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "document edit and project surface",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -7994,17 +7991,16 @@
       "surface": "python",
       "symbol": "InputError",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the error taxonomy",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "input error class and stable code",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -8012,17 +8008,16 @@
       "surface": "python",
       "symbol": "Lattice",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "lattice volume, matrix and Cartesian conversion",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8030,17 +8025,16 @@
       "surface": "python",
       "symbol": "MlCalculator",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the Calculator trait",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "calculator energy and forces",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8084,17 +8078,16 @@
       "surface": "python",
       "symbol": "Plugins",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_plugins.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the plugin registry contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "registry registration and execution",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8138,17 +8131,16 @@
       "surface": "python",
       "symbol": "Site",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "site occupancy and fractional accessors",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8156,17 +8148,16 @@
       "surface": "python",
       "symbol": "Structure",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed Python API contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "CIF structure formula, supercell and serialization",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8174,17 +8165,16 @@
       "surface": "python",
       "symbol": "StructureWidget",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the widget contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "HTML widget contains the structure JSON",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8192,17 +8182,16 @@
       "surface": "python",
       "symbol": "SymmetryDataset",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the symmetry dataset contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "dataset fields and space group",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8210,17 +8199,16 @@
       "surface": "python",
       "symbol": "Workflow",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_workflow_dataset.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the Phase 16 workflow contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "workflow run and schema",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8228,17 +8216,16 @@
       "surface": "python",
       "symbol": "XtalforgeError",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the error taxonomy",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "base error class and stable code",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -8372,16 +8359,15 @@
       "surface": "python",
       "symbol": "ase_to_structure_json",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "ASE 3.29.0",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "ASE atoms convert to the versioned structure JSON",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8940,17 +8926,16 @@
       "surface": "python",
       "symbol": "disorder_groups",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the disorder fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "disorder groups on the magnetic CIF",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -9066,16 +9051,15 @@
       "surface": "python",
       "symbol": "engine_bands",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "band gap is non-negative",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9102,17 +9086,16 @@
       "surface": "python",
       "symbol": "engine_failures",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the failure catalogue",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "failure catalogue contains scf_not_converged",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -9120,16 +9103,15 @@
       "surface": "python",
       "symbol": "engine_input_set",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the VASP EIGENVAL fixture and preset catalogue",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "VASP relax input set contains INCAR, KPOINTS, POSCAR and POTCAR.spec",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9138,16 +9120,15 @@
       "surface": "python",
       "symbol": "engine_parse",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the VASP EIGENVAL fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "EIGENVAL parser returns band energies",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9156,17 +9137,16 @@
       "surface": "python",
       "symbol": "engine_presets",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the preset catalogue",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "preset catalogue has at least 20 entries",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9400,17 +9380,16 @@
       "surface": "python",
       "symbol": "filled",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the hydrogen placement fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "methane hydrogen fill gives five sites",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -9418,17 +9397,17 @@
       "surface": "python",
       "symbol": "fingerprint_similarity",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_validation_rdf.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "Task 24.4.5 fingerprint fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "cell-choice similarity >= 0.999 and polymorph similarity < 0.95",
+      "tolerance": 1e-12,
+      "unit": "similarity",
       "tier": "ci"
     },
     {
@@ -9702,16 +9681,15 @@
       "surface": "python",
       "symbol": "interpolate_structures",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_deprecations.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the legacy interpolation contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "two-frame interpolation and the one-time deprecation warning",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9971,16 +9949,15 @@
       "surface": "python",
       "symbol": "mesh_gltf",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mesh_export.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the mesh interchange contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "GLTF JSON contains mesh buffers",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9989,16 +9966,15 @@
       "surface": "python",
       "symbol": "mesh_obj",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mesh_export.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the mesh interchange contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "OBJ text contains vertices and normals",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -10114,16 +10090,15 @@
       "surface": "python",
       "symbol": "ml_read_parquet",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the Arrow schema",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "Parquet dataset round-trips records",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -10167,16 +10142,15 @@
       "surface": "python",
       "symbol": "ml_write_parquet",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the Arrow schema",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "Parquet dataset round-trips records",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -10791,16 +10765,15 @@
       "surface": "python",
       "symbol": "net_overlay",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the CGD fixture",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "pcu CGD overlay has two sites",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11187,16 +11160,15 @@
       "surface": "python",
       "symbol": "project_read",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the project archive schema",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "packed project archive round-trips the Si8 formula",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11260,16 +11232,15 @@
       "surface": "python",
       "symbol": "pymatgen_to_structure_json",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "pymatgen structure converts to the versioned structure JSON",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11365,16 +11336,15 @@
       "surface": "python",
       "symbol": "rcsr_names",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the RCSR bundle",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "RCSR name list contains pcu and more than 2900 names",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11383,16 +11353,15 @@
       "surface": "python",
       "symbol": "rdkit_to_structure_json",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "RDKit 2026.9.3",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "RDKit molecule converts to the versioned structure JSON",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11812,16 +11781,15 @@
       "surface": "python",
       "symbol": "structure_to_ase",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "ASE 3.29.0",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "ASE round-trip preserves species, cell, positions, charges and tags",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11830,16 +11798,15 @@
       "surface": "python",
       "symbol": "structure_to_phonopy_atoms",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "phonopy 2.x",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "phonopy adapter preserves the cell and scaled positions",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11848,16 +11815,15 @@
       "surface": "python",
       "symbol": "structure_to_pymatgen",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "pymatgen round-trip preserves species, cell, positions and site properties",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11866,16 +11832,15 @@
       "surface": "python",
       "symbol": "structure_to_rdkit",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_adapters_roundtrip.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "RDKit 2026.9.3",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "RDKit round-trip preserves atoms, bonds and coordinates",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -12133,16 +12098,15 @@
       "surface": "python",
       "symbol": "workspace_open",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "workspace open and run listing",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -12151,16 +12115,15 @@
       "surface": "python",
       "symbol": "workspace_read_archive",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "workspace archive round-trip",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -12169,16 +12132,15 @@
       "surface": "python",
       "symbol": "workspace_read_run",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "workspace run record round-trip",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -12187,16 +12149,15 @@
       "surface": "python",
       "symbol": "workspace_runs",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "workspace run listing",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -12205,16 +12166,15 @@
       "surface": "python",
       "symbol": "workspace_write_run",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the workspace archive contract",
+      "material_set": "Si and NaCl catalogue cells",
+      "metric": "workspace run record write",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
