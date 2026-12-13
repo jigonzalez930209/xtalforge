@@ -4126,6 +4126,48 @@
       "unit": "document",
       "test": "crates/xtalforge-wasm/tests/ml.rs",
       "metric": "workflow seed and verbs"
+    },
+    "cli:generate workflow": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner",
+      "material_set": "yaml-test-suite and workflow fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "test": "crates/xtalforge-cli/tests/workflow.rs",
+      "metric": "search workflow fields and seed"
+    },
+    "cli:run": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner",
+      "material_set": "yaml-test-suite and workflow fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "test": "crates/xtalforge-cli/tests/workflow.rs",
+      "metric": "report, outputs and resume bytes"
+    },
+    "parity:workflow": {
+      "status": "done",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner",
+      "material_set": "yaml-test-suite and workflow fixtures",
+      "tier": "ci",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "test": "crates/xtalforge-agent/tests/validation_workflow_yaml.rs",
+      "metric": "supported yaml-test-suite cases and resume bytes"
     }
   }
 }

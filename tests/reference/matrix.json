@@ -1929,17 +1929,17 @@
       "surface": "cli",
       "symbol": "generate workflow",
       "subtask": "24.13.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/workflow.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner",
+      "material_set": "yaml-test-suite and workflow fixtures",
+      "metric": "search workflow fields and seed",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -3375,17 +3375,17 @@
       "surface": "cli",
       "symbol": "run",
       "subtask": "24.13.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/workflow.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner",
+      "material_set": "yaml-test-suite and workflow fixtures",
+      "metric": "report, outputs and resume bytes",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -7848,17 +7848,17 @@
       "surface": "parity",
       "symbol": "workflow",
       "subtask": "24.13.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-agent/tests/validation_workflow_yaml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner",
+      "material_set": "yaml-test-suite and workflow fixtures",
+      "metric": "supported yaml-test-suite cases and resume bytes",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
