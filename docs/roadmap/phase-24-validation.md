@@ -1713,8 +1713,10 @@ Rules:
   `coordination` CLI, Python and WASM rows are backed by the CrystalNN
   numbers (NaCl 6, Si 4) and the L3 core tests. The PXRD rows (`pxrd`,
   `pxrd_info`) and the Python/WASM `unique_miller_indices` rows are backed by
-  the cctbx/pymatgen-validated fixtures. The remaining rows still need one
-  reference case per surface.
+  the cctbx/pymatgen-validated fixtures. The `powder_index`, `powder_lebail`
+  and `powder_pawley` Python/WASM rows are backed by the powder goldens and
+  the synthetic CsCl patterns. The remaining rows still need one reference
+  case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
