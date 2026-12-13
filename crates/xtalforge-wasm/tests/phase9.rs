@@ -12,10 +12,28 @@ use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     adsorption_sites, convex_hull, coordination, deform, eos_fit, match_structures,
-    optimal_supercell, radial_distribution, unique_miller_indices, voronoi, wulff,
+    optimal_supercell, radial_distribution, special_quasirandom, unique_miller_indices, voronoi,
+    wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const SQS_CIF: &str = "data_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Zn1 Zn 0 0 0 0.5
+O1 O 0 0 0 0.5
+";
 const SLAB_CIF: &str = "data_slab
 _cell_length_a 10
 _cell_length_b 10
@@ -71,6 +89,20 @@ fn miller_and_voronoi_exports_return_json() {
     let cells = voronoi(SI_CIF, "cif", 4.0).expect("voronoi");
     let cells: Value = serde_json::from_str(&cells).expect("json");
     assert_eq!(cells["cells"].as_array().map(Vec::len), Some(8));
+}
+
+#[wasm_bindgen_test]
+fn special_quasirandom_exports() {
+    let text = special_quasirandom(
+        SQS_CIF,
+        "cif",
+        r#"{"supercell":[2,2,2],"seed":7,"cutoff":6.0,"iterations":200}"#,
+    )
+    .expect("sqs");
+    let value: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(value["assignment"].as_array().map(Vec::len), Some(8));
+    assert!(value["objective"].as_f64().unwrap_or(-1.0) >= 0.0);
+    assert!(!value["shells"].as_array().expect("shells").is_empty());
 }
 
 #[wasm_bindgen_test]
