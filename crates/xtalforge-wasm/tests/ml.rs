@@ -11,9 +11,9 @@
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    acsf_descriptor_info, crystal_graph_info, mbtr_descriptor_info, ml_import_info,
-    ml_parquet_read_info, ml_parquet_write_info, ml_split_info, onnx_energy_info,
-    onnx_predict_info, soap_descriptor_info,
+    acsf_descriptor_info, crystal_graph_info, mbtr_descriptor_info, ml_active_workflow_info,
+    ml_import_info, ml_parquet_read_info, ml_parquet_write_info, ml_predict_info, ml_select_info,
+    ml_split_info, onnx_energy_info, onnx_predict_info, soap_descriptor_info,
 };
 
 const MODEL: &[u8] = include_bytes!("../../xtalforge-ml/data/onnx_linear.onnx");
@@ -56,6 +56,39 @@ fn ml_exports_run() {
     let restored = ml_parquet_read_info(&bytes).expect("parquet read");
     let text = property(&restored, "dataset").as_string().expect("dataset");
     assert!(text.contains("\"id\":\"a\""));
+}
+
+#[wasm_bindgen_test]
+fn ml_inference_exports_run() {
+    let model = r#"{"name":"m","weights":[1.0,2.0],"bias":0.5,"mean":[],"scale":[]}"#;
+    let prediction = ml_predict_info(model, "[1.0,2.0]").expect("predict");
+    assert_eq!(
+        property(&prediction, "name").as_string().as_deref(),
+        Some("m")
+    );
+    let value = property(&prediction, "value").as_f64().expect("value");
+    assert!((value - 5.5).abs() < 1e-12);
+
+    let selected = ml_select_info(
+        "[[0,0],[1,0],[5,5],[5.1,5]]",
+        "[0.1,0.9,0.2,0.8]",
+        2,
+        "uncertainty",
+        0.0,
+    )
+    .expect("select");
+    let selected = js_sys::Array::from(&selected);
+    assert_eq!(selected.length(), 2);
+    assert_eq!(selected.get(0).as_f64(), Some(1.0));
+    assert_eq!(selected.get(1).as_f64(), Some(3.0));
+
+    let workflow =
+        ml_active_workflow_info("al", "d.jsonl", "m.json", 4, 2, None).expect("workflow");
+    let text = js_sys::JSON::stringify(&workflow)
+        .expect("json")
+        .as_string()
+        .expect("string");
+    assert!(text.contains("\"seed\":0"));
 }
 
 #[wasm_bindgen_test]
