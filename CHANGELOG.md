@@ -452,8 +452,9 @@ essential release, then `0.x.y`).
   adapters, mesh exports, engine presets/parsers, fingerprint similarity, the
   legacy interpolation row and the CLI force-field, engine, MOF, build, mesh,
   project, powder, feature, symmetry and space-group rows are backed by
-  deterministic surface tests. The matrix now records 539 done and 377
-  pending.
+  deterministic surface tests. The WASM agent, document, project/workspace,
+  symmetry, MOF catalogue, ONNX/Parquet, buffer and powder rows are likewise
+  backed. The matrix now records 564 done and 352 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
