@@ -1639,11 +1639,22 @@ Rules:
   Result: the OPTIMADE `species` definitions are expanded into occupancy-
   weighted disorder groups; Fe0.5Mn0.5 and O match the pymatgen structure
   and the ASE atom list, through the Rust, Python and WASM surfaces.
-- [ ] 24.13.4 Inference and active learning
+- [x] 24.13.4 Inference and active learning
   Description: `onnx_inference` against onnxruntime on the same model and
   inputs (1e-6); `ml_predict`, `ml_select`, `ml_active_workflow`
   deterministic for a seed, selection identical to a NumPy reference
   implementation of the same criteria.
+  Result: ONNX predictions match onnxruntime 1.32.0 on four feature vectors
+  and the Cartesian energy at 1e-6; the linear model matches a NumPy
+  dot-product reference at 1e-12 with and without mean/scale normalisation.
+  `ml_select` reproduces the NumPy uncertainty, farthest-point and diversity
+  criteria exactly for batches 1, 2, 4 and 20 and radii 0, 0.5 and 2.0, and
+  repeated calls are identical. The emitted active-learning workflow carries
+  seed zero in the random-search step, so the document is byte-identical
+  across calls. The Python and WASM exports are covered by
+  `test_ml_validation.py` and `crates/xtalforge-wasm/tests/ml.rs`; the
+  `FarthestPoint` doc comment now states that it is seeded by the first
+  candidate rather than by uncertainty.
 - [ ] 24.13.5 Workflows and YAML
   Description: `workflow` and `run`: the YAML parser passes the official
   yaml-test-suite cases it claims to support (each skipped case listed);
