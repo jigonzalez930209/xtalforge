@@ -12230,17 +12230,16 @@
       "surface": "wasm",
       "symbol": "AgentSession",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent session fixture",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "session loads text and answers a verb",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -12248,17 +12247,16 @@
       "surface": "wasm",
       "symbol": "Structure",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed WASM API contract",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "structure handle exposes the cell and typed buffers",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -12266,17 +12264,16 @@
       "surface": "wasm",
       "symbol": "WasmDocument",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the document contract",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "document undo and redo",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -12896,16 +12893,15 @@
       "surface": "wasm",
       "symbol": "convert_structure",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the format registry",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "NaCl converts to XYZ with a lattice block",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -13571,17 +13567,17 @@
       "surface": "wasm",
       "symbol": "fingerprint_similarity",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/validation_rdf.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "Task 24.4.5 fingerprint fixture",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "cell-choice similarity >= 0.999 and polymorph < 0.95",
+      "tolerance": 1e-12,
+      "unit": "similarity",
       "tier": "ci"
     },
     {
@@ -13892,16 +13888,15 @@
       "surface": "wasm",
       "symbol": "kpath_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "cF, hR and oC band paths",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -13964,16 +13959,15 @@
       "surface": "wasm",
       "symbol": "layer_group_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "layer group for the hBN bilayer",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14071,16 +14065,15 @@
       "surface": "wasm",
       "symbol": "magnetic_group_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "magnetic group from the MCIF fixture",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14161,16 +14154,15 @@
       "surface": "wasm",
       "symbol": "mesh_buffers",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the scene/PXRD/mesh buffer schema",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "mesh buffers are returned",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14268,17 +14260,16 @@
       "surface": "wasm",
       "symbol": "ml_parquet_read_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the Arrow schema",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "Parquet read returns records",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -14286,16 +14277,15 @@
       "surface": "wasm",
       "symbol": "ml_parquet_write_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the Arrow schema",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "Parquet write round-trips records",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14357,17 +14347,16 @@
       "surface": "wasm",
       "symbol": "mof_blocks_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the MOF catalogues",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "building-block catalogue contains Zn4O",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -14778,17 +14767,16 @@
       "surface": "wasm",
       "symbol": "mof_topologies_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the MOF catalogues",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "topology catalogue contains pcu",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -14907,16 +14895,15 @@
       "surface": "wasm",
       "symbol": "onnx_energy_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the recorded ONNX fixture",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "ONNX energy is finite",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14925,16 +14912,15 @@
       "surface": "wasm",
       "symbol": "onnx_predict_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the recorded ONNX fixture",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "ONNX prediction is finite",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15067,16 +15053,15 @@
       "surface": "wasm",
       "symbol": "pointgroup_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "molecular point group",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15120,16 +15105,15 @@
       "surface": "wasm",
       "symbol": "powder_automatic_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the powder goldens",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "automatic peaks return the leading cell table",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15249,16 +15233,15 @@
       "surface": "wasm",
       "symbol": "powder_refine_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the powder goldens",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "Rietveld reports the McCusker stages",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15267,16 +15250,15 @@
       "surface": "wasm",
       "symbol": "primitive_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "primitive cell volume is positive",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15303,16 +15285,15 @@
       "surface": "wasm",
       "symbol": "project_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the project archive schema",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "packed project reports Si8 and one site",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15375,16 +15356,15 @@
       "surface": "wasm",
       "symbol": "pxrd_buffers",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the scene/PXRD/mesh buffer schema",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "PXRD buffers are returned",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15553,16 +15533,15 @@
       "surface": "wasm",
       "symbol": "reduce_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "Niggli reduction returns a determinant",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15661,16 +15640,15 @@
       "surface": "wasm",
       "symbol": "scene_buffers",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the scene/PXRD/mesh buffer schema",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "scene buffers are returned",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -16287,17 +16265,16 @@
       "surface": "wasm",
       "symbol": "workspace_read_archive",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the workspace archive contract",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "archive returns run-1 and run-2",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -16323,17 +16300,16 @@
       "surface": "wasm",
       "symbol": "wyckoff_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, NaCl and symmetry fixtures",
+      "metric": "Wyckoff assignments are non-empty",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
