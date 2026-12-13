@@ -233,6 +233,9 @@ fails when an export has no row or a `done` row has no test.
 | Deform/rattle | analytic `x' = F x`, target volume/density, half-normal radial CDF | L0/L1 on Si and a 10,648-atom cell | 1e-12; 3 binomial standard errors | `crates/xtalforge-core/tests/validation_edits.rs` |
 | Interpolation and edits | `tests/reference/core/interpolate.json` | pymatgen 2026.10.24 on a triclinic cell | 1e-12 fractional; hand-built command lists and exact undo | `crates/xtalforge-core/tests/validation_interpolate.rs`, `crates/xtalforge-commands/tests/validation_edits.rs` |
 | RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
+| SOAP descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 68 periodic catalogue/CoRE structures | 5e-4 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py`, `crates/xtalforge-ml/tests/soap.rs` |
+| ACSF descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 67 periodic catalogue/CoRE structures | 5e-6 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py`, `crates/xtalforge-ml/tests/descriptors.rs` |
+| MBTR descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 54 compact catalogue/CoRE clusters | 5e-6 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py` |
 
 Task 24.4.6 checks deformation, scaling, rattling, interpolation and the
 undoable edit commands. `deform` is compared with the analytic row form
