@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 688
-- Pending (`todo`): 228
+- Validated (`done`): 689
+- Pending (`todo`): 227
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -575,7 +575,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 relative | ci | done |
-| `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_predict_dataset` | python | 24.14.1 | L0 | the linear model fixture | 1e-12 relative | ci | done |
 | `python:ml_read_parquet` | python | 24.14.1 | L0 | the Arrow schema | 1e-12 relative | ci | done |
 | `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 index | ci | done |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |

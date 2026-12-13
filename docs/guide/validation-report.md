@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 688
+- Matrix rows marked done: 689
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -575,7 +575,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 relative | - | not measured |
-| `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ml_predict_dataset` | python | 24.14.1 | L0 | the linear model fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:ml_read_parquet` | python | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 relative | - | not measured |
 | `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 index | - | not measured |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 0 | - | 1e-06 relative | - | not measured |
