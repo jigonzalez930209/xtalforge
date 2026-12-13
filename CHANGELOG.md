@@ -419,6 +419,11 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- Crystal-graph self-images (Task 24.13.7): the graph added a reverse edge
+  for every periodic self-image, duplicating 54 edges on quartz. The reverse
+  direction is now emitted only for distinct atom pairs, matching pymatgen;
+  Si, NaCl, rutile, ZnO and quartz have identical edge sets, images and
+  distances within 1e-9 Angstrom.
 - The `zeo_radii` doc comment now links to `Error::InvalidInput` instead of
   the nonexistent `Error::Data`, so the rustdoc gate is green.
 - Repository rule 1 (Task 24.15.2): split the five remaining over-500-line
