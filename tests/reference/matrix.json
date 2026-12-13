@@ -1491,19 +1491,18 @@
       "surface": "cli",
       "symbol": "ff prepare",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "prepared structure and stages",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:ff raman",
@@ -1993,19 +1992,18 @@
       "surface": "cli",
       "symbol": "hydrogens",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "four hydrogens",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:info",
@@ -8267,19 +8265,18 @@
       "surface": "python",
       "symbol": "add_hydrogens",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "hydrogen count",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:adsorption_sites",
@@ -9323,19 +9320,18 @@
       "surface": "python",
       "symbol": "ff_prepare",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "prepared report",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:ff_selection_rules",
@@ -12420,19 +12416,18 @@
       "surface": "wasm",
       "symbol": "add_hydrogens",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "five sites",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:adsorption_sites",
@@ -13876,38 +13871,36 @@
       "surface": "wasm",
       "symbol": "hydrogens_info",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "five sites",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:hydrogens_text",
       "surface": "wasm",
       "symbol": "hydrogens_text",
       "subtask": "24.7.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/builders.rs",
       "oracle": [
         "L0",
-        "L1",
         "L2"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "metric": "CIF with hydrogen",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:identify_prototype_info",

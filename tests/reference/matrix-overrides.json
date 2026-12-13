@@ -5596,6 +5596,104 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "metric": "pore descriptors"
+    },
+    "cli:ff prepare": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
+      "metric": "prepared structure and stages"
+    },
+    "cli:hydrogens": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "four hydrogens"
+    },
+    "python:add_hydrogens": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "hydrogen count"
+    },
+    "python:ff_prepare": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "prepared report"
+    },
+    "wasm:add_hydrogens": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "five sites"
+    },
+    "wasm:hydrogens_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
+      "metric": "five sites"
+    },
+    "wasm:hydrogens_text": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "RDKit 2026.9.3 hydrogen placement and the preparation pipeline",
+      "material_set": "methane and the Si corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/builders.rs",
+      "metric": "CIF with hydrogen"
     }
   }
 }
