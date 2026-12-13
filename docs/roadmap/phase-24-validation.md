@@ -1720,7 +1720,9 @@ Rules:
   two-layer Pt/O slab fixtures. The `neutron_powder` and
   `electron_diffraction` Python/WASM rows are backed by the NaCl patterns,
   and `eos_fit`/`convex_hull` are backed by the pymatgen/ASE EOS and hull
-  fixtures. The remaining rows still need one reference case per surface.
+  fixtures. The porosity, Zeo++ channel and MOF pore rows are backed by the
+  Zeo++ reference tables and the platform fixtures. The remaining rows still
+  need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
