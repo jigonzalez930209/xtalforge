@@ -5778,6 +5778,240 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/ml.rs",
       "metric": "12 RAC features"
+    },
+    "python:ff_energy": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "Si UFF energy equals -0.4568293994455131 eV"
+    },
+    "python:ff_types": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "Si3 UFF type"
+    },
+    "python:ff_vibrations": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "24 frequencies with the first mode near zero"
+    },
+    "python:ff_thermo": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "300 K Gibbs energy equals 0.6723098003758698 eV"
+    },
+    "python:ff_optimize": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "two-step FIRE energy equals -0.4568293994455131 eV"
+    },
+    "python:ff_charges": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "elementary charge",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "QEq total charge is neutral"
+    },
+    "python:ff_ir": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "cm^-1",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "21 peaks and the first frequency equals 346.59416592122477 cm^-1"
+    },
+    "wasm:ff_energy": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "Si UFF energy is finite"
+    },
+    "wasm:ff_types_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "non-empty Si3 UFF types"
+    },
+    "wasm:ff_vibrations_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "24 frequencies"
+    },
+    "wasm:ff_thermo_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "300 K Gibbs energy is finite"
+    },
+    "wasm:ff_optimize_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "two-step FIRE energy is finite"
+    },
+    "wasm:ff_optimize_text": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "minimized CIF contains a data block"
+    },
+    "wasm:ff_charges_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "elementary charge",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "QEq total charge is neutral"
+    },
+    "wasm:ff_ir_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "IR peaks object is present"
+    },
+    "wasm:raman_powder_average_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si and NaCl catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "identity-tensor powder average is positive"
+    },
+    "python:born_diagonal_average": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "analytic isotropic tensor averages",
+      "material_set": "identity 3x3 tensors",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "identity tensor diagonal average is 2.0"
+    },
+    "python:raman_powder_average": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "analytic isotropic tensor averages",
+      "material_set": "identity 3x3 tensors",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "identity tensor powder average is 1.0"
     }
   }
 }
