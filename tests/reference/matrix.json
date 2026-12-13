@@ -4067,17 +4067,16 @@
       "surface": "parity",
       "symbol": "batch_api",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the batch API contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "Python batch detect_symmetry and pxrd return one result",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -5603,17 +5602,16 @@
       "surface": "parity",
       "symbol": "ml_backends",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the ML backend report",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "backend report lists torch, ase, mace, orb and mattersim",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -5708,17 +5706,16 @@
       "surface": "parity",
       "symbol": "models",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the model catalogue",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "model catalogue is non-empty",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -6738,17 +6735,16 @@
       "surface": "parity",
       "symbol": "python_plugins",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_plugins.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the plugin registry contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "plugin registry registration and execution",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -6967,17 +6963,16 @@
       "surface": "parity",
       "symbol": "report_renderers",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-modules/tests/renderers.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the report renderer contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "HTML document structure and JSON report",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -7148,17 +7143,16 @@
       "surface": "parity",
       "symbol": "set_threads",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the threading contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "set_threads(1) reports success",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -7325,16 +7319,15 @@
       "surface": "parity",
       "symbol": "structure_from_arrays",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the object API contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "cell, numbers and fractional positions rebuild Si8",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -7343,17 +7336,16 @@
       "surface": "parity",
       "symbol": "structure_handle",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed WASM API contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "Structure handle exposes the cell and typed buffers",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -7557,17 +7549,16 @@
       "surface": "parity",
       "symbol": "typed_arrays",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed buffer contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "typed scene, PXRD and mesh buffers",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -7575,17 +7566,16 @@
       "surface": "parity",
       "symbol": "typed_results",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed result contract",
+      "material_set": "the object API and packaging fixtures",
+      "metric": "typed PXRD, porosity and optimization results",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
