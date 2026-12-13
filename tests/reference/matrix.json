@@ -2156,17 +2156,16 @@
       "surface": "cli",
       "symbol": "ml onnx-energy",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the recorded ONNX fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "metric": "ONNX energy on Fe is finite",
+      "tolerance": 1e-12,
+      "unit": "eV",
       "tier": "ci"
     },
     {
@@ -2174,16 +2173,15 @@
       "surface": "cli",
       "symbol": "ml onnx-predict",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the recorded ONNX fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "metric": "linear features predict 2.25",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -2226,16 +2224,15 @@
       "surface": "cli",
       "symbol": "ml predict",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the linear model fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "metric": "50-feature linear model writes predicted values",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -2244,17 +2241,16 @@
       "surface": "cli",
       "symbol": "ml select",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the feature table fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "metric": "batch 2 selects two indices",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {

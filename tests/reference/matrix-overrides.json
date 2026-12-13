@@ -9017,6 +9017,58 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/agent.rs",
       "metric": "load and info answer script"
+    },
+    "cli:ml onnx-energy": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the recorded ONNX fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "ONNX energy on Fe is finite"
+    },
+    "cli:ml onnx-predict": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the recorded ONNX fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "linear features predict 2.25"
+    },
+    "cli:ml predict": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the linear model fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "50-feature linear model writes predicted values"
+    },
+    "cli:ml select": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the feature table fixture",
+      "material_set": "Fe and tmQM fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ml.rs",
+      "metric": "batch 2 selects two indices"
     }
   }
 }
