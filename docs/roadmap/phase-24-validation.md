@@ -1777,8 +1777,10 @@ Rules:
   build-document, cart, jsonable and interop rows and the WASM in-memory
   workflow row are backed by the new agent, engine and workflow tests. The CLI
   ML graph/SOAP/ACSF/MBTR/MOF-feature, active-workflow, import, split and
-  Parquet rows are backed by the ML command test. The remaining rows still
-  need one reference case per surface.
+  Parquet rows are backed by the ML command test. The CLI stack, search,
+  evolve, Le Bail and agent-script rows are backed by the feature, generation,
+  powder and agent tests. The remaining rows still need one reference case per
+  surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
