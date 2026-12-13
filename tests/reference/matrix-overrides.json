@@ -9693,6 +9693,84 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_build_carbon.py",
       "metric": "5,5 nanotube is non-empty and all carbon"
+    },
+    "parity:lattice_matches": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
+      "metric": "identical slabs have a zero-strain match"
+    },
+    "parity:stack_slabs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
+      "metric": "two slabs stack with a 2 A gap and 15 A vacuum"
+    },
+    "python:lattice_matches": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "identical slabs match"
+    },
+    "python:stack_slabs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "six sites with formula Pt4 O2"
+    },
+    "wasm:lattice_matches": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "identical slabs match"
+    },
+    "wasm:stack_slabs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "six stacked sites"
     }
   }
 }

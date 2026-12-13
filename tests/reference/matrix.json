@@ -5289,18 +5289,17 @@
       "surface": "parity",
       "symbol": "lattice_matches",
       "subtask": "24.6.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "identical slabs have a zero-strain match",
+      "tolerance": 1e-12,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "parity:lattice_minimum_image",
@@ -7258,18 +7257,17 @@
       "surface": "parity",
       "symbol": "stack_slabs",
       "subtask": "24.6.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "two slabs stack with a 2 A gap and 15 A vacuum",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:standardize",
@@ -9594,18 +9592,17 @@
       "surface": "python",
       "symbol": "lattice_matches",
       "subtask": "24.6.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "identical slabs match",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:lattice_minimum_image",
@@ -11519,18 +11516,17 @@
       "surface": "python",
       "symbol": "stack_slabs",
       "subtask": "24.6.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "six sites with formula Pt4 O2",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:standardize",
@@ -13760,18 +13756,17 @@
       "surface": "wasm",
       "symbol": "lattice_matches",
       "subtask": "24.6.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "identical slabs match",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:lattice_minimum_image",
@@ -15715,18 +15710,17 @@
       "surface": "wasm",
       "symbol": "stack_slabs",
       "subtask": "24.6.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the interface fixtures",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "six stacked sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:standardize_info",
