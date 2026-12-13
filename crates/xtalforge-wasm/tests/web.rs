@@ -14,11 +14,11 @@ use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     angle, bonds, build_c60_info, build_graphene_info, build_nanotube_info, build_polymer_text,
-    build_ribbon_text, cell_volume, convert_structure, distance, element_info, groups,
-    hydrogens_text, lattice_info, lattice_minimum_image, limits_bounds, limits_check, mesh_stl,
-    neighbors, powder_index_info, pxrd_info, read_cif, read_structure, rings, scene_data,
-    scene_summary, slab_info, slab_text, structure_info, supercell_info, supercell_text, torsion,
-    version,
+    build_ribbon_text, build_schwarzite_text, build_twist_text, build_ztc_text, cell_volume,
+    convert_structure, distance, element_info, groups, hydrogens_text, lattice_info,
+    lattice_minimum_image, limits_bounds, limits_check, mesh_stl, neighbors, powder_index_info,
+    pxrd_info, read_cif, read_structure, rings, scene_data, scene_summary, slab_info, slab_text,
+    structure_info, supercell_info, supercell_text, torsion, version,
 };
 
 const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -398,6 +398,17 @@ fn phase_one_exports_reject_invalid_input() {
 fn builder_text_variants_return_cif() {
     let ribbon = build_ribbon_text(4, 4, 12.0).expect("ribbon text");
     assert!(ribbon.starts_with("data_"));
+    let ribbon_structure = xtalforge::io::read_cif(&ribbon).expect("ribbon cif");
+    assert_eq!(ribbon_structure.sites().len(), 32);
+    let twist = build_twist_text(1, 1, 21.786789, 2).expect("twist text");
+    let twist_structure = xtalforge::io::read_cif(&twist).expect("twist cif");
+    assert_eq!(twist_structure.sites().len(), 28);
+    let ztc = build_ztc_text(8, 12.0, 0.0).expect("ztc text");
+    let ztc_structure = xtalforge::io::read_cif(&ztc).expect("ztc cif");
+    assert!(!ztc_structure.sites().is_empty());
+    let schwarzite = build_schwarzite_text(8, 12.0, 0.0).expect("schwarzite text");
+    let schwarzite_structure = xtalforge::io::read_cif(&schwarzite).expect("schwarzite cif");
+    assert!(!schwarzite_structure.sites().is_empty());
     let polymer = build_polymer_text("CC", 10, 1.0).expect("polymer text");
     assert!(polymer.starts_with("data_"));
     let structure = xtalforge::io::read_cif(&polymer).expect("polymer cif");
