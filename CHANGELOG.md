@@ -66,11 +66,12 @@ essential release, then `0.x.y`).
 - FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
   and UFF typing are now marked validated against their existing analytic
   and UFF reference tests.
-- SMILES campaign (Tasks 24.11.8/24.11.9): the ChemBL 1,000-molecule set
-  now parses 1000/1000, with 578 heavy-atom graph matches and 41 isomeric
-  matches against RDKit. `%nn` ring closures, digit-prefixed isotopes and
-  more than nine simultaneous closures are supported. The remaining gap is
-  the 422 large fused-ring writer round-trips, tracked in Task 24.11.10.
+- SMILES campaign (Tasks 24.11.8/24.11.9/24.11.10): the ChemBL
+  1,000-molecule set parses 1000/1000, produces RDKit-parseable strings for
+  all 1,000 and matches the heavy-atom graph in 999 cases. Ring openings are
+  emitted before branches and `[nH]` is preserved. The isomeric match is
+  68/1,000 because stereo and isotope labels are not retained, tracked in
+  Task 24.11.11.
 - IR/Raman selection rules (Task 24.10.9): a new `selection_rules` analysis
   projects each real mode onto the vector and symmetric rank-2
   representations using the point-group operations and atom permutations.
