@@ -6,17 +6,17 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 658
-- Pending (`todo`): 258
+- Validated (`done`): 660
+- Pending (`todo`): 256
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
 | `cli:agent` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:analysis` | cli | 24.14.1 | L0 | the analysis fixtures | 1e-12 relative | ci | done |
 | `cli:analysis electron` | cli | 24.14.1 | L0 | the electron diffraction fixture | 1e-12 relative | ci | done |
-| `cli:analysis nets` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:analysis nets` | cli | 24.14.1 | L0 | the CGD net fixture | 1e-12 count | ci | done |
 | `cli:analysis neutron` | cli | 24.14.1 | L0 | the neutron diffraction fixture | 1e-12 relative | ci | done |
-| `cli:analysis overlay` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:analysis overlay` | cli | 24.14.1 | L0 | the CGD net fixture | 1e-12 count | ci | done |
 | `cli:analysis porosity` | cli | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:angle` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
