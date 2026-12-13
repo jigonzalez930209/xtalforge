@@ -114,6 +114,10 @@ def test_bonds_match_the_periodic_neighbors() -> None:
     neighbors = xtalforge.neighbors(SI, 2.5)
     assert len(bonds) == 16
     assert len(neighbors) == 16
+    assert all(
+        neighbor["distance"] == pytest.approx(2.3516664362272315, abs=1e-9)
+        for neighbor in neighbors
+    )
     assert all(bond["distance"] == pytest.approx(2.3516664362272315, abs=1e-9) for bond in bonds)
     assert all(bond["explicit"] is False for bond in bonds)
     assert all(bond["order"] == 1.0 for bond in bonds)
@@ -150,7 +154,7 @@ def test_measurements_on_a_molecule() -> None:
     angle = xtalforge.angle(METHANE, 1, 0, 2)
     assert angle == pytest.approx(math.degrees(math.acos(-1.0 / 3.0)), abs=1e-9)
     torsion = xtalforge.torsion(METHANE, 0, 1, 2, 3)
-    assert -180.0 <= torsion <= 180.0
+    assert torsion == pytest.approx(-35.264389682754654, abs=1e-9)
 
 
 def test_format_autodetection_accepts_xyz() -> None:
