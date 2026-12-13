@@ -1772,8 +1772,9 @@ Rules:
   layer, rod, crystal, crystal-range and functionalize rows are backed by the
   generation command test. The CLI rdf, fingerprint, terminations,
   lattice-match, edit, adsorption, sqs, hull and elastic rows are backed by
-  the feature validation test. The remaining rows still need one reference
-  case per surface.
+  the feature validation test. The CLI net-analysis and overlay rows are
+  backed by the phase 3 analysis test. The remaining rows still need one
+  reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
