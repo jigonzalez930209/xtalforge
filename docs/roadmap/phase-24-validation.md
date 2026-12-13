@@ -1822,6 +1822,11 @@ Rules:
   `wasm_worker`, `node_entry`, `python_plugins`, `set_threads`, `models`,
   `ml_backends`, `deprecation_warning`, `report_renderers` (HTML validated
   by an HTML5 validator) each with an L0 contract test on its surface.
+  Result (partial): the L0 contracts for `batch_api`, `structure_handle`,
+  `structure_from_arrays`, `typed_arrays`, `typed_results`, `python_plugins`,
+  `report_renderers`, `set_threads`, `models` and `ml_backends` are backed by
+  their surface tests. `node_entry`, `wasm_worker` and the random
+  command-sequence/undo model test remain.
 - [ ] 24.14.8 Performance against the reference libraries
   Description: keep the `benches/compare` gate and add rows for each Phase
   24 domain against the reference tool used here (spglib, pymatgen, ASE,
