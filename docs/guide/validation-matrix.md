@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 689
-- Pending (`todo`): 227
+- Validated (`done`): 700
+- Pending (`todo`): 216
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mcp` | cli | 24.14.6 | L0 | the MCP reference fixture | 1e-12 count | ci | done |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
 | `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 1e-12 count | ci | done |
 | `cli:ml acsf` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
@@ -201,7 +201,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 1e-12 mismatches | ci | done |
 | `cli:sketch` | cli | 24.14.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
-| `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:skill` | cli | 24.14.6 | L0 | the skill bundle | 1e-12 count | ci | done |
 | `cli:skill install` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 relative | ci | done |
 | `cli:skill list` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 count | ci | done |
 | `cli:skill path` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 code | ci | done |
@@ -238,9 +238,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 0.05 angstrom | ci | done |
 | `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
-| `parity:agent_capabilities` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:agent_verbs` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:agent_capabilities` | parity | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
+| `parity:agent_run` | parity | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
+| `parity:agent_verbs` | parity | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `parity:angle` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case | 1e-09 degrees | ci | done |
 | `parity:ase_adapter` | parity | 24.12.4 | L0 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `parity:asymmetrize` | parity | 24.3.3 | L0 | input P1 cell | 0.001 angstrom | ci | done |
@@ -474,9 +474,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
-| `python:agent_capabilities` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:agent_verbs` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:agent_capabilities` | python | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
+| `python:agent_run` | python | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
+| `python:agent_verbs` | python | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `python:angle` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `python:ase_to_structure_json` | python | 24.14.1 | L0 | ASE 3.29.0 | 1e-12 relative | ci | done |
 | `python:asymmetrize` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
@@ -704,9 +704,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
-| `wasm:agent_capabilities` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:agent_run` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:agent_verbs` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:agent_capabilities` | wasm | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
+| `wasm:agent_run` | wasm | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
+| `wasm:agent_verbs` | wasm | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `wasm:angle` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `wasm:asymmetrize_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `wasm:asymmetrize_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |

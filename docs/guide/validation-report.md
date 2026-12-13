@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 689
+- Matrix rows marked done: 700
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -125,7 +125,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mcp` | cli | 24.14.6 | L0 | the MCP reference fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml acsf` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -201,7 +201,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 0 | - | 1e-12 mismatches | - | not measured |
 | `cli:sketch` | cli | 24.14.1 | L0 | the SMILES fixture | 0 | - | 1e-12 code | - | not measured |
-| `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:skill` | cli | 24.14.6 | L0 | the skill bundle | 0 | - | 1e-12 count | - | not measured |
 | `cli:skill install` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 relative | - | not measured |
 | `cli:skill list` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 count | - | not measured |
 | `cli:skill path` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 code | - | not measured |
@@ -238,9 +238,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
-| `parity:agent_capabilities` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:agent_verbs` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:agent_capabilities` | parity | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
+| `parity:agent_run` | parity | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:agent_verbs` | parity | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `parity:angle` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3; 1e-7 for the near-linear allene case | 0 | - | 1e-09 degrees | - | not measured |
 | `parity:ase_adapter` | parity | 24.12.4 | L0 | ASE 3.29.0 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:asymmetrize` | parity | 24.3.3 | L0 | input P1 cell | 0 | - | 0.001 angstrom | - | not measured |
@@ -474,9 +474,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
-| `python:agent_capabilities` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:agent_verbs` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:agent_capabilities` | python | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
+| `python:agent_run` | python | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
+| `python:agent_verbs` | python | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `python:angle` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `python:ase_to_structure_json` | python | 24.14.1 | L0 | ASE 3.29.0 | 0 | - | 1e-12 relative | - | not measured |
 | `python:asymmetrize` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
@@ -704,9 +704,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
-| `wasm:agent_capabilities` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:agent_run` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:agent_verbs` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:agent_capabilities` | wasm | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
+| `wasm:agent_run` | wasm | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
+| `wasm:agent_verbs` | wasm | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `wasm:angle` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `wasm:asymmetrize_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
 | `wasm:asymmetrize_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
