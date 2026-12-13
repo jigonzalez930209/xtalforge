@@ -162,7 +162,7 @@ fails when an export has no row or a `done` row has no test.
 | Fragment surfaces Python/WASM | RDKit fixture | RDKit 2026.9.3 | 49 entries, dummy atoms and clearance through both surfaces | `crates/xtalforge-python/tests/test_usability.py`, `crates/xtalforge-wasm/tests/phase11.rs` |
 | OpenSMILES conformance | `tests/reference/materials/opensmiles.json` | RDKit 2026.9.3 | 39 valid round-trips and 7 invalid rejections | `crates/xtalforge-python/tests/test_opensmiles.py` |
 | SMILES campaign | `tests/reference/materials/smiles_chembl_1k.json` | RDKit 2026.9.3 | 1000/1000 parsed, 1000 graph and 997 isomeric matches | `crates/xtalforge-python/tests/test_smiles_campaign.py` |
-| ChemBL ETKDG geometry | `tests/reference/materials/chembl_geometry.json` | RDKit ETKDGv3 + MMFF94 | 0.05 A bonds and 5 deg angles on a 100-molecule stream | `crates/xtalforge-python/tests/test_chembl_geometry.py` |
+| ChemBL ETKDG geometry | `tests/reference/materials/chembl_geometry.json` | RDKit ETKDGv3 + MMFF94 | 0.05 A bonds and 5 deg angles on the 1,000-molecule stream (0 passes recorded) | `crates/xtalforge-python/tests/test_chembl_geometry.py` |
 | Molecule geometry | `tests/reference/materials/molecule_geometry.json` | RDKit 2026.9.3 ETKDG+MMFF | 0.05 A bonds; 5 deg angles on 11 molecules | `crates/xtalforge-cli/tests/validation_molecule_geometry.rs` |
 | SMILES roundtrip | `tests/reference/materials/smiles_rdkit.json` | RDKit 2026.9.3 MolFromSmiles | exact graph isomorphism on 22 molecules | `crates/xtalforge-build/tests/validation_smiles_rdkit.rs` |
  `tests/reference/materials/smiles_rdkit.json` | RDKit 2026.9.3 MolFromSmiles | exact atom and bond graphs on 22 molecules | `crates/xtalforge-build/tests/validation_smiles_rdkit.rs` |
