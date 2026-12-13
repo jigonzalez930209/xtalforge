@@ -146,12 +146,16 @@ pub fn crystal_graph(structure: &Structure, options: &GraphOptions) -> Result<Cr
             target[2] - from[2],
         ]);
         edges.push(((neighbor.i, neighbor.j, image), vector, neighbor.distance));
-        let reverse_image = [-image[0], -image[1], -image[2]];
-        edges.push((
-            (neighbor.j, neighbor.i, reverse_image),
-            [-vector[0], -vector[1], -vector[2]],
-            neighbor.distance,
-        ));
+        // pymatgen already enumerates both signs of a self-image, so only
+        // distinct atom pairs need the reverse direction.
+        if neighbor.i != neighbor.j {
+            let reverse_image = [-image[0], -image[1], -image[2]];
+            edges.push((
+                (neighbor.j, neighbor.i, reverse_image),
+                [-vector[0], -vector[1], -vector[2]],
+                neighbor.distance,
+            ));
+        }
     }
     edges.sort_by(|left, right| {
         left.0
