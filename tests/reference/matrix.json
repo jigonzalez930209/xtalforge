@@ -15000,17 +15000,16 @@
       "surface": "wasm",
       "symbol": "place_molecule",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the adsorption fixture",
+      "material_set": "CsCl, one-atom cubic and Pt/O slab fixtures",
+      "metric": "methane adds five sites to the Pt/O slab and a bad index errors",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -15104,16 +15103,15 @@
       "surface": "wasm",
       "symbol": "powder_index_agreement_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the powder goldens",
+      "material_set": "CsCl, one-atom cubic and Pt/O slab fixtures",
+      "metric": "cubic and general engines report agreement with a cubic cell",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15179,16 +15177,15 @@
       "surface": "wasm",
       "symbol": "powder_pawley_width_info",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the powder goldens",
+      "material_set": "CsCl, one-atom cubic and Pt/O slab fixtures",
+      "metric": "size and strain are refined with Rwp < 0.02",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

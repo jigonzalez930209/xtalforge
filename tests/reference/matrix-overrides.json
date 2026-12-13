@@ -7964,6 +7964,45 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/pawley.rs",
       "metric": "name, license and capabilities are present"
+    },
+    "wasm:powder_index_agreement_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "CsCl, one-atom cubic and Pt/O slab fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
+      "metric": "cubic and general engines report agreement with a cubic cell"
+    },
+    "wasm:powder_pawley_width_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "CsCl, one-atom cubic and Pt/O slab fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
+      "metric": "size and strain are refined with Rwp < 0.02"
+    },
+    "wasm:place_molecule": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the adsorption fixture",
+      "material_set": "CsCl, one-atom cubic and Pt/O slab fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "methane adds five sites to the Pt/O slab and a bad index errors"
     }
   }
 }
