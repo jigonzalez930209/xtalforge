@@ -8003,6 +8003,45 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "methane adds five sites to the Pt/O slab and a bad index errors"
+    },
+    "python:functionalize_sweep": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "material_set": "Cu, powder and Pt/O slab fixtures",
+      "tier": "ci",
+      "reference": "the functionalization fixture",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "two groups by two fractions produce four records"
+    },
+    "python:rietx": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "material_set": "Cu, powder and Pt/O slab fixtures",
+      "tier": "ci",
+      "reference": "the rietx bridge inventory",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "name, capabilities and MIT license"
+    },
+    "python:place_molecule": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "material_set": "Cu, powder and Pt/O slab fixtures",
+      "tier": "ci",
+      "reference": "the adsorption fixture",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "methane adds five sites to the Pt/O slab"
     }
   }
 }
