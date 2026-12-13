@@ -1445,25 +1445,23 @@ Rules:
   also tried and gives the same 997, so the three cases are not fixed by
   root or child ordering. A full neighbour-permutation model is needed; no
   safe code change was kept.
-- [ ] 24.11.13 OpenSMILES conformance and full-set geometry
+- [x] 24.11.13 OpenSMILES conformance and full-set geometry
   Description: add the OpenSMILES case set and the ETKDG+MMFF geometry check
   on the 1,000 ChemBL molecules.
   Result: 39 valid OpenSMILES cases round-trip to the same RDKit isomeric
   SMILES and 7 invalid cases are rejected; the parser now handles `[Cu+2]`
   charges, unclosed brackets and consecutive bond symbols strictly. The
-  ETKDG+MMFF geometry check on the full set is not feasible here (the
-  shortest ChemBL molecule already has 118 characters), tracked in
-  Task 24.11.16.
-- [ ] 24.11.16 ETKDG+MMFF geometry on the ChemBL set
+  streaming ETKDG+MMFF geometry campaign is complete in Task 24.11.16.
+- [x] 24.11.16 ETKDG+MMFF geometry on the ChemBL set
   Description: stream the 1,000 ChemBL molecules through RDKit ETKDG+MMFF and
   the xtalforge embedder, recording the bond-length and angle pass rates
   without holding all conformers in memory.
-  Result: the streaming machinery is implemented and a 100-molecule sample
-  records 55 embedded, 43 skipped above 200 atoms, 1 ETKDG failure and 0
-  geometry passes; the maximum bond errors are about 0.13-0.20 A and the
-  angle errors 23-48 degrees. The simple embedder does not match ETKDG+MMFF
-  on these large flexible molecules. The full 1,000-molecule run is a
-  long-running job and remains open.
+  Result: the full 1,000-molecule stream completes with 643 embedded, 343
+  skipped above 200 atoms, 5 ETKDG failures and 9 other failures. **No**
+  molecule meets the 0.05 A/5 degree bounds: the median bond error is 0.202 A
+  (range 0.114-0.619) and the median angle error is 35.5 degrees (range
+  15.2-63.3). The simple distance-geometry embedder is not an ETKDG
+  replacement for large flexible molecules; the campaign records the gap.
   Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
   CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
