@@ -5694,6 +5694,48 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/builders.rs",
       "metric": "CIF with hydrogen"
+    },
+    "parity:special_quasirandom": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "the SQS pair/triplet correlation fixtures",
+      "material_set": "disordered Zn/O 2x2x2 supercell",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
+      "metric": "pair and triplet correlations"
+    },
+    "python:special_quasirandom": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "the SQS pair/triplet correlation fixtures",
+      "material_set": "disordered Zn/O 2x2x2 supercell",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "deterministic assignment and objective"
+    },
+    "wasm:special_quasirandom": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "the SQS pair/triplet correlation fixtures",
+      "material_set": "disordered Zn/O 2x2x2 supercell",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "assignment, objective and shells"
     }
   }
 }

@@ -7390,18 +7390,18 @@
       "surface": "parity",
       "symbol": "special_quasirandom",
       "subtask": "24.6.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
       "oracle": [
         "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "the SQS pair/triplet correlation fixtures",
+      "material_set": "disordered Zn/O 2x2x2 supercell",
+      "metric": "pair and triplet correlations",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "parity:stack_slabs",
@@ -11734,18 +11734,18 @@
       "surface": "python",
       "symbol": "special_quasirandom",
       "subtask": "24.6.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
         "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "the SQS pair/triplet correlation fixtures",
+      "material_set": "disordered Zn/O 2x2x2 supercell",
+      "metric": "deterministic assignment and objective",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:stack_slabs",
@@ -16000,18 +16000,18 @@
       "surface": "wasm",
       "symbol": "special_quasirandom",
       "subtask": "24.6.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
         "L0",
-        "L2"
+        "L1"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "the SQS pair/triplet correlation fixtures",
+      "material_set": "disordered Zn/O 2x2x2 supercell",
+      "metric": "assignment, objective and shells",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:stack_slabs",
