@@ -11,8 +11,8 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    deform, match_structures, optimal_supercell, radial_distribution, unique_miller_indices,
-    voronoi,
+    coordination, deform, match_structures, optimal_supercell, radial_distribution,
+    unique_miller_indices, voronoi,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -53,6 +53,14 @@ fn miller_and_voronoi_exports_return_json() {
     let cells = voronoi(SI_CIF, "cif", 4.0).expect("voronoi");
     let cells: Value = serde_json::from_str(&cells).expect("json");
     assert_eq!(cells["cells"].as_array().map(Vec::len), Some(8));
+}
+
+#[wasm_bindgen_test]
+fn coordination_crystalnn_reports_four_for_silicon() {
+    let text = coordination(SI_CIF, "cif", 0, "crystalnn", 5.0, 0.1).expect("coordination");
+    let value: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(value["number"], 4);
+    assert_eq!(value["neighbors"].as_array().map(Vec::len), Some(4));
 }
 
 #[wasm_bindgen_test]
