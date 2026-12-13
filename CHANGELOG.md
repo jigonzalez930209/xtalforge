@@ -448,10 +448,13 @@ essential release, then `0.x.y`).
 
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
-  electronegativity weights, covalent-radius distance cutoffs and semicircle
-  CN bins, while the previous approximation stays available. The six L3
-  materials match pymatgen and 44 of 48 measured catalogue/CoRE structures
-  match exactly; four CoRE structures and hBN remain documented deviations.
+  electronegativity weights, covalent-radius distance cutoffs, semicircle CN
+  bins and pymatgen's per-atom cutoff growth, while the previous approximation
+  stays available. The new `voronoi_exact` strategy exposes the exact faces.
+  The six L3 materials and all 48 measured catalogue/CoRE structures match
+  the pymatgen neighbour sets and coordination numbers; four AVIPAX sites
+  retain a 0.002 rounded-weight difference and the degenerate hBN CIF is
+  skipped, both documented.
 
 ### Fixed
 
