@@ -42,8 +42,8 @@ degree differs.
 `Sketch` is a 2D editable graph (`SketchAtom`, `SketchBond`, `add_atom`,
 `add_bond`, `remove_atom`); `SketchAtom` keeps the explicit hydrogen count, and
 `to_smiles` writes `[nH]`, charged bracket atoms and `%nn` ring labels above
-nine simultaneous closures. `from_smiles` builds a sketch from a parsed
-molecule.
+nine simultaneous closures, and flips `@`/`@@` when the depth-first branch
+order has odd parity. `from_smiles` builds a sketch from a parsed molecule.
 `RDKIT_BEHAVIOUR_INVENTORY` records the reference behaviours (aromaticity,
 sanitization, conformers, stereo, fragments) and what this crate implements.
 
