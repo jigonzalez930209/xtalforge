@@ -413,7 +413,12 @@ essential release, then `0.x.y`).
 - Cross-surface measures (Task 24.14.1): the CLI, Python and WASM
   `distance`, `angle`, `torsion` and `neighbors` rows are now backed by the
   surface tests, with the Python torsion and neighbour distances pinned to
-  the ASE/RDKit-validated values.
+  the ASE/RDKit-validated values. The `version`/`element`, cell/lattice and
+  supercell/optimal-supercell rows are backed by the shared-vector and
+  catalogue tests, raising the validated count by 21.
+- The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
+  and the NaCl density expectation follows Cl = 35.45, so the stale
+  hello-world vectors match the current element table.
 - Provenance validation (Task 24.13.6): `Provenance::sha256` hashes the
   deterministic canonical JSON, a fixed record digests to
   `b0236921d96037747f1f987d48d615e56413c40a36b19bf4aa005406db1e7622` in Rust
