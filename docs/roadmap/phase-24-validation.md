@@ -1775,8 +1775,10 @@ Rules:
   the feature validation test. The CLI net-analysis and overlay rows are
   backed by the phase 3 analysis test. The Python agent session, DOS, document,
   build-document, cart, jsonable and interop rows and the WASM in-memory
-  workflow row are backed by the new agent, engine and workflow tests. The
-  remaining rows still need one reference case per surface.
+  workflow row are backed by the new agent, engine and workflow tests. The CLI
+  ML graph/SOAP/ACSF/MBTR/MOF-feature, active-workflow, import, split and
+  Parquet rows are backed by the ML command test. The remaining rows still
+  need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
