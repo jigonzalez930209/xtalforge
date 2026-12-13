@@ -1783,8 +1783,11 @@ Rules:
   and batch-selection rows are backed by the ML test. The Python dataset
   prediction row is backed by the ML validation test. The CLI MCP/skill, the
   Rust agent capabilities/verbs/run and the Python/WASM agent rows are backed
-  by the agent session, verb, MCP and skill tests. The remaining rows still
-  need one reference case per surface.
+  by the agent session, verb, MCP and skill tests. The CLI capabilities,
+  completions, man, formats, modules and model rows and the Rust/Python/WASM
+  deprecation, set-threads and ML-backend rows are backed by the CLI, docs,
+  freeze, deprecation and usability tests. The remaining rows still need one
+  reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
