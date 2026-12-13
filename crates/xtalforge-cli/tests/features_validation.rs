@@ -1,0 +1,149 @@
+//! CLI feature validation commands (Phase 24).
+
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing
+)]
+
+use std::process::{Command, Output};
+
+const SI: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/corpus/simple/Si.cif"
+);
+
+fn run(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_xtalforge"))
+        .args(args)
+        .output()
+        .expect("the CLI binary must run")
+}
+
+fn first_json(output: Output) -> serde_json::Value {
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let text = String::from_utf8(output.stdout).expect("stdout");
+    serde_json::from_str(text.lines().next().expect("first line")).expect("first JSON")
+}
+
+fn json(output: Output) -> serde_json::Value {
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    serde_json::from_slice(&output.stdout).expect("stdout must be JSON")
+}
+
+#[test]
+fn feature_validation_commands_run() {
+    let rdf = json(run(&[
+        "--json", "features", "rdf", SI, "--rmax", "5", "--bin", "0.1",
+    ]));
+    assert!(rdf["rdf"].is_object());
+    assert!(rdf["angles"].is_object());
+
+    let fingerprint = json(run(&["--json", "features", "fingerprint", SI, SI]));
+    assert!(
+        fingerprint["similarity"]
+            .as_f64()
+            .is_some_and(|value| value > 0.999)
+    );
+
+    let terminations = first_json(run(&[
+        "--json",
+        "features",
+        "terminations",
+        SI,
+        "--hkl",
+        "1,0,0",
+    ]));
+    assert!(terminations["n_terminations"].as_u64().unwrap_or(0) > 0);
+    assert!(terminations["terminations"].is_array());
+
+    let matches = json(run(&[
+        "--json",
+        "features",
+        "lattice-match",
+        SI,
+        SI,
+        "--max-index",
+        "1",
+    ]));
+    assert!(matches.as_array().is_some_and(|items| !items.is_empty()));
+
+    let edited = json(run(&[
+        "--json",
+        "features",
+        "edit",
+        SI,
+        "--replace",
+        "0:Ge",
+    ]));
+    assert!(edited["structure"]["sites"].is_array());
+
+    let directory = std::env::temp_dir().join(format!("xtalforge-features-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    std::fs::create_dir_all(&directory).expect("temp dir");
+    let slab = directory.join("slab.cif");
+    std::fs::write(
+        &slab,
+        "data_slab\n_cell_length_a 10\n_cell_length_b 10\n_cell_length_c 10\n\
+         _cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 90\n\
+         loop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n\
+         _atom_site_fract_y\n_atom_site_fract_z\n_atom_site_occupancy\n\
+         Pt1 Pt 0.1 0.1 0.6 1\nPt2 Pt 0.6 0.1 0.6 1\nO1 O 0.1 0.1 0.3 1\n",
+    )
+    .expect("slab");
+    let adsorption = json(run(&[
+        "--json",
+        "features",
+        "adsorption",
+        slab.to_str().expect("utf8"),
+    ]));
+    assert_eq!(adsorption.as_array().map(Vec::len), Some(2));
+
+    let sqs = directory.join("sqs.cif");
+    std::fs::write(
+        &sqs,
+        "data_sqs\n_cell_length_a 4\n_cell_length_b 4\n_cell_length_c 4\n\
+         _cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 90\n\
+         loop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n\
+         _atom_site_fract_y\n_atom_site_fract_z\n_atom_site_occupancy\n\
+         Zn1 Zn 0 0 0 0.5\nO1 O 0 0 0 0.5\n",
+    )
+    .expect("sqs");
+    let sqs = first_json(run(&[
+        "--json",
+        "features",
+        "sqs",
+        sqs.to_str().expect("utf8"),
+        "--supercell",
+        "2,2,2",
+    ]));
+    assert_eq!(sqs["n_atoms"], 8);
+
+    let hull = directory.join("hull.json");
+    std::fs::write(
+        &hull,
+        r#"[{"name":"a","composition":{"Si":1},"energy":0.0},
+           {"name":"b","composition":{"Si":2},"energy":0.5}]"#,
+    )
+    .expect("hull");
+    let hull = json(run(&[
+        "--json",
+        "features",
+        "hull",
+        hull.to_str().expect("utf8"),
+    ]));
+    assert_eq!(hull["points"].as_array().map(Vec::len), Some(2));
+
+    let elastic = json(run(&["--json", "features", "elastic", SI]));
+    assert_eq!(elastic["stiffness"].as_array().map(Vec::len), Some(6));
+    let _ = std::fs::remove_dir_all(&directory);
+}
