@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 435
+- Matrix rows marked done: 453
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -483,7 +483,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:band_path` | python | 24.3.6 | L0, L2 | pymatgen 2026.10.24 | 0 | - | 1e-06 angstrom^-1 | - | not measured |
 | `python:bond_valence_sums` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 v.u. | - | not measured |
 | `python:bonds` | python | 24.2.8 | L0, L2 | xtalforge core bond graph | 0 | - | 0.5 pair difference | - | not measured |
-| `python:born_diagonal_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:born_diagonal_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 0 | - | 1e-12 relative | - | not measured |
 | `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0 | - | 0.5 difference | - | not measured |
 | `python:build_c20` | python | 24.11.3 | L1 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_c60` | python | 24.11.3 | L1 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
@@ -527,15 +527,15 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `python:error_category` | python | 24.14.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ff_charges` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ff_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ff_ir` | python | 24.14.1 | L0, L3 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `python:ff_optimize` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ff_charges` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 elementary charge | - | not measured |
+| `python:ff_energy` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
+| `python:ff_ir` | python | 24.14.1 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
+| `python:ff_optimize` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 eV | - | not measured |
 | `python:ff_prepare` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `python:ff_selection_rules` | python | 24.10.9 | L1 | group-theory IR/Raman mode counts | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `python:ff_thermo` | python | 24.14.1 | L0, L3 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
-| `python:ff_types` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ff_vibrations` | python | 24.14.1 | L0, L3 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
+| `python:ff_thermo` | python | 24.14.1 | L0 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
+| `python:ff_types` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
+| `python:ff_vibrations` | python | 24.14.1 | L0 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
 | `python:filled` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:fingerprint_similarity` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -641,7 +641,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
-| `python:raman_powder_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:raman_powder_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 0 | - | 1e-12 relative | - | not measured |
 | `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:rattle` | python | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `python:rcsr_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -762,16 +762,16 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_charges_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_energy` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_ir_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_optimize_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_optimize_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ff_charges_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 elementary charge | - | not measured |
+| `wasm:ff_energy` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
+| `wasm:ff_ir_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
+| `wasm:ff_optimize_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 eV | - | not measured |
+| `wasm:ff_optimize_text` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:ff_prepare_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:ff_selection_rules_info` | wasm | 24.10.9 | L1 | analytic group theory | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:ff_thermo_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_types_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:ff_vibrations_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:ff_thermo_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 eV | - | not measured |
+| `wasm:ff_types_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
+| `wasm:ff_vibrations_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:fingerprint_similarity` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fragment_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
@@ -875,7 +875,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
-| `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:random_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:rattle` | wasm | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `wasm:read` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |

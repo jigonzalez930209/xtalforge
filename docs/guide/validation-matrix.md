@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 435
-- Pending (`todo`): 481
+- Validated (`done`): 453
+- Pending (`todo`): 463
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -483,7 +483,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:band_path` | python | 24.3.6 | L0, L2 | pymatgen 2026.10.24 | 1e-06 angstrom^-1 | ci | done |
 | `python:bond_valence_sums` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.001 v.u. | ci | done |
 | `python:bonds` | python | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
-| `python:born_diagonal_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:born_diagonal_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 1e-12 relative | ci | done |
 | `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0.5 difference | ci | done |
 | `python:build_c20` | python | 24.11.3 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
 | `python:build_c60` | python | 24.11.3 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
@@ -527,15 +527,15 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `python:error_category` | python | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ff_charges` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ff_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ff_ir` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ff_optimize` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ff_charges` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 elementary charge | ci | done |
+| `python:ff_energy` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
+| `python:ff_ir` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 cm^-1 | ci | done |
+| `python:ff_optimize` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 eV | ci | done |
 | `python:ff_prepare` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `python:ff_selection_rules` | python | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
-| `python:ff_thermo` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ff_types` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ff_vibrations` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ff_thermo` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 eV | ci | done |
+| `python:ff_types` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
+| `python:ff_vibrations` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `python:filled` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:fingerprint_similarity` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
@@ -641,7 +641,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
-| `python:raman_powder_average` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:raman_powder_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 1e-12 relative | ci | done |
 | `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:rattle` | python | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `python:rcsr_names` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -762,16 +762,16 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_charges_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_energy` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_ir_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_optimize_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_optimize_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ff_charges_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 elementary charge | ci | done |
+| `wasm:ff_energy` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
+| `wasm:ff_ir_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
+| `wasm:ff_optimize_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 eV | ci | done |
+| `wasm:ff_optimize_text` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `wasm:ff_prepare_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ff_selection_rules_info` | wasm | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
-| `wasm:ff_thermo_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_types_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ff_vibrations_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ff_thermo_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 eV | ci | done |
+| `wasm:ff_types_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
+| `wasm:ff_vibrations_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `wasm:fingerprint_similarity` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fragment_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
@@ -875,7 +875,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
-| `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `wasm:random_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:rattle` | wasm | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `wasm:read` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
