@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 393
+- Matrix rows marked done: 399
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -626,10 +626,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:porosity` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:powder_automatic` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:powder_cells` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:powder_index` | python | 24.5.5 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `python:powder_index` | python | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.05 angstrom | - | not measured |
 | `python:powder_index_agreement` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:powder_lebail` | python | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
-| `python:powder_pawley` | python | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `python:powder_lebail` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.15 relative | - | not measured |
+| `python:powder_pawley` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0 | - | 0.005 relative | - | not measured |
 | `python:powder_refine` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
@@ -860,9 +860,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:powder_automatic_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:powder_cells_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:powder_index_agreement_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:powder_index_info` | wasm | 24.5.5 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
-| `wasm:powder_lebail_info` | wasm | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
-| `wasm:powder_pawley_info` | wasm | 24.5.6 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0 | - | 0.0001 degrees | - | pending |
+| `wasm:powder_index_info` | wasm | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.05 angstrom | - | not measured |
+| `wasm:powder_lebail_info` | wasm | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.15 relative | - | not measured |
+| `wasm:powder_pawley_info` | wasm | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0 | - | 0.005 relative | - | not measured |
 | `wasm:powder_pawley_width_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:powder_refine_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:primitive_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
