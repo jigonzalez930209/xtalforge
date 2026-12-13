@@ -11,8 +11,9 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_selection_rules_info,
-    ff_thermo_info, ff_types_info, ff_vibrations_info,
+    ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_optimize_text,
+    ff_selection_rules_info, ff_thermo_info, ff_types_info, ff_vibrations_info,
+    raman_powder_average_info,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -48,6 +49,12 @@ fn force_field_exports() {
             .unwrap_or(f64::NAN)
             .is_finite()
     );
+    let minimized = ff_optimize_text(SI_CIF, "fire", 2, 0.05, false).expect("optimize text");
+    assert!(minimized.contains("data_"));
+    let raman = raman_powder_average_info("[[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]]]")
+        .expect("Raman powder average");
+    let raman: js_sys::Array = raman.unchecked_into();
+    assert!(raman.get(0).as_f64().unwrap_or(0.0) > 0.0);
     let charges = ff_charges_info(NACL_CIF, "qeq", 0.0).expect("charges");
     assert!(property(&charges, "total").as_f64().unwrap_or(1.0).abs() < 1e-6);
     assert!(ff_charges_info(NACL_CIF, "bad", 0.0).is_err());
