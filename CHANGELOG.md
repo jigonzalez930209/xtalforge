@@ -450,11 +450,14 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Error taxonomy rows (Task 24.14.5): the Rust, Python and WASM
+  `error_category` contracts are backed by the limits, usability and phase 11
+  tests. The matrix now records 724 done and 192 pending.
 - Binding and packaging contracts (Task 24.14.7): ten L0 rows
   (`batch_api`, `structure_handle`, `structure_from_arrays`, `typed_arrays`,
   `typed_results`, `python_plugins`, `report_renderers`, `set_threads`,
   `models` and `ml_backends`) are backed by their surface tests. The matrix
-  now records 721 done and 195 pending.
+  now records 724 done and 192 pending.
 - Cross-surface validation (Task 24.14.1): the Python and WASM force-field
   rows, the Born/Raman tensor averages, the typed Python classes and error
   taxonomy, the workspace/project rows, the ASE/pymatgen/RDKit/phonopy
