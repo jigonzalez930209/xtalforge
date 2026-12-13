@@ -404,51 +404,103 @@ fn assign(
     translation: [f64; 3],
     options: &MatcherOptions,
 ) -> Option<(Vec<usize>, f64)> {
-    let mut pairs: Vec<(f64, usize, usize)> = Vec::new();
+    if first.atoms.len() != second.atoms.len() || first.atoms.is_empty() {
+        return None;
+    }
+    let n = first.atoms.len();
+    let mut cost = vec![vec![1.0e6_f64; n]; n];
     for (source, atom) in first.atoms.iter().enumerate() {
-        let target_frac = atom.frac;
         for (candidate, other) in second.atoms.iter().enumerate() {
             if !compatible(&atom.element, &other.element, options.comparator) {
                 continue;
             }
             let delta = [
-                target_frac[0] - (other.frac[0] + translation[0]),
-                target_frac[1] - (other.frac[1] + translation[1]),
-                target_frac[2] - (other.frac[2] + translation[2]),
+                atom.frac[0] - (other.frac[0] + translation[0]),
+                atom.frac[1] - (other.frac[1] + translation[1]),
+                atom.frac[2] - (other.frac[2] + translation[2]),
             ];
             let (_, distance) = first.lattice.minimum_image(delta);
             if distance <= options.stol {
-                pairs.push((distance, source, candidate));
+                if let Some(slot) = cost.get_mut(source).and_then(|row| row.get_mut(candidate)) {
+                    *slot = distance * distance;
+                }
             }
         }
     }
-    pairs.sort_by(|left, right| {
-        left.0
-            .partial_cmp(&right.0)
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| (left.1, left.2).cmp(&(right.1, right.2)))
-    });
-    let mut used_second = vec![false; second.atoms.len()];
-    let mut mapping = vec![usize::MAX; first.atoms.len()];
+    let assignment = hungarian(&cost);
+    let mut mapping = Vec::with_capacity(n);
     let mut squared = 0.0;
-    let mut assigned = 0usize;
-    for (distance, source, candidate) in pairs {
-        if mapping.get(source).copied().unwrap_or(usize::MAX) != usize::MAX {
-            continue;
+    for (source, candidate) in assignment.into_iter().enumerate() {
+        let value = cost
+            .get(source)
+            .and_then(|row| row.get(candidate))
+            .copied()?;
+        if value > options.stol * options.stol {
+            return None;
         }
-        if used_second.get(candidate).copied().unwrap_or(true) {
-            continue;
-        }
-        mapping[source] = candidate;
-        used_second[candidate] = true;
-        squared += distance * distance;
-        assigned += 1;
+        mapping.push(candidate);
+        squared += value;
     }
-    if assigned != first.atoms.len() {
-        return None;
-    }
-    let rms = (squared / assigned as f64).sqrt();
+    let rms = (squared / n as f64).sqrt();
     Some((mapping, rms))
+}
+
+fn hungarian(cost: &[Vec<f64>]) -> Vec<usize> {
+    let n = cost.len();
+    let mut u = vec![0.0_f64; n + 1];
+    let mut v = vec![0.0_f64; n + 1];
+    let mut p = vec![0usize; n + 1];
+    let mut way = vec![0usize; n + 1];
+    for row in 1..=n {
+        p[0] = row;
+        let mut column = 0usize;
+        let mut minimum = vec![f64::INFINITY; n + 1];
+        let mut used = vec![false; n + 1];
+        loop {
+            used[column] = true;
+            let current_row = p[column];
+            let mut delta = f64::INFINITY;
+            let mut next_column = 0usize;
+            for candidate in 1..=n {
+                if used[candidate] {
+                    continue;
+                }
+                let value = cost[current_row - 1][candidate - 1] - u[current_row] - v[candidate];
+                if value < minimum[candidate] {
+                    minimum[candidate] = value;
+                    way[candidate] = column;
+                }
+                if minimum[candidate] < delta {
+                    delta = minimum[candidate];
+                    next_column = candidate;
+                }
+            }
+            for candidate in 0..=n {
+                if used[candidate] {
+                    u[p[candidate]] += delta;
+                    v[candidate] -= delta;
+                } else {
+                    minimum[candidate] -= delta;
+                }
+            }
+            column = next_column;
+            if p[column] == 0 {
+                break;
+            }
+        }
+        while column != 0 {
+            let previous = way[column];
+            p[column] = p[previous];
+            column = previous;
+        }
+    }
+    let mut assignment = vec![0usize; n];
+    for column in 1..=n {
+        if let Some(slot) = assignment.get_mut(p[column].saturating_sub(1)) {
+            *slot = column - 1;
+        }
+    }
+    assignment
 }
 
 fn compatible(first: &str, second: &str, comparator: SpeciesComparator) -> bool {
