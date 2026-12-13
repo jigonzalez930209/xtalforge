@@ -160,7 +160,7 @@ fails when an export has no row or a `done` row has no test.
 | Fragment library | `tests/reference/materials/fragments_rdkit.json` | RDKit 2026.9.3 | 49 fragments sanitized; atom and bond counts exact; 0.4 A minimum distance | `crates/xtalforge-build/tests/validation_fragments_guests.rs` |
 | Fragment and guest CLI | RDKit fixture | RDKit 2026.9.3 | 49 entries, dummy atoms embedded, clearance enforced | `crates/xtalforge-cli/tests/validation_fragments_guests.rs` |
 | Fragment surfaces Python/WASM | RDKit fixture | RDKit 2026.9.3 | 49 entries, dummy atoms and clearance through both surfaces | `crates/xtalforge-python/tests/test_usability.py`, `crates/xtalforge-wasm/tests/phase11.rs` |
-| SMILES campaign | `tests/reference/materials/smiles_chembl_1k.json` | RDKit 2026.9.3 | 1000/1000 parsed, 578 graph and 41 isomeric matches | `crates/xtalforge-python/tests/test_smiles_campaign.py` |
+| SMILES campaign | `tests/reference/materials/smiles_chembl_1k.json` | RDKit 2026.9.3 | 1000/1000 parsed, 999 graph and 68 isomeric matches | `crates/xtalforge-python/tests/test_smiles_campaign.py` |
 | Molecule geometry | `tests/reference/materials/molecule_geometry.json` | RDKit 2026.9.3 ETKDG+MMFF | 0.05 A bonds; 5 deg angles on 11 molecules | `crates/xtalforge-cli/tests/validation_molecule_geometry.rs` |
 | SMILES roundtrip | `tests/reference/materials/smiles_rdkit.json` | RDKit 2026.9.3 MolFromSmiles | exact graph isomorphism on 22 molecules | `crates/xtalforge-build/tests/validation_smiles_rdkit.rs` |
  `tests/reference/materials/smiles_rdkit.json` | RDKit 2026.9.3 MolFromSmiles | exact atom and bond graphs on 22 molecules | `crates/xtalforge-build/tests/validation_smiles_rdkit.rs` |
