@@ -33,6 +33,32 @@ fn temp_dir(name: &str) -> PathBuf {
 }
 
 #[test]
+fn mof_database_read_reports_core_entries() {
+    let directory = temp_dir("mof-db");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/external/core_mof/ABAVIJ_clean_pacman.cif");
+    std::fs::copy(source, directory.join("ABAVIJ_clean_pacman.cif")).expect("copy CIF");
+    let output = run(&[
+        "--json",
+        "mof",
+        "database",
+        "read",
+        &directory.to_string_lossy(),
+    ]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let entries = value["entries"].as_array().expect("entries");
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries[0]["id"], "ABAVIJ_clean_pacman");
+    assert_eq!(value["info"]["entries"], 1);
+    let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
 fn formats_lists_the_registry() {
     let output = run(&["--json", "formats"]);
     assert!(output.status.success());
