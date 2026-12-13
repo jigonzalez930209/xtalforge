@@ -390,9 +390,24 @@ essential release, then `0.x.y`).
   deviation is documented.
 - `change_setting` now uses a 1e-3 A internal tolerance so origin and
   cell-choice changes on standardized cells identify the target group.
+- DScribe descriptor campaign (Task 24.13.2): the streaming comparison covers
+  the test corpus and the 18 CoRE MOFs with SOAP (68 periodic structures,
+  5e-4), ACSF (67, 5e-6) and MBTR (54 compact clusters, 5e-6). One malformed
+  CIF, 11 structures above 1000 atoms and 10 disordered/partially occupied
+  structures are recorded as skips. The fixture is
+  `tests/reference/materials/descriptors_dscribe.json`.
 
 ### Fixed
 
+- Periodic SOAP (Task 24.13.2): the neighbour search now extends the cutoff by
+  `sigma sqrt(-2 ln 1e-3)` like DScribe's Gaussian padding, and periodic
+  self-images carry half weight. A one-atom cubic cell and the 68-structure
+  catalogue campaign match DScribe within 5e-4.
+- Periodic ACSF (Task 24.13.2): the neighbour list now stores the image-shifted
+  position of every periodic neighbour, G4 pairs all unordered neighbour
+  entries (including two images of the same atom), and the G4 blocks follow
+  DScribe's row-major upper-triangular order. The 67 measured periodic
+  structures, including the CoRE MOFs, match DScribe within 5e-6.
 - Deduplication similarity-gate test (Task 16.3.2): the test used the
   conventional/primitive NaCl pair, whose fingerprint similarity is one, so
   no threshold below one could filter it. It now uses a 0.1 Angstrom
