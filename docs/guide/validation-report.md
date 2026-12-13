@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 339
+- Matrix rows marked done: 360
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -33,15 +33,15 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:build twist` | cli | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `cli:build ztc` | cli | 24.14.1 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
 | `cli:capabilities` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:cell` | cli | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
-| `cli:cell-volume` | cli | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `cli:cell` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
+| `cli:cell-volume` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:compare` | cli | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `cli:completions` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:convert` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `cli:deform` | cli | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `cli:distance` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:doctor` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 0 | - | 1e-06 relative | - | not measured |
-| `cli:element` | cli | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `cli:element` | cli | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 0 | - | 1e-12 element | - | not measured |
 | `cli:engines` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:engines bands` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:engines dos` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -66,7 +66,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features lattice-match` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features miller` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:features optimal-supercell` | cli | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 0 | - | 1e-12 difference | - | not measured |
@@ -212,7 +212,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:spacegroup search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:substitute` | cli | 24.14.1 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `cli:supercell` | cli | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `cli:supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
 | `cli:symmetry brillouin` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -234,7 +234,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:symmetry wyckoff` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:torsion` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `cli:trajectory` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
-| `cli:version` | cli | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -444,7 +444,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:typed_results` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:unique_miller_indices` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:vacancies` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
-| `parity:version` | parity | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `parity:version` | parity | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
 | `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:workflow` | parity | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
@@ -497,7 +497,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
 | `python:cart` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:cell_volume` | python | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `python:cell_volume` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:coordination` | python | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
@@ -557,9 +557,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:jsonable` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
-| `python:lattice_info` | python | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `python:lattice_info` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:lattice_matches` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `python:lattice_minimum_image` | python | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `python:lattice_minimum_image` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-12 angstrom | - | not measured |
 | `python:layer_groups` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `python:limits_bounds` | python | 24.2.9 | L0, L1 | profile and budget table | 0 | - | 0.5 level | - | not measured |
 | `python:limits_check` | python | 24.2.9 | L0, L1 | profile and budget table | 0 | - | 0.5 level | - | not measured |
@@ -616,7 +616,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:neutron_powder` | python | 24.10.1 | L0, L3 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
 | `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
-| `python:optimal_supercell` | python | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `python:orderings` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:oxidation_states` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
@@ -677,14 +677,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:substitute_structure` | python | 24.11.2 | L0 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `python:supercell` | python | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `python:supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `python:to_p1` | python | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
 | `python:torsion` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `python:twist` | python | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:vacancies` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `python:version` | python | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `python:version` | python | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `python:voronoi` | python | 24.4.2 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
 | `python:workspace_archive` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `python:workspace_open` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -731,7 +731,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:build_schwarzite_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_twist_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_ztc_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:cell_volume` | wasm | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:cell_volume` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:change_setting_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:change_setting_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:convert_structure` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -748,7 +748,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:element_info` | wasm | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:element_info` | wasm | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 0 | - | 1e-12 element | - | not measured |
 | `wasm:engine_bands_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:engine_dos_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:engine_failures_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -791,9 +791,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:interstitials` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:kabsch_alignment` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
 | `wasm:kpath_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:lattice_info` | wasm | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:lattice_info` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:lattice_matches` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `wasm:lattice_minimum_image` | wasm | 24.2.2 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:lattice_minimum_image` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-12 angstrom | - | not measured |
 | `wasm:layer_group_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:layer_groups_info` | wasm | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:limits_bounds` | wasm | 24.2.9 | L0, L1 | profile and budget table | 0 | - | 0.5 level | - | not measured |
@@ -847,7 +847,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:new` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:optimal_supercell` | wasm | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:optimal_supercell` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `wasm:orderings` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:oxidation_states` | wasm | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
 | `wasm:param_schema` | wasm | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
@@ -910,8 +910,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:substitute_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `wasm:supercell_info` | wasm | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
-| `wasm:supercell_text` | wasm | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:supercell_info` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
+| `wasm:supercell_text` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `wasm:to_p1_info` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `wasm:to_p1_text` | wasm | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
 | `wasm:tolerance_ladder_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
@@ -919,7 +919,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:twist_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:vacancies` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `wasm:version` | wasm | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 0 | - | 1e-06 relative | - | pending |
+| `wasm:version` | wasm | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `wasm:voronoi` | wasm | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `wasm:workspace_archive` | wasm | 24.2.9 | L0 | writer bytes | 0 | - | 0.5 byte difference | - | not measured |
 | `wasm:workspace_read_archive` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
