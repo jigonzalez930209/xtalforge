@@ -1781,7 +1781,9 @@ Rules:
   evolve, Le Bail and agent-script rows are backed by the feature, generation,
   powder and agent tests. The CLI ONNX energy/prediction, dataset prediction
   and batch-selection rows are backed by the ML test. The Python dataset
-  prediction row is backed by the ML validation test. The remaining rows still
+  prediction row is backed by the ML validation test. The CLI MCP/skill, the
+  Rust agent capabilities/verbs/run and the Python/WASM agent rows are backed
+  by the agent session, verb, MCP and skill tests. The remaining rows still
   need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
