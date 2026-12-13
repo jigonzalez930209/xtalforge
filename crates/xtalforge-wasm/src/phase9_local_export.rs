@@ -54,6 +54,10 @@ pub fn coordination(
             cutoff,
             solid_angle_min: solid_angle,
         },
+        "voronoi_exact" | "voronoi-exact" => xtalforge::core::CoordinationStrategy::VoronoiExact {
+            cutoff,
+            solid_angle_min: solid_angle,
+        },
         "crystalnn" | "crystal_nn" => xtalforge::core::CoordinationStrategy::CrystalNn { cutoff },
         "crystalnn_exact" | "crystal_nn_exact" => {
             xtalforge::core::CoordinationStrategy::CrystalNnExact { cutoff }
