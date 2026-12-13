@@ -242,6 +242,9 @@ fails when an export has no row or a `done` row has no test.
 | YAML workflow reader | `tests/reference/workflow/yaml_test_suite.json` | yaml-test-suite commit `da267a5c`, 31 supported cases; 375 skips listed | exact JSON value | `crates/xtalforge-agent/tests/validation_workflow_yaml.rs` |
 | Workflow schema | published `workflow.schema.json` | jsonschema 4.26.0, Draft 2020-12, JSON and YAML fixtures | zero validation errors | `crates/xtalforge-python/tests/test_workflow_schema.py` |
 | Workflow resume | NaCl/Si/CsCl corpus inputs | uninterrupted run | byte-identical output files | `crates/xtalforge-agent/tests/workflow_runner.rs` |
+| Provenance digest | fixed record | SHA-256 of the canonical JSON, Rust and Python | exact `b0236921…` | `crates/xtalforge-core/tests/provenance.rs`, `crates/xtalforge-python/tests/test_provenance.py` |
+| Provenance writers | CIF, extxyz, project, structure JSON | writer round trip | exact record text and digest | `crates/xtalforge-io/tests/provenance.rs` |
+| Provenance surfaces | CLI and Python extraction | embedded CIF record | exact JSON or typed error | `crates/xtalforge-cli/tests/provenance.rs`, `crates/xtalforge-python/tests/test_provenance.py` |
 
 Task 24.4.6 checks deformation, scaling, rattling, interpolation and the
 undoable edit commands. `deform` is compared with the analytic row form
