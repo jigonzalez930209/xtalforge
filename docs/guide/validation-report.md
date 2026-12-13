@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 399
+- Matrix rows marked done: 405
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -77,7 +77,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features terminations` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
-| `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `cli:fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -237,7 +237,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
-| `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `parity:agent_capabilities` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:agent_run` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:agent_verbs` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -473,7 +473,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:XtalforgeError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L1, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
-| `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:agent_capabilities` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:agent_verbs` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -693,7 +693,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:workspace_runs` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:workspace_write_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:write` | python | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
-| `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `python:zeo_parse` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:zeo_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -703,7 +703,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L1, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
-| `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:agent_capabilities` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:agent_run` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:agent_verbs` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -923,7 +923,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:voronoi` | wasm | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `wasm:workspace_archive` | wasm | 24.2.9 | L0 | writer bytes | 0 | - | 0.5 byte difference | - | not measured |
 | `wasm:workspace_read_archive` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:wulff` | wasm | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:wulff` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:wyckoff_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:zeo_parse_info` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `wasm:ztc_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
