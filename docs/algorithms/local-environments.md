@@ -38,10 +38,14 @@ significant digits) and the summed cell volume with the lattice volume within
 
 ## Coordination and shape measures
 
-Four strategies are available:
+Five strategies are available:
 
 - `cutoff`: every neighbor within a distance.
 - `voronoi`: faces with a solid angle above a threshold.
+- `voronoi_exact`: the same tessellation with exact spherical-polygon solid
+  angles, used by the pymatgen-compatible comparison. Open cells double their
+  cutoff, atom by atom, until the face solid angles cover 4*pi (at most four
+  doublings), mirroring pymatgen's search-cutoff growth.
 - `crystalnn`: `exp(-(d - d_min)^2 / (2 * 0.3^2)) * Omega / (4*pi) * c / c_max`,
   where `c` is the cation-anion electronegativity factor
   `1 + 3*sqrt(|X_a - X_b| / 3.3)` and `c_max` is the largest factor in the
@@ -53,8 +57,14 @@ Four strategies are available:
   `Omega/Omega_max * Omega/area * (1 + 3*sqrt(|X_a - X_b|/3.3))`, the covalent
   radii define the `+0.5 A` full and `+1.0 A` zero distance cutoffs, weights
   are rounded to three decimals, and the coordination number is the maximum
-  of the semicircle-integral bin scores. The six L3 materials match pymatgen;
-  the remaining CoRE deviations are recorded in the validation report.
+  of the semicircle-integral bin scores. The campaign uses pymatgen's 7 A
+  search cutoff and its per-atom growth. The six L3 materials and all 48
+  measured catalogue/CoRE structures match the pymatgen neighbour sets and
+  coordination numbers at cutoff 7; four AVIPAX sites differ by 0.002 in the
+  rounded weight because the half-space and qhull cells close with slightly
+  different boundary planes. The optional `cation_anion` oxidation-state
+  filter is not exposed: xtalforge sites carry an optional charge rather than
+  pymatgen species, and the default pymatgen configuration leaves it disabled.
 
 Continuous shape measures compare the neighbor vectors with ideal polyhedra
 of the same size. Both sets are centred and normalized to unit RMS radius; the
