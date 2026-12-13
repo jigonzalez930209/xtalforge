@@ -4043,16 +4043,16 @@
       "surface": "parity",
       "symbol": "acsf_descriptor",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "max ACSF feature error over 67 measured structures",
+      "tolerance": 5e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -5650,16 +5650,16 @@
       "surface": "parity",
       "symbol": "mbtr_descriptor",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "max MBTR feature error over 54 measured clusters",
+      "tolerance": 5e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -7382,16 +7382,16 @@
       "surface": "parity",
       "symbol": "soap_descriptor",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "max SOAP feature error over 68 measured structures",
+      "tolerance": 0.0005,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8280,16 +8280,16 @@
       "surface": "python",
       "symbol": "acsf_descriptor",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "max ACSF feature error over 67 measured structures",
+      "tolerance": 5e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -10001,16 +10001,16 @@
       "surface": "python",
       "symbol": "mbtr_descriptor",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "max MBTR feature error over 54 measured clusters",
+      "tolerance": 5e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11751,16 +11751,16 @@
       "surface": "python",
       "symbol": "soap_descriptor",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "max SOAP feature error over 68 measured structures",
+      "tolerance": 0.0005,
       "unit": "relative",
       "tier": "ci"
     },
@@ -12456,16 +12456,16 @@
       "surface": "wasm",
       "symbol": "acsf_descriptor_info",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "ACSF shape and finite values; numeric parity in the core campaign",
+      "tolerance": 5e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14313,16 +14313,16 @@
       "surface": "wasm",
       "symbol": "mbtr_descriptor_info",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "MBTR shape and finite values; numeric parity in the core campaign",
+      "tolerance": 5e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -16045,16 +16045,16 @@
       "surface": "wasm",
       "symbol": "soap_descriptor_info",
       "subtask": "24.13.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "metric": "SOAP shape and finite values; numeric parity in the core campaign",
+      "tolerance": 0.0005,
       "unit": "relative",
       "tier": "ci"
     },

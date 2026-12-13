@@ -3846,6 +3846,132 @@
       "reference": "analytic carbon builders",
       "material_set": "C20, C60, graphene, nanotube and disordered carbon",
       "tier": "ci"
+    },
+    "parity:soap_descriptor": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 0.0005,
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
+      "metric": "max SOAP feature error over 68 measured structures"
+    },
+    "python:soap_descriptor": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 0.0005,
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
+      "metric": "max SOAP feature error over 68 measured structures"
+    },
+    "wasm:soap_descriptor_info": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 0.0005,
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "SOAP shape and finite values; numeric parity in the core campaign"
+    },
+    "parity:acsf_descriptor": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 5e-06,
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
+      "metric": "max ACSF feature error over 67 measured structures"
+    },
+    "python:acsf_descriptor": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 5e-06,
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
+      "metric": "max ACSF feature error over 67 measured structures"
+    },
+    "wasm:acsf_descriptor_info": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 5e-06,
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "ACSF shape and finite values; numeric parity in the core campaign"
+    },
+    "parity:mbtr_descriptor": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 5e-06,
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
+      "metric": "max MBTR feature error over 54 measured clusters"
+    },
+    "python:mbtr_descriptor": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 5e-06,
+      "test": "crates/xtalforge-python/tests/test_descriptor_campaign.py",
+      "metric": "max MBTR feature error over 54 measured clusters"
+    },
+    "wasm:mbtr_descriptor_info": {
+      "status": "done",
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "DScribe 2.1.3 and ASE 3.29.0",
+      "material_set": "catalogue and CoRE subset",
+      "tier": "ci",
+      "tolerance": 5e-06,
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "MBTR shape and finite values; numeric parity in the core campaign"
     }
   }
 }
