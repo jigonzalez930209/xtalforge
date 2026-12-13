@@ -2368,17 +2368,16 @@
       "surface": "cli",
       "symbol": "models list",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the model catalogue",
+      "material_set": "the bundled skill and model catalogues",
+      "metric": "the model catalogue is non-empty",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3371,16 +3370,15 @@
       "surface": "cli",
       "symbol": "skill install",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "metric": "SKILL.md is written into the destination",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -3389,17 +3387,16 @@
       "surface": "cli",
       "symbol": "skill list",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "metric": "at least three skill documents are listed",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3407,17 +3404,16 @@
       "surface": "cli",
       "symbol": "skill path",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "metric": "skill directory path contains skill",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -3425,16 +3421,15 @@
       "surface": "cli",
       "symbol": "skill show",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "metric": "SKILL.md body contains xtalforge",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

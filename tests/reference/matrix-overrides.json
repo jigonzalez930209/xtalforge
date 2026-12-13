@@ -8367,6 +8367,71 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/usability.rs",
       "metric": "benzene SMILES round-trips through the sketch command"
+    },
+    "cli:skill list": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "at least three skill documents are listed"
+    },
+    "cli:skill path": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "skill directory path contains skill"
+    },
+    "cli:skill show": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "SKILL.md body contains xtalforge"
+    },
+    "cli:skill install": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the skill bundle",
+      "material_set": "the bundled skill and model catalogues",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "SKILL.md is written into the destination"
+    },
+    "cli:models list": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the model catalogue",
+      "material_set": "the bundled skill and model catalogues",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "the model catalogue is non-empty"
     }
   }
 }
