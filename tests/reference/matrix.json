@@ -763,7 +763,7 @@
       ],
       "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
       "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
-      "metric": "CrystalNN number and shell",
+      "metric": "NaCl six neighbours with crystalnn_exact and voronoi_exact",
       "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
@@ -4501,15 +4501,15 @@
       "symbol": "coordination",
       "subtask": "24.4.4",
       "status": "done",
-      "test": "crates/xtalforge-core/tests/crystal_nn.rs",
+      "test": "crates/xtalforge-io/tests/crystal_nn_exact.rs",
       "oracle": [
         "L0",
         "L2",
         "L3"
       ],
       "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
-      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
-      "metric": "L3 coordination numbers",
+      "material_set": "55 catalogue/CoRE structures",
+      "metric": "neighbour sets and coordination numbers",
       "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
@@ -8764,15 +8764,15 @@
       "symbol": "coordination",
       "subtask": "24.4.4",
       "status": "done",
-      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "test": "crates/xtalforge-python/tests/test_crystal_nn_exact.py",
       "oracle": [
         "L0",
         "L2",
         "L3"
       ],
       "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
-      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
-      "metric": "NaCl six neighbours",
+      "material_set": "55 catalogue/CoRE structures",
+      "metric": "neighbour sets and coordination numbers",
       "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
@@ -13035,7 +13035,7 @@
       ],
       "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
       "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
-      "metric": "Si four neighbours",
+      "metric": "Si four neighbours with crystalnn_exact and voronoi_exact",
       "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"

@@ -5050,7 +5050,7 @@
       "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/phase1.rs",
-      "metric": "CrystalNN number and shell"
+      "metric": "NaCl six neighbours with crystalnn_exact and voronoi_exact"
     },
     "parity:coordination": {
       "status": "done",
@@ -5062,10 +5062,10 @@
         "L3"
       ],
       "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
-      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
+      "material_set": "55 catalogue/CoRE structures",
       "tier": "ci",
-      "test": "crates/xtalforge-core/tests/crystal_nn.rs",
-      "metric": "L3 coordination numbers"
+      "test": "crates/xtalforge-io/tests/crystal_nn_exact.rs",
+      "metric": "neighbour sets and coordination numbers"
     },
     "python:coordination": {
       "status": "done",
@@ -5077,10 +5077,10 @@
         "L3"
       ],
       "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
-      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
+      "material_set": "55 catalogue/CoRE structures",
       "tier": "ci",
-      "test": "crates/xtalforge-python/tests/test_recipes.py",
-      "metric": "NaCl six neighbours"
+      "test": "crates/xtalforge-python/tests/test_crystal_nn_exact.py",
+      "metric": "neighbour sets and coordination numbers"
     },
     "wasm:coordination": {
       "status": "done",
@@ -5095,7 +5095,7 @@
       "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
-      "metric": "Si four neighbours"
+      "metric": "Si four neighbours with crystalnn_exact and voronoi_exact"
     },
     "cli:pxrd": {
       "status": "done",
