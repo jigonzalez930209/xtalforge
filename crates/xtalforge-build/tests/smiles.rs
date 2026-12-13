@@ -94,6 +94,17 @@ fn percent_ring_closures_and_isotopes_parse() {
 }
 
 #[test]
+fn bracket_charges_and_strict_bond_syntax() {
+    let copper = parse_smiles("[Cu+2]").unwrap();
+    assert_eq!(copper.atoms[0].charge, 2);
+    let iron = parse_smiles("[Fe-3]").unwrap();
+    assert_eq!(iron.atoms[0].charge, -3);
+    assert_eq!(parse_smiles("[NH4+]").unwrap().atoms[0].charge, 1);
+    assert!(parse_smiles("[C").is_err());
+    assert!(parse_smiles("C==C").is_err());
+}
+
+#[test]
 fn branches_charges_and_errors() {
     let graph = parse_smiles("C(C)(N)O").unwrap();
     assert_eq!(graph.atoms.len(), 4);
