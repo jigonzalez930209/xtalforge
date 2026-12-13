@@ -456,8 +456,10 @@ essential release, then `0.x.y`).
   symmetry, MOF catalogue, ONNX/Parquet, buffer and powder rows are likewise
   backed. The typed `P1Cell`, `PxrdPattern`, `PorosityReport` and
   `OptimizeResult` wrappers, the analysis electron/neutron, derivative,
-  substitution and project pack/extract CLI rows are also covered. The matrix
-  now records 575 done and 341 pending.
+  substitution and project pack/extract CLI rows are also covered. The WASM
+  prototype/functionalization, powder-cell, disorder, primitive/reduce CIF,
+  mesh text, carbon recipe and preparation rows are backed by new WASM tests.
+  The matrix now records 585 done and 331 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
