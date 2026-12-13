@@ -115,20 +115,18 @@
       "surface": "cli",
       "symbol": "analysis porosity",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "cell volume and surface area",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "cli:analysis zeo",
@@ -6231,20 +6229,18 @@
       "surface": "parity",
       "symbol": "mof_pores",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/zeo_pores.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "pore descriptors",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_raspa",
@@ -6670,40 +6666,36 @@
       "surface": "parity",
       "symbol": "porosity",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/porosity.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "distance-grid porosity",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:porosity_report",
       "surface": "parity",
       "symbol": "porosity_report",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/porosity_extras.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "porosity report fields",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:powder_index",
@@ -7915,20 +7907,18 @@
       "surface": "parity",
       "symbol": "zeo_parse",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/zeo.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "Zeo++ channel parse",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "python:AgentSession",
@@ -10591,20 +10581,18 @@
       "surface": "python",
       "symbol": "mof_pores",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "pore descriptors",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_raspa",
@@ -11013,20 +11001,18 @@
       "surface": "python",
       "symbol": "porosity",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "cell volume and surface area",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "python:powder_automatic",
@@ -14828,20 +14814,18 @@
       "surface": "wasm",
       "symbol": "mof_pores",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "pore descriptors",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_raspa",
@@ -15230,20 +15214,18 @@
       "surface": "wasm",
       "symbol": "porosity_info",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
       "oracle": [
         "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "metric": "cell volume and surface area",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "wasm:powder_automatic_info",

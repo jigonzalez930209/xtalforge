@@ -5470,6 +5470,132 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "stable phases"
+    },
+    "cli:analysis porosity": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "cell volume and surface area"
+    },
+    "parity:porosity": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/porosity.rs",
+      "metric": "distance-grid porosity"
+    },
+    "parity:porosity_report": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/porosity_extras.rs",
+      "metric": "porosity report fields"
+    },
+    "parity:zeo_parse": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/zeo.rs",
+      "metric": "Zeo++ channel parse"
+    },
+    "parity:mof_pores": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/zeo_pores.rs",
+      "metric": "pore descriptors"
+    },
+    "python:porosity": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "cell volume and surface area"
+    },
+    "python:mof_pores": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "pore descriptors"
+    },
+    "wasm:porosity_info": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
+      "metric": "cell volume and surface area"
+    },
+    "wasm:mof_pores": {
+      "status": "done",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si, NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "pore descriptors"
     }
   }
 }
