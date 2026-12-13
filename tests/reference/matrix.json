@@ -8818,17 +8818,17 @@
       "surface": "python",
       "symbol": "crystal_graph_arrays",
       "subtask": "24.13.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_crystal_graph.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors",
+      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "metric": "edge images and distances",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -8836,17 +8836,17 @@
       "surface": "python",
       "symbol": "crystal_graph_numpy",
       "subtask": "24.13.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_crystal_graph.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors",
+      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "metric": "edge images and distances",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -13107,17 +13107,17 @@
       "surface": "wasm",
       "symbol": "crystal_graph_info",
       "subtask": "24.13.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors",
+      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "metric": "edge and image counts on non-cubic cells",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

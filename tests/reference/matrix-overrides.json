@@ -4210,6 +4210,48 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_provenance.py",
       "metric": "canonical JSON digest and CIF extraction"
+    },
+    "python:crystal_graph_arrays": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 get_all_neighbors",
+      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_crystal_graph.py",
+      "metric": "edge images and distances"
+    },
+    "python:crystal_graph_numpy": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 get_all_neighbors",
+      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_crystal_graph.py",
+      "metric": "edge images and distances"
+    },
+    "wasm:crystal_graph_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 get_all_neighbors",
+      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "edge and image counts on non-cubic cells"
     }
   }
 }
