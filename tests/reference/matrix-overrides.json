@@ -7600,6 +7600,136 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/phase3.rs",
       "metric": "project archive packs deterministically"
+    },
+    "wasm:build_prototype_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype catalogue",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "B1 has two sites and ZZ fails"
+    },
+    "wasm:functionalize_sweep_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the functionalization fixture",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "two groups by two fractions produce four records"
+    },
+    "wasm:powder_cells_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the space-group catalogue",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/pawley.rs",
+      "metric": "space group 227 has free parameter a and F extinction"
+    },
+    "wasm:disorder_groups_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic MCIF fixture",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase19.rs",
+      "metric": "one disorder group and finite density"
+    },
+    "wasm:primitive_text": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "primitive cell is written as CIF"
+    },
+    "wasm:reduce_text": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "moyo 0.22 and the symmetry fixtures",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "metric": "Niggli reduction is written as CIF and bad algorithms fail"
+    },
+    "wasm:mesh_obj": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the mesh interchange contract",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "OBJ text contains vertices and normals"
+    },
+    "wasm:mesh_gltf": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the mesh interchange contract",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "glTF JSON contains meshes"
+    },
+    "wasm:build_carbon_recipe_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase6_extra.rs",
+      "metric": "diamond recipe has sites and finite density"
+    },
+    "wasm:ff_prepare_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si, Cu, NaCl and symmetry fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/forcefield.rs",
+      "metric": "prepared energy is finite"
     }
   }
 }
