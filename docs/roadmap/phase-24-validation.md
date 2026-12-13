@@ -1760,7 +1760,9 @@ Rules:
   presets/failures/input/parse/bands/DOS/script and rietx inventory rows are
   backed by the engine and powder tests. The WASM powder-index-agreement,
   Pawley-width and place-molecule rows are backed by the powder and phase 9
-  tests. The remaining rows still need one reference case per surface.
+  tests. The Python functionalization-sweep, rietx and place-molecule rows are
+  backed by the Phase 20, powder and phase 1 tests. The remaining rows still
+  need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
