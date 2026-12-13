@@ -11,7 +11,25 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
-use xtalforge_wasm::powder_pawley_info;
+use xtalforge_wasm::{powder_lebail_info, powder_pawley_info};
+
+const CSCL_CIF: &str = "data_CsCl
+_cell_length_a 4.0
+_cell_length_b 4.0
+_cell_length_c 4.0
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Cs1 Cs 0 0 0 1
+Cl1 Cl 0.5 0.5 0.5 1
+";
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect("property must exist")
@@ -22,6 +40,47 @@ fn as_array(value: &JsValue) -> js_sys::Array {
         .clone()
         .dyn_into::<js_sys::Array>()
         .expect("the export must return a JavaScript array")
+}
+
+#[wasm_bindgen_test]
+fn powder_lebail_returns_positive_intensities() {
+    let structure = xtalforge::io::read_structure(CSCL_CIF, "cif").expect("CsCl");
+    let pattern = xtalforge::analysis::calculate_pxrd(
+        &structure,
+        &xtalforge::analysis::PxrdOptions {
+            radiation: xtalforge::analysis::Radiation::CuKa,
+            two_theta_range: [10.0, 70.0],
+            step: 0.02,
+            fwhm: 0.1,
+        },
+    )
+    .expect("pattern");
+    let fwhm = 0.1_f64;
+    let mut text = String::new();
+    for step in 0..=3000 {
+        let two_theta = 10.0 + step as f64 * 0.02;
+        let mut intensity = 4.0 + 0.05 * (two_theta - 10.0);
+        for reflection in &pattern.reflections {
+            let delta = (two_theta - reflection.two_theta) / fwhm;
+            let gaussian = (-4.0 * std::f64::consts::LN_2 * delta * delta).exp();
+            let lorentzian = 1.0 / (1.0 + 4.0 * delta * delta);
+            intensity += reflection.intensity * (0.5 * gaussian + 0.5 * lorentzian);
+        }
+        text.push_str(&format!("{two_theta:.6}\t{intensity:.8}\n"));
+    }
+    let value = powder_lebail_info(CSCL_CIF, &text).expect("Le Bail");
+    assert!(property(&value, "rwp").as_f64().expect("rwp") < 0.15);
+    let intensities = as_array(&property(&value, "intensities"));
+    assert!(intensities.length() > 0);
+    assert!(
+        intensities
+            .iter()
+            .all(|value| value.as_f64().is_some_and(|value| value >= 0.0))
+    );
+    assert_eq!(
+        as_array(&property(&value, "intensity_esds")).length(),
+        intensities.length()
+    );
 }
 
 #[wasm_bindgen_test]
