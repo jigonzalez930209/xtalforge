@@ -116,3 +116,34 @@ def test_cheap_recipes_run_on_nacl(tmp_path: Path) -> None:
     assert len(xtalforge.wulff(NACL, [[1.0, 0.0, 0.0, 1.0]])["facets"]) > 0
     assert len(xtalforge.adsorption_sites(NACL)) > 0
     assert "C" in xtalforge.build_polymer("c1ccc(cc1)C=C", 10)["formula"]
+
+
+def test_adsorption_and_wulff_surface() -> None:
+    slab = """data_slab
+_cell_length_a 10
+_cell_length_b 10
+_cell_length_c 10
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pt1 Pt 0.1 0.1 0.6 1
+Pt2 Pt 0.6 0.1 0.6 1
+O1 O 0.1 0.1 0.3 1
+"""
+    sites = xtalforge.adsorption_sites(slab)
+    assert len(sites) == 2
+    assert all(site["kind"] == "top" for site in sites)
+    assert [site["atoms"] for site in sites] == [[0], [1]]
+
+    shape = xtalforge.wulff(slab, [[1.0, 0.0, 0.0, 1.0]])
+    assert len(shape["facets"]) == 1
+    assert len(shape["vertices"]) == 8
+    assert shape["volume"] > 0.0
+    assert shape["surface_area"] > 0.0
