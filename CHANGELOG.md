@@ -418,7 +418,9 @@ essential release, then `0.x.y`).
   catalogue tests, raising the validated count by 21. The read/info,
   `convert`, `trajectory` and `write` rows add 23 more, including the
   project, MOF-database and P1 text surfaces. The `coordination` rows add
-  four more with CrystalNN NaCl 6 and Si 4.
+  four more with CrystalNN NaCl 6 and Si 4. The PXRD (`pxrd`, `pxrd_info`)
+  and Python/WASM `unique_miller_indices` rows add six more, backed by the
+  cctbx/pymatgen fixtures.
 - The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
   and the NaCl density expectation follows Cl = 35.45, so the stale
   hello-world vectors match the current element table.
