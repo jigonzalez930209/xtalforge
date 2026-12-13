@@ -410,6 +410,10 @@ essential release, then `0.x.y`).
   the JSON/YAML fixtures, the active-learning workflow and the search
   workflow; interrupted and resumed runs write byte-identical outputs to an
   uninterrupted run.
+- Cross-surface measures (Task 24.14.1): the CLI, Python and WASM
+  `distance`, `angle`, `torsion` and `neighbors` rows are now backed by the
+  surface tests, with the Python torsion and neighbour distances pinned to
+  the ASE/RDKit-validated values.
 - Provenance validation (Task 24.13.6): `Provenance::sha256` hashes the
   deterministic canonical JSON, a fixed record digests to
   `b0236921d96037747f1f987d48d615e56413c40a36b19bf4aa005406db1e7622` in Rust
