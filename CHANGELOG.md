@@ -478,7 +478,8 @@ essential release, then `0.x.y`).
   layer, rod, crystal, crystal-range and functionalize rows are backed by the
   generation command test. The CLI rdf, fingerprint, terminations,
   lattice-match, edit, adsorption, sqs, hull and elastic rows are backed by the
-  feature validation test. The matrix now records 658 done and 258 pending.
+  feature validation test. The CLI net-analysis and overlay rows are backed by
+  the phase 3 analysis test. The matrix now records 660 done and 256 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
