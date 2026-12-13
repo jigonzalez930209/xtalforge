@@ -471,7 +471,9 @@ essential release, then `0.x.y`).
   adsorption, database, descriptors, charge-balance, disorder-resolve, MOFid,
   open-metal-site and solvent-removal rows are backed by the MOF tests. The
   CLI MOF modification, force-field, RASPA and deduplication rows are backed
-  by the same suite. The matrix now records 627 done and 289 pending.
+  by the same suite. The CLI grid, GCMC, database-screen, powder-cell,
+  powder-rietx and sketch rows are backed by the MOF, powder and usability
+  tests. The matrix now records 634 done and 282 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
