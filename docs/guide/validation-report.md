@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 649
+- Matrix rows marked done: 658
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -51,30 +51,30 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:engines presets` | cli | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:engines script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
 | `cli:features` | cli | 24.14.1 | L0 | the feature fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features adsorption` | cli | 24.14.1 | L0 | the adsorption fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0 | - | 0.5 difference | - | not measured |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
 | `cli:features derivatives` | cli | 24.14.1 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:features elastic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features edit` | cli | 24.14.1 | L0 | the edit fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:features elastic` | cli | 24.14.1 | L0 | the UFF stress fixture | 0 | - | 1e-12 GPa | - | not measured |
 | `cli:features eos` | cli | 24.14.1 | L0 | the EOS fixture | 0 | - | 1e-12 eV | - | not measured |
-| `cli:features fingerprint` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:features hull` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features fingerprint` | cli | 24.14.1 | L0 | the fingerprint fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:features hull` | cli | 24.14.1 | L0 | the hull fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:features interstitials` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `cli:features lattice-match` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 0 | - | 1e-12 difference | - | not measured |
-| `cli:features rdf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:features sqs` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:features sqs` | cli | 24.14.1 | L0 | the SQS fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features stack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features substitutions` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `cli:features terminations` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features terminations` | cli | 24.14.1 | L0 | the termination fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |

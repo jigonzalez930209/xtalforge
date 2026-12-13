@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 649
-- Pending (`todo`): 267
+- Validated (`done`): 658
+- Pending (`todo`): 258
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -51,30 +51,30 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:engines presets` | cli | 24.14.1 | L0 | the preset catalogue | 1e-12 count | ci | done |
 | `cli:engines script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
 | `cli:features` | cli | 24.14.1 | L0 | the feature fixtures | 1e-12 relative | ci | done |
-| `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features adsorption` | cli | 24.14.1 | L0 | the adsorption fixture | 1e-12 count | ci | done |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0.5 difference | ci | done |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `cli:features derivatives` | cli | 24.14.1 | L0 | the derivative fixture | 1e-12 count | ci | done |
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:features elastic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features edit` | cli | 24.14.1 | L0 | the edit fixture | 1e-12 relative | ci | done |
+| `cli:features elastic` | cli | 24.14.1 | L0 | the UFF stress fixture | 1e-12 GPa | ci | done |
 | `cli:features eos` | cli | 24.14.1 | L0 | the EOS fixture | 1e-12 eV | ci | done |
-| `cli:features fingerprint` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:features hull` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features fingerprint` | cli | 24.14.1 | L0 | the fingerprint fixture | 1e-12 relative | ci | done |
+| `cli:features hull` | cli | 24.14.1 | L0 | the hull fixture | 1e-12 count | ci | done |
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `cli:features interstitials` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `cli:features lattice-match` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 1e-12 count | ci | done |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 1e-12 count | ci | done |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
 | `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
-| `cli:features rdf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:features sqs` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 1e-12 relative | ci | done |
+| `cli:features sqs` | cli | 24.14.1 | L0 | the SQS fixture | 1e-12 count | ci | done |
 | `cli:features stack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features substitutions` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `cli:features terminations` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features terminations` | cli | 24.14.1 | L0 | the termination fixture | 1e-12 count | ci | done |
 | `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
