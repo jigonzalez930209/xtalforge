@@ -202,6 +202,23 @@ fn optimal_supercell_reports_the_requested_cells() {
 }
 
 #[test]
+fn coordination_crystalnn_reports_six_for_nacl() {
+    let output = run(&[
+        "--json",
+        "features",
+        "coordination",
+        &corpus("simple/NaCl.cif"),
+        "0",
+        "--strategy",
+        "crystalnn",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["number"], 6);
+    assert_eq!(value["neighbors"].as_array().expect("neighbors").len(), 6);
+    assert_eq!(value["shapes"][0]["shape"], "octahedral");
+}
+
+#[test]
 fn slab_json_contains_the_cut_structure() {
     let output = run(&[
         "--json",
