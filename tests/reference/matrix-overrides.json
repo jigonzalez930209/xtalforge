@@ -4420,6 +4420,300 @@
       "unit": "angstrom",
       "test": "crates/xtalforge-wasm/tests/web.rs",
       "metric": "neighbors value and error path"
+    },
+    "cli:cell": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "cell parameters and matrix",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "cli:cell-volume": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "cell volume",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "python:lattice_info": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "cell parameters and matrix",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "python:lattice_minimum_image": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "metric": "minimum-image vector",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:lattice_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
+      "metric": "cell parameters and matrix",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:lattice_minimum_image": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "metric": "minimum-image vector",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "cli:element": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
+      "tolerance": 1e-12,
+      "unit": "element",
+      "metric": "element fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "mendeleev and cctbx tables",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:element_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-12,
+      "unit": "element",
+      "metric": "element fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "mendeleev and cctbx tables",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "cli:version": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
+      "tolerance": 1e-12,
+      "unit": "version",
+      "metric": "version string",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Cargo package version",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "parity:version": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/version.rs",
+      "tolerance": 1e-12,
+      "unit": "version",
+      "metric": "version string",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Cargo package version",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "python:version": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "tolerance": 1e-12,
+      "unit": "version",
+      "metric": "version string",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Cargo package version",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:version": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-12,
+      "unit": "version",
+      "metric": "version string",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Cargo package version",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "cli:supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "supercell atom count and positions",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "cli:features optimal-supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 1e-09,
+      "unit": "absolute",
+      "metric": "optimal supercell determinant and score",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "python:supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "supercell atom count and positions",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "python:optimal_supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "tolerance": 1e-09,
+      "unit": "absolute",
+      "metric": "optimal supercell determinant and score",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:supercell_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "supercell summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:supercell_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "supercell CIF text",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:optimal_supercell": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "tolerance": 1e-09,
+      "unit": "absolute",
+      "metric": "optimal supercell document",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "python:cell_volume": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "cell volume",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
+    },
+    "wasm:cell_volume": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "cell volume",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
+      "material_set": "shared vectors and catalogue cells",
+      "tier": "ci"
     }
   }
 }
