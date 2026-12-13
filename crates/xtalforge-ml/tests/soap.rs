@@ -99,6 +99,39 @@ fn feature_layout_matches_the_dscribe_fixture() {
 }
 
 #[test]
+fn periodic_self_images_carry_half_weight() {
+    // DScribe 2.1.3 with r_cut=4.0, n_max=2, l_max=1, sigma=0.5 on a
+    // one-atom cubic cell with a=5.0 Angstrom.
+    let lattice = Lattice::new([[5.0, 0.0, 0.0], [0.0, 5.0, 0.0], [0.0, 0.0, 5.0]]).expect("cell");
+    let structure = StructureBuilder::new("one", lattice)
+        .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).expect("site"))
+        .build()
+        .expect("structure");
+    let descriptor = soap_power_spectrum(
+        &structure,
+        &SoapOptions {
+            cutoff: 4.0,
+            n_max: 2,
+            l_max: 1,
+            sigma: 0.5,
+            average: false,
+        },
+    )
+    .expect("soap");
+    let expected = [
+        2.235_178_030_057_960_5,
+        2.407_188_973_226_275,
+        2.592_437_235_378_476,
+    ];
+    for (value, reference) in descriptor.rows[0].iter().zip(expected) {
+        assert!(
+            (value - reference).abs() < 5e-4,
+            "{value} differs from {reference}"
+        );
+    }
+}
+
+#[test]
 fn invariants_and_errors() {
     let structure = structure();
     let options = SoapOptions {
