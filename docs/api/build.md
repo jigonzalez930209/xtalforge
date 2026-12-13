@@ -30,7 +30,10 @@ become sites and edges become topology bonds, kept separate from chemistry.
 entries: atoms, aromatic atoms, branches, ring closures (including `%nn`),
 bond orders, charges, explicit bracket hydrogens and `.`-separated components.
 Isotope prefixes such as `[2H]` and `[13C]` are retained as an isotope mass
-number, and `@`/`@@` tetrahedral markers are retained as a stereo flag.
+number, `@`/`@@` tetrahedral markers are retained as a stereo flag, and `/`/
+`\` single-bond directions are retained. Bracket charges follow the OpenSMILES
+`+n`/`-n` form, unclosed brackets are rejected and consecutive bond symbols
+are an error.
 `embed_smiles(&SmilesMolecule, &EmbedOptions)` produces deterministic 3D
 coordinates with ideal bond lengths and a spring relaxation; rings close
 within the documented tolerance and no stereochemistry is claimed.
