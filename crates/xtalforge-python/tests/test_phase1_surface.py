@@ -232,7 +232,9 @@ def test_python_classes() -> None:
     structure = xtalforge.Structure.from_cif(text)
     assert structure.formula == "Si8"
     assert structure.n_sites == 1
-    assert structure.p1().n_atoms == 8
+    p1 = structure.p1()
+    assert isinstance(p1, xtalforge.P1Cell)
+    assert p1.n_atoms == 8
     assert structure.supercell(2, 2, 2).p1().n_atoms == 64
     assert structure.to_format("xyz").startswith("8")
     assert "schema_version" in structure.to_json()
@@ -352,6 +354,7 @@ def test_pxrd_surface() -> None:
         encoding="utf-8"
     )
     pattern = xtalforge.pxrd(text, max_two_theta=60.0)
+    assert isinstance(pattern, xtalforge.PxrdPattern)
     assert pattern["reflections"]
     assert len(pattern["points"]) > 100
     assert all(b[0] <= b[1] for b in zip(
@@ -422,6 +425,7 @@ def test_force_field_surface() -> None:
     thermo = xtalforge.ff_thermo(text, temperature=300.0)
     assert thermo["gibbs"] == pytest.approx(0.6723098003758698, rel=1e-12)
     optimized = xtalforge.ff_optimize(text, max_steps=2)
+    assert isinstance(optimized, xtalforge.OptimizeResult)
     assert optimized["energy"] == pytest.approx(-0.4568293994455131, rel=1e-12)
     ir = xtalforge.ff_ir(text, fwhm=10.0)
     assert len(ir["peaks"]) == 21
@@ -438,6 +442,7 @@ def test_analysis_and_hydrogens_surface() -> None:
         encoding="utf-8"
     )
     metrics = xtalforge.porosity(text, spacing=0.5)
+    assert isinstance(metrics, xtalforge.PorosityReport)
     assert metrics["cell_volume"] > 0.0
     assert metrics["surface_area"] >= 0.0
     names = xtalforge.rcsr_names()
