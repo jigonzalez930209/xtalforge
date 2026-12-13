@@ -204,7 +204,6 @@ def _text_input(value):
     """Returns structure JSON for a Structure, otherwise the value unchanged."""
     return value.to_json() if isinstance(value, Structure) else value
 
-
 def _accepts_structure(function):
     def wrapped(first, *args, **kwargs):
         return function(_text_input(first), *args, **kwargs)
@@ -212,7 +211,6 @@ def _accepts_structure(function):
     wrapped.__name__ = getattr(function, "__name__", "wrapped")
     wrapped.__doc__ = getattr(function, "__doc__", None)
     return wrapped
-
 
 class _TypedResult(dict):
     """Read-only mapping with the legacy dict shape."""
