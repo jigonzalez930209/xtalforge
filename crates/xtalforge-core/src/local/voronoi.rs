@@ -65,7 +65,7 @@ pub struct VoronoiReport {
 /// Returns [`Error::InvalidInput`] for a non-positive cutoff, a structure with
 /// fewer than two atoms, or a neighbor whose Voronoi cell is empty.
 pub fn voronoi(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Error> {
-    tessellate(structure, cutoff, None, false).map(|(report, _)| report)
+    tessellate(structure, cutoff, None, false)
 }
 
 /// Computes the Voronoi cell with exact spherical-polygon solid angles.
@@ -81,7 +81,7 @@ pub fn voronoi(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Erro
 /// Returns the errors of [`voronoi`], and [`Error::InvalidInput`] when a cell
 /// is still open after four doublings of the cutoff.
 pub fn voronoi_exact(structure: &Structure, cutoff: f64) -> Result<VoronoiReport, Error> {
-    tessellate(structure, cutoff, None, true).map(|(report, _)| report)
+    tessellate(structure, cutoff, None, true)
 }
 
 /// Computes the periodic radical (power) Voronoi cell of every atom.
@@ -110,7 +110,7 @@ pub fn radical_voronoi(
             "Voronoi radii must be finite and non-negative".to_owned(),
         ));
     }
-    tessellate(structure, cutoff, Some(radii), false).map(|(report, _)| report)
+    tessellate(structure, cutoff, Some(radii), false)
 }
 
 fn tessellate(
@@ -118,7 +118,7 @@ fn tessellate(
     cutoff: f64,
     radii: Option<&[f64]>,
     exact: bool,
-) -> Result<(VoronoiReport, bool), Error> {
+) -> Result<VoronoiReport, Error> {
     if !cutoff.is_finite() || cutoff <= 0.0 {
         return Err(Error::InvalidInput(format!(
             "Voronoi cutoff must be positive and finite, got {cutoff}"
@@ -164,7 +164,6 @@ fn tessellate(
     }
     let mut cells = Vec::with_capacity(p1.atoms.len());
     let mut total_volume = 0.0;
-    let mut closed = true;
     for index in 0..p1.atoms.len() {
         let Some(entries) = adjacency.get(index) else {
             continue;
@@ -202,17 +201,13 @@ fn tessellate(
                 )));
             }
         }
-        closed &= cell_closed;
         total_volume += cell.volume;
         cells.push(cell);
     }
-    Ok((
-        VoronoiReport {
-            cells,
-            total_volume,
-        },
-        closed,
-    ))
+    Ok(VoronoiReport {
+        cells,
+        total_volume,
+    })
 }
 
 fn atom_entries(
