@@ -114,8 +114,9 @@ inference layer. Optional features: `ml-onnx` (tract) and `ml-parquet`
 
 `crystal_graph(structure, GraphOptions { cutoff, max_neighbors })` expands the
 P1 cell in canonical order, uses the exact linked-cell neighbour search and
-stores both directions of every edge with the target lattice image, the
-Cartesian edge vector and the distance. `max_neighbors` keeps the shortest
+stores both directions of every distinct-atom edge with the target lattice
+image, the Cartesian edge vector and the distance. A periodic self-image is
+listed once per sign, without a reverse duplicate, as pymatgen does. `max_neighbors` keeps the shortest
 outgoing edges per node and sets `truncated`. `crystal_graph_arrays` returns
 `atomic_numbers`, `positions`, `edge_index`, `edge_vectors`, `distances`,
 `edge_images` and `lattice`; Python converts them to NumPy arrays with
