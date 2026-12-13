@@ -194,3 +194,10 @@ def test_powder_cells_and_agreement() -> None:
     assert agreement["agree"] is False
     assert agreement["n_peaks"] == 9
     assert abs(agreement["cubic_a"] - 4.589540480172907) < 1e-12
+
+
+def test_rietx_inventory() -> None:
+    inventory = xtalforge.rietx()
+    assert inventory["name"] == "rietx"
+    assert "rietveld" in inventory["capabilities"]
+    assert inventory["license"] == "MIT"

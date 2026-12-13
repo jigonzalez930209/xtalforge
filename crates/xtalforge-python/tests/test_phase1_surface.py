@@ -497,3 +497,35 @@ def test_mof_surface() -> None:
 
 
 
+
+
+def test_place_molecule_surface() -> None:
+    slab = """data_slab
+_cell_length_a 10
+_cell_length_b 10
+_cell_length_c 10
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pt1 Pt 0.1 0.1 0.6 1
+Pt2 Pt 0.6 0.1 0.6 1
+O1 O 0.1 0.1 0.3 1
+"""
+    methane = """5
+methane
+C 0.000 0.000 0.000
+H 0.629 0.629 0.629
+H -0.629 -0.629 0.629
+H -0.629 0.629 -0.629
+H 0.629 -0.629 -0.629
+"""
+    placed = xtalforge.place_molecule(slab, methane, site_index=0, offset=2.0)
+    assert len(placed["sites"]) == 8
+    assert any(site["element"] == "C" for site in placed["sites"])

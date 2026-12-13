@@ -65,3 +65,16 @@ def test_search_workflow() -> None:
 def test_generation_errors_are_typed() -> None:
     with pytest.raises(xtalforge.XtalforgeError):
         xtalforge.generate_crystal({"Na": 4}, space_group=999)
+
+
+def test_functionalization_sweep() -> None:
+    cu = (ROOT / "tests" / "corpus" / "simple" / "Cu.cif").read_text()
+    sweep = xtalforge.functionalize_sweep(
+        cu,
+        groups=["amino", "fluorine"],
+        fractions=[0.0, 1.0],
+        seed=7,
+        descriptors=False,
+    )
+    assert len(sweep["records"]) == 4
+    assert sweep["built"] + sweep["failed"] == 4
