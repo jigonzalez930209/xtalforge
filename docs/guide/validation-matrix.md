@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 298
-- Pending (`todo`): 618
+- Validated (`done`): 307
+- Pending (`todo`): 609
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -235,7 +235,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:torsion` | cli | 24.2.7 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:trajectory` | cli | 24.2.4 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:version` | cli | 24.2.1 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
-| `parity:acsf_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 0.05 angstrom | ci | done |
 | `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:agent_capabilities` | parity | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -326,7 +326,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:magnetic_powder` | parity | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `parity:mcif` | parity | 24.3.5 | L0 | magCIF round trip | 1e-06 relative | ci | done |
 | `parity:md` | parity | 24.7.6 | L1, L2 | ASE 3.29.0 VelocityVerlet and canonical invariants | 1e-06 angstrom | ci | done |
 | `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 1e-06 relative | ci | done |
@@ -421,7 +421,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:sketch_roundtrip` | parity | 24.11.1 | L2 | RDKit 2026.9.3 | 1e-12 mismatches | ci | done |
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 1e-06 angstrom | ci | done |
 | `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 1e-12 mismatches | ci | done |
-| `parity:soap_descriptor` | parity | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:soap_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `parity:spacegroup` | parity | 24.3.8 | L2 | cctbx 2025.11, spglib 2.8.0 | 0.5 difference | ci | done |
 | `parity:special_quasirandom` | parity | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:stack_slabs` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -471,7 +471,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:SymmetryDataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:Workflow` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:XtalforgeError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:acsf_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:agent_capabilities` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -567,7 +567,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:magnetic_orderings` | python | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:magnetic_powder` | python | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
-| `python:mbtr_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:mbtr_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `python:mesh_gltf` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mesh_obj` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
@@ -662,7 +662,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `python:soap_descriptor` | python | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:soap_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `python:spacegroup` | python | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:special_quasirandom` | python | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:stack_slabs` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -701,7 +701,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:Structure` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:WasmDocument` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:agent_capabilities` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -804,7 +804,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:magnetic_powder_info` | wasm | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:match_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
-| `wasm:mbtr_descriptor_info` | wasm | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:mbtr_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `wasm:mesh_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_gltf` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_obj` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -898,7 +898,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:slab_info` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
-| `wasm:soap_descriptor_info` | wasm | 24.13.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:soap_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `wasm:spacegroup_info` | wasm | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:special_quasirandom` | wasm | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:stack_slabs` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
