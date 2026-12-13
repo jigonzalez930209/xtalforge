@@ -36,7 +36,7 @@ fn property(value: &JsValue, name: &str) -> JsValue {
 
 #[wasm_bindgen_test]
 fn symmetry_detection_returns_the_dataset() {
-    let value = detect_symmetry(NACL_CIF, 0.001).expect("symmetry");
+    let value = detect_symmetry(NACL_CIF, 0.001, None).expect("symmetry");
     assert_eq!(property(&value, "number").as_f64(), Some(225.0));
     assert_eq!(
         property(&value, "hm_symbol")
@@ -48,7 +48,7 @@ fn symmetry_detection_returns_the_dataset() {
     let operations = property(&value, "operations");
     let operations: js_sys::Array = operations.unchecked_into();
     assert_eq!(operations.length(), 192);
-    assert!(detect_symmetry("not a structure", 0.001).is_err());
+    assert!(detect_symmetry("not a structure", 0.001, None).is_err());
 }
 
 #[wasm_bindgen_test]
@@ -111,7 +111,7 @@ fn subgroup_exports() {
     );
     let text = lower_to_subgroup_text(TETRAGONAL_CIF, 123, 1e-3).expect("tetragonal text");
     assert!(text.starts_with("data_"));
-    let dataset = detect_symmetry(&text, 1e-3).expect("detect lowered");
+    let dataset = detect_symmetry(&text, 1e-3, None).expect("detect lowered");
     assert_eq!(property(&dataset, "number").as_f64(), Some(123.0));
 }
 
@@ -264,4 +264,18 @@ fn primitive_and_reduce_text_return_cif() {
     let reduced = reduce_text(NACL_CIF, "niggli").expect("reduce text");
     assert!(reduced.starts_with("data_"));
     assert!(reduce_text(NACL_CIF, "unknown").is_err());
+}
+
+#[wasm_bindgen_test]
+fn angle_tolerance_degrees_are_accepted() {
+    let with_degrees = detect_symmetry(NACL_CIF, 0.001, Some(5.0)).expect("degrees");
+    let value: serde_json::Value = serde_json::from_str(
+        js_sys::JSON::stringify(&with_degrees)
+            .expect("stringify")
+            .as_string()
+            .expect("text")
+            .as_str(),
+    )
+    .expect("JSON");
+    assert_eq!(value["number"], 225);
 }
