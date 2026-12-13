@@ -6,16 +6,16 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 568
-- Pending (`todo`): 348
+- Validated (`done`): 575
+- Pending (`todo`): 341
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
 | `cli:agent` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:analysis` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:analysis electron` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:analysis` | cli | 24.14.1 | L0 | the analysis fixtures | 1e-12 relative | ci | done |
+| `cli:analysis electron` | cli | 24.14.1 | L0 | the electron diffraction fixture | 1e-12 relative | ci | done |
 | `cli:analysis nets` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:analysis neutron` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:analysis neutron` | cli | 24.14.1 | L0 | the neutron diffraction fixture | 1e-12 relative | ci | done |
 | `cli:analysis overlay` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:analysis porosity` | cli | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -54,7 +54,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0.5 difference | ci | done |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
-| `cli:features derivatives` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features derivatives` | cli | 24.14.1 | L0 | the derivative fixture | 1e-12 count | ci | done |
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features elastic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -117,7 +117,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate rod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate rod-groups` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:generate substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate substitute` | cli | 24.14.1 | L0 | the substitution fixture | 1e-12 relative | ci | done |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `cli:group` | cli | 24.14.1 | L0 | the grouping fixture | 1e-12 count | ci | done |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
@@ -191,9 +191,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `cli:powder rietx` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:project` | cli | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
-| `cli:project extract` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:project extract` | cli | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 document | ci | done |
-| `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:project pack` | cli | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `cli:provenance` | cli | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |

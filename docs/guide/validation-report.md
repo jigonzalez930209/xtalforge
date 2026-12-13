@@ -5,17 +5,17 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 568
+- Matrix rows marked done: 575
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | `cli:agent` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:analysis` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:analysis electron` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:analysis` | cli | 24.14.1 | L0 | the analysis fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:analysis electron` | cli | 24.14.1 | L0 | the electron diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:analysis nets` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:analysis neutron` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:analysis neutron` | cli | 24.14.1 | L0 | the neutron diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:analysis overlay` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:analysis porosity` | cli | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -54,7 +54,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0 | - | 0.5 difference | - | not measured |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
-| `cli:features derivatives` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features derivatives` | cli | 24.14.1 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features elastic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -117,7 +117,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:generate rod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate rod-groups` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:generate substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate substitute` | cli | 24.14.1 | L0 | the substitution fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `cli:group` | cli | 24.14.1 | L0 | the grouping fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
@@ -191,9 +191,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder rietx` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:project` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
-| `cli:project extract` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:project extract` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 document | - | not measured |
-| `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:project pack` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `cli:provenance` | cli | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
 | `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0 | - | 0.5 byte difference | - | not measured |
