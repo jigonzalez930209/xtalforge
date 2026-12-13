@@ -1704,7 +1704,9 @@ Rules:
   Result: the `ff_vibrations`, `ff_thermo`, `ff_optimize` and `ff_types`
   parity rows are now backed by their Rust tests, and the CLI, Python and
   WASM `distance`, `angle`, `torsion` and `neighbors` rows are backed by the
-  surface tests against the validated core values. The remaining rows still
+  surface tests against the validated core values. The same surfaces now also
+  cover `version`/`element`, cell/lattice and supercell/optimal-supercell,
+  including the shared cell and element vectors. The remaining rows still
   need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
