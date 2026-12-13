@@ -44,6 +44,6 @@ def test_chembl_campaign_matches_the_recorded_rates() -> None:
     assert summary["parse_ok"] == parse_ok
     assert summary["graph_matches"] == graph_matches
     assert summary["isomeric_matches"] == isomeric_matches
-    assert parse_ok >= 983
-    assert graph_matches >= 570
-    assert isomeric_matches >= 39
+    assert parse_ok >= 1000
+    assert graph_matches >= 578
+    assert isomeric_matches >= 41
