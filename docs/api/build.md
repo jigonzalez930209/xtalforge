@@ -27,8 +27,10 @@ become sites and edges become topology bonds, kept separate from chemistry.
 ## SMILES, embedding and sketches
 
 `parse_smiles` returns a `SmilesMolecule` with `SmilesAtom` and `SmilesBond`
-entries: atoms, aromatic atoms, branches, ring closures, bond orders, charges
-and `.`-separated components.
+entries: atoms, aromatic atoms, branches, ring closures (including `%nn`),
+bond orders, charges, explicit bracket hydrogens and `.`-separated components.
+Isotope prefixes such as `[2H]` and `[13C]` are mapped to their element; the
+isotope label itself is not retained.
 `embed_smiles(&SmilesMolecule, &EmbedOptions)` produces deterministic 3D
 coordinates with ideal bond lengths and a spring relaxation; rings close
 within the documented tolerance and no stereochemistry is claimed.
@@ -38,8 +40,10 @@ square-planar or trigonal-bipyramidal shape, returning a warning when the graph
 degree differs.
 
 `Sketch` is a 2D editable graph (`SketchAtom`, `SketchBond`, `add_atom`,
-`add_bond`, `remove_atom`); `to_smiles` writes a deterministic SMILES and
-`from_smiles` builds a sketch from a parsed molecule.
+`add_bond`, `remove_atom`); `SketchAtom` keeps the explicit hydrogen count, and
+`to_smiles` writes `[nH]`, charged bracket atoms and `%nn` ring labels above
+nine simultaneous closures. `from_smiles` builds a sketch from a parsed
+molecule.
 `RDKIT_BEHAVIOUR_INVENTORY` records the reference behaviours (aromaticity,
 sanitization, conformers, stereo, fragments) and what this crate implements.
 
