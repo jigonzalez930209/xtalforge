@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 324
+- Matrix rows marked done: 327
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -501,8 +501,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:coordination` | python | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
-| `python:crystal_graph_arrays` | python | 24.13.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:crystal_graph_numpy` | python | 24.13.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
+| `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:deform` | python | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `python:deprecation_warning` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -737,7 +737,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:convert_structure` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:convex_hull` | wasm | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:coordination` | wasm | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
-| `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:deform` | wasm | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `wasm:deprecation_warning` | wasm | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
