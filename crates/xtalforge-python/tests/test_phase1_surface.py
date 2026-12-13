@@ -567,3 +567,29 @@ def test_interop_json_helpers() -> None:
     assert built["schema_version"] == 1
     assert built["structure"]["sites"][0]["element"] == "Si"
     assert interop.interop(built["structure"]) == {"version": 1}
+
+
+def test_lattice_matches_and_stack_slabs() -> None:
+    slab = """data_slab
+_cell_length_a 10
+_cell_length_b 10
+_cell_length_c 10
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pt1 Pt 0.1 0.1 0.6 1
+Pt2 Pt 0.6 0.1 0.6 1
+O1 O 0.1 0.1 0.3 1
+"""
+    matches = xtalforge.lattice_matches(slab, slab, max_index=1)
+    assert matches
+    stacked = xtalforge.stack_slabs(slab, slab, gap=2.0, vacuum=15.0)
+    assert len(stacked["sites"]) == 6
+    assert stacked["formula"] == "Pt4 O2"
