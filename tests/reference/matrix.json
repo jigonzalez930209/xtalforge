@@ -2002,17 +2002,16 @@
       "surface": "cli",
       "symbol": "mcp",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/agent.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the MCP reference fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "initialize and tools/list over stdio",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3311,17 +3310,16 @@
       "surface": "cli",
       "symbol": "skill",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the skill bundle",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "skill list/path/show/install catalogue",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3954,17 +3952,16 @@
       "surface": "parity",
       "symbol": "agent_capabilities",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-agent/tests/session.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "capability report lists the catalogue",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3972,17 +3969,16 @@
       "surface": "parity",
       "symbol": "agent_run",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-agent/tests/session.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent session fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "load and info script answers",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -3990,17 +3986,16 @@
       "surface": "parity",
       "symbol": "agent_verbs",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-agent/tests/verbs.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "verb catalogue entries and parameter kinds",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8159,17 +8154,16 @@
       "surface": "python",
       "symbol": "agent_capabilities",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "capability report version is present",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8177,17 +8171,16 @@
       "surface": "python",
       "symbol": "agent_run",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent session fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "load and info script answers",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8195,17 +8188,16 @@
       "surface": "python",
       "symbol": "agent_verbs",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "verb catalogue has at least 20 entries",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -12250,17 +12242,16 @@
       "surface": "wasm",
       "symbol": "agent_capabilities",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "capability report version is present",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -12268,17 +12259,16 @@
       "surface": "wasm",
       "symbol": "agent_run",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent session fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "load and info script answers",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -12286,17 +12276,16 @@
       "surface": "wasm",
       "symbol": "agent_verbs",
       "subtask": "24.14.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "metric": "verb catalogue has at least 20 entries",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {

@@ -9082,6 +9082,149 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "metric": "one dataset record is predicted with a finite value"
+    },
+    "cli:mcp": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MCP reference fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/agent.rs",
+      "metric": "initialize and tools/list over stdio"
+    },
+    "cli:skill": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the skill bundle",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/usability.rs",
+      "metric": "skill list/path/show/install catalogue"
+    },
+    "parity:agent_capabilities": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-agent/tests/session.rs",
+      "metric": "capability report lists the catalogue"
+    },
+    "parity:agent_verbs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-agent/tests/verbs.rs",
+      "metric": "verb catalogue entries and parameter kinds"
+    },
+    "parity:agent_run": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent session fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-agent/tests/session.rs",
+      "metric": "load and info script answers"
+    },
+    "python:agent_capabilities": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
+      "metric": "capability report version is present"
+    },
+    "python:agent_verbs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
+      "metric": "verb catalogue has at least 20 entries"
+    },
+    "python:agent_run": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent session fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
+      "metric": "load and info script answers"
+    },
+    "wasm:agent_capabilities": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
+      "metric": "capability report version is present"
+    },
+    "wasm:agent_verbs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent verb catalogue",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
+      "metric": "verb catalogue has at least 20 entries"
+    },
+    "wasm:agent_run": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent session fixture",
+      "material_set": "the agent session and MCP fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/agent.rs",
+      "metric": "load and info script answers"
     }
   }
 }
