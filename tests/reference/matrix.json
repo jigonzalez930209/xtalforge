@@ -4803,17 +4803,16 @@
       "surface": "parity",
       "symbol": "error_category",
       "subtask": "24.14.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/limits.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the error taxonomy",
+      "material_set": "limit and invalid-input errors",
+      "metric": "limit_exceeded maps to the limit category",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -9031,17 +9030,16 @@
       "surface": "python",
       "symbol": "error_category",
       "subtask": "24.14.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the error taxonomy",
+      "material_set": "limit and invalid-input errors",
+      "metric": "invalid and limit codes map to input and limit",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -13161,17 +13159,16 @@
       "surface": "wasm",
       "symbol": "error_category",
       "subtask": "24.14.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the error taxonomy",
+      "material_set": "limit and invalid-input errors",
+      "metric": "invalid, limit and unknown codes map to input, limit and internal",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
