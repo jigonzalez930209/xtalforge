@@ -11,9 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    adsorption_sites, convex_hull, coordination, deform, eos_fit, match_structures,
-    optimal_supercell, place_molecule, radial_distribution, special_quasirandom,
-    unique_miller_indices, voronoi, wulff,
+    adsorption_sites, convex_hull, coordination, deform, eos_fit, lattice_matches,
+    match_structures, optimal_supercell, place_molecule, radial_distribution, special_quasirandom,
+    stack_slabs, unique_miller_indices, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -186,4 +186,20 @@ fn place_molecule_export() {
     assert_eq!(sites.len(), 8);
     assert!(sites.iter().any(|site| site["element"] == "C"));
     assert!(place_molecule(SLAB_CIF, METHANE, "", "{\"site_index\":99}").is_err());
+}
+
+#[wasm_bindgen_test]
+fn lattice_matches_and_stack_slabs_exports() {
+    let matches =
+        lattice_matches(SLAB_CIF, SLAB_CIF, "cif", "{\"max_index\":1}").expect("lattice matches");
+    let matches: Value = serde_json::from_str(&matches).expect("json");
+    assert!(matches.as_array().is_some_and(|items| !items.is_empty()));
+
+    let stacked = stack_slabs(SLAB_CIF, SLAB_CIF, "cif", "{\"gap\":2.0,\"vacuum\":15.0}")
+        .expect("stack slabs");
+    let stacked: Value = serde_json::from_str(&stacked).expect("json");
+    assert_eq!(
+        stacked["structure"]["sites"].as_array().map(Vec::len),
+        Some(6)
+    );
 }
