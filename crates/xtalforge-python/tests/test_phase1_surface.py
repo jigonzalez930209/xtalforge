@@ -529,3 +529,37 @@ H 0.629 -0.629 -0.629
     placed = xtalforge.place_molecule(slab, methane, site_index=0, offset=2.0)
     assert len(placed["sites"]) == 8
     assert any(site["element"] == "C" for site in placed["sites"])
+
+
+def test_interop_json_helpers() -> None:
+    from xtalforge import _interop_json as interop
+
+    text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
+        encoding="utf-8"
+    )
+    structure = xtalforge.Structure.from_cif(text)
+    document = interop.document(structure)
+    assert document["name"] == "9011998"
+    assert len(document["sites"]) == 1
+    assert interop.cart([0.5, 0.5, 0.5], structure.lattice.matrix) == [
+        2.7154705000000003,
+        2.7154705,
+        2.7154705,
+    ]
+    assert interop.jsonable({"a": 1}) == {"a": 1}
+    entries = [
+        {
+            "element": "Si",
+            "label": "Si1",
+            "coord": [0.0, 0.0, 0.0],
+            "occupancy": 1.0,
+            "charge": 0.0,
+            "group": None,
+        }
+    ]
+    built = interop.build_document(
+        "Si", entries, True, [[5.43, 0, 0], [0, 5.43, 0], [0, 0, 5.43]], {}
+    )
+    assert built["schema_version"] == 1
+    assert built["structure"]["sites"][0]["element"] == "Si"
+    assert interop.interop(built["structure"]) == {"version": 1}
