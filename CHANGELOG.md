@@ -430,7 +430,9 @@ essential release, then `0.x.y`).
   backed by the pymatgen/ASE EOS and hull fixtures. The porosity, Zeo++
   channel and MOF pore rows add nine more, backed by the Zeo++ reference
   tables and the platform fixtures. The hydrogen placement and preparation
-  rows add seven more, backed by the methane and Si surface tests.
+  rows add seven more, backed by the methane and Si surface tests. The
+  `special_quasirandom` rows add three more with the pair/triplet
+  correlations and the deterministic Zn/O assignment.
 - The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
   and the NaCl density expectation follows Cl = 35.45, so the stale
   hello-world vectors match the current element table.
