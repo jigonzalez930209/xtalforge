@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 668
+- Matrix rows marked done: 679
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -127,21 +127,21 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
-| `cli:ml` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml acsf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml active-workflow` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml graph` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml import` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml mbtr` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml mof-features` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml acsf` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml active-workflow` | cli | 24.14.1 | L0 | the active-learning workflow contract | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml graph` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml import` | cli | 24.14.1 | L0 | the tmQM fixture | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml mbtr` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml mof-features` | cli | 24.14.1 | L0 | the MOF feature fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml onnx-energy` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ml onnx-predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml parquet-read` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml parquet-write` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ml parquet-read` | cli | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml parquet-write` | cli | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ml select` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml soap` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ml split` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 0 | - | 1e-12 count | - | not measured |
 | `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |

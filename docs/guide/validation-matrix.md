@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 668
-- Pending (`todo`): 248
+- Validated (`done`): 679
+- Pending (`todo`): 237
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -127,21 +127,21 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
-| `cli:ml` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml acsf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml active-workflow` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml graph` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml import` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml mbtr` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml mof-features` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 1e-12 count | ci | done |
+| `cli:ml acsf` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
+| `cli:ml active-workflow` | cli | 24.14.1 | L0 | the active-learning workflow contract | 1e-12 count | ci | done |
+| `cli:ml graph` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
+| `cli:ml import` | cli | 24.14.1 | L0 | the tmQM fixture | 1e-12 count | ci | done |
+| `cli:ml mbtr` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
+| `cli:ml mof-features` | cli | 24.14.1 | L0 | the MOF feature fixtures | 1e-12 count | ci | done |
 | `cli:ml onnx-energy` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ml onnx-predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml parquet-read` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml parquet-write` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ml parquet-read` | cli | 24.14.1 | L0 | the Arrow schema | 1e-12 count | ci | done |
+| `cli:ml parquet-write` | cli | 24.14.1 | L0 | the Arrow schema | 1e-12 count | ci | done |
 | `cli:ml predict` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ml select` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml soap` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ml split` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
+| `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 1e-12 count | ci | done |
 | `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 1e-12 count | ci | done |
