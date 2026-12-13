@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 700
-- Pending (`todo`): 216
+- Validated (`done`): 711
+- Pending (`todo`): 205
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -32,11 +32,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:build schwarzite` | cli | 24.14.1 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
 | `cli:build twist` | cli | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1e-09 degree | ci | done |
 | `cli:build ztc` | cli | 24.14.1 | L3 | recorded gyroid golden | 1e-06 relative | ci | done |
-| `cli:capabilities` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:capabilities` | cli | 24.14.7 | L0 | the installation report | 1e-12 count | ci | done |
 | `cli:cell` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 relative | ci | done |
 | `cli:cell-volume` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 relative | ci | done |
 | `cli:compare` | cli | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
-| `cli:completions` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:completions` | cli | 24.14.7 | L0 | the shell completion contract | 1e-12 count | ci | done |
 | `cli:convert` | cli | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `cli:deform` | cli | 24.4.6 | L0 | analytic target volume | 1e-09 angstrom^3 | ci | done |
 | `cli:distance` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
@@ -100,7 +100,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-05 relative | ci | done |
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0.1 cm^-1 | ci | done |
-| `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:formats` | cli | 24.14.7 | L0 | the format registry | 1e-12 count | ci | done |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:generate` | cli | 24.14.1 | L0 | the generation fixtures | 1e-12 count | ci | done |
 | `cli:generate crystal` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 number | ci | done |
@@ -124,7 +124,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:guest` | cli | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
-| `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:man` | cli | 24.14.7 | L0 | the manual page contract | 1e-12 code | ci | done |
 | `cli:mcp` | cli | 24.14.6 | L0 | the MCP reference fixture | 1e-12 count | ci | done |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
 | `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 1e-12 count | ci | done |
@@ -142,12 +142,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ml select` | cli | 24.14.1 | L0 | the feature table fixture | 1e-12 count | ci | done |
 | `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
 | `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 1e-12 count | ci | done |
-| `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:models` | cli | 24.14.7 | L0 | the model catalogue | 1e-12 count | ci | done |
 | `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 1e-12 count | ci | done |
 | `cli:models remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models verify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:modules` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:modules` | cli | 24.14.7 | L0 | the module registry | 1e-12 count | ci | done |
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof adsorption force-field` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
@@ -269,7 +269,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:dataset_dedup` | parity | 24.13.3 | L0 | exact duplicate groups | 1e-06 relative | ci | done |
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 1e-06 relative | ci | done |
 | `parity:deform` | parity | 24.4.6 | L0 | x = F x analytic | 1e-12 angstrom | ci | done |
-| `parity:deprecation_warning` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:deprecation_warning` | parity | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
 | `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
@@ -504,7 +504,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `python:deform` | python | 24.4.6 | L0 | analytic target volume | 1e-06 angstrom^3 | ci | done |
-| `python:deprecation_warning` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:deprecation_warning` | python | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
 | `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:detect_layer_symmetry` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
@@ -572,7 +572,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mesh_obj` | python | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 document | ci | done |
-| `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_backends` | python | 24.14.7 | L0 | the ML backend report | 1e-12 count | ci | done |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 relative | ci | done |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0 | the linear model fixture | 1e-12 relative | ci | done |
@@ -658,7 +658,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:scene_summary` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
-| `python:set_threads` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 1e-12 code | ci | done |
 | `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -739,7 +739,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:coordination` | wasm | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `wasm:deform` | wasm | 24.4.6 | L0 | analytic target volume | 1e-09 angstrom^3 | ci | done |
-| `wasm:deprecation_warning` | wasm | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:deprecation_warning` | wasm | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
 | `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |

@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 700
+- Matrix rows marked done: 711
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -32,11 +32,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:build schwarzite` | cli | 24.14.1 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `cli:build twist` | cli | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `cli:build ztc` | cli | 24.14.1 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
-| `cli:capabilities` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:capabilities` | cli | 24.14.7 | L0 | the installation report | 0 | - | 1e-12 count | - | not measured |
 | `cli:cell` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:cell-volume` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:compare` | cli | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
-| `cli:completions` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:completions` | cli | 24.14.7 | L0 | the shell completion contract | 0 | - | 1e-12 count | - | not measured |
 | `cli:convert` | cli | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:deform` | cli | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `cli:distance` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
@@ -100,7 +100,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
 | `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
-| `cli:formats` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:formats` | cli | 24.14.7 | L0 | the format registry | 0 | - | 1e-12 count | - | not measured |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:generate` | cli | 24.14.1 | L0 | the generation fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate crystal` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 number | - | not measured |
@@ -124,7 +124,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:guest` | cli | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
-| `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:man` | cli | 24.14.7 | L0 | the manual page contract | 0 | - | 1e-12 code | - | not measured |
 | `cli:mcp` | cli | 24.14.6 | L0 | the MCP reference fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 0 | - | 1e-12 count | - | not measured |
@@ -142,12 +142,12 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ml select` | cli | 24.14.1 | L0 | the feature table fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 0 | - | 1e-12 count | - | not measured |
-| `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:models` | cli | 24.14.7 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:models remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models verify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:modules` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:modules` | cli | 24.14.7 | L0 | the module registry | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof adsorption force-field` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -269,7 +269,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:dataset_dedup` | parity | 24.13.3 | L0 | exact duplicate groups | 0 | - | 1e-06 relative | - | not measured |
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 0 | - | 1e-06 relative | - | not measured |
 | `parity:deform` | parity | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
-| `parity:deprecation_warning` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:deprecation_warning` | parity | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
 | `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
@@ -504,7 +504,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:deform` | python | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
-| `python:deprecation_warning` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:deprecation_warning` | python | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
 | `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:detect_layer_symmetry` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
@@ -572,7 +572,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mesh_obj` | python | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 0 | - | 1e-06 relative | - | not measured |
 | `python:ml_active_workflow` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 document | - | not measured |
-| `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:ml_backends` | python | 24.14.7 | L0 | the ML backend report | 0 | - | 1e-12 count | - | not measured |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 relative | - | not measured |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0 | the linear model fixture | 0 | - | 1e-12 relative | - | not measured |
@@ -658,7 +658,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:scene_summary` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
-| `python:set_threads` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 0 | - | 1e-12 code | - | not measured |
 | `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -739,7 +739,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:coordination` | wasm | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:deform` | wasm | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
-| `wasm:deprecation_warning` | wasm | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:deprecation_warning` | wasm | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
 | `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 angstrom | - | not measured |
