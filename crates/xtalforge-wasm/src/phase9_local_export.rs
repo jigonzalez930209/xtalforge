@@ -55,6 +55,9 @@ pub fn coordination(
             solid_angle_min: solid_angle,
         },
         "crystalnn" | "crystal_nn" => xtalforge::core::CoordinationStrategy::CrystalNn { cutoff },
+        "crystalnn_exact" | "crystal_nn_exact" => {
+            xtalforge::core::CoordinationStrategy::CrystalNnExact { cutoff }
+        }
         other => {
             return Err(JsValue::from_str(&format!(
                 "unknown coordination strategy '{other}'"
