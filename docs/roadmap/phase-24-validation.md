@@ -1441,8 +1441,10 @@ Rules:
   atom mapping shows all stereocentres globally flipped, not a local branch
   error. Three local rules were tried and rejected: ring atoms never flip
   (879 matches), always flip (304) and invert the branch flip (299), all
-  below the current 997. A canonical traversal or a full neighbour-
-  permutation model is needed; no safe code change was kept.
+  below the current 997. A canonical smallest-index adjacency traversal was
+  also tried and gives the same 997, so the three cases are not fixed by
+  root or child ordering. A full neighbour-permutation model is needed; no
+  safe code change was kept.
 - [ ] 24.11.13 OpenSMILES conformance and full-set geometry
   Description: add the OpenSMILES case set and the ETKDG+MMFF geometry check
   on the 1,000 ChemBL molecules.
