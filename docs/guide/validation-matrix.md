@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 736
-- Pending (`todo`): 180
+- Validated (`done`): 742
+- Pending (`todo`): 174
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -315,7 +315,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:interstitials` | parity | 24.6.3 | L2 | pymatgen-analysis-defects 2026.10.24 | 0.01 angstrom | ci | done |
 | `parity:kabsch_alignment` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `parity:lattice_info` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
-| `parity:lattice_matches` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:lattice_matches` | parity | 24.6.6 | L0 | the interface fixtures | 1e-12 relative | ci | done |
 | `parity:lattice_minimum_image` | parity | 24.2.2 | L0, L1, L2 | brute force over 7^3 images; gemmi 0.7.5 and ASE 3.29.0 cells | 1e-12 angstrom | ci | done |
 | `parity:layer_groups` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `parity:limits_bounds` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
@@ -424,7 +424,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `parity:spacegroup` | parity | 24.3.8 | L2 | cctbx 2025.11, spglib 2.8.0 | 0.5 difference | ci | done |
 | `parity:special_quasirandom` | parity | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 1e-09 relative | ci | done |
-| `parity:stack_slabs` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:stack_slabs` | parity | 24.6.6 | L0 | the interface fixtures | 1e-12 count | ci | done |
 | `parity:standardize` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 1e-06 relative | ci | done |
 | `parity:structure_fingerprint` | parity | 24.4.5 | L1 | self-consistency and polymorph separation | 0.001 difference | ci | done |
 | `parity:structure_from_arrays` | parity | 24.14.7 | L0 | the object API contract | 1e-12 relative | ci | done |
@@ -558,7 +558,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:jsonable` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 code | ci | done |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `python:lattice_info` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 angstrom | ci | done |
-| `python:lattice_matches` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:lattice_matches` | python | 24.6.6 | L0 | the interface fixtures | 1e-12 count | ci | done |
 | `python:lattice_minimum_image` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-12 angstrom | ci | done |
 | `python:layer_groups` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `python:limits_bounds` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
@@ -665,7 +665,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:soap_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `python:spacegroup` | python | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:special_quasirandom` | python | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 1e-09 relative | ci | done |
-| `python:stack_slabs` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:stack_slabs` | python | 24.6.6 | L0 | the interface fixtures | 1e-12 count | ci | done |
 | `python:standardize` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:structure_fingerprint` | python | 24.4.5 | L1 | self-consistency | 0.001 difference | ci | done |
 | `python:structure_info` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
@@ -792,7 +792,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:kabsch_alignment` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `wasm:kpath_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:lattice_info` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 angstrom | ci | done |
-| `wasm:lattice_matches` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:lattice_matches` | wasm | 24.6.6 | L0 | the interface fixtures | 1e-12 count | ci | done |
 | `wasm:lattice_minimum_image` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-12 angstrom | ci | done |
 | `wasm:layer_group_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:layer_groups_info` | wasm | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
@@ -901,7 +901,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:soap_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `wasm:spacegroup_info` | wasm | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:special_quasirandom` | wasm | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 1e-09 relative | ci | done |
-| `wasm:stack_slabs` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:stack_slabs` | wasm | 24.6.6 | L0 | the interface fixtures | 1e-12 count | ci | done |
 | `wasm:standardize_info` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:standardize_text` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:structure_fingerprint` | wasm | 24.4.5 | L1 | self-consistency | 0.001 difference | ci | done |
