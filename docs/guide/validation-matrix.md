@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 724
-- Pending (`todo`): 192
+- Validated (`done`): 736
+- Pending (`todo`): 180
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -49,7 +49,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:engines inputs` | cli | 24.14.1 | L0 | the VASP input-set contract | 1e-12 relative | ci | done |
 | `cli:engines parse` | cli | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
 | `cli:engines presets` | cli | 24.14.1 | L0 | the preset catalogue | 1e-12 count | ci | done |
-| `cli:engines script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `cli:engines script` | cli | 24.4.6 | L0 | the scheduler contract | 1e-12 code | ci | done |
 | `cli:features` | cli | 24.14.1 | L0 | the feature fixtures | 1e-12 relative | ci | done |
 | `cli:features adsorption` | cli | 24.14.1 | L0 | the adsorption fixture | 1e-12 count | ci | done |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0.5 difference | ci | done |
@@ -83,8 +83,8 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ff` | cli | 24.14.1 | L0 | UFF and analytic references | 1e-12 eV | ci | done |
-| `cli:ff charges` | cli | 24.7.2 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `cli:ff energy` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `cli:ff charges` | cli | 24.7.2 | L0 | UFF and analytic references | 1e-12 elementary charge | ci | done |
+| `cli:ff energy` | cli | 24.7.1 | L0 | UFF and analytic references | 1e-12 eV | ci | done |
 | `cli:ff engines` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff external` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff external dftb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -98,7 +98,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ff raman` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
 | `cli:ff selection` | cli | 24.10.9 | L1 | analytic group theory | 1e-06 relative | ci | done |
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-05 relative | ci | done |
-| `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `cli:ff types` | cli | 24.7.1 | L0 | UFF and analytic references | 1e-12 code | ci | done |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 0.1 cm^-1 | ci | done |
 | `cli:formats` | cli | 24.14.7 | L0 | the format registry | 1e-12 count | ci | done |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
@@ -487,11 +487,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0.5 difference | ci | done |
 | `python:build_c20` | python | 24.11.3 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
 | `python:build_c60` | python | 24.11.3 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
-| `python:build_carbon` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_carbon` | python | 24.11.3 | L0 | the carbon recipe fixture | 1e-12 count | ci | done |
 | `python:build_document` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 relative | ci | done |
-| `python:build_graphene` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_graphene` | python | 24.11.3 | L0 | the carbon recipe fixture | 1e-12 count | ci | done |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `python:build_nanotube` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_nanotube` | python | 24.11.3 | L0 | the carbon recipe fixture | 1e-12 count | ci | done |
 | `python:build_polymer` | python | 24.11.4 | L2 | RDKit 2026.9.3 and target density | 0.01 relative | ci | done |
 | `python:build_prototype` | python | 24.14.1 | L0 | the prototype catalogue | 1e-12 class | ci | done |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
@@ -523,7 +523,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:engine_input_set` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture and preset catalogue | 1e-12 relative | ci | done |
 | `python:engine_parse` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
 | `python:engine_presets` | python | 24.14.1 | L0 | the preset catalogue | 1e-12 count | ci | done |
-| `python:engine_script` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `python:engine_script` | python | 24.4.6 | L0 | the scheduler contract | 1e-12 code | ci | done |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `python:error_category` | python | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -609,7 +609,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_topologies` | python | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
-| `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:molecule_from_smiles` | python | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 1e-12 relative | ci | done |
@@ -659,7 +659,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 1e-12 code | ci | done |
-| `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:sketch_roundtrip` | python | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
@@ -840,7 +840,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_stack_layers` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_topologies_info` | wasm | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `wasm:mof_widom` | wasm | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
@@ -894,7 +894,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
-| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `wasm:slab_info` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |

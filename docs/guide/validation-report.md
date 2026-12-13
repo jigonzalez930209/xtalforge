@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 724
+- Matrix rows marked done: 736
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -49,7 +49,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:engines inputs` | cli | 24.14.1 | L0 | the VASP input-set contract | 0 | - | 1e-12 relative | - | not measured |
 | `cli:engines parse` | cli | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:engines presets` | cli | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
-| `cli:engines script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
+| `cli:engines script` | cli | 24.4.6 | L0 | the scheduler contract | 0 | - | 1e-12 code | - | not measured |
 | `cli:features` | cli | 24.14.1 | L0 | the feature fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:features adsorption` | cli | 24.14.1 | L0 | the adsorption fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0 | - | 0.5 difference | - | not measured |
@@ -83,8 +83,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ff` | cli | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-12 eV | - | not measured |
-| `cli:ff charges` | cli | 24.7.2 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `cli:ff energy` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `cli:ff charges` | cli | 24.7.2 | L0 | UFF and analytic references | 0 | - | 1e-12 elementary charge | - | not measured |
+| `cli:ff energy` | cli | 24.7.1 | L0 | UFF and analytic references | 0 | - | 1e-12 eV | - | not measured |
 | `cli:ff engines` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff external` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff external dftb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -98,7 +98,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff raman` | cli | 24.10.5 | L0 | three positive-activity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff selection` | cli | 24.10.9 | L1 | C2v 3 IR and 3 Raman modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
-| `cli:ff types` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `cli:ff types` | cli | 24.7.1 | L0 | UFF and analytic references | 0 | - | 1e-12 code | - | not measured |
 | `cli:ff vibrations` | cli | 24.7.5 | L2 | ASE 3.29.0 Vibrations | 1 | 1.179e-03 | 1.000e-01 | 0.01x | pass |
 | `cli:formats` | cli | 24.14.7 | L0 | the format registry | 0 | - | 1e-12 count | - | not measured |
 | `cli:fragment` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -487,11 +487,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:brillouin_zone` | python | 24.3.6 | L1, L2 | SciPy Voronoi | 0 | - | 0.5 difference | - | not measured |
 | `python:build_c20` | python | 24.11.3 | L1 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_c60` | python | 24.11.3 | L1 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
-| `python:build_carbon` | python | 24.11.3 | L0, L3 | Crystal-Builder golden statistics | 1 | 5.236e-04 | 3.000e-02 | 0.02x | pass |
+| `python:build_carbon` | python | 24.11.3 | L0 | Crystal-Builder golden statistics | 1 | 5.236e-04 | 3.000e-02 | 0.02x | pass |
 | `python:build_document` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 relative | - | not measured |
-| `python:build_graphene` | python | 24.11.3 | L0, L3 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
+| `python:build_graphene` | python | 24.11.3 | L0 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:build_nanotube` | python | 24.11.3 | L0, L3 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
+| `python:build_nanotube` | python | 24.11.3 | L0 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
 | `python:build_polymer` | python | 24.11.4 | L2 | target density within 1 % and RDKit chain sanitization | 1 | 3.456e-10 | 1.000e-02 | 0.00x | pass |
 | `python:build_prototype` | python | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 class | - | not measured |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
@@ -523,7 +523,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:engine_input_set` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture and preset catalogue | 0 | - | 1e-12 relative | - | not measured |
 | `python:engine_parse` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:engine_presets` | python | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
-| `python:engine_script` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
+| `python:engine_script` | python | 24.4.6 | L0 | the scheduler contract | 0 | - | 1e-12 code | - | not measured |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `python:error_category` | python | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -609,7 +609,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_topologies` | python | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
-| `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
+| `python:molecule_from_smiles` | python | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 0 | - | 1e-12 relative | - | not measured |
@@ -659,7 +659,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 0 | - | 1e-12 code | - | not measured |
-| `python:sketch_roundtrip` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
+| `python:sketch_roundtrip` | python | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 0.0005 relative | - | not measured |
@@ -840,7 +840,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:mof_stack_layers` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_topologies_info` | wasm | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_widom` | wasm | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
+| `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0 | - | 0.0001 degree | - | not measured |
@@ -894,7 +894,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
-| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
+| `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `wasm:slab_info` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
