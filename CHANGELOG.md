@@ -464,8 +464,9 @@ essential release, then `0.x.y`).
   and ML tests. The Python powder-cell, supported-group and index-agreement
   rows are backed by the synthetic tetragonal pattern test. The WASM engine
   presets/failures/input/parse/bands/DOS/script and rietx inventory rows are
-  backed by the engine and powder tests. The matrix now records 603 done and
-  313 pending.
+  backed by the engine and powder tests. The WASM powder-index-agreement,
+  Pawley-width and place-molecule rows are backed by the powder and phase 9
+  tests. The matrix now records 606 done and 310 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
