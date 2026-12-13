@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 409
-- Pending (`todo`): 507
+- Validated (`done`): 413
+- Pending (`todo`): 503
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -499,7 +499,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:cart` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:cell_volume` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 relative | ci | done |
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
-| `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `python:coordination` | python | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
@@ -524,7 +524,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:engine_parse` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_presets` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:engine_script` | python | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
-| `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `python:error_category` | python | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ff_charges` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -735,7 +735,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:change_setting_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:change_setting_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:convert_structure` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:convex_hull` | wasm | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:convex_hull` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `wasm:coordination` | wasm | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `wasm:deform` | wasm | 24.4.6 | L0 | analytic target volume | 1e-09 angstrom^3 | ci | done |
@@ -756,7 +756,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:engine_parse_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:engine_presets_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:engine_script_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `wasm:error_category` | wasm | 24.14.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
