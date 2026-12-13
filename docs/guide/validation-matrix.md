@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 383
-- Pending (`todo`): 533
+- Validated (`done`): 387
+- Pending (`todo`): 529
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -53,7 +53,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0.5 difference | ci | done |
-| `cli:features coordination` | cli | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `cli:features derivatives` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -262,7 +262,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:change_setting` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 1e-09 ev_per_atom | ci | done |
-| `parity:coordination` | parity | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `parity:coordination` | parity | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `parity:crystal_graph` | parity | 24.13.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:database_fetch` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:dataset` | parity | 24.13.3 | L0 | Crystal-Builder dataset schema | 1e-06 relative | ci | done |
@@ -500,7 +500,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:cell_volume` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 relative | ci | done |
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `python:coordination` | python | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `python:coordination` | python | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `python:deform` | python | 24.4.6 | L0 | analytic target volume | 1e-06 angstrom^3 | ci | done |
@@ -736,7 +736,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:change_setting_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `wasm:convert_structure` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:convex_hull` | wasm | 24.6.7 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `wasm:coordination` | wasm | 24.4.4 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
+| `wasm:coordination` | wasm | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `wasm:deform` | wasm | 24.4.6 | L0 | analytic target volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:deprecation_warning` | wasm | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
