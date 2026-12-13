@@ -4714,6 +4714,328 @@
       "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5",
       "material_set": "shared vectors and catalogue cells",
       "tier": "ci"
+    },
+    "cli:info": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/cli.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "summary fields and density",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "cli:mof database read": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "tolerance": 1e-12,
+      "unit": "entry",
+      "metric": "database entries",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "cli:project info": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "metric": "project parts",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "parity:read": {
+      "status": "done",
+      "test": "crates/xtalforge/tests/hello_world.rs",
+      "tolerance": 1e-12,
+      "unit": "structure",
+      "metric": "path read and cell contents",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "parity:read_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/formats.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "format hint and detection",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "parity:structure_info": {
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/structure.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "summary fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "parity:to_p1": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/validation_read_p1.rs",
+      "tolerance": 0.0005,
+      "unit": "angstrom",
+      "metric": "P1 positions and density",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "python:read": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "path read",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "python:read_cif": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "cell and P1 summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "python:read_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "format hint and summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "python:structure_info": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_hello_world.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "summary fields and density",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "python:to_p1": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "P1 atom count",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "python:write": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "written POSCAR",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "wasm:read": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "path read summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "wasm:read_cif": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/browser.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "CIF summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "wasm:read_structure": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "format hint and summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "wasm:structure_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "summary fields",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "wasm:to_p1_info": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "P1 summary",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "wasm:to_p1_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/symmetry.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "P1 CIF text",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "cli:convert": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "converted structure",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "cli:trajectory": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "trajectory frames",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "parity:interop_formats": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/formats.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "format registry and read/write",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
+    },
+    "parity:trajectory": {
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/trajectory.rs",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "metric": "trajectory frames",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
+      "material_set": "shared vectors and corpus",
+      "tier": "ci"
     }
   }
 }
