@@ -1753,7 +1753,9 @@ Rules:
   pack/extract CLI rows are backed by the phase 19 and phase 3 tests. The WASM
   prototype/functionalization, powder-cell, disorder, primitive/reduce CIF,
   mesh text, carbon recipe and preparation rows are backed by the new WASM
-  tests. The remaining rows still need one reference case per surface.
+  tests. The Python prototype, crystal-range, MOF-catalogue, ONNX-energy,
+  powder-automatic and powder-refine rows are backed by the Phase 20, powder
+  and ML tests. The remaining rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
