@@ -34,6 +34,8 @@ pub struct SketchAtom {
     pub position: [f64; 2],
     /// Formal charge.
     pub charge: i32,
+    /// Explicit hydrogen count from a bracket atom (`[nH]`, `[NH4+]`).
+    pub hydrogens: u8,
 }
 
 /// One bond of a sketch.
@@ -124,6 +126,7 @@ impl Sketch {
             element: element.into(),
             position,
             charge,
+            hydrogens: 0,
         })
     }
 
@@ -236,6 +239,7 @@ pub fn from_smiles(smiles: &str) -> Result<Sketch, Error> {
             element: atom.element.clone(),
             position: [point[0], point[1]],
             charge: atom.charge,
+            hydrogens: atom.hydrogens,
         });
     }
     for bond in &graph.bonds {

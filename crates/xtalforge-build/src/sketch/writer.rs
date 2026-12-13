@@ -208,10 +208,10 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                     actions.push(Action::Text(")"));
                     actions.push(Action::Subtree(*child));
                     actions.push(Action::Text(bond_symbol(*order)?));
+                    actions.push(Action::Text("("));
                     for edge in openings_for(tree, index, *child).iter().rev() {
                         actions.push(Action::Open(*edge));
                     }
-                    actions.push(Action::Text("("));
                 }
                 let closings = tree.closings.get(index).map(Vec::as_slice).unwrap_or(&[]);
                 for edge in closings.iter().rev() {
@@ -268,18 +268,24 @@ fn free_label(open: &BTreeMap<usize, String>) -> Option<String> {
 }
 
 fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
-    if atom.charge == 0 && organic(&atom.element) {
+    if atom.charge == 0 && atom.hydrogens == 0 && organic(&atom.element) {
         return if aromatic {
             atom.element.to_lowercase()
         } else {
             atom.element.clone()
         };
     }
-    let element = if aromatic {
+    let mut element = if aromatic {
         atom.element.to_lowercase()
     } else {
         atom.element.clone()
     };
+    if atom.hydrogens > 0 {
+        element.push('H');
+        if atom.hydrogens > 1 {
+            element.push_str(&atom.hydrogens.to_string());
+        }
+    }
     let charge = match atom.charge {
         0 => String::new(),
         value if value > 0 => {
