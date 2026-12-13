@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 660
-- Pending (`todo`): 256
+- Validated (`done`): 668
+- Pending (`todo`): 248
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -453,7 +453,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 1e-06 relative | ci | done |
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
-| `python:AgentSession` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:AgentSession` | python | 24.14.1 | L0 | the agent session fixture | 1e-12 class | ci | done |
 | `python:AseCalculator` | python | 24.14.1 | L0 | ASE 3.29.0 | 1e-12 class | ci | done |
 | `python:Dataset` | python | 24.14.1 | L0 | the Phase 16 dataset contract | 1e-12 class | ci | done |
 | `python:Document` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
@@ -488,7 +488,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:build_c20` | python | 24.11.3 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
 | `python:build_c60` | python | 24.11.3 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
 | `python:build_carbon` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:build_document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_document` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 relative | ci | done |
 | `python:build_graphene` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:build_nanotube` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -496,7 +496,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:build_prototype` | python | 24.14.1 | L0 | the prototype catalogue | 1e-12 class | ci | done |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1e-06 relative | ci | done |
-| `python:cart` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:cart` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 angstrom | ci | done |
 | `python:cell_volume` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 relative | ci | done |
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
@@ -512,13 +512,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
 | `python:disorder_groups` | python | 24.14.1 | L0 | the disorder fixture | 1e-12 class | ci | done |
 | `python:distance` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
-| `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:document` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 relative | ci | done |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 1e-12 mismatches | ci | done |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 1e-12 mismatches | ci | done |
 | `python:engine_bands` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
-| `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:engine_dos` | python | 24.14.1 | L0 | the VASP DOSCAR fixture | 1e-12 states/eV | ci | done |
 | `python:engine_failures` | python | 24.14.1 | L0 | the failure catalogue | 1e-12 code | ci | done |
 | `python:engine_input_set` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture and preset catalogue | 1e-12 relative | ci | done |
 | `python:engine_parse` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
@@ -551,11 +551,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
 | `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:interop` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:interop` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 code | ci | done |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
 | `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 1e-12 relative | ci | done |
 | `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
-| `python:jsonable` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:jsonable` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 code | ci | done |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `python:lattice_info` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 angstrom | ci | done |
 | `python:lattice_matches` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -886,7 +886,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
 | `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0 | the rietx bridge inventory | 1e-12 count | ci | done |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
-| `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:run_workflow_memory` | wasm | 24.14.1 | L0 | the in-memory workflow fixture | 1e-12 count | ci | done |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 1e-12 relative | ci | done |
 | `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |

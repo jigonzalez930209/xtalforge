@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 660
+- Matrix rows marked done: 668
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -453,7 +453,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 0 | - | 1e-06 relative | - | not measured |
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `python:AgentSession` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:AgentSession` | python | 24.14.1 | L0 | the agent session fixture | 0 | - | 1e-12 class | - | not measured |
 | `python:AseCalculator` | python | 24.14.1 | L0 | ASE 3.29.0 | 0 | - | 1e-12 class | - | not measured |
 | `python:Dataset` | python | 24.14.1 | L0 | the Phase 16 dataset contract | 0 | - | 1e-12 class | - | not measured |
 | `python:Document` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
@@ -488,7 +488,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:build_c20` | python | 24.11.3 | L1 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_c60` | python | 24.11.3 | L1 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_carbon` | python | 24.11.3 | L0, L3 | Crystal-Builder golden statistics | 1 | 5.236e-04 | 3.000e-02 | 0.02x | pass |
-| `python:build_document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:build_document` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:build_graphene` | python | 24.11.3 | L0, L3 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:build_nanotube` | python | 24.11.3 | L0, L3 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
@@ -496,7 +496,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:build_prototype` | python | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 class | - | not measured |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
-| `python:cart` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:cart` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 angstrom | - | not measured |
 | `python:cell_volume` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
@@ -512,13 +512,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:diagnose` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:disorder_groups` | python | 24.14.1 | L0 | the disorder fixture | 0 | - | 1e-12 class | - | not measured |
 | `python:distance` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
-| `python:document` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:document` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen 2026.10.24 TEMCalculator | 1 | 5.002e-05 | 1.000e-04 | 0.50x | pass |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 0 | - | 1e-12 mismatches | - | not measured |
 | `python:engine_bands` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
-| `python:engine_dos` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:engine_dos` | python | 24.14.1 | L0 | the VASP DOSCAR fixture | 0 | - | 1e-12 states/eV | - | not measured |
 | `python:engine_failures` | python | 24.14.1 | L0 | the failure catalogue | 0 | - | 1e-12 code | - | not measured |
 | `python:engine_input_set` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture and preset catalogue | 0 | - | 1e-12 relative | - | not measured |
 | `python:engine_parse` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
@@ -551,11 +551,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
 | `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:interop` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:interop` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 code | - | not measured |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
-| `python:jsonable` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:jsonable` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 code | - | not measured |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
 | `python:lattice_info` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:lattice_matches` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -886,7 +886,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:ribbon_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:rietx_inventory_info` | wasm | 24.14.1 | L0 | the rietx bridge inventory | 0 | - | 1e-12 count | - | not measured |
 | `wasm:rings` | wasm | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
-| `wasm:run_workflow_memory` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:run_workflow_memory` | wasm | 24.14.1 | L0 | the in-memory workflow fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:scene_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
