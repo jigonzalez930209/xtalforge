@@ -11,9 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    Structure, deprecation_warning, fragment_info, fragment_library_info, mesh_buffers, mesh_gltf,
-    mesh_obj, molecule_from_smiles, place_guest_info, pxrd_buffers, read, scene_buffers,
-    sketch_roundtrip, substitute_info,
+    Structure, deprecation_warning, error_category, fragment_info, fragment_library_info,
+    mesh_buffers, mesh_gltf, mesh_obj, molecule_from_smiles, place_guest_info, pxrd_buffers, read,
+    scene_buffers, sketch_roundtrip, substitute_info,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -93,4 +93,11 @@ fn mesh_text_exports_return_obj_and_gltf() {
     let gltf = mesh_gltf(SI_CIF, "ball-stick", 0.4).expect("glTF");
     assert!(gltf.contains("\"meshes\""));
     assert!(mesh_obj(SI_CIF, "unknown", 0.4).is_err());
+}
+
+#[wasm_bindgen_test]
+fn error_category_export() {
+    assert_eq!(error_category("invalid_input"), "input");
+    assert_eq!(error_category("limit_exceeded"), "limit");
+    assert_eq!(error_category("unknown_code"), "internal");
 }

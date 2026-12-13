@@ -108,5 +108,6 @@ fn limit_error_has_a_stable_code() {
     let verdict = check_hessian(&limits, 301);
     let error = xtalforge_core::Error::LimitExceeded(verdict);
     assert_eq!(error.code(), "limit_exceeded");
+    assert_eq!(error.category(), "limit");
     assert!(error.message().contains("Hessian"));
 }
