@@ -394,7 +394,9 @@ essential release, then `0.x.y`).
   the test corpus and the 18 CoRE MOFs with SOAP (68 periodic structures,
   5e-4), ACSF (67, 5e-6) and MBTR (54 compact clusters, 5e-6). One malformed
   CIF, 11 structures above 1000 atoms and 10 disordered/partially occupied
-  structures are recorded as skips. The fixture is
+  structures are recorded as skips. Rotation, atom permutation and a 2x1x1
+  supercell leave the SOAP/ACSF environments unchanged; MBTR is invariant
+  under rotation and permutation. The fixture is
   `tests/reference/materials/descriptors_dscribe.json`.
 
 ### Fixed
