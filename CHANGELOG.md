@@ -454,7 +454,9 @@ essential release, then `0.x.y`).
   project, powder, feature, symmetry and space-group rows are backed by
   deterministic surface tests. The WASM agent, document, project/workspace,
   symmetry, MOF catalogue, ONNX/Parquet, buffer and powder rows are likewise
-  backed. The matrix now records 564 done and 352 pending.
+  backed. The typed `P1Cell`, `PxrdPattern`, `PorosityReport` and
+  `OptimizeResult` wrappers are also covered. The matrix now records 568 done
+  and 348 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
