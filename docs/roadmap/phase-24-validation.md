@@ -1613,7 +1613,10 @@ Rules:
   6.7e-12). The campaign exposed and fixed two real gaps: SOAP now uses
   DScribe's Gaussian cutoff padding and half-weighted self-images, and ACSF
   now keeps the image-shifted position of every periodic neighbour and emits
-  G4 blocks in DScribe's row-major upper-triangular order. One malformed CIF,
+  G4 blocks in DScribe's row-major upper-triangular order. Rotation
+  (`rotate_cell=True`), atom permutation and a 2x1x1 supercell leave the SOAP
+  and ACSF environments unchanged, and MBTR is invariant under rotation and
+  permutation. One malformed CIF,
   11 structures above 1000 atoms, and 10 partially occupied/disordered
   structures are recorded as skips rather than silently measured. MBTR is
   compared on compact non-periodic clusters because the Python binding uses
