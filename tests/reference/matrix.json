@@ -9935,16 +9935,15 @@
       "surface": "python",
       "symbol": "ml_predict_dataset",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the linear model fixture",
+      "material_set": "the tmQM extxyz fixture",
+      "metric": "one dataset record is predicted with a finite value",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

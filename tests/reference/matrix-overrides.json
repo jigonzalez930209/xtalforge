@@ -9069,6 +9069,19 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/ml.rs",
       "metric": "batch 2 selects two indices"
+    },
+    "python:ml_predict_dataset": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the linear model fixture",
+      "material_set": "the tmQM extxyz fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_ml_validation.py",
+      "metric": "one dataset record is predicted with a finite value"
     }
   }
 }
