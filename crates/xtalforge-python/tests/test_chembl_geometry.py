@@ -15,10 +15,12 @@ def test_chembl_geometry_summary() -> None:
     document = json.loads(FIXTURE.read_text(encoding="utf-8"))
     assert document["tolerances"] == TOLERANCES
     summary = document["summary"]
-    assert summary["total"] == 100
-    assert summary["ok"] == 55
+    assert summary["total"] == 1000
+    assert summary["ok"] == 643
     assert summary["passed"] == 0
-    assert summary["skipped_large"] == 43
+    assert summary["skipped_large"] == 343
+    assert summary["embed_failed"] == 5
+    assert summary["other_failed"] == 9
     assert summary["pass_rate"] == 0.0
     for case in document["cases"]:
         assert "positions" not in case
