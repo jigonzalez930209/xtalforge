@@ -236,6 +236,22 @@ fn wulff_builds_the_analytic_cube() {
 }
 
 #[test]
+fn coordination_exact_crystalnn_reports_six_for_nacl() {
+    let output = run(&[
+        "--json",
+        "features",
+        "coordination",
+        &corpus("simple/NaCl.cif"),
+        "0",
+        "--strategy",
+        "crystalnn_exact",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["number"], 6);
+    assert_eq!(value["neighbors"].as_array().expect("neighbors").len(), 6);
+}
+
+#[test]
 fn slab_json_contains_the_cut_structure() {
     let output = run(&[
         "--json",
