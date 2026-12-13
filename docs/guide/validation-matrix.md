@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 387
-- Pending (`todo`): 529
+- Validated (`done`): 393
+- Pending (`todo`): 523
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -195,7 +195,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 document | ci | done |
 | `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:provenance` | cli | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
-| `cli:pxrd` | cli | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
@@ -637,7 +637,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:project_read` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:prototype_library` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
-| `python:pxrd` | python | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
@@ -682,7 +682,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `python:torsion` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `python:twist` | python | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1e-09 degree | ci | done |
-| `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | cctbx 2025.11 and pymatgen 2026.10.24 | 1e-12 index | ci | done |
 | `python:vacancies` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:version` | python | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `python:voronoi` | python | 24.4.2 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
@@ -870,9 +870,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:project_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:project_pack` | wasm | 24.2.9 | L0 | writer bytes | 0.5 byte difference | ci | done |
 | `wasm:prototype_library_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:pxrd` | wasm | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `wasm:pxrd_buffers` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:pxrd_info` | wasm | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -917,7 +917,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:tolerance_ladder_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `wasm:torsion` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `wasm:twist_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
-| `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | cctbx 2025.11 and pymatgen 2026.10.24 | 1e-12 index | ci | done |
 | `wasm:vacancies` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:version` | wasm | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `wasm:voronoi` | wasm | 24.4.2 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
