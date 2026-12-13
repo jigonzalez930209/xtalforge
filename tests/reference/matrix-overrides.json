@@ -8159,6 +8159,123 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/mof_platform.rs",
       "metric": "Si structure is cleaned and written"
+    },
+    "cli:mof modify": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF modification fixtures",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "all five modification commands write structures"
+    },
+    "cli:mof modify functionalize": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the functionalization fixture",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "amino functionalization writes a CIF"
+    },
+    "cli:mof modify defects": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixture",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "zero-fraction defects write a CIF"
+    },
+    "cli:mof modify interpenetrate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the interpenetration fixture",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "twofold interpenetration writes a CIF"
+    },
+    "cli:mof modify stack-layers": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the stacking fixture",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "two-layer stacking writes a CIF"
+    },
+    "cli:mof modify mixed": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the mixed-framework fixture",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "Zn to Co substitution writes a CIF"
+    },
+    "cli:mof adsorption force-field": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "host UFF/EQeq parameters are listed"
+    },
+    "cli:mof adsorption raspa": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "RASPA input directory is written"
+    },
+    "cli:mof database deduplicate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the CoRE MOF database fixture",
+      "material_set": "MOF-5 catalogue cell",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "two equal structures form one group"
     }
   }
 }
