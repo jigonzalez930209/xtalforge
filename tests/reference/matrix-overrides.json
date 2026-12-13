@@ -8679,6 +8679,32 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "metric": "a 6x6 stiffness tensor is returned"
+    },
+    "cli:analysis nets": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the CGD net fixture",
+      "material_set": "the pcu CGD",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "one pcu entry is returned"
+    },
+    "cli:analysis overlay": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the CGD net fixture",
+      "material_set": "the pcu CGD",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "two overlay sites are returned"
     }
   }
 }

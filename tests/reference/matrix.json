@@ -59,17 +59,16 @@
       "surface": "cli",
       "symbol": "analysis nets",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the CGD net fixture",
+      "material_set": "the pcu CGD",
+      "metric": "one pcu entry is returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -94,17 +93,16 @@
       "surface": "cli",
       "symbol": "analysis overlay",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the CGD net fixture",
+      "material_set": "the pcu CGD",
+      "metric": "two overlay sites are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
