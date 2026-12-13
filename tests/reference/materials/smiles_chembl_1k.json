@@ -13,9 +13,9 @@
  "summary": {
   "total": 1000,
   "rdkit_valid": 1000,
-  "parse_ok": 983,
-  "graph_matches": 570,
-  "isomeric_matches": 39
+  "parse_ok": 1000,
+  "graph_matches": 578,
+  "isomeric_matches": 41
  },
  "cases": [
   {
@@ -102,11 +102,11 @@
   {
    "smiles": "COCCOCCOCCOC(=O)C1(C(=O)OCCOCCOCCOC)C23C4=c5c6c7c8c9c%10c%11c%12c%13c9c9c%14c%15c%16c%17c%18c%19c%20c%21c%22c%23c%24c(c-%11c(c2c%24c2c%11c%24c%25c(c5c5c6c(c8%14)c%15c6c%17c(c%25c56)c5c%18c%21c(c%232)c%245)C%1113)C4C%107)C%12C%22C%201CN(CCOCCOCCN)CC%131C9C%19%16.Cl",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "COCCOCCOCCOC(C(1C23C4=c:5:c:6:c7:c:8:c:9:c%10:c:%11:c%12:c%13:c:9:c9:c:%14:c:%15:c%16:c:%17:c:%18:c%19:c%20:c:%21:c%22:c:%23:c:%24:c(C%12C%22C%20%12CN(CC%13%12C9C%19%16)CCOCCOCCN):c:%11:c(C4C%107):c2:c:%24:c:2:c4:c:7:c:9:c(C413):c:5:c:1:c:6:c(:c:%15:c:3:c:%17:c(:c:4:c:%18:c:%21:c(:c:7:4):c:%23:2):c:9:c:1:3):c:8:%14)C(OCCOCCOCCOC)=O)=O.Cl",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC(=O)NCCSC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCCN)NC(=O)[C@@H](NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H]1CCCN1C(=O)[C@H](N)Cc1ccccc1)C(C)C",
@@ -435,11 +435,11 @@
   {
    "smiles": "O=C([O-])CCc1cccc(SCC2O[C@@H]3O[C@@H]4C(CO)O[C@H](O[C@@H]5C(CO)O[C@H](O[C@@H]6C(CO)O[C@H](O[C@@H]7C(CO)O[C@H](O[C@@H]8C(CO)O[C@H](O[C@@H]9C(CO)O[C@H](O[C@@H]%10C(CO)O[C@H](O[C@H]2C(O)C3O)C(O)C%10O)C(O)C9O)C(O)C8O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)c1.[Na+]",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
+   "parse_ok": true,
+   "roundtrip": "O=C(CCc:1:c:c:c:c(:c:1)SCC1OC2OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC1C(C2O)O)CO)CO)CO)CO)CO)CO)CO)[O-].[Na+]",
+   "graph_match": true,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC[C@H](C)[C@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](CCN)NC(=O)[C@H](CCN)NC(=O)[C@H](CO)NC(=O)[C@@H](Cc1c[nH]c2ccccc12)NC(=O)[C@@H](CO)NC(=O)CNC(=O)[C@@H](CCN)NC(=O)[C@H](N)C(C)C)C(=O)N[C@@H](C(=O)N[C@@H](C)C(=O)O)[C@@H](C)CC",
@@ -1641,11 +1641,11 @@
   {
    "smiles": "COCCOCCOCCOC(=O)C1(C(=O)OCCOCCOCCOC)C23C4=C5c6c7c8c9c(c%10c%11c%12c%13c%14c%15c%16c%17c%18c%19c%20c%21c%22c%23c(c6c6c%22c%22c%20c(c%15%19)c%13c(c%129)c%22c86)C5C5C6c8c9c(c-%17c%12c8C5C%23C%21C%12%18)C5c8c-9c(c2c-%10c8C%112CN(CCOCCOCCN)CC%142C%165)C46)C713.Cl",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "COCCOCCOCCOC(C(1C23C4=C5c:6:c7:c:8:c:9:c(C713):c:1:c3:c:7:c:%10:c%11:c:%12:c%13:c:%14:c%15:c:%16:c:%17:c%18:c:%19:c%20:c(C5C5C%21c:%22:c:%23:c(C%24c:%25:c:%23:c(C4%21):c2:c:1:c:%25C31CN(CC%111C%13%24)CCOCCOCCN):c:%14:c1:c:%22C5C%20C%18C1%15):c:6:c:1:c:%19:c:2:c:%17:c(:c:%10:c(:c:2:c:8:1):c:7:9):c:%12:%16)C(OCCOCCOCCOC)=O)=O.Cl",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC(C)(C)OC(=O)NC(CCCCNC(=O)CNC(=O)OCc1ccccc1)C(=O)NC(CCCCNC(=O)CNC(=O)OCc1ccccc1)C(=O)NC(CCCCNC(=O)CNC(=O)OCc1ccccc1)C(=O)NC(CCCCNC(=O)CNC(=O)OCc1ccccc1)C(=O)O",
@@ -1821,11 +1821,11 @@
   {
    "smiles": "O=C([O-])CCc1ccc(SCC2O[C@@H]3O[C@@H]4C(CO)O[C@H](O[C@@H]5C(CO)O[C@H](O[C@@H]6C(CO)O[C@H](O[C@@H]7C(CO)O[C@H](O[C@@H]8C(CO)O[C@H](O[C@@H]9C(CO)O[C@H](O[C@@H]%10C(CO)O[C@H](O[C@H]2C(O)C3O)C(O)C%10O)C(O)C9O)C(O)C8O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)cc1.[Na+]",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
+   "parse_ok": true,
+   "roundtrip": "O=C(CCc:1:c:c:c(:c:c:1)SCC1OC2OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC1C(C2O)O)CO)CO)CO)CO)CO)CO)CO)[O-].[Na+]",
+   "graph_match": true,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC(C)C[C@H](NC(=O)[C@H](CC(C)C)NC(=O)CNC(=O)[C@H](C)NC(=O)[C@H](C)NC(=O)[C@H](CCCCN)NC(=O)CNC(=O)CCCCNC(=O)CCCCNC(=O)CCCCNC(=O)[C@H](CCCCN)NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(N)=O",
@@ -1947,11 +1947,11 @@
   {
    "smiles": "O=C(O)CN(CCOCCOCCN1CC23C4=c5c6c7c8c9c%10c%11c%12c%13c9c9c%14c%15c%16c%17c%18c%19c%20c%21c%22c%23c%24c(c-%11c(c2c%24c2c%11c%24c%25c(c5c5c6c(c8%14)c%15c6c%17c(c%25c56)c5c%18c%21c(c%232)c%245)C%113C1)C4C%107)C%12C%22C%201CN(CCOCCOCCN(CC(=O)O)CC(=O)O)CC%131C9C%19%16)CC(=O)O",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
-   "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "parse_ok": true,
+   "roundtrip": "O=C(CN(CC(O)=O)CCOCCOCCN1CC23C4=c:5:c:6:c7:c:8:c:9:c%10:c:%11:c%12:c%13:c:9:c9:c:%14:c:%15:c%16:c:%17:c:%18:c%19:c%20:c:%21:c%22:c:%23:c:%24:c(C%12C%22C%20%12CN(CC%13%12C9C%19%16)CCOCCOCCN(CC(O)=O)CC(O)=O):c:%11:c(C4C%107):c2:c:%24:c:2:c4:c:7:c:9:c(C43C1):c:5:c:1:c:6:c(:c:%15:c:3:c:%17:c(:c:4:c:%18:c:%21:c(:c:7:4):c:%23:2):c:9:c:1:3):c:8:%14)O",
+   "graph_match": true,
+   "isomeric_match": true,
+   "error": null
   },
   {
    "smiles": "CCCCCCCCCCCCCCNC(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]1CNC(=O)[C@@H]2CCCN2C(=O)[C@H]([C@H](C)CC)NC(=O)[C@H]([C@@H](C)O)NC(=O)CNC(=O)[C@H](CC(=O)O)NC(=O)CNC(=O)[C@H](CC(=O)O)NC(=O)CNC(=O)[C@@H]2CCCCN2C1=O",
@@ -2712,11 +2712,11 @@
   {
    "smiles": "C[C@@H]1O[C@@H](O[C@@H]2[C@@H](O)[C@H](O[C@@H]3[C@@H](O[C@@H]4OC[C@](O)(CO)[C@H]4O)[C@@H](O)[C@H](O[C@H]4[C@H](OC(=O)[C@]56CCC(C)(C)C[C@H]5C5=CC[C@@H]7[C@@]8(C)CC[C@H](O[C@@H]9O[C@H](CO[C@@H]%10OC[C@H](O)[C@H](O)[C@H]%10O)[C@@H](O)[C@H](O)[C@H]9O)C(C)(C)[C@@H]8CC[C@@]7(C)[C@]5(C)CC6)OC[C@@H](O)[C@@H]4O)O[C@H]3C)OC[C@@H]2O)[C@H](O)[C@H](O)[C@H]1O",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "CC1OC(C(C(C1O)O)O)OC1C(C(OCC1O)OC1C(C(C(OC1C)OC1C(OCC(C1O)O)OC(C12CCC(CC1C1=CCC3C(4CCC(C(C4CCC3(C1(CC2)C)C)(C)C)OC1OC(C(C(C1O)O)O)COC1OCC(C(C1O)O)O)C)(C)C)=O)O)OC1OCC(C1O)(CO)O)O",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)CC(=O)N(C)[C@H]3C[C@@H](C)O[C@@H](O[C@@H]4[C@@H](C)[C@H](O)[C@@H](C)C(=O)O[C@H](CC)[C@@](C)(O)[C@H](O)[C@@H](C)/C(=N\\OCOCCOC)[C@H](C)C[C@@]4(C)O)[C@@H]3O)[C@H]2O)[C@](C)(OC)C[C@@H](C)C(=O)[C@H](C)[C@@H](O)[C@]1(C)O",
@@ -4485,11 +4485,11 @@
   {
    "smiles": "C[C@H]1CC[C@@]2(OC1)O[C@H]1C[C@H]3[C@@H]4CC[C@H]5C[C@@H](O[C@@H]6[C@@H](O)[C@H](OC[C@H]7O[C@@H](O[C@@H]8[C@@H](O)[C@H](O[C@H]9[C@H](O)[C@@H](CO)O[C@@H](O[C@@H]%10[C@H](O)[C@@H](O[C@@H]%11O[C@@H](C)[C@H](O)[C@@H](O)[C@H]%11O)[C@H](O)O[C@@H]%10CO)[C@@H]9O[C@@H]9OC[C@H](O)[C@H](O)[C@H]9O)OC[C@H]8O)[C@H](O)[C@@H](O)[C@@H]7O)O[C@H]6CO)CC[C@]5(C)[C@H]4CC[C@]3(C)[C@H]1[C@@H]2C",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "CC1CCC(2OC3CC4C5CCC6CC(CCC6(C5CCC4(C3C2C)C)C)OC2C(C(OC2CO)OCC2OC(C(C(C2O)O)O)OC2C(C(OCC2O)OC2C(C(OC(C2OC2OCC(C(C2O)O)O)OC2C(C(C(OC2CO)O)OC2OC(C(C(C2O)O)O)C)O)CO)O)O)O)OC1",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CCCCCCCCCCC[C@H](CC(=O)N[C@H]1[C@H](OC[C@H](NC(=O)C[C@@H](CCCCCCCCCCC)OCCCCCCCCCC)C(=O)O)O[C@H](CO)[C@@H](OP(=O)(O)O)[C@@H]1OC(=O)C[C@@H](CCCCCCCCCCC)OCCCCCCCCCC)OCCCCCCCCCC",
@@ -4863,11 +4863,11 @@
   {
    "smiles": "COc1ccc2[nH]c3c(CN)cc4cc[n+](CCN5CCC(C6CCN(CC[n+]7ccc8cc(CN)c9[nH]c%10ccc(OC)cc%10c9c8c7)CC6)CC5)cc4c3c2c1.O=C(O)C(F)(F)F.O=C(O)C(F)(F)F.O=C(O)C(F)(F)F.O=C(O)C(F)(F)F.O=C([O-])C(F)(F)F.O=C([O-])C(F)(F)F",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "COc:1:c:c:c:2:n:c:3:c(:c:c:4:c:c:[n+](:c:c:4:c:3:c:2:c:1)CCN1CCC(CC1)C1CCN(CC1)CC[n+]:1:c:c:c:2:c:c(:c:3:n:c:4:c:c:c(:c:c:4:c:3:c:2:c:1)OC)CN)CN.O=C(C(F)(F)F)O.O=C(C(F)(F)F)O.O=C(C(F)(F)F)O.O=C(C(F)(F)F)O.O=C(C(F)(F)F)[O-].O=C(C(F)(F)F)[O-]",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1COC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(=O)N[C@H]1CCC[C@@H]1C(N)=O",
@@ -5034,11 +5034,11 @@
   {
    "smiles": "O=C(O)CN(CCOCCOCCN1CC23C4=C5c6c7c8c9c(c%10c%11c%12c%13c%14c%15c%16c%17c%18c%19c%20c%21c%22c%23c(c6c6c%22c%22c%20c(c%15%19)c%13c(c%129)c%22c86)C5C5C6c8c9c(c-%17c%12c8C5C%23C%21C%12%18)C5c8c-9c(c2c-%10c8C%112CN(CCOCCOCCN(CC(=O)O)CC(=O)O)CC%142C%165)C46)C73C1)CC(=O)O",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
-   "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "parse_ok": true,
+   "roundtrip": "O=C(CN(CC(O)=O)CCOCCOCCN1CC23C4=C5c:6:c7:c:8:c:9:c(C73C1):c:1:c3:c:7:c:%10:c%11:c:%12:c%13:c:%14:c%15:c:%16:c:%17:c%18:c:%19:c%20:c(C5C5C%21c:%22:c:%23:c(C%24c:%25:c:%23:c(C4%21):c2:c:1:c:%25C31CN(CC%111C%13%24)CCOCCOCCN(CC(O)=O)CC(O)=O):c:%14:c1:c:%22C5C%20C%18C1%15):c:6:c:1:c:%19:c:2:c:%17:c(:c:%10:c(:c:2:c:8:1):c:7:9):c:%12:%16)O",
+   "graph_match": true,
+   "isomeric_match": true,
+   "error": null
   },
   {
    "smiles": "CCCC[C@H](NC(=O)[C@@H]1CCCN1C(=O)CNC(=O)[C@@H]1C/C=C\\C[C@H](NC(=O)[C@@H]2CCCN2C(=O)[C@H](CCCNC(=N)N)NC(=O)[C@@H]2CCC(=O)N2)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CO)C(=O)N[C@@H](Cc2cnc[nH]2)C(=O)N1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
@@ -5655,11 +5655,11 @@
   {
    "smiles": "O=C(O)CCc1cccc(SCC2O[C@@H]3O[C@@H]4C(CO)O[C@H](O[C@@H]5C(CO)O[C@H](O[C@@H]6C(CO)O[C@H](O[C@@H]7C(CO)O[C@H](O[C@@H]8C(CO)O[C@H](O[C@@H]9C(CO)O[C@H](O[C@@H]%10C(CO)O[C@H](O[C@H]2C(O)C3O)C(O)C%10O)C(O)C9O)C(O)C8O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)c1",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
+   "parse_ok": true,
+   "roundtrip": "O=C(CCc:1:c:c:c:c(:c:1)SCC1OC2OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC1C(C2O)O)CO)CO)CO)CO)CO)CO)CO)O",
+   "graph_match": true,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC(=O)NCSC[C@@H]1NC(=O)[C@H]([C@@H](C)O)NC(=O)[C@@H](NC(C)=O)CCC(=O)NC[C@@H](C(=O)N[C@@H](Cc2c[nH]cn2)C(=O)O)NC(=O)[C@H](CCCNC(=N)N)NC(=O)[C@H](Cc2cccc3ccccc23)NC(=O)[C@H]([C@@H](C)O)NC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CCCNC(=N)N)NC1=O",
@@ -5673,11 +5673,11 @@
   {
    "smiles": "COCCOCCOCCOC(=O)C1(C(=O)OCCOCCOCCOC)C23C4=C5c6c7c8c9c(c%10c%11c%12c%13c%14c%15c%16c%17c%18c%19c%20c%21c%22c%23c(c6c6c%22c%22c%20c(c%15%19)c%13c(c%129)c%22c86)C5C5C6c8c9c(c-%17c%12c8C5C%23C%21C%12%18)C5c8c-9c(c2c-%10c8C%112CN(CCOCCOCCN)CC%142C%165)C46)C713",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "COCCOCCOCCOC(C(1C23C4=C5c:6:c7:c:8:c:9:c(C713):c:1:c3:c:7:c:%10:c%11:c:%12:c%13:c:%14:c%15:c:%16:c:%17:c%18:c:%19:c%20:c(C5C5C%21c:%22:c:%23:c(C%24c:%25:c:%23:c(C4%21):c2:c:1:c:%25C31CN(CC%111C%13%24)CCOCCOCCN):c:%14:c1:c:%22C5C%20C%18C1%15):c:6:c:1:c:%19:c:2:c:%17:c(:c:%10:c(:c:2:c:8:1):c:7:9):c:%12:%16)C(OCCOCCOCCOC)=O)=O",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CSCC[C@H](NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](N)Cc2ccccc2)C(=O)N[C@@H](CC(=O)O)C(=O)NCC(=O)N[C@@H](Cc2ccccc2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@@H](C)C(=O)N1)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@H](C(=O)O)C(C)C",
@@ -6861,11 +6861,11 @@
   {
    "smiles": "O=C(O)Cc1ccc(SCC2O[C@@H]3O[C@@H]4C(CO)O[C@H](O[C@@H]5C(CO)O[C@H](O[C@@H]6C(CO)O[C@H](O[C@@H]7C(CO)O[C@H](O[C@@H]8C(CO)O[C@H](O[C@@H]9C(CO)O[C@H](O[C@@H]%10C(CO)O[C@H](O[C@H]2C(O)C3O)C(O)C%10O)C(O)C9O)C(O)C8O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)cc1",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
+   "parse_ok": true,
+   "roundtrip": "O=C(Cc:1:c:c:c(:c:c:1)SCC1OC2OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC1C(C2O)O)CO)CO)CO)CO)CO)CO)CO)O",
+   "graph_match": true,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)C[C@@](O)(C(=O)CO)C[C@@H]3O[C@H]1C[C@H](NCC(=O)OCc2cc(C)cc(COC(=O)c3ccc(C(=C(c4ccccc4)c4ccccc4)c4ccccc4)cc3)c2OCc2ccc(B3OC(C)(C)C(C)(C)O3)cc2)[C@H](O)[C@H](C)O1",
@@ -7059,11 +7059,11 @@
   {
    "smiles": "O=C(O)C(F)(F)F.O=C(O)C(F)(F)F.O=C(O)C(F)(F)F.O=C(O)C(F)(F)F.[3H]CC([3H])C(=O)NC1CN(CCCCC2CCN(CC(=O)N3c4ccccc4NC(=O)c4ccccc43)CC2)CCN(CCCCC2CCN(CC(=O)N3c4ccccc4NC(=O)c4ccccc43)CC2)C1",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "O=C(C(F)(F)F)O.O=C(C(F)(F)F)O.O=C(C(F)(F)F)O.O=C(C(F)(F)F)O.[H]CC(C(NC1CN(CCN(C1)CCCCC1CCN(CC1)CC(N1c:2:c:c:c:c:c:2NC(c:2:c:c:c:c:c:21)=O)=O)CCCCC1CCN(CC1)CC(N1c:2:c:c:c:c:c:2NC(c:2:c:c:c:c:c:21)=O)=O)=O)[H]",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "bad bracket element')"
+   "error": null
   },
   {
    "smiles": "Cn1cc(NC(=O)c2cc(NC(=O)c3nc(NC(=O)c4cc(NC(=O)[C@H](N)CCNC(=O)c5nc(NC(=O)c6cc(NC(=O)c7cc(NC(=O)c8sccc8Cl)cn7C)cn6C)cn5C)cn4C)cn3C)cn2C)cc1C(=O)NCCCCCCCNC(=O)c1cccc(C(=O)O)c1",
@@ -7842,11 +7842,11 @@
   {
    "smiles": "O=C(O)c1ccc(SCC2O[C@@H]3O[C@@H]4C(CO)O[C@H](O[C@@H]5C(CO)O[C@H](O[C@@H]6C(CO)O[C@H](O[C@@H]7C(CO)O[C@H](O[C@@H]8C(CO)O[C@H](O[C@@H]9C(CO)O[C@H](O[C@@H]%10C(CO)O[C@H](O[C@H]2C(O)C3O)C(O)C%10O)C(O)C9O)C(O)C8O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)cc1",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
+   "parse_ok": true,
+   "roundtrip": "O=C(c:1:c:c:c(:c:c:1)SCC1OC2OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC3C(OC(C(C3O)O)OC1C(C2O)O)CO)CO)CO)CO)CO)CO)CO)O",
+   "graph_match": true,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CSCC[C@H](NC(=O)[C@H](CC(C)C)NC(=O)CNC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](NC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CCC(N)=O)NC(=O)[C@H]1CCCN1C(=O)[C@H](CCCCN)NC(=O)[C@@H]1CCCN1C(=O)[C@@H](N)CCCN=C(N)N)[C@H]1CCc2ccccc21)C(N)=O",
@@ -7923,11 +7923,11 @@
   {
    "smiles": "NC1C(=O)NC2Cc3ccc(c(Cl)c3)Oc3cc4cc(c3O)Oc3ccc(cc3Cl)C(O)C3NC(=O)C(NC(=O)C4NC(=O)C(NC2=O)c2cc(O)cc(c2)Oc2cc1ccc2O)c1ccc(O)c(c1)-c1c(cc(O)c(CNC2C4CC5CC(C4)CC2C5)c1O)[C@H](C(=O)O)NC3=O",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
-   "graph_match": false,
+   "parse_ok": true,
+   "roundtrip": "NC1C(NC2Cc:3:c:c:c(Oc:4:c:c5:c:c(Oc:6:c:c:c(C(C7NC(C(c:8:c:c:c(:c(:c:9:c(C(NC7=O)C(O)=O):c:c(:c(:c:9O)CNC7C9CC%10CC(CC7C%10)C9)O):c:8)O)NC(C5NC(C(c:5:c:c(:c:c(Oc:7:c:c1:c:c:c:7O):c:5)O)NC2=O)=O)=O)=O)O):c:c:6Cl):c:4O):c(:c:3)Cl)=O",
+   "graph_match": true,
    "isomeric_match": false,
-   "error": "more than nine ring closures are open at once')"
+   "error": null
   },
   {
    "smiles": "COC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H]1O[C@@H](O[C@H]2[C@H](O[C@H]3CC[C@]4(C)[C@H]5C(=O)C=C6[C@@H]7C[C@@](C)(C(=O)N[C@@H](Cc8ccc(O)cc8)C(=O)OC)CC[C@]7(C)CC[C@@]6(C)[C@]5(C)CC[C@H]4C3(C)C)O[C@H](C(=O)N[C@@H](Cc3ccc(O)cc3)C(=O)OC)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
@@ -8391,11 +8391,11 @@
   {
    "smiles": "COc1ccc2[nH]c3c(CNC(=O)[C@@H](N)CCC(=O)O)cc4cc[n+](CCN5CCC(C6CCN(CC[n+]7ccc8cc(CNC(=O)[C@@H](N)CCC(=O)O)c9[nH]c%10ccc(OC)cc%10c9c8c7)CC6)CC5)cc4c3c2c1.CS(=O)(=O)O.CS(=O)(=O)O.CS(=O)(=O)[O-].CS(=O)(=O)[O-]",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "COc:1:c:c:c:2:n:c:3:c(:c:c:4:c:c:[n+](:c:c:4:c:3:c:2:c:1)CCN1CCC(CC1)C1CCN(CC1)CC[n+]:1:c:c:c:2:c:c(:c:3:n:c:4:c:c:c(:c:c:4:c:3:c:2:c:1)OC)CNC(C(CCC(O)=O)N)=O)CNC(C(CCC(O)=O)N)=O.CS(O)(=O)=O.CS(O)(=O)=O.CS([O-])(=O)=O.CS([O-])(=O)=O",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "C#CCCC(=O)N[C@@H](CCCCNC(C)=O)C(=O)N[C@@H](C)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H](CO)C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](CSC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CCC=C(C)C)C(N)=O",
@@ -8688,11 +8688,11 @@
   {
    "smiles": "C[C@@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](OC[C@H]3O[C@@H](OC(=O)[C@]45CCC(C)(C)C[C@H]4C4=CC[C@@H]6[C@@]7(C)CC[C@H](O[C@H]8OC[C@H](O)[C@H](O[C@@H]9O[C@H](CO)[C@@H](O[C@@H]%10O[C@H](CO)[C@@H](O)[C@H](O)[C@H]%10O)[C@H](O)[C@H]9O)[C@H]8O)C(C)(C)[C@@H]7CC[C@@]6(C)[C@]4(C)CC5)[C@H](O)[C@@H](O)[C@@H]3O)O[C@@H]2CO)[C@H](O)[C@H](O)[C@H]1O",
    "rdkit_valid": true,
-   "parse_ok": false,
-   "roundtrip": null,
+   "parse_ok": true,
+   "roundtrip": "CC1OC(C(C(C1O)O)O)OC1C(C(C(OC1CO)OCC1OC(C(C(C1O)O)O)OC(C12CCC(CC1C1=CCC3C(4CCC(C(C4CCC3(C1(CC2)C)C)(C)C)OC1OCC(C(C1O)OC1OC(C(C(C1O)O)OC1OC(C(C(C1O)O)O)CO)CO)O)C)(C)C)=O)O)O",
    "graph_match": false,
    "isomeric_match": false,
-   "error": "unsupported SMILES atom '%'\")"
+   "error": null
   },
   {
    "smiles": "CC[C@H](C)[C@H](NC(=O)[C@H](CCCCN)NC(=O)[C@H](CCCCN)NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)CCCCN)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(N)=O)C(C)C",
