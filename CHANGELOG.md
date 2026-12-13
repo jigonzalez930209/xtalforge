@@ -410,6 +410,12 @@ essential release, then `0.x.y`).
   the JSON/YAML fixtures, the active-learning workflow and the search
   workflow; interrupted and resumed runs write byte-identical outputs to an
   uninterrupted run.
+- Provenance validation (Task 24.13.6): `Provenance::sha256` hashes the
+  deterministic canonical JSON, a fixed record digests to
+  `b0236921d96037747f1f987d48d615e56413c40a36b19bf4aa005406db1e7622` in Rust
+  and Python, and the CIF, extxyz, project and structure-JSON writers
+  round-trip the exact record text and digest. The CLI and Python extraction
+  paths are covered by new tests.
 
 ### Fixed
 
