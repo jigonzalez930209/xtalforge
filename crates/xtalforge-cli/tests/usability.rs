@@ -199,3 +199,46 @@ fn molecule_sketch_fragment_and_guest_commands_run() {
     ]);
     assert!(guest.status.success());
 }
+
+#[test]
+fn skill_and_model_catalogues_are_available() {
+    let output = run(&["--json", "skill", "list"]);
+    assert!(output.status.success());
+    let list: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(list.as_array().is_some_and(|items| items.len() >= 3));
+
+    let output = run(&["--json", "skill", "path"]);
+    assert!(output.status.success());
+    let path: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(
+        path["path"]
+            .as_str()
+            .is_some_and(|value| value.contains("skill"))
+    );
+
+    let output = run(&["--json", "skill", "show", "SKILL.md"]);
+    assert!(output.status.success());
+    let document: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(
+        document["body"]
+            .as_str()
+            .is_some_and(|body| body.contains("xtalforge"))
+    );
+
+    let directory = std::env::temp_dir().join(format!("xtalforge-skill-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    let output = run(&[
+        "--json",
+        "skill",
+        "install",
+        directory.to_str().expect("utf8"),
+    ]);
+    assert!(output.status.success());
+    assert!(directory.join("SKILL.md").exists());
+    let _ = std::fs::remove_dir_all(&directory);
+
+    let output = run(&["--json", "models", "list"]);
+    assert!(output.status.success());
+    let models: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(models.as_array().is_some_and(|items| !items.is_empty()));
+}
