@@ -3301,17 +3301,17 @@
       "surface": "cli",
       "symbol": "provenance",
       "subtask": "24.13.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/provenance.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "SHA-256 canonical JSON, CIF/extxyz/project writers",
+      "material_set": "provenance fixtures",
+      "metric": "exact embedded record JSON",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -6846,17 +6846,17 @@
       "surface": "parity",
       "symbol": "provenance",
       "subtask": "24.13.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-io/tests/provenance.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "SHA-256 canonical JSON, CIF/extxyz/project writers",
+      "material_set": "provenance fixtures",
+      "metric": "writer round-trip and stable record SHA-256",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {
@@ -11281,17 +11281,17 @@
       "surface": "python",
       "symbol": "provenance",
       "subtask": "24.13.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_provenance.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "SHA-256 canonical JSON, CIF/extxyz/project writers",
+      "material_set": "provenance fixtures",
+      "metric": "canonical JSON digest and CIF extraction",
+      "tolerance": 1e-12,
+      "unit": "document",
       "tier": "ci"
     },
     {

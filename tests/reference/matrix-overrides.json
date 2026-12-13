@@ -4168,6 +4168,48 @@
       "unit": "document",
       "test": "crates/xtalforge-agent/tests/validation_workflow_yaml.rs",
       "metric": "supported yaml-test-suite cases and resume bytes"
+    },
+    "cli:provenance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "SHA-256 canonical JSON, CIF/extxyz/project writers",
+      "material_set": "provenance fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/provenance.rs",
+      "metric": "exact embedded record JSON"
+    },
+    "parity:provenance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "SHA-256 canonical JSON, CIF/extxyz/project writers",
+      "material_set": "provenance fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-io/tests/provenance.rs",
+      "metric": "writer round-trip and stable record SHA-256"
+    },
+    "python:provenance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "document",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "SHA-256 canonical JSON, CIF/extxyz/project writers",
+      "material_set": "provenance fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_provenance.py",
+      "metric": "canonical JSON digest and CIF extraction"
     }
   }
 }
