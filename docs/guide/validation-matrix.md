@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 307
-- Pending (`todo`): 609
+- Validated (`done`): 318
+- Pending (`todo`): 598
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -331,12 +331,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:md` | parity | 24.7.6 | L1, L2 | ASE 3.29.0 VelocityVerlet and canonical invariants | 1e-06 angstrom | ci | done |
 | `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 1e-06 relative | ci | done |
 | `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
-| `parity:ml_active_workflow` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ml_active_workflow` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 document | ci | done |
 | `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:ml_descriptors` | parity | 24.4.5 | L1 | self-consistency | 1e-06 absolute | ci | done |
 | `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
-| `parity:ml_predict` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:ml_select` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:ml_predict` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 relative | ci | done |
+| `parity:ml_select` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 index | ci | done |
 | `parity:ml_split` | parity | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
 | `parity:models` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mof_charge_balance` | parity | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -372,7 +372,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:net_invariants` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 0.0001 degrees | ci | done |
 | `parity:node_entry` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:onnx_inference` | parity | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 1e-09 absolute | ci | done |
 | `parity:orderings` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -571,13 +571,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mesh_gltf` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mesh_obj` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mesh_stl` | python | 24.2.10 | L0, L2 | trimesh 5.2.4 | 1e-06 relative | ci | done |
-| `python:ml_active_workflow` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_active_workflow` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 document | ci | done |
 | `python:ml_backends` | python | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_import` | python | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
-| `python:ml_predict` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_predict` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 relative | ci | done |
 | `python:ml_predict_dataset` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:ml_read_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:ml_select` | python | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 index | ci | done |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
 | `python:ml_write_parquet` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:mof_blocks` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -615,7 +615,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:net_overlay` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:neutron_powder` | python | 24.10.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:onnx_predict` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `python:orderings` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:oxidation_states` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
@@ -809,12 +809,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mesh_gltf` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_obj` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mesh_stl` | wasm | 24.2.10 | L0, L2 | xtalforge view mesh | 1e-06 relative | ci | done |
-| `wasm:ml_active_workflow_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ml_active_workflow_info` | wasm | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 document | ci | done |
 | `wasm:ml_import_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 1e-09 angstrom | ci | done |
 | `wasm:ml_parquet_read_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:ml_parquet_write_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ml_predict_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:ml_select_info` | wasm | 24.13.4 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:ml_predict_info` | wasm | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 relative | ci | done |
+| `wasm:ml_select_info` | wasm | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 index | ci | done |
 | `wasm:ml_split_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 1e-09 angstrom | ci | done |
 | `wasm:mof_blocks_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:mof_charge_balance` | wasm | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
