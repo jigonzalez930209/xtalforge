@@ -38,7 +38,7 @@ significant digits) and the summed cell volume with the lattice volume within
 
 ## Coordination and shape measures
 
-Three strategies are available:
+Four strategies are available:
 
 - `cutoff`: every neighbor within a distance.
 - `voronoi`: faces with a solid angle above a threshold.
@@ -48,6 +48,13 @@ Three strategies are available:
   shell. Pairs in the same class or without a tabulated electronegativity get
   `c = 1`. This is a documented approximation of pymatgen CrystalNN, not a
   bit-identical port.
+- `crystalnn_exact`: the pymatgen-compatible pipeline. The Voronoi faces use
+  exact spherical-polygon solid angles, the weight is
+  `Omega/Omega_max * Omega/area * (1 + 3*sqrt(|X_a - X_b|/3.3))`, the covalent
+  radii define the `+0.5 A` full and `+1.0 A` zero distance cutoffs, weights
+  are rounded to three decimals, and the coordination number is the maximum
+  of the semicircle-integral bin scores. The six L3 materials match pymatgen;
+  the remaining CoRE deviations are recorded in the validation report.
 
 Continuous shape measures compare the neighbor vectors with ideal polyhedra
 of the same size. Both sets are centred and normalized to unit RMS radius; the
