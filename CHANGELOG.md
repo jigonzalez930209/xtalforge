@@ -481,8 +481,10 @@ essential release, then `0.x.y`).
   feature validation test. The CLI net-analysis and overlay rows are backed by
   the phase 3 analysis test. The Python agent session, DOS, document,
   build-document, cart, jsonable and interop rows and the WASM in-memory
-  workflow row are backed by the new agent, engine and workflow tests. The
-  matrix now records 668 done and 248 pending.
+  workflow row are backed by the new agent, engine and workflow tests. The CLI
+  ML graph/SOAP/ACSF/MBTR/MOF-feature, active-workflow, import, split and
+  Parquet rows are backed by the ML command test. The matrix now records 679
+  done and 237 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
