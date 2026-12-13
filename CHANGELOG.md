@@ -66,12 +66,12 @@ essential release, then `0.x.y`).
 - FF parity rows (Task 24.14.1): vibrations, thermochemistry, optimization
   and UFF typing are now marked validated against their existing analytic
   and UFF reference tests.
-- SMILES campaign (Tasks 24.11.8/24.11.9/24.11.10/24.11.11): the ChemBL
+- SMILES campaign (Tasks 24.11.8/24.11.9/24.11.10/24.11.11/24.11.12): the ChemBL
   1,000-molecule set parses 1000/1000, produces RDKit-parseable strings for
   all 1,000 and matches the heavy-atom graph in 1000/1000 cases. Isotope and
-  stereo markers are preserved; the isomeric match is 77/1,000 because the
-  writer reorders neighbours and does not correct `@`/`@@` parity, tracked in
-  Task 24.11.12.
+  stereo markers are preserved and the branch-order parity is corrected, so
+  the isomeric match reaches 895/1,000. Ring-closure and double-bond stereo
+  remain in Task 24.11.14.
 - IR/Raman selection rules (Task 24.10.9): a new `selection_rules` analysis
   projects each real mode onto the vector and symmetric rank-2
   representations using the point-group operations and atom permutations.
