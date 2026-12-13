@@ -149,6 +149,63 @@ fn structure_json_carries_provenance() {
 }
 
 #[test]
+fn every_embedding_writer_preserves_the_record_digest() {
+    let record = record();
+    let expected = record.sha256().unwrap();
+    let canonical = record.to_json().unwrap();
+    let attached = record.attach(&structure()).unwrap();
+
+    let cif = write_cif(&attached).unwrap();
+    let extracted = provenance(&cif).unwrap().unwrap();
+    assert_eq!(extracted.sha256().unwrap(), expected);
+    assert_eq!(extracted.to_json().unwrap(), canonical);
+    assert_eq!(
+        Provenance::from_structure(&read_cif(&cif).unwrap())
+            .unwrap()
+            .unwrap()
+            .sha256()
+            .unwrap(),
+        expected
+    );
+
+    let xyz = write_xyz(&attached).unwrap();
+    let extracted = provenance(&xyz).unwrap().unwrap();
+    assert_eq!(extracted.sha256().unwrap(), expected);
+    assert_eq!(extracted.to_json().unwrap(), canonical);
+    assert_eq!(
+        Provenance::from_structure(&read_xyz(&xyz).unwrap())
+            .unwrap()
+            .unwrap()
+            .sha256()
+            .unwrap(),
+        expected
+    );
+
+    let parts = ProjectParts::from_structure(
+        &structure(),
+        None,
+        None,
+        None,
+        None,
+        Some(json!({"selection": [0]})),
+    )
+    .unwrap()
+    .with_provenance(&record)
+    .unwrap();
+    let bytes = write_project(&parts).unwrap();
+    assert_eq!(
+        provenance(&bytes).unwrap().unwrap().sha256().unwrap(),
+        expected
+    );
+
+    let document = attached.to_document().to_json().unwrap();
+    assert_eq!(
+        provenance(&document).unwrap().unwrap().sha256().unwrap(),
+        expected
+    );
+}
+
+#[test]
 fn malformed_payloads_are_rejected() {
     let broken_xyz = XYZ.replace(
         "Properties=species:S:1:pos:R:3",
