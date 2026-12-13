@@ -1724,7 +1724,9 @@ Rules:
   Zeo++ reference tables and the platform fixtures. The hydrogen placement
   and preparation rows (`add_hydrogens`, `hydrogens`, `hydrogens_info`,
   `hydrogens_text`, `ff_prepare`) are backed by the methane and Si surface
-  tests. The remaining rows still need one reference case per surface.
+  tests. The `special_quasirandom` rows are backed by the pair/triplet
+  correlation fixtures and the deterministic Zn/O assignment. The remaining
+  rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
