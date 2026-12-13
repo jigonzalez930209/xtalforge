@@ -1,6 +1,7 @@
 """ML inference, ONNX and selection validation (Task 24.13.4)."""
 
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -182,3 +183,22 @@ def test_ml_active_workflow_is_deterministic() -> None:
     assert steps[1]["arguments"]["options"]["seed"] == 0
     assert steps[3]["arguments"]["batch"] == 4
     assert steps[3]["arguments"]["rounds"] == 2
+
+
+def test_ml_predict_dataset() -> None:
+    text = (ROOT / "tests" / "external" / "tmqm" / "REJFUL_tmQM.xyz").read_text()
+    imported = xtalforge.ml_import(text, "extxyz", "tmqm")
+    model = json.dumps(
+        {
+            "name": "linear",
+            "weights": [0.01] * 50,
+            "bias": 0.0,
+            "mean": [],
+            "scale": [],
+        }
+    )
+    result = xtalforge.ml_predict_dataset(imported["dataset"], model)
+    prediction = result["prediction"]
+    assert prediction["ids"] == ["extxyz-0"]
+    assert len(prediction["predictions"]) == 1
+    assert math.isfinite(prediction["predictions"][0])
