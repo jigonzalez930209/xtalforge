@@ -45,7 +45,7 @@ use serde::{Deserialize, Serialize};
 use crate::elements::element_by_symbol;
 use crate::local::crystal_nn::crystal_nn_exact_shell;
 use crate::local::shapes::{ShapeMeasure, shape_measures};
-use crate::local::voronoi::{VoronoiNeighbor, voronoi};
+use crate::local::voronoi::{VoronoiNeighbor, voronoi, voronoi_exact};
 use crate::{Error, P1Atom, Structure};
 
 /// Width of the Gaussian distance term, in Angstrom.
@@ -64,6 +64,13 @@ pub enum CoordinationStrategy {
     Cutoff(f64),
     /// Voronoi faces with a solid angle above the threshold.
     Voronoi {
+        /// Cutoff in Angstrom.
+        cutoff: f64,
+        /// Minimum solid angle in steradians.
+        solid_angle_min: f64,
+    },
+    /// Voronoi faces with exact spherical-polygon solid angles.
+    VoronoiExact {
         /// Cutoff in Angstrom.
         cutoff: f64,
         /// Minimum solid angle in steradians.
@@ -163,6 +170,24 @@ pub fn coordination(
             solid_angle_min,
         } => {
             let report = voronoi(structure, cutoff)?;
+            let Some(cell) = report.cells.get(index) else {
+                return Err(Error::InvalidInput(format!(
+                    "no Voronoi cell for atom {index}"
+                )));
+            };
+            let list = cell
+                .neighbors
+                .iter()
+                .filter(|neighbor| neighbor.solid_angle >= solid_angle_min)
+                .map(to_neighbor)
+                .collect();
+            (list, true)
+        }
+        CoordinationStrategy::VoronoiExact {
+            cutoff,
+            solid_angle_min,
+        } => {
+            let report = voronoi_exact(structure, cutoff)?;
             let Some(cell) = report.cells.get(index) else {
                 return Err(Error::InvalidInput(format!(
                     "no Voronoi cell for atom {index}"

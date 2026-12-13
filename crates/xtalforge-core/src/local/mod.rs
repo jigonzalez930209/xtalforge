@@ -14,4 +14,6 @@ pub use rdf::{
     bond_angle_distribution, fingerprint, radial_distribution,
 };
 pub use shapes::{ShapeMeasure, shape_measures};
-pub use voronoi::{VoronoiCell, VoronoiNeighbor, VoronoiReport, radical_voronoi, voronoi};
+pub use voronoi::{
+    VoronoiCell, VoronoiNeighbor, VoronoiReport, radical_voronoi, voronoi, voronoi_exact,
+};
