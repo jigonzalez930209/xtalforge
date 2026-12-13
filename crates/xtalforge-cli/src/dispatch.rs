@@ -363,13 +363,7 @@ pub(crate) fn run(cli: &Cli) -> Result<(), CliError> {
                 symprec,
                 angle_tolerance,
                 hall_number,
-            } => symmetry::detect(
-                cli,
-                path,
-                *symprec,
-                angle_tolerance.map(f64::to_radians),
-                *hall_number,
-            ),
+            } => symmetry::detect(cli, path, *symprec, *angle_tolerance, *hall_number),
             SymmetryAction::P1 { path, out, format } => {
                 symmetry::p1(cli, path, out.as_deref(), *format)
             }

@@ -29,7 +29,8 @@ pub(crate) fn detect(
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
     let options = SymmetryOptions {
         symprec,
-        angle_tolerance,
+        angle_tolerance_degrees: angle_tolerance,
+        angle_tolerance: None,
         setting: hall_number.map_or(SettingChoice::Spglib, SettingChoice::HallNumber),
     };
     let dataset = detect_symmetry(&structure, options).map_err(CliError::core)?;
