@@ -1394,9 +1394,10 @@ Rules:
   22-molecule round-trip already pass in `validation_smiles_rdkit.rs`.
   Result: the ChemBL 1,000-molecule campaign parses **1000/1000**, produces
   RDKit-parseable strings for all 1,000 and matches the heavy-atom graph in
-  999 cases. The single graph difference is the explicit `[3H]` hydrogen,
-  which RDKit collapses differently. The isomeric match is 68/1,000 because
-  stereo and isotope labels are not retained; tracked in Task 24.11.11.
+  **1000/1000** cases. Isotope and stereo markers are preserved; the isomeric
+  match is 77/1,000 because the depth-first writer reorders neighbours and
+  the `@`/`@@` parity is not yet corrected. The OpenSMILES cases and the
+  embedded geometry on the full set remain in Tasks 24.11.12 and 24.11.13.
 - [x] 24.11.9 `%nn` ring closures and isotope prefixes
   Description: parse `%10`-style ring closures and `[2H]`/`[3H]` isotope
   prefixes, then re-run the 1,000-molecule campaign.
@@ -1411,9 +1412,19 @@ Rules:
   so all 1,000 round-trips are RDKit-parseable and 999 match the heavy-atom
   graph. The remaining graph difference is explicit `[3H]`; stereo and
   isotope preservation is tracked in Task 24.11.11.
-- [ ] 24.11.11 Stereo and isotope preservation
+- [x] 24.11.11 Stereo and isotope preservation
   Description: retain `@`/`@@`, isotope labels and explicit hydrogen counts
   through the writer so the isomeric match rate rises above 68/1,000.
+  Result: isotope labels are written as `[2H]`/`[13C]`, stereo markers as
+  `@`/`@@`, and the graph match reaches 1000/1000. The isomeric match rose to
+  77/1,000; the remaining gap is neighbour-order parity, tracked in
+  Task 24.11.12.
+- [ ] 24.11.12 Stereo parity correction in the writer
+  Description: account for the depth-first neighbour permutation when
+  emitting `@`/`@@` so the isomeric match rate rises above 77/1,000.
+- [ ] 24.11.13 OpenSMILES conformance and full-set geometry
+  Description: add the OpenSMILES case set and the ETKDG+MMFF geometry check
+  on the 1,000 ChemBL molecules.
   Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
   CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
