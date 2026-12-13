@@ -493,7 +493,10 @@ essential release, then `0.x.y`).
   and batch-selection rows are backed by the ML test. The Python dataset
   prediction row is backed by the ML validation test. The CLI MCP/skill, Rust
   agent capabilities/verbs/run and Python/WASM agent rows are backed by the
-  agent, MCP and skill tests. The matrix now records 700 done and 216 pending.
+  agent, MCP and skill tests. The CLI capabilities, completions, man, formats,
+  modules and model rows and the Rust/Python/WASM deprecation, set-threads and
+  ML-backend rows are backed by the CLI, docs, freeze, deprecation and
+  usability tests. The matrix now records 711 done and 205 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
