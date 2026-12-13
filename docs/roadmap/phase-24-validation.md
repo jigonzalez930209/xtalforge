@@ -1750,8 +1750,10 @@ Rules:
   the WASM integration tests. The typed `P1Cell`, `PxrdPattern`,
   `PorosityReport` and `OptimizeResult` wrappers are backed by the object API
   tests. The analysis electron/neutron, derivative, substitution and project
-  pack/extract CLI rows are backed by the phase 19 and phase 3 tests. The
-  remaining rows still need one reference case per surface.
+  pack/extract CLI rows are backed by the phase 19 and phase 3 tests. The WASM
+  prototype/functionalization, powder-cell, disorder, primitive/reduce CIF,
+  mesh text, carbon recipe and preparation rows are backed by the new WASM
+  tests. The remaining rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
