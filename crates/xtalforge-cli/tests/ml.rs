@@ -13,9 +13,17 @@ const SI: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/corpus/simple/Si.cif"
 );
+const FE: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/corpus/simple/Fe.cif"
+);
 const EXTXYZ: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/external/tmqm/REJFUL_tmQM.xyz"
+);
+const ONNX: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../xtalforge-ml/data/onnx_linear.onnx"
 );
 
 fn run(args: &[&str]) -> Output {
@@ -102,5 +110,76 @@ fn ml_dataset_roundtrip_runs() {
     ]);
     assert!(output.status.success());
     assert!(roundtrip.exists());
+
+    let model = directory.join("model.json");
+    let weights = vec![0.01_f64; 50];
+    std::fs::write(
+        &model,
+        serde_json::json!({"name":"linear","weights":weights,"bias":0.0,"mean":[],"scale":[]})
+            .to_string(),
+    )
+    .expect("model");
+    let predicted = directory.join("predicted.jsonl");
+    let output = run(&[
+        "ml",
+        "predict",
+        dataset.to_str().expect("utf8"),
+        "--model",
+        model.to_str().expect("utf8"),
+        "--features",
+        "soap",
+        "--out",
+        predicted.to_str().expect("utf8"),
+    ]);
+    assert!(output.status.success());
+    assert!(
+        std::fs::read_to_string(&predicted)
+            .expect("predicted")
+            .contains("predicted")
+    );
+
+    let table = directory.join("features.json");
+    std::fs::write(
+        &table,
+        r#"{"features":[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],
+            "uncertainties":[0.1,0.2,0.3,0.4]}"#,
+    )
+    .expect("table");
+    let selected = json(run(&[
+        "--json",
+        "ml",
+        "select",
+        table.to_str().expect("utf8"),
+        "--batch",
+        "2",
+    ]));
+    assert_eq!(selected.as_array().map(Vec::len), Some(2));
+
     let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
+fn onnx_predict_and_energy_run() {
+    let prediction = json(run(&[
+        "--json",
+        "ml",
+        "onnx-predict",
+        ONNX,
+        "--features",
+        "[1,2,3,4,5,6]",
+        "--n-features",
+        "6",
+    ]));
+    assert_eq!(prediction, serde_json::json!([2.25]));
+    let energy = json(run(&[
+        "--json",
+        "ml",
+        "onnx-energy",
+        FE,
+        "--model",
+        ONNX,
+        "--n-features",
+        "6",
+    ]));
+    assert!(energy["energy_ev"].as_f64().is_some_and(f64::is_finite));
 }
