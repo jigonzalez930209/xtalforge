@@ -148,7 +148,7 @@ fails when an export has no row or a `done` row has no test.
 | Born-charge IR | diatomic and water | analytic dipole derivative | 1e-6 intensity match | `crates/xtalforge-ff/tests/ir_born.rs` |
 | Raman powder | synthetic tensors | analytic powder average | closed-form activity and broadening | `crates/xtalforge-ff/tests/raman.rs` |
 | Spectra CLI | water | water spectrum | three physical modes | `crates/xtalforge-cli/tests/validation_spectra.rs` |
-| Carbon builders WASM | analytic and recorded | L0/L1 | summary and CIF round-trips for twist, ribbon, ZTC and schwarzite | `crates/xtalforge-wasm/tests/phase6_extra.rs`, `crates/xtalforge-wasm/tests/web.rs` |
+| Carbon builders WASM | analytic and recorded | L0/L1 | summary and CIF round-trips for twist, ribbon, ZTC, schwarzite, C20, C60, graphene, nanotube and carbon | `crates/xtalforge-wasm/tests/phase6_extra.rs`, `crates/xtalforge-wasm/tests/web.rs` |
 | ZTC | `tests/reference/materials/schwarzites.json` | recorded gyroid golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Schwarzite | `tests/reference/materials/schwarzites.json` | recorded Schwarz P golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Disordered carbon | `tests/golden/phase-6/carbon/dia.json` | Crystal-Builder | 0.03 g/cm3 density, edge chemistry and ring census | `crates/xtalforge-build/tests/carbon_golden.rs` |
