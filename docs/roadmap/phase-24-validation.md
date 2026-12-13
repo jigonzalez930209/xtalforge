@@ -1743,8 +1743,10 @@ Rules:
   classes and error taxonomy, the workspace/project rows, the
   ASE/pymatgen/RDKit/phonopy adapters, mesh exports, engine presets/parsers,
   fingerprint similarity and the legacy interpolation row are backed by their
-  existing validation tests. The remaining rows still need one reference case
-  per surface.
+  existing validation tests. The CLI force-field, engine, MOF, build, mesh,
+  project, powder, feature, symmetry and space-group rows are backed by the
+  CLI integration tests. The remaining rows still need one reference case per
+  surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
