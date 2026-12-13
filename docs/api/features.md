@@ -101,8 +101,9 @@ P1 atom; the CLI selects it with `features voronoi --radii R1,R2,...`.
 
 ### `coordination`
 
-Coordination numbers with the `cutoff`, `voronoi` or `crystalnn` strategy,
-plus continuous shape measures against linear, trigonal planar, tetrahedral,
+Coordination numbers with the `cutoff`, `voronoi`, `crystalnn` or
+`crystalnn_exact` strategy, plus continuous shape measures against linear,
+trigonal planar, tetrahedral,
 square planar, trigonal bipyramid, square pyramid, octahedral, pentagonal
 bipyramid, cube, square antiprism and icosahedral ideals.
 
