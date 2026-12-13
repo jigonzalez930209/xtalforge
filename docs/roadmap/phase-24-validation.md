@@ -1755,7 +1755,9 @@ Rules:
   mesh text, carbon recipe and preparation rows are backed by the new WASM
   tests. The Python prototype, crystal-range, MOF-catalogue, ONNX-energy,
   powder-automatic and powder-refine rows are backed by the Phase 20, powder
-  and ML tests. The remaining rows still need one reference case per surface.
+  and ML tests. The Python powder-cell, supported-group and index-agreement
+  rows are backed by the synthetic tetragonal pattern test. The remaining
+  rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
