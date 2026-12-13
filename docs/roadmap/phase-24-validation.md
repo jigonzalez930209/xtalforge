@@ -1004,6 +1004,10 @@ Rules:
   set of supercell matches, areas and strains, exact up to ordering);
   `stack_slabs` interlayer distance and registry against hand-built
   references.
+  Result (partial): the Rust, Python and WASM `lattice_matches` and
+  `stack_slabs` rows are backed by the feature, object and phase 9 tests;
+  the Python `stack_slabs` export was missing from the package namespace and
+  is now exposed. The pymatgen ZSL set comparison remains open.
 - [x] 24.6.7 EOS and convex hulls
   Description: `eos_fit` against pymatgen `EOS` and ASE `EquationOfState`
   on identical E-V data for every form (relative 1e-6), plus noisy synthetic
