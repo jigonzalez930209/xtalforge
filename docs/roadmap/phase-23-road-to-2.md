@@ -271,6 +271,11 @@ named in the acceptance line.
   clustering and a minimum-distance filter, as in
   `pymatgen-analysis-defects` `VoronoiInterstitialGenerator`.
   Acceptance: Phase 24.6.3.
+  Result (partial): the raw Voronoi vertex set now matches pymatgen, the
+  candidates use single-linkage clustering and the structure matcher now
+  finds symmetry-related inserted structures. Quartz still yields seven
+  exact groups where pymatgen's pseudo-symmetry matcher yields four, so
+  rutile/quartz remain out of `validation_interstitials.rs`.
 - [x] 23.2.11 Magnetic asymmetric unit expansion
   Description: expand mCIF magnetic asymmetric units under the full magnetic
   space group (time reversal on moments, axial-vector transformation), not

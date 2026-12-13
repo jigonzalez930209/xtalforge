@@ -986,6 +986,12 @@ Rules:
   pymatgen-analysis-defects so rutile and quartz produce the same distinct
   sites, then add them back to `validation_interstitials.rs`. The other six
   materials already match.
+  Result (partial): the unique Voronoi vertices match pymatgen and the
+  candidates use single-linkage clustering. The structure matcher now
+  searches lattice automorphisms and uses a global nearest-pair assignment,
+  so symmetry-related inserted structures match (`matcher.rs` regression);
+  quartz still needs pseudo-symmetry grouping to reduce seven exact groups to
+  pymatgen's four.
 
 - [ ] 24.6.4 Orderings and derivative structures
   Description: `orderings`, `derivative_structures`, `disorder` against
