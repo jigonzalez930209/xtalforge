@@ -11,8 +11,9 @@
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    crystal_graph_info, ml_import_info, ml_parquet_read_info, ml_parquet_write_info, ml_split_info,
-    onnx_energy_info, onnx_predict_info, soap_descriptor_info,
+    acsf_descriptor_info, crystal_graph_info, mbtr_descriptor_info, ml_import_info,
+    ml_parquet_read_info, ml_parquet_write_info, ml_split_info, onnx_energy_info,
+    onnx_predict_info, soap_descriptor_info,
 };
 
 const MODEL: &[u8] = include_bytes!("../../xtalforge-ml/data/onnx_linear.onnx");
@@ -28,6 +29,16 @@ fn ml_exports_run() {
     assert!(property(&graph, "edge_index").is_object());
     let soap = soap_descriptor_info(SI_CIF, 4.0, 2, 1, 0.5, true).expect("soap");
     assert_eq!(property(&soap, "n_features").as_f64(), Some(6.0));
+    let acsf = acsf_descriptor_info(SI_CIF, 5.0, true).expect("acsf");
+    assert_eq!(property(&acsf, "n_features").as_f64(), Some(5.0));
+    let mbtr = mbtr_descriptor_info(SI_CIF, 8.0, 8, 0.1, true).expect("mbtr");
+    let features = js_sys::Array::from(&property(&mbtr, "features"));
+    assert_eq!(features.length(), 16);
+    assert!(
+        features
+            .iter()
+            .all(|value| value.as_f64().is_some_and(f64::is_finite))
+    );
 
     let dataset = xtalforge::analysis::dataset::Dataset::from_records(
         "wasm",
