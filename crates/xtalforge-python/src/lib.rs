@@ -181,7 +181,6 @@ fn map_ff_error(error: xtalforge::ff::Error) -> PyErr {
 pub(crate) fn invalid_input(message: impl Into<String>) -> PyErr {
     InputError::new_err(("invalid_input", message.into()))
 }
-
 /// Volume of a cell in cubic Angstrom.
 #[pyfunction]
 #[pyo3(signature = (a, b, c, alpha, beta, gamma))]
@@ -480,7 +479,6 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     phase19::register(module)?;
     phase20::register(module)?;
     phase21::register(module)?;
-
     module.add_function(wrap_pyfunction!(mof_read_database, module)?)?;
     module.add_function(wrap_pyfunction!(mof_screen, module)?)?;
     module.add_function(wrap_pyfunction!(mof_deduplicate, module)?)?;
