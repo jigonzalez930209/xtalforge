@@ -1706,8 +1706,11 @@ Rules:
   WASM `distance`, `angle`, `torsion` and `neighbors` rows are backed by the
   surface tests against the validated core values. The same surfaces now also
   cover `version`/`element`, cell/lattice and supercell/optimal-supercell,
-  including the shared cell and element vectors. The remaining rows still
-  need one reference case per surface.
+  including the shared cell and element vectors. The read/info family
+  (`read`, `read_cif`, `read_structure`, `structure_info`, `to_p1`, `info`,
+  `project info`, `mof database read`), `convert`, `trajectory` and `write`
+  are backed by the facade, registry, trajectory and surface tests. The
+  remaining rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
