@@ -8562,6 +8562,123 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/generation.rs",
       "metric": "two groups by two fractions produce four records"
+    },
+    "cli:features rdf": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "ASE 3.29.0 and the RDF fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "radial and angular distributions are returned"
+    },
+    "cli:features fingerprint": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the fingerprint fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "self similarity is above 0.999"
+    },
+    "cli:features terminations": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the termination fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "Si (100) has four terminations"
+    },
+    "cli:features lattice-match": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the lattice-match fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "commensurate matches are listed"
+    },
+    "cli:features edit": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the edit fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "Si site 0 is replaced by Ge"
+    },
+    "cli:features adsorption": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the adsorption fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "Pt/O slab has two top sites"
+    },
+    "cli:features sqs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the SQS fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "Zn/O SQS has eight atoms"
+    },
+    "cli:features hull": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the hull fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "two phases produce two hull points"
+    },
+    "cli:features elastic": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "GPa",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the UFF stress fixture",
+      "material_set": "Si and slab/hull fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "a 6x6 stiffness tensor is returned"
     }
   }
 }
