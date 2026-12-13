@@ -1559,6 +1559,9 @@ Rules:
   `AflowPrototypeMatcher` on the catalogue (labels exact where both
   libraries contain the prototype); `substitution_candidates` against
   pymatgen's substitution predictor on the same probability table.
+  Result (partial): the Rust, Python and WASM library/identify/substitution
+  rows are backed by the prototype, substitution, phase 20 and WASM tests.
+  The pymatgen comparison remains open.
 
 ## Task 24.12 — Engines and ecosystem interoperability
 
