@@ -1446,6 +1446,16 @@ Rules:
 - [ ] 24.11.13 OpenSMILES conformance and full-set geometry
   Description: add the OpenSMILES case set and the ETKDG+MMFF geometry check
   on the 1,000 ChemBL molecules.
+  Result: 39 valid OpenSMILES cases round-trip to the same RDKit isomeric
+  SMILES and 7 invalid cases are rejected; the parser now handles `[Cu+2]`
+  charges, unclosed brackets and consecutive bond symbols strictly. The
+  ETKDG+MMFF geometry check on the full set is not feasible here (the
+  shortest ChemBL molecule already has 118 characters), tracked in
+  Task 24.11.16.
+- [ ] 24.11.16 ETKDG+MMFF geometry on the ChemBL set
+  Description: stream the 1,000 ChemBL molecules through RDKit ETKDG+MMFF and
+  the xtalforge embedder, recording the bond-length and angle pass rates
+  without holding all conformers in memory.
   Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
   CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
