@@ -24,3 +24,19 @@ def test_agent_session_loads_and_reports_documents() -> None:
     structure = json.loads(session.structure_json("nacl"))
     assert structure["name"]
     assert len(structure["sites"]) == 2
+
+
+def test_agent_catalogue_and_script() -> None:
+    verbs = json.loads(xtalforge.agent_verbs())
+    assert len(verbs) >= 20
+    capabilities = json.loads(xtalforge.agent_capabilities())
+    assert capabilities["version"]
+    script = json.dumps(
+        [
+            {"verb": "load", "arguments": {"text": NACL, "format": "cif", "name": "nacl"}},
+            {"verb": "info", "arguments": {}},
+        ]
+    )
+    answers = json.loads(xtalforge.agent_run(script))
+    assert answers[0]["kind"] == "loaded"
+    assert answers[1]["kind"] == "info"
