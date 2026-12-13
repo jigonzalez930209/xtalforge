@@ -355,6 +355,7 @@ check_wasm() {
     ff_thermo) name=ff_thermo_info ;;
     ff_types) name=ff_types_info ;;
     ff_ir) name=ff_ir_info ;;
+    ff_selection_rules) name=ff_selection_rules_info ;;
   esac
   if [ -f "$WASM_TS" ]; then
     grep -q "function $name(" "$WASM_TS"
@@ -422,7 +423,7 @@ check_cli() {
     provenance) command=provenance ;;
     match_structures|periodic_rmsd|kabsch_alignment|group_structures) command=compare ;;
     radical_voronoi) command=features ;;
-    ff_energy|ff_optimize|ff_charges|ff_vibrations|ff_thermo|ff_types|ff_ir|ff_ir_born) command=ff ;;
+    ff_energy|ff_optimize|ff_charges|ff_vibrations|ff_thermo|ff_types|ff_ir|ff_ir_born|ff_selection_rules) command=ff ;;
     render) command=render ;;
     script) command=script ;;
     trajectory) command=trajectory ;;
