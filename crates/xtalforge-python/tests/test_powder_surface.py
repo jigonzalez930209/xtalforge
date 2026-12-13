@@ -172,3 +172,25 @@ def test_powder_automatic_leading_cell_table() -> None:
     assert first["symbol"]
     assert first["centering"] in "PABCIRF"
     assert first["order"] > 0
+
+
+def test_powder_cells_and_agreement() -> None:
+    cells = xtalforge.powder_cells(227)
+    assert cells == {"free_parameters": ["a"], "extinction": "F"}
+    groups = xtalforge.powder_supported_groups()
+    assert 1 in groups
+    assert 227 not in groups
+
+    centers = [19.32, 27.46, 30.21, 36.11, 39.22, 41.27, 44.08, 54.37, 56.68]
+    lines = []
+    for step in range(3000):
+        two_theta = 15.0 + step * 0.02
+        intensity = sum(
+            math.exp(-(((two_theta - center) / 0.12) ** 2)) / (1.0 + index)
+            for index, center in enumerate(centers)
+        )
+        lines.append(f"{two_theta:.3f} {intensity:.6f}")
+    agreement = xtalforge.powder_index_agreement("\n".join(lines))
+    assert agreement["agree"] is False
+    assert agreement["n_peaks"] == 9
+    assert abs(agreement["cubic_a"] - 4.589540480172907) < 1e-12
