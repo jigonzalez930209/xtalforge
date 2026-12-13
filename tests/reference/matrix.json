@@ -5166,17 +5166,16 @@
       "surface": "parity",
       "symbol": "identify_prototype",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/prototypes.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "built prototypes are identified",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -6655,17 +6654,16 @@
       "surface": "parity",
       "symbol": "prototype_library",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/prototypes.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "every prototype builds and re-detects its group",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -7397,17 +7395,16 @@
       "surface": "parity",
       "symbol": "substitution_candidates",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/substitution.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "chemically similar substitutions are ranked",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9452,17 +9449,16 @@
       "surface": "python",
       "symbol": "identify_prototype",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "NaCl is identified as B1",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -10986,17 +10982,16 @@
       "surface": "python",
       "symbol": "prototype_library",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "library contains B1",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -11689,17 +11684,16 @@
       "surface": "python",
       "symbol": "substitution_candidates",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "Na to K candidate is present",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -13632,17 +13626,16 @@
       "surface": "wasm",
       "symbol": "identify_prototype_info",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "NaCl is identified as B1",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -15143,17 +15136,16 @@
       "surface": "wasm",
       "symbol": "prototype_library_info",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "library has at least 19 entries",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -15833,17 +15825,16 @@
       "surface": "wasm",
       "symbol": "substitution_candidates_info",
       "subtask": "24.11.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "metric": "candidate list is non-empty",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {

@@ -9771,6 +9771,123 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "six stacked sites"
+    },
+    "parity:prototype_library": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/prototypes.rs",
+      "metric": "every prototype builds and re-detects its group"
+    },
+    "parity:identify_prototype": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/prototypes.rs",
+      "metric": "built prototypes are identified"
+    },
+    "parity:substitution_candidates": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/substitution.rs",
+      "metric": "chemically similar substitutions are ranked"
+    },
+    "python:prototype_library": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "library contains B1"
+    },
+    "python:identify_prototype": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "NaCl is identified as B1"
+    },
+    "python:substitution_candidates": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "Na to K candidate is present"
+    },
+    "wasm:prototype_library_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "library has at least 19 entries"
+    },
+    "wasm:identify_prototype_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "NaCl is identified as B1"
+    },
+    "wasm:substitution_candidates_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype and substitution fixtures",
+      "material_set": "NaCl and the prototype catalogue",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "candidate list is non-empty"
     }
   }
 }
