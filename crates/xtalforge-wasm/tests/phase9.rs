@@ -12,8 +12,8 @@ use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     adsorption_sites, convex_hull, coordination, deform, eos_fit, match_structures,
-    optimal_supercell, radial_distribution, special_quasirandom, unique_miller_indices, voronoi,
-    wulff,
+    optimal_supercell, place_molecule, radial_distribution, special_quasirandom,
+    unique_miller_indices, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -33,6 +33,14 @@ _atom_site_fract_z
 _atom_site_occupancy
 Zn1 Zn 0 0 0 0.5
 O1 O 0 0 0 0.5
+";
+const METHANE: &str = "5
+methane
+C 0.000 0.000 0.000
+H 0.629 0.629 0.629
+H -0.629 -0.629 0.629
+H -0.629 0.629 -0.629
+H 0.629 -0.629 -0.629
 ";
 const SLAB_CIF: &str = "data_slab
 _cell_length_a 10
@@ -167,4 +175,15 @@ fn rdf_export_has_bins() {
     let rdf = radial_distribution(SI_CIF, "cif", 4.0, 0.05, 1).expect("rdf");
     let rdf: Value = serde_json::from_str(&rdf).expect("json");
     assert_eq!(rdf["r"].as_array().map(Vec::len), Some(80));
+}
+
+#[wasm_bindgen_test]
+fn place_molecule_export() {
+    let placed = place_molecule(SLAB_CIF, METHANE, "", "{\"site_index\":0,\"offset\":2.0}")
+        .expect("place molecule");
+    let value: Value = serde_json::from_str(&placed).expect("json");
+    let sites = value["structure"]["sites"].as_array().expect("sites");
+    assert_eq!(sites.len(), 8);
+    assert!(sites.iter().any(|site| site["element"] == "C"));
+    assert!(place_molecule(SLAB_CIF, METHANE, "", "{\"site_index\":99}").is_err());
 }

@@ -12,7 +12,8 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    powder_cells_info, powder_lebail_info, powder_pawley_info, rietx_inventory_info,
+    powder_cells_info, powder_index_agreement_info, powder_lebail_info, powder_pawley_info,
+    powder_pawley_width_info, rietx_inventory_info,
 };
 
 const CSCL_CIF: &str = "data_CsCl
@@ -195,4 +196,78 @@ fn rietx_inventory_is_exported() {
             .is_empty()
     );
     assert!(as_array(&property(&inventory, "capabilities")).length() > 0);
+}
+
+fn csc_pattern() -> String {
+    let structure = xtalforge::io::read_structure(CSCL_CIF, "cif").expect("CsCl");
+    let pattern = xtalforge::analysis::calculate_pxrd(
+        &structure,
+        &xtalforge::analysis::PxrdOptions {
+            radiation: xtalforge::analysis::Radiation::CuKa,
+            two_theta_range: [10.0, 70.0],
+            step: 0.02,
+            fwhm: 0.1,
+        },
+    )
+    .expect("pattern");
+    let fwhm = 0.1_f64;
+    let mut text = String::new();
+    for step in 0..=3000 {
+        let two_theta = 10.0 + step as f64 * 0.02;
+        let mut intensity = 4.0 + 0.05 * (two_theta - 10.0);
+        for reflection in &pattern.reflections {
+            let delta = (two_theta - reflection.two_theta) / fwhm;
+            let gaussian = (-4.0 * std::f64::consts::LN_2 * delta * delta).exp();
+            let lorentzian = 1.0 / (1.0 + 4.0 * delta * delta);
+            intensity += reflection.intensity * (0.5 * gaussian + 0.5 * lorentzian);
+        }
+        text.push_str(&format!("{two_theta:.6}\t{intensity:.8}\n"));
+    }
+    text
+}
+
+#[wasm_bindgen_test]
+fn powder_index_agreement_runs() {
+    let pattern = csc_pattern();
+    let value =
+        powder_index_agreement_info(&pattern, 1.54184, 3, 0.05, 0.01).expect("indexing agreement");
+    assert!(property(&value, "n_peaks").as_f64().unwrap_or(0.0) > 0.0);
+    assert!(property(&value, "agree").as_bool().is_some());
+    assert!(property(&value, "cubic_a").as_f64().is_some());
+    assert!(powder_index_agreement_info("", 1.54184, 3, 0.05, 0.01).is_err());
+}
+
+#[wasm_bindgen_test]
+fn powder_pawley_width_refines_size_and_strain() {
+    let golden: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/golden/phase-7/pawley/one-atom-cubic.json"
+    ))
+    .unwrap();
+    let cell = golden["cell"].as_array().unwrap();
+    let value = |index: usize| cell[index].as_f64().unwrap();
+    let cif = format!(
+        "data_one\n_cell_length_a {}\n_cell_length_b {}\n_cell_length_c {}\n\
+         _cell_angle_alpha {}\n_cell_angle_beta {}\n_cell_angle_gamma {}\n\
+         loop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n\
+         _atom_site_fract_y\n_atom_site_fract_z\n_atom_site_occupancy\nC1 C 0 0 0 1\n",
+        value(0),
+        value(1),
+        value(2),
+        value(3),
+        value(4),
+        value(5)
+    );
+    let mut pattern = String::new();
+    for peak in golden["peaks"].as_array().unwrap() {
+        pattern.push_str(&format!(
+            "{} {}\n",
+            peak[0].as_f64().unwrap(),
+            peak[1].as_f64().unwrap()
+        ));
+    }
+    let result =
+        powder_pawley_width_info(&cif, &pattern, "gaussian", true, true).expect("Pawley width fit");
+    assert!(property(&result, "rwp").as_f64().unwrap() < 0.02);
+    assert!(property(&result, "size").as_f64().is_some());
+    assert!(property(&result, "strain").as_f64().is_some());
 }
