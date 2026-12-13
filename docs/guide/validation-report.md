@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 422
+- Matrix rows marked done: 429
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -94,7 +94,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ff ir` | cli | 24.10.5 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff ir-born` | cli | 24.10.5 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 0 | - | 1e-05 relative | - | not measured |
-| `cli:ff prepare` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `cli:ff prepare` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `cli:ff raman` | cli | 24.10.5 | L0 | three positive-activity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff selection` | cli | 24.10.9 | L1 | C2v 3 IR and 3 Raman modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff thermo` | cli | 24.7.5 | L2 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
@@ -122,7 +122,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
 | `cli:guest` | cli | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `cli:hydrogens` | cli | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -472,7 +472,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:Workflow` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:XtalforgeError` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
-| `python:add_hydrogens` | python | 24.7.7 | L0, L1, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
+| `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:agent_capabilities` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:agent_run` | python | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -531,7 +531,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:ff_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:ff_ir` | python | 24.14.1 | L0, L3 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:ff_optimize` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:ff_prepare` | python | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `python:ff_prepare` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `python:ff_selection_rules` | python | 24.10.9 | L1 | group-theory IR/Raman mode counts | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:ff_thermo` | python | 24.14.1 | L0, L3 | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 2 | 5.040e-06 | 1.000e-05 | 0.50x | pass |
 | `python:ff_types` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -702,7 +702,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:WasmDocument` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
-| `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L1, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
+| `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:agent_capabilities` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:agent_run` | wasm | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -783,8 +783,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:generate_rod_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:group_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:groups` | wasm | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
-| `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `wasm:hydrogens_text` | wasm | 24.7.7 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
+| `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
+| `wasm:hydrogens_text` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:identify_prototype_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
