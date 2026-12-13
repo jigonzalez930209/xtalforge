@@ -1739,8 +1739,12 @@ Rules:
   Python and WASM. The force-field Python and WASM rows (`ff_energy`,
   `ff_types`, `ff_vibrations`, `ff_thermo`, `ff_optimize`, `ff_charges`,
   `ff_ir`, `ff_optimize_text`) and the Python Born/Raman tensor averages are
-  backed by the deterministic force-field surface tests. The remaining rows
-  still need one reference case per surface.
+  backed by the deterministic force-field surface tests. The typed Python
+  classes and error taxonomy, the workspace/project rows, the
+  ASE/pymatgen/RDKit/phonopy adapters, mesh exports, engine presets/parsers,
+  fingerprint similarity and the legacy interpolation row are backed by their
+  existing validation tests. The remaining rows still need one reference case
+  per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
