@@ -8,7 +8,7 @@ for 2.0 (Task 17.1). The deprecation mechanism is documented in
 | Concept | Rust | CLI | Python | WASM | Alias / note |
 |---|---|---|---|---|---|
 | Symmetry tolerance (Angstrom) | `SymmetryOptions::symprec` | `--symprec` | `symprec=` | `symprec` | `tolerance` is the spelling in the docs; `symprec` is kept |
-| Angle tolerance (degrees) | `SymmetryOptions::angle_tolerance` (radians in Rust) | `--angle-tolerance` (degrees) | `angle_tolerance=` (radians, Python convention) | `angle_tolerance` | CLI converts degrees at the boundary |
+| Angle tolerance (degrees) | `SymmetryOptions::angle_tolerance_degrees` (legacy `angle_tolerance` radians) | `--angle-tolerance` (degrees) | `angle_tolerance=` (degrees) | `angle_tolerance` (degrees) | canonical unit is degrees on every surface |
 | Matcher length tolerance | `MatcherOptions::ltol` | `--ltol` | `ltol=` | `ltol` in options JSON | relative length |
 | Matcher site tolerance | `MatcherOptions::stol` | `--stol` | `stol=` | `stol` | Angstrom |
 | Matcher angle tolerance | `MatcherOptions::angle_tol` | `--angle-tol` | `angle_tol=` | `angle_tol` | degrees |

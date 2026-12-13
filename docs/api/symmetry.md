@@ -12,7 +12,11 @@ symbols and the standardized cell.
 ```rust
 use xtalforge::symmetry::{SymmetryOptions, detect_symmetry};
 
-let dataset = detect_symmetry(&structure, SymmetryOptions::default())?;
+let options = SymmetryOptions {
+    angle_tolerance_degrees: Some(5.0),
+    ..SymmetryOptions::default()
+};
+let dataset = detect_symmetry(&structure, options)?;
 println!("{} ({}, choice {})", dataset.hm_symbol, dataset.number, dataset.choice);
 println!("{}", dataset.point_group);
 println!("{:?}", dataset.wyckoffs);
@@ -24,13 +28,13 @@ xtalforge --json symmetry detect structure.cif
 ```
 
 ```python
-dataset = xtalforge.detect_symmetry(text, symprec=0.001)
+dataset = xtalforge.detect_symmetry(text, symprec=0.001, angle_tolerance=5.0)
 print(dataset["number"], dataset["wyckoffs"])
 ```
 
 ```js
 import { detect_symmetry } from "xtalforge-wasm";
-const dataset = detect_symmetry(cifText, 0.001);
+const dataset = detect_symmetry(cifText, 0.001, 5.0);
 console.log(dataset.number, dataset.wyckoffs);
 ```
 
@@ -38,11 +42,14 @@ console.log(dataset.number, dataset.wyckoffs);
 
 ## Options
 
-`SymmetryOptions { symprec, angle_tolerance, setting }`:
+`SymmetryOptions { symprec, angle_tolerance_degrees, angle_tolerance, setting }`:
 
 - `symprec` is a position tolerance in Angstrom; the default is `1e-5` and the
   CLI/Python default is `1e-3` to match Crystal-Builder's corpus options.
-- `angle_tolerance` is in radians; `None` uses moyo's symprec-driven criterion.
+- `angle_tolerance_degrees` is the canonical angle tolerance in degrees on
+  every surface; `None` uses moyo's symprec-driven criterion.
+- `angle_tolerance` is the legacy radians field, kept for source
+  compatibility. When both are set, the degrees value wins.
 - `setting` is `Spglib` (default), `Standard` or `HallNumber(n)` for a specific
   Hall setting.
 
