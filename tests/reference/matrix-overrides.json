@@ -5358,6 +5358,62 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "facets, vertices and volume"
+    },
+    "python:neutron_powder": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "reflections and points"
+    },
+    "wasm:neutron_powder_info": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase19_diffraction.rs",
+      "metric": "reflections and points"
+    },
+    "python:electron_diffraction": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "diffraction spots"
+    },
+    "wasm:electron_diffraction_info": {
+      "status": "done",
+      "tolerance": 0.0001,
+      "unit": "degree",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase19_diffraction.rs",
+      "metric": "diffraction spots"
     }
   }
 }

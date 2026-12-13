@@ -9046,17 +9046,17 @@
       "surface": "python",
       "symbol": "electron_diffraction",
       "subtask": "24.10.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "metric": "diffraction spots",
+      "tolerance": 0.0001,
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -10835,17 +10835,17 @@
       "surface": "python",
       "symbol": "neutron_powder",
       "subtask": "24.10.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "metric": "reflections and points",
+      "tolerance": 0.0001,
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -13245,17 +13245,17 @@
       "surface": "wasm",
       "symbol": "electron_diffraction_info",
       "subtask": "24.10.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase19_diffraction.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "metric": "diffraction spots",
+      "tolerance": 0.0001,
+      "unit": "degree",
       "tier": "ci"
     },
     {
@@ -14999,17 +14999,17 @@
       "surface": "wasm",
       "symbol": "neutron_powder_info",
       "subtask": "24.10.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase19_diffraction.rs",
       "oracle": [
         "L0",
-        "L3"
+        "L2"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths",
+      "material_set": "NaCl corpus",
+      "metric": "reflections and points",
+      "tolerance": 0.0001,
+      "unit": "degree",
       "tier": "ci"
     },
     {
