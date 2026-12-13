@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 289
+- Matrix rows marked done: 298
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -713,18 +713,18 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:bond_valence_sums` | wasm | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:bonds` | wasm | 24.2.8 | L0, L2 | xtalforge core bond graph | 0 | - | 0.5 pair difference | - | not measured |
 | `wasm:brillouin_zone` | wasm | 24.3.6 | L1, L2 | SciPy Voronoi | 0 | - | 0.5 difference | - | not measured |
-| `wasm:build_c20_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_c20_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_c60_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_c60_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:build_c20_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_c20_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_c60_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_c60_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_carbon_recipe_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_carbon_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_graphene_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_graphene_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:build_carbon_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_graphene_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_graphene_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_mof_info` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:build_mof_text` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `wasm:build_nanotube_info` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:build_nanotube_text` | wasm | 24.11.3 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:build_nanotube_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:build_nanotube_text` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:build_polymer_text` | wasm | 24.11.4 | L2 | target density within 1 % | 0 | - | 0.01 relative | - | not measured |
 | `wasm:build_prototype_info` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:build_ribbon_text` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
