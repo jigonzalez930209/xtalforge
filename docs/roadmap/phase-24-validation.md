@@ -1717,8 +1717,9 @@ Rules:
   and `powder_pawley` Python/WASM rows are backed by the powder goldens and
   the synthetic CsCl patterns. The `wulff` and `adsorption_sites` CLI,
   Python and WASM rows are backed by the pymatgen-validated cube and the
-  two-layer Pt/O slab fixtures. The remaining rows still need one reference
-  case per surface.
+  two-layer Pt/O slab fixtures. The `neutron_powder` and
+  `electron_diffraction` Python/WASM rows are backed by the NaCl patterns.
+  The remaining rows still need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
