@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 321
-- Pending (`todo`): 595
+- Validated (`done`): 324
+- Pending (`todo`): 592
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -194,7 +194,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:project extract` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:project info` | cli | 24.2.3 | L0, L1, L2 | gemmi, ASE, pymatgen | 1e-06 relative | ci | todo |
 | `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:provenance` | cli | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:provenance` | cli | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `cli:pxrd` | cli | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
@@ -391,7 +391,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 1e-06 relative | ci | done |
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:provenance` | parity | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:provenance` | parity | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0.02 relative | ci | done |
 | `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -636,7 +636,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `python:project_read` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:prototype_library` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:provenance` | python | 24.13.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `python:pxrd` | python | 24.5.1 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
