@@ -14,6 +14,10 @@ pub struct SmilesAtom {
     pub charge: i32,
     /// Explicit hydrogen count from a bracket atom (`[nH]`, `[NH4+]`).
     pub hydrogens: u8,
+    /// Isotope mass number from a bracket atom (`[2H]`, `[13C]`).
+    pub isotope: Option<u16>,
+    /// Tetrahedral marker: `Some(false)` for `@`, `Some(true)` for `@@`.
+    pub stereo: Option<bool>,
 }
 
 /// One bond of the graph.
@@ -182,6 +186,8 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     aromatic: false,
                     charge: 0,
                     hydrogens: 0,
+                    isotope: None,
+                    stereo: None,
                 });
                 attach(previous, index, order, explicit, &atoms, &mut bonds);
                 previous = Some(index);
@@ -262,6 +268,8 @@ fn organic_atom(
                 aromatic: false,
                 charge: 0,
                 hydrogens: 0,
+                isotope: None,
+                stereo: None,
             },
             2,
         ));
@@ -274,6 +282,8 @@ fn organic_atom(
                 aromatic: false,
                 charge: 0,
                 hydrogens: 0,
+                isotope: None,
+                stereo: None,
             },
             2,
         ));
@@ -293,6 +303,8 @@ fn organic_atom(
             aromatic,
             charge: 0,
             hydrogens: 0,
+            isotope: None,
+            stereo: None,
         },
         1,
     ))
@@ -309,17 +321,24 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
             aromatic: false,
             charge: 0,
             hydrogens: 0,
+            isotope: None,
+            stereo: None,
         });
     }
     let mut first_element = first;
+    let mut isotope = None;
     if first.is_ascii_digit() {
+        let mut digits = String::new();
+        digits.push(first);
         while let Some(next) = characters.peek().copied() {
             if next.is_ascii_digit() {
+                digits.push(next);
                 characters.next();
             } else {
                 break;
             }
         }
+        isotope = digits.parse::<u16>().ok();
         first_element = characters
             .next()
             .ok_or_else(|| Error::InvalidInput("bad bracket element".to_owned()))?;
@@ -348,10 +367,19 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
         return Err(Error::InvalidInput("bad bracket element".to_owned()));
     }
     let mut hydrogens = 0u8;
+    let mut stereo = None;
     let mut charge = 0;
     let mut sign = 0;
     while let Some(character) = characters.next() {
         match character {
+            '@' => {
+                if characters.peek() == Some(&'@') {
+                    characters.next();
+                    stereo = Some(true);
+                } else {
+                    stereo = Some(false);
+                }
+            }
             'H' => {
                 let mut count = 1u8;
                 if let Some(next) = characters.peek().copied()
@@ -386,5 +414,7 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
         aromatic,
         charge,
         hydrogens,
+        isotope,
+        stereo,
     })
 }
