@@ -466,7 +466,9 @@ essential release, then `0.x.y`).
   presets/failures/input/parse/bands/DOS/script and rietx inventory rows are
   backed by the engine and powder tests. The WASM powder-index-agreement,
   Pawley-width and place-molecule rows are backed by the powder and phase 9
-  tests. The matrix now records 606 done and 310 pending.
+  tests. The Python functionalization-sweep, rietx and place-molecule rows are
+  backed by the Phase 20, powder and phase 1 tests. The matrix now records 609
+  done and 307 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
