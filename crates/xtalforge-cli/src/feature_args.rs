@@ -111,7 +111,8 @@ pub enum FeatureAction {
         path: String,
         /// P1 atom index.
         index: usize,
-        /// Strategy: cutoff, voronoi or crystalnn.
+        /// Strategy: cutoff, voronoi, voronoi_exact, crystalnn or
+        /// crystalnn_exact.
         #[arg(long, default_value = "voronoi")]
         strategy: String,
         /// Cutoff in Angstrom.
