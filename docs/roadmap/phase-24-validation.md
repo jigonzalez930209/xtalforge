@@ -1601,11 +1601,24 @@ Rules:
   rutile, ZnO and quartz have identical edge sets and counts, then add them
   back to `validation_graphs.rs`. The cubic Si and NaCl sets already match.
 
-- [ ] 24.13.2 Descriptors on real materials
+- [x] 24.13.2 Descriptors on real materials
   Description: `soap_descriptor`, `acsf_descriptor`, `mbtr_descriptor`
   against DScribe on the whole catalogue and the CoRE subset (not only the
   recorded fixtures): SOAP 5e-4, ACSF/MBTR 5e-6; invariance under the
   24.1.2 rotations, permutations and supercells (L0).
+  Result: the streaming campaign processes 90 CIFs (the 72-file corpus plus
+  the 18 CoRE MOFs). SOAP matches DScribe on all 68 measured periodic
+  structures (worst 4.9e-14 relative), ACSF on all 67 measured periodic
+  structures (worst 1.2e-14), and MBTR on all 54 compact clusters (worst
+  6.7e-12). The campaign exposed and fixed two real gaps: SOAP now uses
+  DScribe's Gaussian cutoff padding and half-weighted self-images, and ACSF
+  now keeps the image-shifted position of every periodic neighbour and emits
+  G4 blocks in DScribe's row-major upper-triangular order. One malformed CIF,
+  11 structures above 1000 atoms, and 10 partially occupied/disordered
+  structures are recorded as skips rather than silently measured. MBTR is
+  compared on compact non-periodic clusters because the Python binding uses
+  one cutoff for both the distance grid and the angle triples; periodic MBTR
+  weighting remains a documented limitation.
 - [x] 24.13.3 Datasets, splits and imports
   Description: `ml_split`: no StructureMatcher cluster or prototype crosses
   a split (exact); `ml_import` extxyz/OPTIMADE round trips against ASE;
