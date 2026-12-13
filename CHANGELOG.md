@@ -452,7 +452,7 @@ essential release, then `0.x.y`).
   expansion test and the 19-ion coefficient/grid validation.
 - Structure matcher robustness (Tasks 23.2.10/24.6.12): the matcher now
   searches all lattice automorphisms for unit-determinant mappings and uses a
-  global nearest-pair assignment, so structures related by a symmetry
+  optimal Hungarian assignment, so structures related by a symmetry
   operation with a new basis match. The regression test covers symmetry-
   related Si+H interstitials. Quartz pseudo-symmetry grouping remains open.
 - Interface rows (Task 24.6.6): the Rust, Python and WASM `lattice_matches`
