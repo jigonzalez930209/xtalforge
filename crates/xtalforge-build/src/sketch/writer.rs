@@ -178,6 +178,14 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
         components.push(Action::Subtree(*root));
     }
     actions.extend(components.into_iter().rev());
+    let flips: Vec<bool> = tree
+        .children
+        .iter()
+        .map(|children| {
+            let branches = children.len().saturating_sub(1);
+            matches!(branches % 4, 1 | 2)
+        })
+        .collect();
     let mut output = String::new();
     let mut open: BTreeMap<usize, String> = BTreeMap::new();
     while let Some(action) = actions.pop() {
@@ -190,6 +198,7 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                 output.push_str(&atom_symbol(
                     atom,
                     aromatic.get(index).copied().unwrap_or(false),
+                    flips.get(index).copied().unwrap_or(false),
                 ));
             }
             Action::Subtree(index) => {
@@ -267,7 +276,7 @@ fn free_label(open: &BTreeMap<usize, String>) -> Option<String> {
     None
 }
 
-fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
+fn atom_symbol(atom: &SketchAtom, aromatic: bool, flip: bool) -> String {
     if atom.charge == 0
         && atom.hydrogens == 0
         && atom.isotope.is_none()
@@ -290,6 +299,7 @@ fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
         atom.element.clone()
     });
     if let Some(double) = atom.stereo {
+        let double = if flip { !double } else { double };
         inner.push_str(if double { "@@" } else { "@" });
     }
     if atom.hydrogens > 0 {
