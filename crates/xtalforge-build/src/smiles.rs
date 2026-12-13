@@ -12,6 +12,8 @@ pub struct SmilesAtom {
     pub aromatic: bool,
     /// Formal charge.
     pub charge: i32,
+    /// Explicit hydrogen count from a bracket atom (`[nH]`, `[NH4+]`).
+    pub hydrogens: u8,
 }
 
 /// One bond of the graph.
@@ -179,6 +181,7 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     element: "X".to_owned(),
                     aromatic: false,
                     charge: 0,
+                    hydrogens: 0,
                 });
                 attach(previous, index, order, explicit, &atoms, &mut bonds);
                 previous = Some(index);
@@ -258,6 +261,7 @@ fn organic_atom(
                 element: "Cl".to_owned(),
                 aromatic: false,
                 charge: 0,
+                hydrogens: 0,
             },
             2,
         ));
@@ -269,6 +273,7 @@ fn organic_atom(
                 element: "Br".to_owned(),
                 aromatic: false,
                 charge: 0,
+                hydrogens: 0,
             },
             2,
         ));
@@ -287,6 +292,7 @@ fn organic_atom(
             element,
             aromatic,
             charge: 0,
+            hydrogens: 0,
         },
         1,
     ))
@@ -302,6 +308,7 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
             element: "X".to_owned(),
             aromatic: false,
             charge: 0,
+            hydrogens: 0,
         });
     }
     let mut first_element = first;
@@ -340,10 +347,21 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
     if !element.chars().all(|value| value.is_ascii_alphabetic()) {
         return Err(Error::InvalidInput("bad bracket element".to_owned()));
     }
+    let mut hydrogens = 0u8;
     let mut charge = 0;
     let mut sign = 0;
-    for character in characters {
+    while let Some(character) = characters.next() {
         match character {
+            'H' => {
+                let mut count = 1u8;
+                if let Some(next) = characters.peek().copied()
+                    && next.is_ascii_digit()
+                {
+                    characters.next();
+                    count = next.to_digit(10).unwrap_or(1) as u8;
+                }
+                hydrogens = count;
+            }
             '+' => {
                 if sign == 0 {
                     charge += 1;
@@ -367,5 +385,6 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
         element,
         aromatic,
         charge,
+        hydrogens,
     })
 }
