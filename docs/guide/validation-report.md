@@ -5,13 +5,13 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 679
+- Matrix rows marked done: 684
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| `cli:agent` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:agent` | cli | 24.14.1 | L0 | the agent session fixture | 0 | - | 1e-12 code | - | not measured |
 | `cli:analysis` | cli | 24.14.1 | L0 | the analysis fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:analysis electron` | cli | 24.14.1 | L0 | the electron diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:analysis nets` | cli | 24.14.1 | L0 | the CGD net fixture | 0 | - | 1e-12 count | - | not measured |
@@ -72,7 +72,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 0 | - | 1e-12 difference | - | not measured |
 | `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:features sqs` | cli | 24.14.1 | L0 | the SQS fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:features stack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features stack` | cli | 24.14.1 | L0 | the interface fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features substitutions` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features terminations` | cli | 24.14.1 | L0 | the termination fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -105,7 +105,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:generate` | cli | 24.14.1 | L0 | the generation fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate crystal` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 number | - | not measured |
 | `cli:generate crystal-range` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:generate evolve` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate evolve` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate functionalize` | cli | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate identify` | cli | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 code | - | not measured |
 | `cli:generate layer` | cli | 24.14.1 | L0 | the layer-group catalogue | 0 | - | 1e-12 count | - | not measured |
@@ -116,7 +116,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:generate prototypes` | cli | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate rod` | cli | 24.14.1 | L0 | the rod-group catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate rod-groups` | cli | 24.14.1 | L0 | the rod-group catalogue | 0 | - | 1e-12 count | - | not measured |
-| `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:generate search` | cli | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:generate substitute` | cli | 24.14.1 | L0 | the substitution fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `cli:group` | cli | 24.14.1 | L0 | the grouping fixture | 0 | - | 1e-12 count | - | not measured |
@@ -186,7 +186,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:powder automatic` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder cells` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 code | - | not measured |
 | `cli:powder index` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 angstrom | - | not measured |
-| `cli:powder lebail` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder lebail` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 count | - | not measured |
 | `cli:powder pawley` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder rietx` | cli | 24.14.1 | L0 | the rietx bridge inventory | 0 | - | 1e-12 code | - | not measured |

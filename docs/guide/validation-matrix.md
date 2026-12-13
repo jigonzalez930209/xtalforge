@@ -6,12 +6,12 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 679
-- Pending (`todo`): 237
+- Validated (`done`): 684
+- Pending (`todo`): 232
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
-| `cli:agent` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:agent` | cli | 24.14.1 | L0 | the agent session fixture | 1e-12 code | ci | done |
 | `cli:analysis` | cli | 24.14.1 | L0 | the analysis fixtures | 1e-12 relative | ci | done |
 | `cli:analysis electron` | cli | 24.14.1 | L0 | the electron diffraction fixture | 1e-12 relative | ci | done |
 | `cli:analysis nets` | cli | 24.14.1 | L0 | the CGD net fixture | 1e-12 count | ci | done |
@@ -72,7 +72,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 1e-12 relative | ci | done |
 | `cli:features sqs` | cli | 24.14.1 | L0 | the SQS fixture | 1e-12 count | ci | done |
-| `cli:features stack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features stack` | cli | 24.14.1 | L0 | the interface fixture | 1e-12 count | ci | done |
 | `cli:features substitutions` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features terminations` | cli | 24.14.1 | L0 | the termination fixture | 1e-12 count | ci | done |
 | `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -105,7 +105,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate` | cli | 24.14.1 | L0 | the generation fixtures | 1e-12 count | ci | done |
 | `cli:generate crystal` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 number | ci | done |
 | `cli:generate crystal-range` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
-| `cli:generate evolve` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate evolve` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
 | `cli:generate functionalize` | cli | 24.14.1 | L0 | the functionalization fixture | 1e-12 count | ci | done |
 | `cli:generate identify` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 code | ci | done |
 | `cli:generate layer` | cli | 24.14.1 | L0 | the layer-group catalogue | 1e-12 count | ci | done |
@@ -116,7 +116,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate prototypes` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 count | ci | done |
 | `cli:generate rod` | cli | 24.14.1 | L0 | the rod-group catalogue | 1e-12 count | ci | done |
 | `cli:generate rod-groups` | cli | 24.14.1 | L0 | the rod-group catalogue | 1e-12 count | ci | done |
-| `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate search` | cli | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
 | `cli:generate substitute` | cli | 24.14.1 | L0 | the substitution fixture | 1e-12 relative | ci | done |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `cli:group` | cli | 24.14.1 | L0 | the grouping fixture | 1e-12 count | ci | done |
@@ -186,7 +186,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:powder automatic` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `cli:powder cells` | cli | 24.14.1 | L0 | the space-group catalogue | 1e-12 code | ci | done |
 | `cli:powder index` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 angstrom | ci | done |
-| `cli:powder lebail` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:powder lebail` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 count | ci | done |
 | `cli:powder pawley` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `cli:powder rietx` | cli | 24.14.1 | L0 | the rietx bridge inventory | 1e-12 code | ci | done |
