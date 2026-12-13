@@ -483,8 +483,9 @@ essential release, then `0.x.y`).
   build-document, cart, jsonable and interop rows and the WASM in-memory
   workflow row are backed by the new agent, engine and workflow tests. The CLI
   ML graph/SOAP/ACSF/MBTR/MOF-feature, active-workflow, import, split and
-  Parquet rows are backed by the ML command test. The matrix now records 679
-  done and 237 pending.
+  Parquet rows are backed by the ML command test. The CLI stack, search,
+  evolve, Le Bail and agent-script rows are backed by the feature, generation,
+  powder and agent tests. The matrix now records 684 done and 232 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
