@@ -1779,8 +1779,9 @@ Rules:
   ML graph/SOAP/ACSF/MBTR/MOF-feature, active-workflow, import, split and
   Parquet rows are backed by the ML command test. The CLI stack, search,
   evolve, Le Bail and agent-script rows are backed by the feature, generation,
-  powder and agent tests. The remaining rows still need one reference case per
-  surface.
+  powder and agent tests. The CLI ONNX energy/prediction, dataset prediction
+  and batch-selection rows are backed by the ML test. The remaining rows still
+  need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
