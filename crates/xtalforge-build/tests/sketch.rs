@@ -51,6 +51,8 @@ fn atom_removal_renumbers_bonds() {
             position: [index as f64, 0.0],
             charge: 0,
             hydrogens: 0,
+            isotope: None,
+            stereo: None,
         });
     }
     sketch
@@ -96,6 +98,24 @@ fn charges_survive_the_round_trip() {
 }
 
 #[test]
+fn isotopes_and_stereo_survive_the_round_trip() {
+    let chiral = from_smiles("[13C@@H](F)(Cl)Br").unwrap();
+    assert_eq!(chiral.atoms[0].isotope, Some(13));
+    assert_eq!(chiral.atoms[0].stereo, Some(true));
+    let text = chiral.to_smiles().unwrap();
+    assert!(text.contains("[13C@@H]"), "{text}");
+    let again = from_smiles(&text).unwrap();
+    assert_eq!(again.atoms[0].isotope, Some(13));
+    assert_eq!(again.atoms[0].stereo, Some(true));
+
+    let water = from_smiles("[2H]O[3H]").unwrap();
+    assert_eq!(water.atoms[0].isotope, Some(2));
+    assert_eq!(water.atoms[2].isotope, Some(3));
+    let text = water.to_smiles().unwrap();
+    assert!(text.contains("[2H]") && text.contains("[3H]"), "{text}");
+}
+
+#[test]
 fn aromatic_nh_and_branched_ring_openings_round_trip() {
     for smiles in [
         "c1ccc2[nH]ccc2c1",
@@ -130,6 +150,8 @@ fn invalid_operations_are_rejected() {
         position: [0.0, 0.0],
         charge: 0,
         hydrogens: 0,
+        isotope: None,
+        stereo: None,
     });
     assert!(
         sketch
