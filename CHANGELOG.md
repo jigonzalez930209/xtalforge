@@ -473,7 +473,9 @@ essential release, then `0.x.y`).
   CLI MOF modification, force-field, RASPA and deduplication rows are backed
   by the same suite. The CLI grid, GCMC, database-screen, powder-cell,
   powder-rietx and sketch rows are backed by the MOF, powder and usability
-  tests. The matrix now records 634 done and 282 pending.
+  tests. The CLI skill list/path/show/install and model-list rows are backed by
+  the skill and model catalogue test. The matrix now records 639 done and 277
+  pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
