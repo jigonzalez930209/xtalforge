@@ -8705,6 +8705,110 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/phase3.rs",
       "metric": "two overlay sites are returned"
+    },
+    "python:AgentSession": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "class",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the agent session fixture",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
+      "metric": "load answer, active name, document list and structure JSON"
+    },
+    "python:engine_dos": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "states/eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP DOSCAR fixture",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "DOSCAR smeared density and Fermi level"
+    },
+    "python:document": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "versioned structure document name and one site"
+    },
+    "python:build_document": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "versioned document from per-atom entries"
+    },
+    "python:cart": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "fractional-to-Cartesian conversion matches the lattice product"
+    },
+    "python:jsonable": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "JSON-compatible mapping round-trips"
+    },
+    "python:interop": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "metadata interop version is 1"
+    },
+    "wasm:run_workflow_memory": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the in-memory workflow fixture",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/workflow.rs",
+      "metric": "read plus info workflow succeeds in memory"
     }
   }
 }

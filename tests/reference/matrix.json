@@ -7819,17 +7819,16 @@
       "surface": "python",
       "symbol": "AgentSession",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_agent_session.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the agent session fixture",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "load answer, active name, document list and structure JSON",
+      "tolerance": 1e-12,
+      "unit": "class",
       "tier": "ci"
     },
     {
@@ -8427,16 +8426,15 @@
       "surface": "python",
       "symbol": "build_document",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "versioned document from per-atom entries",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8568,17 +8566,16 @@
       "surface": "python",
       "symbol": "cart",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "fractional-to-Cartesian conversion matches the lattice product",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -8853,16 +8850,15 @@
       "surface": "python",
       "symbol": "document",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "versioned structure document name and one site",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8960,17 +8956,16 @@
       "surface": "python",
       "symbol": "engine_dos",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the VASP DOSCAR fixture",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "DOSCAR smeared density and Fermi level",
+      "tolerance": 1e-12,
+      "unit": "states/eV",
       "tier": "ci"
     },
     {
@@ -9536,17 +9531,16 @@
       "surface": "python",
       "symbol": "interop",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "metadata interop version is 1",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -9606,17 +9600,16 @@
       "surface": "python",
       "symbol": "jsonable",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the typed interop contract",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "JSON-compatible mapping round-trips",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -15526,17 +15519,16 @@
       "surface": "wasm",
       "symbol": "run_workflow_memory",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/workflow.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the in-memory workflow fixture",
+      "material_set": "NaCl, Si and VASP DOSCAR fixtures",
+      "metric": "read plus info workflow succeeds in memory",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
