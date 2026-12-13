@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 494
-- Pending (`todo`): 422
+- Validated (`done`): 539
+- Pending (`todo`): 377
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -21,10 +21,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:angle` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `cli:bonds` | cli | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
-| `cli:build` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build` | cli | 24.14.1 | L0 | the build reference fixtures | 1e-12 relative | ci | done |
 | `cli:build c20` | cli | 24.14.1 | L1 | experimental C20 1.450 A | 1e-06 angstrom | ci | done |
 | `cli:build c60` | cli | 24.14.1 | L1 | experimental C60 6:6 1.401 A and 5:6 1.458 A | 1e-06 angstrom | ci | done |
-| `cli:build carbon` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:build carbon` | cli | 24.14.1 | L0 | the carbon recipe fixture | 1e-12 relative | ci | done |
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-09 angstrom | ci | done |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 | 1e-06 angstrom | ci | done |
 | `cli:build polymer` | cli | 24.14.1 | L2 | RDKit 2026.9.3 and target density | 0.01 relative | ci | done |
@@ -42,15 +42,15 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:distance` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `cli:doctor` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 1e-06 relative | ci | done |
 | `cli:element` | cli | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 1e-12 element | ci | done |
-| `cli:engines` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:engines bands` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:engines dos` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:engines failures` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:engines inputs` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:engines parse` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:engines presets` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:engines` | cli | 24.14.1 | L0 | the VASP engine fixtures and preset catalogue | 1e-12 code | ci | done |
+| `cli:engines bands` | cli | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 eV | ci | done |
+| `cli:engines dos` | cli | 24.14.1 | L0 | the VASP DOSCAR fixture | 1e-12 states/eV | ci | done |
+| `cli:engines failures` | cli | 24.14.1 | L0 | the failure catalogue | 1e-12 code | ci | done |
+| `cli:engines inputs` | cli | 24.14.1 | L0 | the VASP input-set contract | 1e-12 relative | ci | done |
+| `cli:engines parse` | cli | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
+| `cli:engines presets` | cli | 24.14.1 | L0 | the preset catalogue | 1e-12 count | ci | done |
 | `cli:engines script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 1e-06 relative | ci | todo |
-| `cli:features` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features` | cli | 24.14.1 | L0 | the feature fixtures | 1e-12 relative | ci | done |
 | `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0.5 difference | ci | done |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
@@ -58,14 +58,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features elastic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:features eos` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features eos` | cli | 24.14.1 | L0 | the EOS fixture | 1e-12 eV | ci | done |
 | `cli:features fingerprint` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features hull` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `cli:features interstitials` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features lattice-match` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:features miller` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 1e-12 count | ci | done |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
 | `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |
@@ -82,7 +82,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ff` | cli | 24.14.1 | L0 | UFF and analytic references | 1e-12 eV | ci | done |
 | `cli:ff charges` | cli | 24.7.2 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff energy` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
 | `cli:ff engines` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
@@ -119,14 +119,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
-| `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:group` | cli | 24.14.1 | L0 | the grouping fixture | 1e-12 count | ci | done |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
 | `cli:guest` | cli | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mesh` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
 | `cli:ml` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ml acsf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:ml active-workflow` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -153,19 +153,19 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:mof adsorption force-field` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof adsorption gcmc` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof adsorption grid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof adsorption guests` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof adsorption guests` | cli | 24.14.1 | L0 | the TraPPE guest catalogue | 1e-12 relative | ci | done |
 | `cli:mof adsorption raspa` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof adsorption widom` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof blocks` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof build` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof adsorption widom` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
+| `cli:mof blocks` | cli | 24.14.1 | L0 | the building-block catalogue | 1e-12 count | ci | done |
+| `cli:mof build` | cli | 24.14.1 | L0 | the topology fixture | 1e-12 relative | ci | done |
 | `cli:mof charge-balance` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof check` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof check` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof database` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof database deduplicate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 entry | ci | done |
 | `cli:mof database screen` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof deconstruct` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof descriptors` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof disorder-resolve` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof modify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -176,21 +176,21 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:mof modify stack-layers` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof mofid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:mof open-metal-sites` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof pores` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof pores` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 angstrom | ci | done |
 | `cli:mof solvent-remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:mof topologies` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof topologies` | cli | 24.14.1 | L0 | the topology catalogue | 1e-12 count | ci | done |
 | `cli:molecule` | cli | 24.11.1 | L2 | RDKit 2026.9.3 ETKDG+MMFF | 0.05 angstrom | ci | done |
 | `cli:neighbors` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `cli:params` | cli | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `cli:powder` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:powder automatic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:powder automatic` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `cli:powder cells` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:powder index` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:powder index` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 angstrom | ci | done |
 | `cli:powder lebail` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:powder pawley` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:powder rietveld` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:powder pawley` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
+| `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `cli:powder rietx` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:project` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:project` | cli | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `cli:project extract` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 document | ci | done |
 | `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -208,30 +208,30 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:skill show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:slab` | cli | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `cli:spacegroup` | cli | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
-| `cli:spacegroup list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:spacegroup search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:spacegroup list` | cli | 24.14.1 | L0 | the space-group catalogue | 1e-12 count | ci | done |
+| `cli:spacegroup search` | cli | 24.14.1 | L0 | the space-group catalogue | 1e-12 relative | ci | done |
+| `cli:spacegroup show` | cli | 24.14.1 | L0 | the space-group catalogue | 1e-12 number | ci | done |
 | `cli:substitute` | cli | 24.14.1 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `cli:supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |
 | `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
-| `cli:symmetry brillouin` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry detect` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:symmetry brillouin` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry detect` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 number | ci | done |
 | `cli:symmetry diagnose` | cli | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
-| `cli:symmetry kpath` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry layer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry lower` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry magnetic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry p1` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry pointgroup` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry primitive` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry reduce` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry scan` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry set` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:symmetry setting` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:symmetry kpath` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry layer` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry lower` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry magnetic` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry p1` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 count | ci | done |
+| `cli:symmetry pointgroup` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry primitive` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry reduce` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry scan` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry set` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
+| `cli:symmetry setting` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `cli:symmetry standardize` | cli | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `cli:symmetry subgroups` | cli | 24.3.4 | L0, L2 | cctbx 2025.11, GAP 4.15.1 / Cryst 4.1.30 | 0.5 difference | ci | done |
-| `cli:symmetry wyckoff` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:symmetry wyckoff` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 count | ci | done |
 | `cli:torsion` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `cli:trajectory` | cli | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |

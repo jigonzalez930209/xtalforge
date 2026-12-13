@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 494
+- Matrix rows marked done: 539
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -21,10 +21,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:angle` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `cli:bonds` | cli | 24.2.8 | L0, L2 | xtalforge core bond graph | 0 | - | 0.5 pair difference | - | not measured |
-| `cli:build` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:build` | cli | 24.14.1 | L0 | the build reference fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:build c20` | cli | 24.14.1 | L1 | experimental 1.450 A bond | 1 | 1.554e-15 | 1.000e-06 | 0.00x | pass |
 | `cli:build c60` | cli | 24.14.1 | L1 | experimental 6:6 1.401 A and 5:6 1.458 A | 1 | 2.442e-15 | 1.000e-06 | 0.00x | pass |
-| `cli:build carbon` | cli | 24.14.1 | L0, L3 | Crystal-Builder golden statistics | 1 | 5.236e-04 | 3.000e-02 | 0.02x | pass |
+| `cli:build carbon` | cli | 24.14.1 | L0 | Crystal-Builder golden statistics | 1 | 5.236e-04 | 3.000e-02 | 0.02x | pass |
 | `cli:build graphene` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 graphene | 1 | 1.945e-13 | 1.000e-09 | 0.00x | pass |
 | `cli:build nanotube` | cli | 24.14.1 | L1, L2 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
 | `cli:build polymer` | cli | 24.14.1 | L2 | target density within 1 % and RDKit chain sanitization | 1 | 3.456e-10 | 1.000e-02 | 0.00x | pass |
@@ -42,15 +42,15 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:distance` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:doctor` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 0 | - | 1e-06 relative | - | not measured |
 | `cli:element` | cli | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 0 | - | 1e-12 element | - | not measured |
-| `cli:engines` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:engines bands` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:engines dos` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:engines failures` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:engines inputs` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:engines parse` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:engines presets` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:engines` | cli | 24.14.1 | L0 | the VASP engine fixtures and preset catalogue | 0 | - | 1e-12 code | - | not measured |
+| `cli:engines bands` | cli | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 eV | - | not measured |
+| `cli:engines dos` | cli | 24.14.1 | L0 | the VASP DOSCAR fixture | 0 | - | 1e-12 states/eV | - | not measured |
+| `cli:engines failures` | cli | 24.14.1 | L0 | the failure catalogue | 0 | - | 1e-12 code | - | not measured |
+| `cli:engines inputs` | cli | 24.14.1 | L0 | the VASP input-set contract | 0 | - | 1e-12 relative | - | not measured |
+| `cli:engines parse` | cli | 24.14.1 | L0 | the VASP EIGENVAL fixture | 0 | - | 1e-12 relative | - | not measured |
+| `cli:engines presets` | cli | 24.14.1 | L0 | the preset catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:engines script` | cli | 24.4.6 | L0, L2 | pymatgen, Voro++, RDKit | 0 | - | 1e-06 relative | - | pending |
-| `cli:features` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features` | cli | 24.14.1 | L0 | the feature fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:features adsorption` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0 | - | 0.5 difference | - | not measured |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
@@ -58,14 +58,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features edit` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features elastic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:features eos` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features eos` | cli | 24.14.1 | L0 | the EOS fixture | 0 | - | 1e-12 eV | - | not measured |
 | `cli:features fingerprint` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features hull` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:features interstitials` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features lattice-match` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:features miller` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
@@ -82,7 +82,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ff` | cli | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-12 eV | - | not measured |
 | `cli:ff charges` | cli | 24.7.2 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff energy` | cli | 24.7.1 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
 | `cli:ff engines` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
@@ -119,14 +119,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:generate search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate substitute` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:generate workflow` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
-| `cli:group` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:group` | cli | 24.14.1 | L0 | the grouping fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:groups` | cli | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
 | `cli:guest` | cli | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:man` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mcp` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mesh` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `cli:ml` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ml acsf` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:ml active-workflow` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -153,19 +153,19 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof adsorption force-field` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof adsorption gcmc` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof adsorption grid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof adsorption guests` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof adsorption guests` | cli | 24.14.1 | L0 | the TraPPE guest catalogue | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof adsorption raspa` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof adsorption widom` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof blocks` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof build` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof adsorption widom` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:mof blocks` | cli | 24.14.1 | L0 | the building-block catalogue | 0 | - | 1e-12 count | - | not measured |
+| `cli:mof build` | cli | 24.14.1 | L0 | the topology fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof charge-balance` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof check` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof check` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof database` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof database deduplicate` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 entry | - | not measured |
 | `cli:mof database screen` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof deconstruct` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof descriptors` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof disorder-resolve` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof modify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -176,21 +176,21 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof modify stack-layers` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof mofid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof open-metal-sites` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof pores` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof pores` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 angstrom | - | not measured |
 | `cli:mof solvent-remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof topologies` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof topologies` | cli | 24.14.1 | L0 | the topology catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:molecule` | cli | 24.11.1 | L2 | RDKit 2026.9.3 ETKDG+MMFF | 1 | 4.921e-02 | 5.000e-02 | 0.98x | pass |
 | `cli:neighbors` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:params` | cli | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `cli:powder` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:powder automatic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder automatic` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder cells` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:powder index` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder index` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 angstrom | - | not measured |
 | `cli:powder lebail` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:powder pawley` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:powder rietveld` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder pawley` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
+| `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder rietx` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:project` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:project` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `cli:project extract` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 document | - | not measured |
 | `cli:project pack` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -208,30 +208,30 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:skill show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:slab` | cli | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `cli:spacegroup` | cli | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
-| `cli:spacegroup list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:spacegroup search` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:spacegroup show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:spacegroup list` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 count | - | not measured |
+| `cli:spacegroup search` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 relative | - | not measured |
+| `cli:spacegroup show` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 number | - | not measured |
 | `cli:substitute` | cli | 24.14.1 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `cli:symmetry` | cli | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `cli:symmetry asymmetrize` | cli | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
-| `cli:symmetry brillouin` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry detect` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:symmetry brillouin` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry detect` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 number | - | not measured |
 | `cli:symmetry diagnose` | cli | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
-| `cli:symmetry kpath` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry layer` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry lower` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry magnetic` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry p1` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry pointgroup` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry primitive` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry reduce` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry scan` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry set` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:symmetry setting` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:symmetry kpath` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry layer` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry lower` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry magnetic` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry p1` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:symmetry pointgroup` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry primitive` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry reduce` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry scan` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry set` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `cli:symmetry setting` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:symmetry standardize` | cli | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `cli:symmetry subgroups` | cli | 24.3.4 | L0, L2 | cctbx 2025.11, GAP 4.15.1 / Cryst 4.1.30 | 0 | - | 0.5 difference | - | not measured |
-| `cli:symmetry wyckoff` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:symmetry wyckoff` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:torsion` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `cli:trajectory` | cli | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
