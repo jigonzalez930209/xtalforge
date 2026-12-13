@@ -68,6 +68,9 @@ pub(crate) fn run(cli: &Cli, action: &FeatureAction) -> Result<(), CliError> {
                     solid_angle_min: *solid_angle,
                 },
                 "crystalnn" | "crystal_nn" => CoordinationStrategy::CrystalNn { cutoff: *cutoff },
+                "crystalnn_exact" | "crystal_nn_exact" => {
+                    CoordinationStrategy::CrystalNnExact { cutoff: *cutoff }
+                }
                 other => {
                     return Err(CliError::input(format!(
                         "unknown coordination strategy '{other}'"
