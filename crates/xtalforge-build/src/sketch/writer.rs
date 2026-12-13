@@ -7,7 +7,10 @@ use xtalforge_core::Error;
 use super::{Sketch, SketchAtom};
 
 /// Bond symbol accepted by the parser and writer.
-pub(super) fn bond_symbol(order: f64) -> Result<&'static str, Error> {
+pub(super) fn bond_symbol(order: f64, direction: Option<bool>) -> Result<&'static str, Error> {
+    if let Some(direction) = direction {
+        return Ok(if direction { "/" } else { "\\" });
+    }
     if (order - 1.0).abs() < 1e-9 {
         Ok("")
     } else if (order - 1.5).abs() < 1e-9 {
@@ -26,7 +29,7 @@ pub(super) fn bond_symbol(order: f64) -> Result<&'static str, Error> {
 /// Depth-first spanning tree plus the edges that close rings.
 pub(super) struct Tree {
     roots: Vec<usize>,
-    children: Vec<Vec<(usize, f64)>>,
+    children: Vec<Vec<(usize, f64, Option<bool>)>>,
     openings: Vec<Vec<(usize, usize)>>,
     closings: Vec<Vec<usize>>,
 }
@@ -46,7 +49,7 @@ impl Tree {
         let mut visited = vec![false; count];
         let mut parent = vec![None; count];
         let mut depth = vec![0_usize; count];
-        let mut children: Vec<Vec<(usize, f64)>> = vec![Vec::new(); count];
+        let mut children: Vec<Vec<(usize, f64, Option<bool>)>> = vec![Vec::new(); count];
         let mut seen_edge = vec![false; sketch.bonds.len()];
         let mut roots = Vec::new();
         let mut rings = Vec::new();
@@ -105,7 +108,8 @@ impl Tree {
                     *slot = Some(current);
                 }
                 if let Some(list) = children.get_mut(current) {
-                    list.push((neighbour, order));
+                    let direction = sketch.bonds.get(edge).and_then(|bond| bond.direction);
+                    list.push((neighbour, order, direction));
                 }
                 stack.push((neighbour, 0));
             }
@@ -206,17 +210,17 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                 // The main child is emitted last and the branches before it, so
                 // every branch attaches to this atom rather than to the main
                 // child. Ring closings sit between the atom and the branches.
-                if let Some((child, order)) = children.first() {
+                if let Some((child, order, direction)) = children.first() {
                     actions.push(Action::Subtree(*child));
-                    actions.push(Action::Text(bond_symbol(*order)?));
+                    actions.push(Action::Text(bond_symbol(*order, *direction)?));
                     for edge in openings_for(tree, index, *child).iter().rev() {
                         actions.push(Action::Open(*edge));
                     }
                 }
-                for (child, order) in children.iter().skip(1) {
+                for (child, order, direction) in children.iter().skip(1) {
                     actions.push(Action::Text(")"));
                     actions.push(Action::Subtree(*child));
-                    actions.push(Action::Text(bond_symbol(*order)?));
+                    actions.push(Action::Text(bond_symbol(*order, *direction)?));
                     actions.push(Action::Text("("));
                     for edge in openings_for(tree, index, *child).iter().rev() {
                         actions.push(Action::Open(*edge));
@@ -233,16 +237,24 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                     Error::InvalidInput("more than 99 ring closures are open at once".to_owned())
                 })?;
                 open.insert(edge, label.clone());
-                let order = sketch.bonds.get(edge).map(|bond| bond.order).unwrap_or(1.0);
-                output.push_str(bond_symbol(order)?);
+                let (order, direction) = sketch
+                    .bonds
+                    .get(edge)
+                    .map(|bond| (bond.order, bond.direction))
+                    .unwrap_or((1.0, None));
+                output.push_str(bond_symbol(order, direction)?);
                 output.push_str(&label);
             }
             Action::Close(edge) => {
                 let label = open.remove(&edge).ok_or_else(|| {
                     Error::InvalidInput("a ring closure was closed twice".to_owned())
                 })?;
-                let order = sketch.bonds.get(edge).map(|bond| bond.order).unwrap_or(1.0);
-                output.push_str(bond_symbol(order)?);
+                let (order, direction) = sketch
+                    .bonds
+                    .get(edge)
+                    .map(|bond| (bond.order, bond.direction))
+                    .unwrap_or((1.0, None));
+                output.push_str(bond_symbol(order, direction)?);
                 output.push_str(&label);
             }
         }
