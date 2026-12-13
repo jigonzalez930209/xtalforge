@@ -432,7 +432,8 @@ essential release, then `0.x.y`).
   tables and the platform fixtures. The hydrogen placement and preparation
   rows add seven more, backed by the methane and Si surface tests. The
   `special_quasirandom` rows add three more with the pair/triplet
-  correlations and the deterministic Zn/O assignment.
+  correlations and the deterministic Zn/O assignment. The
+  `mof_ml_features` rows add three more with the 12-feature RAC fixture.
 - The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
   and the NaCl density expectation follows Cl = 35.45, so the stale
   hello-world vectors match the current element table.
