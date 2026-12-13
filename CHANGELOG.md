@@ -450,6 +450,10 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Additional surface rows: the CLI force-field energy/types/charges and
+  engine-script rows, the Python engine-script, molecule/SMILES and graphene/
+  nanotube builders, and the WASM molecule/sketch rows are backed by their
+  existing tests. The matrix now records 736 done and 180 pending.
 - Angle-tolerance units (Task 23.2.13): `SymmetryOptions` gains the canonical
   `angle_tolerance_degrees` field while keeping the legacy radians field for
   source compatibility. Python and the CLI use degrees, and the WASM
