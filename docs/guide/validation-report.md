@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 429
+- Matrix rows marked done: 432
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -423,7 +423,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:soap_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 0.0005 relative | - | not measured |
 | `parity:spacegroup` | parity | 24.3.8 | L2 | cctbx 2025.11, spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
-| `parity:special_quasirandom` | parity | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:special_quasirandom` | parity | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `parity:stack_slabs` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `parity:standardize` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 0 | - | 1e-06 relative | - | not measured |
 | `parity:structure_fingerprint` | parity | 24.4.5 | L1 | self-consistency and polymorph separation | 0 | - | 0.001 difference | - | not measured |
@@ -664,7 +664,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 0.0005 relative | - | not measured |
 | `python:spacegroup` | python | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
-| `python:special_quasirandom` | python | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:special_quasirandom` | python | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:stack_slabs` | python | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:standardize` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:structure_fingerprint` | python | 24.4.5 | L1 | self-consistency | 0 | - | 0.001 difference | - | not measured |
@@ -900,7 +900,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `wasm:soap_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 0.0005 relative | - | not measured |
 | `wasm:spacegroup_info` | wasm | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
-| `wasm:special_quasirandom` | wasm | 24.6.5 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:special_quasirandom` | wasm | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:stack_slabs` | wasm | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:standardize_info` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:standardize_text` | wasm | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
