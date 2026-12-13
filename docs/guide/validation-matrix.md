@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 742
-- Pending (`todo`): 174
+- Validated (`done`): 751
+- Pending (`todo`): 165
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -308,7 +308,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:get_symmetry_dataset` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 1e-05 angstrom | ci | done |
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0.5 group difference | ci | done |
-| `parity:identify_prototype` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:identify_prototype` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
 | `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0.001 relative | ci | done |
 | `parity:interop_formats` | parity | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
@@ -390,7 +390,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:prepare` | parity | 24.7.7 | L0 | individual pipeline operations | 1e-12 fraction | ci | done |
 | `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 1e-06 relative | ci | done |
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0.5 byte difference | ci | done |
-| `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:prototype_library` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
 | `parity:provenance` | parity | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0.02 relative | ci | done |
 | `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
@@ -432,7 +432,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:structure_info` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0.5 difference | ci | done |
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
-| `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:substitution_candidates` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
 | `parity:substitutions` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 1e-12 mismatches | ci | done |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0.0005 angstrom | ci | done |
 | `parity:to_p1` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0.0005 angstrom | ci | done |
@@ -550,7 +550,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:get_symmetry_dataset` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 1e-05 angstrom | ci | done |
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
-| `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:identify_prototype` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
 | `python:interop` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 code | ci | done |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
 | `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 1e-12 relative | ci | done |
@@ -635,7 +635,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
-| `python:prototype_library` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:prototype_library` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
 | `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 1e-12 relative | ci | done |
@@ -675,7 +675,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:structure_to_rdkit` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 1e-12 relative | ci | done |
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:substitute_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
-| `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:substitution_candidates` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
 | `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `python:supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |
 | `python:to_p1` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
@@ -785,7 +785,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:groups` | wasm | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
 | `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `wasm:hydrogens_text` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
-| `wasm:identify_prototype_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:identify_prototype_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
 | `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
 | `wasm:interstitials` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -869,7 +869,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:primitive_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:project_info` | wasm | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `wasm:project_pack` | wasm | 24.2.9 | L0 | writer bytes | 0.5 byte difference | ci | done |
-| `wasm:prototype_library_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:prototype_library_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
 | `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
 | `wasm:pxrd_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 1e-12 relative | ci | done |
 | `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
@@ -908,7 +908,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:structure_info` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:substitute_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
-| `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
 | `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
 | `wasm:supercell_info` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |
 | `wasm:supercell_text` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |

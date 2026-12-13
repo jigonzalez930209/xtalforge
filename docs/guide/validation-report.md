@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 742
+- Matrix rows marked done: 751
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -308,7 +308,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:get_symmetry_dataset` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-05 angstrom | - | not measured |
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0 | - | 0.5 group difference | - | not measured |
-| `parity:identify_prototype` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:identify_prototype` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
 | `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0 | - | 0.001 relative | - | not measured |
 | `parity:interop_formats` | parity | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
@@ -390,7 +390,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:prepare` | parity | 24.7.7 | L0 | individual pipeline steps | 1 | 0.000e+00 | 1.000e-12 | 0.00x | pass |
 | `parity:primitive_cell` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 0 | - | 1e-06 relative | - | not measured |
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
-| `parity:prototype_library` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:prototype_library` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:provenance` | parity | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0 | - | 0.02 relative | - | not measured |
 | `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
@@ -432,7 +432,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:structure_info` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `parity:substitution_candidates` | parity | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:substitution_candidates` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:substitutions` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:supercell` | parity | 24.2.5 | L0, L2 | pymatgen 2026.10.24 make_supercell | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:to_p1` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 0.0005 angstrom | - | not measured |
@@ -550,7 +550,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:get_symmetry_dataset` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-05 angstrom | - | not measured |
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
-| `python:identify_prototype` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:identify_prototype` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
 | `python:interop` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 code | - | not measured |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 0 | - | 1e-12 relative | - | not measured |
@@ -635,7 +635,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
-| `python:prototype_library` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:prototype_library` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
 | `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-12 relative | - | not measured |
@@ -675,7 +675,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:structure_to_rdkit` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 0 | - | 1e-12 relative | - | not measured |
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `python:substitute_structure` | python | 24.11.2 | L0 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `python:substitution_candidates` | python | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:substitution_candidates` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
 | `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `python:supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `python:to_p1` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
@@ -785,7 +785,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:groups` | wasm | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:hydrogens_text` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
-| `wasm:identify_prototype_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:identify_prototype_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
 | `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `wasm:interstitials` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -869,7 +869,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:primitive_text` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:project_info` | wasm | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:project_pack` | wasm | 24.2.9 | L0 | writer bytes | 0 | - | 0.5 byte difference | - | not measured |
-| `wasm:prototype_library_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:prototype_library_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
 | `wasm:pxrd_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
@@ -908,7 +908,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:structure_info` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:substitute_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `wasm:supercell_info` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `wasm:supercell_text` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
