@@ -107,7 +107,9 @@ def test_cheap_recipes_run_on_nacl(tmp_path: Path) -> None:
     assert xtalforge.optimal_supercell(NACL, 8)["n_atoms"] > 8
 
     assert len(xtalforge.voronoi(NACL)["cells"]) > 0
-    assert int(xtalforge.coordination(NACL, 0)["number"]) > 0
+    shell = xtalforge.coordination(NACL, 0)
+    assert shell["number"] == 6
+    assert len(shell["neighbors"]) == 6
     assert len(xtalforge.oxidation_states(NACL)["sites"]) > 0
     assert len(xtalforge.radial_distribution(NACL)["total"]) > 0
     assert len(xtalforge.unique_miller_indices(NACL)) > 0
