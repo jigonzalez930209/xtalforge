@@ -132,7 +132,9 @@ Python bridge.
 `select_batch` supports uncertainty, farthest-point and diversity. The loop
 runs predict, select, compute and append, renaming appended records so the
 identifier stays unique. `active_learning_workflow` emits the same pipeline as
-a Phase 16 workflow.
+a Phase 16 workflow; its random-search step carries seed zero so the document
+is reproducible. ONNX inference is checked against onnxruntime at 1e-6 and
+the three selection criteria against a NumPy reference.
 
 ## Tests
 
@@ -146,4 +148,5 @@ a Phase 16 workflow.
 | ACSF/MBTR shape and MOF features | `tests/descriptors.rs` |
 | Catalogue and CoRE DScribe campaign | `crates/xtalforge-python/tests/test_descriptor_campaign.py` |
 | Linear, ensemble, selection and active loop | `tests/inference.rs` |
+| ONNX vs onnxruntime and selection vs NumPy | `crates/xtalforge-python/tests/test_ml_validation.py` |
 | Parquet round trip and ONNX error paths | `tests/optional_features.rs` |

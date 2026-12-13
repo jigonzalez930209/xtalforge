@@ -236,6 +236,9 @@ fails when an export has no row or a `done` row has no test.
 | SOAP descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 68 periodic catalogue/CoRE structures | 5e-4 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py`, `crates/xtalforge-ml/tests/soap.rs` |
 | ACSF descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 67 periodic catalogue/CoRE structures | 5e-6 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py`, `crates/xtalforge-ml/tests/descriptors.rs` |
 | MBTR descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 54 compact catalogue/CoRE clusters | 5e-6 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py` |
+| ONNX inference | `crates/xtalforge-ml/data/onnx_linear.onnx` | onnxruntime 1.32.0, four vectors and the Cartesian energy | 1e-6 absolute | `crates/xtalforge-python/tests/test_ml_validation.py` |
+| Linear prediction | in-test model | NumPy 2.3.4 dot product with optional mean/scale | 1e-12 relative | `crates/xtalforge-python/tests/test_ml_validation.py` |
+| Selection and workflow | in-test feature table | NumPy reference for uncertainty, farthest-point and diversity; byte-identical workflow | exact indices and document | `crates/xtalforge-python/tests/test_ml_validation.py` |
 
 Task 24.4.6 checks deformation, scaling, rattling, interpolation and the
 undoable edit commands. `deform` is compared with the analytic row form
