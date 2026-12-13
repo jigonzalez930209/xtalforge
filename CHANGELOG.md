@@ -422,7 +422,9 @@ essential release, then `0.x.y`).
   and Python/WASM `unique_miller_indices` rows add six more, backed by the
   cctbx/pymatgen fixtures. The `powder_index`, `powder_lebail` and
   `powder_pawley` Python/WASM rows add six more with the powder goldens and
-  the synthetic CsCl patterns.
+  the synthetic CsCl patterns. The `wulff` and `adsorption_sites` CLI,
+  Python and WASM rows add six more, backed by the pymatgen-validated cube
+  and the two-layer slab fixtures.
 - The shared element vectors use the CIAAW H = 1.008 and C = 12.011 masses,
   and the NaCl density expectation follows Cl = 35.45, so the stale
   hello-world vectors match the current element table.
