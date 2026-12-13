@@ -11,7 +11,8 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    deform, match_structures, radial_distribution, unique_miller_indices, voronoi,
+    deform, match_structures, optimal_supercell, radial_distribution, unique_miller_indices,
+    voronoi,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -33,6 +34,15 @@ fn deform_changes_the_cell_volume() {
         .as_array()
         .expect("lattice matrix");
     assert_eq!(matrix.len(), 3);
+}
+
+#[wasm_bindgen_test]
+fn optimal_supercell_returns_a_schema_document() {
+    let text = optimal_supercell(SI_CIF, 8, "cif").expect("optimal supercell");
+    let value: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(value["schema_version"], Value::from(1));
+    let sites = value["structure"]["sites"].as_array().expect("sites");
+    assert!(sites.len() > 8);
 }
 
 #[wasm_bindgen_test]
