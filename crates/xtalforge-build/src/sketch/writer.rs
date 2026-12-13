@@ -179,7 +179,7 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
     }
     actions.extend(components.into_iter().rev());
     let mut output = String::new();
-    let mut open: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut open: BTreeMap<usize, String> = BTreeMap::new();
     while let Some(action) = actions.pop() {
         match action {
             Action::Text(text) => output.push_str(text),
@@ -220,21 +220,21 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                 actions.push(Action::Atom(index));
             }
             Action::Open(edge) => {
-                let digit = free_digit(&open).ok_or_else(|| {
-                    Error::InvalidInput("more than nine ring closures are open at once".to_owned())
+                let label = free_label(&open).ok_or_else(|| {
+                    Error::InvalidInput("more than 99 ring closures are open at once".to_owned())
                 })?;
-                open.insert(edge, digit);
+                open.insert(edge, label.clone());
                 let order = sketch.bonds.get(edge).map(|bond| bond.order).unwrap_or(1.0);
                 output.push_str(bond_symbol(order)?);
-                output.push_str(&digit.to_string());
+                output.push_str(&label);
             }
             Action::Close(edge) => {
-                let digit = open.remove(&edge).ok_or_else(|| {
+                let label = open.remove(&edge).ok_or_else(|| {
                     Error::InvalidInput("a ring closure was closed twice".to_owned())
                 })?;
                 let order = sketch.bonds.get(edge).map(|bond| bond.order).unwrap_or(1.0);
                 output.push_str(bond_symbol(order)?);
-                output.push_str(&digit.to_string());
+                output.push_str(&label);
             }
         }
     }
@@ -253,8 +253,18 @@ fn openings_for(tree: &Tree, atom: usize, child: usize) -> Vec<usize> {
         .unwrap_or_default()
 }
 
-fn free_digit(open: &BTreeMap<usize, usize>) -> Option<usize> {
-    (1..=9).find(|candidate| !open.values().any(|digit| digit == candidate))
+fn free_label(open: &BTreeMap<usize, String>) -> Option<String> {
+    for candidate in 1..=99 {
+        let label = if candidate <= 9 {
+            candidate.to_string()
+        } else {
+            format!("%{candidate:02}")
+        };
+        if !open.values().any(|value| value == &label) {
+            return Some(label);
+        }
+    }
+    None
 }
 
 fn atom_symbol(atom: &SketchAtom, aromatic: bool) -> String {
