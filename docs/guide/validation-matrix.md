@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 634
-- Pending (`todo`): 282
+- Validated (`done`): 639
+- Pending (`todo`): 277
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -144,7 +144,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ml split` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:models list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 1e-12 count | ci | done |
 | `cli:models remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:models verify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:modules` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -202,10 +202,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 1e-12 mismatches | ci | done |
 | `cli:sketch` | cli | 24.14.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:skill install` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:skill list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:skill path` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:skill show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:skill install` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 relative | ci | done |
+| `cli:skill list` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 count | ci | done |
+| `cli:skill path` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 code | ci | done |
+| `cli:skill show` | cli | 24.14.1 | L0 | the skill bundle | 1e-12 relative | ci | done |
 | `cli:slab` | cli | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `cli:spacegroup` | cli | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `cli:spacegroup list` | cli | 24.14.1 | L0 | the space-group catalogue | 1e-12 count | ci | done |

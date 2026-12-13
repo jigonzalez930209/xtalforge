@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 634
+- Matrix rows marked done: 639
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -144,7 +144,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ml split` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:models list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:models remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:models verify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:modules` | cli | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -202,10 +202,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 0 | - | 1e-12 mismatches | - | not measured |
 | `cli:sketch` | cli | 24.14.1 | L0 | the SMILES fixture | 0 | - | 1e-12 code | - | not measured |
 | `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:skill install` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:skill list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:skill path` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:skill show` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:skill install` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 relative | - | not measured |
+| `cli:skill list` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 count | - | not measured |
+| `cli:skill path` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 code | - | not measured |
+| `cli:skill show` | cli | 24.14.1 | L0 | the skill bundle | 0 | - | 1e-12 relative | - | not measured |
 | `cli:slab` | cli | 24.2.6 | L0, L2 | xtalforge core make_slab | 0 | - | 1e-06 angstrom | - | not measured |
 | `cli:spacegroup` | cli | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `cli:spacegroup list` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 count | - | not measured |
