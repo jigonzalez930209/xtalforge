@@ -8042,6 +8042,123 @@
       "reference": "the adsorption fixture",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "metric": "methane adds five sites to the Pt/O slab"
+    },
+    "cli:mof": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF catalogues",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof.rs",
+      "metric": "topology and block catalogues plus the pcu build"
+    },
+    "cli:mof adsorption": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "TraPPE guest catalogue and a finite Widom coefficient"
+    },
+    "cli:mof database": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the CoRE MOF database fixture",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase3.rs",
+      "metric": "CoRE database read returns entries"
+    },
+    "cli:mof descriptors": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF descriptors fixture",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "Si8 formula and framework descriptors"
+    },
+    "cli:mof charge-balance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF-5 charge-balance fixture",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "MOF-5 metal states and framework charge"
+    },
+    "cli:mof disorder-resolve": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the disorder fixture",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "Si summary and resolved structure"
+    },
+    "cli:mof mofid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOFid subset",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "MOFid and 64-character MOFkey"
+    },
+    "cli:mof open-metal-sites": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF-5 open-metal fixture",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "MOF-5 open Zn sites are listed"
+    },
+    "cli:mof solvent-remove": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the solvent-removal fixture",
+      "material_set": "Si and MOF-5 catalogue cells",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "metric": "Si structure is cleaned and written"
     }
   }
 }
