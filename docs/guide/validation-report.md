@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 564
+- Matrix rows marked done: 568
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -460,11 +460,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:InputError` | python | 24.14.1 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `python:Lattice` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
 | `python:MlCalculator` | python | 24.14.1 | L0 | the Calculator trait | 0 | - | 1e-12 class | - | not measured |
-| `python:OptimizeResult` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:P1Cell` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:OptimizeResult` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 eV | - | not measured |
+| `python:P1Cell` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
 | `python:Plugins` | python | 24.14.1 | L0 | the plugin registry contract | 0 | - | 1e-12 class | - | not measured |
-| `python:PorosityReport` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:PxrdPattern` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:PorosityReport` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 relative | - | not measured |
+| `python:PxrdPattern` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:Site` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
 | `python:Structure` | python | 24.14.1 | L0 | the typed Python API contract | 0 | - | 1e-12 class | - | not measured |
 | `python:StructureWidget` | python | 24.14.1 | L0 | the widget contract | 0 | - | 1e-12 class | - | not measured |

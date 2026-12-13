@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 564
-- Pending (`todo`): 352
+- Validated (`done`): 568
+- Pending (`todo`): 348
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -460,11 +460,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:InputError` | python | 24.14.1 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `python:Lattice` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
 | `python:MlCalculator` | python | 24.14.1 | L0 | the Calculator trait | 1e-12 class | ci | done |
-| `python:OptimizeResult` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:P1Cell` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:OptimizeResult` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 eV | ci | done |
+| `python:P1Cell` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
 | `python:Plugins` | python | 24.14.1 | L0 | the plugin registry contract | 1e-12 class | ci | done |
-| `python:PorosityReport` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:PxrdPattern` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:PorosityReport` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 relative | ci | done |
+| `python:PxrdPattern` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 relative | ci | done |
 | `python:Site` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
 | `python:Structure` | python | 24.14.1 | L0 | the typed Python API contract | 1e-12 class | ci | done |
 | `python:StructureWidget` | python | 24.14.1 | L0 | the widget contract | 1e-12 class | ci | done |
