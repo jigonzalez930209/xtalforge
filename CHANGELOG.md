@@ -446,6 +446,11 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Cross-surface force-field validation (Task 24.14.1): the Python and WASM
+  `ff_energy`, `ff_types`, `ff_vibrations`, `ff_thermo`, `ff_optimize`,
+  `ff_charges`, `ff_ir` and `ff_optimize_text` rows, plus the Python
+  Born/Raman tensor averages, are backed by deterministic surface tests. The
+  matrix now records 453 done and 463 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
