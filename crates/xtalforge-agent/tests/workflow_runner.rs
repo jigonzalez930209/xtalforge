@@ -15,6 +15,7 @@ use xtalforge_agent::workflow::{
 
 const NACL: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 const SI: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const CSCL: &str = include_str!("../../../tests/corpus/simple/CsCl.cif");
 const FIXTURE: &str = include_str!("fixtures/workflow.json");
 
 fn setup(tag: &str) -> PathBuf {
@@ -158,6 +159,36 @@ fn a_checkpoint_resumes_only_the_failed_items() {
     assert_eq!(report.succeeded, 3);
     assert!(directory.join("out/NaCl.cif").is_file());
     let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
+fn resumed_outputs_match_an_uninterrupted_run() {
+    let reference = setup("reference");
+    let interrupted = setup("interrupted");
+    std::fs::write(reference.join("CsCl.cif"), CSCL).expect("reference input");
+    let report = run_workflow(&workflow(), &options(&reference, 2)).expect("reference run");
+    assert_eq!(report.succeeded, 3);
+
+    std::fs::write(interrupted.join("CsCl.cif"), "this is not a structure").expect("broken");
+    let checkpoint = interrupted.join("run.checkpoint.json");
+    let mut interrupted_options = options(&interrupted, 2);
+    interrupted_options.checkpoint = Some(checkpoint);
+    let report = run_workflow(&workflow(), &interrupted_options).expect("interrupted run");
+    assert_eq!(report.succeeded, 2);
+    assert_eq!(report.failed, 1);
+
+    std::fs::write(interrupted.join("CsCl.cif"), CSCL).expect("fix input");
+    let report = run_workflow(&workflow(), &interrupted_options).expect("resumed run");
+    assert_eq!(report.succeeded, 3);
+    assert_eq!(report.resumed, 2);
+
+    for name in ["NaCl.cif", "Si.cif", "CsCl.cif"] {
+        let expected = std::fs::read(reference.join("out").join(name)).expect("reference output");
+        let actual = std::fs::read(interrupted.join("out").join(name)).expect("resumed output");
+        assert_eq!(expected, actual, "{name} differs after resume");
+    }
+    let _ = std::fs::remove_dir_all(&reference);
+    let _ = std::fs::remove_dir_all(&interrupted);
 }
 
 #[test]
