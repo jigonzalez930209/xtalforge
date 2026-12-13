@@ -404,40 +404,50 @@ fn assign(
     translation: [f64; 3],
     options: &MatcherOptions,
 ) -> Option<(Vec<usize>, f64)> {
-    let mut used = vec![false; second.atoms.len()];
-    let mut mapping = Vec::with_capacity(first.atoms.len());
-    let mut squared = 0.0;
-    for atom in &first.atoms {
+    let mut pairs: Vec<(f64, usize, usize)> = Vec::new();
+    for (source, atom) in first.atoms.iter().enumerate() {
         let target_frac = atom.frac;
-        let mut best: Option<(f64, usize)> = None;
-        for (index, candidate) in second.atoms.iter().enumerate() {
-            if used.get(index).copied().unwrap_or(true) {
-                continue;
-            }
-            if !compatible(&atom.element, &candidate.element, options.comparator) {
+        for (candidate, other) in second.atoms.iter().enumerate() {
+            if !compatible(&atom.element, &other.element, options.comparator) {
                 continue;
             }
             let delta = [
-                target_frac[0] - (candidate.frac[0] + translation[0]),
-                target_frac[1] - (candidate.frac[1] + translation[1]),
-                target_frac[2] - (candidate.frac[2] + translation[2]),
+                target_frac[0] - (other.frac[0] + translation[0]),
+                target_frac[1] - (other.frac[1] + translation[1]),
+                target_frac[2] - (other.frac[2] + translation[2]),
             ];
             let (_, distance) = first.lattice.minimum_image(delta);
-            if distance > options.stol {
-                continue;
-            }
-            if best.is_none_or(|(current, _)| distance < current) {
-                best = Some((distance, index));
+            if distance <= options.stol {
+                pairs.push((distance, source, candidate));
             }
         }
-        let (distance, index) = best?;
-        if let Some(slot) = used.get_mut(index) {
-            *slot = true;
-        }
-        mapping.push(index);
-        squared += distance * distance;
     }
-    let rms = (squared / mapping.len() as f64).sqrt();
+    pairs.sort_by(|left, right| {
+        left.0
+            .partial_cmp(&right.0)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| (left.1, left.2).cmp(&(right.1, right.2)))
+    });
+    let mut used_second = vec![false; second.atoms.len()];
+    let mut mapping = vec![usize::MAX; first.atoms.len()];
+    let mut squared = 0.0;
+    let mut assigned = 0usize;
+    for (distance, source, candidate) in pairs {
+        if mapping.get(source).copied().unwrap_or(usize::MAX) != usize::MAX {
+            continue;
+        }
+        if used_second.get(candidate).copied().unwrap_or(true) {
+            continue;
+        }
+        mapping[source] = candidate;
+        used_second[candidate] = true;
+        squared += distance * distance;
+        assigned += 1;
+    }
+    if assigned != first.atoms.len() {
+        return None;
+    }
+    let rms = (squared / assigned as f64).sqrt();
     Some((mapping, rms))
 }
 

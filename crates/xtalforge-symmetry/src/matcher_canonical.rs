@@ -165,7 +165,7 @@ fn inverse_f64(matrix: [[i32; 3]; 3]) -> Result<[[f64; 3]; 3], Error> {
 }
 
 /// Proper integer automorphisms of a lattice, identity first.
-fn lattice_automorphisms(lattice: &Lattice) -> Vec<[[i32; 3]; 3]> {
+pub(crate) fn lattice_automorphisms(lattice: &Lattice) -> Vec<[[i32; 3]; 3]> {
     let base = lattice.matrix();
     let mut result = Vec::new();
     let mut entries = [0i32; 9];

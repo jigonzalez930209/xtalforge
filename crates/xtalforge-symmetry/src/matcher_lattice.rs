@@ -72,6 +72,14 @@ pub(crate) fn find_integer_mappings(
             }
         }
     }
+    if (target_determinant.abs() - 1.0).abs() < 1e-9 {
+        for matrix in crate::matcher_canonical::lattice_automorphisms(second) {
+            let score = lattice_error(first, second, &matrix, options);
+            if score <= options.ltol * 3.0 {
+                mapped.push((matrix, score));
+            }
+        }
+    }
     mapped.sort_by(|first_entry, second_entry| {
         first_entry
             .1
@@ -80,7 +88,7 @@ pub(crate) fn find_integer_mappings(
             .then_with(|| first_entry.0.cmp(&second_entry.0))
     });
     mapped.dedup_by_key(|(matrix, _)| *matrix);
-    mapped.truncate(32);
+    mapped.truncate(256);
     Ok(mapped
         .into_iter()
         .map(|(matrix, _)| matrix.map(|row| row.map(f64::from)))
