@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 711
+- Matrix rows marked done: 721
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -245,7 +245,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:ase_adapter` | parity | 24.12.4 | L0 | ASE 3.29.0 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:asymmetrize` | parity | 24.3.3 | L0 | input P1 cell | 0 | - | 0.001 angstrom | - | not measured |
 | `parity:band_path` | parity | 24.3.6 | L0, L2 | pymatgen 2026.10.24, seekpath 2.2.2 | 0 | - | 1e-06 angstrom^-1 | - | not measured |
-| `parity:batch_api` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:batch_api` | parity | 24.14.7 | L0 | the batch API contract | 0 | - | 1e-12 count | - | not measured |
 | `parity:bond_valence_sums` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.0001 v.u. | - | not measured |
 | `parity:bonds` | parity | 24.2.8 | L0, L2 | Open Babel 3.1.0, pymatgen 2026.10.24; metal extras explained by Cordero radii | 0 | - | 0.5 pair difference | - | not measured |
 | `parity:brillouin_zone` | parity | 24.3.6 | L1, L2 | SciPy Voronoi, seekpath/ASE | 0 | - | 1e-10 relative | - | not measured |
@@ -332,13 +332,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mesh_export` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 and glTF 2.0 layout | 0 | - | 1e-06 relative | - | not measured |
 | `parity:mesh_stl` | parity | 24.2.10 | L0, L2 | trimesh 5.2.4 | 0 | - | 1e-06 relative | - | not measured |
 | `parity:ml_active_workflow` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 document | - | not measured |
-| `parity:ml_backends` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:ml_backends` | parity | 24.14.7 | L0 | the ML backend report | 0 | - | 1e-12 count | - | not measured |
 | `parity:ml_descriptors` | parity | 24.4.5 | L1 | self-consistency | 0 | - | 1e-06 absolute | - | not measured |
 | `parity:ml_import` | parity | 24.13.3 | L2 | ASE 3.29.0 and pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:ml_predict` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 relative | - | not measured |
 | `parity:ml_select` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 index | - | not measured |
 | `parity:ml_split` | parity | 24.13.3 | L0 | cluster split groups | 0 | - | 1e-06 relative | - | not measured |
-| `parity:models` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:models` | parity | 24.14.7 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_charge_balance` | parity | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_check` | parity | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_data` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
@@ -394,7 +394,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:provenance` | parity | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
 | `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0 | - | 0.02 relative | - | not measured |
 | `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
-| `parity:python_plugins` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:python_plugins` | parity | 24.14.7 | L0 | the plugin registry contract | 0 | - | 1e-12 class | - | not measured |
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
 | `parity:raman` | parity | 24.10.5 | L0 | analytic powder average | 0 | - | 1e-06 relative | - | not measured |
@@ -407,7 +407,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:reduce_structure` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 Niggli/Delaunay; ASE 3.29.0 Minkowski canonical form | 0 | - | 1e-06 angstrom/degree | - | not measured |
 | `parity:refine_phase` | parity | 24.5.7 | L1 | synthetic truth | 0 | - | 3 esd | - | not measured |
 | `parity:render` | parity | 24.2.10 | L0, L1 | committed render goldens | 0 | - | 0.5 byte difference | - | not measured |
-| `parity:report_renderers` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:report_renderers` | parity | 24.14.7 | L0 | the report renderer contract | 0 | - | 1e-12 code | - | not measured |
 | `parity:ribbon` | parity | 24.11.3 | L1 | 2 * width * length atoms and the analytic cell | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `parity:ring_paths` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SSSR | 0 | - | 0.5 path difference | - | not measured |
 | `parity:rings` | parity | 24.2.8 | L0, L2, L3 | RDKit 2026.9.3; IZA channel sizes | 0 | - | 0.5 ring difference | - | not measured |
@@ -417,7 +417,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:script` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
-| `parity:set_threads` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:set_threads` | parity | 24.14.7 | L0 | the threading contract | 0 | - | 1e-12 code | - | not measured |
 | `parity:sketch_roundtrip` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
 | `parity:slab` | parity | 24.2.6 | L0, L1, L2 | ASE 3.29.0 surface; pymatgen 2026.10.24 area/normal; parent plane normal | 0 | - | 1e-06 angstrom | - | not measured |
 | `parity:slab_terminations` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 SlabGenerator | 0 | - | 1e-12 mismatches | - | not measured |
@@ -427,8 +427,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:stack_slabs` | parity | 24.6.6 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
 | `parity:standardize` | parity | 24.3.2 | L0, L2 | spglib 2.8.0 standardize_cell | 0 | - | 1e-06 relative | - | not measured |
 | `parity:structure_fingerprint` | parity | 24.4.5 | L1 | self-consistency and polymorph separation | 0 | - | 0.001 difference | - | not measured |
-| `parity:structure_from_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:structure_handle` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:structure_from_arrays` | parity | 24.14.7 | L0 | the object API contract | 0 | - | 1e-12 relative | - | not measured |
+| `parity:structure_handle` | parity | 24.14.7 | L0 | the typed WASM API contract | 0 | - | 1e-12 class | - | not measured |
 | `parity:structure_info` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `parity:subgroups` | parity | 24.3.4 | L0, L2 | GAP 4.15.1 / Cryst 4.1.30, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:substitute_structure` | parity | 24.11.2 | L0, L3 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -440,8 +440,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:torsion` | parity | 24.2.7 | L0, L2 | RDKit 2026.9.3 GetDihedralDeg; ASE normalized from [0, 360) to [-180, 180) | 0 | - | 1e-09 degrees | - | not measured |
 | `parity:trajectory` | parity | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `parity:twist` | parity | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
-| `parity:typed_arrays` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:typed_results` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:typed_arrays` | parity | 24.14.7 | L0 | the typed buffer contract | 0 | - | 1e-12 count | - | not measured |
+| `parity:typed_results` | parity | 24.14.7 | L0 | the typed result contract | 0 | - | 1e-12 class | - | not measured |
 | `parity:unique_miller_indices` | parity | 24.6.1 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:vacancies` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:version` | parity | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
