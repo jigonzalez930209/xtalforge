@@ -261,6 +261,18 @@ impl Provenance {
         })
     }
 
+    /// SHA-256 of the canonical JSON, in lowercase hexadecimal.
+    ///
+    /// The canonical JSON is deterministic and SHA-256 is platform
+    /// independent, so this digest identifies the record on every platform.
+    ///
+    /// # Errors
+    ///
+    /// Returns the errors of [`Provenance::to_json`].
+    pub fn sha256(&self) -> Result<String, Error> {
+        Ok(sha256_hex(self.to_json()?.as_bytes()))
+    }
+
     /// Parses a record and checks its schema version.
     ///
     /// # Errors
