@@ -38,8 +38,11 @@ pub struct SmilesMolecule {
 ///
 /// Supports atoms `B C N O P S F Cl Br I`, aromatic lower-case atoms, branches
 /// `()`, ring closures `1`-`9`, bond symbols `- = # : / \` and charge in
-/// brackets (`[NH4+]`). Attachment points `*` and `[*:n]` become the dummy
-/// species `X`, so the fragment library can be parsed and embedded. A bond
+/// brackets (`[NH4+]`). Ring closures above nine use the `%nn` form. Isotope
+/// prefixes such as `[2H]` and `[13C]` are parsed and mapped to their element;
+/// the isotope label itself is not retained. Attachment points `*` and
+/// `[*:n]` become the dummy species `X`, so the fragment library can be parsed
+/// and embedded. A bond
 /// between two aromatic atoms without an explicit symbol receives the aromatic
 /// order `1.5`; explicit symbols keep their order.
 /// The 3D embedding (Task 6.1.2) is not implemented here.
@@ -56,7 +59,7 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
     let mut bonds = Vec::new();
     let mut stack = Vec::new();
     let mut previous: Option<usize> = None;
-    let mut rings: std::collections::BTreeMap<char, usize> = std::collections::BTreeMap::new();
+    let mut rings: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
     let mut order = 1.0;
     let mut explicit = false;
     let mut characters = text.chars().peekable();
@@ -115,12 +118,43 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                         "ring closure without an atom".to_owned(),
                     ));
                 };
-                if let Some(other) = rings.remove(&character) {
+                let key = character.to_string();
+                if let Some(other) = rings.remove(&key) {
                     push_bond(other, current, order, explicit, &atoms, &mut bonds);
                     order = 1.0;
                     explicit = false;
                 } else {
-                    rings.insert(character, current);
+                    rings.insert(key, current);
+                }
+            }
+            '%' => {
+                let Some(first) = characters.next() else {
+                    return Err(Error::InvalidInput(
+                        "a percent ring closure needs two digits".to_owned(),
+                    ));
+                };
+                let Some(second) = characters.next() else {
+                    return Err(Error::InvalidInput(
+                        "a percent ring closure needs two digits".to_owned(),
+                    ));
+                };
+                if !first.is_ascii_digit() || !second.is_ascii_digit() {
+                    return Err(Error::InvalidInput(
+                        "a percent ring closure needs two digits".to_owned(),
+                    ));
+                }
+                let Some(current) = previous else {
+                    return Err(Error::InvalidInput(
+                        "ring closure without an atom".to_owned(),
+                    ));
+                };
+                let key = format!("%{first}{second}");
+                if let Some(other) = rings.remove(&key) {
+                    push_bond(other, current, order, explicit, &atoms, &mut bonds);
+                    order = 1.0;
+                    explicit = false;
+                } else {
+                    rings.insert(key, current);
                 }
             }
             '[' => {
@@ -270,15 +304,28 @@ fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
             charge: 0,
         });
     }
-    if !first.is_ascii_alphabetic() {
+    let mut first_element = first;
+    if first.is_ascii_digit() {
+        while let Some(next) = characters.peek().copied() {
+            if next.is_ascii_digit() {
+                characters.next();
+            } else {
+                break;
+            }
+        }
+        first_element = characters
+            .next()
+            .ok_or_else(|| Error::InvalidInput("bad bracket element".to_owned()))?;
+    }
+    if !first_element.is_ascii_alphabetic() {
         return Err(Error::InvalidInput("bad bracket element".to_owned()));
     }
-    let aromatic = first.is_ascii_lowercase();
+    let aromatic = first_element.is_ascii_lowercase();
     let mut element = String::new();
     element.push(if aromatic {
-        first.to_ascii_uppercase()
+        first_element.to_ascii_uppercase()
     } else {
-        first
+        first_element
     });
     while element.len() < 2 {
         let Some(next) = characters.peek().copied() else {
