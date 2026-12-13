@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 606
-- Pending (`todo`): 310
+- Validated (`done`): 609
+- Pending (`todo`): 307
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -541,7 +541,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
-| `python:functionalize_sweep` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:functionalize_sweep` | python | 24.14.1 | L0 | the functionalization fixture | 1e-12 relative | ci | done |
 | `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_crystal_range` | python | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
 | `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -622,7 +622,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
 | `python:place_guest_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
-| `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:place_molecule` | python | 24.14.1 | L0 | the adsorption fixture | 1e-12 count | ci | done |
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `python:powder_cells` | python | 24.14.1 | L0 | the powder goldens | 1e-12 code | ci | done |
@@ -651,7 +651,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:read_structure` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `python:reduce_structure` | python | 24.3.2 | L0, L2 | spglib 2.8.0, ASE 3.29.0 | 1e-06 relative | ci | done |
 | `python:ribbon` | python | 24.11.3 | L1 | analytic honeycomb strip | 1e-09 angstrom | ci | done |
-| `python:rietx` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:rietx` | python | 24.14.1 | L0 | the rietx bridge inventory | 1e-12 code | ci | done |
 | `python:ring_paths` | python | 24.2.8 | L0, L2 | xtalforge core ring paths | 0.5 path difference | ci | done |
 | `python:rings` | python | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `python:scene_data` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |

@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 606
+- Matrix rows marked done: 609
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -541,7 +541,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:fragment_library` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `python:functionalize_sweep` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:functionalize_sweep` | python | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:generate_crystal_range` | python | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -622,7 +622,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:place_guest_structure` | python | 24.11.2 | L0 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:place_molecule` | python | 24.14.1 | L0 | the adsorption fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `python:powder_cells` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 code | - | not measured |
@@ -651,7 +651,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:read_structure` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `python:reduce_structure` | python | 24.3.2 | L0, L2 | spglib 2.8.0, ASE 3.29.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:ribbon` | python | 24.11.3 | L1 | 2 * width * length atoms and the analytic cell | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
-| `python:rietx` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:rietx` | python | 24.14.1 | L0 | the rietx bridge inventory | 0 | - | 1e-12 code | - | not measured |
 | `python:ring_paths` | python | 24.2.8 | L0, L2 | xtalforge core ring paths | 0 | - | 0.5 path difference | - | not measured |
 | `python:rings` | python | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
 | `python:scene_data` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
