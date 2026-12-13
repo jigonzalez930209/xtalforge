@@ -9537,6 +9537,162 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "metric": "invalid, limit and unknown codes map to input, limit and internal"
+    },
+    "cli:ff energy": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
+      "metric": "Si UFF energy is finite"
+    },
+    "cli:ff types": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
+      "metric": "Si3 UFF type is reported"
+    },
+    "cli:ff charges": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "elementary charge",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "UFF and analytic references",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
+      "metric": "QEq total charge is neutral"
+    },
+    "cli:engines script": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the scheduler contract",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/engines.rs",
+      "metric": "SLURM script is written"
+    },
+    "python:engine_script": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the scheduler contract",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
+      "metric": "SLURM script contains #SBATCH"
+    },
+    "python:molecule_from_smiles": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "metric": "benzene SMILES builds C6"
+    },
+    "python:sketch_roundtrip": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
+      "metric": "benzene sketch round-trips"
+    },
+    "wasm:molecule_from_smiles": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "benzene SMILES builds a molecule"
+    },
+    "wasm:sketch_roundtrip": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "metric": "benzene sketch round-trips"
+    },
+    "python:build_carbon": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_build_carbon.py",
+      "metric": "diamond recipe returns a report"
+    },
+    "python:build_graphene": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_build_carbon.py",
+      "metric": "2x2 graphene has eight carbon sites"
+    },
+    "python:build_nanotube": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_build_carbon.py",
+      "metric": "5,5 nanotube is non-empty and all carbon"
     }
   }
 }

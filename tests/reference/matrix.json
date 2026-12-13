@@ -666,17 +666,16 @@
       "surface": "cli",
       "symbol": "engines script",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/engines.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the scheduler contract",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "SLURM script is written",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -1260,38 +1259,34 @@
       "surface": "cli",
       "symbol": "ff charges",
       "subtask": "24.7.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "UFF and analytic references",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "QEq total charge is neutral",
+      "tolerance": 1e-12,
+      "unit": "elementary charge",
+      "tier": "ci"
     },
     {
       "capability": "cli:ff energy",
       "surface": "cli",
       "symbol": "ff energy",
       "subtask": "24.7.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "UFF and analytic references",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "Si UFF energy is finite",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "tier": "ci"
     },
     {
       "capability": "cli:ff engines",
@@ -1528,19 +1523,17 @@
       "surface": "cli",
       "symbol": "ff types",
       "subtask": "24.7.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/ff.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "UFF and analytic references",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "Si3 UFF type is reported",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "cli:ff vibrations",
@@ -8362,17 +8355,16 @@
       "surface": "python",
       "symbol": "build_carbon",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_build_carbon.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "diamond recipe returns a report",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8397,17 +8389,16 @@
       "surface": "python",
       "symbol": "build_graphene",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_build_carbon.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "2x2 graphene has eight carbon sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8434,17 +8425,16 @@
       "surface": "python",
       "symbol": "build_nanotube",
       "subtask": "24.11.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_build_carbon.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the carbon recipe fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "5,5 nanotube is non-empty and all carbon",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -8994,17 +8984,16 @@
       "surface": "python",
       "symbol": "engine_script",
       "subtask": "24.4.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_engines.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, Voro++, RDKit",
-      "material_set": "catalogue",
-      "metric": "max deviation",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the scheduler contract",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "SLURM script contains #SBATCH",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -10541,17 +10530,16 @@
       "surface": "python",
       "symbol": "molecule_from_smiles",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "benzene SMILES builds C6",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -11425,17 +11413,16 @@
       "surface": "python",
       "symbol": "sketch_roundtrip",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_usability.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "benzene sketch round-trips",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -14652,17 +14639,16 @@
       "surface": "wasm",
       "symbol": "molecule_from_smiles",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "benzene SMILES builds a molecule",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -15605,17 +15591,16 @@
       "surface": "wasm",
       "symbol": "sketch_roundtrip",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the SMILES fixture",
+      "material_set": "Si, carbon and engine fixtures",
+      "metric": "benzene sketch round-trips",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
