@@ -467,8 +467,10 @@ essential release, then `0.x.y`).
   backed by the engine and powder tests. The WASM powder-index-agreement,
   Pawley-width and place-molecule rows are backed by the powder and phase 9
   tests. The Python functionalization-sweep, rietx and place-molecule rows are
-  backed by the Phase 20, powder and phase 1 tests. The matrix now records 609
-  done and 307 pending.
+  backed by the Phase 20, powder and phase 1 tests. The CLI MOF catalogue,
+  adsorption, database, descriptors, charge-balance, disorder-resolve, MOFid,
+  open-metal-site and solvent-removal rows are backed by the MOF tests. The
+  matrix now records 618 done and 298 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
