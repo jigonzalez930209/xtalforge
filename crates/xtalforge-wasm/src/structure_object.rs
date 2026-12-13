@@ -230,11 +230,16 @@ impl Structure {
     /// # Errors
     ///
     /// Returns a JavaScript `Error` for an invalid tolerance.
-    pub fn detect_symmetry(&self, symprec: f64) -> Result<String, JsValue> {
+    pub fn detect_symmetry(
+        &self,
+        symprec: f64,
+        angle_tolerance: Option<f64>,
+    ) -> Result<String, JsValue> {
         let dataset = xtalforge::symmetry::detect_symmetry(
             &self.inner,
             xtalforge::symmetry::SymmetryOptions {
                 symprec,
+                angle_tolerance_degrees: angle_tolerance,
                 ..xtalforge::symmetry::SymmetryOptions::default()
             },
         )

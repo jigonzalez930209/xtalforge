@@ -16,12 +16,17 @@ use crate::common::{array_i32, array3, parse_any, set, summary_object, to_js_err
 /// Returns a JavaScript `Error` for invalid text, a bad tolerance or a failed
 /// symmetry search.
 #[wasm_bindgen]
-pub fn detect_symmetry(text: &str, symprec: f64) -> Result<JsValue, JsValue> {
+pub fn detect_symmetry(
+    text: &str,
+    symprec: f64,
+    angle_tolerance: Option<f64>,
+) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
     let dataset = xtalforge::symmetry::detect_symmetry(
         &structure,
         xtalforge::symmetry::SymmetryOptions {
             symprec,
+            angle_tolerance_degrees: angle_tolerance,
             ..Default::default()
         },
     )
