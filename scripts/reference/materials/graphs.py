@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-FILES = ["si", "nacl"]
+FILES = ["si", "nacl", "rutile", "zno", "quartz"]
 CUTOFF = 5.0
 TOLERANCES = {"distance_A": 1e-9}
 
@@ -17,8 +17,18 @@ TOLERANCES = {"distance_A": 1e-9}
 def case_for(name: str) -> dict:
     from pymatgen.core import Structure
 
+    import xtalforge
+
     path = common.ROOT / "tests" / "materials" / f"{name}.cif"
-    structure = Structure.from_file(str(path))
+    text = path.read_text(encoding="utf-8")
+    document = xtalforge.read_structure(text, "cif")
+    p1 = document["p1"]
+    structure = Structure(
+        lattice=document["lattice"]["matrix"],
+        species=p1["elements"],
+        coords=p1["frac"],
+        coords_are_cartesian=False,
+    )
     edges = []
     for index, site in enumerate(structure):
         for neighbor in structure.get_all_neighbors(CUTOFF)[index]:
@@ -50,7 +60,7 @@ def main() -> int:
         generator="scripts/reference/materials/graphs.py",
         command="python scripts/reference/materials/graphs.py",
         inputs=[common.ROOT / "tests" / "materials" / f"{name}.cif" for name in FILES],
-        tool_versions=common.versions("pymatgen"),
+        tool_versions=common.versions("pymatgen", "xtalforge"),
         tolerances=TOLERANCES,
         cases=cases,
     )
