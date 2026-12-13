@@ -1596,10 +1596,19 @@ Rules:
   distances for cubic Si and NaCl at 1e-9 A. Rutile, ZnO and quartz expose
   boundary-image and edge-count differences (rutile 312 vs 276 edges), moved
   to Task 24.13.7.
-- [ ] 24.13.7 Crystal-graph images on non-cubic cells
+- [x] 24.13.7 Crystal-graph images on non-cubic cells
   Description: reconcile the boundary-image enumeration with pymatgen so
   rutile, ZnO and quartz have identical edge sets and counts, then add them
   back to `validation_graphs.rs`. The cubic Si and NaCl sets already match.
+  Result: the boundary enumeration duplicated the reverse direction of every
+  periodic self-image; the graph now emits the reverse edge only for distinct
+  atom pairs, as pymatgen does. The fixture generator builds the pymatgen
+  reference from the same P1 coordinates as xtalforge, so pymatgen's CIF
+  rounding no longer shifts the distances. The fixture now covers Si 224,
+  NaCl 208, rutile 276, ZnO 188 and quartz 408 edges with exact images and
+  1e-9 Angstrom distances. The Python `crystal_graph_arrays`/
+  `crystal_graph_numpy` and the WASM `crystal_graph_info` counts are
+  validated on the same five cells.
 
 - [x] 24.13.2 Descriptors on real materials
   Description: `soap_descriptor`, `acsf_descriptor`, `mbtr_descriptor`
