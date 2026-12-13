@@ -7821,6 +7821,45 @@
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_powder_surface.py",
       "metric": "Rietveld refinement runs"
+    },
+    "python:powder_cells": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "SG 227 and the synthetic tetragonal pattern",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "SG 227 free parameter a and F extinction"
+    },
+    "python:powder_supported_groups": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "SG 227 and the synthetic tetragonal pattern",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "supported groups include P1 and exclude SG 227"
+    },
+    "python:powder_index_agreement": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "angstrom",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "SG 227 and the synthetic tetragonal pattern",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_powder_surface.py",
+      "metric": "cubic and general engines disagree with nine peaks and cubic a=4.589540480172907"
     }
   }
 }
