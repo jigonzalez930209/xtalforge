@@ -246,6 +246,10 @@ def test_detect_symmetry_surface() -> None:
     )
     dataset = xtalforge.detect_symmetry(text, symprec=0.001)
     assert dataset["number"] == 227
+    degrees = xtalforge.detect_symmetry(
+        text, symprec=0.001, angle_tolerance=5.0
+    )
+    assert degrees["number"] == 227
     assert dataset["hall_number"] == 525
     assert len(dataset["operations"]) == 192
     assert dataset["wyckoffs"] == ["a"] * 8
