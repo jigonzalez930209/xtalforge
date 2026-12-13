@@ -398,6 +398,12 @@ essential release, then `0.x.y`).
   supercell leave the SOAP/ACSF environments unchanged; MBTR is invariant
   under rotation and permutation. The fixture is
   `tests/reference/materials/descriptors_dscribe.json`.
+- ML inference and active learning (Task 24.13.4): ONNX predictions match
+  onnxruntime 1.32.0 on four feature vectors and the Cartesian energy at
+  1e-6; the linear predictor matches a NumPy reference at 1e-12; and
+  `ml_select` reproduces the NumPy uncertainty, farthest-point and diversity
+  selections exactly. The active-learning workflow now emits seed zero in
+  the random-search step, so the document is reproducible.
 
 ### Fixed
 
