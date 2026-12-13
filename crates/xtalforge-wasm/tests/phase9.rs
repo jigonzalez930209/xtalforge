@@ -149,6 +149,12 @@ fn coordination_crystalnn_reports_four_for_silicon() {
     let value: Value = serde_json::from_str(&text).expect("json");
     assert_eq!(value["number"], 4);
     assert_eq!(value["neighbors"].as_array().map(Vec::len), Some(4));
+
+    let text =
+        coordination(SI_CIF, "cif", 0, "crystalnn_exact", 7.0, 0.1).expect("exact coordination");
+    let value: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(value["number"], 4);
+    assert_eq!(value["neighbors"].as_array().map(Vec::len), Some(4));
 }
 
 #[wasm_bindgen_test]
