@@ -1,0 +1,240 @@
+{
+ "schema_version": 1,
+ "generator": "scripts/reference/materials/opensmiles.py",
+ "source": "OpenSMILES 1.0 grammar and examples",
+ "tool_versions": {
+  "rdkit": "2026.9.3"
+ },
+ "cases": [
+  {
+   "smiles": "C",
+   "valid": true,
+   "canonical": "C"
+  },
+  {
+   "smiles": "CC",
+   "valid": true,
+   "canonical": "CC"
+  },
+  {
+   "smiles": "C=C",
+   "valid": true,
+   "canonical": "C=C"
+  },
+  {
+   "smiles": "C#C",
+   "valid": true,
+   "canonical": "C#C"
+  },
+  {
+   "smiles": "CCO",
+   "valid": true,
+   "canonical": "CCO"
+  },
+  {
+   "smiles": "c1ccccc1",
+   "valid": true,
+   "canonical": "c1ccccc1"
+  },
+  {
+   "smiles": "c1ccncc1",
+   "valid": true,
+   "canonical": "c1ccncc1"
+  },
+  {
+   "smiles": "c1ccc2ccccc2c1",
+   "valid": true,
+   "canonical": "c1ccc2ccccc2c1"
+  },
+  {
+   "smiles": "[NH4+]",
+   "valid": true,
+   "canonical": "[NH4+]"
+  },
+  {
+   "smiles": "[O-]",
+   "valid": true,
+   "canonical": "[O-]"
+  },
+  {
+   "smiles": "[13C]",
+   "valid": true,
+   "canonical": "[13C]"
+  },
+  {
+   "smiles": "[2H]O[2H]",
+   "valid": true,
+   "canonical": "[2H]O[2H]"
+  },
+  {
+   "smiles": "F/C=C/F",
+   "valid": true,
+   "canonical": "F/C=C/F"
+  },
+  {
+   "smiles": "F/C=C\\F",
+   "valid": true,
+   "canonical": "F/C=C\\F"
+  },
+  {
+   "smiles": "N[C@@H](C)C(=O)O",
+   "valid": true,
+   "canonical": "C[C@H](N)C(=O)O"
+  },
+  {
+   "smiles": "N[C@H](C)C(=O)O",
+   "valid": true,
+   "canonical": "C[C@@H](N)C(=O)O"
+  },
+  {
+   "smiles": "C1CCCCC1",
+   "valid": true,
+   "canonical": "C1CCCCC1"
+  },
+  {
+   "smiles": "C%10CC%10",
+   "valid": true,
+   "canonical": "C1CC1"
+  },
+  {
+   "smiles": "C.C",
+   "valid": true,
+   "canonical": "C.C"
+  },
+  {
+   "smiles": "[Na+].[Cl-]",
+   "valid": true,
+   "canonical": "[Cl-].[Na+]"
+  },
+  {
+   "smiles": "c1ccc2[nH]ccc2c1",
+   "valid": true,
+   "canonical": "c1ccc2[nH]ccc2c1"
+  },
+  {
+   "smiles": "O=C(O)c1ccccc1",
+   "valid": true,
+   "canonical": "O=C(O)c1ccccc1"
+  },
+  {
+   "smiles": "C(C)(C)(C)C",
+   "valid": true,
+   "canonical": "CC(C)(C)C"
+  },
+  {
+   "smiles": "[C@@H](F)(Cl)Br",
+   "valid": true,
+   "canonical": "F[C@H](Cl)Br"
+  },
+  {
+   "smiles": "C/C=C/C=C/C",
+   "valid": true,
+   "canonical": "C/C=C/C=C/C"
+  },
+  {
+   "smiles": "[nH]1cccc1",
+   "valid": true,
+   "canonical": "c1cc[nH]c1"
+  },
+  {
+   "smiles": "C1=CC=CC=C1",
+   "valid": true,
+   "canonical": "c1ccccc1"
+  },
+  {
+   "smiles": "[O-][N+](=O)O",
+   "valid": true,
+   "canonical": "O=[N+]([O-])O"
+  },
+  {
+   "smiles": "[Cu+2]",
+   "valid": true,
+   "canonical": "[Cu+2]"
+  },
+  {
+   "smiles": "[Fe]",
+   "valid": true,
+   "canonical": "[Fe]"
+  },
+  {
+   "smiles": "C%11CC%11",
+   "valid": true,
+   "canonical": "C1CC1"
+  },
+  {
+   "smiles": "C1CC2CCC1CC2",
+   "valid": true,
+   "canonical": "C1CC2CCC1CC2"
+  },
+  {
+   "smiles": "C12C3C4C1C5C2C3C45",
+   "valid": true,
+   "canonical": "C12C3C4C1C1C2C3C41"
+  },
+  {
+   "smiles": "O=S(=O)(O)O",
+   "valid": true,
+   "canonical": "O=S(=O)(O)O"
+  },
+  {
+   "smiles": "P(=O)(O)(O)O",
+   "valid": true,
+   "canonical": "O=P(O)(O)O"
+  },
+  {
+   "smiles": "[Si](C)(C)(C)C",
+   "valid": true,
+   "canonical": "C[Si](C)(C)C"
+  },
+  {
+   "smiles": "[B-](F)(F)(F)F",
+   "valid": true,
+   "canonical": "F[B-](F)(F)F"
+  },
+  {
+   "smiles": "c1ccc(cc1)C#N",
+   "valid": true,
+   "canonical": "N#Cc1ccccc1"
+  },
+  {
+   "smiles": "C1=CC2=CC=CC=C2C=C1",
+   "valid": true,
+   "canonical": "c1ccc2ccccc2c1"
+  },
+  {
+   "smiles": "C(",
+   "valid": false,
+   "canonical": null
+  },
+  {
+   "smiles": "C1CC",
+   "valid": false,
+   "canonical": null
+  },
+  {
+   "smiles": "C%1",
+   "valid": false,
+   "canonical": null
+  },
+  {
+   "smiles": "[Zz]",
+   "valid": false,
+   "canonical": null
+  },
+  {
+   "smiles": "C..C",
+   "valid": false,
+   "canonical": null
+  },
+  {
+   "smiles": "[C",
+   "valid": false,
+   "canonical": null
+  },
+  {
+   "smiles": "C==C",
+   "valid": false,
+   "canonical": null
+  }
+ ]
+}
