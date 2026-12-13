@@ -446,6 +446,10 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Phase 23 magnetic closures (Tasks 23.2.11/23.2.12): the magnetic
+  asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
+  form factors are recorded as complete, backed by the 50-case MAGNDATA
+  expansion test and the 19-ion coefficient/grid validation.
 - Cross-surface validation (Task 24.14.1): the Python and WASM force-field
   rows, the Born/Raman tensor averages, the typed Python classes and error
   taxonomy, the workspace/project rows, the ASE/pymatgen/RDKit/phonopy
