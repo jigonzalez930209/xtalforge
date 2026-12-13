@@ -39,7 +39,8 @@ pub(crate) fn detect_symmetry<'py>(
     let structure = load_structure(text, format_hint)?;
     let options = SymmetryOptions {
         symprec,
-        angle_tolerance: angle_tolerance.map(f64::to_radians),
+        angle_tolerance_degrees: angle_tolerance,
+        angle_tolerance: None,
         setting: hall_number.map_or(SettingChoice::Spglib, SettingChoice::HallNumber),
     };
     let dataset = detect(&structure, options).map_err(crate::map_error)?;
