@@ -305,3 +305,17 @@ fn fetch_help_lists_the_remote_providers() {
         assert!(text.contains(provider), "missing {provider} in fetch help");
     }
 }
+
+#[test]
+fn capabilities_reports_the_installation() {
+    let output = run(&["--json", "capabilities"]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(!value["version"].as_str().unwrap_or_default().is_empty());
+    assert!(value["features"].is_object());
+    assert!(
+        value["engines"]
+            .as_array()
+            .is_some_and(|items| !items.is_empty())
+    );
+}
