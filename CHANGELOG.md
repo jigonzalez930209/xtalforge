@@ -486,8 +486,9 @@ essential release, then `0.x.y`).
   Parquet rows are backed by the ML command test. The CLI stack, search,
   evolve, Le Bail and agent-script rows are backed by the feature, generation,
   powder and agent tests. The CLI ONNX energy/prediction, dataset prediction
-  and batch-selection rows are backed by the ML test. The matrix now records
-  688 done and 228 pending.
+  and batch-selection rows are backed by the ML test. The Python dataset
+  prediction row is backed by the ML validation test. The matrix now records
+  689 done and 227 pending.
 - Exact CrystalNN strategy (Tasks 23.2.8/24.4.4): `CrystalNnExact` adds
   exact spherical-polygon Voronoi solid angles, the pymatgen porous and
   electronegativity weights, covalent-radius distance cutoffs, semicircle CN
