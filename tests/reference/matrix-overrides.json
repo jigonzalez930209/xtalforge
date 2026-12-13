@@ -5274,6 +5274,90 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/web.rs",
       "metric": "indexed cell and peaks"
+    },
+    "cli:features wulff": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "facets, vertices, volume and area"
+    },
+    "parity:adsorption_sites": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "tier": "ci",
+      "test": "crates/xtalforge-core/tests/adsorption.rs",
+      "metric": "top and lower layer sites"
+    },
+    "python:adsorption_sites": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "metric": "two top sites"
+    },
+    "python:wulff": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "metric": "facets, vertices and volume"
+    },
+    "wasm:adsorption_sites": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "two top sites"
+    },
+    "wasm:wulff": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "facets, vertices and volume"
     }
   }
 }

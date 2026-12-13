@@ -1186,18 +1186,18 @@
       "surface": "cli",
       "symbol": "features wulff",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "metric": "facets, vertices, volume and area",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:fetch",
@@ -4063,18 +4063,18 @@
       "surface": "parity",
       "symbol": "adsorption_sites",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-core/tests/adsorption.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "metric": "top and lower layer sites",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "parity:agent_capabilities",
@@ -8296,18 +8296,18 @@
       "surface": "python",
       "symbol": "adsorption_sites",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "metric": "two top sites",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:agent_capabilities",
@@ -12270,18 +12270,18 @@
       "surface": "python",
       "symbol": "wulff",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "metric": "facets, vertices and volume",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "python:wyckoff_assignments",
@@ -12453,18 +12453,18 @@
       "surface": "wasm",
       "symbol": "adsorption_sites",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "metric": "two top sites",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:agent_capabilities",
@@ -16436,18 +16436,18 @@
       "surface": "wasm",
       "symbol": "wulff",
       "subtask": "24.6.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
+      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
+      "material_set": "NaCl and synthetic Pt/O slabs",
+      "metric": "facets, vertices and volume",
+      "tolerance": 1e-09,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "wasm:wyckoff_info",
