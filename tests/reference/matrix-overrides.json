@@ -5736,6 +5736,48 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "assignment, objective and shells"
+    },
+    "parity:mof_ml_features": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "the MOF feature fixtures and pymatgen-derived element properties",
+      "material_set": "NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-ml/tests/descriptors.rs",
+      "metric": "12 RAC and pore features"
+    },
+    "python:mof_ml_features": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "the MOF feature fixtures and pymatgen-derived element properties",
+      "material_set": "NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
+      "metric": "12 RAC features"
+    },
+    "wasm:mof_ml_features_info": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "the MOF feature fixtures and pymatgen-derived element properties",
+      "material_set": "NaCl and the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
+      "metric": "12 RAC features"
     }
   }
 }

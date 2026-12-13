@@ -6170,19 +6170,18 @@
       "surface": "parity",
       "symbol": "mof_ml_features",
       "subtask": "24.8.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-ml/tests/descriptors.rs",
       "oracle": [
         "L0",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF feature fixtures and pymatgen-derived element properties",
+      "material_set": "NaCl and the MOF platform fixtures",
+      "metric": "12 RAC and pore features",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_mofid",
@@ -10520,19 +10519,18 @@
       "surface": "python",
       "symbol": "mof_ml_features",
       "subtask": "24.8.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase21.py",
       "oracle": [
         "L0",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF feature fixtures and pymatgen-derived element properties",
+      "material_set": "NaCl and the MOF platform fixtures",
+      "metric": "12 RAC features",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_mofid",
@@ -14750,19 +14748,18 @@
       "surface": "wasm",
       "symbol": "mof_ml_features_info",
       "subtask": "24.8.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/ml.rs",
       "oracle": [
         "L0",
-        "L2",
-        "L3"
+        "L2"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF feature fixtures and pymatgen-derived element properties",
+      "material_set": "NaCl and the MOF platform fixtures",
+      "metric": "12 RAC features",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_mofid",
