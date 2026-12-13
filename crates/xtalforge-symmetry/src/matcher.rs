@@ -420,10 +420,10 @@ fn assign(
                 atom.frac[2] - (other.frac[2] + translation[2]),
             ];
             let (_, distance) = first.lattice.minimum_image(delta);
-            if distance <= options.stol {
-                if let Some(slot) = cost.get_mut(source).and_then(|row| row.get_mut(candidate)) {
-                    *slot = distance * distance;
-                }
+            if distance <= options.stol
+                && let Some(slot) = cost.get_mut(source).and_then(|row| row.get_mut(candidate))
+            {
+                *slot = distance * distance;
             }
         }
     }
