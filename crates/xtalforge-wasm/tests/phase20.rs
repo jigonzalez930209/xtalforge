@@ -11,9 +11,13 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
-use xtalforge_wasm::{build_prototype_info, functionalize_sweep_info};
+use xtalforge_wasm::{
+    build_prototype_info, functionalize_sweep_info, identify_prototype_info,
+    prototype_library_info, substitution_candidates_info,
+};
 
 const CU_CIF: &str = include_str!("../../../tests/corpus/simple/Cu.cif");
+const NACL_CIF: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 
 fn property(value: &JsValue, name: &str) -> JsValue {
     js_sys::Reflect::get(value, &JsValue::from_str(name)).expect(name)
@@ -36,4 +40,23 @@ fn prototypes_and_functionalization_sweep_export() {
     let failed = property(&sweep, "failed").as_f64().unwrap_or(-1.0);
     assert_eq!(built + failed, 4.0);
     assert!(build_prototype_info("ZZ", 1.0).is_err());
+}
+
+#[wasm_bindgen_test]
+fn prototype_library_identification_and_substitution_export() {
+    let library = prototype_library_info().expect("library");
+    let library: js_sys::Array = library.unchecked_into();
+    assert!(library.length() >= 19);
+
+    let identified = identify_prototype_info(NACL_CIF, 0.3).expect("identify");
+    assert_eq!(
+        property(&identified, "label").as_string().as_deref(),
+        Some("B1")
+    );
+
+    let substitutions =
+        substitution_candidates_info(NACL_CIF, 0.4, 4, false).expect("substitutions");
+    let candidates = property(&substitutions, "candidates");
+    let candidates: js_sys::Array = candidates.unchecked_into();
+    assert!(candidates.length() > 0);
 }
