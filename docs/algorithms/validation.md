@@ -239,6 +239,9 @@ fails when an export has no row or a `done` row has no test.
 | ONNX inference | `crates/xtalforge-ml/data/onnx_linear.onnx` | onnxruntime 1.32.0, four vectors and the Cartesian energy | 1e-6 absolute | `crates/xtalforge-python/tests/test_ml_validation.py` |
 | Linear prediction | in-test model | NumPy 2.3.4 dot product with optional mean/scale | 1e-12 relative | `crates/xtalforge-python/tests/test_ml_validation.py` |
 | Selection and workflow | in-test feature table | NumPy reference for uncertainty, farthest-point and diversity; byte-identical workflow | exact indices and document | `crates/xtalforge-python/tests/test_ml_validation.py` |
+| YAML workflow reader | `tests/reference/workflow/yaml_test_suite.json` | yaml-test-suite commit `da267a5c`, 31 supported cases; 375 skips listed | exact JSON value | `crates/xtalforge-agent/tests/validation_workflow_yaml.rs` |
+| Workflow schema | published `workflow.schema.json` | jsonschema 4.26.0, Draft 2020-12, JSON and YAML fixtures | zero validation errors | `crates/xtalforge-python/tests/test_workflow_schema.py` |
+| Workflow resume | NaCl/Si/CsCl corpus inputs | uninterrupted run | byte-identical output files | `crates/xtalforge-agent/tests/workflow_runner.rs` |
 
 Task 24.4.6 checks deformation, scaling, rattling, interpolation and the
 undoable edit commands. `deform` is compared with the analytic row form
