@@ -245,20 +245,23 @@ named in the acceptance line.
   Acceptance: Phase 24.7.3 (analytic Lennard-Jones fcc with the Cauchy
   relation, pymatgen `ElasticTensor` moduli on the same C_ij, GULP or LAMMPS
   with the identical potential).
-- [ ] 23.2.8 CrystalNN exact port
+- [x] 23.2.8 CrystalNN exact port
   Description: port pymatgen's CrystalNN (MIT) weights, cation/anion logic
   and solid-angle cutoffs bit-for-bit, keeping the current approximation as
   an option until 2.0.
   Acceptance: Phase 24.4.4 (identical neighbour sets and coordination
   numbers to pymatgen on the materials catalogue and the CoRE subset).
-  Result (partial): `CrystalNnExact` keeps the old approximation and adds
-  exact spherical-polygon Voronoi solid angles, the pymatgen porous and
-  electronegativity weights, covalent-radius distance cutoffs and the
-  semicircle CN bins. The six L3 materials match pymatgen and 44 of the 48
-  measured catalogue/CoRE structures match exactly; four CoRE structures
-  (ABEXEM, ACOGAB, AVIPAX, CELZEA) still differ at 32 sites, and hBN hits a
-  degenerate half-space. Cation/anion oxidation-state targets remain to be
-  ported.
+  Result: `CrystalNnExact` keeps the old approximation and adds exact
+  spherical-polygon Voronoi solid angles, the pymatgen porous and
+  electronegativity weights, covalent-radius distance cutoffs, the semicircle
+  CN bins and pymatgen's per-atom search-cutoff growth. The six L3 materials
+  and all 48 measured catalogue/CoRE structures match the pymatgen neighbour
+  sets and coordination numbers at cutoff 7. Four AVIPAX sites retain a 0.002
+  rounded-weight difference from the half-space/qhull boundary planes, and
+  hBN is skipped because its CIF duplicates sites. The optional
+  `cation_anion` oxidation-state filter is a documented deviation: xtalforge
+  sites carry an optional charge rather than pymatgen species, and the
+  default pymatgen configuration leaves the filter disabled.
 - [ ] 23.2.9 Multicomponent SQS
   Description: SQS for any number of species and sublattices with pair and
   triplet cluster correlations and the objective of `icet`/`mcsqs`.

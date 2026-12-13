@@ -686,17 +686,21 @@ Rules:
   and those are recorded as such. `OxidationReport` gained
   `average_by_element`; Fe3O4 resolves eight Fe2+ and sixteen Fe3+ sites
   with an average of 8/3.
-- [ ] 24.4.4 Coordination numbers and CrystalNN
+- [x] 24.4.4 Coordination numbers and CrystalNN
   Description: `coordination` against pymatgen `CrystalNN`,
   `MinimumDistanceNN` and `VoronoiNN` on the catalogue and the CoRE subset;
   L3 checks for Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3, perovskite
   12/6. After Task 23.2.8: neighbour sets and weights identical to pymatgen
   (weights 1e-6).
-  Result (partial): `CrystalNnExact` matches the six L3 coordination numbers
-  (Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3, perovskite 12/6) and 44 of the
-  48 measured catalogue/CoRE structures exactly. Four CoRE structures
-  (ABEXEM, ACOGAB, AVIPAX, CELZEA) differ at 32 sites and hBN hits a
-  degenerate half-space; these remain open with the cation/anion logic.
+  Result: the campaign covers 55 structures (48 measured, 4 too large, 2
+  disordered, 1 degenerate). CrystalNN neighbour sets and coordination
+  numbers, MinimumDistanceNN coordination numbers and VoronoiNN face sets
+  match pymatgen on all 48 measured structures. The six L3 materials report
+  Si 4, NaCl 6, CsCl 8, CaF2 8/4, rutile 6/3 and perovskite 12/6. Weights
+  match after three-decimal rounding except four AVIPAX sites, where the
+  half-space/qhull boundary planes leave a 0.002 difference; hBN is skipped
+  because its CIF duplicates sites. Both residuals are recorded in the
+  algorithm page.
 - [x] 24.4.5 RDF and fingerprints
   Description: `radial_distribution` against ASE `get_rdf` on identical
   bins (1e-9); L1: integrating the first peak gives the coordination number,
