@@ -404,9 +404,23 @@ essential release, then `0.x.y`).
   `ml_select` reproduces the NumPy uncertainty, farthest-point and diversity
   selections exactly. The active-learning workflow now emits seed zero in
   the random-search step, so the document is reproducible.
+- Workflow YAML and resume validation (Task 24.13.5): 31 supported official
+  yaml-test-suite cases match their JSON expectations and the 375 remaining
+  cases are listed as skipped with a reason. `jsonschema` 4.26.0 validates
+  the JSON/YAML fixtures, the active-learning workflow and the search
+  workflow; interrupted and resumed runs write byte-identical outputs to an
+  uninterrupted run.
 
 ### Fixed
 
+- Repository rule 1 (Task 24.15.2): split the five remaining over-500-line
+  files — the Python binding root and package init, the Phase 1 surface
+  tests, the magnetic-diffraction module and the CLI force-field commands —
+  into focused modules. `scripts/check-rules.sh` now exits zero.
+- Parity checker (Task 24.14.1): `ff_selection_rules` maps to the CLI `ff`
+  family and the WASM `ff_selection_rules_info` export, and the WASM
+  `symmetry` tier now enables `xtalforge/analysis` for `spacegroup_info`.
+  `scripts/check-parity.sh` now exits zero.
 - Periodic SOAP (Task 24.13.2): the neighbour search now extends the cutoff by
   `sigma sqrt(-2 ln 1e-3)` like DScribe's Gaussian padding, and periodic
   self-images carry half weight. A one-atom cubic cell and the 68-structure
