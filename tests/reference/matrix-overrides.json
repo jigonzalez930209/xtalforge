@@ -4252,6 +4252,174 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/ml.rs",
       "metric": "edge and image counts on non-cubic cells"
+    },
+    "cli:distance": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "angstrom",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "distance value and error path"
+    },
+    "cli:angle": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "degree",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "angle value and error path"
+    },
+    "cli:torsion": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "degree",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "torsion value and error path"
+    },
+    "cli:neighbors": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "angstrom",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "neighbors value and error path"
+    },
+    "python:distance": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "angstrom",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "distance value and error path"
+    },
+    "python:angle": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "degree",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "angle value and error path"
+    },
+    "python:torsion": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "degree",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "torsion value and error path"
+    },
+    "python:neighbors": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "angstrom",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "neighbors value and error path"
+    },
+    "wasm:distance": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "angstrom",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "metric": "distance value and error path"
+    },
+    "wasm:angle": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "degree",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "metric": "angle value and error path"
+    },
+    "wasm:torsion": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "degree",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "metric": "torsion value and error path"
+    },
+    "wasm:neighbors": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "ASE 3.29.0, RDKit 2026.9.3",
+      "material_set": "water, peroxide, methane and hexagon fixtures",
+      "tier": "ci",
+      "unit": "angstrom",
+      "test": "crates/xtalforge-wasm/tests/web.rs",
+      "metric": "neighbors value and error path"
     }
   }
 }
