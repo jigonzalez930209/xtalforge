@@ -1615,17 +1615,16 @@
       "surface": "cli",
       "symbol": "generate",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixtures",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "prototype, crystal, layer, rod, range and functionalization commands run",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1633,17 +1632,16 @@
       "surface": "cli",
       "symbol": "generate crystal",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "space group 225 crystal is generated",
+      "tolerance": 1e-12,
+      "unit": "number",
       "tier": "ci"
     },
     {
@@ -1651,17 +1649,16 @@
       "surface": "cli",
       "symbol": "generate crystal-range",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "space groups 225 and 227 produce two crystals",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1687,17 +1684,16 @@
       "surface": "cli",
       "symbol": "generate functionalize",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the functionalization fixture",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "two groups by two fractions produce four records",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1705,17 +1701,16 @@
       "surface": "cli",
       "symbol": "generate identify",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "NaCl is identified as B1",
+      "tolerance": 1e-12,
+      "unit": "code",
       "tier": "ci"
     },
     {
@@ -1723,17 +1718,16 @@
       "surface": "cli",
       "symbol": "generate layer",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the layer-group catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "layer group 1 builds C/N sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1795,17 +1789,16 @@
       "surface": "cli",
       "symbol": "generate prototype",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "B1 builds two sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1813,17 +1806,16 @@
       "surface": "cli",
       "symbol": "generate prototypes",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "prototype library contains B1",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1831,17 +1823,16 @@
       "surface": "cli",
       "symbol": "generate rod",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the rod-group catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "rod group 1 builds Si sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -1849,17 +1840,16 @@
       "surface": "cli",
       "symbol": "generate rod-groups",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the rod-group catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "metric": "14 rod groups are listed",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {

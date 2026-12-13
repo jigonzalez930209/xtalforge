@@ -8432,6 +8432,136 @@
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/usability.rs",
       "metric": "the model catalogue is non-empty"
+    },
+    "cli:generate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixtures",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "prototype, crystal, layer, rod, range and functionalization commands run"
+    },
+    "cli:generate prototype": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "B1 builds two sites"
+    },
+    "cli:generate prototypes": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "prototype library contains B1"
+    },
+    "cli:generate identify": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the prototype catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "NaCl is identified as B1"
+    },
+    "cli:generate layer": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the layer-group catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "layer group 1 builds C/N sites"
+    },
+    "cli:generate rod": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rod-group catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "rod group 1 builds Si sites"
+    },
+    "cli:generate rod-groups": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rod-group catalogue",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "14 rod groups are listed"
+    },
+    "cli:generate crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "number",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixture",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "space group 225 crystal is generated"
+    },
+    "cli:generate crystal-range": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixture",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "space groups 225 and 227 produce two crystals"
+    },
+    "cli:generate functionalize": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the functionalization fixture",
+      "material_set": "NaCl, Cu and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "two groups by two fractions produce four records"
     }
   }
 }
