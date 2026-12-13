@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 585
+- Matrix rows marked done: 592
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -493,7 +493,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:build_nanotube` | python | 24.11.3 | L0, L3 | ASE 3.29.0 nanotube | 2 | 4.685e-11 | 1.000e-06 | 0.00x | pass |
 | `python:build_polymer` | python | 24.11.4 | L2 | target density within 1 % and RDKit chain sanitization | 1 | 3.456e-10 | 1.000e-02 | 0.00x | pass |
-| `python:build_prototype` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:build_prototype` | python | 24.14.1 | L0 | the prototype catalogue | 0 | - | 1e-12 class | - | not measured |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1 | 5.329e-15 | 1.000e-06 | 0.00x | pass |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
 | `python:cart` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -543,7 +543,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:functionalize_sweep` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:generate_crystal_range` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:generate_crystal_range` | python | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:generate_molecule_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:generate_rod_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -580,7 +580,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-12 index | - | not measured |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 0 | - | 1e-06 relative | - | not measured |
 | `python:ml_write_parquet` | python | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 relative | - | not measured |
-| `python:mof_blocks` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:mof_blocks` | python | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_charge_balance` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_check` | python | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_dataset` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
@@ -606,7 +606,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_screen` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_solvent_remove` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_stack_layers` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:mof_topologies` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:mof_topologies` | python | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
@@ -614,7 +614,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
-| `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:onnx_energy` | python | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 eV | - | not measured |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `python:orderings` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
@@ -624,13 +624,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:place_guest_structure` | python | 24.11.2 | L0 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `python:powder_automatic` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `python:powder_cells` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:powder_index` | python | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.05 angstrom | - | not measured |
 | `python:powder_index_agreement` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:powder_lebail` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.15 relative | - | not measured |
 | `python:powder_pawley` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0 | - | 0.005 relative | - | not measured |
-| `python:powder_refine` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:powder_refine` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |

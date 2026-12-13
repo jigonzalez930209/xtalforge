@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 585
-- Pending (`todo`): 331
+- Validated (`done`): 592
+- Pending (`todo`): 324
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -493,7 +493,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:build_mof` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:build_nanotube` | python | 24.11.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:build_polymer` | python | 24.11.4 | L2 | RDKit 2026.9.3 and target density | 0.01 relative | ci | done |
-| `python:build_prototype` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:build_prototype` | python | 24.14.1 | L0 | the prototype catalogue | 1e-12 class | ci | done |
 | `python:build_schwarzite` | python | 24.11.3 | L3 | recorded Schwarz P golden | 1e-06 relative | ci | done |
 | `python:build_ztc` | python | 24.11.3 | L3 | recorded gyroid golden | 1e-06 relative | ci | done |
 | `python:cart` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -543,7 +543,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:functionalize_sweep` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:generate_crystal_range` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:generate_crystal_range` | python | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
 | `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_molecule_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:generate_rod_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -580,7 +580,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:ml_select` | python | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-12 index | ci | done |
 | `python:ml_split` | python | 24.13.3 | L0 | cluster split groups | 1e-06 relative | ci | done |
 | `python:ml_write_parquet` | python | 24.14.1 | L0 | the Arrow schema | 1e-12 relative | ci | done |
-| `python:mof_blocks` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:mof_blocks` | python | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `python:mof_charge_balance` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_check` | python | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_dataset` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
@@ -606,7 +606,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_screen` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_solvent_remove` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_stack_layers` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `python:mof_topologies` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:mof_topologies` | python | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `python:molecule_from_smiles` | python | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -614,7 +614,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 1e-12 relative | ci | done |
 | `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
-| `python:onnx_energy` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:onnx_energy` | python | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 eV | ci | done |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
 | `python:orderings` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
@@ -624,13 +624,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:place_guest_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:place_molecule` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
-| `python:powder_automatic` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `python:powder_cells` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:powder_index` | python | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0.05 angstrom | ci | done |
 | `python:powder_index_agreement` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:powder_lebail` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0.15 relative | ci | done |
 | `python:powder_pawley` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0.005 relative | ci | done |
-| `python:powder_refine` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:powder_refine` | python | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `python:powder_supported_groups` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `python:primitive_cell` | python | 24.3.2 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
 | `python:project_pack` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
