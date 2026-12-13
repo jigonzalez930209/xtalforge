@@ -5036,6 +5036,66 @@
       "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
       "material_set": "shared vectors and corpus",
       "tier": "ci"
+    },
+    "cli:features coordination": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
+      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "metric": "CrystalNN number and shell"
+    },
+    "parity:coordination": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
+      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
+      "tier": "ci",
+      "test": "crates/xtalforge-core/tests/crystal_nn.rs",
+      "metric": "L3 coordination numbers"
+    },
+    "python:coordination": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
+      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_recipes.py",
+      "metric": "NaCl six neighbours"
+    },
+    "wasm:coordination": {
+      "status": "done",
+      "tolerance": 1e-09,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2",
+        "L3"
+      ],
+      "reference": "pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN",
+      "material_set": "Si, NaCl, CsCl, CaF2, rutile and perovskite",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "Si four neighbours"
     }
   }
 }
