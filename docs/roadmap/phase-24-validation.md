@@ -1655,11 +1655,21 @@ Rules:
   `test_ml_validation.py` and `crates/xtalforge-wasm/tests/ml.rs`; the
   `FarthestPoint` doc comment now states that it is seeded by the first
   candidate rather than by uncertainty.
-- [ ] 24.13.5 Workflows and YAML
+- [x] 24.13.5 Workflows and YAML
   Description: `workflow` and `run`: the YAML parser passes the official
   yaml-test-suite cases it claims to support (each skipped case listed);
   workflow documents validated by `jsonschema`; interrupted and resumed runs
   produce byte-identical outputs to uninterrupted ones.
+  Result: the parser passes 31 official yaml-test-suite cases at commit
+  `da267a5c` against their JSON expectations, and the 375 remaining cases are
+  listed as skipped with a reason in
+  `tests/reference/workflow/yaml_test_suite.json`. `jsonschema` 4.26.0
+  (Draft 2020-12) validates the JSON fixture, its YAML equivalent, the active
+  learning workflow and the search workflow; an invalid document is rejected.
+  A run interrupted by a failing input and resumed from its checkpoint writes
+  byte-identical NaCl, Si and CsCl outputs to an uninterrupted run. The CLI
+  `generate workflow` document and the `run` report are covered by
+  `crates/xtalforge-cli/tests/workflow.rs`.
 - [ ] 24.13.6 Provenance
   Description: `provenance` records survive every writer that embeds them
   and are read back exactly; the hash of a provenance record is stable
