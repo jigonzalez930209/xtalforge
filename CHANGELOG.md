@@ -450,6 +450,9 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Prototype and substitution rows (Task 24.11.7): the Rust, Python and WASM
+  library, identification and substitution candidates are backed by their
+  tests. The matrix now records 751 done and 165 pending.
 - Structure matcher robustness (Tasks 23.2.10/24.6.12): the matcher now
   searches all lattice automorphisms for unit-determinant mappings and uses a
   optimal Hungarian assignment, so structures related by a symmetry
