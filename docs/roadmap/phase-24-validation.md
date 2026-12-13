@@ -1710,7 +1710,9 @@ Rules:
   (`read`, `read_cif`, `read_structure`, `structure_info`, `to_p1`, `info`,
   `project info`, `mof database read`), `convert`, `trajectory` and `write`
   are backed by the facade, registry, trajectory and surface tests. The
-  remaining rows still need one reference case per surface.
+  `coordination` CLI, Python and WASM rows are backed by the CrystalNN
+  numbers (NaCl 6, Si 4) and the L3 core tests. The remaining rows still
+  need one reference case per surface.
 - [ ] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
