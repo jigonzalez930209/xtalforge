@@ -1392,12 +1392,11 @@ Rules:
   OpenSMILES cases, stereo/isotopes/large ring closures, and the
   embedded-geometry check (0.05 Å, 5°). The writer branch placement and the
   22-molecule round-trip already pass in `validation_smiles_rdkit.rs`.
-  Result: the ChemBL 1,000-molecule campaign parses **1000/1000**, matches
-  the RDKit heavy-atom graph in 578 cases and the isomeric graph in 41. The
-  remaining gap is the writer: 422 large fused-ring molecules still produce
-  strings RDKit cannot parse, and stereo/isotope labels are not retained.
-  Covered by `test_smiles_campaign.py` and the recorded fixture. The writer
-  work is tracked in Task 24.11.10.
+  Result: the ChemBL 1,000-molecule campaign parses **1000/1000**, produces
+  RDKit-parseable strings for all 1,000 and matches the heavy-atom graph in
+  999 cases. The single graph difference is the explicit `[3H]` hydrogen,
+  which RDKit collapses differently. The isomeric match is 68/1,000 because
+  stereo and isotope labels are not retained; tracked in Task 24.11.11.
 - [x] 24.11.9 `%nn` ring closures and isotope prefixes
   Description: parse `%10`-style ring closures and `[2H]`/`[3H]` isotope
   prefixes, then re-run the 1,000-molecule campaign.
@@ -1405,9 +1404,16 @@ Rules:
   writer emits `%nn` labels above nine simultaneous closures. The campaign
   parse rate rose from 983 to 1000, the graph matches from 570 to 578 and the
   isomeric matches from 39 to 41.
-- [ ] 24.11.10 Writer validity for large fused-ring molecules
+- [x] 24.11.10 Writer validity for large fused-ring molecules
   Description: make the depth-first SMILES writer emit RDKit-parseable
   strings for the 396 large ChemBL molecules that currently fail.
+  Result: ring openings are emitted before a branch and `[nH]` is preserved,
+  so all 1,000 round-trips are RDKit-parseable and 999 match the heavy-atom
+  graph. The remaining graph difference is explicit `[3H]`; stereo and
+  isotope preservation is tracked in Task 24.11.11.
+- [ ] 24.11.11 Stereo and isotope preservation
+  Description: retain `@`/`@@`, isotope labels and explicit hydrogen counts
+  through the writer so the isomeric match rate rises above 68/1,000.
   Result: `validation_molecule_geometry.rs` embeds 11 molecules through the
   CLI and matches RDKit ETKDG+MMFF at 0.049 Å (bonds) and 4.03° (angles).
   Carboxylates, benzoic acid, propyne and CO2 exceed the 0.05 Å/5° bound;
