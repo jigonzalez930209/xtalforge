@@ -413,6 +413,8 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- The `zeo_radii` doc comment now links to `Error::InvalidInput` instead of
+  the nonexistent `Error::Data`, so the rustdoc gate is green.
 - Repository rule 1 (Task 24.15.2): split the five remaining over-500-line
   files — the Python binding root and package init, the Phase 1 surface
   tests, the magnetic-diffraction module and the CLI force-field commands —
