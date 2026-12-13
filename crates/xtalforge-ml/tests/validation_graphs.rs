@@ -120,7 +120,7 @@ fn crystal_graph_edges_match_pymatgen() {
     }
     let _ = record(Measurement::new(
         "crystal_graph",
-        "two cubic catalogue materials",
+        "five catalogue materials including non-cubic cells",
         "L2",
         "pymatgen 2026.10.24 get_all_neighbors",
         "mismatched_cases",
@@ -133,5 +133,5 @@ fn crystal_graph_edges_match_pymatgen() {
         failures.len(),
         failures.join("\n")
     );
-    assert!(compared >= 2);
+    assert!(compared >= 5);
 }
