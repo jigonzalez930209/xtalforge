@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 627
+- Matrix rows marked done: 634
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -151,8 +151,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof adsorption force-field` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
-| `cli:mof adsorption gcmc` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:mof adsorption grid` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof adsorption gcmc` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
+| `cli:mof adsorption grid` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 grid | - | not measured |
 | `cli:mof adsorption guests` | cli | 24.14.1 | L0 | the TraPPE guest catalogue | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof adsorption raspa` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof adsorption widom` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
@@ -164,7 +164,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof database deduplicate` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 entry | - | not measured |
-| `cli:mof database screen` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof database screen` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof descriptors` | cli | 24.14.1 | L0 | the MOF descriptors fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof disorder-resolve` | cli | 24.14.1 | L0 | the disorder fixture | 0 | - | 1e-12 relative | - | not measured |
@@ -182,14 +182,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:molecule` | cli | 24.11.1 | L2 | RDKit 2026.9.3 ETKDG+MMFF | 1 | 4.921e-02 | 5.000e-02 | 0.98x | pass |
 | `cli:neighbors` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:params` | cli | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
-| `cli:powder` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder automatic` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
-| `cli:powder cells` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder cells` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 code | - | not measured |
 | `cli:powder index` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 angstrom | - | not measured |
 | `cli:powder lebail` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:powder pawley` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
-| `cli:powder rietx` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:powder rietx` | cli | 24.14.1 | L0 | the rietx bridge inventory | 0 | - | 1e-12 code | - | not measured |
 | `cli:project` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `cli:project extract` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 document | - | not measured |
@@ -200,7 +200,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
 | `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `cli:script` | cli | 24.4.6 | L0 | hand-built expected structure | 0 | - | 1e-12 mismatches | - | not measured |
-| `cli:sketch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:sketch` | cli | 24.14.1 | L0 | the SMILES fixture | 0 | - | 1e-12 code | - | not measured |
 | `cli:skill` | cli | 24.14.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:skill install` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:skill list` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
