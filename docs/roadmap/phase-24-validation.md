@@ -1670,10 +1670,20 @@ Rules:
   byte-identical NaCl, Si and CsCl outputs to an uninterrupted run. The CLI
   `generate workflow` document and the `run` report are covered by
   `crates/xtalforge-cli/tests/workflow.rs`.
-- [ ] 24.13.6 Provenance
+- [x] 24.13.6 Provenance
   Description: `provenance` records survive every writer that embeds them
   and are read back exactly; the hash of a provenance record is stable
   across platforms.
+  Result: `Provenance::sha256` digests the deterministic canonical JSON; a
+  fixed record digests to
+  `b0236921d96037747f1f987d48d615e56413c40a36b19bf4aa005406db1e7622` in both
+  Rust and Python. The CIF, extended XYZ, project and structure-JSON writers
+  round-trip the exact record text and digest; the CLI prints the same JSON
+  and returns a typed error when no record is present. Covered by
+  `crates/xtalforge-core/tests/provenance.rs`,
+  `crates/xtalforge-io/tests/provenance.rs`,
+  `crates/xtalforge-cli/tests/provenance.rs` and
+  `crates/xtalforge-python/tests/test_provenance.py`.
 
 ## Task 24.14 — Surfaces, robustness and determinism
 
