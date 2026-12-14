@@ -450,6 +450,10 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- MOF checker, identity and adsorption rows (Tasks 24.8.2/24.8.3/24.8.4/
+  24.9.2/24.9.3/24.9.4): the Rust, Python and WASM rows for checking, open
+  metal sites, deconstruction/MOFid, Widom, GCMC and RASPA are backed by the
+  platform tests. The matrix now records 829 done and 87 pending.
 - MOF cleaning rows (Task 24.8.1): the Rust, Python and WASM
   `mof_solvent_remove`, `mof_disorder` and `mof_charge_balance` rows are
   backed by the platform tests. The matrix now records 808 done and 108
