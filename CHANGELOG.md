@@ -450,6 +450,9 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- MOF energy-grid, guest and force-field rows (Task 24.9.5): the Rust,
+  Python and WASM rows are backed by the platform tests. The matrix now
+  records 799 done and 117 pending.
 - Point-defect surface rows (Task 24.6.3): the CLI, Python and WASM
   `vacancies`, `substitutions` and `interstitials` rows are backed by their
   tests. The matrix now records 790 done and 126 pending.
