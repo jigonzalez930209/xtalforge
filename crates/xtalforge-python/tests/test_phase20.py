@@ -78,3 +78,28 @@ def test_functionalization_sweep() -> None:
     )
     assert len(sweep["records"]) == 4
     assert sweep["built"] + sweep["failed"] == 4
+
+
+def test_lowdim_and_evolutionary_generation() -> None:
+    layer = xtalforge.generate_layer_crystal(
+        {"C": 1, "N": 1}, layer_group=1, seed=7
+    )
+    assert layer["structure"]["sites"]
+    rod = xtalforge.generate_rod_crystal({"Si": 1}, rod_group=1, seed=7)
+    assert rod["structure"]["sites"]
+    methane = """5
+methane
+C 0 0 0
+H 0.629 0.629 0.629
+H -0.629 -0.629 0.629
+H -0.629 0.629 -0.629
+H 0.629 -0.629 -0.629
+"""
+    molecule = xtalforge.generate_molecule_crystal(
+        methane, space_group=1, copies=1, seed=7
+    )
+    assert molecule["molecules_per_cell"] == 1
+    evolved = xtalforge.evolutionary_search(
+        {"Na": 4, "Cl": 4}, [225], population=2, generations=1, seed=3
+    )
+    assert len(evolved["generations"]) == 2
