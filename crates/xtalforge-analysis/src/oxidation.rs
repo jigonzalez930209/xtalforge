@@ -101,7 +101,29 @@ pub fn oxidation_states(
     let mut best: Option<(f64, f64, Vec<i32>)> = None;
     let mut current = vec![0_i32; orbits.len()];
     let mut nodes = 0usize;
-    search(&orbits, &mut current, 0, 0.0, 0.0, &mut best, &mut nodes);
+    search(
+        &orbits,
+        &mut current,
+        0,
+        0.0,
+        0.0,
+        &mut best,
+        &mut nodes,
+        true,
+    );
+    if best.is_none() {
+        let mut nodes = 0usize;
+        search(
+            &orbits,
+            &mut current,
+            0,
+            0.0,
+            0.0,
+            &mut best,
+            &mut nodes,
+            false,
+        );
+    }
     let Some((score, charge, states)) = best else {
         return Err(Error::InvalidInput(
             "no oxidation-state combination was found".to_owned(),
@@ -269,6 +291,7 @@ fn search(
     score: f64,
     best: &mut Option<(f64, f64, Vec<i32>)>,
     nodes: &mut usize,
+    require_neutral: bool,
 ) {
     *nodes += 1;
     if *nodes > MAX_NODES || position > orbits.len() {
@@ -295,7 +318,7 @@ fn search(
         let next = charge + f64::from(state) * orbit.indices.len() as f64;
         let minimum = next + remaining_min;
         let maximum = next + remaining_max;
-        if maximum < -NEUTRALITY || minimum > NEUTRALITY {
+        if require_neutral && (maximum < -NEUTRALITY || minimum > NEUTRALITY) {
             continue;
         }
         current[position] = state;
@@ -307,6 +330,7 @@ fn search(
             score + state_score,
             best,
             nodes,
+            require_neutral,
         );
     }
 }
