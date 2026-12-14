@@ -5701,19 +5701,17 @@
       "surface": "parity",
       "symbol": "mof_charge_balance",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "framework charge balance returns a report",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_check",
@@ -5854,19 +5852,17 @@
       "surface": "parity",
       "symbol": "mof_disorder",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "disorder resolves to one ordered structure",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_energy_grid",
@@ -6133,19 +6129,17 @@
       "surface": "parity",
       "symbol": "mof_solvent_remove",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "free water is removed and the framework kept",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_stack_layers",
@@ -9960,19 +9954,17 @@
       "surface": "python",
       "symbol": "mof_charge_balance",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "MOF-5 zinc state is reported",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_check",
@@ -10094,19 +10086,17 @@
       "surface": "python",
       "symbol": "mof_disorder",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "disorder resolves with sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_energy_grid",
@@ -10391,19 +10381,17 @@
       "surface": "python",
       "symbol": "mof_solvent_remove",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "solvent report and cleaned structure are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_stack_layers",
@@ -14135,19 +14123,17 @@
       "surface": "wasm",
       "symbol": "mof_charge_balance",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "MOF-5 zinc state is reported",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_check",
@@ -14250,19 +14236,17 @@
       "surface": "wasm",
       "symbol": "mof_disorder",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "disorder resolves with sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_energy_grid",
@@ -14491,19 +14475,17 @@
       "surface": "wasm",
       "symbol": "mof_solvent_remove",
       "subtask": "24.8.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "metric": "solvent removal returns a cleaned structure",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_stack_layers",

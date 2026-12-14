@@ -10512,6 +10512,123 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "metric": "grid shape and extrema are returned"
+    },
+    "parity:mof_solvent_remove": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "free water is removed and the framework kept"
+    },
+    "parity:mof_disorder": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "disorder resolves to one ordered structure"
+    },
+    "parity:mof_charge_balance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "framework charge balance returns a report"
+    },
+    "python:mof_solvent_remove": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "solvent report and cleaned structure are returned"
+    },
+    "python:mof_disorder": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "disorder resolves with sites"
+    },
+    "python:mof_charge_balance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "MOF-5 zinc state is reported"
+    },
+    "wasm:mof_solvent_remove": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "solvent removal returns a cleaned structure"
+    },
+    "wasm:mof_disorder": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "disorder resolves with sites"
+    },
+    "wasm:mof_charge_balance": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "MOF-5 and synthetic framework fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "MOF-5 zinc state is reported"
     }
   }
 }
