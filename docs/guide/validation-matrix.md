@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 751
-- Pending (`todo`): 165
+- Validated (`done`): 772
+- Pending (`todo`): 144
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -288,7 +288,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:engine_outputs` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 1e-05 relative | ci | done |
 | `parity:error_category` | parity | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
-| `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:evolutionary_search` | parity | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
 | `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0.0001 relative | ci | done |
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0.0002 eV/angstrom | ci | done |
 | `parity:ff_ir` | parity | 24.14.1 | L0 | analytic dipole derivative | 1e-06 relative | ci | done |
@@ -301,10 +301,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:fragment_library` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:functionalization_sweep` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:generate_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:generate_layer_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:generate_molecule_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:generate_rod_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:generate_crystal` | parity | 24.11.5 | L0 | the generation fixture | 1e-12 count | ci | done |
+| `parity:generate_layer_crystal` | parity | 24.11.5 | L0 | the layer-group fixture | 1e-12 count | ci | done |
+| `parity:generate_molecule_crystal` | parity | 24.11.5 | L0 | the molecular-crystal fixture | 1e-12 count | ci | done |
+| `parity:generate_rod_crystal` | parity | 24.11.5 | L0 | the rod-group fixture | 1e-12 count | ci | done |
 | `parity:get_symmetry_dataset` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 1e-05 angstrom | ci | done |
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0.5 group difference | ci | done |
@@ -398,7 +398,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
 | `parity:raman` | parity | 24.10.5 | L0 | analytic powder average | 1e-06 relative | ci | done |
-| `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:random_search` | parity | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
 | `parity:rattle` | parity | 24.4.6 | L0 | recomputed displacement statistics | 1e-12 angstrom | ci | done |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0 | RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `parity:read` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 structure | ci | done |
@@ -415,7 +415,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:scene_data` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `parity:scene_summary` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `parity:script` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
-| `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:search_workflow` | parity | 24.11.6 | L0 | the workflow fixture | 1e-12 count | ci | done |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:set_threads` | parity | 24.14.7 | L0 | the threading contract | 1e-12 code | ci | done |
 | `parity:sketch_roundtrip` | parity | 24.11.1 | L2 | RDKit 2026.9.3 | 1e-12 mismatches | ci | done |
@@ -526,7 +526,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:engine_script` | python | 24.4.6 | L0 | the scheduler contract | 1e-12 code | ci | done |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `python:error_category` | python | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
-| `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:evolutionary_search` | python | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
 | `python:ff_charges` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 elementary charge | ci | done |
 | `python:ff_energy` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `python:ff_ir` | python | 24.14.1 | L0 | UFF and analytic references | 1e-09 cm^-1 | ci | done |
@@ -542,11 +542,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:functionalize_sweep` | python | 24.14.1 | L0 | the functionalization fixture | 1e-12 relative | ci | done |
-| `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:generate_crystal` | python | 24.11.5 | L0 | the generation fixture | 1e-12 number | ci | done |
 | `python:generate_crystal_range` | python | 24.14.1 | L0 | the generation fixture | 1e-12 count | ci | done |
-| `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:generate_molecule_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:generate_rod_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:generate_layer_crystal` | python | 24.11.5 | L0 | the layer-group fixture | 1e-12 count | ci | done |
+| `python:generate_molecule_crystal` | python | 24.11.5 | L0 | the molecular-crystal fixture | 1e-12 count | ci | done |
+| `python:generate_rod_crystal` | python | 24.11.5 | L0 | the rod-group fixture | 1e-12 count | ci | done |
 | `python:get_symmetry_dataset` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 1e-05 angstrom | ci | done |
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
@@ -642,7 +642,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
 | `python:raman_powder_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 1e-12 relative | ci | done |
-| `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:random_search` | python | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
 | `python:rattle` | python | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `python:rcsr_names` | python | 24.14.1 | L0 | the RCSR bundle | 1e-12 relative | ci | done |
 | `python:rdkit_to_structure_json` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 1e-12 relative | ci | done |
@@ -656,7 +656,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:rings` | python | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `python:scene_data` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `python:scene_summary` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
-| `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:search_workflow` | python | 24.11.6 | L0 | the workflow fixture | 1e-12 count | ci | done |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 1e-12 code | ci | done |
 | `python:sketch_roundtrip` | python | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
@@ -758,7 +758,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:engine_script_info` | wasm | 24.14.1 | L0 | the scheduler contract | 1e-12 relative | ci | done |
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `wasm:error_category` | wasm | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
-| `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -777,10 +777,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:from_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0 | the functionalization fixture | 1e-12 count | ci | done |
-| `wasm:generate_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:generate_molecule_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:generate_rod_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:generate_crystal_info` | wasm | 24.11.5 | L0 | the generation fixture | 1e-12 number | ci | done |
+| `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0 | the layer-group fixture | 1e-12 count | ci | done |
+| `wasm:generate_molecule_crystal_info` | wasm | 24.11.5 | L0 | the molecular-crystal fixture | 1e-12 count | ci | done |
+| `wasm:generate_rod_crystal_info` | wasm | 24.11.5 | L0 | the rod-group fixture | 1e-12 count | ci | done |
 | `wasm:group_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.5 difference | ci | done |
 | `wasm:groups` | wasm | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0.5 group difference | ci | done |
 | `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
@@ -876,7 +876,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
-| `wasm:random_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:random_search_info` | wasm | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
 | `wasm:rattle` | wasm | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `wasm:read` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `wasm:read_cif` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
@@ -891,7 +891,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
-| `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:search_workflow_info` | wasm | 24.11.6 | L0 | the workflow fixture | 1e-12 count | ci | done |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |

@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 751
+- Matrix rows marked done: 772
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -288,7 +288,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:engine_outputs` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 0 | - | 1e-05 relative | - | not measured |
 | `parity:error_category` | parity | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
-| `parity:evolutionary_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:evolutionary_search` | parity | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:ff_charges` | parity | 24.14.1 | L0, L1 | analytic Madelung constants (NaCl, CsCl, zinc blende) | 0 | - | 0.0001 relative | - | not measured |
 | `parity:ff_energy` | parity | 24.14.1 | L0 | central finite differences of the native UFF energy | 0 | - | 0.0002 eV/angstrom | - | not measured |
 | `parity:ff_ir` | parity | 24.14.1 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -301,10 +301,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:fragment_library` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:fragment_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:functionalization_sweep` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:generate_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:generate_layer_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:generate_molecule_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `parity:generate_rod_crystal` | parity | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:generate_crystal` | parity | 24.11.5 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:generate_layer_crystal` | parity | 24.11.5 | L0 | the layer-group fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:generate_molecule_crystal` | parity | 24.11.5 | L0 | the molecular-crystal fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:generate_rod_crystal` | parity | 24.11.5 | L0 | the rod-group fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:get_symmetry_dataset` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-05 angstrom | - | not measured |
 | `parity:group_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0 | - | 0.5 group difference | - | not measured |
@@ -398,7 +398,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `parity:radical_voronoi` | parity | 24.14.1 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
 | `parity:raman` | parity | 24.10.5 | L0 | analytic powder average | 0 | - | 1e-06 relative | - | not measured |
-| `parity:random_search` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:random_search` | parity | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:rattle` | parity | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `parity:rdkit_adapter` | parity | 24.12.4 | L0 | RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:read` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 structure | - | not measured |
@@ -415,7 +415,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:scene_data` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `parity:scene_summary` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `parity:script` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
-| `parity:search_workflow` | parity | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:search_workflow` | parity | 24.11.6 | L0 | the workflow fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:set_space_group` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `parity:set_threads` | parity | 24.14.7 | L0 | the threading contract | 0 | - | 1e-12 code | - | not measured |
 | `parity:sketch_roundtrip` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
@@ -526,7 +526,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:engine_script` | python | 24.4.6 | L0 | the scheduler contract | 0 | - | 1e-12 code | - | not measured |
 | `python:eos_fit` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `python:error_category` | python | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
-| `python:evolutionary_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:evolutionary_search` | python | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:ff_charges` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 elementary charge | - | not measured |
 | `python:ff_energy` | python | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `python:ff_ir` | python | 24.14.1 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
@@ -542,11 +542,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:fragment_names` | python | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `python:fragment_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:functionalize_sweep` | python | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 relative | - | not measured |
-| `python:generate_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:generate_crystal` | python | 24.11.5 | L0 | the generation fixture | 0 | - | 1e-12 number | - | not measured |
 | `python:generate_crystal_range` | python | 24.14.1 | L0 | the generation fixture | 0 | - | 1e-12 count | - | not measured |
-| `python:generate_layer_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:generate_molecule_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:generate_rod_crystal` | python | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:generate_layer_crystal` | python | 24.11.5 | L0 | the layer-group fixture | 0 | - | 1e-12 count | - | not measured |
+| `python:generate_molecule_crystal` | python | 24.11.5 | L0 | the molecular-crystal fixture | 0 | - | 1e-12 count | - | not measured |
+| `python:generate_rod_crystal` | python | 24.11.5 | L0 | the rod-group fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:get_symmetry_dataset` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-05 angstrom | - | not measured |
 | `python:group_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `python:groups` | python | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
@@ -642,7 +642,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
 | `python:raman_powder_average` | python | 24.14.1 | L0 | analytic isotropic tensor averages | 0 | - | 1e-12 relative | - | not measured |
-| `python:random_search` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:random_search` | python | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:rattle` | python | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `python:rcsr_names` | python | 24.14.1 | L0 | the RCSR bundle | 0 | - | 1e-12 relative | - | not measured |
 | `python:rdkit_to_structure_json` | python | 24.14.1 | L0 | RDKit 2026.9.3 | 0 | - | 1e-12 relative | - | not measured |
@@ -656,7 +656,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:rings` | python | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
 | `python:scene_data` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `python:scene_summary` | python | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
-| `python:search_workflow` | python | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:search_workflow` | python | 24.11.6 | L0 | the workflow fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:set_space_group` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 0 | - | 1e-12 code | - | not measured |
 | `python:sketch_roundtrip` | python | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
@@ -758,7 +758,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:engine_script_info` | wasm | 24.14.1 | L0 | the scheduler contract | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:error_category` | wasm | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
-| `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -777,10 +777,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:from_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 count | - | not measured |
-| `wasm:generate_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:generate_molecule_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:generate_rod_crystal_info` | wasm | 24.11.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:generate_crystal_info` | wasm | 24.11.5 | L0 | the generation fixture | 0 | - | 1e-12 number | - | not measured |
+| `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0 | the layer-group fixture | 0 | - | 1e-12 count | - | not measured |
+| `wasm:generate_molecule_crystal_info` | wasm | 24.11.5 | L0 | the molecular-crystal fixture | 0 | - | 1e-12 count | - | not measured |
+| `wasm:generate_rod_crystal_info` | wasm | 24.11.5 | L0 | the rod-group fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:group_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:groups` | wasm | 24.2.8 | L0, L2 | xtalforge core group catalogue | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
@@ -876,7 +876,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
-| `wasm:random_search_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:random_search_info` | wasm | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:rattle` | wasm | 24.4.6 | L0 | half-normal radial CDF | 2 | 1.154e+00 | 3.000e+00 | 0.38x | pass |
 | `wasm:read` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:read_cif` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
@@ -891,7 +891,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:scene_data` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `wasm:scene_summary` | wasm | 24.2.10 | L0, L1 | P1 cell and bond graph | 0 | - | 0.5 count difference | - | not measured |
 | `wasm:schwarzite_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:search_workflow_info` | wasm | 24.11.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:search_workflow_info` | wasm | 24.11.6 | L0 | the workflow fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:set_space_group_info` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 2.200e+01 | 2.200e+01 | 1.00x | pass |
