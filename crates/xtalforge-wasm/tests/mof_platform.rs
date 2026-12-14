@@ -11,8 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    mof_charge_balance, mof_check, mof_deconstruct, mof_disorder, mof_energy_grid, mof_forcefield,
-    mof_guests, mof_pores, mof_solvent_remove,
+    mof_charge_balance, mof_check, mof_deconstruct, mof_descriptors, mof_disorder, mof_energy_grid,
+    mof_forcefield, mof_gcmc, mof_guests, mof_mofid, mof_open_metal_sites, mof_pores, mof_raspa,
+    mof_solvent_remove, mof_widom,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -61,4 +62,34 @@ fn mof_cleaning_disorder_and_charge_balance_exports() {
     let cleaned = mof_solvent_remove(MOF5_CIF, "cif", "{}").expect("solvent");
     let cleaned: Value = serde_json::from_str(&cleaned).expect("json");
     assert!(cleaned["structure"]["sites"].is_array());
+}
+
+#[wasm_bindgen_test]
+fn mof_identity_and_adsorption_exports() {
+    let open = mof_open_metal_sites(MOF5_CIF, "cif").expect("open sites");
+    let open: Value = serde_json::from_str(&open).expect("json");
+    assert!(open.is_array());
+
+    let identity = mof_mofid(SI_CIF, "cif").expect("mofid");
+    let identity: Value = serde_json::from_str(&identity).expect("json");
+    assert!(identity["mofid"].as_str().is_some_and(|text| text.starts_with("MOFid:")));
+
+    let descriptors = mof_descriptors(MOF5_CIF, "cif").expect("descriptors");
+    let descriptors: Value = serde_json::from_str(&descriptors).expect("json");
+    assert_eq!(descriptors["n_atoms"], 106);
+
+    let widom = mof_widom(SI_CIF, "cif", "{\"samples\":20}").expect("widom");
+    let widom: Value = serde_json::from_str(&widom).expect("json");
+    assert!(widom["henry"].as_f64().is_some_and(f64::is_finite));
+
+    let gcmc = mof_gcmc(SI_CIF, "cif", "{\"steps\":10,\"pressures\":[1.0]}")
+        .expect("gcmc");
+    let gcmc: Value = serde_json::from_str(&gcmc).expect("json");
+    assert_eq!(gcmc["points"].as_array().map(Vec::len), Some(1));
+
+    let raspa = mof_raspa(SI_CIF, "cif", "{}").expect("raspa");
+    let raspa: Value = serde_json::from_str(&raspa).expect("json");
+    assert!(raspa["simulation_input"]
+        .as_str()
+        .is_some_and(|text| text.contains("MonteCarlo")));
 }
