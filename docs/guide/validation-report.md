@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 808
+- Matrix rows marked done: 829
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -340,10 +340,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:ml_split` | parity | 24.13.3 | L0 | cluster split groups | 0 | - | 1e-06 relative | - | not measured |
 | `parity:models` | parity | 24.14.7 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_charge_balance` | parity | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `parity:mof_check` | parity | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `parity:mof_check` | parity | 24.8.2 | L0 | the MOF checker fixture | 0 | - | 1e-12 relative | - | not measured |
 | `parity:mof_data` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_dataset` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:mof_deconstruct` | parity | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `parity:mof_deconstruct` | parity | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `parity:mof_deduplicate` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_defects` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_descriptors` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
@@ -351,20 +351,20 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_energy_grid` | parity | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
 | `parity:mof_forcefield` | parity | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_functionalize` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:mof_gcmc` | parity | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `parity:mof_gcmc` | parity | 24.9.3 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_guests` | parity | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_mixed` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
-| `parity:mof_mofid` | parity | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:mof_open_metal_sites` | parity | 24.8.3 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `parity:mof_mofid` | parity | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
+| `parity:mof_open_metal_sites` | parity | 24.8.3 | L0 | the MOF-5 fixture | 0 | - | 1e-12 relative | - | not measured |
 | `parity:mof_pores` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `parity:mof_raspa` | parity | 24.9.4 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `parity:mof_raspa` | parity | 24.9.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `parity:mof_read_database` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_screen` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_solvent_remove` | parity | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_stack_layers` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:mof_widom` | parity | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `parity:mof_widom` | parity | 24.9.2 | L0 | the MOF fixtures | 0 | - | 1e-12 mol/kg/bar | - | not measured |
 | `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0 | - | 0.0005 angstrom | - | not measured |
@@ -582,9 +582,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:ml_write_parquet` | python | 24.14.1 | L0 | the Arrow schema | 0 | - | 1e-12 relative | - | not measured |
 | `python:mof_blocks` | python | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_charge_balance` | python | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `python:mof_check` | python | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `python:mof_check` | python | 24.8.2 | L0 | the MOF checker fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:mof_dataset` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:mof_deconstruct` | python | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `python:mof_deconstruct` | python | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_deduplicate` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_defects` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_descriptors` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
@@ -593,21 +593,21 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_fetch_database` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `python:mof_forcefield` | python | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_functionalize` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:mof_gcmc` | python | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `python:mof_gcmc` | python | 24.9.3 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_guests` | python | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_interpenetrate` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_mixed` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
-| `python:mof_mofid` | python | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:mof_open_metal_sites` | python | 24.8.3 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `python:mof_mofid` | python | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
+| `python:mof_open_metal_sites` | python | 24.8.3 | L0 | the MOF-5 fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_pores` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `python:mof_raspa` | python | 24.9.4 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `python:mof_raspa` | python | 24.9.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `python:mof_read_database` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_screen` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_solvent_remove` | python | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_stack_layers` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_topologies` | python | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
-| `python:mof_widom` | python | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `python:mof_widom` | python | 24.9.2 | L0 | the MOF fixtures | 0 | - | 1e-12 mol/kg/bar | - | not measured |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `python:molecule_from_smiles` | python | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
@@ -818,28 +818,28 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:ml_split_info` | wasm | 24.13.3 | L2 | ASE 3.29.0 and cluster split | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:mof_blocks_info` | wasm | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_charge_balance` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:mof_check` | wasm | 24.8.2 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `wasm:mof_check` | wasm | 24.8.2 | L0 | the MOF checker fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:mof_dataset_info` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `wasm:mof_deconstruct` | wasm | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `wasm:mof_deconstruct` | wasm | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_defects` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_descriptors` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `wasm:mof_disorder` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_energy_grid` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
 | `wasm:mof_forcefield` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_functionalize` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `wasm:mof_gcmc` | wasm | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `wasm:mof_gcmc` | wasm | 24.9.3 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_guests` | wasm | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_interpenetrate` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_mixed` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
-| `wasm:mof_mofid` | wasm | 24.8.4 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `wasm:mof_open_metal_sites` | wasm | 24.8.3 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
+| `wasm:mof_mofid` | wasm | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
+| `wasm:mof_open_metal_sites` | wasm | 24.8.3 | L0 | the MOF-5 fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_pores` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:mof_raspa` | wasm | 24.9.4 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `wasm:mof_raspa` | wasm | 24.9.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `wasm:mof_solvent_remove` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_stack_layers` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_topologies_info` | wasm | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
-| `wasm:mof_widom` | wasm | 24.9.2 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `wasm:mof_widom` | wasm | 24.9.2 | L0 | the MOF fixtures | 0 | - | 1e-12 mol/kg/bar | - | not measured |
 | `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
