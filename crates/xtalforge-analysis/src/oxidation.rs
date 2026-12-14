@@ -100,29 +100,16 @@ pub fn oxidation_states(
     let orbits = orbits(structure, &report)?;
     let mut best: Option<(f64, f64, Vec<i32>)> = None;
     let mut current = vec![0_i32; orbits.len()];
-    let mut nodes = 0usize;
-    search(
-        &orbits,
-        &mut current,
-        0,
-        0.0,
-        0.0,
-        &mut best,
-        &mut nodes,
-        true,
-    );
-    if best.is_none() {
-        let mut nodes = 0usize;
-        search(
-            &orbits,
-            &mut current,
-            0,
-            0.0,
-            0.0,
-            &mut best,
-            &mut nodes,
-            false,
-        );
+    let mut context = SearchState {
+        best: &mut best,
+        nodes: 0,
+        require_neutral: true,
+    };
+    search(&orbits, &mut current, 0, 0.0, 0.0, &mut context);
+    if context.best.is_none() {
+        context.nodes = 0;
+        context.require_neutral = false;
+        search(&orbits, &mut current, 0, 0.0, 0.0, &mut context);
     }
     let Some((score, charge, states)) = best else {
         return Err(Error::InvalidInput(
@@ -283,18 +270,22 @@ fn orbits(
     Ok(orbits)
 }
 
+struct SearchState<'a> {
+    best: &'a mut Option<(f64, f64, Vec<i32>)>,
+    nodes: usize,
+    require_neutral: bool,
+}
+
 fn search(
     orbits: &[Orbit],
     current: &mut [i32],
     position: usize,
     charge: f64,
     score: f64,
-    best: &mut Option<(f64, f64, Vec<i32>)>,
-    nodes: &mut usize,
-    require_neutral: bool,
+    context: &mut SearchState,
 ) {
-    *nodes += 1;
-    if *nodes > MAX_NODES || position > orbits.len() {
+    context.nodes += 1;
+    if context.nodes > MAX_NODES || position > orbits.len() {
         return;
     }
     if position == orbits.len() {
@@ -302,11 +293,12 @@ fn search(
             return;
         }
         let total = score + CHARGE_PENALTY * charge.abs();
-        let better = best
+        let better = context
+            .best
             .as_ref()
             .is_none_or(|(current_score, _, _)| total < *current_score);
         if better {
-            *best = Some((total, charge, current.to_vec()));
+            *context.best = Some((total, charge, current.to_vec()));
         }
         return;
     }
@@ -318,7 +310,7 @@ fn search(
         let next = charge + f64::from(state) * orbit.indices.len() as f64;
         let minimum = next + remaining_min;
         let maximum = next + remaining_max;
-        if require_neutral && (maximum < -NEUTRALITY || minimum > NEUTRALITY) {
+        if context.require_neutral && (maximum < -NEUTRALITY || minimum > NEUTRALITY) {
             continue;
         }
         current[position] = state;
@@ -328,9 +320,7 @@ fn search(
             position + 1,
             next,
             score + state_score,
-            best,
-            nodes,
-            require_neutral,
+            context,
         );
     }
 }
