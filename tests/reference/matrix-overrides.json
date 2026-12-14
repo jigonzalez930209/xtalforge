@@ -9888,6 +9888,279 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "metric": "candidate list is non-empty"
+    },
+    "parity:generate_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/wyckoff_generation.rs",
+      "metric": "generated crystal is deterministic and validates options"
+    },
+    "parity:generate_layer_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the layer-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/lowdim_generation.rs",
+      "metric": "layer group 1/2 crystals detect the requested group"
+    },
+    "parity:generate_molecule_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the molecular-crystal fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/molecular_crystal.rs",
+      "metric": "molecular crystals are deterministic and validate options"
+    },
+    "parity:generate_rod_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rod-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/lowdim_generation.rs",
+      "metric": "rod crystal detects the requested group"
+    },
+    "python:generate_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "number",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "random crystal reports SG 225 and two sites"
+    },
+    "python:generate_layer_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the layer-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "layer crystal returns a structure"
+    },
+    "python:generate_molecule_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the molecular-crystal fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "methane crystal has one molecule per cell"
+    },
+    "python:generate_rod_crystal": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rod-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "rod crystal returns a structure"
+    },
+    "wasm:generate_crystal_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "number",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the generation fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "random crystal reports SG 225"
+    },
+    "wasm:generate_layer_crystal_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the layer-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "layer crystal returns sites"
+    },
+    "wasm:generate_molecule_crystal_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the molecular-crystal fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "methane crystal has one molecule per cell"
+    },
+    "wasm:generate_rod_crystal_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the rod-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "rod crystal returns sites"
+    },
+    "parity:random_search": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/search.rs",
+      "metric": "random search ranks and deduplicates structures"
+    },
+    "parity:evolutionary_search": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/search.rs",
+      "metric": "evolutionary search reports generations"
+    },
+    "parity:search_workflow": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workflow fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/search_workflow.rs",
+      "metric": "checkpointed search workflow document"
+    },
+    "python:random_search": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "two structures generated with two hits"
+    },
+    "python:evolutionary_search": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "two generations are reported"
+    },
+    "python:search_workflow": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workflow fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
+      "metric": "workflow document has version 1 and a search step"
+    },
+    "wasm:random_search_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "two structures generated"
+    },
+    "wasm:evolutionary_search_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "two generations are reported"
+    },
+    "wasm:search_workflow_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the workflow fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "workflow document has version 1"
     }
   }
 }

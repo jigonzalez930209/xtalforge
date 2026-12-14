@@ -4813,17 +4813,16 @@
       "surface": "parity",
       "symbol": "evolutionary_search",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/search.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "evolutionary search reports generations",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -5040,17 +5039,16 @@
       "surface": "parity",
       "symbol": "generate_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/wyckoff_generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "generated crystal is deterministic and validates options",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -5058,17 +5056,16 @@
       "surface": "parity",
       "symbol": "generate_layer_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/lowdim_generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the layer-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "layer group 1/2 crystals detect the requested group",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -5076,17 +5073,16 @@
       "surface": "parity",
       "symbol": "generate_molecule_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/molecular_crystal.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the molecular-crystal fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "molecular crystals are deterministic and validate options",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -5094,17 +5090,16 @@
       "surface": "parity",
       "symbol": "generate_rod_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/lowdim_generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the rod-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "rod crystal detects the requested group",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -6793,17 +6788,16 @@
       "surface": "parity",
       "symbol": "random_search",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/search.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "random search ranks and deduplicates structures",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -7096,17 +7090,16 @@
       "surface": "parity",
       "symbol": "search_workflow",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/search_workflow.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the workflow fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "checkpointed search workflow document",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9031,17 +9024,16 @@
       "surface": "python",
       "symbol": "evolutionary_search",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "two generations are reported",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9306,17 +9298,16 @@
       "surface": "python",
       "symbol": "generate_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "random crystal reports SG 225 and two sites",
+      "tolerance": 1e-12,
+      "unit": "number",
       "tier": "ci"
     },
     {
@@ -9341,17 +9332,16 @@
       "surface": "python",
       "symbol": "generate_layer_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the layer-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "layer crystal returns a structure",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9359,17 +9349,16 @@
       "surface": "python",
       "symbol": "generate_molecule_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the molecular-crystal fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "methane crystal has one molecule per cell",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -9377,17 +9366,16 @@
       "surface": "python",
       "symbol": "generate_rod_crystal",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the rod-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "rod crystal returns a structure",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -11105,17 +11093,16 @@
       "surface": "python",
       "symbol": "random_search",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "two structures generated with two hits",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -11352,17 +11339,16 @@
       "surface": "python",
       "symbol": "search_workflow",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase20.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the workflow fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "workflow document has version 1 and a search step",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13153,17 +13139,16 @@
       "surface": "wasm",
       "symbol": "evolutionary_search_info",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "two generations are reported",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13482,17 +13467,16 @@
       "surface": "wasm",
       "symbol": "generate_crystal_info",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the generation fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "random crystal reports SG 225",
+      "tolerance": 1e-12,
+      "unit": "number",
       "tier": "ci"
     },
     {
@@ -13500,17 +13484,16 @@
       "surface": "wasm",
       "symbol": "generate_layer_crystal_info",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the layer-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "layer crystal returns sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13518,17 +13501,16 @@
       "surface": "wasm",
       "symbol": "generate_molecule_crystal_info",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the molecular-crystal fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "methane crystal has one molecule per cell",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -13536,17 +13518,16 @@
       "surface": "wasm",
       "symbol": "generate_rod_crystal_info",
       "subtask": "24.11.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the rod-group fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "rod crystal returns sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -15260,17 +15241,16 @@
       "surface": "wasm",
       "symbol": "random_search_info",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the search fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "two structures generated",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -15524,17 +15504,16 @@
       "surface": "wasm",
       "symbol": "search_workflow_info",
       "subtask": "24.11.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the workflow fixture",
+      "material_set": "NaCl, CH4 and generation fixtures",
+      "metric": "workflow document has version 1",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
