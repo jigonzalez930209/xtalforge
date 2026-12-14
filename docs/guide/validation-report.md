@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 781
+- Matrix rows marked done: 790
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -62,7 +62,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features fingerprint` | cli | 24.14.1 | L0 | the fingerprint fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:features hull` | cli | 24.14.1 | L0 | the hull fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
-| `cli:features interstitials` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `cli:features interstitials` | cli | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 0 | - | 1e-12 count | - | not measured |
@@ -73,9 +73,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:features sqs` | cli | 24.14.1 | L0 | the SQS fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features stack` | cli | 24.14.1 | L0 | the interface fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:features substitutions` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `cli:features substitutions` | cli | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:features terminations` | cli | 24.14.1 | L0 | the termination fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `cli:features vacancies` | cli | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `cli:fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -554,7 +554,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:interop` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 code | - | not measured |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 0 | - | 1e-12 relative | - | not measured |
-| `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:interstitials` | python | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:jsonable` | python | 24.14.1 | L0 | the typed interop contract | 0 | - | 1e-12 code | - | not measured |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
 | `python:lattice_info` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 angstrom | - | not measured |
@@ -676,14 +676,14 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `python:substitute_structure` | python | 24.11.2 | L0 | composition and cell invariants | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:substitution_candidates` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
-| `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:substitutions` | python | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `python:to_p1` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
 | `python:torsion` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `python:twist` | python | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | cctbx 2025.11 and pymatgen 2026.10.24 | 0 | - | 1e-12 index | - | not measured |
-| `python:vacancies` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:vacancies` | python | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:version` | python | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `python:voronoi` | python | 24.4.2 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
 | `python:workspace_archive` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
@@ -788,7 +788,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:identify_prototype_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
 | `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
-| `wasm:interstitials` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:interstitials` | wasm | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:kabsch_alignment` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
 | `wasm:kpath_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:lattice_info` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 angstrom | - | not measured |
@@ -909,7 +909,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `wasm:substitute_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
-| `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:substitutions` | wasm | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:supercell_info` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `wasm:supercell_text` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 0.0005 angstrom | - | not measured |
 | `wasm:to_p1_info` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
@@ -918,7 +918,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:torsion` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `wasm:twist_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | cctbx 2025.11 and pymatgen 2026.10.24 | 0 | - | 1e-12 index | - | not measured |
-| `wasm:vacancies` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:vacancies` | wasm | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:version` | wasm | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `wasm:voronoi` | wasm | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `wasm:workspace_archive` | wasm | 24.2.9 | L0 | writer bytes | 0 | - | 0.5 byte difference | - | not measured |

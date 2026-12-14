@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 781
-- Pending (`todo`): 135
+- Validated (`done`): 790
+- Pending (`todo`): 126
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -62,7 +62,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features fingerprint` | cli | 24.14.1 | L0 | the fingerprint fixture | 1e-12 relative | ci | done |
 | `cli:features hull` | cli | 24.14.1 | L0 | the hull fixture | 1e-12 count | ci | done |
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
-| `cli:features interstitials` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `cli:features interstitials` | cli | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 1e-12 count | ci | done |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 1e-12 count | ci | done |
@@ -73,9 +73,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 1e-12 relative | ci | done |
 | `cli:features sqs` | cli | 24.14.1 | L0 | the SQS fixture | 1e-12 count | ci | done |
 | `cli:features stack` | cli | 24.14.1 | L0 | the interface fixture | 1e-12 count | ci | done |
-| `cli:features substitutions` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `cli:features substitutions` | cli | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `cli:features terminations` | cli | 24.14.1 | L0 | the termination fixture | 1e-12 count | ci | done |
-| `cli:features vacancies` | cli | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `cli:features vacancies` | cli | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
 | `cli:fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -554,7 +554,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:interop` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 code | ci | done |
 | `python:interpolate` | python | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
 | `python:interpolate_structures` | python | 24.14.1 | L0 | the legacy interpolation contract | 1e-12 relative | ci | done |
-| `python:interstitials` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:interstitials` | python | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `python:jsonable` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 code | ci | done |
 | `python:kabsch_alignment` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `python:lattice_info` | python | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 angstrom | ci | done |
@@ -676,14 +676,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:subgroups` | python | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:substitute_structure` | python | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `python:substitution_candidates` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
-| `python:substitutions` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:substitutions` | python | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `python:supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |
 | `python:to_p1` | python | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `python:tolerance_ladder` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 difference | ci | done |
 | `python:torsion` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `python:twist` | python | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1e-09 degree | ci | done |
 | `python:unique_miller_indices` | python | 24.6.1 | L0, L2 | cctbx 2025.11 and pymatgen 2026.10.24 | 1e-12 index | ci | done |
-| `python:vacancies` | python | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:vacancies` | python | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `python:version` | python | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `python:voronoi` | python | 24.4.2 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
 | `python:workspace_archive` | python | 24.2.9 | L0 | Python 3.14 zipfile | 0.5 byte difference | ci | done |
@@ -788,7 +788,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:identify_prototype_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
 | `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
-| `wasm:interstitials` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:interstitials` | wasm | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `wasm:kabsch_alignment` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
 | `wasm:kpath_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:lattice_info` | wasm | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 angstrom | ci | done |
@@ -909,7 +909,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:subgroups_info` | wasm | 24.3.4 | L0, L2 | cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:substitute_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:substitution_candidates_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
-| `wasm:substitutions` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:substitutions` | wasm | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `wasm:supercell_info` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |
 | `wasm:supercell_text` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0.0005 angstrom | ci | done |
 | `wasm:to_p1_info` | wasm | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
@@ -918,7 +918,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:torsion` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `wasm:twist_info` | wasm | 24.11.3 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
 | `wasm:unique_miller_indices` | wasm | 24.6.1 | L0, L2 | cctbx 2025.11 and pymatgen 2026.10.24 | 1e-12 index | ci | done |
-| `wasm:vacancies` | wasm | 24.6.3 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:vacancies` | wasm | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `wasm:version` | wasm | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `wasm:voronoi` | wasm | 24.4.2 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:workspace_archive` | wasm | 24.2.9 | L0 | writer bytes | 0.5 byte difference | ci | done |
