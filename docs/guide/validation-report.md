@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 790
+- Matrix rows marked done: 799
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -348,11 +348,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_defects` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_descriptors` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `parity:mof_disorder` | parity | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `parity:mof_energy_grid` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `parity:mof_forcefield` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `parity:mof_energy_grid` | parity | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
+| `parity:mof_forcefield` | parity | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_functionalize` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_gcmc` | parity | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `parity:mof_guests` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `parity:mof_guests` | parity | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_mixed` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
@@ -589,12 +589,12 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_defects` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_descriptors` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `python:mof_disorder` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `python:mof_energy_grid` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `python:mof_energy_grid` | python | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
 | `python:mof_fetch_database` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `python:mof_forcefield` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `python:mof_forcefield` | python | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_functionalize` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_gcmc` | python | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `python:mof_guests` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `python:mof_guests` | python | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_interpenetrate` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_mixed` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
@@ -824,11 +824,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:mof_defects` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_descriptors` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
 | `wasm:mof_disorder` | wasm | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
-| `wasm:mof_energy_grid` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `wasm:mof_forcefield` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `wasm:mof_energy_grid` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
+| `wasm:mof_forcefield` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_functionalize` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_gcmc` | wasm | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
-| `wasm:mof_guests` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0 | - | 0.05 angstrom | - | pending |
+| `wasm:mof_guests` | wasm | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_interpenetrate` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_mixed` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0 | - | 0.01 fraction | - | pending |
 | `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |

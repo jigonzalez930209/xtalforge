@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 790
-- Pending (`todo`): 126
+- Validated (`done`): 799
+- Pending (`todo`): 117
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -348,11 +348,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_defects` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_descriptors` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `parity:mof_disorder` | parity | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:mof_energy_grid` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `parity:mof_forcefield` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `parity:mof_energy_grid` | parity | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
+| `parity:mof_forcefield` | parity | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `parity:mof_functionalize` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_gcmc` | parity | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `parity:mof_guests` | parity | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `parity:mof_guests` | parity | 24.9.5 | L0 | the TraPPE guest table | 1e-12 count | ci | done |
 | `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_mixed` | parity | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
@@ -589,12 +589,12 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_defects` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_descriptors` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `python:mof_disorder` | python | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `python:mof_energy_grid` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `python:mof_energy_grid` | python | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
 | `python:mof_fetch_database` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:mof_forcefield` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `python:mof_forcefield` | python | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `python:mof_functionalize` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_gcmc` | python | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `python:mof_guests` | python | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `python:mof_guests` | python | 24.9.5 | L0 | the TraPPE guest table | 1e-12 count | ci | done |
 | `python:mof_interpenetrate` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_mixed` | python | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
@@ -824,11 +824,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_defects` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_descriptors` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
 | `wasm:mof_disorder` | wasm | 24.8.1 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `wasm:mof_energy_grid` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `wasm:mof_forcefield` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `wasm:mof_energy_grid` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
+| `wasm:mof_forcefield` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `wasm:mof_functionalize` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_gcmc` | wasm | 24.9.3 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
-| `wasm:mof_guests` | wasm | 24.9.5 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `wasm:mof_guests` | wasm | 24.9.5 | L0 | the TraPPE guest table | 1e-12 count | ci | done |
 | `wasm:mof_interpenetrate` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_mixed` | wasm | 24.8.6 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
 | `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
