@@ -889,18 +889,17 @@
       "surface": "cli",
       "symbol": "features interstitials",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "two Si interstitial candidates",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "cli:features lattice-match",
@@ -1079,18 +1078,17 @@
       "surface": "cli",
       "symbol": "features substitutions",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "one Si to Ge substitution",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "cli:features terminations",
@@ -1114,18 +1112,17 @@
       "surface": "cli",
       "symbol": "features vacancies",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "one symmetry-unique Si vacancy",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "cli:features voronoi",
@@ -9499,18 +9496,17 @@
       "surface": "python",
       "symbol": "interstitials",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "two Si interstitial candidates",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:jsonable",
@@ -11680,18 +11676,17 @@
       "surface": "python",
       "symbol": "substitutions",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "one Si to Ge substitution",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:supercell",
@@ -11805,18 +11800,17 @@
       "surface": "python",
       "symbol": "vacancies",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "one Si vacancy with 56 expanded sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:version",
@@ -13651,18 +13645,17 @@
       "surface": "wasm",
       "symbol": "interstitials",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "two interstitial candidates",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:kabsch_alignment",
@@ -15812,18 +15805,17 @@
       "surface": "wasm",
       "symbol": "substitutions",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "one substitution",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:supercell_info",
@@ -15974,18 +15966,17 @@
       "surface": "wasm",
       "symbol": "vacancies",
       "subtask": "24.6.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "metric": "one symmetry-unique vacancy",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:version",

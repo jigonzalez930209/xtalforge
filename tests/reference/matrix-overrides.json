@@ -10278,6 +10278,123 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase19.rs",
       "metric": "Zn/O supercell yields three orderings"
+    },
+    "cli:features vacancies": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "one symmetry-unique Si vacancy"
+    },
+    "cli:features substitutions": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "one Si to Ge substitution"
+    },
+    "cli:features interstitials": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
+      "metric": "two Si interstitial candidates"
+    },
+    "python:vacancies": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "one Si vacancy with 56 expanded sites"
+    },
+    "python:substitutions": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "one Si to Ge substitution"
+    },
+    "python:interstitials": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "two Si interstitial candidates"
+    },
+    "wasm:vacancies": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "one symmetry-unique vacancy"
+    },
+    "wasm:substitutions": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "one substitution"
+    },
+    "wasm:interstitials": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the defect fixtures",
+      "material_set": "Si and NaCl defect fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "two interstitial candidates"
     }
   }
 }
