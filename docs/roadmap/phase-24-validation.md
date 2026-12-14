@@ -970,6 +970,9 @@ Rules:
   vacancies and substitutions on all 35 catalogue materials, including the
   per-element orbit counts. The interstitial comparison against
   `pymatgen-analysis-defects` is moved to Task 24.6.11.
+  Result (partial): the CLI, Python and WASM `vacancies`, `substitutions` and
+  `interstitials` rows are backed by the feature and phase 9 tests; the
+  rutile/quartz interstitial gap remains in Task 24.6.12.
 - [x] 24.6.11 Interstitials against pymatgen-analysis-defects
   Description: compare `interstitials` with the Voronoi interstitial
   generators on the catalogue: distinct sites and positions within 1e-2
