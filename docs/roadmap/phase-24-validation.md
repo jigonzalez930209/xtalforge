@@ -1306,6 +1306,9 @@ Rules:
   `mof_forcefield` parameters against their cited sources (TraPPE, UFF;
   exact); isosurfaces against scikit-image marching cubes on the same grid
   (area and enclosed volume 1e-6 relative).
+  Result (partial): the Rust, Python and WASM energy-grid, guest and
+  force-field rows are backed by the MOF platform tests. The direct-summation,
+  RASPA-grid and isosurface comparisons remain open.
 - [ ] 24.9.6 Experimental benchmarks (reported)
   Description: geometric surface areas against published BET areas and pore
   sizes for the catalogue MOFs and zeolites; recorded as deviations in the
