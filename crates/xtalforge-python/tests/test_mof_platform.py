@@ -1,7 +1,12 @@
 """Smoke tests for the Phase 10 Python surface."""
 
+from pathlib import Path
+
 import xtalforge
 
+ROOT = Path(__file__).resolve().parents[3]
+
+MOF5 = (ROOT / "tests" / "corpus" / "prepared" / "MOF-5.cif").read_text()
 CIF = """data_Si
 _cell_length_a 5.430941
 _cell_length_b 5.430941
@@ -63,3 +68,14 @@ def test_mof_forcefield_and_energy_grid() -> None:
     grid = xtalforge.mof_energy_grid(CIF, spacing=2.0)
     assert grid["maximum"] >= grid["minimum"]
     assert len(grid["shape"]) == 3
+
+
+def test_mof_cleaning_disorder_and_charge_balance() -> None:
+    balance = xtalforge.mof_charge_balance(MOF5)
+    assert balance["metals"]
+    assert balance["metals"][0]["element"] == "Zn"
+    resolved = xtalforge.mof_disorder(MOF5)
+    assert resolved["sites"]
+    cleaned = xtalforge.mof_solvent_remove(MOF5)
+    assert isinstance(cleaned["removed"], list)
+    assert cleaned["structure"]["sites"]
