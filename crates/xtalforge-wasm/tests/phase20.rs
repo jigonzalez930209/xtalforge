@@ -12,8 +12,10 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    build_prototype_info, functionalize_sweep_info, identify_prototype_info,
-    prototype_library_info, substitution_candidates_info,
+    build_prototype_info, evolutionary_search_info, functionalize_sweep_info,
+    generate_crystal_info, generate_layer_crystal_info, generate_molecule_crystal_info,
+    generate_rod_crystal_info, identify_prototype_info, prototype_library_info, random_search_info,
+    search_workflow_info, substitution_candidates_info,
 };
 
 const CU_CIF: &str = include_str!("../../../tests/corpus/simple/Cu.cif");
@@ -59,4 +61,54 @@ fn prototype_library_identification_and_substitution_export() {
     let candidates = property(&substitutions, "candidates");
     let candidates: js_sys::Array = candidates.unchecked_into();
     assert!(candidates.length() > 0);
+}
+
+fn to_json(value: &JsValue) -> serde_json::Value {
+    let text = js_sys::JSON::stringify(value).expect("stringify");
+    serde_json::from_str(text.as_string().expect("text").as_str()).expect("JSON")
+}
+
+#[wasm_bindgen_test]
+fn crystal_and_search_generators_export() {
+    let crystal =
+        generate_crystal_info("{\"Na\":4,\"Cl\":4}", 225, 7.0, 20.0, 1.0, 64).expect("crystal");
+    let crystal = to_json(&crystal);
+    assert_eq!(crystal["space_group"], 225);
+
+    let layer =
+        generate_layer_crystal_info("{\"C\":1,\"N\":1}", 1, 7.0, 10.0, 1.0, 64).expect("layer");
+    let layer = to_json(&layer);
+    assert!(layer["structure"]["sites"].is_array());
+
+    let rod = generate_rod_crystal_info("{\"Si\":1}", 1, 7.0, 5.0, 1.0, 64).expect("rod");
+    let rod = to_json(&rod);
+    assert!(rod["structure"]["sites"].is_array());
+
+    let methane = "5\nmethane\nC 0 0 0\nH 0.629 0.629 0.629\nH -0.629 -0.629 0.629\nH -0.629 0.629 -0.629\nH 0.629 -0.629 -0.629\n";
+    let molecule =
+        generate_molecule_crystal_info(methane, 1, 1, 7.0, 20.0, 1.0, 64).expect("molecule");
+    let molecule = to_json(&molecule);
+    assert_eq!(molecule["molecules_per_cell"], 1);
+
+    let random = random_search_info("{\"Na\":4,\"Cl\":4}", "[225]", 2, 3.0, false, false, 10)
+        .expect("random search");
+    let random = to_json(&random);
+    assert_eq!(random["generated"], 2);
+
+    let evolved = evolutionary_search_info("{\"Na\":4,\"Cl\":4}", "[225]", 2, 1, 3.0, false, 5)
+        .expect("evolutionary search");
+    let evolved = to_json(&evolved);
+    assert_eq!(evolved["generations"].as_array().map(Vec::len), Some(2));
+
+    let workflow = search_workflow_info(
+        "random",
+        "seed.cif",
+        "{\"n_structures\":1}",
+        None,
+        "out.json",
+        "wf",
+    )
+    .expect("workflow");
+    let workflow = to_json(&workflow);
+    assert_eq!(workflow["workflow_version"], 1);
 }
