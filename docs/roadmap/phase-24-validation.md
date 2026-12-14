@@ -1237,6 +1237,11 @@ Rules:
   both the free-solvent-removed and all-solvent-removed sets: the removed
   atom sets match CoRE's (exact counts, positions 1e-3 Å); `mof_disorder`
   and `mof_charge_balance` against mofchecker's checks.
+  Result (partial): the Rust, Python and WASM solvent-removal, disorder and
+  charge-balance rows are backed by the platform tests. `charge_balance` now
+  falls back to the best penalised charged assignment when no neutral
+  combination exists, matching the module contract. The CoRE/mofchecker
+  comparison remains open.
 - [ ] 24.8.2 MOF checker
   Description: `mof_check` against mofchecker on the CoRE subset (`ci`) and
   the full CoRE MOF archive (`campaign`): per-check confusion matrices,
