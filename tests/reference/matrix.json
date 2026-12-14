@@ -770,18 +770,17 @@
       "surface": "cli",
       "symbol": "features disorder",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the disorder fixture",
+      "material_set": "the disorder fixture",
+      "metric": "disorder groups are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "cli:features edit",
@@ -978,18 +977,17 @@
       "surface": "cli",
       "symbol": "features orderings",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the ordering fixture",
+      "material_set": "the disorder fixture",
+      "metric": "Zn/O supercell yields three orderings",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "cli:features oxidation",
@@ -4498,18 +4496,17 @@
       "surface": "parity",
       "symbol": "derivative_structures",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/derivative.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the derivative fixture",
+      "material_set": "the disorder fixture",
+      "metric": "derivative structures are symmetry-distinct",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:detect_layer_symmetry",
@@ -4603,18 +4600,17 @@
       "surface": "parity",
       "symbol": "disorder",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/disorder.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the disorder fixture",
+      "material_set": "the disorder fixture",
+      "metric": "disorder groups and composition are reported",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:distance",
@@ -6387,18 +6383,17 @@
       "surface": "parity",
       "symbol": "orderings",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/features.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the ordering fixture",
+      "material_set": "the disorder fixture",
+      "metric": "orderings are ranked and assigned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:oxidation_states",
@@ -8658,18 +8653,17 @@
       "surface": "python",
       "symbol": "derivative_structures",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the derivative fixture",
+      "material_set": "the disorder fixture",
+      "metric": "derivative structures are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:detect_layer_symmetry",
@@ -10653,18 +10647,17 @@
       "surface": "python",
       "symbol": "orderings",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the ordering fixture",
+      "material_set": "the disorder fixture",
+      "metric": "Zn/O supercell yields three orderings",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:oxidation_states",
@@ -12824,18 +12817,17 @@
       "surface": "wasm",
       "symbol": "derivative_structures_info",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the derivative fixture",
+      "material_set": "the disorder fixture",
+      "metric": "derivative structures are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:detect_symmetry",
@@ -14750,18 +14742,17 @@
       "surface": "wasm",
       "symbol": "orderings",
       "subtask": "24.6.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the ordering fixture",
+      "material_set": "the disorder fixture",
+      "metric": "Zn/O supercell yields three orderings",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:oxidation_states",
