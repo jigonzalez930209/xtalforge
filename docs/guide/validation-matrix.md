@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 772
-- Pending (`todo`): 144
+- Validated (`done`): 781
+- Pending (`todo`): 135
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0.5 difference | ci | done |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `cli:features derivatives` | cli | 24.14.1 | L0 | the derivative fixture | 1e-12 count | ci | done |
-| `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `cli:features disorder` | cli | 24.6.4 | L0 | the disorder fixture | 1e-12 count | ci | done |
 | `cli:features edit` | cli | 24.14.1 | L0 | the edit fixture | 1e-12 relative | ci | done |
 | `cli:features elastic` | cli | 24.14.1 | L0 | the UFF stress fixture | 1e-12 GPa | ci | done |
 | `cli:features eos` | cli | 24.14.1 | L0 | the EOS fixture | 1e-12 eV | ci | done |
@@ -67,7 +67,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 1e-12 count | ci | done |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
-| `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `cli:features orderings` | cli | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 1e-12 difference | ci | done |
 | `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 1e-12 relative | ci | done |
@@ -270,13 +270,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 1e-06 relative | ci | done |
 | `parity:deform` | parity | 24.4.6 | L0 | x = F x analytic | 1e-12 angstrom | ci | done |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
-| `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:derivative_structures` | parity | 24.6.4 | L0 | the derivative fixture | 1e-12 count | ci | done |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 fraction | ci | done |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `parity:diffraction_profiles` | parity | 24.5.3 | L1 | analytic laws and the documented preset table | 1e-12 relative | ci | done |
-| `parity:disorder` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:disorder` | parity | 24.6.4 | L0 | the disorder fixture | 1e-12 count | ci | done |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
 | `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 1e-09 relative | ci | done |
@@ -375,7 +375,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 1e-09 absolute | ci | done |
-| `parity:orderings` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `parity:orderings` | parity | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
@@ -505,7 +505,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `python:deform` | python | 24.4.6 | L0 | analytic target volume | 1e-06 angstrom^3 | ci | done |
 | `python:deprecation_warning` | python | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
-| `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:derivative_structures` | python | 24.6.4 | L0 | the derivative fixture | 1e-12 count | ci | done |
 | `python:detect_layer_symmetry` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
@@ -617,7 +617,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:onnx_energy` | python | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 eV | ci | done |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
-| `python:orderings` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:orderings` | python | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
 | `python:oxidation_states` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
@@ -740,7 +740,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1e-09 angstrom | ci | done |
 | `wasm:deform` | wasm | 24.4.6 | L0 | analytic target volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:deprecation_warning` | wasm | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
-| `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:derivative_structures_info` | wasm | 24.6.4 | L0 | the derivative fixture | 1e-12 count | ci | done |
 | `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 field difference | ci | done |
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 1e-06 angstrom | ci | done |
 | `wasm:disorder_groups_info` | wasm | 24.14.1 | L0 | the magnetic MCIF fixture | 1e-12 count | ci | done |
@@ -848,7 +848,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 relative | ci | done |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 relative | ci | done |
 | `wasm:optimal_supercell` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
-| `wasm:orderings` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:orderings` | wasm | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
 | `wasm:oxidation_states` | wasm | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |
 | `wasm:param_schema` | wasm | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `wasm:periodic_rmsd` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |

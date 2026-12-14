@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 772
+- Matrix rows marked done: 781
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -55,7 +55,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features bvs` | cli | 24.14.1 | L0 | xtalforge CLI contract | 0 | - | 0.5 difference | - | not measured |
 | `cli:features coordination` | cli | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
 | `cli:features derivatives` | cli | 24.14.1 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:features disorder` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `cli:features disorder` | cli | 24.6.4 | L0 | the disorder fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features edit` | cli | 24.14.1 | L0 | the edit fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:features elastic` | cli | 24.14.1 | L0 | the UFF stress fixture | 0 | - | 1e-12 GPa | - | not measured |
 | `cli:features eos` | cli | 24.14.1 | L0 | the EOS fixture | 0 | - | 1e-12 eV | - | not measured |
@@ -67,7 +67,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
-| `cli:features orderings` | cli | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `cli:features orderings` | cli | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
 | `cli:features rattle` | cli | 24.4.6 | L0 | repeated seeded runs | 0 | - | 1e-12 difference | - | not measured |
 | `cli:features rdf` | cli | 24.14.1 | L0 | ASE 3.29.0 and the RDF fixture | 0 | - | 1e-12 relative | - | not measured |
@@ -270,13 +270,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 0 | - | 1e-06 relative | - | not measured |
 | `parity:deform` | parity | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
-| `parity:derivative_structures` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:derivative_structures` | parity | 24.6.4 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 fraction | - | not measured |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
 | `parity:diffraction_profiles` | parity | 24.5.3 | L1 | analytic laws and the documented preset table | 0 | - | 1e-12 relative | - | not measured |
-| `parity:disorder` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:disorder` | parity | 24.6.4 | L0 | the disorder fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 0 | - | 1e-09 relative | - | not measured |
@@ -375,7 +375,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 0 | - | 1e-09 absolute | - | not measured |
-| `parity:orderings` | parity | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `parity:orderings` | parity | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
@@ -505,7 +505,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:deform` | python | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `python:deprecation_warning` | python | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
-| `python:derivative_structures` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:derivative_structures` | python | 24.6.4 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:detect_layer_symmetry` | python | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `python:detect_magnetic_symmetry` | python | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
 | `python:detect_symmetry` | python | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
@@ -617,7 +617,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:onnx_energy` | python | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 eV | - | not measured |
 | `python:onnx_predict` | python | 24.14.1 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
 | `python:optimal_supercell` | python | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
-| `python:orderings` | python | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `python:orderings` | python | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:oxidation_states` | python | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `python:param_schema` | python | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
@@ -740,7 +740,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:crystal_graph_info` | wasm | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:deform` | wasm | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `wasm:deprecation_warning` | wasm | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
-| `wasm:derivative_structures_info` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:derivative_structures_info` | wasm | 24.6.4 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:detect_symmetry` | wasm | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 field difference | - | not measured |
 | `wasm:diagnose_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 angstrom | - | not measured |
 | `wasm:disorder_groups_info` | wasm | 24.14.1 | L0 | the magnetic MCIF fixture | 0 | - | 1e-12 count | - | not measured |
@@ -848,7 +848,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:optimal_supercell` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
-| `wasm:orderings` | wasm | 24.6.4 | L0, L2 | pymatgen, enumlib, icet | 0 | - | 1e-06 relative | - | pending |
+| `wasm:orderings` | wasm | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:oxidation_states` | wasm | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
 | `wasm:param_schema` | wasm | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `wasm:periodic_rmsd` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
