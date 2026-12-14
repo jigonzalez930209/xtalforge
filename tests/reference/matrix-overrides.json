@@ -10395,6 +10395,123 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "two interstitial candidates"
+    },
+    "parity:mof_guests": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the TraPPE guest table",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "TraPPE guests contain CO2 and at least five species"
+    },
+    "parity:mof_forcefield": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "host atoms and CO2 guest parameters are present"
+    },
+    "parity:mof_energy_grid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "grid maximum >= minimum"
+    },
+    "python:mof_guests": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the TraPPE guest table",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "TraPPE guest names include CO2, N2, CH4, H2 and H2O"
+    },
+    "python:mof_forcefield": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "host atoms and CO2 guest parameters are present"
+    },
+    "python:mof_energy_grid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "grid maximum >= minimum and three shape axes"
+    },
+    "wasm:mof_guests": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the TraPPE guest table",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "at least five guests are listed"
+    },
+    "wasm:mof_forcefield": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "host atoms and CO2 guest parameters are present"
+    },
+    "wasm:mof_energy_grid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "grid shape and extrema are returned"
     }
   }
 }

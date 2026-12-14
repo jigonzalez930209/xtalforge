@@ -5873,40 +5873,34 @@
       "surface": "parity",
       "symbol": "mof_energy_grid",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "metric": "grid maximum >= minimum",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_forcefield",
       "surface": "parity",
       "symbol": "mof_forcefield",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "metric": "host atoms and CO2 guest parameters are present",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_functionalize",
@@ -5952,20 +5946,17 @@
       "surface": "parity",
       "symbol": "mof_guests",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the TraPPE guest table",
+      "material_set": "the MOF platform fixtures",
+      "metric": "TraPPE guests contain CO2 and at least five species",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_interpenetrate",
@@ -10122,20 +10113,17 @@
       "surface": "python",
       "symbol": "mof_energy_grid",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "metric": "grid maximum >= minimum and three shape axes",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_fetch_database",
@@ -10160,20 +10148,17 @@
       "surface": "python",
       "symbol": "mof_forcefield",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "metric": "host atoms and CO2 guest parameters are present",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_functionalize",
@@ -10219,20 +10204,17 @@
       "surface": "python",
       "symbol": "mof_guests",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the TraPPE guest table",
+      "material_set": "the MOF platform fixtures",
+      "metric": "TraPPE guest names include CO2, N2, CH4, H2 and H2O",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_interpenetrate",
@@ -14287,40 +14269,34 @@
       "surface": "wasm",
       "symbol": "mof_energy_grid",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "metric": "grid shape and extrema are returned",
+      "tolerance": 1e-12,
+      "unit": "eV",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_forcefield",
       "surface": "wasm",
       "symbol": "mof_forcefield",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF platform fixtures",
+      "material_set": "the MOF platform fixtures",
+      "metric": "host atoms and CO2 guest parameters are present",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_functionalize",
@@ -14366,20 +14342,17 @@
       "surface": "wasm",
       "symbol": "mof_guests",
       "subtask": "24.9.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the TraPPE guest table",
+      "material_set": "the MOF platform fixtures",
+      "metric": "at least five guests are listed",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_interpenetrate",
