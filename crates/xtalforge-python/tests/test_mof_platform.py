@@ -79,3 +79,11 @@ def test_mof_cleaning_disorder_and_charge_balance() -> None:
     cleaned = xtalforge.mof_solvent_remove(MOF5)
     assert isinstance(cleaned["removed"], list)
     assert cleaned["structure"]["sites"]
+
+
+def test_mof_open_metal_sites_and_descriptors() -> None:
+    sites = xtalforge.mof_open_metal_sites(MOF5)
+    assert isinstance(sites, list)
+    descriptors = xtalforge.mof_descriptors(MOF5)
+    assert descriptors["metals"] == ["Zn"]
+    assert descriptors["n_atoms"] == 106
