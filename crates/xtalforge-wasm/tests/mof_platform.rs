@@ -10,7 +10,9 @@
 
 use serde_json::Value;
 use wasm_bindgen_test::*;
-use xtalforge_wasm::{mof_check, mof_deconstruct, mof_guests, mof_pores};
+use xtalforge_wasm::{
+    mof_check, mof_deconstruct, mof_energy_grid, mof_forcefield, mof_guests, mof_pores,
+};
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
 
@@ -32,4 +34,16 @@ fn mof_guests_and_deconstruction_exports() {
     let units = mof_deconstruct(SI_CIF, "cif").expect("deconstruct");
     let units: Value = serde_json::from_str(&units).expect("json");
     assert!(units["units"].is_array());
+}
+
+#[wasm_bindgen_test]
+fn mof_forcefield_and_grid_exports() {
+    let field = mof_forcefield(SI_CIF, "cif").expect("force field");
+    let field: Value = serde_json::from_str(&field).expect("json");
+    assert!(field["hosts"].is_array());
+    assert!(field["guests"]["CO2"].is_object());
+    let grid = mof_energy_grid(SI_CIF, "cif", "{\"spacing\":2.0}").expect("grid");
+    let grid: Value = serde_json::from_str(&grid).expect("json");
+    assert!(grid["shape"].is_array());
+    assert!(grid["maximum"].as_f64().unwrap_or(0.0) >= grid["minimum"].as_f64().unwrap_or(1.0));
 }
