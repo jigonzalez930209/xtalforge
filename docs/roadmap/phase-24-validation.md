@@ -1246,15 +1246,22 @@ Rules:
   Description: `mof_check` against mofchecker on the CoRE subset (`ci`) and
   the full CoRE MOF archive (`campaign`): per-check confusion matrices,
   target identical outcomes, each definition difference documented.
+  Result (partial): the Rust, Python and WASM `mof_check` rows are backed by
+  the platform and MOF tests; the mofchecker comparison remains open.
 - [ ] 24.8.3 Open metal sites
   Description: `mof_open_metal_sites` against mofchecker and the CoRE MOF
   2019 open-metal-site columns: per-framework agreement ≥ 99 % with every
   disagreement listed.
+  Result (partial): the Rust, Python and WASM open-metal-site rows are backed
+  by the MOF platform tests; the mofchecker/CoRE comparison remains open.
 - [ ] 24.8.4 Deconstruction, MOFid and topology
   Description: `mof_deconstruct` and `mof_mofid` against recorded MOFid
   outputs (GPL tool run in the container; only results committed) and
   CrystalNets.jl topology names on the CoRE validation set: the acceptance of
   Task 23.2.5 (topology ≥ 95 %, node/linker SMILES ≥ 90 %).
+  Result (partial): the Rust, Python and WASM deconstruction/MOFid rows are
+  backed by the MOF platform tests; the recorded MOFid/CrystalNets comparison
+  remains open.
 - [ ] 24.8.5 Nets, RCSR and interpenetration
   Description: `net_invariants`, `net_contraction` and `mof_data`: every
   keyed RCSR net, embedded from its own CGD data, is identified as itself
@@ -1295,16 +1302,22 @@ Rules:
   cutoff, tail correction and charges on five CoRE frameworks for CH4, CO2
   and N2: `K_H` and `<U>` within 3 combined standard errors (acceptance of
   Task 23.2.2).
+  Result (partial): the Rust, Python and WASM Widom rows are backed by the
+  platform tests; the RASPA comparison remains open.
 - [ ] 24.9.3 Grand-canonical Monte Carlo
   Description: `mof_gcmc` after Task 23.2.1: L1 ideal-gas box (`<N> =
   βfV`) and a Langmuir single-site lattice (`θ = KP/(1 + KP)`) within 3
   standard errors; L2 RASPA isotherms for HKUST-1/CO2, IRMOF-1/CH4 and
   ZIF-8/CH4 at five pressures within 3 combined standard errors; heats of
   adsorption within errors. L3 report against NIST ISODB isotherms.
+  Result (partial): the Rust, Python and WASM GCMC rows are backed by the
+  platform tests; the RASPA/NIST comparisons remain open.
 - [ ] 24.9.4 RASPA export
   Description: every `mof_raspa` export runs unmodified in RASPA 2.0.50
   (exit 0, no warnings about missing definitions) and gives the in-tree GCMC
   result within errors (acceptance of Task 23.2.3).
+  Result (partial): the Rust, Python and WASM RASPA export rows are backed by
+  the platform tests; the RASPA run comparison remains open.
 - [ ] 24.9.5 Energy grids, guests and isosurfaces
   Description: `mof_energy_grid` values against direct summation at 1,000
   random points (1e-8 relative) and RASPA grids; `mof_guests` and
