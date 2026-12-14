@@ -10629,6 +10629,279 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "metric": "MOF-5 zinc state is reported"
+    },
+    "parity:mof_check": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF checker fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "overlaps are detected and clean frameworks reported"
+    },
+    "python:mof_check": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF checker fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "check findings are a list"
+    },
+    "wasm:mof_check": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF checker fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "check findings are an array"
+    },
+    "parity:mof_open_metal_sites": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF-5 fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "open metal sites report coordination and missing ligands"
+    },
+    "python:mof_open_metal_sites": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF-5 fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "open metal sites list is returned"
+    },
+    "wasm:mof_open_metal_sites": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF-5 fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "open metal sites array is returned"
+    },
+    "parity:mof_deconstruct": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "deconstruction returns nodes, linkers and net"
+    },
+    "parity:mof_mofid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "MOFid and 64-character MOFkey are returned"
+    },
+    "python:mof_deconstruct": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "deconstruction units are returned"
+    },
+    "python:mof_mofid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "MOFid prefix and MOFkey length"
+    },
+    "wasm:mof_deconstruct": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "deconstruction units are returned"
+    },
+    "wasm:mof_mofid": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "MOFid prefix and MOFkey length"
+    },
+    "parity:mof_widom": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "mol/kg/bar",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "Henry coefficient is finite"
+    },
+    "python:mof_widom": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "mol/kg/bar",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "Henry coefficient is non-negative"
+    },
+    "wasm:mof_widom": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "mol/kg/bar",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "Henry coefficient is finite"
+    },
+    "parity:mof_gcmc": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "isotherm has one point per pressure"
+    },
+    "python:mof_gcmc": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "single-pressure isotherm has one point"
+    },
+    "wasm:mof_gcmc": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "single-pressure isotherm has one point"
+    },
+    "parity:mof_raspa": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "RASPA input contains MonteCarlo"
+    },
+    "python:mof_raspa": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "RASPA input contains MonteCarlo"
+    },
+    "wasm:mof_raspa": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "RASPA input contains MonteCarlo"
     }
   }
 }

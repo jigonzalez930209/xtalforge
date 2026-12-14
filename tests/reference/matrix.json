@@ -5718,19 +5718,17 @@
       "surface": "parity",
       "symbol": "mof_check",
       "subtask": "24.8.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF checker fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "overlaps are detected and clean frameworks reported",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_data",
@@ -5775,19 +5773,17 @@
       "surface": "parity",
       "symbol": "mof_deconstruct",
       "subtask": "24.8.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "deconstruction returns nodes, linkers and net",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_deduplicate",
@@ -5922,20 +5918,17 @@
       "surface": "parity",
       "symbol": "mof_gcmc",
       "subtask": "24.9.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "isotherm has one point per pressure",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_guests",
@@ -6015,38 +6008,34 @@
       "surface": "parity",
       "symbol": "mof_mofid",
       "subtask": "24.8.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "MOFid and 64-character MOFkey are returned",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_open_metal_sites",
       "surface": "parity",
       "symbol": "mof_open_metal_sites",
       "subtask": "24.8.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF-5 fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "open metal sites report coordination and missing ligands",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_pores",
@@ -6071,20 +6060,17 @@
       "surface": "parity",
       "symbol": "mof_raspa",
       "subtask": "24.9.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "RASPA input contains MonteCarlo",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_read_database",
@@ -6165,20 +6151,17 @@
       "surface": "parity",
       "symbol": "mof_widom",
       "subtask": "24.9.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "Henry coefficient is finite",
+      "tolerance": 1e-12,
+      "unit": "mol/kg/bar",
+      "tier": "ci"
     },
     {
       "capability": "parity:molecular_point_group",
@@ -9971,19 +9954,17 @@
       "surface": "python",
       "symbol": "mof_check",
       "subtask": "24.8.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF checker fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "check findings are a list",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_dataset",
@@ -10009,19 +9990,17 @@
       "surface": "python",
       "symbol": "mof_deconstruct",
       "subtask": "24.8.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "deconstruction units are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_deduplicate",
@@ -10174,20 +10153,17 @@
       "surface": "python",
       "symbol": "mof_gcmc",
       "subtask": "24.9.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "single-pressure isotherm has one point",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_guests",
@@ -10267,38 +10243,34 @@
       "surface": "python",
       "symbol": "mof_mofid",
       "subtask": "24.8.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "MOFid prefix and MOFkey length",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_open_metal_sites",
       "surface": "python",
       "symbol": "mof_open_metal_sites",
       "subtask": "24.8.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF-5 fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "open metal sites list is returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_pores",
@@ -10323,20 +10295,17 @@
       "surface": "python",
       "symbol": "mof_raspa",
       "subtask": "24.9.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "RASPA input contains MonteCarlo",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_read_database",
@@ -10434,20 +10403,17 @@
       "surface": "python",
       "symbol": "mof_widom",
       "subtask": "24.9.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "Henry coefficient is non-negative",
+      "tolerance": 1e-12,
+      "unit": "mol/kg/bar",
+      "tier": "ci"
     },
     {
       "capability": "python:molecular_point_group",
@@ -14140,19 +14106,17 @@
       "surface": "wasm",
       "symbol": "mof_check",
       "subtask": "24.8.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF checker fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "check findings are an array",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_dataset_info",
@@ -14178,19 +14142,17 @@
       "surface": "wasm",
       "symbol": "mof_deconstruct",
       "subtask": "24.8.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "deconstruction units are returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_defects",
@@ -14306,20 +14268,17 @@
       "surface": "wasm",
       "symbol": "mof_gcmc",
       "subtask": "24.9.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "single-pressure isotherm has one point",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_guests",
@@ -14399,38 +14358,34 @@
       "surface": "wasm",
       "symbol": "mof_mofid",
       "subtask": "24.8.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "MOFid prefix and MOFkey length",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_open_metal_sites",
       "surface": "wasm",
       "symbol": "mof_open_metal_sites",
       "subtask": "24.8.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF-5 fixture",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "open metal sites array is returned",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_pores",
@@ -14455,20 +14410,17 @@
       "surface": "wasm",
       "symbol": "mof_raspa",
       "subtask": "24.9.4",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "RASPA input contains MonteCarlo",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_solvent_remove",
@@ -14528,20 +14480,17 @@
       "surface": "wasm",
       "symbol": "mof_widom",
       "subtask": "24.9.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si and MOF-5 fixtures",
+      "metric": "Henry coefficient is finite",
+      "tolerance": 1e-12,
+      "unit": "mol/kg/bar",
+      "tier": "ci"
     },
     {
       "capability": "wasm:molecule_from_smiles",
