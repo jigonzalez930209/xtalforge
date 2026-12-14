@@ -13,10 +13,10 @@ use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
 use xtalforge_mof::{
     CapSpecies, DefectOptions, DisorderOptions, FunctionalGroup, FunctionalizeOptions, GcmcOptions,
     MixtureOptions, OpenMetalOptions, PoreOptions, ScreeningOptions, SolventOptions, WidomOptions,
-    charge_balance, check_mof, deconstruct, deduplicate, energy_grid, framework_descriptors,
-    functionalize, gcmc_isotherm, interpenetrate, mixed_framework, mofid, open_metal_sites,
-    pore_descriptors, raspa_input, read_core_mof, remove_solvent, resolve_disorder,
-    screen_database, stack_layers, widom_insertion,
+    charge_balance, check_mof, deconstruct, deduplicate, energy_grid, force_field,
+    framework_descriptors, functionalize, gcmc_isotherm, guests, interpenetrate, mixed_framework,
+    mofid, open_metal_sites, pore_descriptors, raspa_input, read_core_mof, remove_solvent,
+    resolve_disorder, screen_database, stack_layers, widom_insertion,
 };
 
 fn framework() -> Structure {
@@ -212,4 +212,14 @@ fn database_reader_and_screening_are_deterministic() {
     assert_eq!(groups.len(), 1);
     let _ = charge_balance(&framework()).unwrap();
     let _ = resolve_disorder(&framework(), &DisorderOptions::default()).unwrap();
+}
+
+#[test]
+fn guests_and_host_guest_force_field_are_consistent() {
+    let table = guests().unwrap();
+    assert!(table.len() >= 5);
+    assert!(table.iter().any(|guest| guest.name == "CO2"));
+    let field = force_field(&framework()).unwrap();
+    assert!(!field.hosts.is_empty());
+    assert!(field.guests.contains_key("CO2"));
 }
