@@ -1548,12 +1548,18 @@ Rules:
   detects exactly the requested group, multiplicities match the chosen
   Wyckoff positions, minimum distances respected; acceptance statistics
   compared with pyxtal.
+  Result (partial): the Rust, Python and WASM crystal/layer/molecule/rod
+  rows are backed by the generation, low-dimensional, molecular and phase 20
+  tests. The full pyxtal/spglib statistics remain open.
 - [ ] 24.11.6 Global search
   Description: `random_search`, `evolutionary_search`, `search_workflow`:
   recover the LJ13 and LJ38 global minima, diamond Si and rock-salt NaCl
   (with their calculators) within a fixed budget for a fixed seed set;
   identical results for identical seeds and thread counts; checkpoints
   resume to the same final state.
+  Result (partial): the Rust, Python and WASM random/evolutionary/workflow
+  rows are backed by the search, workflow and phase 20 tests. The global
+  minima and thread-count acceptance remain open.
 - [ ] 24.11.7 Prototypes and substitutions
   Description: `prototype_library`, `identify_prototype` against pymatgen
   `AflowPrototypeMatcher` on the catalogue (labels exact where both
