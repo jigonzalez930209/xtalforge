@@ -102,3 +102,7 @@ def test_edits_and_defects() -> None:
     defects = xtalforge.vacancies(CIF, min_image=8.0)
     assert len(defects) == 1
     assert len(defects[0]["sites"]) == 56
+    substitutions = xtalforge.substitutions(CIF, "Ge", min_image=8.0)
+    assert len(substitutions) == 1
+    interstitials = xtalforge.interstitials(CIF, "H", min_image=8.0)
+    assert len(interstitials) == 2

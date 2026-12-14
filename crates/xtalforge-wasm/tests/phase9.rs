@@ -11,9 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    adsorption_sites, convex_hull, coordination, deform, eos_fit, lattice_matches,
+    adsorption_sites, convex_hull, coordination, deform, eos_fit, interstitials, lattice_matches,
     match_structures, optimal_supercell, place_molecule, radial_distribution, special_quasirandom,
-    stack_slabs, unique_miller_indices, voronoi, wulff,
+    stack_slabs, substitutions, unique_miller_indices, vacancies, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -202,4 +202,18 @@ fn lattice_matches_and_stack_slabs_exports() {
         stacked["structure"]["sites"].as_array().map(Vec::len),
         Some(6)
     );
+}
+
+#[wasm_bindgen_test]
+fn defect_exports_run() {
+    let vacancies = vacancies(SI_CIF, "cif", 8.0).expect("vacancies");
+    let vacancies: Value = serde_json::from_str(&vacancies).expect("json");
+    assert_eq!(vacancies["n_defects"], 1);
+    let substitutions = substitutions(SI_CIF, "cif", "Ge", 8.0).expect("substitutions");
+    let substitutions: Value = serde_json::from_str(&substitutions).expect("json");
+    assert_eq!(substitutions["n_defects"], 1);
+    let interstitials =
+        interstitials(SI_CIF, "cif", "H", "{\"min_image\":8.0}").expect("interstitials");
+    let interstitials: Value = serde_json::from_str(&interstitials).expect("json");
+    assert_eq!(interstitials["n_defects"], 2);
 }

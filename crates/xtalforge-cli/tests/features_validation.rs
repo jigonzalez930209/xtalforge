@@ -153,6 +153,36 @@ fn feature_validation_commands_run() {
     ]));
     assert_eq!(hull["points"].as_array().map(Vec::len), Some(2));
 
+    let vacancies = first_json(run(&[
+        "--json",
+        "features",
+        "vacancies",
+        SI,
+        "--min-image",
+        "8",
+    ]));
+    assert_eq!(vacancies["defects"].as_array().map(Vec::len), Some(1));
+    let substitutions = first_json(run(&[
+        "--json",
+        "features",
+        "substitutions",
+        SI,
+        "Ge",
+        "--min-image",
+        "8",
+    ]));
+    assert_eq!(substitutions["defects"].as_array().map(Vec::len), Some(1));
+    let interstitials = json(run(&[
+        "--json",
+        "features",
+        "interstitials",
+        SI,
+        "H",
+        "--min-image",
+        "8",
+    ]));
+    assert_eq!(interstitials.as_array().map(Vec::len), Some(2));
+
     let orderings = first_json(run(&[
         "--json",
         "features",
