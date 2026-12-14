@@ -153,6 +153,18 @@ fn feature_validation_commands_run() {
     ]));
     assert_eq!(hull["points"].as_array().map(Vec::len), Some(2));
 
+    let orderings = first_json(run(&[
+        "--json",
+        "features",
+        "orderings",
+        directory.join("sqs.cif").to_str().expect("utf8"),
+        "--supercell",
+        "2,1,1",
+        "--max-orderings",
+        "8",
+    ]));
+    assert_eq!(orderings["n_orderings"], 3);
+
     let elastic = json(run(&["--json", "features", "elastic", SI]));
     assert_eq!(elastic["stiffness"].as_array().map(Vec::len), Some(6));
     let _ = std::fs::remove_dir_all(&directory);

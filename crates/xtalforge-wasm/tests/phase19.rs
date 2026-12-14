@@ -11,7 +11,25 @@
 use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
-use xtalforge_wasm::disorder_groups_info;
+use xtalforge_wasm::{derivative_structures_info, disorder_groups_info, orderings};
+
+const SQS_CIF: &str = "data_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Zn1 Zn 0 0 0 0.5
+O1 O 0 0 0 0.5
+";
 
 const MCIF: &str = r"data_mn_test
 _cell_length_a 5.0
@@ -63,4 +81,20 @@ fn disorder_groups_export() {
             .is_finite()
     );
     assert!(disorder_groups_info("not a structure").is_err());
+}
+
+#[wasm_bindgen_test]
+fn derivative_structures_and_orderings_export() {
+    let derivatives = derivative_structures_info(MCIF, 2, 2).expect("derivatives");
+    let derivatives: js_sys::Array = derivatives.unchecked_into();
+    assert!(derivatives.length() > 0);
+
+    let orderings = orderings(
+        SQS_CIF,
+        "cif",
+        "{\"supercell\":[2,1,1],\"max_orderings\":8}",
+    )
+    .expect("orderings");
+    let orderings: serde_json::Value = serde_json::from_str(&orderings).expect("orderings JSON");
+    assert_eq!(orderings["n_orderings"], 3);
 }

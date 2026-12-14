@@ -76,3 +76,26 @@ def test_diffraction_patterns():
 def test_tensor_averages():
     assert xtalforge.raman_powder_average([[[1.0, 0, 0], [0, 1.0, 0], [0, 0, 1.0]]])[0] > 0
     assert xtalforge.born_diagonal_average([[[2.0, 0, 0], [0, 2.0, 0], [0, 0, 2.0]]])[0] == 2.0
+
+
+def test_partial_occupancy_orderings() -> None:
+    sqs = """data_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Zn1 Zn 0 0 0 0.5
+O1 O 0 0 0 0.5
+"""
+    orderings = xtalforge.orderings(sqs, supercell=(2, 1, 1), max_orderings=8)
+    assert len(orderings) == 3
+    assert all(ordering["assignment"] for ordering in orderings)
