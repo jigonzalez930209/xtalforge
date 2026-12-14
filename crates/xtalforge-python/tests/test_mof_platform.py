@@ -54,3 +54,12 @@ def test_mof_modification_exports() -> None:
     assert len(layers["sites"]) == 16
     mixed = xtalforge.mof_mixed(CIF, [("Si", "Ge")], ordered=False, fraction=1.0)
     assert all(site["element"] == "Ge" for site in mixed["sites"])
+
+
+def test_mof_forcefield_and_energy_grid() -> None:
+    field = xtalforge.mof_forcefield(CIF)
+    assert field["hosts"]
+    assert "CO2" in field["guests"]
+    grid = xtalforge.mof_energy_grid(CIF, spacing=2.0)
+    assert grid["maximum"] >= grid["minimum"]
+    assert len(grid["shape"]) == 3
