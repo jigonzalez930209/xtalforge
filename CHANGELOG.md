@@ -450,6 +450,16 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- MOF cleaning rows (Task 24.8.1): the Rust, Python and WASM
+  `mof_solvent_remove`, `mof_disorder` and `mof_charge_balance` rows are
+  backed by the platform tests. The matrix now records 808 done and 108
+  pending.
+
+### Fixed
+
+- Oxidation-state estimation now falls back to the best penalised charged
+  assignment when no neutral combination exists, as documented, fixing the
+  pre-existing `database_reader_and_screening_are_deterministic` MOF test.
 - MOF energy-grid, guest and force-field rows (Task 24.9.5): the Rust,
   Python and WASM rows are backed by the platform tests. The matrix now
   records 799 done and 117 pending.
