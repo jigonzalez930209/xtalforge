@@ -999,6 +999,9 @@ Rules:
   binaries and ternaries up to cell size 8: counts exact, and equal to the
   published Hart-Forcade tables (L3); the Ewald ranking against pymatgen
   `OrderDisorderedStructureTransformation` (same order, energies 1e-8).
+  Result (partial): the Rust, Python, WASM and CLI `orderings`,
+  `derivative_structures` and `disorder` rows are backed by their tests. The
+  enumlib and Ewald comparisons remain open.
 - [ ] 24.6.5 Special quasirandom structures
   Description: `special_quasirandom`: the correlation functions of the
   xtalforge SQS evaluated by icet's `ClusterSpace` equal the ones xtalforge
