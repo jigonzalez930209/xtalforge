@@ -450,6 +450,9 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Ordering and derivative rows (Task 24.6.4): the Rust, Python, WASM and CLI
+  `orderings`, `derivative_structures` and `disorder` rows are backed by their
+  tests. The matrix now records 781 done and 135 pending.
 - Crystal and search generator rows (Tasks 24.11.5/24.11.6): the Rust,
   Python and WASM `generate_crystal`, layer/molecule/rod, `random_search`,
   `evolutionary_search` and `search_workflow` rows are backed by their
