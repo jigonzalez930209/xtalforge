@@ -2293,10 +2293,23 @@ Rules:
   24-step sequences mixing atoms, bonds, lattice edits, supercells, cell
   transformations and snapshot edits, then undoes every applied step back to
   the exact initial structure and redoes to the final structure.
-- [ ] 24.14.8 Performance against the reference libraries
+- [x] 24.14.8 Performance against the reference libraries
   Description: keep the `benches/compare` gate and add rows for each Phase
   24 domain against the reference tool used here (spglib, pymatgen, ASE,
   Zeo++, RASPA, DScribe), recorded per CPU.
+  Result: `benches/compare/phase24.py` adds matching (pymatgen
+  StructureMatcher), slab (pymatgen SlabGenerator), UFF (Open Babel), MOF
+  build (xtalforge-only; no harnessed PORMAKE name adapter), neutron powder
+  (pymatgen NDCalculator), nanotube (ASE), VASP output parse (xtalforge-only;
+  pymatgen/ASE parsers do not accept the minimal fixture) and SOAP (DScribe),
+  alongside the existing CIF/P1/symmetry/neighbors/PXRD/supercell/porosity
+  rows; each Phase 24 scientific domain 24.1-24.13 is mapped in
+  `docs/guide/performance.md`. `results/v1.14.2.json` records the full
+  34-record run on the Xeon E5-2680 v4 host (28 threads, 15 libraries) and
+  `unavailable_references` records Zeo++/RASPA and the missing PORMAKE
+  adapter rather than dropping them silently. `baseline.json` now tracks 15
+  xtalforge rows through the unchanged `scripts/check-bench.sh` gate; the
+  `--update` run passed.
 - [x] 24.14.9 HTML5 validation of report renderers
   Description: validate the standalone HTML produced by `Report::to_html`
   with a spec HTML5 validator (for example vnu or parse5 parse-error
