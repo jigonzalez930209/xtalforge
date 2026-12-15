@@ -375,7 +375,7 @@ pub(crate) fn multicomponent_sqs<'py>(
 
 /// Commensurate 2D lattice matches.
 #[pyfunction]
-#[pyo3(signature = (film, substrate, max_index = 3, max_area = 200.0, tolerance = 0.05, format_hint = None))]
+#[pyo3(signature = (film, substrate, max_index = 0, max_area = 400.0, tolerance = 0.03, format_hint = None))]
 #[allow(clippy::too_many_arguments)] // one Python keyword per interface option
 pub(crate) fn lattice_matches(
     film: &str,
