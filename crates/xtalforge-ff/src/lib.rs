@@ -29,6 +29,8 @@
 pub mod calculator;
 pub mod charges;
 pub mod elastic;
+mod elastic_stability;
+mod elastic_strain;
 pub mod external;
 pub mod md;
 pub mod optimize;
@@ -54,7 +56,12 @@ pub use charges::{
     ChargeOptions, Charges, EwaldOptions, EwaldResult, apply_charges, eeq_charges, eqeq_charges,
     ewald_energy, ewald_energy_forces, qeq_charges,
 };
-pub use elastic::{ElasticOptions, ElasticTensor, deformation_set, elastic_tensor};
+pub use elastic::{
+    ElasticOptions, ElasticTensor, ElasticTensorOptions, deformation_set, elastic_tensor,
+    elastic_tensor_with_options, reduced_deformation_set,
+};
+pub use elastic_stability::{BornCriterion, BornStability};
+pub use elastic_strain::symmetry_reduced_deformation_set;
 pub use external::{
     BOHR_TO_ANGSTROM, DftbCalculator, DftbOptions, EngineKind, EngineResult, EngineRunOptions,
     EngineRunStatus, EngineStatus, HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM, HARTREE_PER_BOHR3_TO_GPA,
