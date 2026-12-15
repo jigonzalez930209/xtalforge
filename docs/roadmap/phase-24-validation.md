@@ -914,17 +914,22 @@ Rules:
 
 ## Task 24.6 — Surfaces, defects, disorder and thermodynamic fits
 
-- [ ] 24.6.1 Miller indices and terminations
+- [x] 24.6.1 Miller indices and terminations
   Description: `unique_miller_indices` against pymatgen
   `get_symmetrically_distinct_miller_indices` up to index 3 on the
   catalogue (exact sets); `slab_terminations` against `SlabGenerator`
   (number and composition of distinct terminations, exact).
-  Note: `validation_miller.rs` matches pymatgen for the cubic Si, Cu and Fe
-  sets and, after the reciprocal-transpose fix in `unique_miller_indices`,
-  for the hexagonal/trigonal materials as well (the old code returned 57
-  where pymatgen returns 29). The termination comparison against
-  `SlabGenerator` is moved to Task 24.6.8.
-  Result (partial): the Python and WASM slab_terminations rows are backed by the phase 1 and phase 9 tests. The remaining surface comparisons stay in the task.
+  Note: `validation_miller.rs` originally covered only the cubic Si, Cu and
+  Fe sets; the earlier reciprocal-transpose change did not fix non-cubic
+  lattices because pymatgen groups planes by the reciprocal lattice metric
+  holohedry rather than the crystal point group.
+  Result: `unique_miller_indices` scales the reciprocal cell to unit volume,
+  searches its single-site symmetry and applies pymatgen's candidate order,
+  reduced/positive-first filter and family test. `tests/reference/core/miller.json`
+  now records all 35 catalogue materials through index 3, and
+  `validation_miller.rs` matches exact hkl sets and d-spacings at 1e-9 A.
+  The CLI, Python and WASM feature tests include the 29-family hexagonal Mg
+  check; the termination half closed in Tasks 24.6.8, 24.6.9 and 24.6.10.
 - [x] 24.6.8 Slab terminations against pymatgen
   Description: compare `slab_terminations` with pymatgen `SlabGenerator`
   `get_terminations()` on cubic, tetragonal, hexagonal and trigonal surfaces:
