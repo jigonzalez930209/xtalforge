@@ -36,5 +36,7 @@ const parameters = Array.isArray(refined.parameters) ? Object.fromEntries(refine
 extra.rietveld = [refined.rwp, refined.stages, parameters['cell.0']];
 const automatic = plain(m.powder_automatic_info(tio2, rutile));
 extra.automatic = [automatic.rwp, automatic.pawley_rwp, automatic.best_cell];
+const mof5 = fs.readFileSync(root + 'tests/corpus/cod/MOF-5.cif', 'utf8');
+extra.uff_parallel = [m.ff_energy(mof5)];
 out.extra = extra;
 fs.writeFileSync(process.argv[2], JSON.stringify(out));
