@@ -79,6 +79,7 @@ add "deny" "cargo deny check"
 add "wasm-check" "cargo check -p xtalforge-wasm --target wasm32-unknown-unknown"
 add "cli-start" "scripts/check-cli-start.sh"
 add "surfaces" "scripts/check-surfaces.sh"
+add "determinism" "scripts/check-determinism.sh"
 if [ "$quick" -eq 0 ]; then
   add "wasm-packages" "scripts/build-wasm-packages.sh"
   add "wasm-size" "scripts/check-wasm-size.sh"
