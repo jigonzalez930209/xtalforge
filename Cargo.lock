@@ -3063,6 +3063,7 @@ dependencies = [
  "xtalforge-ff",
  "xtalforge-io",
  "xtalforge-symmetry",
+ "xtalforge-testkit",
 ]
 
 [[package]]

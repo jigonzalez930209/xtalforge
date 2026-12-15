@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Engine job-script validation (Task 24.12.3):
+  `tests/reference/materials/engine_jobs.json` records SLURM and PBS scripts
+  that pass `shellcheck` 0.11.0 with empty output and `bash -n`, plus six
+  committed failing and normal engine logs covering every failure code.
+  `crates/xtalforge-engines/tests/validation_jobs.rs` checks the recorded
+  digests, script text, syntax, shellcheck when available and failure
+  classifications.
 - SQS validation against icet (Task 24.6.5):
   `tests/reference/materials/sqs_icet.json` records icet 4.0 `ClusterSpace`
   cluster vectors for xtalforge binary and two-sublattice SQS structures and
