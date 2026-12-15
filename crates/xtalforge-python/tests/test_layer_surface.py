@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import xtalforge
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -53,3 +54,19 @@ def test_c60_icosahedral_point_group() -> None:
     group = xtalforge.molecular_point_group(text, 0.3, "xyz")
     assert group["schoenflies"] == "Ih"
     assert group["order"] == 120
+
+
+@pytest.mark.parametrize(
+    ("name", "symbol", "inversion"),
+    [("co2", "D*h", True), ("hcn", "C*v", False)],
+)
+def test_linear_molecular_point_group(name: str, symbol: str, inversion: bool) -> None:
+    text = (
+        ROOT / "tests" / "materials" / "molecules" / "cccbdb" / f"{name}.xyz"
+    ).read_text(encoding="utf-8")
+    group = xtalforge.molecular_point_group(text, 0.3, "xyz")
+    assert group["schoenflies"] == symbol
+    assert group["order"] == 0
+    assert group["proper_rotations"] == 0
+    assert group["has_inversion"] is inversion
+    assert group["mirrors"] == 0
