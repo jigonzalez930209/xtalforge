@@ -84,7 +84,7 @@ pub const RDKIT_BEHAVIOUR_INVENTORY: &[(&str, &str)] = &[
     ),
     (
         "stereochemistry",
-        "not implemented: '@', '/' and '\\\\' are parsed and then ignored; no stereochemical claim is made",
+        "SMILES '@'/'@@' and '/'/'\\\\' are preserved by the writer; the 3D embedder makes no stereochemical claim",
     ),
     (
         "hydrogen handling",

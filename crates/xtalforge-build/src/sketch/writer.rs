@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use xtalforge_core::Error;
 
 use super::{Sketch, SketchAtom};
+use crate::smiles::{Ligand, canonical_ligands, ligand_parity};
 
 /// Bond symbol accepted by the parser and writer.
 pub(super) fn bond_symbol(order: f64, direction: Option<bool>) -> Result<&'static str, Error> {
@@ -29,6 +30,7 @@ pub(super) fn bond_symbol(order: f64, direction: Option<bool>) -> Result<&'stati
 /// Depth-first spanning tree plus the edges that close rings.
 pub(super) struct Tree {
     roots: Vec<usize>,
+    parent: Vec<Option<usize>>,
     children: Vec<Vec<(usize, f64, Option<bool>)>>,
     openings: Vec<Vec<(usize, usize)>>,
     closings: Vec<Vec<usize>>,
@@ -146,6 +148,7 @@ impl Tree {
         }
         Ok(Self {
             roots,
+            parent,
             children,
             openings,
             closings,
@@ -153,11 +156,13 @@ impl Tree {
     }
 }
 
+#[derive(Clone, Copy)]
 enum Action {
     Atom(usize),
     Subtree(usize),
-    Open(usize),
-    Close(usize),
+    Open(usize, usize),
+    Close(usize, usize),
+    Bond(usize, usize, f64, Option<bool>),
     Text(&'static str),
 }
 
@@ -173,23 +178,9 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
             }
         }
     }
-    let mut actions = Vec::new();
-    let mut components = Vec::new();
-    for (index, root) in tree.roots.iter().enumerate() {
-        if index > 0 {
-            components.push(Action::Text("."));
-        }
-        components.push(Action::Subtree(*root));
-    }
-    actions.extend(components.into_iter().rev());
-    let flips: Vec<bool> = tree
-        .children
-        .iter()
-        .map(|children| {
-            let branches = children.len().saturating_sub(1);
-            matches!(branches % 4, 1 | 2)
-        })
-        .collect();
+    let mut actions = build_actions(tree);
+    let orders = emitted_orders(sketch, tree);
+    let markers = stereo_markers(sketch, &orders)?;
     let mut output = String::new();
     let mut open: BTreeMap<usize, String> = BTreeMap::new();
     while let Some(action) = actions.pop() {
@@ -202,37 +193,14 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                 output.push_str(&atom_symbol(
                     atom,
                     aromatic.get(index).copied().unwrap_or(false),
-                    flips.get(index).copied().unwrap_or(false),
+                    markers.get(index).copied().flatten(),
                 ));
             }
-            Action::Subtree(index) => {
-                let children = tree.children.get(index).map(Vec::as_slice).unwrap_or(&[]);
-                // The main child is emitted last and the branches before it, so
-                // every branch attaches to this atom rather than to the main
-                // child. Ring closings sit between the atom and the branches.
-                if let Some((child, order, direction)) = children.first() {
-                    actions.push(Action::Subtree(*child));
-                    actions.push(Action::Text(bond_symbol(*order, *direction)?));
-                    for edge in openings_for(tree, index, *child).iter().rev() {
-                        actions.push(Action::Open(*edge));
-                    }
-                }
-                for (child, order, direction) in children.iter().skip(1) {
-                    actions.push(Action::Text(")"));
-                    actions.push(Action::Subtree(*child));
-                    actions.push(Action::Text(bond_symbol(*order, *direction)?));
-                    actions.push(Action::Text("("));
-                    for edge in openings_for(tree, index, *child).iter().rev() {
-                        actions.push(Action::Open(*edge));
-                    }
-                }
-                let closings = tree.closings.get(index).map(Vec::as_slice).unwrap_or(&[]);
-                for edge in closings.iter().rev() {
-                    actions.push(Action::Close(*edge));
-                }
-                actions.push(Action::Atom(index));
+            Action::Subtree(index) => expand_subtree(tree, index, &mut actions),
+            Action::Bond(_, _, order, direction) => {
+                output.push_str(bond_symbol(order, direction)?);
             }
-            Action::Open(edge) => {
+            Action::Open(_, edge) => {
                 let label = free_label(&open).ok_or_else(|| {
                     Error::InvalidInput("more than 99 ring closures are open at once".to_owned())
                 })?;
@@ -245,7 +213,7 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
                 output.push_str(bond_symbol(order, direction)?);
                 output.push_str(&label);
             }
-            Action::Close(edge) => {
+            Action::Close(_, edge) => {
                 let label = open.remove(&edge).ok_or_else(|| {
                     Error::InvalidInput("a ring closure was closed twice".to_owned())
                 })?;
@@ -260,6 +228,128 @@ pub(super) fn emit(sketch: &Sketch, tree: &Tree) -> Result<String, Error> {
         }
     }
     Ok(output)
+}
+
+fn expand_subtree(tree: &Tree, index: usize, actions: &mut Vec<Action>) {
+    let children = tree.children.get(index).map(Vec::as_slice).unwrap_or(&[]);
+    // The main child is emitted last and the branches before it, so every
+    // branch attaches to this atom rather than to the main child. Ring
+    // closings sit between the atom and the branches.
+    if let Some((child, order, direction)) = children.first() {
+        actions.push(Action::Subtree(*child));
+        actions.push(Action::Bond(index, *child, *order, *direction));
+        for edge in openings_for(tree, index, *child).iter().rev() {
+            actions.push(Action::Open(index, *edge));
+        }
+    }
+    for (child, order, direction) in children.iter().skip(1) {
+        actions.push(Action::Text(")"));
+        actions.push(Action::Subtree(*child));
+        actions.push(Action::Bond(index, *child, *order, *direction));
+        actions.push(Action::Text("("));
+        for edge in openings_for(tree, index, *child).iter().rev() {
+            actions.push(Action::Open(index, *edge));
+        }
+    }
+    let closings = tree.closings.get(index).map(Vec::as_slice).unwrap_or(&[]);
+    for edge in closings.iter().rev() {
+        actions.push(Action::Close(index, *edge));
+    }
+    actions.push(Action::Atom(index));
+}
+
+fn build_actions(tree: &Tree) -> Vec<Action> {
+    let mut actions = Vec::new();
+    let mut components = Vec::new();
+    for (index, root) in tree.roots.iter().enumerate() {
+        if index > 0 {
+            components.push(Action::Text("."));
+        }
+        components.push(Action::Subtree(*root));
+    }
+    actions.extend(components.into_iter().rev());
+    actions
+}
+
+fn emitted_orders(sketch: &Sketch, tree: &Tree) -> Vec<Vec<Ligand>> {
+    let count = sketch.atoms.len();
+    let mut orders: Vec<Vec<Ligand>> = vec![Vec::new(); count];
+    let mut stack = build_actions(tree);
+    while let Some(action) = stack.pop() {
+        match action {
+            Action::Atom(index) => {
+                let mut ligands = Vec::new();
+                if let Some(parent) = tree.parent.get(index).copied().flatten() {
+                    ligands.push(Ligand::Atom(parent));
+                }
+                if sketch
+                    .atoms
+                    .get(index)
+                    .is_some_and(|atom| atom.hydrogens > 0)
+                {
+                    ligands.push(Ligand::Hydrogen);
+                }
+                if let Some(slot) = orders.get_mut(index) {
+                    *slot = ligands;
+                }
+            }
+            Action::Bond(owner, other, _, _) => {
+                if let Some(slot) = orders.get_mut(owner) {
+                    slot.push(Ligand::Atom(other));
+                }
+            }
+            Action::Open(owner, edge) | Action::Close(owner, edge) => {
+                if let Some(other) = bond_other(sketch, owner, edge)
+                    && let Some(slot) = orders.get_mut(owner)
+                {
+                    slot.push(Ligand::Atom(other));
+                }
+            }
+            Action::Subtree(index) => expand_subtree(tree, index, &mut stack),
+            Action::Text(_) => {}
+        }
+    }
+    orders
+}
+
+fn stereo_markers(sketch: &Sketch, orders: &[Vec<Ligand>]) -> Result<Vec<Option<bool>>, Error> {
+    let mut markers = vec![None; sketch.atoms.len()];
+    for (index, atom) in sketch.atoms.iter().enumerate() {
+        let Some(canonical_bit) = atom.stereo else {
+            continue;
+        };
+        let neighbours = sketch.bonds.iter().filter_map(|bond| {
+            if bond.a == index {
+                Some(bond.b)
+            } else if bond.b == index {
+                Some(bond.a)
+            } else {
+                None
+            }
+        });
+        let canonical = canonical_ligands(atom.hydrogens, neighbours);
+        let emitted = orders.get(index).map(Vec::as_slice).unwrap_or(&[]);
+        let parity = ligand_parity(&canonical, emitted).ok_or_else(|| {
+            Error::InvalidInput(format!(
+                "tetrahedral ligands at atom {index} do not match the sketch graph: canonical={canonical:?} emitted={emitted:?}"
+            ))
+        })?;
+        if let Some(slot) = markers.get_mut(index) {
+            *slot = Some(canonical_bit ^ parity);
+        }
+    }
+    Ok(markers)
+}
+
+fn bond_other(sketch: &Sketch, atom: usize, edge: usize) -> Option<usize> {
+    let bond = sketch.bonds.get(edge)?;
+    if bond.a == atom {
+        Some(bond.b)
+    } else if bond.b == atom {
+        Some(bond.a)
+    } else {
+        None
+    }
 }
 
 fn openings_for(tree: &Tree, atom: usize, child: usize) -> Vec<usize> {
@@ -288,7 +378,7 @@ fn free_label(open: &BTreeMap<usize, String>) -> Option<String> {
     None
 }
 
-fn atom_symbol(atom: &SketchAtom, aromatic: bool, flip: bool) -> String {
+fn atom_symbol(atom: &SketchAtom, aromatic: bool, marker: Option<bool>) -> String {
     if atom.charge == 0
         && atom.hydrogens == 0
         && atom.isotope.is_none()
@@ -310,8 +400,7 @@ fn atom_symbol(atom: &SketchAtom, aromatic: bool, flip: bool) -> String {
     } else {
         atom.element.clone()
     });
-    if let Some(double) = atom.stereo {
-        let double = if flip { !double } else { double };
+    if let Some(double) = marker {
         inner.push_str(if double { "@@" } else { "@" });
     }
     if atom.hydrogens > 0 {
