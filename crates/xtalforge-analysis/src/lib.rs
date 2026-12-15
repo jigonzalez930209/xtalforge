@@ -50,6 +50,8 @@ pub mod indexing;
 pub mod instrument;
 pub mod interfaces;
 pub mod interpenetration;
+mod interstitial_grouping;
+mod interstitial_matcher;
 pub mod isosurface;
 pub mod lebail;
 pub mod magnetic_diffraction;

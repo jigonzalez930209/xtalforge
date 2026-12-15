@@ -8,6 +8,10 @@ use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Lattice, Structure, add_sites, remove_sites, replace_site, voronoi};
 use xtalforge_symmetry::{SymmetryOptions, detect_symmetry};
 
+use crate::interstitial_grouping::{
+    cluster_nodes, coalesce_vertices, pseudo_symmetry_representatives,
+};
+
 /// Kind of a point defect.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -121,8 +125,10 @@ pub fn substitutions(
 
 /// Symmetry-unique interstitial candidates from Voronoi vertices.
 ///
-/// `cutoff` is the Voronoi neighbor cutoff; `minimum_distance` rejects a
-/// candidate closer than that to an existing atom.
+/// Coincident Voronoi vertices are coalesced, `minimum_distance` rejects a
+/// candidate closer than that to an existing atom, and the remaining sites
+/// are single-linkage clustered at 0.5 Angstrom before pseudo-symmetry
+/// grouping. `cutoff` is the Voronoi neighbor cutoff.
 ///
 /// # Errors
 ///
@@ -148,6 +154,33 @@ pub fn interstitials(
         ));
     }
     let report = voronoi(structure, cutoff)?;
+    let mut raw: Vec<[f64; 3]> = Vec::new();
+    for cell in &report.cells {
+        let Some(atom) = p1.atoms.get(cell.index) else {
+            continue;
+        };
+        let centre = p1.lattice.to_cart(atom.frac);
+        for vertex in &cell.vertices {
+            raw.push(Lattice::wrap(p1.lattice.to_frac([
+                centre[0] + vertex[0],
+                centre[1] + vertex[1],
+                centre[2] + vertex[2],
+            ])));
+        }
+    }
+    let unique = coalesce_vertices(&p1.lattice, &raw, 1e-3);
+    let preferred: Vec<[f64; 3]> = unique
+        .into_iter()
+        .filter(|frac| {
+            let clearance = p1
+                .atoms
+                .iter()
+                .map(|other| p1.lattice.distance(other.frac, *frac))
+                .fold(f64::INFINITY, f64::min);
+            clearance >= minimum_distance
+        })
+        .collect();
+    let clustered = cluster_nodes(&p1.lattice, &preferred, 0.5);
     let operations = detect_symmetry(
         structure,
         SymmetryOptions {
@@ -157,44 +190,15 @@ pub fn interstitials(
     )
     .map(|dataset| dataset.operations)
     .unwrap_or_default();
-    let mut candidates: Vec<[f64; 3]> = Vec::new();
-    for cell in &report.cells {
-        let Some(atom) = p1.atoms.get(cell.index) else {
-            continue;
-        };
-        let centre = p1.lattice.to_cart(atom.frac);
-        for vertex in &cell.vertices {
-            let frac = Lattice::wrap(p1.lattice.to_frac([
-                centre[0] + vertex[0],
-                centre[1] + vertex[1],
-                centre[2] + vertex[2],
-            ]));
-            let clearance = p1
-                .atoms
-                .iter()
-                .map(|other| p1.lattice.distance(other.frac, frac))
-                .fold(f64::INFINITY, f64::min);
-            if clearance < minimum_distance {
-                continue;
-            }
-            if candidates
-                .iter()
-                .any(|existing| p1.lattice.distance(*existing, frac) < 0.5)
-            {
-                continue;
-            }
-            let equivalent = operations.iter().any(|operation| {
-                let image = operation.apply(frac);
-                candidates
-                    .iter()
-                    .any(|existing| p1.lattice.distance(*existing, image) < 0.5)
-            });
-            if equivalent {
-                continue;
-            }
-            candidates.push(frac);
-        }
-    }
+    let host_elements: Vec<String> = p1.atoms.iter().map(|atom| atom.element.clone()).collect();
+    let host_frac: Vec<[f64; 3]> = p1.atoms.iter().map(|atom| atom.frac).collect();
+    let candidates = pseudo_symmetry_representatives(
+        &p1.lattice,
+        &operations,
+        &host_elements,
+        &host_frac,
+        &clustered,
+    );
     let mut defects = Vec::new();
     for frac in candidates {
         let added = add_sites(&p1_structure(&p1)?, &[(species.to_owned(), frac)])?;
