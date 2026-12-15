@@ -11,9 +11,10 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    adsorption_sites, convex_hull, coordination, deform, eos_fit, interstitials, lattice_matches,
-    match_structures, optimal_supercell, place_molecule, radial_distribution, special_quasirandom,
-    stack_slabs, substitutions, unique_miller_indices, vacancies, voronoi, wulff,
+    adsorption_sites, convex_hull, coordination, deform, elastic_tensor, eos_fit, interstitials,
+    lattice_matches, match_structures, optimal_supercell, place_molecule, radial_distribution,
+    slab_terminations, special_quasirandom, stack_slabs, substitutions, unique_miller_indices,
+    vacancies, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -216,4 +217,24 @@ fn defect_exports_run() {
         interstitials(SI_CIF, "cif", "H", "{\"min_image\":8.0}").expect("interstitials");
     let interstitials: Value = serde_json::from_str(&interstitials).expect("json");
     assert_eq!(interstitials["n_defects"], 2);
+}
+
+#[wasm_bindgen_test]
+fn slab_terminations_export() {
+    let terms = slab_terminations(
+        SI_CIF,
+        "cif",
+        "{\"h\":1,\"k\":0,\"l\":0,\"layers\":1,\"vacuum\":10.0}",
+    )
+    .expect("terminations");
+    let terms: Value = serde_json::from_str(&terms).expect("json");
+    assert_eq!(terms["n_terminations"], 4);
+    assert_eq!(terms["terminations"].as_array().map(Vec::len), Some(4));
+}
+
+#[wasm_bindgen_test]
+fn elastic_tensor_export() {
+    let tensor = elastic_tensor(SI_CIF, "cif", 0.005).expect("elastic tensor");
+    let tensor: Value = serde_json::from_str(&tensor).expect("json");
+    assert_eq!(tensor["stiffness"].as_array().map(Vec::len), Some(6));
 }
