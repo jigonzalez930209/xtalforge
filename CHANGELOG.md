@@ -9,6 +9,18 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Reference molecules and linear point groups (Task 24.1.4):
+  `scripts/reference/materials/molecules.py` (data in `molecules_data.py`)
+  now commits 17 molecules: 12 NIST CCCBDB Release 22 experimental geometries
+  with per-molecule citations, DOIs and URLs under
+  `tests/materials/molecules/cccbdb/`, the RDKit BDC/BTC/porphine linkers,
+  analytic ferrocene and ideal C60. `validation_molecules.rs` verifies every
+  input digest and matches pymatgen `PointGroupAnalyzer` exactly on all 17.
+  `molecular_point_group` now classifies linear molecules as `C*v`/`D*h`
+  with zero operation counts (finite operation-list APIs reject them), and
+  its non-collinear reference pair uses perpendicular distance so small
+  experimental molecules at a 0.3 A tolerance are not mistaken for linear.
+  CLI, Python and WASM tests cover CO2 and HCN.
 - Weak-assertion burn-down (Task 24.15.2): all 19 tests in the
   `test-strength-baseline.json` baseline now assert concrete counts,
   tolerances, exact fields or structural values instead of only finiteness,
