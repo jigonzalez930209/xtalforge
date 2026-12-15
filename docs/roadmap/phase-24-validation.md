@@ -1993,11 +1993,22 @@ Rules:
   budget on Rust, Python and WASM, and the CLI supercell refuses above the
   standard hard budget with category `limit` while all four `--limits`
   profiles are accepted.
-- [ ] 24.14.6 Agent and MCP
+- [x] 24.14.6 Agent and MCP
   Description: `agent_capabilities`, `agent_verbs`, `agent_run`, `mcp`:
   JSON-RPC 2.0 and MCP protocol conformance (initialize, tools/list,
   tools/call, errors) checked with the MCP reference client; every verb
   result validated against its JSON Schema.
+  Result: `tests/reference/agent/results.schema.json` defines draft 2020-12
+  JSON Schemas for all 24 `Answer` variants and `test_agent_schema.py` runs
+  all 29 verbs and validates every result against it with `jsonschema`.
+  `test_mcp_reference.py` drives `xtalforge mcp` through the official MCP
+  Python client 2.3.0: initialize negotiates protocol `2024-11-05`, tools/list
+  returns the 29 catalogue tools with valid input schemas, tools/call returns
+  schema-valid `load`, `info` and `workflow_validate` payloads, and tool errors
+  carry `isError: true` with the stable code. The schema check exposed and
+  fixed `workflow_validate` serializing `kind: "workflow_validated"` while the
+  catalogue and `Answer::kind()` declare `workflow_validation`; the Rust
+  session test now pins the serialized kind.
 - [x] 24.14.7 Commands, bindings and packaging
   Description: model-based testing of commands (random command sequences
   followed by undo return the exact initial state); `structure_handle`,
