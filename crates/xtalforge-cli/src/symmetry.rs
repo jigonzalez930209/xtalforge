@@ -315,7 +315,7 @@ pub(crate) enum SymmetryAction {
         #[arg(long, default_value_t = 1e-3)]
         symprec: f64,
     },
-    /// Detect the molecular point group (finite molecules).
+    /// Detect the molecular point group, including linear C*v/D*h groups.
     Pointgroup {
         /// Input path, or `-` for standard input.
         path: String,
