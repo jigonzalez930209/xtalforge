@@ -1,4 +1,4 @@
-"""Slab terminations from pymatgen SlabGenerator (Task 24.6.8)."""
+"""Slab terminations from pymatgen SlabGenerator (Tasks 24.6.8 and 24.6.9)."""
 
 from __future__ import annotations
 
@@ -21,9 +21,11 @@ CASES = [
     ("rutile.cif", (1, 1, 0)),
     ("zno.cif", (1, 0, 0)),
     ("zno.cif", (0, 0, 1)),
+    ("zno.cif", (1, 1, 0)),
     ("quartz.cif", (0, 0, 1)),
+    ("quartz.cif", (1, 0, 0)),
 ]
-TOLERANCES = {"terminations_exact": 0.5}
+TOLERANCES = {"terminations_exact": 0.5, "terminations_shift_fraction": 1e-3}
 
 
 def case_for(name: str, hkl: tuple[int, int, int]) -> dict:
@@ -45,11 +47,12 @@ def case_for(name: str, hkl: tuple[int, int, int]) -> dict:
     terminations = []
     for slab in slabs:
         top = max(float(value) for value in slab.frac_coords[:, 2])
+        normal_height = float(slab.lattice.c)
         elements = sorted(
             {
                 site.species.elements[0].symbol
                 for site in slab
-                if abs(float(site.frac_coords[2]) - top) < 0.01
+                if (top - float(site.frac_coords[2])) * normal_height < 0.1
             }
         )
         terminations.append(elements)
@@ -58,6 +61,7 @@ def case_for(name: str, hkl: tuple[int, int, int]) -> dict:
         "file": path.relative_to(common.ROOT).as_posix(),
         "hkl": list(hkl),
         "n_terminations": len(terminations),
+        "shifts": sorted(float(slab.shift) for slab in slabs),
         "terminations": terminations,
     }
 
