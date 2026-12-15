@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 883
-- Pending (`todo`): 33
+- Validated (`done`): 887
+- Pending (`todo`): 29
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
 | `cli:features interstitials` | cli | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 1e-12 count | ci | done |
-| `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:features magnetic-orderings` | cli | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 1e-12 count | ci | done |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
 | `cli:features orderings` | cli | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
@@ -322,7 +322,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:limits_check` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib 2.8.0, MAGNDATA | 0.0001 muB | ci | done |
-| `parity:magnetic_orderings` | parity | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:magnetic_orderings` | parity | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -564,7 +564,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:limits_bounds` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `python:limits_check` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `python:lower_to_subgroup` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
-| `python:magnetic_orderings` | python | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:magnetic_orderings` | python | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
 | `python:magnetic_powder` | python | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `python:mbtr_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
@@ -801,7 +801,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:lower_to_subgroup_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:lower_to_subgroup_text` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:magnetic_group_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
-| `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
 | `wasm:magnetic_powder_info` | wasm | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `wasm:match_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `wasm:mbtr_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |

@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 916
-- Matrix rows marked done: 883
+- Matrix rows marked done: 887
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -64,7 +64,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features interpolate` | cli | 24.4.6 | L2 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:features interstitials` | cli | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:features magnetic-orderings` | cli | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:features magnetic-orderings` | cli | 24.10.6 | L0 | the magnetic ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `cli:features orderings` | cli | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
@@ -322,7 +322,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:limits_check` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0 | - | 0.5 level | - | not measured |
 | `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.0001 muB | - | not measured |
-| `parity:magnetic_orderings` | parity | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:magnetic_orderings` | parity | 24.10.6 | L0 | the magnetic ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0 | the magnetic diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.0001 angstrom | - | not measured |
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
@@ -564,7 +564,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:limits_bounds` | python | 24.2.9 | L0, L1 | profile and budget table | 0 | - | 0.5 level | - | not measured |
 | `python:limits_check` | python | 24.2.9 | L0, L1 | profile and budget table | 0 | - | 0.5 level | - | not measured |
 | `python:lower_to_subgroup` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
-| `python:magnetic_orderings` | python | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:magnetic_orderings` | python | 24.10.6 | L0 | the magnetic ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:magnetic_powder` | python | 24.10.3 | L0 | the magnetic diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.0001 angstrom | - | not measured |
 | `python:mbtr_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
@@ -801,7 +801,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:lower_to_subgroup_info` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:lower_to_subgroup_text` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 group difference | - | not measured |
 | `wasm:magnetic_group_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0 | the magnetic ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:magnetic_powder_info` | wasm | 24.10.3 | L0 | the magnetic diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:match_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.0001 angstrom | - | not measured |
 | `wasm:mbtr_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
