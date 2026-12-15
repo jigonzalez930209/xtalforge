@@ -1856,10 +1856,25 @@ Rules:
   normalizes D to H. Partial occupancies are grouped only when the positions
   coincide and are carried by the ASE occupancy array. All 71 valid corpus
   CIFs now round-trip through both adapters.
-- [ ] 24.12.5 Fetchers
+- [x] 24.12.5 Fetchers
   Description: `optimade_fetch`, `cod_fetch`, `materials_project_fetch` on
   recorded HTTP responses in `ci` and live queries in `full` (COD IDs of the
   catalogue): the fetched structure equals the catalogue file.
+  Result: `tests/reference/materials/remote_fetchers.json` (from
+  `scripts/reference/materials/remote_fetchers.py`) records four HTTP
+  responses in `crates/xtalforge/tests/fixtures/remote/`: COD 1000041 and
+  1000043 compared with `tests/materials/nacl.cif` and `caf2.cif`, and the
+  OPTIMADE and Materials Project `mp-149` responses compared with
+  `tests/corpus/simple/Si.cif`. Pymatgen 2026.10.24 matches every pair at
+  RMS <= 1e-6 A and `crates/xtalforge/tests/validation_fetchers.rs` checks
+  the same structures with the xtalforge matcher plus all response and
+  catalogue input digests. The live `--live` mode queries every COD id
+  embedded in the 35 catalogue CIFs over HTTP and matched 35/35 structures.
+  `materials_project_fetch` now reuses a cached `<id>.json` response like
+  the other providers; `crates/xtalforge-cli/tests/fetch_validation.rs`
+  serves all three CLI fetchers from recorded responses without network.
+  The three `parity:*_fetch` matrix rows are now `done` (895 done, 24
+  pending).
 
 ## Task 24.13 — ML, datasets, workflows and provenance
 
