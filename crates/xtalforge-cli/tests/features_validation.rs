@@ -197,5 +197,28 @@ fn feature_validation_commands_run() {
 
     let elastic = json(run(&["--json", "features", "elastic", SI]));
     assert_eq!(elastic["stiffness"].as_array().map(Vec::len), Some(6));
+    assert_eq!(elastic["evaluations"], 4);
+    assert_eq!(elastic["born_stability"]["stable"], true);
+    assert!(elastic["universal_anisotropy"].as_f64().is_some());
+    let full = json(run(&[
+        "--json",
+        "features",
+        "elastic",
+        SI,
+        "--no-symmetry-reduce",
+    ]));
+    assert_eq!(full["evaluations"], 12);
+    let relaxed = json(run(&[
+        "--json",
+        "features",
+        "elastic",
+        SI,
+        "--relax-ions",
+        "--max-steps",
+        "5",
+        "--force-tolerance",
+        "0.5",
+    ]));
+    assert_eq!(relaxed["evaluations"], 4);
     let _ = std::fs::remove_dir_all(&directory);
 }
