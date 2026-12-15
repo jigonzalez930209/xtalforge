@@ -909,9 +909,10 @@
       "status": "done",
       "test": "crates/xtalforge-cli/tests/features_validation.rs",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the lattice-match fixture",
+      "reference": "pymatgen 2026.10.24 ZSLGenerator",
       "material_set": "Si and slab/hull fixtures",
       "metric": "commensurate matches are listed",
       "tolerance": 1e-12,
@@ -1066,10 +1067,10 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the interface fixture",
-      "material_set": "Si, NaCl, TiO2 and slab fixtures",
-      "metric": "two Pt/O slabs stack into six atoms with a 2 A gap",
-      "tolerance": 1e-12,
+      "reference": "hand-built stacking references",
+      "material_set": "the Pt/O slab fixture",
+      "metric": "two Pt/O slabs stack into six atoms with a 2 A gap and zero strain",
+      "tolerance": 1e-09,
       "unit": "count",
       "tier": "ci"
     },
@@ -5264,14 +5265,14 @@
       "symbol": "lattice_matches",
       "subtask": "24.6.6",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/features.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_interfaces.rs",
       "oracle": [
-        "L0"
+        "L2"
       ],
-      "reference": "the interface fixtures",
-      "material_set": "the Pt/O slab fixture",
-      "metric": "identical slabs have a zero-strain match",
-      "tolerance": 1e-12,
+      "reference": "pymatgen 2026.10.24 ZSLGenerator",
+      "material_set": "five square, rectangular, hexagonal and tilted cells",
+      "metric": "transformation sets, areas, strains and vectors",
+      "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
     },
@@ -7181,15 +7182,15 @@
       "symbol": "stack_slabs",
       "subtask": "24.6.6",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/features.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_interfaces.rs",
       "oracle": [
         "L0"
       ],
-      "reference": "the interface fixtures",
-      "material_set": "the Pt/O slab fixture",
-      "metric": "two slabs stack with a 2 A gap and 15 A vacuum",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "reference": "hand-built slab stacking references",
+      "material_set": "two-layer substrate and strained film slabs",
+      "metric": "interlayer gap, cell height and fractional registry",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -9503,14 +9504,14 @@
       "symbol": "lattice_matches",
       "subtask": "24.6.6",
       "status": "done",
-      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface_tail.py",
       "oracle": [
         "L0"
       ],
       "reference": "the interface fixtures",
       "material_set": "the Pt/O slab fixture",
-      "metric": "identical slabs match",
-      "tolerance": 1e-12,
+      "metric": "identity match with zero strain and area",
+      "tolerance": 1e-09,
       "unit": "count",
       "tier": "ci"
     },
@@ -11382,15 +11383,15 @@
       "symbol": "stack_slabs",
       "subtask": "24.6.6",
       "status": "done",
-      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface_tail.py",
       "oracle": [
         "L0"
       ],
       "reference": "the interface fixtures",
       "material_set": "the Pt/O slab fixture",
-      "metric": "six sites with formula Pt4 O2",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "metric": "six sites, formula Pt4 O2 and 23 A cell height",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {
@@ -15523,9 +15524,9 @@
       ],
       "reference": "the interface fixtures",
       "material_set": "the Pt/O slab fixture",
-      "metric": "six stacked sites",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "metric": "six stacked sites with 23 A cell height",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "tier": "ci"
     },
     {

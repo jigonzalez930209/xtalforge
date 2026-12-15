@@ -8608,9 +8608,10 @@
       "tolerance": 1e-12,
       "unit": "count",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the lattice-match fixture",
+      "reference": "pymatgen 2026.10.24 ZSLGenerator",
       "material_set": "Si and slab/hull fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/features_validation.rs",
@@ -8956,16 +8957,16 @@
     },
     "cli:features stack": {
       "status": "done",
-      "tolerance": 1e-12,
+      "tolerance": 1e-09,
       "unit": "count",
       "oracle": [
         "L0"
       ],
-      "reference": "the interface fixture",
-      "material_set": "Si, NaCl, TiO2 and slab fixtures",
+      "reference": "hand-built stacking references",
+      "material_set": "the Pt/O slab fixture",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/features_validation.rs",
-      "metric": "two Pt/O slabs stack into six atoms with a 2 A gap"
+      "metric": "two Pt/O slabs stack into six atoms with a 2 A gap and zero strain"
     },
     "cli:generate search": {
       "status": "done",
@@ -9697,33 +9698,33 @@
     },
     "parity:lattice_matches": {
       "status": "done",
-      "tolerance": 1e-12,
+      "tolerance": 1e-09,
       "unit": "relative",
       "oracle": [
-        "L0"
+        "L2"
       ],
-      "reference": "the interface fixtures",
-      "material_set": "the Pt/O slab fixture",
+      "reference": "pymatgen 2026.10.24 ZSLGenerator",
+      "material_set": "five square, rectangular, hexagonal and tilted cells",
       "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/features.rs",
-      "metric": "identical slabs have a zero-strain match"
+      "test": "crates/xtalforge-analysis/tests/validation_interfaces.rs",
+      "metric": "transformation sets, areas, strains and vectors"
     },
     "parity:stack_slabs": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "oracle": [
         "L0"
       ],
-      "reference": "the interface fixtures",
-      "material_set": "the Pt/O slab fixture",
+      "reference": "hand-built slab stacking references",
+      "material_set": "two-layer substrate and strained film slabs",
       "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/features.rs",
-      "metric": "two slabs stack with a 2 A gap and 15 A vacuum"
+      "test": "crates/xtalforge-analysis/tests/validation_interfaces.rs",
+      "metric": "interlayer gap, cell height and fractional registry"
     },
     "python:lattice_matches": {
       "status": "done",
-      "tolerance": 1e-12,
+      "tolerance": 1e-09,
       "unit": "count",
       "oracle": [
         "L0"
@@ -9731,21 +9732,21 @@
       "reference": "the interface fixtures",
       "material_set": "the Pt/O slab fixture",
       "tier": "ci",
-      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "identical slabs match"
+      "test": "crates/xtalforge-python/tests/test_phase1_surface_tail.py",
+      "metric": "identity match with zero strain and area"
     },
     "python:stack_slabs": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "oracle": [
         "L0"
       ],
       "reference": "the interface fixtures",
       "material_set": "the Pt/O slab fixture",
       "tier": "ci",
-      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "six sites with formula Pt4 O2"
+      "test": "crates/xtalforge-python/tests/test_phase1_surface_tail.py",
+      "metric": "six sites, formula Pt4 O2 and 23 A cell height"
     },
     "wasm:lattice_matches": {
       "status": "done",
@@ -9762,8 +9763,8 @@
     },
     "wasm:stack_slabs": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "tolerance": 1e-09,
+      "unit": "angstrom",
       "oracle": [
         "L0"
       ],
@@ -9771,7 +9772,7 @@
       "material_set": "the Pt/O slab fixture",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
-      "metric": "six stacked sites"
+      "metric": "six stacked sites with 23 A cell height"
     },
     "parity:prototype_library": {
       "status": "done",
