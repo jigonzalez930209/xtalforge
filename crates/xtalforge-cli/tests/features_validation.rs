@@ -150,6 +150,8 @@ fn feature_validation_commands_run() {
     ]));
     assert_eq!(stacked["n_atoms"], 6);
     assert_eq!(stacked["gap"], 2.0);
+    assert_eq!(stacked["strain"], 0.0);
+    assert_eq!(stacked["vacuum"], 15.0);
 
     let sqs = directory.join("sqs.cif");
     std::fs::write(
