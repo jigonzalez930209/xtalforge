@@ -936,16 +936,19 @@ Rules:
   count and top-layer element set exactly. ZnO (110) and quartz (100) expose
   cut/clustering differences and are moved to Task 24.6.9.
 
-- [ ] 24.6.9 Termination clustering on ZnO (110) and quartz (100)
+- [x] 24.6.9 Termination clustering on ZnO (110) and quartz (100)
   Description: reconcile the cut clustering with pymatgen so ZnO (110) gives
   one termination and quartz (100) gives only the pure O/Si surfaces, then
   add both cases back to `validation_terminations.rs`. The other 11 surfaces
   already match.
-  Note: the default plane clustering now uses pymatgen's physical 0.1 A
-  tolerance instead of 1e-4 fractional, which keeps the 11 passing surfaces
-  exact. ZnO (110) still produces two cuts with the same top elements where
-  pymatgen produces one, and quartz (100) still cuts through a mixed O+Si
-  layer; both are excluded from the fixture until the cut shifts match.
+  Result: plane heights are clustered periodically across the `0`/`1`
+  boundary with the circular mean as each layer representative, so rounded
+  CIF special positions no longer split ZnO (110) into two cuts. The test now
+  defines the top layer with the physical 0.1 A tolerance independent of the
+  slab thickness, so quartz (100) has only pure O/Si terminations. The fixture
+  records 14 surfaces including both cases, with cut shifts compared at
+  1e-3 fractional; all 14 match pymatgen 2026.10.24. The CLI, Python and WASM
+  surface tests cover the ZnO (110) single cut and the quartz (100) terminations.
 
 - [ ] 24.6.2 Wulff shapes and adsorption sites
   Description: `wulff` against pymatgen `WulffShape` with the same surface
