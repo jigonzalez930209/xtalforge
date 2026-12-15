@@ -6,7 +6,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 919
 - Matrix rows marked done: 892
-- Rows with at least one measurement: 83
+- Rows with at least one measurement: 89
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -37,7 +37,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:cell-volume` | cli | 24.2.2 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:compare` | cli | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.5 difference | - | not measured |
 | `cli:completions` | cli | 24.14.7 | L0 | the shell completion contract | 0 | - | 1e-12 count | - | not measured |
-| `cli:convert` | cli | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
+| `cli:convert` | cli | 24.2.4 | L0, L2 | xtalforge CLI | 12 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `cli:deform` | cli | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `cli:distance` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `cli:doctor` | cli | 24.3.4 | L0, L2 | spglib, cctbx | 0 | - | 1e-06 relative | - | not measured |
@@ -233,7 +233,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:symmetry subgroups` | cli | 24.3.4 | L0, L2 | cctbx 2025.11, GAP 4.15.1 / Cryst 4.1.30 | 0 | - | 0.5 difference | - | not measured |
 | `cli:symmetry wyckoff` | cli | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:torsion` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
-| `cli:trajectory` | cli | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
+| `cli:trajectory` | cli | 24.2.4 | L0, L2 | ASE 3.29.0 | 4 | 2.420e-08 | 1.000e-05 | 0.00x | pass |
 | `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
@@ -310,7 +310,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:groups` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SMARTS | 0 | - | 0.5 group difference | - | not measured |
 | `parity:identify_prototype` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
 | `parity:indexing_agreement` | parity | 24.5.5 | L0 | the two indexing engines | 0 | - | 0.001 relative | - | not measured |
-| `parity:interop_formats` | parity | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
+| `parity:interop_formats` | parity | 24.2.4 | L0, L2 | RDKit 2026.9.3 | 18 | 8.188e-05 | 1.000e-04 | 0.82x | pass |
 | `parity:interpolate` | parity | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `parity:interstitials` | parity | 24.6.3 | L2 | pymatgen-analysis-defects 2026.10.24 | 0 | - | 0.01 angstrom | - | not measured |
 | `parity:kabsch_alignment` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
@@ -439,7 +439,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:to_p1` | parity | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 0.0005 angstrom | - | not measured |
 | `parity:tolerance_ladder` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 difference | - | not measured |
 | `parity:torsion` | parity | 24.2.7 | L0, L2 | RDKit 2026.9.3 GetDihedralDeg; ASE normalized from [0, 360) to [-180, 180) | 0 | - | 1e-09 degrees | - | not measured |
-| `parity:trajectory` | parity | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
+| `parity:trajectory` | parity | 24.2.4 | L0, L2 | ASE 3.29.0 | 4 | 2.420e-08 | 1.000e-05 | 0.00x | pass |
 | `parity:twist` | parity | 24.11.3 | L1 | cos(theta) = (i^2 + 4ij + j^2) / 2(i^2 + ij + j^2) | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `parity:typed_arrays` | parity | 24.14.7 | L0 | the typed buffer contract | 0 | - | 1e-12 count | - | not measured |
 | `parity:typed_results` | parity | 24.14.7 | L0 | the typed result contract | 0 | - | 1e-12 class | - | not measured |
@@ -450,7 +450,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:wasm_worker` | parity | 24.14.7 | L0 | the Web Worker handler contract | 0 | - | 1e-09 relative | - | not measured |
 | `parity:workflow` | parity | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
-| `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 0 | - | 1e-05 angstrom | - | not measured |
+| `parity:write` | parity | 24.2.4 | L0, L2 | xtalforge round trip | 11 | 8.188e-05 | 1.000e-04 | 0.82x | pass |
 | `parity:wulff` | parity | 24.6.2 | L1, L2 | analytic cube and pymatgen 2026.10.24 WulffShape | 0 | - | 1e-06 relative | - | not measured |
 | `parity:wyckoff_assignments` | parity | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `parity:zeo_parse` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
@@ -694,7 +694,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:workspace_read_run` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:workspace_runs` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
 | `python:workspace_write_run` | python | 24.14.1 | L0 | the workspace archive contract | 0 | - | 1e-12 relative | - | not measured |
-| `python:write` | python | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
+| `python:write` | python | 24.2.4 | L0, L2 | xtalforge round trip | 11 | 8.188e-05 | 1.000e-04 | 0.82x | pass |
 | `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `python:zeo_parse` | python | 24.9.1 | L0 | the Zeo channels fixture | 0 | - | 1e-12 angstrom^3 | - | not measured |
