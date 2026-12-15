@@ -12,8 +12,8 @@
 //!
 //! with `chi_vec(g) = tr R_g` and
 //! `chi_sym(g) = (chi_vec(g)^2 + chi_vec(g^2)) / 2`.  Zero and imaginary modes
-//! are not classified.  Linear molecules (infinite point groups) are rejected
-//! by the point-group detector.
+//! are not classified.  Linear molecules have infinite point groups and are
+//! rejected when the finite operation list is requested.
 
 use serde::{Deserialize, Serialize};
 use xtalforge_core::Structure;
