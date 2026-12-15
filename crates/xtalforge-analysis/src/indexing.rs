@@ -10,6 +10,7 @@ mod agreement;
 mod cubic;
 mod fom;
 mod general;
+mod ranking;
 
 pub use agreement::{
     DEFAULT_RELATIVE_TOLERANCE, IndexingAgreement, indexing_agreement,
@@ -19,8 +20,6 @@ pub use cubic::{CubicIndex, index_cubic};
 pub use fom::{
     FiguresOfMerit, figures_of_merit, match_peaks, peak_q, predict_reflections, two_theta_of_q,
 };
-
-use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Lattice};
@@ -335,39 +334,13 @@ fn reduced_key(cell: &CellMetric) -> ReducedKey {
     ]
 }
 
-/// A few unindexed lines are an impurity; 90% counts as fully indexed.
-fn completeness_bucket(cell: &IndexedCell) -> i64 {
-    (cell.completeness.min(0.90) * 100.0).round() as i64
-}
-
-/// Completeness first, then symmetry, then M20.
-///
-/// A wrong low-symmetry metric can always add parameters until it indexes the
-/// same lines, so among cells with the same coverage the highest symmetry is
-/// the physical answer; M20 orders the candidates inside one family.
-fn rank(first: &IndexedCell, second: &IndexedCell) -> std::cmp::Ordering {
-    // The highest-symmetry description wins first, as it does in the
-    // reference: a cubic cell that indexes the lines is not reported as one
-    // of its orthorhombic subgroups. Within one family, coverage separates a
-    // cell from its supercells: the true cell predicts few lines and observes
-    // most of them, while a multiple cell predicts the same strong lines plus
-    // many absences that are not there.
-    first
-        .system
-        .cmp(&second.system)
-        .then_with(|| second.coverage.total_cmp(&first.coverage))
-        .then_with(|| second.completeness.total_cmp(&first.completeness))
-        .then_with(|| second.m20.total_cmp(&first.m20))
-        .then_with(|| first.cell.volume().total_cmp(&second.cell.volume()))
-        .then_with(|| second.f_n.total_cmp(&first.f_n))
-}
-
 /// Indexes a peak list over the selected metric families.
 ///
 /// Each family is solved from its first free metric parameters (cubic from one
 /// peak, monoclinic from four) and validated against every observed peak. The
-/// candidates are ranked by M20, and a cell that several families describe
-/// equally well is reported in the highest-symmetry family.
+/// candidates are ranked by completeness class, symmetry, coverage and M20,
+/// and a cell that several families describe equally well is reported in the
+/// highest-symmetry family.
 ///
 /// # Errors
 ///
@@ -404,21 +377,8 @@ pub fn index_pattern(
             "indexing options are invalid".to_owned(),
         ));
     }
-    let mut found = general::index_general(peaks, wavelength, options)?;
-    // A supercell can index the same lines with a figure of merit an order of
-    // magnitude worse; keeping only the good cells of each coverage class is
-    // what lets the symmetry comparison below mean something.
-    let mut best: BTreeMap<i64, f64> = BTreeMap::new();
-    for cell in &found {
-        let bucket = completeness_bucket(cell);
-        let entry = best.entry(bucket).or_insert(f64::MIN);
-        *entry = entry.max(cell.m20);
-    }
-    found.retain(|cell| {
-        best.get(&completeness_bucket(cell))
-            .is_none_or(|value| cell.m20 >= 0.1 * value)
-    });
-    found.sort_by(rank);
+    let found = general::index_general(peaks, wavelength, options)?;
+    let found = ranking::filter_and_rank(found, options);
     let mut merged: Vec<(ReducedKey, IndexedCell)> = Vec::new();
     for candidate in found {
         let key = reduced_key(&candidate.cell);
@@ -435,6 +395,6 @@ pub fn index_pattern(
         .into_iter()
         .map(|(_, candidate)| candidate)
         .collect::<Vec<_>>();
-    merged.sort_by(rank);
+    merged.sort_by(|first, second| ranking::rank(first, second, options.tolerance));
     Ok(IndexingResult { candidates: merged })
 }

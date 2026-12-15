@@ -320,7 +320,10 @@ fn parameter_errors(
     let chi_squared: f64 = residual.iter().map(|value| value * value).sum();
     let free = parameters.len() + terms + 1;
     let degrees = context.observed.len().saturating_sub(free).max(1) as f64;
-    let variance = chi_squared / degrees;
+    // The covariance is scaled by the reduced chi-squared. A perfect
+    // synthetic pattern can drive that below one; flooring at one keeps the
+    // Poisson variance from collapsing to zero and reporting false precision.
+    let variance = (chi_squared / degrees).max(1.0);
     let covariance = invert(&normal).unwrap_or_default();
     Ok(parameters
         .iter()

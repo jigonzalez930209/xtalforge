@@ -213,7 +213,9 @@ pub fn run_automatic(
             "automatic run needs at least one extinction class".to_owned(),
         ));
     }
-    let mut peaks = find_peaks(observed, &PeakOptions::noise_limited(observed))?;
+    let mut peak_options = PeakOptions::noise_limited(observed);
+    peak_options.refine = true;
+    let mut peaks = find_peaks(observed, &peak_options)?;
     if peaks.len() < 3 {
         return Err(Error::InvalidInput(format!(
             "automatic indexing needs at least three peaks, found {}",
@@ -244,7 +246,7 @@ pub fn run_automatic(
     let index = indexing.best().cloned();
     steps.push("index".to_owned());
     let mut leading_cells = Vec::new();
-    let mut pawley = None;
+    let mut pawley_fits: Vec<(usize, usize, PawleyResult)> = Vec::new();
     let mut pawley_error = None;
     let fwhm = median_fwhm(&peaks);
     for (cell_rank, candidate) in indexing
@@ -314,12 +316,7 @@ pub fn run_automatic(
                 },
             ) {
                 Ok(fit) => {
-                    if pawley
-                        .as_ref()
-                        .is_none_or(|best: &PawleyResult| fit.rwp < best.rwp)
-                    {
-                        pawley = Some(fit.clone());
-                    }
+                    pawley_fits.push((cell_rank + 1, class_rank + 1, fit.clone()));
                     leading_cells.push(LeadingCell {
                         index: candidate.clone(),
                         cell_rank: cell_rank + 1,
@@ -350,6 +347,17 @@ pub fn run_automatic(
         }
     }
     leading_cells = ranked_rows(leading_cells);
+    let pawley = leading_cells
+        .iter()
+        .find(|row| row.pawley_rwp.is_some())
+        .and_then(|row| {
+            pawley_fits
+                .iter()
+                .find(|(cell_rank, class_rank, _)| {
+                    *cell_rank == row.cell_rank && *class_rank == row.class_rank
+                })
+                .map(|(_, _, fit)| fit.clone())
+        });
     steps.push("leading_cells".to_owned());
     let lebail = le_bail(structure, observed, &LebailOptions::default())?;
     steps.push("le_bail".to_owned());
