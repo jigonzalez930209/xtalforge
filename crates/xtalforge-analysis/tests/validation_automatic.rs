@@ -77,3 +77,83 @@ fn automatic_run_recovers_a_tetragonal_cell() {
     let phase = result.phase.unwrap();
     assert!(phase.rwp.is_finite() && phase.rwp >= 0.0);
 }
+
+fn synthetic_pattern(structure: &Structure) -> Vec<PatternPoint> {
+    calculate_pxrd(
+        structure,
+        &PxrdOptions {
+            radiation: Radiation::CuKa,
+            two_theta_range: [10.0, 80.0],
+            step: 0.02,
+            fwhm: 0.1,
+        },
+    )
+    .unwrap()
+    .points
+    .iter()
+    .map(|point| PatternPoint {
+        two_theta: point.two_theta,
+        intensity: point.intensity,
+        uncertainty: None,
+    })
+    .collect()
+}
+
+#[test]
+fn automatic_run_reaches_cubic_si_and_hexagonal_zno() {
+    let cases = [
+        (
+            "Si",
+            include_str!("../../../docs/public/samples/Si.cif"),
+            LatticeSystem::Cubic,
+            5.430941,
+            5.430941,
+            227,
+        ),
+        (
+            "ZnO",
+            include_str!("../../../tests/corpus/simple/ZnO.cif"),
+            LatticeSystem::Hexagonal,
+            3.2417,
+            5.1876,
+            186,
+        ),
+    ];
+    for (name, cif, system, a, c, group) in cases {
+        let structure = xtalforge_io::read_cif(cif).unwrap();
+        let observed = synthetic_pattern(&structure);
+        let options = AutomaticOptions {
+            leading_cells: 1,
+            classes: 1,
+            ..AutomaticOptions::default()
+        };
+        let result = run_automatic(&structure, &observed, &options).unwrap();
+        let index = result.index.expect("an indexed cell");
+        assert_eq!(index.system, system, "{name}: wrong family");
+        assert!(
+            (index.cell.a - a).abs() < 0.01,
+            "{name}: a = {}",
+            index.cell.a
+        );
+        assert!(
+            (index.cell.c - c).abs() < 0.01,
+            "{name}: c = {}",
+            index.cell.c
+        );
+        let top = result.leading_cells.first().expect("a leading cell");
+        assert_eq!(top.index.system, system, "{name}: leading family");
+        assert!(
+            top.space_groups
+                .iter()
+                .any(|candidate| candidate.number == group),
+            "{name}: group {group} missing from {:?}",
+            top.space_groups
+        );
+        let pawley = result.pawley.expect("a Pawley fit");
+        assert!(
+            (pawley.cell[0] - a).abs() < 0.01 && (pawley.cell[2] - c).abs() < 0.01,
+            "{name}: Pawley cell {:?}",
+            pawley.cell
+        );
+    }
+}

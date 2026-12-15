@@ -14,30 +14,37 @@ use xtalforge_analysis::{
 
 const GOLDEN: &str = include_str!("../../../tests/golden/phase-7/indexing/cells.json");
 
-/// Two cells describe the same lattice when their sorted `Q` spectra agree.
+fn niggli(cell: &CellMetric) -> [f64; 6] {
+    let lattice = xtalforge_core::Lattice::from_parameters(
+        cell.a, cell.b, cell.c, cell.alpha, cell.beta, cell.gamma,
+    )
+    .unwrap();
+    let (reduced, _) =
+        xtalforge_symmetry::reduce_lattice(&lattice, xtalforge_symmetry::Reduction::Niggli)
+            .unwrap();
+    let parameters = reduced.parameters();
+    let mut lengths = [parameters[0], parameters[1], parameters[2]];
+    lengths.sort_by(f64::total_cmp);
+    let mut angles = [parameters[3], parameters[4], parameters[5]];
+    angles.sort_by(f64::total_cmp);
+    [
+        lengths[0], lengths[1], lengths[2], angles[0], angles[1], angles[2],
+    ]
+}
+
+/// Two cells describe the same lattice in any setting when their Niggli
+/// reduced parameters agree.
 fn same_lattice(first: &CellMetric, second: &CellMetric) -> bool {
-    let spectrum = |cell: &CellMetric| {
-        let mut values = Vec::new();
-        for h in 0..=5 {
-            for k in 0..=5 {
-                for l in 0..=5 {
-                    if let Some(q) = cell.reciprocal_squared([h, k, l]) {
-                        values.push(q);
-                    }
-                }
-            }
-        }
-        values.sort_by(f64::total_cmp);
-        values.dedup_by(|a, b| (*a - *b).abs() < 1e-9);
-        values
-    };
-    let first = spectrum(first);
-    let second = spectrum(second);
-    first.len() == second.len()
-        && first
+    let first = niggli(first);
+    let second = niggli(second);
+    first[..3]
+        .iter()
+        .zip(&second[..3])
+        .all(|(a, b)| (a - b).abs() < 1e-2)
+        && first[3..]
             .iter()
-            .zip(second.iter())
-            .all(|(a, b)| (a - b).abs() <= 5e-4 * a.abs().max(1e-6))
+            .zip(&second[3..])
+            .all(|(a, b)| (a - b).abs() < 0.2)
 }
 
 fn system(name: &str) -> LatticeSystem {
