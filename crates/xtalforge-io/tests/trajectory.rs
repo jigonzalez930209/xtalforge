@@ -59,6 +59,23 @@ fn a_bad_frame_is_an_error() {
     assert!(read_xdatcar("only a header\n").is_err());
 }
 
+#[test]
+fn huge_trajectory_counts_are_rejected_without_allocating() {
+    assert!(XyzIndex::new("999999999999\ncomment\nC 0 0 0\n").is_err());
+    assert!(xtalforge_io::read_trajectory_xyz("999999999999\ncomment\nC 0 0 0\n").is_err());
+    let huge = "test\n1.0\n1 0 0\n0 1 0\n0 0 1\nSi\n999999999999\nSi 0 0 0\n";
+    assert!(read_xdatcar(huge).is_err());
+    let mut xyz = xtalforge_io::stream::XyzStream::new(std::io::Cursor::new(
+        "999999999999\ncomment\nC 0 0 0\n",
+    ));
+    assert!(xyz.next_frame().is_err());
+    let dump = "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ATOMS\n999999999999\n\
+                ITEM: BOX BOUNDS pp pp pp\n0 10\n0 10\n0 10\n\
+                ITEM: ATOMS id element x y z\n1 C 0 0 0\n";
+    let mut stream = xtalforge_io::stream::LammpsStream::new(std::io::Cursor::new(dump));
+    assert!(stream.next_frame().is_err());
+}
+
 const LAMMPS: &str = "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ATOMS\n2\n\
                       ITEM: BOX BOUNDS pp pp pp\n0 10\n0 10\n0 10\n\
                       ITEM: ATOMS id type element x y z\n\
