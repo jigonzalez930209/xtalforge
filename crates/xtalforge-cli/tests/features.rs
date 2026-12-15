@@ -38,6 +38,7 @@ const MAGNETITE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/materials/fe3o4.cif"
 );
+const MAGNESIUM: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/materials/mg.cif");
 const EDIT_SCRIPT: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/tests/fixtures/edit_script.json"
@@ -332,6 +333,30 @@ fn features_miller_lists_the_cubic_families() {
         indices
             .iter()
             .any(|index| index["hkl"] == serde_json::json!([1, 0, 0]))
+    );
+}
+
+#[test]
+fn features_miller_uses_the_reciprocal_lattice_holohedry() {
+    let value = json(run(&[
+        "--json",
+        "features",
+        "miller",
+        MAGNESIUM,
+        "--max-index",
+        "3",
+        "--symprec",
+        "0.01",
+    ]));
+    let indices = value.as_array().expect("list");
+    assert_eq!(indices.len(), 29);
+    assert!(indices.iter().any(|index| {
+        index["hkl"] == serde_json::json!([1, 0, 0]) && index["multiplicity"] == 6
+    }));
+    assert!(
+        !indices
+            .iter()
+            .any(|index| index["hkl"] == serde_json::json!([0, 1, 0]))
     );
 }
 
