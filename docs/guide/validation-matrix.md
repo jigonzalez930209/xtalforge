@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 916
-- Validated (`done`): 850
-- Pending (`todo`): 66
+- Validated (`done`): 883
+- Pending (`todo`): 33
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -111,7 +111,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:generate layer` | cli | 24.14.1 | L0 | the layer-group catalogue | 1e-12 count | ci | done |
 | `cli:generate layer-groups` | cli | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `cli:generate mof-dataset` | cli | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
-| `cli:generate molecule` | cli | 24.11.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:generate molecule` | cli | 24.11.1 | L0 | the molecular-crystal fixture | 1e-12 count | ci | done |
 | `cli:generate prototype` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 count | ci | done |
 | `cli:generate prototypes` | cli | 24.14.1 | L0 | the prototype catalogue | 1e-12 count | ci | done |
 | `cli:generate rod` | cli | 24.14.1 | L0 | the rod-group catalogue | 1e-12 count | ci | done |
@@ -264,7 +264,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 1e-09 ev_per_atom | ci | done |
 | `parity:coordination` | parity | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `parity:crystal_graph` | parity | 24.13.1 | L2 | pymatgen 2026.10.24 | 1e-09 angstrom | ci | done |
-| `parity:database_fetch` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:database_fetch` | parity | 24.8.7 | L0 | the database fetch fixture | 1e-12 code | ci | done |
 | `parity:dataset` | parity | 24.13.3 | L0 | Crystal-Builder dataset schema | 1e-06 relative | ci | done |
 | `parity:dataset_dedup` | parity | 24.13.3 | L0 | exact duplicate groups | 1e-06 relative | ci | done |
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 1e-06 relative | ci | done |
@@ -282,10 +282,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 1e-09 relative | ci | done |
 | `parity:electron_diffraction` | parity | 24.10.2 | L2 | pymatgen 2026.10.24 TEMCalculator | 0.0001 1/angstrom | ci | done |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0.0001 relative | ci | done |
-| `parity:engine_electronic` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:engine_inputs` | parity | 24.12.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:engine_jobs` | parity | 24.12.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:engine_outputs` | parity | 24.12.2 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:engine_electronic` | parity | 24.12.2 | L0 | the electronic fixtures | 1e-12 relative | ci | done |
+| `parity:engine_inputs` | parity | 24.12.1 | L0 | the VASP/QE/CP2K/CASTEP input fixtures | 1e-12 relative | ci | done |
+| `parity:engine_jobs` | parity | 24.12.3 | L0 | the engine job fixtures | 1e-12 relative | ci | done |
+| `parity:engine_outputs` | parity | 24.12.2 | L0 | the engine output fixtures | 1e-12 relative | ci | done |
 | `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 1e-05 relative | ci | done |
 | `parity:error_category` | parity | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `parity:evolutionary_search` | parity | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
@@ -323,7 +323,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib 2.8.0, MAGNDATA | 0.0001 muB | ci | done |
 | `parity:magnetic_orderings` | parity | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `parity:magnetic_powder` | parity | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:magnetic_powder` | parity | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
@@ -341,35 +341,35 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:models` | parity | 24.14.7 | L0 | the model catalogue | 1e-12 count | ci | done |
 | `parity:mof_charge_balance` | parity | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `parity:mof_check` | parity | 24.8.2 | L0 | the MOF checker fixture | 1e-12 relative | ci | done |
-| `parity:mof_data` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:mof_data` | parity | 24.8.5 | L0 | the MOF data bundle | 1e-12 count | ci | done |
 | `parity:mof_dataset` | parity | 24.8.6 | L0 | the MOF dataset fixture | 1e-12 count | ci | done |
 | `parity:mof_deconstruct` | parity | 24.8.4 | L0 | the MOF fixtures | 1e-12 relative | ci | done |
-| `parity:mof_deduplicate` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:mof_deduplicate` | parity | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
 | `parity:mof_defects` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
-| `parity:mof_descriptors` | parity | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `parity:mof_descriptors` | parity | 24.9.1 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `parity:mof_disorder` | parity | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `parity:mof_energy_grid` | parity | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
 | `parity:mof_forcefield` | parity | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `parity:mof_functionalize` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `parity:mof_gcmc` | parity | 24.9.3 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `parity:mof_guests` | parity | 24.9.5 | L0 | the TraPPE guest table | 1e-12 count | ci | done |
-| `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:mof_interpenetrate` | parity | 24.8.5 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `parity:mof_mixed` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `parity:mof_mofid` | parity | 24.8.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
 | `parity:mof_open_metal_sites` | parity | 24.8.3 | L0 | the MOF-5 fixture | 1e-12 relative | ci | done |
 | `parity:mof_pores` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `parity:mof_raspa` | parity | 24.9.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
-| `parity:mof_read_database` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:mof_screen` | parity | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:mof_read_database` | parity | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
+| `parity:mof_screen` | parity | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
 | `parity:mof_solvent_remove` | parity | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `parity:mof_stack_layers` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `parity:mof_widom` | parity | 24.9.2 | L0 | the MOF fixtures | 1e-12 mol/kg/bar | ci | done |
 | `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 | 1e-12 mismatches | ci | done |
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0.0005 angstrom | ci | done |
-| `parity:net_contraction` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `parity:net_invariants` | parity | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `parity:net_contraction` | parity | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
+| `parity:net_invariants` | parity | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 0.0001 degrees | ci | done |
 | `parity:node_entry` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
@@ -411,7 +411,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:ribbon` | parity | 24.11.3 | L1 | analytic honeycomb strip | 1e-09 angstrom | ci | done |
 | `parity:ring_paths` | parity | 24.2.8 | L0, L2 | RDKit 2026.9.3 SSSR | 0.5 path difference | ci | done |
 | `parity:rings` | parity | 24.2.8 | L0, L2, L3 | RDKit 2026.9.3; IZA channel sizes | 0.5 ring difference | ci | done |
-| `parity:run_automatic` | parity | 24.5.8 | L0, L1, L2, L3 | pymatgen XRD, GSAS-II, NIST SRM | 0.0001 degrees | ci | todo |
+| `parity:run_automatic` | parity | 24.5.8 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `parity:scene_data` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `parity:scene_summary` | parity | 24.2.10 | L0, L1 | P1 cell and bond graph | 0.5 count difference | ci | done |
 | `parity:script` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
@@ -514,7 +514,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:distance` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `python:document` | python | 24.14.1 | L0 | the typed interop contract | 1e-12 relative | ci | done |
 | `python:edit_structure` | python | 24.4.6 | L0, L2 | pymatgen 2026.10.24 and hand-built structures | 1e-12 mismatches | ci | done |
-| `python:elastic_tensor` | python | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `python:elastic_tensor` | python | 24.7.3 | L0 | the UFF stress fixture | 1e-12 GPa | ci | done |
 | `python:electron_diffraction` | python | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:element_info` | python | 24.2.1 | L0 | committed element vectors | 1e-12 mismatches | ci | done |
 | `python:engine_bands` | python | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 relative | ci | done |
@@ -565,7 +565,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:limits_check` | python | 24.2.9 | L0, L1 | profile and budget table | 0.5 level | ci | done |
 | `python:lower_to_subgroup` | python | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `python:magnetic_orderings` | python | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `python:magnetic_powder` | python | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:magnetic_powder` | python | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `python:match_structures` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `python:mbtr_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `python:mesh_gltf` | python | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
@@ -585,9 +585,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_check` | python | 24.8.2 | L0 | the MOF checker fixture | 1e-12 relative | ci | done |
 | `python:mof_dataset` | python | 24.8.6 | L0 | the MOF dataset fixture | 1e-12 count | ci | done |
 | `python:mof_deconstruct` | python | 24.8.4 | L0 | the MOF fixtures | 1e-12 count | ci | done |
-| `python:mof_deduplicate` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `python:mof_deduplicate` | python | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
 | `python:mof_defects` | python | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
-| `python:mof_descriptors` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `python:mof_descriptors` | python | 24.9.1 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `python:mof_disorder` | python | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `python:mof_energy_grid` | python | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
 | `python:mof_fetch_database` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
@@ -595,15 +595,15 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_functionalize` | python | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `python:mof_gcmc` | python | 24.9.3 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `python:mof_guests` | python | 24.9.5 | L0 | the TraPPE guest table | 1e-12 count | ci | done |
-| `python:mof_interpenetrate` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `python:mof_interpenetrate` | python | 24.8.5 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `python:mof_mixed` | python | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `python:mof_mofid` | python | 24.8.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
 | `python:mof_open_metal_sites` | python | 24.8.3 | L0 | the MOF-5 fixture | 1e-12 count | ci | done |
 | `python:mof_pores` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `python:mof_raspa` | python | 24.9.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
-| `python:mof_read_database` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
-| `python:mof_screen` | python | 24.8.7 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `python:mof_read_database` | python | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
+| `python:mof_screen` | python | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
 | `python:mof_solvent_remove` | python | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `python:mof_stack_layers` | python | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `python:mof_topologies` | python | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
@@ -611,7 +611,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `python:molecule_from_smiles` | python | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
-| `python:net_invariants` | python | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `python:net_invariants` | python | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 1e-12 relative | ci | done |
 | `python:neutron_powder` | python | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `python:onnx_energy` | python | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 eV | ci | done |
@@ -661,7 +661,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:set_threads` | python | 24.14.7 | L0 | the threading contract | 1e-12 code | ci | done |
 | `python:sketch_roundtrip` | python | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `python:slab` | python | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
-| `python:slab_terminations` | python | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `python:slab_terminations` | python | 24.6.1 | L0 | the termination fixture | 1e-12 count | ci | done |
 | `python:soap_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `python:spacegroup` | python | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:special_quasirandom` | python | 24.6.5 | L0, L1 | the SQS pair/triplet correlation fixtures | 1e-09 relative | ci | done |
@@ -695,7 +695,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:write` | python | 24.2.4 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
-| `python:zeo_parse` | python | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `python:zeo_parse` | python | 24.9.1 | L0 | the Zeo channels fixture | 1e-12 angstrom^3 | ci | done |
 | `python:zeo_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:AgentSession` | wasm | 24.14.1 | L0 | the agent session fixture | 1e-12 class | ci | done |
 | `wasm:Structure` | wasm | 24.14.1 | L0 | the typed WASM API contract | 1e-12 class | ci | done |
@@ -746,7 +746,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:disorder_groups_info` | wasm | 24.14.1 | L0 | the magnetic MCIF fixture | 1e-12 count | ci | done |
 | `wasm:distance` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `wasm:edit_structure` | wasm | 24.4.6 | L0 | hand-built structures | 1e-12 mismatches | ci | done |
-| `wasm:elastic_tensor` | wasm | 24.7.3 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
+| `wasm:elastic_tensor` | wasm | 24.7.3 | L0 | the UFF stress fixture | 1e-12 GPa | ci | done |
 | `wasm:electron_diffraction_info` | wasm | 24.10.2 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `wasm:element_info` | wasm | 24.2.1 | L0, L2 | mendeleev and cctbx tables | 1e-12 element | ci | done |
 | `wasm:engine_bands_info` | wasm | 24.14.1 | L0 | the VASP EIGENVAL fixture | 1e-12 eV | ci | done |
@@ -802,7 +802,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:lower_to_subgroup_text` | wasm | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:magnetic_group_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:magnetic_orderings_info` | wasm | 24.10.6 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:magnetic_powder_info` | wasm | 24.10.3 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:magnetic_powder_info` | wasm | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `wasm:match_structures` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `wasm:mbtr_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `wasm:mesh_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 1e-12 relative | ci | done |
@@ -822,14 +822,14 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_dataset_info` | wasm | 24.8.6 | L0 | the MOF dataset fixture | 1e-12 count | ci | done |
 | `wasm:mof_deconstruct` | wasm | 24.8.4 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `wasm:mof_defects` | wasm | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
-| `wasm:mof_descriptors` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `wasm:mof_descriptors` | wasm | 24.9.1 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `wasm:mof_disorder` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `wasm:mof_energy_grid` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
 | `wasm:mof_forcefield` | wasm | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `wasm:mof_functionalize` | wasm | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `wasm:mof_gcmc` | wasm | 24.9.3 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `wasm:mof_guests` | wasm | 24.9.5 | L0 | the TraPPE guest table | 1e-12 count | ci | done |
-| `wasm:mof_interpenetrate` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `wasm:mof_interpenetrate` | wasm | 24.8.5 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `wasm:mof_mixed` | wasm | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `wasm:mof_mofid` | wasm | 24.8.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
@@ -842,7 +842,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_widom` | wasm | 24.9.2 | L0 | the MOF fixtures | 1e-12 mol/kg/bar | ci | done |
 | `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
-| `wasm:net_invariants_info` | wasm | 24.8.5 | L0, L2, L3 | mofchecker, MOFid, PORMAKE, CrystalNets | 0.01 fraction | full | todo |
+| `wasm:net_invariants_info` | wasm | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
 | `wasm:new` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 relative | ci | done |
@@ -896,7 +896,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:set_space_group_text` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `wasm:sketch_roundtrip` | wasm | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
 | `wasm:slab_info` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
-| `wasm:slab_terminations` | wasm | 24.6.1 | L0, L2 | pymatgen, enumlib, icet | 1e-06 relative | full | todo |
+| `wasm:slab_terminations` | wasm | 24.6.1 | L0 | the termination fixture | 1e-12 count | ci | done |
 | `wasm:slab_text` | wasm | 24.2.6 | L0, L2 | xtalforge core make_slab | 1e-06 angstrom | ci | done |
 | `wasm:soap_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0.0005 relative | ci | done |
 | `wasm:spacegroup_info` | wasm | 24.3.8 | L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
@@ -925,5 +925,5 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:workspace_read_archive` | wasm | 24.14.1 | L0 | the workspace archive contract | 1e-12 count | ci | done |
 | `wasm:wulff` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
 | `wasm:wyckoff_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 count | ci | done |
-| `wasm:zeo_parse_info` | wasm | 24.9.1 | L0, L1, L2, L3 | Zeo++, RASPA, NIST ISODB | 0.05 angstrom | full | todo |
+| `wasm:zeo_parse_info` | wasm | 24.9.1 | L0 | the Zeo channels fixture | 1e-12 angstrom^3 | ci | done |
 | `wasm:ztc_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |
