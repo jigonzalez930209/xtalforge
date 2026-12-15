@@ -3040,6 +3040,7 @@ name = "xtalforge-core"
 version = "1.14.2"
 dependencies = [
  "flate2",
+ "moyo",
  "proptest",
  "rayon",
  "serde",

@@ -18,6 +18,13 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Adsorption sites against pymatgen (Task 24.6.10): `adsorption_sites` now
+  follows `AdsorbateSiteFinder` with surface atoms within 0.9 A, a periodic
+  5x5 Delaunay network, acute-triangle hollow filtering, near-duplicate and
+  slab-symmetry reduction and the 2 A surface-normal offset. It matches the
+  site kinds, counts and 1e-3 A positions on fcc(111)/(100), hcp(0001),
+  bcc(110) and rutile(110); `site_layers > 1` keeps the covalent per-layer
+  path.
 - Physical slab layer clustering (Task 24.6.9): the default 0.1 A plane
   tolerance is clustered periodically across the cell boundary with circular
   means, so rounded CIF special positions no longer add spurious cuts. The
