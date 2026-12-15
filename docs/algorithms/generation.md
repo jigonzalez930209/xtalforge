@@ -58,15 +58,22 @@ operations, so the P1 expansion reproduces the images.
 
 Layers use moyo's 80 layer groups. The cell is `a`, `b` in the layer plane and
 `c = 20 Å`; `a`/`b` follow the two-dimensional Bravais class (`mp`, `op`, `oc`,
-`tp`, `hp`) and the target area per atom. Acceptance requires the minimum
+`tp`, `hp`) and the target area per atom. The stacking direction is aperiodic,
+so the slab is placed at `z = 1/2` and a free `z` parameter is drawn inside
+`±LAYER_Z_SPAN` (`LAYER_Z_SPAN = 0.15`, a 6 Å slab for `c = 20 Å`); wrapping
+never crosses the cell face and operations that flip `z` map the slab onto
+itself rather than onto a periodic image. Acceptance requires the minimum
 distance, the operation set preserving the atoms, and
 `detect_layer_symmetry` returning the requested layer-group number.
 
-moyo has no rod tables. The rod catalogue lists fourteen operation sets
-(identity, inversion, 2, 3, 4 and 6-fold rotations about the chain axis and
-their mirrors). A rod is generated in a 20 Å × 20 Å × repeat cell; the
-operation set is verified directly on the expanded atoms. This is a symmetry
-check, not a 3D space-group approximation.
+moyo has no rod tables. The complete 75-rod-group table lives in
+`data/rod_groups.json` (derived from PyXtal 1.1.5, MIT), with the full
+operation set and the affine map from the free parameters to a representative
+of every Wyckoff position. A rod is generated in a 20 Å × 20 Å × repeat cell
+(`gamma = 120°` for the hexagonal groups, 90° otherwise); Wyckoff orbits are
+selected with the same multiplicity solver as the crystal and layer
+generators, and the operation set is verified directly on the expanded atoms.
+This is a symmetry check, not a 3D space-group approximation.
 
 ## AIRSS-style random search
 
@@ -151,6 +158,7 @@ bundle is a feature (`mof-data`) because of package size.
 | LJ13/LJ38 minima, Si/NaCl prototypes, determinism and checkpoint equality | `tests/validation_global_search.rs` |
 | MOF dataset, orientation and sweeps | `tests/mof_generation.rs` |
 | Layer catalogue | `crates/xtalforge-symmetry/tests/layer_groups.rs` |
+| All 230 space, 80 layer and 75 rod groups, multiplicities, minimum distances and PyXtal acceptance statistics | `tests/validation_random_crystals.rs` (fixture from `scripts/reference/materials/random_crystals.py`) |
 
 `tests/reference/materials/prototypes.json` records pymatgen 2026.10.24
 `AflowPrototypeMatcher` labels for all 19 catalogue prototypes and
