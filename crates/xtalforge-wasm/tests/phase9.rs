@@ -228,6 +228,10 @@ fn lattice_matches_and_stack_slabs_exports() {
         stacked["structure"]["sites"].as_array().map(Vec::len),
         Some(6)
     );
+    let c = stacked["structure"]["lattice"][2][2]
+        .as_f64()
+        .expect("stacked c length");
+    assert!((c - 23.0).abs() < 1e-9, "{c}");
 }
 
 #[wasm_bindgen_test]
