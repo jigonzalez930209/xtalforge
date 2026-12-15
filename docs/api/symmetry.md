@@ -167,10 +167,13 @@ the centering (cF, cI, ...) is correct. `KPath::cartesian_points` and
 `vertices` express them in the user's reciprocal basis with `2 pi`.
 
 `molecular_point_group(points, tolerance)` detects the Schoenflies symbol of a
-finite molecule by mapping a non-collinear atom frame over candidate triples.
-Water C2v, ammonia C3v and methane Td are tested; linear molecules (infinite
-groups) are rejected. `MolecularPointGroup` reports the order, proper and
-improper counts, inversion and mirror count.
+molecule by mapping a non-collinear atom frame over candidate triples. Linear
+molecules return pymatgen's ASCII symbols `C*v` and `D*h` (`C∞v` and `D∞h`)
+with zero operation counts; `molecular_point_group_operations` and
+`molecular_point_group_with_operations` reject them because their operation
+list is infinite. `MolecularPointGroup` reports the order, proper and improper
+counts, inversion and mirror count. The validation fixture covers 17 molecules
+including C60 `Ih`, linear CO2/HCN and 12 NIST CCCBDB experimental geometries.
 
 ## Brillouin zone
 

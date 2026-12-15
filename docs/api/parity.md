@@ -44,7 +44,7 @@ compares this table with the symbols each surface actually exports.
 | `detect_magnetic_symmetry` | 2 | done | done | done | done | Magnetic groups (Task 2.8.2, experimental); WASM `magnetic_group_info` |
 | `change_setting` | 2 | done | done | done | done | Setting change (Task 2.3.5); WASM `change_setting_info` |
 | `band_path` | 2 | done | done | done | done | Bravais/k-path (Task 2.10.2-2.10.4); WASM `kpath_info` |
-| `molecular_point_group` | 2 | done | done | done | done | Point groups (Task 2.8.3); WASM `pointgroup_info` |
+| `molecular_point_group` | 2 | done | done | done | done | Point groups including linear `C*v`/`D*h` (Tasks 2.8.3 and 24.1.4); WASM `pointgroup_info` |
 | `scene_summary` | 3 | done | done | done | done | View data (Task 3.14.4); CLI `mesh` |
 | `scene_data` | 3 | done | done | done | done | Full scene geometry for a viewer (Task 3.14.4); CLI `mesh --scene` |
 | `mesh_stl` | 3 | done | done | done | done | ASCII STL (Task 3.15.1); CLI `mesh` |
