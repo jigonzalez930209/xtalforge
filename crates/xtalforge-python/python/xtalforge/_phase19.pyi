@@ -12,6 +12,7 @@ def derivative_structures(
     max_index: int = 2,
     max_structures: int = 8,
     format_hint: str | None = None,
+    mode: str | None = None,
 ) -> list[dict[str, object]]: ...
 def neutron_powder(
     text: str,
