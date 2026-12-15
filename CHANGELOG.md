@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Parser fuzzing and bounded-memory hardening (Task 24.14.2): `fuzz/` now has
+  26 targets covering CIF/mCIF/mmCIF, POSCAR, XYZ/extxyz, PDB, SDF, CSSR, GEN,
+  LAMMPS data/dump/log, SHELX, CUBE, CGD, MOL2, trajectories, SMILES,
+  YAML/JSON workflows, JSON structures, project archives, VASP/QE/CP2K/CASTEP
+  outputs, GULP/LAMMPS engines and Zeo++ outputs, with a small committed seed
+  corpus for every target. A bounded smoke run of all 26 targets found and
+  fixed allocations driven by untrusted counts in CUBE, XYZ/extxyz, GEN,
+  XDATCAR, OUTCAR, ABINIT and the streaming XYZ/LAMMPS readers; regressions
+  are covered by `crates/xtalforge-io/tests/robustness.rs`,
+  `trajectory.rs` and `vasp_outputs.rs`.
 - Cross-tool format validation (Task 24.2.4): `tests/reference/core/formats.json`
   records reference files from ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5,
   RDKit 2026.9.3 and Open Babel 3.1.1 for all structure formats, extxyz
