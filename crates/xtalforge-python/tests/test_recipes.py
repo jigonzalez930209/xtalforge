@@ -138,9 +138,15 @@ Pt2 Pt 0.6 0.1 0.6 1
 O1 O 0.1 0.1 0.3 1
 """
     sites = xtalforge.adsorption_sites(slab)
-    assert len(sites) == 2
-    assert all(site["kind"] == "top" for site in sites)
-    assert [site["atoms"] for site in sites] == [[0], [1]]
+    top = [site for site in sites if site["kind"] == "top"]
+    bridge = [site for site in sites if site["kind"] == "bridge"]
+    hollow = [site for site in sites if site["kind"] == "hollow"]
+    assert len(sites) == 6
+    assert len(top) == 2
+    assert len(bridge) == 4
+    assert not hollow
+    assert [site["atoms"] for site in top] == [[0], [1]]
+    assert all(abs(site["position"][2] - 8.0) < 1e-9 for site in sites)
 
     shape = xtalforge.wulff(slab, [[1.0, 0.0, 0.0, 1.0]])
     assert len(shape["facets"]) == 1
