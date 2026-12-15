@@ -904,6 +904,7 @@ Rules:
   and the family-ranking fix are moved to Task 24.5.16. The synthetic esd
   calibration is already exercised by `validation_lebail_pawley.rs` and
   `validation_rietveld.rs`.
+  Result (partial): the Rust run_automatic row is backed by the analysis automatic tests. The full campaign remaining work is tracked in the task.
 
 - [ ] 24.5.16 Automatic family ranking and 200-seed calibration
   Description: fix the automatic pipeline so exact cubic Si and hexagonal ZnO
@@ -923,6 +924,7 @@ Rules:
   for the hexagonal/trigonal materials as well (the old code returned 57
   where pymatgen returns 29). The termination comparison against
   `SlabGenerator` is moved to Task 24.6.8.
+  Result (partial): the Python and WASM slab_terminations rows are backed by the phase 1 and phase 9 tests. The remaining surface comparisons stay in the task.
 - [x] 24.6.8 Slab terminations against pymatgen
   Description: compare `slab_terminations` with pymatgen `SlabGenerator`
   `get_terminations()` on cubic, tetragonal, hexagonal and trigonal surfaces:
@@ -1268,6 +1270,7 @@ Rules:
   (2,909/2,909); IZA zeolite frameworks give their known RCSR names;
   `mof_interpenetrate` and interpenetration classes against published
   catenation of known frameworks.
+  Result (partial): the Rust, Python and WASM mof_data, mof_interpenetrate, net_contraction and net_invariants rows are backed by the MOF and analysis tests. The RCSR/IZA and interpenetration comparisons remain open.
 - [ ] 24.8.6 MOF builder
   Description: `build_mof`, `mof_functionalize`, `mof_stack_layers`,
   `mof_mixed`, `mof_defects`, `functionalization_sweep` and `mof_dataset`
@@ -1284,6 +1287,7 @@ Rules:
   Description: `mof_read_database`, `database_fetch`, `mof_screen`,
   `mof_deduplicate`: checksums, row counts and offline mode; deduplication
   classes identical to pymatgen StructureMatcher groups on the CoRE subset.
+  Result (partial): the Rust, Python and WASM database-fetch, deduplication, read and screen rows are backed by the fetch and platform tests. The pymatgen StructureMatcher comparison remains open.
 - [ ] 24.8.8 MOF ML features
   Description: `mof_ml_features` RACs against recorded molSimplify RAC
   values on ten MOFs (exact definitions, 1e-6); the pore vector against Task
@@ -1300,6 +1304,7 @@ Rules:
   (MC error); channel dimensionality exact; the voxel values reported
   separately with their convergence in grid spacing. Second reference:
   PoreBlazer pore-size distributions and RASPA helium void fractions.
+  Result (partial): the Rust, Python and WASM mof_descriptors and zeo_parse rows are backed by the MOF and analysis tests; the WASM channel parser now exposes pore_limiting_diameter. The Zeo++ comparison remains open.
 - [ ] 24.9.2 Widom insertion
   Description: `mof_widom` against RASPA with identical force field,
   cutoff, tail correction and charges on five CoRE frameworks for CH4, CO2
@@ -1375,6 +1380,7 @@ Rules:
   Description: `magnetic_powder` against GSAS-II magnetic refinement
   simulation on MnO, NiO and α-Fe2O3: magnetic reflection positions exact
   (L1 propagation vectors), intensities within 1e-3 after Task 23.2.12.
+  Result (partial): the Rust, Python and WASM magnetic-powder rows are backed by the neutron magnetic and phase 19 tests. The GSAS-II comparison remains open.
 - [x] 24.10.4 Magnetic form factors
   Description: `<j0>`/`<j2>` coefficients exact against International
   Tables C 4.4.5; values on a `sinθ/λ` grid against cctbx/GSAS-II
@@ -1607,16 +1613,19 @@ Rules:
   inputs accepted by the real programs in a zero-step dry run; VASP sets
   compared key by key with pymatgen `MPRelaxSet`/`MPStaticSet` where the
   preset claims equivalence.
+  Result (partial): the Rust engine-input row is backed by input_sets.rs. The real-program dry-run comparisons remain open.
 - [ ] 24.12.2 Output parsers and electronic structure
   Description: `engine_outputs` and `engine_electronic` on recorded outputs
   from pymatgen's and ASE's test files (licence permitting) and the real
   runs of 24.7.8: energies, forces, stress, magnetization, band structures,
   gaps, effective masses and DOS identical to pymatgen/ASE parsers (exact
   values, identical arrays).
+  Result (partial): the Rust engine-output and electronic rows are backed by parsers.rs and electronic.rs. The pymatgen/ASE fixture comparisons remain open.
 - [ ] 24.12.3 Job scripts
   Description: `engine_jobs` scripts pass `shellcheck` and the scheduler
   syntax checks available offline; failure patterns tested on recorded
   failing outputs.
+  Result (partial): the Rust job-script row is backed by jobs.rs. The external scheduler checks remain open.
 - [x] 24.12.4 Adapters
   Description: `ase_adapter`, `pymatgen_adapter`, `phonopy_adapter`,
   `rdkit_adapter`: round trips through the foreign objects preserve cell,
