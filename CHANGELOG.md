@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Reading and carbon validation closure (Tasks 24.2.3 and 24.11.3): the
+  internal reading/P1 corpus checks and all carbon builders, fullerenes,
+  twists, ribbons, recorded ZTC/schwarzite goldens and disordered-carbon
+  recipe are validated across the surfaces; the full CoRE/QMOF/tmQM archive
+  campaigns stay in Task 24.0.7 and the unavailable Crystal-Builder ZTC and
+  schwarzite reference distributions stay in Task 24.11.9.
 - IR, Raman and neutron phonon DOS validation closure (Tasks 24.10.5 and
   24.10.9): the neutron-weighted LJ argon DOS matches phonopy at 4.2e-6,
   fixed-charge and Born-charge IR plus Raman powder spectra are validated,
