@@ -1940,7 +1940,7 @@ Rules:
   workflows, JSON structure schema, project archives, VASP/QE/CP2K/CASTEP
   outputs, Zeo++ outputs. No panic, no hang, bounded memory; every crash
   becomes a test.
-- [ ] 24.14.3 Invariant catalogue (proptest)
+- [x] 24.14.3 Invariant catalogue (proptest)
   Description: at least: P1 expansion commutes with supercells; symmetry
   detection invariant under rotation, translation and permutation;
   standardize ∘ standardize = standardize; asymmetrize ∘ to_p1 = identity;
@@ -1948,6 +1948,23 @@ Rules:
   write ∘ read = identity per format; forces = −∇E; Ewald independent of α;
   supercell energy = n × cell energy; PXRD positions invariant under
   setting changes; descriptors invariant under symmetry operations.
+  Result: proptest invariant suites cover every listed property:
+  `crates/xtalforge-core/tests/proptest_invariants.rs` (P1/supercell
+  commutation and minimum-image bounds), `crates/xtalforge-symmetry/tests/
+  proptest_invariants.rs` (detection under Euler rotation, fractional
+  translation and permutation; standardization idempotence; asymmetric/top1
+  round trip; Niggli idempotence), `crates/xtalforge-io/tests/
+  proptest_invariants.rs` (write/read identity for all 17 writable cell
+  formats), `crates/xtalforge-ff/tests/proptest_invariants.rs` (forces from
+  finite differences, Ewald split independence and supercell extensivity),
+  `crates/xtalforge-analysis/tests/proptest_invariants.rs` (PXRD peak
+  positions across five Pnma settings) and `crates/xtalforge-ml/tests/
+  proptest_invariants.rs` (SOAP under C4 operations and SOAP/ACSF under
+  rotation and permutation). The suite exposed and fixed two bugs: the POSCAR
+  writer now groups coordinates by species block for interleaved species, and
+  the UFF van der Waals term now gives self-image pairs half weight so
+  supercell energies are exact multiples of the primitive-cell energy (the
+  diamond periodic anchor updates from 1.7200457169 to 1.9087749656 eV).
 - [ ] 24.14.4 Determinism
   Description: every matrix row run with `--threads 1` and `--threads N`,
   twice, and native versus WASM for the `ci` subset: bitwise identical or
