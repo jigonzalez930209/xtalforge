@@ -66,7 +66,10 @@ molecule when every atom keeps the requested periodic clearance from the host.
 
 `add_hydrogens(structure, &HydrogenOptions)` fills the missing valences from
 the perceived bond graph with deterministic geometry (C 4, N 3, O 2, B/P/S 3
-or 2). The CLI exposes it as `xtalforge hydrogens`.
+or 2). Explicit bond orders are honoured; perceived bonds infer common C/N/O
+double, triple and aromatic orders from their lengths before counting valence,
+so a P1 CIF without bond orders keeps aromatic C-H single and carboxylate O
+hydrogen-free. The CLI exposes it as `xtalforge hydrogens`.
 
 ## Twists, ribbons, spirals and ZTC
 
