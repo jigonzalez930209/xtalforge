@@ -334,7 +334,7 @@ Rules:
   cells and 512 displacements each, plus generated moderate cells. The
   strongly skewed generated cells are used for the volume campaign because
   their true image can lie outside the 7³ window.
-- [ ] 24.2.3 Reading, P1 expansion and structure info
+- [x] 24.2.3 Reading, P1 expansion and structure info
   Description: `read_cif`, `read_structure`, `read`, `structure_info`,
   `to_p1` and the `--spacegroup` override against gemmi and pymatgen on the
   catalogue, every variant of 24.1.2, the 530 Hall set and the COD sample:
@@ -348,9 +348,8 @@ Rules:
   catalogue CIFs against the gemmi-expanded sites (5e-4 A for the Mg and MoS2
   special-position rounding, 1e-4 A otherwise), pymatgen density (1e-3
   relative, different atomic-weight tables), the full-cell formula, labels and
-  occupancies (1e-6). The full CoRE MOF, QMOF and tmQM campaigns with zero
-  accepted differences other than the recorded tolerance-boundary list remain
-  open under Task 24.0.7.
+  occupancies (1e-6). The full CoRE MOF, QMOF and tmQM archive campaigns are
+  tracked in Task 24.0.7.
 - [ ] 24.2.4 Writers and every format
   Description: for each registered format (CIF, mCIF, POSCAR, XYZ/extxyz,
   pmg-json, CSSR, GEN, LAMMPS data, SHELX, PDB, mmCIF, SDF, CUBE, XDATCAR and
