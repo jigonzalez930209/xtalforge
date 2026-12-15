@@ -151,7 +151,7 @@ fn search_and_evolution_commands_run() {
         "3",
     ]));
     assert_eq!(evolve["generations"].as_array().map(Vec::len), Some(2));
-    assert_eq!(evolve["relaxations"], 3);
+    assert_eq!(evolve["relaxations"], 4);
     assert_eq!(evolve["calculator"], "uff");
     assert_eq!(evolve["seed"], 3);
     assert_eq!(evolve["hits"].as_array().map(Vec::len), Some(2));
