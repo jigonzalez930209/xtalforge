@@ -5382,15 +5382,15 @@
       "symbol": "magnetic_orderings",
       "subtask": "24.10.6",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/orderings_magnetic.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_magnetic_orderings.rs",
       "oracle": [
-        "L0"
+        "L2"
       ],
-      "reference": "the magnetic ordering fixture",
-      "material_set": "the MCIF magnetic fixture",
-      "metric": "orderings are deterministic and validated",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "reference": "pymatgen 2026.10.24 MagneticStructureEnumerator",
+      "material_set": "hcp Fe, rutile MnO2 and P1 two-iron primitive cells",
+      "metric": "exact count and moment configurations",
+      "tolerance": 1e-09,
+      "unit": "bohr_magneton",
       "tier": "ci"
     },
     {
