@@ -370,6 +370,26 @@ fn layer_and_molecular_commands() {
     assert_eq!(value["schoenflies"], "Ih");
     assert_eq!(value["order"], 120);
 
+    for (name, symbol, inversion) in [("co2", "D*h", true), ("hcn", "C*v", false)] {
+        let path = repository
+            .join(format!("tests/materials/molecules/cccbdb/{name}.xyz"))
+            .to_string_lossy()
+            .to_string();
+        let output = run(&[
+            "--json",
+            "symmetry",
+            "pointgroup",
+            &path,
+            "--tolerance",
+            "0.3",
+        ]);
+        assert!(output.status.success());
+        let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+        assert_eq!(value["schoenflies"], symbol);
+        assert_eq!(value["order"], 0);
+        assert_eq!(value["has_inversion"], inversion);
+    }
+
     let output = run(&["--json", "generate", "layer-groups"]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
