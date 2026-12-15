@@ -12,9 +12,9 @@ use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     adsorption_sites, convex_hull, coordination, deform, elastic_tensor, eos_fit, interstitials,
-    lattice_matches, match_structures, optimal_supercell, place_molecule, radial_distribution,
-    slab_terminations, special_quasirandom, stack_slabs, substitutions, unique_miller_indices,
-    vacancies, voronoi, wulff,
+    lattice_matches, match_structures, multicomponent_sqs, optimal_supercell, place_molecule,
+    radial_distribution, slab_terminations, special_quasirandom, stack_slabs, substitutions,
+    unique_miller_indices, vacancies, voronoi, wulff,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -249,4 +249,41 @@ fn elastic_tensor_export() {
     let full: Value = serde_json::from_str(&full).expect("json");
     assert_eq!(full["evaluations"], 12);
     assert_eq!(tensor["evaluations"], 4);
+}
+
+const MULTI_SQS_CIF: &str = "data_multi_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Na1 Na 0 0 0 0.5
+K1 K 0 0 0 0.5
+Cl1 Cl 0.5 0.5 0.5 0.5
+Br1 Br 0.5 0.5 0.5 0.5
+";
+
+#[wasm_bindgen_test]
+fn multicomponent_sqs_exports() {
+    let options = r#"{"supercell":[2,1,1],"seed":17,"cutoff":4.5,"iterations":200,"max_order":3}"#;
+    let first = multicomponent_sqs(MULTI_SQS_CIF, "cif", options).expect("multi sqs");
+    let second = multicomponent_sqs(MULTI_SQS_CIF, "cif", options).expect("multi sqs");
+    assert_eq!(first, second);
+    let value: Value = serde_json::from_str(&first).expect("json");
+    assert_eq!(value["assignment"].as_array().map(Vec::len), Some(4));
+    assert_eq!(value["species"].as_array().map(Vec::len), Some(4));
+    assert!(
+        value["pair_shells"]
+            .as_array()
+            .is_some_and(|items| !items.is_empty())
+    );
+    assert!(value["objective"].as_f64().unwrap_or(-1.0) >= 0.0);
 }
