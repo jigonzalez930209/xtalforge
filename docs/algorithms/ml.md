@@ -11,13 +11,20 @@ of Task 1.10. Every distinct pair contributes two directed edges; a periodic
 self-image is listed once per sign, without a reverse duplicate, matching
 pymatgen. Each edge stores the lattice image of the target, the Cartesian
 vector and the distance. With `max_neighbors = k` the shortest `k` outgoing
-edges per node survive and `truncated` is set. `edge_index` is
-`[source, target]` in the same order as `edge_vectors` and `distances`.
+edges per node survive and `truncated` is set; distance ties at the cutoff
+`k` are broken by `(target, image)` lexicographic order, so the result is
+deterministic. `edge_index` is `[source, target]` in the same order as
+`edge_vectors` and `distances`.
 
 Python converts the arrays with `crystal_graph_numpy`; WASM returns JSON
-arrays for typed-array construction in JavaScript. The fixture compares Si,
-NaCl, rutile, ZnO and quartz against pymatgen `get_all_neighbors` with exact
-edge sets and images and 1e-9 Angstrom distances.
+arrays for typed-array construction in JavaScript. The detailed fixture
+compares Si, NaCl, rutile, ZnO and quartz against pymatgen
+`get_all_neighbors` with exact edge sets and images and 1e-9 Angstrom
+distances. The campaign fixture covers all 90 corpus and CoRE CIFs at a 4.5 Å
+cutoff and matches both pymatgen and ASE `neighbor_list` on the 89 readable
+structures; xtalforge and ASE keep zero-length edges between coincident
+disordered split sites that pymatgen omits, and the campaign states that
+convention.
 
 ## SOAP
 
