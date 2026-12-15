@@ -1191,11 +1191,19 @@ Rules:
   atom, and the dispersion match bounds the folded force constants. The
   2x2x2 supercell exposes a boundary-image ambiguity at interior q, moved
   to Task 24.7.13.
-- [ ] 24.7.13 Even-supercell force-constant distribution
+- [x] 24.7.13 Even-supercell force-constant distribution
   Description: distribute each supercell Hessian block among the equivalent
   boundary images so a 2x2x2 supercell reproduces the phonopy dispersion at
   interior q, not only at Gamma and the zone boundary. Add a regression
   test; the 3x3x3 path already matches phonopy in `validation_phonopy.rs`.
+  Result: `vibrations/folding.rs` now distributes every Hessian block over
+  all shortest periodic images under the supercell lattice (equal weights
+  with a 1e-5 Angstrom tie tolerance, matching phonopy's shortest vectors),
+  instead of folding boundary blocks onto one representative. The 2x2x2 LJ
+  argon reference added to `phonopy_argon.json` matches phonopy at every
+  sampled q-point, including the interior (0.25, 0.25, 0.25) point, within
+  the 0.01 cm^-1 tolerance; the 3x3x3, DOS, thermal and analytic-chain
+  checks stay green.
 - [x] 24.7.6 Molecular dynamics
   Description: `md` NVE energy drift bound over 10 ps for Si and LJ argon,
   time reversibility; NVT Langevin and Nosé-Hoover: mean and variance of the
