@@ -450,6 +450,13 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- MOF net/database/pore and remaining surface rows: the Rust, Python, WASM
+  and CLI rows for `mof_data`, interpenetration, net invariants/contraction,
+  database read/screen/deduplicate, descriptors, `zeo_parse`,
+  slab terminations, `generate molecule`, engine inputs/outputs/electronic/
+  jobs, magnetic powder, automatic runs and elastic tensors are backed by
+  their tests. The WASM `zeo_parse_info` export now includes
+  `pore_limiting_diameter`. The matrix now records 883 done and 33 pending.
 - MOF builder rows (Task 24.8.6): the Rust, Python, WASM and CLI
   `build_mof`, `mof_functionalize`, `mof_stack_layers`, `mof_mixed`,
   `mof_defects`, `functionalization_sweep` and `mof_dataset` rows are backed
