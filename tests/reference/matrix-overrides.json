@@ -11297,16 +11297,17 @@
     },
     "parity:mof_deduplicate": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "tolerance": 0.5,
+      "unit": "difference count",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the MOF database fixtures",
-      "material_set": "Si, MOF-5 and CGD fixtures",
+      "reference": "pymatgen 2026.10.24 StructureMatcher",
+      "material_set": "18 CoRE MOF 2019 subset structures plus two translated copies",
       "tier": "ci",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
-      "metric": "equal structures form one group"
+      "test": "crates/xtalforge-mof/tests/validation_dedup.rs",
+      "metric": "deduplication partition equals pymatgen StructureMatcher groups"
     },
     "parity:mof_read_database": {
       "status": "done",
