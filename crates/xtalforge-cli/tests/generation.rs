@@ -154,3 +154,24 @@ fn search_and_evolution_commands_run() {
             .is_some_and(|hits| !hits.is_empty())
     );
 }
+
+#[test]
+fn mof_dataset_command_runs() {
+    let dataset = json(run(&[
+        "--json",
+        "generate",
+        "mof-dataset",
+        "--topologies",
+        "pcu",
+        "--nodes",
+        "Zn4O",
+        "--linkers",
+        "benzene",
+        "--limit",
+        "1",
+        "--no-relax",
+        "--no-descriptors",
+    ]));
+    assert_eq!(dataset["records"].as_array().map(Vec::len), Some(1));
+    assert_eq!(dataset["built"], 1);
+}
