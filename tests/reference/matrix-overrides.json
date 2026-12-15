@@ -205,14 +205,17 @@
     },
     "parity:write": {
       "status": "done",
-      "test": "crates/xtalforge-io/tests/validation_roundtrip.rs",
-      "tolerance": 1e-05,
+      "test": "crates/xtalforge-io/tests/validation_formats.rs",
+      "tolerance": 0.001,
       "unit": "angstrom",
-      "metric": "max_position_A",
+      "metric": "max_position_A (format precision)",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "xtalforge CIF/POSCAR/XYZ round trip"
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1",
+      "material_set": "NaCl corpus and ethanol molecule",
+      "tier": "ci"
     },
     "parity:limits_bounds": {
       "status": "done",
@@ -4887,16 +4890,16 @@
     },
     "python:write": {
       "status": "done",
-      "test": "crates/xtalforge-python/tests/test_recipes.py",
-      "tolerance": 1e-09,
-      "unit": "relative",
-      "metric": "written POSCAR",
+      "test": "crates/xtalforge-python/tests/test_formats_cross_tool.py",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "written formats read by reference tools",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
-      "material_set": "shared vectors and corpus",
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1",
+      "material_set": "NaCl corpus and ethanol molecule",
       "tier": "ci"
     },
     "wasm:read": {
@@ -4985,58 +4988,58 @@
     },
     "cli:convert": {
       "status": "done",
-      "test": "crates/xtalforge-cli/tests/phase1.rs",
+      "test": "crates/xtalforge-cli/tests/validation_formats.rs",
       "tolerance": 1e-09,
       "unit": "relative",
-      "metric": "converted structure",
+      "metric": "converted structure and read-back formula",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
-      "material_set": "shared vectors and corpus",
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1",
+      "material_set": "NaCl corpus",
       "tier": "ci"
     },
     "cli:trajectory": {
       "status": "done",
-      "test": "crates/xtalforge-cli/tests/phase3.rs",
-      "tolerance": 1e-09,
-      "unit": "relative",
-      "metric": "trajectory frames",
+      "test": "crates/xtalforge-cli/tests/validation_formats.rs",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
+      "metric": "trajectory frame position",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
-      "material_set": "shared vectors and corpus",
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1",
+      "material_set": "ASE extxyz and XDATCAR",
       "tier": "ci"
     },
     "parity:interop_formats": {
       "status": "done",
-      "test": "crates/xtalforge-io/tests/formats.rs",
-      "tolerance": 1e-09,
-      "unit": "relative",
-      "metric": "format registry and read/write",
+      "test": "crates/xtalforge-python/tests/test_formats_cross_tool.py",
+      "tolerance": 0.001,
+      "unit": "angstrom",
+      "metric": "cross-tool read and write",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
-      "material_set": "shared vectors and corpus",
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1",
+      "material_set": "NaCl corpus and ethanol molecule",
       "tier": "ci"
     },
     "parity:trajectory": {
       "status": "done",
-      "test": "crates/xtalforge-io/tests/trajectory.rs",
-      "tolerance": 1e-09,
-      "unit": "relative",
-      "metric": "trajectory frames",
+      "test": "crates/xtalforge-io/tests/validation_media.rs",
+      "tolerance": 1e-05,
+      "unit": "angstrom",
+      "metric": "trajectory frame position",
       "oracle": [
         "L0",
         "L2"
       ],
-      "reference": "gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24",
-      "material_set": "shared vectors and corpus",
+      "reference": "ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1",
+      "material_set": "ASE extxyz and XDATCAR",
       "tier": "ci"
     },
     "cli:features coordination": {
@@ -11702,7 +11705,7 @@
     },
     "parity:node_entry": {
       "status": "done",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "relative",
       "oracle": [
         "L0"
@@ -11715,7 +11718,7 @@
     },
     "parity:wasm_worker": {
       "status": "done",
-      "tolerance": 1e-9,
+      "tolerance": 1e-09,
       "unit": "relative",
       "oracle": [
         "L0"
