@@ -159,7 +159,7 @@ compares this table with the symbols each surface actually exports.
 | `structure_from_arrays` | 12 | n/a | n/a | done | done | NumPy/typed-array input (Task 12.2.2); WASM `setPositions` |
 | `typed_results` | 12 | n/a | n/a | done | done | Typed result classes/interfaces (Task 12.1.2/12.3.2); legacy text API keeps loose types |
 | `typed_arrays` | 12 | n/a | n/a | done | done | Positions, cell, scene, PXRD and mesh buffers (Task 12.2.1/12.3.3); Python lists/NumPy |
-| `batch_api` | 12 | n/a | n/a | done | n/a | Python batch helpers (Task 12.2.3); the browser has no filesystem |
+| `batch_api` | 12 | n/a | n/a | done | n/a | Python batch helpers with GIL release and parallel `threads=` (Tasks 12.2.3/23.3.2); the browser has no filesystem |
 | `wasm_worker` | 12 | n/a | n/a | n/a | done | Optional Web Worker wrapper (Task 12.3.4) |
 | `node_entry` | 12 | n/a | n/a | n/a | done | Node file helpers (Task 12.3.4) |
 | `ase_adapter` | 13 | n/a | n/a | done | n/a | ASE Atoms round trip and UFF calculator (Task 13.1.1); Python-only optional package |

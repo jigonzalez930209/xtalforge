@@ -44,7 +44,11 @@ are accepted anywhere the old dict was, so 1.x code keeps working. The
 
 `xtalforge.batch.read(paths)`, `batch.detect_symmetry(texts)` and
 `batch.pxrd(texts)` return lists in input order; the functions are
-deterministic and do not reorder results.
+deterministic and do not reorder results. Each accepts `threads=` (the
+default is the number of items capped at the CPU count). The underlying Rust
+`read`, `detect_symmetry` and `pxrd` bindings release the GIL while they
+parse, search or compute, so worker threads run concurrently; `pxrd` uses one
+internal worker per item because the batch level owns the parallelism.
 
 ## JavaScript / TypeScript object API
 
