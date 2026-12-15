@@ -23,6 +23,7 @@ import common  # noqa: E402
 MATRIX = common.ROOT / "tests" / "reference" / "matrix.json"
 MEASUREMENTS = common.ROOT / "target" / "validation" / "measurements.jsonl"
 OUTPUT = common.ROOT / "docs" / "guide" / "validation-report.md"
+EXPERIMENTAL = common.ROOT / "tests" / "reference" / "materials" / "experimental_benchmarks.json"
 
 
 def load_measurements() -> list[dict]:
@@ -44,6 +45,52 @@ def key_for(row: dict) -> set[str]:
         row["capability"],
         row["capability"].split(":")[-1],
     }
+
+
+def experimental_section() -> list[str]:
+    if not EXPERIMENTAL.is_file():
+        return []
+    document = json.loads(EXPERIMENTAL.read_text())
+    lines = [
+        "",
+        "## Experimental benchmarks (reported, not pass/fail)",
+        "",
+        "Geometric accessible surface areas and pore sizes are compared with",
+        "published BET areas and pore diameters for six catalogue MOFs and four",
+        "simplified zeolites (Task 24.9.6). The geometric values are ideal",
+        "infinite-crystal estimates (1.82 A nitrogen probe, 1.5 A grid); the",
+        "published values and DOIs are in `tests/reference/materials/experimental_benchmarks.json`.",
+        "Deviations are reported for context, not gated: geometric ASA overestimates",
+        "BET, while the voxel PLD underestimates zeolite apertures and is blocked by",
+        "the extra-framework Na/Cl in the SOD CIF.",
+        "",
+        "| Material | Kind | Published BET (m2/g) | BET DOI | Geometric ASA (m2/g) | ASA deviation | Published pore (A) | Metric | Pore DOI | Geometric LCD (A) | Geometric PLD (A) | Pore deviation |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for case in document["cases"]:
+        published = case["published"]
+        geometric = case["geometric"]
+        deviations = case["deviations"]
+        lines.append(
+            "| {name} | {kind} | {bet:g} | [{bet_doi}](https://doi.org/{bet_doi}) | "
+            "{asa:.1f} | {asa_dev:+.1%} | {pore:g} | {pore_kind} | "
+            "[{pore_doi}](https://doi.org/{pore_doi}) | {lcd:.2f} | {pld:.2f} | "
+            "{pore_dev:+.1%} |".format(
+                name=case["name"],
+                kind=case["kind"],
+                bet=published["bet_m2_g"],
+                bet_doi=published["bet_doi"],
+                asa=geometric["asa_m2_g"],
+                asa_dev=deviations["asa_vs_bet_relative"],
+                pore=published["pore_diameter_a"],
+                pore_kind=published["pore_kind"],
+                pore_doi=published["pore_doi"],
+                lcd=geometric["lcd_a"],
+                pld=geometric["pld_a"],
+                pore_dev=deviations["pore_relative"],
+            )
+        )
+    return lines
 
 
 def render(matrix: dict, measurements: list[dict]) -> str:
@@ -111,6 +158,7 @@ def render(matrix: dict, measurements: list[dict]) -> str:
                 status=status,
             )
         )
+    lines.extend(experimental_section())
     return "\n".join(lines) + "\n"
 
 
