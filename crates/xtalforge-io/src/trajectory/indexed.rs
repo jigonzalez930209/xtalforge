@@ -64,7 +64,8 @@ impl<'a> XyzIndex<'a> {
             if lattice.is_none() {
                 lattice = frame_lattice;
             }
-            let mut frame_elements = Vec::with_capacity(count);
+            let remaining = offsets.len().saturating_sub(index);
+            let mut frame_elements = Vec::with_capacity(count.min(remaining));
             for _ in 0..count {
                 let line = offsets.get(index).ok_or_else(|| {
                     Error::InvalidInput("trajectory ended before all atoms".to_owned())
@@ -315,7 +316,18 @@ fn parse_xdatcar_header(lines: &[&str], mut index: usize) -> Result<XdatcarHeade
             "XDATCAR species and counts disagree".to_owned(),
         ));
     }
-    let mut elements = Vec::new();
+    let mut total = 0usize;
+    for count in &counts {
+        total = total
+            .checked_add(*count)
+            .ok_or_else(|| Error::InvalidInput("XDATCAR species counts overflow".to_owned()))?;
+    }
+    if total > lines.len().saturating_sub(index) {
+        return Err(Error::InvalidInput(
+            "XDATCAR species counts exceed the coordinate lines".to_owned(),
+        ));
+    }
+    let mut elements = Vec::with_capacity(total);
     for (element, count) in species.iter().zip(counts.iter()) {
         for _ in 0..*count {
             elements.push((*element).to_owned());
