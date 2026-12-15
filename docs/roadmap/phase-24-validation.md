@@ -1946,13 +1946,21 @@ Rules:
   Description: every matrix row run with `--threads 1` and `--threads N`,
   twice, and native versus WASM for the `ci` subset: bitwise identical or
   documented ≤ 1e-12 differences with the reason.
-- [ ] 24.14.5 Errors and limits
+- [x] 24.14.5 Errors and limits
   Description: every error code has at least one test on each surface;
   `error_category`, CLI exit codes and messages snapshot-tested; limits at,
   below and above each budget on each surface.
-  Result (partial): the `error_category` rows are backed by the Rust limits
-  test, the Python usability test and the WASM phase 11 test. The remaining
-  error-code and limits rows are still open.
+  Result: every stable error variant in core, FF, MOF, engines, agent and
+  workflow has a Rust test asserting its code and category; the Python and
+  WASM `error_category` maps now cover the complete code list, including
+  engine errors mapping to `engine` and `symmetry` to `numerical`. The engines
+  crate exposes `Error::category()` and the CLI derives categories for codes
+  it constructs directly. CLI snapshots cover input, limit, engine and
+  numerical failures with exit code 3 (usage remains exit code 2); limits are
+  checked at, below and above the soft/hard boundaries for every profile and
+  budget on Rust, Python and WASM, and the CLI supercell refuses above the
+  standard hard budget with category `limit` while all four `--limits`
+  profiles are accepted.
 - [ ] 24.14.6 Agent and MCP
   Description: `agent_capabilities`, `agent_verbs`, `agent_run`, `mcp`:
   JSON-RPC 2.0 and MCP protocol conformance (initialize, tools/list,
