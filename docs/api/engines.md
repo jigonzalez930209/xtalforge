@@ -121,7 +121,11 @@ sets `allow_unknown`.
 The same structure, preset and overrides give byte-identical files on every
 surface. VASP `MAGMOM` and `LDAU` read the `magmom`, `ldau_u`, `ldau_orbital`
 and `ldau_j` site properties (or structure metadata), with the documented
-settings fallback.
+settings fallback. The generated files are validated against pymatgen/ASE
+parsers, pymatgen `MPRelaxSet`/`MPStaticSet` key comparisons and real
+Quantum ESPRESSO 7.6 and LAMMPS 2025.07.22 zero-step dry runs by
+`tests/reference/materials/engine_inputs.json` and
+`crates/xtalforge-engines/tests/validation_inputs.rs`.
 
 ## Result model and parsers
 
