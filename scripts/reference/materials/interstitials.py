@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-FILES = ["si", "nacl", "mg", "fe", "zno", "diamond"]
+FILES = ["si", "nacl", "mg", "fe", "zno", "diamond", "rutile", "quartz"]
 TOLERANCES = {"position_A": 1e-2}
 
 
