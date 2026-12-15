@@ -429,7 +429,7 @@ check_cli() {
     trajectory) command=trajectory ;;
     spacegroup) command=spacegroup ;;
     deform) command=deform ;;
-    rattle|edit_structure|interpolate|optimal_supercell|voronoi|coordination|bond_valence_sums|oxidation_states|radial_distribution|structure_fingerprint|unique_miller_indices|slab_terminations|wulff|adsorption_sites|vacancies|substitutions|interstitials|orderings|special_quasirandom|lattice_matches|stack_slabs|elastic_tensor|eos_fit|convex_hull) command=features ;;
+    rattle|edit_structure|interpolate|optimal_supercell|voronoi|coordination|bond_valence_sums|oxidation_states|radial_distribution|structure_fingerprint|unique_miller_indices|slab_terminations|wulff|adsorption_sites|vacancies|substitutions|interstitials|orderings|special_quasirandom|multicomponent_sqs|lattice_matches|stack_slabs|elastic_tensor|eos_fit|convex_hull) command=features ;;
   esac
   printf '%s\n' "$cli_help" | grep -q -- "$command"
 }
