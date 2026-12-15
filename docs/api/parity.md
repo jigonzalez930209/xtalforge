@@ -114,7 +114,7 @@ compares this table with the symbols each surface actually exports.
 | `vacancies` | 9 | done | done | done | done | Symmetry-unique vacancies (Task 9.5.1) |
 | `substitutions` | 9 | done | done | done | done | Symmetry-unique substitutions (Task 9.5.1) |
 | `interstitials` | 9 | done | done | done | done | Interstitial candidates (Task 9.5.1) |
-| `orderings` | 9 | done | done | done | done | Ordered decorations ranked by Ewald energy (Task 9.5.2) |
+| `orderings` | 9 | done | done | done | done | Occupancy-rounded ordered decorations ranked by Ewald energy; pymatgen ranking validated (Tasks 9.5.2/24.6.4) |
 | `special_quasirandom` | 9 | done | done | done | done | SQS generation with pair and triplet correlations (Task 9.5.3) |
 | `multicomponent_sqs` | 23 | done | done | done | done | Multi-species, multi-sublattice SQS with pair, triplet and quadruplet shells (Tasks 19.2.3/23.2.9) |
 | `lattice_matches` | 9 | done | done | done | done | Zur-McGill 2D lattice matching, pymatgen ZSLGenerator parity (Task 9.5.4/24.6.6) |
@@ -194,8 +194,8 @@ compares this table with the symbols each surface actually exports.
 | `magnetic_moments` | 19 | done | done | done | done | Collinear and vector moments on sites, preserved by P1/supercell/slab (Task 19.1.1); mCIF and the JSON schema |
 | `mcif` | 19 | done | done | done | done | magCIF reader/writer with magnetic operations and moments (Task 19.1.3) |
 | `magnetic_orderings` | 19 | done | done | done | done | Ferro/antiferro/ferri enumeration ranked by magnetic symmetry (Task 19.1.4) |
-| `disorder` | 19 | done | done | done | done | Partial-occupancy groups, composition, density and scattering weights (Task 19.2.1) |
-| `derivative_structures` | 19 | done | done | done | done | HNF supercells and symmetry-distinct decorations (Task 19.2.2) |
+| `disorder` | 19 | done | done | done | done | Partial-occupancy groups, composition, density and scattering weights; pymatgen/enumlib parents validated (Tasks 19.2.1/24.6.4) |
+| `derivative_structures` | 19 | done | done | done | done | HNF supercells and symmetry-distinct decorations in occupancy/full/part modes; enumlib and Hart-Forcade counts validated (Tasks 19.2.2/24.6.4) |
 | `neutron_powder` | 19 | done | done | done | done | Nuclear neutron pattern, constant wavelength and TOF (Task 19.3.1) |
 | `magnetic_powder` | 19 | done | done | done | done | Magnetic neutron structure factors from site moments (Task 19.3.2) |
 | `electron_diffraction` | 19 | done | done | done | done | Kinematic SAED with an image buffer (Task 19.3.3) |

@@ -19,11 +19,25 @@ used by the diffraction code.
 
 `hnf_supercells(index)` enumerates the Hermite-normal-form supercells of a
 given index in a deterministic order (index up to 128). `derivative_structures`
-applies a species decoration under concentration limits and removes
-symmetry-equivalent results; `DerivativeOptions` carries the species,
-concentrations, supercell index and `max_structures`, and
-`DerivativeStructure { supercell, decoration, symmetry_count }` is the result.
-No random seed is taken, so the same request gives the same list.
+picks one supercell per parent-lattice point-group orbit, expands the parent
+lattice points and disorder groups, and enumerates the symmetry-distinct
+decorations with the stabilizer of each supercell. `DerivativeOptions` carries
+the index range, `max_structures`, `max_candidates`, explicit `matrices`, and
+`mode: DerivativeMode`:
+
+- `Occupancy` (default) fixes the global composition of the disordered
+  sublattice from the summed occupancies, using largest-remainder allocation;
+- `Full` enumerates every decoration of the allowed species, including pure
+  cells, with species labels distinct (the enumlib `full` convention);
+- `Part` requires every species to appear and identifies species permutations
+  (the enumlib `part` convention and the published Hart-Forcade tables).
+
+Superperiodic decorations are excluded, matching enumlib's fixed-cell
+enumeration. `DerivativeStructure { supercell, decoration, matrix,
+symmetry_count }` records the ordered supercell, the HNF matrix and the number
+of symmetry operations of the ordered cell. No random seed is taken, so the
+same request gives the same list. The CLI accepts `--mode`, Python accepts
+`mode=`, and WASM accepts the trailing `mode` argument.
 
 ## SQS
 

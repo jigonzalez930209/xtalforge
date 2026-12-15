@@ -165,9 +165,15 @@ minimum image distance.
 
 ### `orderings`
 
-Enumerates decorations of partial occupancies in a supercell, removes
-symmetry-equivalent decorations with the structure matcher, and ranks the
-remainder by the Ewald energy of the ordered cell.
+Expands partial occupancies into the requested supercell, groups sites with
+the same occupancy composition, rounds the summed occupancies to integer
+species counts (and vacancies when the rounded total leaves empty sites), and
+enumerates the resulting combinations. Symmetry-equivalent decorations are
+removed with the structure matcher and the remainder is ranked by Ewald
+energy. Explicit `Site::charge` values are used when every element has one;
+otherwise the oxidation states come from bond-valence analysis. The enumlib
+counterparts and the pymatgen `OrderDisorderedStructureTransformation` ranking
+are validated in `validation_derivatives.rs`.
 
 ### `special_quasirandom`
 

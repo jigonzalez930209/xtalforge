@@ -195,7 +195,9 @@ magnetic contribution and `with_nuclear(&NeutronPattern)` adds the two.
 `disorder_groups`, `disorder_composition`, `disorder_formula` and
 `disorder_density` describe partial occupancies; `disorder_scattering_weights`
 returns the occupancy-weighted scattering amplitudes. `hnf_supercells` and
-`derivative_structures` enumerate symmetry-distinct decorations.
+`derivative_structures` enumerate symmetry-distinct decorations in
+`Occupancy`, `Full` or `Part` labeling mode; `orderings` fixes the rounded
+occupancy composition before the Ewald ranking.
 `cluster_correlation_vectors` exports pair/triplet/quadruplet correlations for
 external fitting. See [Disorder](disorder.md) and the
 [enumeration algorithm](../algorithms/disorder-enumeration.md).
