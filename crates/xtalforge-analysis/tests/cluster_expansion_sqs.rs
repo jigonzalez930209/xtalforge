@@ -137,13 +137,16 @@ fn quadruplet_shells_are_reported() {
         ..MulticomponentSqsOptions::default()
     };
     let result = multicomponent_sqs(&binary_alloy(), &options).unwrap();
-    assert!(!result.quadruplet_shells.is_empty());
-    assert!(
-        result
-            .quadruplet_shells
-            .iter()
-            .all(|shell| shell.correlation.is_finite())
-    );
+    let first = result
+        .quadruplet_shells
+        .first()
+        .expect("a quadruplet shell");
+    assert!(first.distance.abs() > 1e-6, "distance {}", first.distance);
+    assert!(first.correlation.abs() <= 1.0 + 1e-12);
+    for shell in &result.quadruplet_shells {
+        assert!((shell.correlation - shell.target).abs() <= 1.0 + 1e-12);
+        assert_ne!(shell.clusters, 0);
+    }
 }
 
 #[test]

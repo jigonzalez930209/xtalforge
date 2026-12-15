@@ -123,13 +123,15 @@ fn orderings_enumerate_and_rank_decorations() {
         ..OrderingOptions::default()
     };
     let orderings = orderings(&disordered(), &options).unwrap();
-    assert!(!orderings.is_empty());
-    assert!(orderings.iter().any(|ordering| ordering.energy.is_some()));
-    assert!(
-        orderings
-            .iter()
-            .all(|ordering| ordering.assignment.len() == 2)
-    );
+    let with_energy = orderings
+        .iter()
+        .filter(|ordering| ordering.energy.is_some())
+        .count();
+    assert_ne!(with_energy, 0, "no ordering received an Ewald energy");
+    for ordering in &orderings {
+        assert_eq!(ordering.assignment.len(), 2);
+        assert_eq!(ordering.structure.sites().len(), 2);
+    }
 }
 
 #[test]
