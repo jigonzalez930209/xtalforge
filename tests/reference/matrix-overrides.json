@@ -11199,42 +11199,45 @@
     },
     "parity:mof_interpenetrate": {
       "status": "done",
-      "tolerance": 1e-12,
+      "tolerance": 0.5,
       "unit": "count",
       "oracle": [
-        "L0"
+        "L0",
+        "L1"
       ],
-      "reference": "the MOF builder fixtures",
-      "material_set": "Si, MOF-5 and CGD fixtures",
+      "reference": "recorded MOF-5 and ZIF-8 catenation fixture",
+      "material_set": "MOF-5 and ZIF-8 prepared cells",
       "tier": "ci",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
-      "metric": "twofold interpenetration doubles sites"
+      "test": "crates/xtalforge-mof/tests/validation_interpenetration.rs",
+      "metric": "twofold site count and shifted positions"
     },
     "parity:net_contraction": {
       "status": "done",
-      "tolerance": 1e-12,
+      "tolerance": 0.5,
       "unit": "count",
       "oracle": [
-        "L0"
+        "L0",
+        "L3"
       ],
-      "reference": "the net fixtures",
-      "material_set": "Si, MOF-5 and CGD fixtures",
+      "reference": "IZA framework codes and RCSR 2019-06-01",
+      "material_set": "simplified MFI, LTA, FAU and SOD CIFs",
       "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/contraction.rs",
-      "metric": "structure contracts to a net with nodes and edges"
+      "test": "crates/xtalforge-analysis/tests/validation_rcsr_cgd.rs",
+      "metric": "IZA contraction identification mismatches"
     },
     "parity:net_invariants": {
       "status": "done",
-      "tolerance": 1e-12,
+      "tolerance": 0.5,
       "unit": "count",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the net fixtures",
-      "material_set": "Si, MOF-5 and CGD fixtures",
+      "reference": "RCSR 2019-06-01 CGD and catalogue",
+      "material_set": "2,909 keyed RCSR nets and four IZA zeolites",
       "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/nets.rs",
-      "metric": "quotient graph invariants and identification"
+      "test": "crates/xtalforge-analysis/tests/validation_rcsr_cgd.rs",
+      "metric": "RCSR self-identification failures"
     },
     "python:mof_interpenetrate": {
       "status": "done",
