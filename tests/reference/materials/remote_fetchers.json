@@ -1,0 +1,87 @@
+{
+  "generator": "scripts/reference/materials/remote_fetchers.py",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "pymatgen": "2026.10.24",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/remote_fetchers.py",
+  "inputs": [
+    {
+      "path": "crates/xtalforge/tests/fixtures/remote/cod-1000041.cif",
+      "sha256": "0bcd6c330ab41e08fc3cc8b1c7b3edbc11655ec39cc0afad185883cd96f8df91"
+    },
+    {
+      "path": "crates/xtalforge/tests/fixtures/remote/cod-1000043.cif",
+      "sha256": "728fc6eeed04bd9f81515d4a6dd5de3af2c3265de76e14b86f5bdf0836e30e6f"
+    },
+    {
+      "path": "crates/xtalforge/tests/fixtures/remote/materials-project-mp-149.json",
+      "sha256": "2c0ba4ac2bd95e56daa4dfefd423a7c46fd836ffb8e5d268d92e392c525abf2a"
+    },
+    {
+      "path": "crates/xtalforge/tests/fixtures/remote/optimade-mp-149.json",
+      "sha256": "d33e6102086c746dd786020eb078f0462b713d04b022cab70782f89fcaa67122"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/materials/caf2.cif",
+      "sha256": "728fc6eeed04bd9f81515d4a6dd5de3af2c3265de76e14b86f5bdf0836e30e6f"
+    },
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "angstrom": 1e-06,
+    "relative": 1e-06
+  },
+  "cases": [
+    {
+      "kind": "recorded-response",
+      "provider": "cod",
+      "id": "1000041",
+      "response": "crates/xtalforge/tests/fixtures/remote/cod-1000041.cif",
+      "catalogue": "tests/materials/nacl.cif",
+      "matched": true,
+      "rms": 0.0,
+      "atom_count": 8
+    },
+    {
+      "kind": "recorded-response",
+      "provider": "cod",
+      "id": "1000043",
+      "response": "crates/xtalforge/tests/fixtures/remote/cod-1000043.cif",
+      "catalogue": "tests/materials/caf2.cif",
+      "matched": true,
+      "rms": 0.0,
+      "atom_count": 12
+    },
+    {
+      "kind": "recorded-response",
+      "provider": "optimade",
+      "id": "mp-149",
+      "response": "crates/xtalforge/tests/fixtures/remote/optimade-mp-149.json",
+      "catalogue": "tests/corpus/simple/Si.cif",
+      "matched": true,
+      "rms": 0.0,
+      "atom_count": 2
+    },
+    {
+      "kind": "recorded-response",
+      "provider": "materials-project",
+      "id": "mp-149",
+      "response": "crates/xtalforge/tests/fixtures/remote/materials-project-mp-149.json",
+      "catalogue": "tests/corpus/simple/Si.cif",
+      "matched": true,
+      "rms": 0.0,
+      "atom_count": 2
+    }
+  ]
+}
