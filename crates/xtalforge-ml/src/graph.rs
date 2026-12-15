@@ -166,6 +166,14 @@ pub fn crystal_graph(structure: &Structure, options: &GraphOptions) -> Result<Cr
     });
     let mut truncated = false;
     if let Some(limit) = options.max_neighbors {
+        edges.sort_by(|left, right| {
+            left.0
+                .0
+                .cmp(&right.0.0)
+                .then_with(|| left.2.total_cmp(&right.2))
+                .then_with(|| left.0.1.cmp(&right.0.1))
+                .then_with(|| left.0.2.cmp(&right.0.2))
+        });
         let mut counts = vec![0usize; p1.atoms.len()];
         let mut kept = Vec::with_capacity(edges.len());
         for edge in edges {
@@ -178,6 +186,13 @@ pub fn crystal_graph(structure: &Structure, options: &GraphOptions) -> Result<Cr
             }
         }
         edges = kept;
+        edges.sort_by(|left, right| {
+            left.0
+                .0
+                .cmp(&right.0.0)
+                .then_with(|| left.0.1.cmp(&right.0.1))
+                .then_with(|| left.0.2.cmp(&right.0.2))
+        });
     }
     let elements: Vec<String> = p1.atoms.iter().map(|atom| atom.element.clone()).collect();
     let mut atomic_numbers = Vec::with_capacity(elements.len());
