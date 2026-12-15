@@ -10196,42 +10196,44 @@
     },
     "parity:orderings": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "test": "crates/xtalforge-analysis/tests/validation_derivatives.rs",
+      "tolerance": 1e-08,
+      "unit": "eV",
       "oracle": [
-        "L0"
+        "L2"
       ],
-      "reference": "the ordering fixture",
-      "material_set": "the disorder fixture",
-      "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/features.rs",
-      "metric": "orderings are ranked and assigned"
+      "reference": "pymatgen 2026.10.24 OrderDisorderedStructureTransformation",
+      "material_set": "Na/Ca/Cl ordering cell with explicit charges",
+      "metric": "same ranked order and absolute Ewald energy error",
+      "tier": "ci"
     },
     "parity:derivative_structures": {
       "status": "done",
-      "tolerance": 1e-12,
+      "test": "crates/xtalforge-analysis/tests/validation_derivatives.rs",
+      "tolerance": 0.5,
       "unit": "count",
       "oracle": [
-        "L0"
+        "L2",
+        "L3"
       ],
-      "reference": "the derivative fixture",
-      "material_set": "the disorder fixture",
-      "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/derivative.rs",
-      "metric": "derivative structures are symmetry-distinct"
+      "reference": "enumlib 2.0.6, pymatgen 2026.10.24 and Hart-Forcade tables (PRB 77, 224115; PRB 80, 014120)",
+      "material_set": "fcc, bcc and hcp binary and ternary parents up to 8 atoms per cell",
+      "metric": "exact part and fixed-occupancy derivative counts",
+      "tier": "ci"
     },
     "parity:disorder": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "test": "crates/xtalforge-analysis/tests/validation_derivatives.rs",
+      "tolerance": 0.0001,
+      "unit": "relative",
       "oracle": [
-        "L0"
+        "L2",
+        "L3"
       ],
-      "reference": "the disorder fixture",
-      "material_set": "the disorder fixture",
-      "tier": "ci",
-      "test": "crates/xtalforge-analysis/tests/disorder.rs",
-      "metric": "disorder groups and composition are reported"
+      "reference": "pymatgen 2026.10.24 and enumlib 2.0.6",
+      "material_set": "six fcc, bcc and hcp alloy parents",
+      "metric": "occupancy, composition and density agreement",
+      "tier": "ci"
     },
     "python:orderings": {
       "status": "done",

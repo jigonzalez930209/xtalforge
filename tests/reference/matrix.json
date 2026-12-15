@@ -4475,14 +4475,15 @@
       "symbol": "derivative_structures",
       "subtask": "24.6.4",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/derivative.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_derivatives.rs",
       "oracle": [
-        "L0"
+        "L2",
+        "L3"
       ],
-      "reference": "the derivative fixture",
-      "material_set": "the disorder fixture",
-      "metric": "derivative structures are symmetry-distinct",
-      "tolerance": 1e-12,
+      "reference": "enumlib 2.0.6, pymatgen 2026.10.24 and Hart-Forcade tables (PRB 77, 224115; PRB 80, 014120)",
+      "material_set": "fcc, bcc and hcp binary and ternary parents up to 8 atoms per cell",
+      "metric": "exact part and fixed-occupancy derivative counts",
+      "tolerance": 0.5,
       "unit": "count",
       "tier": "ci"
     },
@@ -4579,15 +4580,16 @@
       "symbol": "disorder",
       "subtask": "24.6.4",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/disorder.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_derivatives.rs",
       "oracle": [
-        "L0"
+        "L2",
+        "L3"
       ],
-      "reference": "the disorder fixture",
-      "material_set": "the disorder fixture",
-      "metric": "disorder groups and composition are reported",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "reference": "pymatgen 2026.10.24 and enumlib 2.0.6",
+      "material_set": "six fcc, bcc and hcp alloy parents",
+      "metric": "occupancy, composition and density agreement",
+      "tolerance": 0.0001,
+      "unit": "relative",
       "tier": "ci"
     },
     {
@@ -6315,15 +6317,15 @@
       "symbol": "orderings",
       "subtask": "24.6.4",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/features.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_derivatives.rs",
       "oracle": [
-        "L0"
+        "L2"
       ],
-      "reference": "the ordering fixture",
-      "material_set": "the disorder fixture",
-      "metric": "orderings are ranked and assigned",
-      "tolerance": 1e-12,
-      "unit": "count",
+      "reference": "pymatgen 2026.10.24 OrderDisorderedStructureTransformation",
+      "material_set": "Na/Ca/Cl ordering cell with explicit charges",
+      "metric": "same ranked order and absolute Ewald energy error",
+      "tolerance": 1e-08,
+      "unit": "eV",
       "tier": "ci"
     },
     {
