@@ -15,6 +15,7 @@ pub mod layer;
 pub mod layer_groups;
 pub mod magnetic;
 pub mod matcher;
+mod matcher_assignment;
 mod matcher_canonical;
 mod matcher_lattice;
 pub mod molecular;

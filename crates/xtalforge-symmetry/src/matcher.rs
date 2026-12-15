@@ -14,6 +14,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Lattice, Site, Structure, StructureBuilder};
 
+use crate::matcher_assignment::hungarian;
 use crate::matcher_canonical::prepare;
 use crate::matcher_lattice::find_integer_mappings;
 
@@ -443,64 +444,6 @@ fn assign(
     }
     let rms = (squared / n as f64).sqrt();
     Some((mapping, rms))
-}
-
-fn hungarian(cost: &[Vec<f64>]) -> Vec<usize> {
-    let n = cost.len();
-    let mut u = vec![0.0_f64; n + 1];
-    let mut v = vec![0.0_f64; n + 1];
-    let mut p = vec![0usize; n + 1];
-    let mut way = vec![0usize; n + 1];
-    for row in 1..=n {
-        p[0] = row;
-        let mut column = 0usize;
-        let mut minimum = vec![f64::INFINITY; n + 1];
-        let mut used = vec![false; n + 1];
-        loop {
-            used[column] = true;
-            let current_row = p[column];
-            let mut delta = f64::INFINITY;
-            let mut next_column = 0usize;
-            for candidate in 1..=n {
-                if used[candidate] {
-                    continue;
-                }
-                let value = cost[current_row - 1][candidate - 1] - u[current_row] - v[candidate];
-                if value < minimum[candidate] {
-                    minimum[candidate] = value;
-                    way[candidate] = column;
-                }
-                if minimum[candidate] < delta {
-                    delta = minimum[candidate];
-                    next_column = candidate;
-                }
-            }
-            for candidate in 0..=n {
-                if used[candidate] {
-                    u[p[candidate]] += delta;
-                    v[candidate] -= delta;
-                } else {
-                    minimum[candidate] -= delta;
-                }
-            }
-            column = next_column;
-            if p[column] == 0 {
-                break;
-            }
-        }
-        while column != 0 {
-            let previous = way[column];
-            p[column] = p[previous];
-            column = previous;
-        }
-    }
-    let mut assignment = vec![0usize; n];
-    for column in 1..=n {
-        if let Some(slot) = assignment.get_mut(p[column].saturating_sub(1)) {
-            *slot = column - 1;
-        }
-    }
-    assignment
 }
 
 fn compatible(first: &str, second: &str, comparator: SpeciesComparator) -> bool {
