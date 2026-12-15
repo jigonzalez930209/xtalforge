@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Node entry and Web Worker contracts (Task 24.14.7): `js/node.js` now
+  initializes the WASM module synchronously for Node and calls the real
+  snake-case structure methods, round-tripping CIF, POSCAR and JSON files.
+  `js/worker.js` exposes a testable `handle` envelope for supercell, slab,
+  P1, PXRD and symmetry operations that matches the direct object API and
+  reports malformed requests; `tests/node_worker.mjs` runs both contracts in
+  `scripts/check-surfaces.sh`.
 - Optimizer and scan validation (Task 24.7.4): a four-atom dihedral scan
   against the analytic torsion potential `0.5 (1 - cos(2 phi))` follows the
   curve within 0.05 degrees and 1e-4 eV with both L-BFGS and FIRE and finds
