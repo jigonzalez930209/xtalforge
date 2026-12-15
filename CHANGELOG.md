@@ -177,13 +177,20 @@ essential release, then `0.x.y`).
 - Ewald against pymatgen (Task 24.7.2): NaCl, CsCl, ZnS, CaF2, ZnO and
   MgO match `EwaldSummation` at 1e-7 relative. The QEq/EQeq/EEQ charge
   comparison is tracked as Task 24.7.9.
-- Interstitial validation (Task 24.6.11): six materials match the
-  pymatgen-analysis-defects Voronoi sites in count and symmetry-equivalent
-  position at 1e-2 Angstrom. Rutile and quartz clustering is tracked as
-  24.6.12.
+- Interstitial validation and symmetry clustering (Tasks 23.2.10/24.6.11/
+  24.6.12): Voronoi vertices are coalesced, clearance-filtered, single-linkage
+  clustered with periodic averaging and grouped with the pymatgen
+  `StructureMatcher` tolerances (unimodular lattice mappings, Hungarian site
+  assignment, normalized site tolerance) while caching exact host symmetry
+  orbits. Rutile and quartz now match the pymatgen-analysis-defects distinct
+  sites, and `validation_interstitials.rs` matches all eight catalogue
+  materials in count and symmetry-equivalent position at 1e-2 Angstrom. The
+  fixture (Task 24.6.11) originally covered six materials; the matrix remains
+  at 887 done and 29 pending rows.
 - Point-defect orbit validation (Task 24.6.3): vacancy and substitution
   counts match the pymatgen/spglib orbits on all 35 catalogue materials,
-  including per-element counts. Interstitials are tracked as Task 24.6.11.
+  including per-element counts, and the eight-material interstitial
+  comparison closes Task 24.6.3.
 - Wulff shape validation (Task 24.6.2): the construction now places faces
   at the unit normal, matching pymatgen volume, area, shape factor,
   anisotropy and energy-resolved fractions on cube and tetragonal sets.
