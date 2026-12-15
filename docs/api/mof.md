@@ -167,5 +167,8 @@ The crate also exposes documented geometric helpers:
 - `mof_screen(path, guest="CO2", spacing=0.8, samples=100, limit=0)`: cleans,
   deconstructs and computes descriptors, pores and Henry coefficients for a
   database. Rust `screen_database`, CLI `mof database screen`.
-- `mof_deduplicate(structures)`: MOFkey first, structure matcher for ties.
-  Rust `deduplicate`, CLI `mof database deduplicate`.
+- `mof_deduplicate(structures)`: MOFkey first, structure matcher for ties;
+  structures with different P1 element counts are skipped before the matcher.
+  Rust `deduplicate`, CLI `mof database deduplicate`. The partition is
+  validated against pymatgen `StructureMatcher` on the CoRE MOF 2019 subset
+  plus translated copies in `crates/xtalforge-mof/tests/validation_dedup.rs`.
