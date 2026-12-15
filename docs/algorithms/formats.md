@@ -34,8 +34,11 @@ column correctly. GEN is `C` (cluster), `S` (Cartesian supercell) or `F`
 ## Grids and trajectories
 
 `Grid3` stores origin, three step vectors, shape and x-fastest data. Cube files
-use Bohr for the header and coordinates; a negative voxel count switches the
-step unit to Angstrom. XY patterns are two or three whitespace columns.
+use the Gaussian header (atom count and origin, then three voxel lines) with
+Bohr coordinates; a negative first voxel count switches the step unit to
+Angstrom and a negative atom count skips the dataset-id line. Cube values are
+z-fastest in the file and transposed into the x-fastest `Grid3`; writer values
+carry 17 digits. XY patterns are two or three whitespace columns.
 `Trajectory` keeps elements and atom order fixed across frames; multi-frame
 extended XYZ carries `Lattice`, `energy`, `step` and arbitrary key/value info.
 
@@ -50,6 +53,8 @@ between frames is refused before any frame is returned.
 VASP XDATCAR is read as a fixed-cell trajectory: the positive scale multiplies
 the three lattice rows, the species/count lines expand the element sequence,
 and each `Direct configuration=` block supplies fractional coordinates.
+Repeated header blocks (ASE's writer) are accepted when the cell and species
+agree; `write_xdatcar` emits one fixed-cell header and all frames.
 `Cartesian configuration=` is converted through the cell. A negative VASP
 scale (target volume) is refused rather than guessed.
 
