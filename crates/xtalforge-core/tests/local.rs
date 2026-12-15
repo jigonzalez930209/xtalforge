@@ -128,5 +128,10 @@ fn fingerprint_compares_like_structures() {
 #[test]
 fn bond_angle_distribution_is_not_empty() {
     let angles = bond_angle_distribution(&bcc(), 4.0, 2.0).unwrap();
-    assert!(angles.counts.iter().sum::<f64>() > 0.0);
+    assert_eq!(angles.counts.len(), 90);
+    assert_eq!(angles.angle.len(), 90);
+    assert!((angles.angle[0] - 1.0).abs() < 1e-12);
+    let total: f64 = angles.counts.iter().sum();
+    assert!(total.abs() > 1.0, "angle total {total}");
+    assert!(angles.counts.iter().any(|count| count.abs() > 1.0));
 }

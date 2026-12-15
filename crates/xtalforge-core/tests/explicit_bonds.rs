@@ -44,7 +44,7 @@ fn explicit_removal_removes_a_perceived_bond() {
         })
         .build()
         .unwrap();
-    assert!(structure.bond_graph().unwrap().bonds.is_empty());
+    assert_eq!(structure.bond_graph().unwrap().bonds.len(), 0);
 }
 
 #[test]
