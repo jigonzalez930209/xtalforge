@@ -2326,11 +2326,25 @@ Rules:
 - [ ] 24.15.2 Burn-down to zero
   Description: the test-strength baseline (24.0.5) is empty; every surviving
   mutant (24.0.8) is killed or justified; the coverage floors hold.
-- [ ] 24.15.3 Known subsets reconciled
+- [x] 24.15.3 Known subsets reconciled
   Description: every L3 benchmark deviation and every documented subset is
   either closed or recorded in `docs/roadmap/index.md` "Known subsets" with
   its measured size; nothing is presented as parity that the report does not
   show.
+  Result: the `Known subsets` section was rewritten against the current
+  tree: closed items removed (indexing demo, SQS icet, GFN engine selection,
+  magnetic form factors, MAGNDATA expansion, complete rod/layer catalogues),
+  open subsets measured and tied to their tasks (full external archives, GSAS-II
+  and NIST data, Zeo++ LCD/PLD errors on 5 MOFs, GCMC/RASPA loading gaps,
+  MOFid ABAVIJ gap, PORMAKE 2,129/867 bundle versus 6/8 curated, 19
+  prototypes, 48 ionic radii, 49 fragments, SMILES 1,000/1,000 and geometry
+  643 embedded, YAML 31/406, ML 90-CIF campaign skips, 50-case magnetic
+  fixture, Ewald conventions, 19 weak tests, open coverage/mutation/fuzz and
+  parity exceptions). `docs/algorithms/coverage.md` and
+  `docs/algorithms/external-validation.md` were reconciled with the current
+  DFTB+/xTB fixture and detailed-balance GCMC/RASPA export status, and the
+  duplicated HKUST-1 Zeo row was removed. `24.15.3` leaves the open scientific
+  tasks listed rather than presenting them as parity.
 - [ ] 24.15.4 Gate for 2.0
   Description: `scripts/validate.sh --tier full` and the `campaign` summary
   are green on the commit that becomes `v2.0.0-rc.1`; the release checklist
