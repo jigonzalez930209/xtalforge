@@ -167,3 +167,153 @@ fn an_ordered_structure_is_rejected() {
         .unwrap();
     assert!(multicomponent_sqs(&ordered, &ternary_options()).is_err());
 }
+
+fn two_sublattices() -> Structure {
+    StructureBuilder::new("two-sublattices", Lattice::cubic(4.0).unwrap())
+        .site(
+            Site::new("A1", "Na", [0.0, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .site(
+            Site::new("A2", "K", [0.0, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .site(
+            Site::new("B1", "Cl", [0.5, 0.5, 0.5])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .site(
+            Site::new("B2", "Br", [0.5, 0.5, 0.5])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .build()
+        .unwrap()
+}
+
+#[test]
+fn multiple_sublattices_are_reproducible_and_preserve_each_group() {
+    let options = MulticomponentSqsOptions {
+        supercell: [2, 1, 1],
+        seed: 17,
+        cutoff: 4.5,
+        iterations: 300,
+        max_order: 3,
+        ..MulticomponentSqsOptions::default()
+    };
+    let first = multicomponent_sqs(&two_sublattices(), &options).unwrap();
+    let second = multicomponent_sqs(&two_sublattices(), &options).unwrap();
+    assert_eq!(first, second);
+    assert_eq!(first.assignment.len(), 4);
+    assert_eq!(first.species, vec!["Br", "Cl", "K", "Na"]);
+    assert_eq!(first.fractions.len(), 4);
+    for fraction in &first.fractions {
+        assert!((fraction - 0.25).abs() < 1e-12);
+    }
+    assert_eq!(
+        first
+            .assignment
+            .iter()
+            .filter(|label| *label == "Na" || *label == "K")
+            .count(),
+        2
+    );
+    assert_eq!(
+        first
+            .assignment
+            .iter()
+            .filter(|label| *label == "Cl" || *label == "Br")
+            .count(),
+        2
+    );
+    assert_eq!(
+        first
+            .assignment
+            .iter()
+            .filter(|label| *label == "Na")
+            .count(),
+        1
+    );
+    assert_eq!(
+        first
+            .assignment
+            .iter()
+            .filter(|label| *label == "K")
+            .count(),
+        1
+    );
+    assert!(!first.pair_shells.is_empty());
+    assert!(!first.triplet_shells.is_empty());
+    assert!(first.objective.is_finite());
+    assert!(first.structure.sites().len() == 4);
+}
+
+#[test]
+fn split_positions_in_one_group_are_supported() {
+    let structure = StructureBuilder::new("split", Lattice::cubic(5.0).unwrap())
+        .site(
+            Site::new("A1", "Na", [0.0, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap()
+                .with_disorder_group(1),
+        )
+        .site(
+            Site::new("A2", "K", [0.0, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap()
+                .with_disorder_group(1),
+        )
+        .site(
+            Site::new("A3", "Na", [0.25, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap()
+                .with_disorder_group(1),
+        )
+        .site(
+            Site::new("A4", "K", [0.25, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap()
+                .with_disorder_group(1),
+        )
+        .build()
+        .unwrap();
+    let options = MulticomponentSqsOptions {
+        supercell: [2, 1, 1],
+        seed: 3,
+        cutoff: 4.5,
+        iterations: 100,
+        max_order: 2,
+        ..MulticomponentSqsOptions::default()
+    };
+    let result = multicomponent_sqs(&structure, &options).unwrap();
+    assert_eq!(result.assignment.len(), 4);
+    assert_eq!(result.species, vec!["K", "Na"]);
+    assert_eq!(
+        result
+            .assignment
+            .iter()
+            .filter(|label| *label == "Na")
+            .count(),
+        2
+    );
+    assert_eq!(
+        result
+            .assignment
+            .iter()
+            .filter(|label| *label == "K")
+            .count(),
+        2
+    );
+    assert_eq!(result.structure.sites().len(), 4);
+}
