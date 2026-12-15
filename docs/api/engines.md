@@ -163,7 +163,10 @@ and parse the result through `ParserRegistry`; process launch is behind the
 `external` feature, and a dry run writes inputs only. `JobCheckpoint` records
 the typed state for restart/resume. `detect_failure`/`failure_catalogue` map
 SCF non-convergence, `ZBRENT`, walltime, out-of-memory and missing
-pseudopotential output to a corrective action. The CLI is
+pseudopotential output to a corrective action. The scripts pass `shellcheck`
+and `bash -n`, and recorded failing outputs are checked by
+`crates/xtalforge-engines/tests/validation_jobs.rs` against
+`tests/reference/materials/engine_jobs.json`. The CLI is
 `xtalforge engines script`; WASM/Python only write scripts because processes
 are host-side (recorded exception).
 
