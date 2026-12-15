@@ -288,16 +288,22 @@ impl Structure {
 #[cfg(feature = "full")]
 #[wasm_bindgen]
 impl Structure {
-    /// UFF energy in eV.
+    /// Returns the energy in eV from a registered calculator.
     ///
     /// # Errors
     ///
-    /// Returns a JavaScript `Error` when UFF cannot type the atoms.
-    pub fn ff_energy(&self) -> Result<f64, JsValue> {
-        let calculator =
-            xtalforge::ff::UffCalculator::new(xtalforge::ff::CalculatorOptions::default())
-                .map_err(|error| JsValue::from_str(&error.to_string()))?;
-        xtalforge::ff::Calculator::energy(&calculator, &self.inner)
+    /// Returns a JavaScript `Error` when the calculator cannot type the atoms
+    /// or the engine is unknown or unavailable.
+    pub fn ff_energy(&self, engine: Option<String>) -> Result<f64, JsValue> {
+        let registry = xtalforge::ff::CalculatorRegistry::builtin();
+        let name = engine
+            .unwrap_or_else(|| "uff".to_owned())
+            .trim()
+            .to_ascii_lowercase();
+        let calculator = registry
+            .build(&name, &xtalforge::ff::CalculatorOptions::default())
+            .map_err(|error| JsValue::from_str(&error.to_string()))?;
+        xtalforge::ff::Calculator::energy(&*calculator, &self.inner)
             .map_err(|error| JsValue::from_str(&error.to_string()))
     }
 }
