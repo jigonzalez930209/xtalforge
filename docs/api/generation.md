@@ -61,14 +61,18 @@ and WASM `random_search_info` use the native UFF calculator.
 
 `evolutionary_search` (CLI `generate evolve`) keeps a population, ranks it by
 energy per atom, and builds children with cut-and-splice crossover in the P1
-cell, a random displacement mutation and a lattice strain. Children are
-relaxed, deduplicated against the population and the best half survives. The
-search stops after `convergence_generations` without a better best energy.
+cell, a random displacement mutation and a lattice strain. Both parents are
+recentred to the cell centre before the cut, and children are rejected when
+they duplicate a parent or an accepted sibling. Children are relaxed and the
+best half survives. The search stops after `convergence_generations` without
+a better best energy.
 
 `search_workflow` (CLI `generate workflow`) emits a valid Phase 16 workflow
 whose `compute` step calls the agent `search` verb. `SearchCheckpoint` plus
 `run_checkpointed` resume a search from a JSON checkpoint; the checkpoint
 stores the options, the completed seed or generation count and the hits.
+Each chunk replays the original seed prefix, so a resumed run ends in exactly
+the same ranked hits as an uninterrupted run.
 
 ## Prototypes
 
