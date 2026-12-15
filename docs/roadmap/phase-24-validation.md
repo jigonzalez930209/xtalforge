@@ -1953,9 +1953,15 @@ Rules:
   by an HTML5 validator) each with an L0 contract test on its surface.
   Result (partial): the L0 contracts for `batch_api`, `structure_handle`,
   `structure_from_arrays`, `typed_arrays`, `typed_results`, `python_plugins`,
-  `report_renderers`, `set_threads`, `models` and `ml_backends` are backed by
-  their surface tests. `node_entry`, `wasm_worker` and the random
-  command-sequence/undo model test remain.
+  `report_renderers`, `set_threads`, `models`, `ml_backends`, `node_entry`
+  and `wasm_worker` are backed by their surface tests. `js/node.js` now loads
+  the WASM module synchronously via `initSync`, calls the real snake-case
+  methods and round-trips CIF/POSCAR/JSON; `js/worker.js` exposes a testable
+  `handle` function covering supercell, slab, P1, PXRD and symmetry with the
+  direct-object results and error envelopes. `tests/node_worker.mjs` checks
+  both wrappers; it runs in `scripts/check-surfaces.sh`. The random
+  command-sequence/undo model test and an HTML5 validator for the report
+  renderers remain.
 - [ ] 24.14.8 Performance against the reference libraries
   Description: keep the `benches/compare` gate and add rows for each Phase
   24 domain against the reference tool used here (spglib, pymatgen, ASE,
