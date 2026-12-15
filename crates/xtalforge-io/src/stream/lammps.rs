@@ -94,8 +94,8 @@ impl<R: BufRead> LammpsStream<R> {
         let element_column = columns.iter().position(|column| *column == "element");
         let type_column = columns.iter().position(|column| *column == "type");
         let (mode, x, y, z) = coordinate_columns(&columns)?;
-        let mut elements = Vec::with_capacity(count);
-        let mut frac = Vec::with_capacity(count);
+        let mut elements = Vec::with_capacity(count.min(1024));
+        let mut frac = Vec::with_capacity(count.min(1024));
         for _ in 0..count {
             let line = self.required("atom row")?;
             let values: Vec<&str> = line.split_whitespace().collect();
