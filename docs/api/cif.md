@@ -53,5 +53,5 @@ P1 contacts (MIL53 matches the 36 golden contacts); an unmatched contact is
 not added to the graph. A non-P1 explicit set is written back as a
 `_xtal_bond_p1_count` plus `_xtal_bond_atom_1`/`_xtal_bond_atom_2` index loop,
 and the reader checks the declared count against its own expansion. The fuzz target lives in
-`crates/xtalforge-io/fuzz`; inconsistency warnings beyond the unknown-symbol
+`fuzz/fuzz_targets/cif.rs`; inconsistency warnings beyond the unknown-symbol
 warning are not implemented.
