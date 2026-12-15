@@ -106,7 +106,9 @@ The server speaks JSON-RPC 2.0 over stdio (protocol `2024-11-05`), one tool
 per verb. `initialize` returns the protocol, the server name, the tool
 capability and an `instructions` string for clients that cannot read files
 from disk. `tools/list` builds each `inputSchema` from the same catalogue;
-`tools/call` returns the answer as text with `isError` set on failure. The full
+`tools/call` returns the answer as text with `isError` set on failure. Every
+answer validates against `tests/reference/agent/results.schema.json`; the
+`workflow_validate` result kind is `workflow_validation`. The full
 message set, error codes and lifecycle are in the
 [automation guide](../guide/automation#start-the-mcp-server).
 
