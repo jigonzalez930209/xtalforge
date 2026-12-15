@@ -350,9 +350,21 @@ named in the acceptance line.
   1 and 4 threads byte for byte for all three helpers and checks ordering and
   the positive-thread error. A GIL-release probe ticks concurrently while a
   200-item batch runs.
-- [ ] 23.3.3 `sci-form` GFN methods on every surface
+- [x] 23.3.3 `sci-form` GFN methods on every surface
   Description: CLI flag, Python and WASM calculator selection for the
   in-process GFN0/GFN1/GFN2 methods; removes that parity exception.
+  Result: the calculator-based force-field operations (`ff energy`, `optimize`,
+  `vibrations`, `thermo`, `ir`, `selection`, `prepare` and the CLI `raman`/
+  `ir-born`) select any registry calculator through CLI `--engine <name>`,
+  Python `engine=` and WASM `engine` (default `uff`); `Structure.ff_energy`
+  accepts the same optional selector on Python and WASM. The shipped CLI,
+  Python wheel and full WASM package enable the `sci-form` feature
+  (`wasm32` gets `getrandom/js` so sci-form builds in the browser), while an
+  un-featured build returns the registry's typed unavailable error. Tests
+  cover GFN0/GFN1/GFN2 water energies against the recorded values, GFN2
+  optimization, typed unknown-calculator errors, `ff_energy` object selection
+  and the parity exception removal; CLI, Python and WASM build and test with
+  the methods enabled.
 - [ ] 23.3.4 Optional threaded WASM build
   Description: a second package built with `wasm-bindgen-rayon` for
   cross-origin-isolated pages; same results as the single-threaded build
