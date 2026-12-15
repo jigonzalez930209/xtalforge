@@ -270,13 +270,13 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 0 | - | 1e-06 relative | - | not measured |
 | `parity:deform` | parity | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
-| `parity:derivative_structures` | parity | 24.6.4 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:derivative_structures` | parity | 24.6.4 | L2, L3 | enumlib 2.0.6, pymatgen 2026.10.24 and Hart-Forcade tables (PRB 77, 224115; PRB 80, 014120) | 0 | - | 0.5 count | - | not measured |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0 | - | 0.5 difference | - | not measured |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0 | - | 0.5 difference | - | not measured |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0 | - | 0.5 fraction | - | not measured |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0 | - | 0.001 angstrom | - | not measured |
 | `parity:diffraction_profiles` | parity | 24.5.3 | L1 | analytic laws and the documented preset table | 0 | - | 1e-12 relative | - | not measured |
-| `parity:disorder` | parity | 24.6.4 | L0 | the disorder fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:disorder` | parity | 24.6.4 | L2, L3 | pymatgen 2026.10.24 and enumlib 2.0.6 | 0 | - | 0.0001 relative | - | not measured |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:elastic_tensor` | parity | 24.7.3 | L1, L2 | pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit | 0 | - | 1e-06 relative | - | not measured |
@@ -376,7 +376,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 0 | - | 1e-09 absolute | - | not measured |
-| `parity:orderings` | parity | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
+| `parity:orderings` | parity | 24.6.4 | L2 | pymatgen 2026.10.24 OrderDisorderedStructureTransformation | 0 | - | 1e-08 eV | - | not measured |
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0 | - | 0.5 schema error | - | not measured |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |

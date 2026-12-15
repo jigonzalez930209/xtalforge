@@ -270,13 +270,13 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:dataset_parquet` | parity | 24.13.3 | L2 | pyarrow 26.0.1 and pandas 3.1.1 | 1e-06 relative | ci | done |
 | `parity:deform` | parity | 24.4.6 | L0 | x = F x analytic | 1e-12 angstrom | ci | done |
 | `parity:deprecation_warning` | parity | 24.14.7 | L0 | the deprecation inventory | 1e-12 count | ci | done |
-| `parity:derivative_structures` | parity | 24.6.4 | L0 | the derivative fixture | 1e-12 count | ci | done |
+| `parity:derivative_structures` | parity | 24.6.4 | L2, L3 | enumlib 2.0.6, pymatgen 2026.10.24 and Hart-Forcade tables (PRB 77, 224115; PRB 80, 014120) | 0.5 count | ci | done |
 | `parity:detect_layer_symmetry` | parity | 24.3.7 | L2 | pyxtal 1.1.5 | 0.5 difference | ci | done |
 | `parity:detect_magnetic_symmetry` | parity | 24.3.5 | L2 | spglib 2.8.0, MAGNDATA | 0.5 difference | ci | done |
 | `parity:detect_symmetry` | parity | 24.3.1 | L0, L2 | spglib 2.8.0 | 0.5 fraction | ci | done |
 | `parity:diagnose` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.001 angstrom | ci | done |
 | `parity:diffraction_profiles` | parity | 24.5.3 | L1 | analytic laws and the documented preset table | 1e-12 relative | ci | done |
-| `parity:disorder` | parity | 24.6.4 | L0 | the disorder fixture | 1e-12 count | ci | done |
+| `parity:disorder` | parity | 24.6.4 | L2, L3 | pymatgen 2026.10.24 and enumlib 2.0.6 | 0.0001 relative | ci | done |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
 | `parity:elastic_tensor` | parity | 24.7.3 | L1, L2 | pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit | 1e-06 relative | ci | done |
@@ -376,7 +376,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 1e-09 absolute | ci | done |
-| `parity:orderings` | parity | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
+| `parity:orderings` | parity | 24.6.4 | L2 | pymatgen 2026.10.24 OrderDisorderedStructureTransformation | 1e-08 eV | ci | done |
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:param_schema` | parity | 24.2.9 | L0, L2 | jsonschema 4.26.0 draft 2020-12 | 0.5 schema error | ci | done |
 | `parity:periodic_rmsd` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-06 angstrom | ci | done |
