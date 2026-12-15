@@ -18,6 +18,8 @@ use xtalforge_wasm::{
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const ZNO_CIF: &str = include_str!("../../../tests/materials/zno.cif");
+const QUARTZ_CIF: &str = include_str!("../../../tests/materials/quartz.cif");
 const SQS_CIF: &str = "data_sqs
 _cell_length_a 4
 _cell_length_b 4
@@ -230,6 +232,24 @@ fn slab_terminations_export() {
     let terms: Value = serde_json::from_str(&terms).expect("json");
     assert_eq!(terms["n_terminations"], 4);
     assert_eq!(terms["terminations"].as_array().map(Vec::len), Some(4));
+    let zno = slab_terminations(
+        ZNO_CIF,
+        "cif",
+        r#"{"h":1,"k":1,"l":0,"layers":2,"vacuum":10.0}"#,
+    )
+    .expect("zno terminations");
+    let zno: Value = serde_json::from_str(&zno).expect("json");
+    assert_eq!(zno["n_terminations"], 1);
+    let shift = zno["terminations"][0]["shift"].as_f64().expect("shift");
+    assert!((shift - 0.5).abs() < 1e-3, "{shift}");
+    let quartz = slab_terminations(
+        QUARTZ_CIF,
+        "cif",
+        r#"{"h":1,"k":0,"l":0,"layers":4,"vacuum":10.0}"#,
+    )
+    .expect("quartz terminations");
+    let quartz: Value = serde_json::from_str(&quartz).expect("json");
+    assert_eq!(quartz["n_terminations"], 9);
 }
 
 #[wasm_bindgen_test]
