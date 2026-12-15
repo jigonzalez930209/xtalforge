@@ -61,10 +61,10 @@ compares this table with the symbols each surface actually exports.
 | `ff_types` | 4 | done | done | done | done | UFF/UFF4MOF atom types (Task 4.2); CLI `ff types`, WASM `ff_types_info` |
 | `ff_ir` | 4 | done | done | done | done | IR spectrum from charges (Task 19.4); CLI `ff ir`, WASM `ff_ir_info` |
 | `ff_selection_rules` | 4 | done | done | done | done | IR/Raman selection rules from the point group (Task 24.10.9); CLI `ff selection`, WASM `ff_selection_rules_info` |
-| `ff_ir_born` | 4 | done | done | todo | todo | Born-charge IR (Task 19.4); Python and WASM still expose only the scalar-charge path |
-| `render` | 8 | done | done | todo | todo | SVG/PNG renderer (Task 8.2); CLI `render`, Python and WASM pending in Task 24.14.1 |
-| `script` | 3 | done | done | todo | todo | JSON command lists (Task 3.9); CLI `script`, Python and WASM pending in Task 24.14.1 |
-| `trajectory` | 3 | done | done | todo | todo | Multi-frame trajectories (Task 3.6); CLI `trajectory`, binding pending in Task 24.14.1 |
+| `ff_ir_born` | 4 | done | done | n/a | n/a | Born-charge IR (Task 19.4); recorded exception: Born tensors are external-engine input and Python/WASM expose the QEq `ff_ir` path, while Rust `ir_spectrum_with_born` and CLI `ff ir --born` provide the Born path |
+| `render` | 8 | done | done | n/a | n/a | SVG/PNG renderer (Task 8.2); recorded exception: file rendering stays CLI/Rust (`render`, `render_svg`), Python uses the widget and WASM returns scene buffers |
+| `script` | 3 | done | done | n/a | n/a | JSON command lists (Task 3.9); recorded exception: command replay stays Rust `Document::apply` and CLI `script`, while Python/WASM expose typed object and agent verbs |
+| `trajectory` | 3 | done | done | n/a | n/a | Multi-frame trajectories (Task 3.6); recorded exception: multi-frame file readers stay Rust/CLI, while Python passes frame strings to the widget and WASM works on one structure at a time |
 | `spacegroup` | 2 | done | done | done | done | Space-group catalogue browser with Wyckoff tables and reflection absences (Task 2.12/24.3.8); CLI `spacegroup`, Python `spacegroup`, WASM `spacegroup_info` |
 | `add_hydrogens` | 4 | done | done | done | done | Hydrogen placement (Task 4.6) |
 | `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions |
@@ -252,6 +252,10 @@ compares this table with the symbols each surface actually exports.
 | Workflow runner | WASM | Workflows read filesystem inputs and write checkpoint/output files; the browser has no filesystem | `workflow_schema`/`workflow_validate` style metadata can be added later |
 | Provenance embedding | WASM | CIF/extxyz/project files are written by the host | The text/JSON provenance record is available in Rust and Python |
 | Dataset files | CLI, WASM | Dataset files are a host filesystem container; CLI analysis commands stay per-structure | Rust `Dataset` and the Python pandas/polars view |
+| Born-charge IR (`ff_ir_born`) | Python, WASM | Born tensors are external-engine text/JSON input; the bindings expose the scalar-charge `ff_ir` spectrum and keep the Born path native | Rust `ir_spectrum_with_born` and CLI `ff ir --born` |
+| Static renderer (`render`) | Python, WASM | File-oriented SVG/PNG rendering needs host rasterization; Python uses the notebook widget and WASM returns scene buffers | CLI `render`; Rust `render_svg`/`render_png`; WASM `scene_buffers` |
+| Command-list replay (`script`) | Python, WASM | JSON command replay is a document-editing surface; the bindings expose typed object methods and agent verbs instead | Rust `Document::apply`; CLI `script`; Python/WASM agent verbs |
+| Multi-frame trajectory files (`trajectory`) | Python, WASM | Multi-frame format detection is a filesystem reader; Python feeds frame strings to the widget and WASM operates on one structure at a time | CLI `trajectory`; Rust `read_trajectory` |
 
 ## Open gaps: Rust-only capabilities
 

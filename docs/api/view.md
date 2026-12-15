@@ -1,7 +1,8 @@
 # View data
 
-The CLI `render` command writes SVG or PNG through the agent renderer; Python and
-WASM bindings are tracked in Task 24.14.1.
+The CLI `render` command writes SVG or PNG through the agent renderer;
+Python uses the widget and WASM returns scene buffers, as recorded in the
+parity exceptions.
 
 `xtalforge-view` has no windowing dependency: a viewer consumes `SceneData`.
 

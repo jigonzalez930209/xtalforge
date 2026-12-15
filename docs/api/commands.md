@@ -31,7 +31,7 @@ writes the new structure back; an invalid command leaves both untouched;
 
 `Document::new(structure)` starts clean. `apply(command, origin)`, `undo`,
 `redo`, `dirty`, `mark_clean`, `structure()`, `selection()` and the atom-group
-methods are the public state. `Origin` is `User`, `Script` or `Agent`. The CLI `script` command applies a JSON command list to a structure through the same document; Python and WASM bindings are tracked in Task 24.14.1.
+methods are the public state. `Origin` is `User`, `Script` or `Agent`. The CLI `script` command applies a JSON command list to a structure through the same document; Python and WASM expose the typed object methods and agent verbs instead, as recorded in the parity exceptions.
 
 ## Catalogue
 

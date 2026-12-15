@@ -31,7 +31,9 @@ contract and are documented below.
 The Rust facade, CLI, Python and WASM expose the same operations:
 `ff_energy`, `ff_optimize`, `ff_charges`, `ff_vibrations`, `ff_thermo`,
 `ff_types`, `ff_ir`, `ff_ir_born` and `ff_selection_rules` (the last one is Rust and CLI only until
-Task 24.14.1).
+Task 24.14.1). The selection rules are exposed on all four surfaces; the
+Born-charge path is a recorded Python/WASM exception in
+[the parity matrix](./parity.md).
 
 ## Charges
 
