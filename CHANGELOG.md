@@ -9,6 +9,15 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- SQS validation against icet (Task 24.6.5):
+  `tests/reference/materials/sqs_icet.json` records icet 4.0 `ClusterSpace`
+  cluster vectors for xtalforge binary and two-sublattice SQS structures and
+  the objective of icet's exhaustive SQS at the same size and cutoffs. The
+  binary fcc Na/K pair correlations and triplet match icet at 1e-10 and the
+  xtalforge objective `0.0277778` beats icet's `0.04`; the two-sublattice
+  case matches zero correlations and beats icet's `0.015625`. Covered by
+  `crates/xtalforge-analysis/tests/validation_sqs_icet.rs` and the
+  reproducible `scripts/reference/materials/sqs_icet.py` generator.
 - Global-search validation and search fixes (Task 24.11.6):
   `crates/xtalforge-generation/tests/validation_global_search.rs` recovers
   the LJ13 (-44.326747 vs -44.326801) and LJ38 (-173.928067 vs -173.928427)
