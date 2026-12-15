@@ -2616,12 +2616,12 @@
       "test": "crates/xtalforge-build/tests/validation_smiles_rdkit.rs",
       "tolerance": 1e-12,
       "unit": "mismatches",
-      "metric": "22-molecule exact graphs, 1,000-molecule ChemBL campaign and the OpenSMILES conformance set",
+      "metric": "22-molecule exact graphs, 1000/1000 isomeric ChemBL SMILES and the OpenSMILES conformance set",
       "oracle": [
         "L2"
       ],
       "reference": "RDKit 2026.9.3",
-      "material_set": "22 molecules",
+      "material_set": "22 molecules, 1,000 ChemBL molecules and 46 OpenSMILES cases",
       "tier": "ci"
     },
     "parity:sketch_roundtrip": {
@@ -2629,12 +2629,12 @@
       "test": "crates/xtalforge-build/tests/validation_smiles_rdkit.rs",
       "tolerance": 1e-12,
       "unit": "mismatches",
-      "metric": "22-molecule exact graphs, 1,000-molecule ChemBL campaign and the OpenSMILES conformance set",
+      "metric": "22-molecule exact graphs, 1000/1000 isomeric ChemBL SMILES and the OpenSMILES conformance set",
       "oracle": [
         "L2"
       ],
       "reference": "RDKit 2026.9.3",
-      "material_set": "22 molecules",
+      "material_set": "22 molecules, 1,000 ChemBL molecules and 46 OpenSMILES cases",
       "tier": "ci"
     },
     "parity:phonon_dos_neutron": {
@@ -8364,10 +8364,10 @@
         "L0"
       ],
       "reference": "the SMILES fixture",
-      "material_set": "MOF-5, SG 227 and benzene fixtures",
+      "material_set": "benzene and chiral ring-closure SMILES",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/usability.rs",
-      "metric": "benzene SMILES round-trips through the sketch command"
+      "metric": "benzene and chiral ring SMILES round-trip through the sketch command"
     },
     "cli:skill list": {
       "status": "done",
@@ -9626,10 +9626,10 @@
         "L0"
       ],
       "reference": "the SMILES fixture",
-      "material_set": "Si, carbon and engine fixtures",
+      "material_set": "benzene and chiral ring-closure SMILES",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_usability.py",
-      "metric": "benzene sketch round-trips"
+      "metric": "benzene and chiral ring sketch round-trips"
     },
     "wasm:molecule_from_smiles": {
       "status": "done",
@@ -9652,10 +9652,10 @@
         "L0"
       ],
       "reference": "the SMILES fixture",
-      "material_set": "Si, carbon and engine fixtures",
+      "material_set": "benzene and chiral ring-closure SMILES",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase11.rs",
-      "metric": "benzene sketch round-trips"
+      "metric": "benzene and chiral ring sketch round-trips"
     },
     "python:build_carbon": {
       "status": "done",
