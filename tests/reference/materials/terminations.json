@@ -29,7 +29,8 @@
   "created": "2026-12-10",
   "machine": "reference-container",
   "tolerances": {
-    "terminations_exact": 0.5
+    "terminations_exact": 0.5,
+    "terminations_shift_fraction": 0.001
   },
   "cases": [
     {
@@ -40,6 +41,12 @@
         0
       ],
       "n_terminations": 4,
+      "shifts": [
+        0.125,
+        0.375,
+        0.625,
+        0.875
+      ],
       "terminations": [
         [
           "Si"
@@ -63,6 +70,10 @@
         0
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
       "terminations": [
         [
           "Si"
@@ -80,6 +91,10 @@
         1
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.375,
+        0.875
+      ],
       "terminations": [
         [
           "Si"
@@ -97,6 +112,10 @@
         0
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
       "terminations": [
         [
           "Cl",
@@ -116,6 +135,10 @@
         0
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
       "terminations": [
         [
           "Cl",
@@ -135,6 +158,10 @@
         1
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
       "terminations": [
         [
           "Cl"
@@ -152,6 +179,14 @@
         0
       ],
       "n_terminations": 6,
+      "shifts": [
+        0.10894999999999998,
+        0.25,
+        0.39105,
+        0.60895,
+        0.75,
+        0.89105
+      ],
       "terminations": [
         [
           "O"
@@ -181,6 +216,10 @@
         1
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
       "terminations": [
         [
           "O",
@@ -200,6 +239,11 @@
         0
       ],
       "n_terminations": 3,
+      "shifts": [
+        0.21789999999999998,
+        0.49999999999999994,
+        0.7821
+      ],
       "terminations": [
         [
           "O"
@@ -221,6 +265,10 @@
         0
       ],
       "n_terminations": 2,
+      "shifts": [
+        0.0,
+        0.5
+      ],
       "terminations": [
         [
           "O",
@@ -240,6 +288,12 @@
         1
       ],
       "n_terminations": 4,
+      "shifts": [
+        0.19095,
+        0.44094999999999995,
+        0.69095,
+        0.94095
+      ],
       "terminations": [
         [
           "O"
@@ -256,6 +310,24 @@
       ]
     },
     {
+      "file": "tests/materials/zno.cif",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "n_terminations": 1,
+      "shifts": [
+        0.5
+      ],
+      "terminations": [
+        [
+          "O",
+          "Zn"
+        ]
+      ]
+    },
+    {
       "file": "tests/materials/quartz.cif",
       "hkl": [
         0,
@@ -263,6 +335,66 @@
         1
       ],
       "n_terminations": 9,
+      "shifts": [
+        0.059456666666666644,
+        0.16666666666666663,
+        0.2738766666666666,
+        0.39279,
+        0.4999999999999999,
+        0.6072099999999998,
+        0.7261233333333332,
+        0.8333333333333331,
+        0.9405433333333332
+      ],
+      "terminations": [
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/quartz.cif",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "n_terminations": 9,
+      "shifts": [
+        0.07298000000000004,
+        0.20677,
+        0.34056,
+        0.441635,
+        0.5,
+        0.558365,
+        0.65944,
+        0.7932299999999999,
+        0.92702
+      ],
       "terminations": [
         [
           "O"
