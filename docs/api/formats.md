@@ -2,9 +2,10 @@
 
 `read_poscar(text)` and `write_poscar(structure)` cover VASP POSCAR/CONTCAR:
 comment, positive scale or negative target volume, lattice rows, species and
-counts, `Selective dynamics`, and Direct or Cartesian coordinates. A file
-without a species line is refused explicitly (VASP 4 carries species only in
-POTCAR).
+counts, `Selective dynamics`, and Direct or Cartesian coordinates. The writer
+groups coordinates into the declared species blocks even when the input sites
+interleave species. A file without a species line is refused explicitly
+(VASP 4 carries species only in POTCAR).
 
 `read_xyz(text)` and `write_xyz(structure)` cover plain and extended XYZ. An
 extended file with `Lattice="..."` keeps its cell; a plain file becomes a P1
