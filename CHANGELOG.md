@@ -9,6 +9,21 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- RCSR CGD, IZA and catenation validation (Task 24.8.5):
+  `tests/reference/materials/rcsr_cgd.json` (from
+  `scripts/reference/materials/rcsr_cgd.py`) records the expansion of all
+  2,909 keyed RCSR CGD entries using gemmi 0.7.5 3-D groups and the 17 plane
+  groups (136,800 nodes, 284,887 edges, 68 keyed ambiguous names in 33 shared
+  fingerprint groups), the four simplified IZA CIFs and the cited Blatov
+  catenation cases. `validation_rcsr_cgd.rs` identifies every keyed net as
+  itself, checks LTA/FAU/SOD as `lta`/`fau`/`sod` (MFI is absent from the
+  2019-06-01 snapshot and returns `unknown`), validates LTA/FAU T-net
+  contraction and the Blatov Classes Ia/IIa/III; `validation_interpenetration.rs`
+  matches the recorded MOF-5/ZIF-8 twofold site counts 212/276 with cell, P1
+  form and shifted positions. Fixed the two-connected contraction shift
+  composition (outgoing minus incoming) discovered by the IZA contraction
+  check. The validation matrix rows for `net_invariants`, `net_contraction`
+  and `mof_interpenetrate` now point at these fixtures.
 - Phase 24 performance rows (Task 24.14.8): `benches/compare/phase24.py` adds
   matching, slab, UFF, MOF build, neutron powder, nanotube, VASP parse and
   SOAP benchmarks with pymatgen, Open Babel, ASE and DScribe references,
