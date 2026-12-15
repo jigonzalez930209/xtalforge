@@ -9,6 +9,18 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Cross-surface validation closure (Task 24.14.1): the last 24 validation
+  matrix rows are covered by
+  `crates/xtalforge-cli/tests/{analysis_zeo,external_engines,models_cache}.rs`,
+  the extended `mof_platform.rs` and Python `test_mof_platform.py`, and the
+  WASM `remote.mjs` contract (default/`initSync` init, `Structure.fromText`,
+  `WasmDocument`, recorded `fetch_cod`/`fetch_optimade` and gzip
+  `fetch_data_bundle`). `scripts/check-surfaces.sh` runs the WASM contract.
+  The matrix is **919/919 done** with zero pending rows, and the four
+  remaining Python/WASM gaps (`ff_ir_born`, `render`, `script`, `trajectory`)
+  are recorded as explicit exceptions in `docs/api/parity.md` with their
+  CLI/Rust alternatives. `scripts/reference/matrix/build.py` now resolves
+  `24.14.x` metadata from the two-component prefix instead of `24.1`.
 - Engine output and electronic-structure validation (Task 24.12.2):
   `tests/reference/materials/engine_outputs.json` (from
   `scripts/reference/materials/engine_outputs.py`) records four unmodified
