@@ -29,6 +29,20 @@ def test_matcher_and_miller_indices() -> None:
         tuple(index["hkl"]) == (1, 0, 0) and index["multiplicity"] == 6
         for index in indices
     )
+    from pathlib import Path
+
+    magnesium = (
+        Path(__file__).parents[3] / "tests" / "materials" / "mg.cif"
+    ).read_text(encoding="utf-8")
+    hexagonal = xtalforge.unique_miller_indices(
+        magnesium, max_index=3, symprec=0.01
+    )
+    assert len(hexagonal) == 29
+    assert any(
+        tuple(index["hkl"]) == (1, 0, 0) and index["multiplicity"] == 6
+        for index in hexagonal
+    )
+    assert not any(tuple(index["hkl"]) == (0, 1, 0) for index in hexagonal)
 
 
 def test_deform_and_rattle_are_deterministic() -> None:
