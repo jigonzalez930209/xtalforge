@@ -19,6 +19,7 @@ for 2.0 (Task 17.1). The deprecation mechanism is documented in
 | Random seed | `seed` | `--seed` | `seed=` | `seed` in options JSON | required for determinism |
 | Temperature (K) | `WidomOptions::temperature` | `--temperature` | `temperature=` | `temperature` | adsorption only |
 | Pressure (bar) | `GcmcOptions::pressures` | `--pressures` | `pressures=` | `pressures` | adsorption only |
+| Calculator selection | `CalculatorRegistry::build` name | `--engine` | `engine=` | `engine` | registry names `uff`, `gfn0`, `gfn1`, `gfn2` |
 
 ## Deprecated aliases
 

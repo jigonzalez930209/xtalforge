@@ -53,13 +53,13 @@ compares this table with the symbols each surface actually exports.
 | `project_pack` | 3 | done | done | done | done | Project archives (Task 3.7); Rust `write_project`, CLI `project` |
 | `workspace_archive` | 3 | done | n/a | done | done | In-memory workspace (Task 3.12.3); the CLI reads `run.json` directly |
 | `prepare` | 4 | done | done | done | done | Preparation pipeline (Task 4.7); Python `ff_prepare`, WASM `ff_prepare_info` |
-| `ff_energy` | 4 | done | done | done | done | UFF/UFF4MOF energy (Task 4.2); CLI `ff energy`, WASM `ff_energy` |
-| `ff_optimize` | 4 | done | done | done | done | FIRE/L-BFGS/minimize (Task 4.5); CLI `ff optimize`, WASM `ff_optimize_info` |
+| `ff_energy` | 4 | done | done | done | done | UFF/UFF4MOF or in-process GFN energy (Tasks 4.2, 23.3.3); CLI `ff energy --engine`, Python/WASM `engine` selection; WASM `ff_energy` |
+| `ff_optimize` | 4 | done | done | done | done | FIRE/L-BFGS/minimize (Task 4.5); calculator selection (`uff` or `gfn2` forces) on every surface; WASM `ff_optimize_info` |
 | `ff_charges` | 4 | done | done | done | done | QEq/EQeq charges (Task 4.4); CLI `ff charges`, WASM `ff_charges_info` |
-| `ff_vibrations` | 4 | done | done | done | done | Hessian modes (Task 4.8); CLI `ff vibrations`, WASM `ff_vibrations_info` |
-| `ff_thermo` | 4 | done | done | done | done | Ideal-gas thermochemistry (Task 4.8); CLI `ff thermo`, WASM `ff_thermo_info` |
+| `ff_vibrations` | 4 | done | done | done | done | Hessian modes (Task 4.8); calculator selection on every surface; WASM `ff_vibrations_info` |
+| `ff_thermo` | 4 | done | done | done | done | Ideal-gas thermochemistry (Task 4.8); calculator selection on every surface; WASM `ff_thermo_info` |
 | `ff_types` | 4 | done | done | done | done | UFF/UFF4MOF atom types (Task 4.2); CLI `ff types`, WASM `ff_types_info` |
-| `ff_ir` | 4 | done | done | done | done | IR spectrum from charges (Task 19.4); CLI `ff ir`, WASM `ff_ir_info` |
+| `ff_ir` | 4 | done | done | done | done | IR spectrum from charges (Task 19.4); calculator selection on every surface; WASM `ff_ir_info` |
 | `ff_selection_rules` | 4 | done | done | done | done | IR/Raman selection rules from the point group (Task 24.10.9); CLI `ff selection`, WASM `ff_selection_rules_info` |
 | `ff_ir_born` | 4 | done | done | n/a | n/a | Born-charge IR (Task 19.4); recorded exception: Born tensors are external-engine input and Python/WASM expose the QEq `ff_ir` path, while Rust `ir_spectrum_with_born` and CLI `ff ir --born` provide the Born path |
 | `render` | 8 | done | done | n/a | n/a | SVG/PNG renderer (Task 8.2); recorded exception: file rendering stays CLI/Rust (`render`, `render_svg`), Python uses the widget and WASM returns scene buffers |
@@ -234,7 +234,6 @@ compares this table with the symbols each surface actually exports.
 | Reading and writing paths, atomic writes | WASM | No filesystem in the browser | String and `Uint8Array` APIs |
 | On-disk workspace of runs | WASM | No filesystem | In-memory workspace exported as a zip |
 | External engines (DFTB+, xtb, Zeo++) and process probes | WASM | No subprocesses in the browser | Native engines (UFF, QEq, EQeq, grid porosity) |
-| In-process GFN0/GFN1/GFN2 (`sci-form` feature) | CLI, Python, WASM | Optional build-time feature whose methods are molecular only; the Rust `Calculator` and the registry listing are the supported surface, and no binding negotiation for the feature exists yet | Rust `quantum::adapter`; CLI `ff engines` lists the registry entries |
 | Multi-threading | WASM | Threads need cross-origin isolation | Optional threaded build |
 | Process execution and scheduler probes | WASM, Python | No subprocesses in the browser, and the Python package does not drive a scheduler; script writing and parsing stay available | CLI `engines script`; WASM/Python script text |
 | Python progress callbacks | Python | The profile refinement entry points that accept `RunControl` are not bound as separate Python functions yet; the Python surface exposes the results and cancellation is available in Rust | Rust `RunControl`/`Cancellation`; Python `Structure` context manager |

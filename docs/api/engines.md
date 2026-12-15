@@ -95,12 +95,15 @@ stress. Occupancies other than one and dummy `X` atoms are refused, and the
 methods solve the neutral molecule (GFN0 is passed charge `0` because the
 GFN1/GFN2 entry points take no charge).
 
-The registry lists `gfn0`, `gfn1` and `gfn2`; they are `Available` only when
-the feature is enabled. `tests/reference/materials/external_engines.json`
-compares the in-process GFN0/GFN1/GFN2 energies with real xTB 6.8.0 `energy`
-files on twenty organic molecules at 1e-6 Eh, and
-`validation_external_engines.rs` also checks finite water energies,
-conservative GFN2 forces and the refusal paths.
+The registry lists `gfn0`, `gfn1` and `gfn2`; they are `Available` when the
+`sci-form` feature is compiled (the CLI, Python wheel and full WASM package
+enable it). CLI `--engine`, Python `engine=` and WASM `engine` select these
+calculators on the calculator-based force-field operations, and
+`Structure.ff_energy` accepts the same optional selector.
+`tests/reference/materials/external_engines.json` compares the in-process
+GFN0/GFN1/GFN2 energies with real xTB 6.8.0 `energy` files on twenty organic
+molecules at 1e-6 Eh, and `validation_external_engines.rs` also checks finite
+water energies, conservative GFN2 forces and the refusal paths.
 
 ## Machine-learning potentials
 

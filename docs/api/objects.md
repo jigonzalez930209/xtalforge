@@ -15,7 +15,7 @@ s = xtalforge.Structure(cif)
 s.supercell(2, 2, 2).slab(1, 1, 1, layers=2, vacuum=10).write("slab.cif")
 s.positions, s.frac_positions, s.cell, s.numbers     # NumPy arrays
 s.to_dict(), s.to_json(), s.to_format("poscar")
-s.set_positions(frac), s.add_hydrogens(), s.ff_energy()
+s.set_positions(frac), s.add_hydrogens(), s.ff_energy(engine="gfn2")
 ```
 
 Free functions with a text first argument accept a `Structure` too; the
