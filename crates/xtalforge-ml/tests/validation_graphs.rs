@@ -135,3 +135,43 @@ fn crystal_graph_edges_match_pymatgen() {
     );
     assert!(compared >= 5);
 }
+
+#[test]
+fn graph_campaign_fixture_covers_the_catalogue_and_core_subset() {
+    let repository = root();
+    let reference =
+        ReferenceFile::load(repository.join("tests/reference/materials/graphs_campaign.json"))
+            .unwrap();
+    reference.verify_inputs(&repository).unwrap();
+    let tolerance = reference.tolerance("distance_A").unwrap();
+    assert_eq!(reference.cases.len(), 90);
+    let mut ok = 0usize;
+    let mut failed_reads = 0usize;
+    for case in &reference.cases {
+        match case["status"].as_str().unwrap() {
+            "read_failed" => failed_reads += 1,
+            "ok" => {
+                ok += 1;
+                assert_eq!(case["cutoff"].as_f64().unwrap(), 4.5);
+                assert_eq!(case["pymatgen_missing"].as_u64().unwrap(), 0);
+                assert_eq!(case["pymatgen_extra"].as_u64().unwrap(), 0);
+                assert_eq!(case["ase_missing"].as_u64().unwrap(), 0);
+                assert_eq!(case["ase_extra"].as_u64().unwrap(), 0);
+                assert!(case["max_distance_error"].as_f64().unwrap() <= tolerance);
+                assert_eq!(case["edge_set_sha256"].as_str().unwrap().len(), 64);
+                let zero = case["zero_distance_edges"].as_u64().unwrap();
+                assert_eq!(
+                    case["edges"].as_u64().unwrap() - zero,
+                    case["pymatgen_edges"].as_u64().unwrap()
+                );
+                assert_eq!(
+                    case["edges"].as_u64().unwrap(),
+                    case["ase_edges"].as_u64().unwrap()
+                );
+            }
+            other => panic!("unexpected campaign status {other}"),
+        }
+    }
+    assert_eq!(ok, 89);
+    assert_eq!(failed_reads, 1);
+}
