@@ -66,8 +66,8 @@ use phase9::{
 };
 use phase9_analysis::{
     adsorption_sites, convex_hull, elastic_tensor, eos_fit, interstitials, lattice_matches,
-    orderings, place_molecule, slab_terminations, special_quasirandom, stack_slabs, substitutions,
-    unique_miller_indices, vacancies, wulff,
+    multicomponent_sqs, orderings, place_molecule, slab_terminations, special_quasirandom,
+    stack_slabs, substitutions, unique_miller_indices, vacancies, wulff,
 };
 use phase9_local::{
     bond_valence_sums, coordination, fingerprint_similarity, oxidation_states, radial_distribution,
@@ -449,6 +449,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(interstitials, module)?)?;
     module.add_function(wrap_pyfunction!(orderings, module)?)?;
     module.add_function(wrap_pyfunction!(special_quasirandom, module)?)?;
+    module.add_function(wrap_pyfunction!(multicomponent_sqs, module)?)?;
     module.add_function(wrap_pyfunction!(lattice_matches, module)?)?;
     module.add_function(wrap_pyfunction!(stack_slabs, module)?)?;
     module.add_function(wrap_pyfunction!(elastic_tensor, module)?)?;
