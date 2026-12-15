@@ -9,6 +9,9 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- HTML5 validation of report renderers (Task 24.14.9): the normal and fully
+  escaped `Report::to_html` pages are parsed with the WHATWG parse5 parser
+  from the docs dependency tree and produce zero HTML5 parse errors.
 - Validation scope reconciliation (Tasks 24.5.5, 24.5.8, 24.7.2, 24.7.3 and
   24.7.5): the indexing exact-pattern checks, automatic pipeline and
   synthetic-truth calibration, Ewald validation, elastic derived moduli and
