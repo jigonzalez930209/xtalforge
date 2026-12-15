@@ -1959,9 +1959,13 @@ Rules:
   methods and round-trips CIF/POSCAR/JSON; `js/worker.js` exposes a testable
   `handle` function covering supercell, slab, P1, PXRD and symmetry with the
   direct-object results and error envelopes. `tests/node_worker.mjs` checks
-  both wrappers; it runs in `scripts/check-surfaces.sh`. The random
-  command-sequence/undo model test and an HTML5 validator for the report
-  renderers remain.
+  both wrappers; it runs in `scripts/check-surfaces.sh`. The model-based
+  command test `crates/xtalforge-commands/tests/model_undo.rs` runs 24 seeded
+  24-step sequences mixing atoms, bonds, lattice edits, supercells, cell
+  transformations and snapshot edits, then undoes every applied step back to
+  the exact initial structure and redoes to the final structure. An HTML5
+  validator for the report renderers is not installed in this environment and
+  remains open.
 - [ ] 24.14.8 Performance against the reference libraries
   Description: keep the `benches/compare` gate and add rows for each Phase
   24 domain against the reference tool used here (spglib, pymatgen, ASE,
