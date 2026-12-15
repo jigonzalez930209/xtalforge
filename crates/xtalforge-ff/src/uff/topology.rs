@@ -332,7 +332,14 @@ fn build_vdw(
         if excluded.contains_key(&key) {
             continue;
         }
-        let (x, depth) = vdw_pair(type_name(typing, atom_i)?, type_name(typing, atom_j)?)?;
+        let (x, mut depth) = vdw_pair(type_name(typing, atom_i)?, type_name(typing, atom_j)?)?;
+        // A self-image (i == j) appears with both signs of the lattice image in
+        // the neighbor list. Each pair interacts once in the periodic sum, so
+        // half weight gives the physical pair sum and makes supercell energies
+        // extensive.
+        if neighbor.i == neighbor.j {
+            depth *= 0.5;
+        }
         let ratio6 = (x / cutoff).powi(6);
         term.i.push(atom_i);
         term.j.push(atom_j);
