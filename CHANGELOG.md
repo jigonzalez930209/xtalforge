@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- `sci-form` GFN calculator selection on every surface (Task 23.3.3):
+  `--engine` on the CLI and `engine=`/`engine` on Python and WASM select
+  `uff`, `gfn0`, `gfn1` or `gfn2` for energy, optimization, vibrations,
+  thermodynamics, IR, selection rules, preparation and `Structure.ff_energy`;
+  the CLI, Python wheel and full WASM package enable the `sci-form` feature
+  (with `getrandom/js` for wasm32). Removes the parity exception and adds
+  GFN0/GFN1/GFN2 water-energy and GFN2 optimization tests on all surfaces.
 - Real external-engine validation (Task 24.7.8):
   `tests/reference/materials/external_engines.json` records 29 cases from
   recorded DFTB+ 25.1 (`mio-1-1`) runs on methane, water, benzene and the BDC
@@ -188,7 +195,9 @@ essential release, then `0.x.y`).
   SOAP/ACSF symmetry invariance. The tests found and fixed two defects: the
   POSCAR writer now groups interleaved species into their declared blocks, and
   UFF self-image van der Waals pairs now carry half weight so supercell
-  energies are extensive; the diamond periodic anchor is now 1.9087749656 eV.
+  energies are extensive; the diamond periodic anchor is now 1.9087749656 eV
+  and the pinned Python UFF surface values were refreshed to the new
+  self-image energies.
 - CoRE MOF deduplication against pymatgen (Task 24.8.7): the 18-framework
   CoRE MOF 2019 subset plus two translated copies reproduces pymatgen
   StructureMatcher's exact partition (two paired classes and sixteen
