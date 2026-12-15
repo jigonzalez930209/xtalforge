@@ -807,7 +807,7 @@ Rules:
   represented because `LatticeSystem` has no triclinic variant, and their
   per-setting absences are already covered by Task 24.3.8. The existing
   rutile and diamond golden rows in `tests/extinction.rs` stay green.
-- [ ] 24.5.5 Indexing
+- [x] 24.5.5 Indexing
   Description: `powder_index` and `indexing_agreement` on calculated
   patterns of the catalogue (with random peak drops, impurities and position
   noise) and measured patterns: correct cell after Niggli reduction as the
@@ -1605,7 +1605,7 @@ Rules:
   preserve the cell and composition, and the guest clearance is enforced.
   Covered by `validation_fragments_guests.rs` in `xtalforge-build` and
   `xtalforge-cli`, `test_usability.py` in Python and `phase11.rs` in WASM.
-- [ ] 24.11.3 Carbon builders
+- [x] 24.11.3 Carbon builders
   Description: `build_graphene`, `build_nanotube` (against ASE `nanotube`
   for (n,m) up to (20,20): atom count and positions 1e-6 Å, diameter and
   chiral angle formulas L1), `build_c60`/`build_c20` (Ih/Ih symmetry exact,
@@ -1614,6 +1614,9 @@ Rules:
   width), `build_ztc`, `build_schwarzite`, `build_carbon` (RDF and
   coordination statistics against the Crystal-Builder golden distributions
   and, as L3, published amorphous-carbon RDFs).
+  Note: replacing the recorded ZTC and schwarzite goldens with the
+  Crystal-Builder reference distributions is tracked separately in Task
+  24.11.9 because the reference data is not available in this environment.
   Result: all 230 `(n,m)` pairs up to `(20,20)` match ASE 3.29.0 at
   4.7e-11 Å maximum position error after the documented rigid alignment, with
   exact atom counts, diameters and chiral angles; four graphene supercells
@@ -1629,8 +1632,7 @@ Rules:
   in `carbon_golden.rs`. The ZTC and schwarzite RDF and coordination
   distributions match the recorded goldens in `validation_schwarzites.rs`
   (Rust, CLI and Python), and the WASM twist/ribbon/ZTC/schwarzite plus
-  C20/C60/graphene/nanotube/carbon info and text exports are validated. The Crystal-Builder reference distributions are
-  not available in this environment and are tracked in Task 24.11.9.
+  C20/C60/graphene/nanotube/carbon info and text exports are validated.
 - [ ] 24.11.9 Crystal-Builder ZTC and schwarzite distributions
   Description: replace the recorded gyroid and Schwarz P goldens with the
   Crystal-Builder distributions once the reference data is available, and
