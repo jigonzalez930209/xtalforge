@@ -69,9 +69,13 @@ is fixed by `RefineOptions::texture_axis` and only `r` is refined.
 
 At the final values the Jacobian is built by central differences of the
 **complete** model, so the analytic scale/background refit is already projected
-into every column. The covariance is `(J^T W J)^-1` scaled by the reduced
-chi-squared, and the diagonal gives the parameter esds. The scale and the
-background coefficients are fitted analytically and are reported without esds.
+into every column. The finite-difference step is small relative to the profile
+width (`1e-4` for positions, zero shift, cell, width and texture; `1e-3` for
+the ADP and occupancy multipliers); a coarse step aliases a shifted Gaussian
+across the sample grid and inflates the esds by an order of magnitude. The
+covariance is `(J^T W J)^-1` scaled by the reduced chi-squared with a floor of
+one, and the diagonal gives the parameter esds. The scale and the background
+coefficients are fitted analytically and are reported without esds.
 
 Occupancies and the scale are degenerate: multiplying every occupancy by `c`
 and dividing the scale by `c` leaves the pattern unchanged. Only the occupancy
@@ -105,6 +109,11 @@ cell). Added by the functional audit of 2026-11-11.
 The synthetic tests in `tests/rietveld_stages.rs` add exact recoveries of a
 known zero shift, cell, width multiplier, March-Dollase ratio, ADP multiplier,
 occupancy ratio and the Wyckoff direction counts.
+
+The 200-seed calibration in
+`crates/xtalforge-python/tests/test_refine_calibration.py` refines 200 Poisson
+patterns of silicon with seeds 0..199 and checks the `cell.0` z-scores have
+mean within 0.15 of zero and standard deviation within 0.15 of one.
 
 ## Checked on a second structure
 

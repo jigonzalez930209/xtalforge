@@ -49,12 +49,16 @@ orders the table.
 
 1. find peaks: subtract a SNIP background (window 40 points), keep the lines
    above 1 % of the strongest and above five times the noise (median absolute
-   deviation of the background-free signal), smoothed once, at most
-   `max_peaks` (default 30) strongest;
-2. index the peak list and keep the leading cells;
+   deviation of the background-free signal), smooth once, refine each line with
+   a Gaussian plus linear background, and keep at most `max_peaks` (default 30)
+   strongest;
+2. index the peak list and keep the leading cells, ranked by error class,
+   completeness class, metric family, coverage and `M20`; integer supercells
+   are dropped before the ranking;
 3. for each leading cell, enumerate the extinction classes;
 4. Le Bail every (cell, class), score by BIC;
-5. Pawley-fit every leading pair and rank by Rwp with the tie rule;
+5. Pawley-fit every leading pair and rank by Rwp with the tie rule; the
+   reported `pawley` result is the first successful fit in that ranked table;
 6. optionally refine the best phase with Rietveld.
 
 The result carries the leading-cell table, the per-class evidence, the accepted

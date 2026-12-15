@@ -46,7 +46,7 @@ must record the reason in the algorithm page.
 | UFF stress | absolute | 1e-3 GPa | 4 |
 | Phonon q frequencies | absolute | 0.5 cm^-1 (phonopy spring golden) | 4 |
 | Indexing figures of merit | relative to the Python reference | 1e-4 | 7 |
-| Indexed lattice (golden) | Q-spectrum agreement | 5e-4 relative | 7 |
+| Indexed lattice (golden) | Niggli-equivalent lattice | 0.01 Angstrom / 0.2 degree | 7 |
 | Peak fit centre | absolute | 2e-3 degree (synthetic Gaussian) | 7 |
 | Pawley cell | absolute | 2e-3 Angstrom (golden pattern) | 7 |
 | Pawley zero shift | absolute | 5e-3 degree (golden pattern) | 7 |
@@ -121,8 +121,9 @@ fails when an export has no row or a `done` row has no test.
 | Core geometry | `tests/reference/core/cell_geometry.json`, `cell_geometry_proptest.json` | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24; 10,000 seeded generated cells | 1e-9 A / 1e-9 deg / 1e-9 relative volume; 1e-12 relative volume on generated cells | `crates/xtalforge-io/tests/validation_geometry.rs`, `crates/xtalforge-core/tests/validation_lattice.rs` |
 | Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-5, 1e-3, 1e-2 and 1e-1 A | exact number, Hall, symbol, choice, point group, operations, orbits, Wyckoff and site symmetry; standardized metric/distances | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
 | Single-crystal structure factors | `tests/reference/diffraction/structure_factors.json` | cctbx 2025.11 IT92 form factors | 1e-6 relative amplitude; 1e-4 degree phase; HKL columns exact | `crates/xtalforge-analysis/tests/validation_structure_factors.rs` |
-| Automatic run | `validation_automatic.rs` | tetragonal TiO2 synthetic pattern | cell within 0.05 Angstrom; all six steps present | `crates/xtalforge-analysis/tests/validation_automatic.rs` |
+| Automatic run | `validation_automatic.rs` | tetragonal TiO2, cubic Si and hexagonal ZnO synthetic patterns | cell within 0.05 Angstrom; all six steps present; Si cubic and ZnO hexagonal cells and space-group classes | `crates/xtalforge-analysis/tests/validation_automatic.rs` |
 | Rietveld | `validation_rietveld.rs` | synthetic Si and displaced-coordinate truth | cell/ADP/position within 3 esd; scale/background 1e-6; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_rietveld.rs` |
+| Refinement esd calibration | 200 seeded Poisson Si patterns | L1: truth known, Poisson variance | `cell.0` z-score mean within 0.15 of 0 and std within 0.15 of 1 | `crates/xtalforge-python/tests/test_refine_calibration.py` |
 | Le Bail and Pawley | `validation_lebail_pawley.rs` | synthetic CsCl truth with noise | cell/zero within 3 esd; intensities within 3 combined esd; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_lebail_pawley.rs` |
 | LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
 | Torsion scan | analytic `0.5 (1 - cos(2 phi))` | L1 | L-BFGS and FIRE within 0.05 deg and 1e-4 eV across -120..120 deg | `crates/xtalforge-ff/tests/validation_scan_torsion.rs` |
