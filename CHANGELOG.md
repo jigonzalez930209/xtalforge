@@ -341,6 +341,16 @@ essential release, then `0.x.y`).
   analytic Lennard-Jones fcc C11, C12, C44 and Cauchy relation at 1e-6,
   reduced-vs-full tensors for Si, Mg and rutile, and the new reports.
 
+- Multicomponent multi-sublattice SQS (Tasks 19.2.3/23.2.9): `multicomponent_sqs`
+  accepts any number of disorder groups and split positions, keeps each
+  sublattice's species counts and exposes pair, triplet and quadruplet shells
+  through Rust, CLI `features sqs --multicomponent`, Python
+  `multicomponent_sqs` and WASM `multicomponent_sqs`. The legacy
+  single-sublattice and binary paths are unchanged; `cluster_expansion_sqs.rs`,
+  `test_features.py` and the WASM phase 9 tests cover two-sublattice and split
+  position cases deterministically. The matrix now records 919 capabilities,
+  890 done and 29 pending.
+
 ### Breaking
 
 - `MagneticDataset` gained the `bns_number` field; Rust struct literals must
