@@ -127,6 +127,20 @@ fn isotopes_and_stereo_survive_the_round_trip() {
 }
 
 #[test]
+fn chiral_ring_closures_keep_absolute_parity() {
+    for (smiles, expected) in [
+        ("[C@H]1(F)CCCC1C", "[C@@H]1(CCCC1C)F"),
+        ("F[C@H](CCCC1C)1", "F[C@@H]1CCCC1C"),
+        ("F[C@@H]1CCCC(C)1", "F[C@@H]1CCCC1C"),
+        ("C1[C@H](F)C[C@@H](C)CC1", "C1[C@@H](C[C@H](CC1)C)F"),
+        ("[13C@@H](F)(Cl)Br", "[13C@H](Br)(Cl)F"),
+    ] {
+        let sketch = from_smiles(smiles).unwrap();
+        assert_eq!(sketch.to_smiles().unwrap(), expected, "{smiles}");
+    }
+}
+
+#[test]
 fn aromatic_nh_and_branched_ring_openings_round_trip() {
     for smiles in [
         "c1ccc2[nH]ccc2c1",
