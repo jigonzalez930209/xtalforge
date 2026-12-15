@@ -412,20 +412,16 @@ pub fn lattice_matches(
         &load(film, format_hint)?,
         &load(substrate, format_hint)?,
         &xtalforge::analysis::InterfaceOptions {
-            max_index: if options.max_index > 0 {
-                options.max_index
-            } else {
-                3
-            },
+            max_index: options.max_index,
             max_area: if options.max_area > 0.0 {
                 options.max_area
             } else {
-                200.0
+                400.0
             },
             length_tolerance: if options.tolerance > 0.0 {
                 options.tolerance
             } else {
-                0.05
+                0.03
             },
             ..xtalforge::analysis::InterfaceOptions::default()
         },
