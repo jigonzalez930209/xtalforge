@@ -74,7 +74,7 @@ pub enum FeatureAction {
         /// Number of intermediate frames.
         #[arg(long, default_value_t = 5)]
         images: u32,
-        /// Output path; a `.xyz` path writes all frames.
+        /// Output path; a `.xyz` or `.xdatcar` path writes all frames.
         #[arg(long)]
         out: Option<String>,
         /// Output format.

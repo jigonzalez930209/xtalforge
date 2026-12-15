@@ -75,7 +75,8 @@ pub(crate) fn read_source(path: &str) -> Result<String, Error> {
     Ok(decode_text(&bytes))
 }
 
-/// Parses a bare structure or a versioned `StructureDocument` envelope.
+/// Parses a bare structure, a versioned `StructureDocument` envelope or a
+/// pymatgen `Structure` dictionary.
 ///
 /// # Errors
 ///
@@ -83,6 +84,8 @@ pub(crate) fn read_source(path: &str) -> Result<String, Error> {
 pub(crate) fn structure_from_json(text: &str) -> Result<Structure, Error> {
     if text.contains("\"schema_version\"") {
         StructureDocument::from_json(text).map(|document| document.structure)
+    } else if text.contains("\"@module\"") || text.contains("\"@class\"") {
+        xtalforge::io::read_structure(text, "pmg-json")
     } else {
         serde_json::from_str(text)
             .map_err(|error| Error::InvalidInput(format!("invalid structure JSON: {error}")))

@@ -10,13 +10,9 @@ use crate::{Cli, CliError, input};
 /// structure without a summary.
 pub(crate) fn info(cli: &Cli, path: &str) -> Result<(), CliError> {
     let text = input::read_source(path).map_err(CliError::core)?;
-    let is_json =
-        path.to_ascii_lowercase().ends_with(".json") || text.trim_start().starts_with('{');
     let mut n_atoms = None;
-    let summary = if is_json {
-        xtalforge::core::structure_info(&text)
-    } else {
-        input::structure_from_text(&text, path).and_then(|structure| {
+    let summary = input::structure_from_text(&text, path)
+        .and_then(|structure| {
             // The P1 atom count, as in the Python and WASM summaries.
             n_atoms = Some(structure.p1()?.n_atoms());
             if !cli.quiet {
@@ -32,8 +28,7 @@ pub(crate) fn info(cli: &Cli, path: &str) -> Result<(), CliError> {
             }
             structure.summary()
         })
-    }
-    .map_err(CliError::core)?;
+        .map_err(CliError::core)?;
     if cli.json {
         let mut value = serde_json::to_value(&summary)
             .map_err(|error| CliError::new("json_error", error.to_string()))?;

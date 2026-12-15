@@ -45,10 +45,53 @@ pub(crate) fn write_frames(
     out: Option<&str>,
 ) -> Result<(), CliError> {
     if let Some(path) = out.filter(|path| path.ends_with(".xyz") || path.ends_with(".xdatcar")) {
-        let mut text = String::new();
-        for frame in frames {
-            text.push_str(&xtalforge::io::write_structure(frame, "xyz").map_err(CliError::core)?);
-        }
+        let text = if path.ends_with(".xdatcar") {
+            let mut elements = None;
+            let mut lattice = None;
+            let mut trajectory_frames = Vec::with_capacity(frames.len());
+            for frame in frames {
+                let p1 = frame.p1().map_err(CliError::core)?;
+                let current: Vec<String> =
+                    p1.atoms.iter().map(|atom| atom.element.clone()).collect();
+                let matrix = frame.lattice().matrix();
+                if elements
+                    .as_ref()
+                    .is_some_and(|known: &Vec<String>| known != &current)
+                    || lattice
+                        .as_ref()
+                        .is_some_and(|known: &[[f64; 3]; 3]| *known != matrix)
+                {
+                    return Err(CliError::input(
+                        "XDATCAR output needs the same cell and atom order in every frame",
+                    ));
+                }
+                elements.get_or_insert(current);
+                lattice.get_or_insert(matrix);
+                trajectory_frames.push(xtalforge::io::Frame {
+                    frac: p1.atoms.iter().map(|atom| atom.frac).collect(),
+                    lattice: None,
+                    energy: None,
+                    step: None,
+                    info: std::collections::BTreeMap::new(),
+                    forces: None,
+                    stress: None,
+                });
+            }
+            let trajectory = xtalforge::io::Trajectory {
+                elements: elements.unwrap_or_default(),
+                lattice,
+                frames: trajectory_frames,
+            };
+            xtalforge::io::write_xdatcar(&trajectory).map_err(CliError::core)?
+        } else {
+            let mut text = String::new();
+            for frame in frames {
+                text.push_str(
+                    &xtalforge::io::write_structure(frame, "xyz").map_err(CliError::core)?,
+                );
+            }
+            text
+        };
         output::write_destination(path, &text)?;
         if !cli.quiet && !cli.json {
             println!("wrote {} frames to {path}", frames.len());
