@@ -3095,6 +3095,7 @@ dependencies = [
  "xtalforge-ff",
  "xtalforge-mof",
  "xtalforge-symmetry",
+ "xtalforge-testkit",
 ]
 
 [[package]]

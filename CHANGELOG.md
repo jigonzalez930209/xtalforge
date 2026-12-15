@@ -9,6 +9,15 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Prototype and substitution validation against pymatgen (Task 24.11.7):
+  the catalogue uses 19 exact AFLOW Strukturbericht labels (B8_1, D0_3,
+  E2_1, L1_0, L1_2, L2_1) with legacy short aliases, and the L1_0 CuAu cell
+  is corrected to a = 2.8 A and c = 3.67 A. `tests/reference/materials/
+  prototypes.json` records `AflowPrototypeMatcher` results for all 19
+  prototypes and `SubstitutionPredictor` candidate sets on a lambda table
+  derived from the same Shannon radii for B1, B2, C1 and E2_1 at tolerances
+  0.15 and 0.4; labels, identification and substitution sets match exactly.
+  Substitution mismatch now uses the symmetric relative radius difference.
 - Automatic family ranking and refinement esd calibration (Task 24.5.16):
   `index_pattern` ranks by an error class (20%, 40% or 60% of the tolerance),
   a 95% completeness class, symmetry and coverage; filters overfit cells
