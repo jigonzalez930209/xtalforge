@@ -184,7 +184,7 @@ fails when an export has no row or a `done` row has no test.
 | Elastic moduli | `tests/reference/materials/elastic.json` | pymatgen 2026.10.24 ElasticTensor | 1e-9 relative on cubic, hexagonal and triclinic C_ij | `crates/xtalforge-ff/tests/validation_elastic.rs` |
 | Optimizer pressure | analytic `stress = -P I` | L0 on UFF silicon at 1 GPa | 0.01 GPa; held angles exact | `crates/xtalforge-ff/tests/validation_cell_pressure.rs` |
 | Ewald | `tests/reference/materials/ewald.json` | pymatgen 2026.10.24 EwaldSummation | 1e-7 relative on six ionic crystals | `crates/xtalforge-ff/tests/validation_ewald_pymatgen.rs` |
-| Interstitials | `tests/reference/materials/interstitials.json` | pymatgen-analysis-defects 2026.10.24 | count and symmetry-equivalent positions 1e-2 Angstrom on six materials | `crates/xtalforge-analysis/tests/validation_interstitials.rs` |
+| Interstitials | `tests/reference/materials/interstitials.json` | pymatgen-analysis-defects 2026.10.24 | count and symmetry-equivalent positions 1e-2 Angstrom on eight materials | `crates/xtalforge-analysis/tests/validation_interstitials.rs` |
 | Point defects | `tests/reference/materials/defects.json` | pymatgen 2026.10.24 and spglib 2.8.0 orbits | exact per-element orbit counts on 35 materials | `crates/xtalforge-analysis/tests/validation_defects.rs` |
 | Wulff shape | `tests/reference/materials/wulff.json` | pymatgen 2026.10.24 WulffShape | 1e-6 relative volume/area/shape factor/anisotropy; cube exact | `crates/xtalforge-analysis/tests/validation_wulff.rs` |
 | Slab terminations | `tests/reference/materials/terminations.json` | pymatgen 2026.10.24 SlabGenerator | exact count and top-layer elements on 11 surfaces | `crates/xtalforge-analysis/tests/validation_terminations.rs` |

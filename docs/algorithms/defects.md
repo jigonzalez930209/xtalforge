@@ -12,11 +12,18 @@ A vacancy removes the representative, a substitution replaces its element and
 an interstitial inserts a species at a candidate position.
 
 Interstitial candidates are the Voronoi vertices of Task 9.3.1, relative to
-the central atom, filtered by a minimum clearance to every existing atom and
-deduplicated under the detected symmetry operations. The defect supercell
-repeats each lattice vector by `ceil(min_image / d_i)`, where `d_i` is the
-interplanar spacing, so the shortest distance between defect images reaches
-the requested value.
+the central atom. Coincident periodic vertices are coalesced at 1e-3 A,
+candidates closer than the minimum clearance to an existing atom are
+rejected, and the remaining sites are averaged over single-linkage clusters
+with a 0.5 A tolerance. The clustered structures are grouped with the
+`pymatgen-analysis-defects` `VoronoiInterstitialGenerator` pseudo-symmetry
+rules: `ltol = 0.2`, `stol = 0.3` as the maximum site displacement
+normalized by `(V / N)^(1/3)` and `angle_tol = 5` degrees, with one
+representative per label in candidate order. Exact host symmetry orbits are
+matched once and reused; quartz yields the same four distinct sites as the
+reference generator. The defect supercell repeats each lattice vector by
+`ceil(min_image / d_i)`, where `d_i` is the interplanar spacing, so the
+shortest distance between defect images reaches the requested value.
 
 ## Orderings of partial occupancies
 
