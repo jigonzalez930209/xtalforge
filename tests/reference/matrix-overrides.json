@@ -11604,6 +11604,58 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "6x6 stiffness tensor is returned"
+    },
+    "cli:features magnetic-orderings": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic ordering fixture",
+      "material_set": "the MCIF magnetic fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/phase19.rs",
+      "metric": "at least one magnetic ordering is returned"
+    },
+    "parity:magnetic_orderings": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic ordering fixture",
+      "material_set": "the MCIF magnetic fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/orderings_magnetic.rs",
+      "metric": "orderings are deterministic and validated"
+    },
+    "python:magnetic_orderings": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic ordering fixture",
+      "material_set": "the MCIF magnetic fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "orderings carry magnetic moments"
+    },
+    "wasm:magnetic_orderings_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic ordering fixture",
+      "material_set": "the MCIF magnetic fixture",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase19.rs",
+      "metric": "non-empty ordering array is returned"
     }
   }
 }
