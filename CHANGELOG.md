@@ -9,6 +9,14 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Phase 24 performance rows (Task 24.14.8): `benches/compare/phase24.py` adds
+  matching, slab, UFF, MOF build, neutron powder, nanotube, VASP parse and
+  SOAP benchmarks with pymatgen, Open Babel, ASE and DScribe references,
+  recording unavailable Zeo++/RASPA/PORMAKE comparisons explicitly.
+  `benches/compare/results/v1.14.2.json` holds the 34-record run on the Xeon
+  E5-2680 v4 host; `baseline.json` now gates 15 xtalforge rows including all
+  eight new ones, and `docs/guide/performance.md` maps every Phase 24 domain
+  24.1-24.13 to its row.
 - Known-subsets reconciliation (Task 24.15.3): the roadmap "Known subsets"
   section now records every open documented subset and accepted L3/deviation
   with its measured size and closing task, removing closed items; the
