@@ -111,7 +111,6 @@ create_exception!(
     "A geometry or value does not satisfy the API preconditions."
 );
 
-/// Version of the workspace.
 #[pyfunction]
 fn version() -> &'static str {
     xtalforge::core::version()
