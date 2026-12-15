@@ -1,0 +1,85 @@
+{
+  "generator": "scripts/reference/materials/magnetic_orderings.py",
+  "tool_versions": {
+    "enumlib": "2.0.6",
+    "pymatgen": "2026.10.24",
+    "spglib": "2.8.0"
+  },
+  "command": "python scripts/reference/materials/magnetic_orderings.py",
+  "inputs": [
+    {
+      "path": "tests/materials/magnetic_orderings.json",
+      "sha256": "9efc6992d50437593f21c4717133926ded095151809bb6712c384236d358c1fc"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "count_exact": 0.5,
+    "moment_absolute": 1e-09
+  },
+  "cases": [
+    {
+      "name": "hcp-iron",
+      "n_orderings": 2,
+      "configurations": [
+        [
+          2.2,
+          -2.2
+        ],
+        [
+          2.2,
+          2.2
+        ]
+      ],
+      "origins": [
+        "afm",
+        "fm"
+      ]
+    },
+    {
+      "name": "rutile-mno2",
+      "n_orderings": 2,
+      "configurations": [
+        [
+          5.0,
+          -5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "origins": [
+        "afm",
+        "fm"
+      ]
+    },
+    {
+      "name": "p1-two-iron",
+      "n_orderings": 2,
+      "configurations": [
+        [
+          5.0,
+          -5.0
+        ],
+        [
+          5.0,
+          5.0
+        ]
+      ],
+      "origins": [
+        "afm",
+        "fm"
+      ]
+    }
+  ]
+}
