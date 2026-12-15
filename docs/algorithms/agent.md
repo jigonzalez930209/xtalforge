@@ -133,6 +133,13 @@ enough to see a folded linker, a missing cluster or a wrong cell.
 - `crates/xtalforge-wasm/tests/agent.rs`: catalogue and capabilities JSON, a
   session that loads CIF text and answers `info`, and the coded unknown-verb
   error.
+- `crates/xtalforge-python/tests/test_agent_schema.py`:
+  `tests/reference/agent/results.schema.json` defines all 24 answer variants;
+  all 29 verbs are executed and every result validates against its draft
+  2020-12 JSON Schema with `jsonschema` 4.26.0.
+- `crates/xtalforge-python/tests/test_mcp_reference.py`: the official MCP
+  Python client 2.3.0 drives `xtalforge mcp` over stdio and checks
+  initialize, tools/list, tools/call, tool errors and input-schema validity.
 
 ## 9. MCP transport
 
@@ -144,7 +151,10 @@ request/response pair per tool, the schema is generated from `VERBS`, and the
 message set fits in one file (Task 8.2.1 records the choice). Malformed JSON is
 `-32700`, an unknown method is `-32601`, a bad `tools/call` parameter is
 `-32602`, and a tool failure is a successful response with `isError: true` and
-the stable code in the text payload.
+the stable code in the text payload. Successful tool payloads are the same
+`Answer` objects validated against `tests/reference/agent/results.schema.json`;
+`workflow_validate` serializes `kind: "workflow_validation"`, matching the
+catalogue entry.
 
 `initialize` carries `instructions` (Task 8.2.2), so a client that cannot read
 the skill files still learns the workflow, the answer shape and the limit
