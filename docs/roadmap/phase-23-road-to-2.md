@@ -266,16 +266,18 @@ named in the acceptance line.
   Description: SQS for any number of species and sublattices with pair and
   triplet cluster correlations and the objective of `icet`/`mcsqs`.
   Acceptance: Phase 24.6.5.
-- [ ] 23.2.10 Symmetry-distinct interstitials
+- [x] 23.2.10 Symmetry-distinct interstitials
   Description: Voronoi-node interstitial generation with symmetry
   clustering and a minimum-distance filter, as in
   `pymatgen-analysis-defects` `VoronoiInterstitialGenerator`.
   Acceptance: Phase 24.6.3.
-  Result (partial): the raw Voronoi vertex set now matches pymatgen, the
-  candidates use single-linkage clustering and the structure matcher now
-  finds symmetry-related inserted structures. Quartz still yields seven
-  exact groups where pymatgen's pseudo-symmetry matcher yields four, so
-  rutile/quartz remain out of `validation_interstitials.rs`.
+  Result: Voronoi vertices are coalesced, clearance-filtered, single-linkage
+  clustered with periodic averaging and grouped with the pymatgen
+  `StructureMatcher` tolerances (`ltol = 0.2`, normalized `stol = 0.3`,
+  `angle_tol = 5`) while caching exact host symmetry orbits. Quartz now
+  yields the same four distinct sites as the reference generator and
+  `validation_interstitials.rs` matches all eight catalogue materials,
+  including rutile and quartz, at 1e-2 Angstrom (Task 24.6.12).
 - [x] 23.2.11 Magnetic asymmetric unit expansion
   Description: expand mCIF magnetic asymmetric units under the full magnetic
   space group (time reversal on moments, axial-vector transformation), not

@@ -963,7 +963,7 @@ Rules:
   fcc(111)/(100), hcp(0001), bcc(110) and rutile(110): site kinds and counts
   exact, positions 1e-3 Angstrom. The Wulff half of 24.6.2 already passes.
 
-- [ ] 24.6.3 Point defects
+- [x] 24.6.3 Point defects
   Description: `vacancies` and `substitutions`: one per Wyckoff orbit
   (exact, against spglib orbits); `interstitials` against
   `pymatgen-analysis-defects` generators after Task 23.2.10 (distinct sites
@@ -972,31 +972,34 @@ Rules:
   vacancies and substitutions on all 35 catalogue materials, including the
   per-element orbit counts. The interstitial comparison against
   `pymatgen-analysis-defects` is moved to Task 24.6.11.
-  Result (partial): the CLI, Python and WASM `vacancies`, `substitutions` and
-  `interstitials` rows are backed by the feature and phase 9 tests; the
-  rutile/quartz interstitial gap remains in Task 24.6.12.
+  Result: the CLI, Python and WASM `vacancies`, `substitutions` and
+  `interstitials` rows are backed by the feature and phase 9 tests;
+  `validation_interstitials.rs` matches all eight reference materials, so
+  the rutile/quartz gap closed in Task 24.6.12.
 - [x] 24.6.11 Interstitials against pymatgen-analysis-defects
   Description: compare `interstitials` with the Voronoi interstitial
   generators on the catalogue: distinct sites and positions within 1e-2
   Angstrom. The vacancy and substitution orbit counts already pass in
   `validation_defects.rs`.
   Result: `tests/reference/materials/interstitials.json` records the
-  pymatgen-analysis-defects sites for Si, NaCl, Mg, Fe, ZnO and diamond, and
-  `validation_interstitials.rs` matches the count and every position modulo
-  the detected symmetry operations at 1e-2 Angstrom. Rutile and quartz differ
-  in clustering/clearance and are moved to Task 24.6.12.
+  pymatgen-analysis-defects sites for Si, NaCl, Mg, Fe, ZnO and diamond; Task
+  24.6.12 extended the fixture with rutile and quartz. `validation_interstitials.rs`
+  matches the count and every position modulo the detected symmetry
+  operations at 1e-2 Angstrom.
 
-- [ ] 24.6.12 Interstitial clustering on rutile and quartz
+- [x] 24.6.12 Interstitial clustering on rutile and quartz
   Description: reconcile the Voronoi clustering and clearance with
   pymatgen-analysis-defects so rutile and quartz produce the same distinct
   sites, then add them back to `validation_interstitials.rs`. The other six
   materials already match.
-  Result (partial): the unique Voronoi vertices match pymatgen and the
-  candidates use single-linkage clustering. The structure matcher now
-  searches lattice automorphisms and uses a optimal Hungarian assignment,
-  so symmetry-related inserted structures match (`matcher.rs` regression);
-  quartz still needs pseudo-symmetry grouping to reduce seven exact groups to
-  pymatgen's four.
+  Result: `interstitial_grouping.rs` and `interstitial_matcher.rs` implement
+  periodic vertex coalescing, minimum-distance clearance, single-linkage
+  clustering with averaged coordinates and the pymatgen pseudo-symmetry
+  matcher (unimodular lattice mappings, Hungarian assignment and normalized
+  site tolerance) with exact host-symmetry orbit caching. Rutile now matches
+  the clustered positions and quartz yields the same four distinct sites as
+  the reference generator; `validation_interstitials.rs` matches all eight
+  materials at 1e-2 Angstrom.
 
 - [ ] 24.6.4 Orderings and derivative structures
   Description: `orderings`, `derivative_structures`, `disorder` against
