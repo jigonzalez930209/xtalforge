@@ -950,7 +950,7 @@ Rules:
   1e-3 fractional; all 14 match pymatgen 2026.10.24. The CLI, Python and WASM
   surface tests cover the ZnO (110) single cut and the quartz (100) terminations.
 
-- [ ] 24.6.2 Wulff shapes and adsorption sites
+- [x] 24.6.2 Wulff shapes and adsorption sites
   Description: `wulff` against pymatgen `WulffShape` with the same surface
   energies (area fractions, volume, shape factor, anisotropy; 1e-6); L1: a
   {100}-only energy set gives a cube. `adsorption_sites` against
@@ -961,10 +961,22 @@ Rules:
   tetragonal energy set, and the analytic cube has six equal faces. The
   Wulff construction now places faces at the unit normal instead of the raw
   reciprocal vector. The adsorption-site comparison is moved to Task 24.6.10.
-- [ ] 24.6.10 Adsorption sites against pymatgen
+  Result: both halves are validated; `validation_wulff.rs` covers the Wulff
+  shape and `validation_adsorption.rs` closes the adsorption comparison in
+  Task 24.6.10.
+- [x] 24.6.10 Adsorption sites against pymatgen
   Description: compare `adsorption_sites` with `AdsorbateSiteFinder` on
   fcc(111)/(100), hcp(0001), bcc(110) and rutile(110): site kinds and counts
   exact, positions 1e-3 Angstrom. The Wulff half of 24.6.2 already passes.
+  Result: the one-layer search now follows pymatgen's `AdsorbateSiteFinder`
+  pipeline: surface atoms within 0.9 A, periodic 5x5 Delaunay triangulation,
+  opposite-edge bridge midpoints, acute-triangle hollows, near-duplicate and
+  slab-symmetry reduction (moyo at symprec 0.1 A) and the 2 A normal offset.
+  `tests/reference/materials/adsorption.json` records five slabs and their
+  expected sites; `validation_adsorption.rs` matches kinds, counts and
+  symmetry-equivalent positions within 1e-3 A. The CLI, Python and WASM
+  regression tests exercise the Delaunay top/bridge output, while
+  `site_layers > 1` keeps the covalent per-layer path.
 
 - [x] 24.6.3 Point defects
   Description: `vacancies` and `substitutions`: one per Wyckoff orbit
