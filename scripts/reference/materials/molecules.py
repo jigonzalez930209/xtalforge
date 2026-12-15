@@ -1,10 +1,11 @@
 """Reference molecules and their point groups (Task 24.1.4).
 
-RDKit ETKDGv3 + MMFF94 supplies the organic geometries (fixed seed); SF6 and
-staggered ferrocene are built analytically. pymatgen's PointGroupAnalyzer is
-the independent oracle for the Schoenflies symbol. The geometries are
-generated rather than NIST experimental coordinates; the CCCBDB comparison
-remains open and is recorded as such.
+NIST CCCBDB Release 22 (SRD 101) experimental Cartesian geometries supply the
+twelve molecules present in that database; RDKit ETKDGv3/MMFF94 (fixed seed)
+supplies the BDC, BTC and porphine linkers; staggered ferrocene is analytic
+and C60 is the committed ideal truncated-icosahedron geometry. pymatgen's
+PointGroupAnalyzer is the independent oracle for every Schoenflies symbol,
+including the linear `C*v`/`D*h` groups.
 """
 
 from __future__ import annotations
@@ -15,28 +16,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+from molecules_data import CCCBDB, CCCBDB_DATABASE, ORDER, SMILES  # noqa: E402
 
-OUTPUT = common.ROOT / "tests" / "materials" / "molecules"
+ROOT = common.ROOT
+OUTPUT = ROOT / "tests" / "materials" / "molecules"
+CCCBDB_OUTPUT = OUTPUT / "cccbdb"
+C60_PATH = OUTPUT / "c60.xyz"
 SEED = 20261210
 TOLERANCE = 0.3
-
-SMILES = {
-    "water": "O",
-    "ammonia": "N",
-    "methane": "C",
-    "benzene": "c1ccccc1",
-    "ethane": "CC",
-    "allene": "C=C=C",
-    "h2o2": "OO",
-    "chfclbr": "C(F)(Cl)Br",
-    "cyclohexane": "C1CCCCC1",
-    "bdc": "O=C(O)c1ccc(C(=O)O)cc1",
-    "btc": "O=C(O)c1cc(C(=O)O)cc(C(=O)O)c1",
-    "porphine": "c1cc2cc3ccc(cc4ccc(cc5ccc(cc1[nH]2)[nH]5)[nH]4)[nH]3",
-}
-
-
 def rdkit_molecule(smiles: str):
     from rdkit import Chem
     from rdkit.Chem import AllChem
@@ -50,17 +39,6 @@ def rdkit_molecule(smiles: str):
     for atom in molecule.GetAtoms():
         position = conformer.GetAtomPosition(atom.GetIdx())
         points.append((atom.GetSymbol(), [position.x, position.y, position.z]))
-    return points
-
-
-def sf6():
-    distance = 1.56
-    points = [("S", [0.0, 0.0, 0.0])]
-    for axis in range(3):
-        for sign in (-1.0, 1.0):
-            coordinate = [0.0, 0.0, 0.0]
-            coordinate[axis] = sign * distance
-            points.append(("F", coordinate))
     return points
 
 
@@ -83,6 +61,16 @@ def xyz(points) -> str:
     return "\n".join(lines) + "\n"
 
 
+def parse_xyz(text: str):
+    lines = text.splitlines()
+    count = int(lines[0].strip())
+    points = []
+    for line in lines[2 : 2 + count]:
+        parts = line.split()
+        points.append((parts[0], [float(value) for value in parts[1:4]]))
+    return points
+
+
 def point_group(points):
     from pymatgen.core import Molecule
     from pymatgen.symmetry.analyzer import PointGroupAnalyzer
@@ -92,38 +80,96 @@ def point_group(points):
     return analyzer.sch_symbol
 
 
+def experimental_points(name: str):
+    entry = CCCBDB[name]
+    return [(element, [x, y, z]) for element, x, y, z in entry["points"]]
+
+
+def case_record(name: str, points, check: bool) -> dict:
+    if name in CCCBDB:
+        entry = CCCBDB[name]
+        path = CCCBDB_OUTPUT / f"{name}.xyz"
+        expected = xyz(points)
+        source = "NIST CCCBDB experimental geometry"
+        citation = {
+            "database": CCCBDB_DATABASE,
+            "url": (
+                f"https://cccbdb.nist.gov/exp2x.asp?casno={entry['casno']}"
+                "&charge=0"
+            ),
+            "reference": entry["citation"]["reference"],
+            "text": entry["citation"]["text"],
+            "doi": entry["citation"]["doi"],
+        }
+        smiles = entry["smiles"]
+    elif name in SMILES:
+        path = OUTPUT / f"{name}.xyz"
+        expected = xyz(points)
+        source = "RDKit ETKDGv3/MMFF94"
+        citation = None
+        smiles = SMILES[name]
+    elif name == "ferrocene":
+        path = OUTPUT / "ferrocene.xyz"
+        expected = xyz(points)
+        source = "analytic geometry"
+        citation = None
+        smiles = "staggered Cp2Fe"
+    elif name == "c60":
+        path = C60_PATH
+        expected = path.read_text()
+        source = "ideal truncated icosahedron (equal bonds)"
+        citation = None
+        smiles = None
+    else:  # pragma: no cover - guarded by the fixed ORDER table
+        raise SystemExit(f"unknown molecule {name}")
+    if check:
+        if not path.is_file() or path.read_text() != expected:
+            raise SystemExit(f"molecule geometry drifted: {path.relative_to(ROOT)}")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(expected)
+    record = {
+        "name": name,
+        "smiles": smiles,
+        "file": path.relative_to(ROOT).as_posix(),
+        "n_atoms": len(points),
+        "schoenflies": point_group(points),
+        "source": source,
+    }
+    if citation is not None:
+        record["citation"] = citation
+    if name == "porphine":
+        record["note"] = "porphine, the free-base porphyrin macrocycle"
+    return record
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     common.add_check_argument(parser)
     arguments = parser.parse_args()
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    cases = []
-    for name, smiles in SMILES.items():
-        points = rdkit_molecule(smiles)
-        if points is None:
-            print(f"skip {name}: RDKit embedding failed", file=sys.stderr)
-            continue
-        cases.append((name, smiles, points))
-    cases.append(("sf6", "S(F)(F)(F)(F)(F)F", sf6()))
-    cases.append(("ferrocene", "staggered Cp2Fe", ferrocene()))
+    if not arguments.check:
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        CCCBDB_OUTPUT.mkdir(parents=True, exist_ok=True)
     records = []
-    for name, smiles, points in cases:
-        path = OUTPUT / f"{name}.xyz"
-        path.write_text(xyz(points))
-        records.append(
-            {
-                "name": name,
-                "smiles": smiles,
-                "file": path.relative_to(common.ROOT).as_posix(),
-                "n_atoms": len(points),
-                "schoenflies": point_group(points),
-                "source": "RDKit ETKDGv3/MMFF94" if name not in {"sf6", "ferrocene"} else "analytic geometry",
-            }
-        )
+    for name in ORDER:
+        if name in CCCBDB:
+            points = experimental_points(name)
+        elif name in SMILES:
+            points = rdkit_molecule(SMILES[name])
+            if points is None:
+                raise SystemExit(f"RDKit embedding failed for {name}")
+        elif name == "ferrocene":
+            points = ferrocene()
+        elif name == "c60":
+            points = parse_xyz(C60_PATH.read_text())
+        else:  # pragma: no cover
+            raise SystemExit(f"unknown molecule {name}")
+        records.append(case_record(name, points, arguments.check))
+    inputs = [record["file"] for record in records]
     document = common.envelope(
         generator="scripts/reference/materials/molecules.py",
         command="python scripts/reference/materials/molecules.py",
-        inputs=[],
+        inputs=inputs,
         tool_versions=common.versions("rdkit", "pymatgen"),
         tolerances={"point_group_tolerance_A": TOLERANCE, "symbol_exact": 0.5},
         cases=records,
