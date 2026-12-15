@@ -371,7 +371,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0.0005 angstrom | ci | done |
 | `parity:net_contraction` | parity | 24.8.5 | L0, L3 | IZA framework codes and RCSR 2019-06-01 | 0.5 count | ci | done |
 | `parity:net_invariants` | parity | 24.8.5 | L0, L2 | RCSR 2019-06-01 CGD and catalogue | 0.5 count | ci | done |
-| `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 0.0001 degrees | ci | done |
+| `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator; GSAS-II 5.7.3 (5851) simulation | 0.0001 degrees | ci | done |
 | `parity:node_entry` | parity | 24.14.7 | L0 | the Node entry contract | 1e-09 relative | ci | done |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
