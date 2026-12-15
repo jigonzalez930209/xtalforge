@@ -322,7 +322,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:limits_check` | parity | 24.2.9 | L0, L1 | profile and budget table at soft/hard boundaries | 0.5 level | ci | done |
 | `parity:lower_to_subgroup` | parity | 24.3.4 | L0, L2 | spglib 2.8.0 | 0.5 group difference | ci | done |
 | `parity:magnetic_moments` | parity | 24.3.5 | L0, L2 | spglib 2.8.0, MAGNDATA | 0.0001 muB | ci | done |
-| `parity:magnetic_orderings` | parity | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
+| `parity:magnetic_orderings` | parity | 24.10.6 | L2 | pymatgen 2026.10.24 MagneticStructureEnumerator | 1e-09 bohr_magneton | ci | done |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
 | `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
