@@ -1984,12 +1984,17 @@ Rules:
   Description: keep the `benches/compare` gate and add rows for each Phase
   24 domain against the reference tool used here (spglib, pymatgen, ASE,
   Zeo++, RASPA, DScribe), recorded per CPU.
-- [ ] 24.14.9 HTML5 validation of report renderers
+- [x] 24.14.9 HTML5 validation of report renderers
   Description: validate the standalone HTML produced by `Report::to_html`
   with a spec HTML5 validator (for example vnu or parse5 parse-error
   reporting) once one is installed in the reference environment. The JSON,
   escaping and document-structure checks already pass in
   `crates/xtalforge-modules/tests/renderers.rs`.
+  Result: `renderers.rs` feeds the normal and fully escaped report pages to
+  `tests/html5_validate.mjs`, which parses them with the WHATWG parse5 parser
+  from the pinned docs dependencies and fails on any `onParseError` report.
+  Both pages produce zero HTML5 parse errors; the JSON, escaping and
+  document-structure assertions remain unchanged.
 
 ## Task 24.15 — Report and gate
 
