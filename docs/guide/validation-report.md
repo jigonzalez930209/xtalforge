@@ -353,7 +353,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_functionalize` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_gcmc` | parity | 24.9.3 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_guests` | parity | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
-| `parity:mof_interpenetrate` | parity | 24.8.5 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
+| `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L1 | recorded MOF-5 and ZIF-8 catenation fixture | 0 | - | 0.5 count | - | not measured |
 | `parity:mof_mixed` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
 | `parity:mof_mofid` | parity | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
@@ -369,8 +369,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `parity:multicomponent_sqs` | parity | 24.6.5 | L0 | the multi-sublattice SQS fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0 | - | 0.0005 angstrom | - | not measured |
-| `parity:net_contraction` | parity | 24.8.5 | L0 | the net fixtures | 0 | - | 1e-12 count | - | not measured |
-| `parity:net_invariants` | parity | 24.8.5 | L0 | the net fixtures | 0 | - | 1e-12 count | - | not measured |
+| `parity:net_contraction` | parity | 24.8.5 | L0, L3 | IZA framework codes and RCSR 2019-06-01 | 0 | - | 0.5 count | - | not measured |
+| `parity:net_invariants` | parity | 24.8.5 | L0, L2 | RCSR 2019-06-01 CGD and catalogue | 0 | - | 0.5 count | - | not measured |
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
 | `parity:node_entry` | parity | 24.14.7 | L0 | the Node entry contract | 0 | - | 1e-09 relative | - | not measured |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
@@ -930,3 +930,27 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:wyckoff_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:zeo_parse_info` | wasm | 24.9.1 | L0 | the Zeo channels fixture | 0 | - | 1e-12 angstrom^3 | - | not measured |
 | `wasm:ztc_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 0 | - | 1e-06 relative | - | not measured |
+
+## Experimental benchmarks (reported, not pass/fail)
+
+Geometric accessible surface areas and pore sizes are compared with
+published BET areas and pore diameters for six catalogue MOFs and four
+simplified zeolites (Task 24.9.6). The geometric values are ideal
+infinite-crystal estimates (1.82 A nitrogen probe, 1.5 A grid); the
+published values and DOIs are in `tests/reference/materials/experimental_benchmarks.json`.
+Deviations are reported for context, not gated: geometric ASA overestimates
+BET, while the voxel PLD underestimates zeolite apertures and is blocked by
+the extra-framework Na/Cl in the SOD CIF.
+
+| Material | Kind | Published BET (m2/g) | BET DOI | Geometric ASA (m2/g) | ASA deviation | Published pore (A) | Metric | Pore DOI | Geometric LCD (A) | Geometric PLD (A) | Pore deviation |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HKUST-1 | mof | 1500 | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 3905.2 | +160.3% | 11.3 | lcd | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 11.33 | 6.65 | +0.2% |
+| MOF-5 | mof | 3800 | [10.1021/ja076877g](https://doi.org/10.1021/ja076877g) | 6682.7 | +75.9% | 15 | lcd | [10.1016/j.micromeso.2013.11.015](https://doi.org/10.1016/j.micromeso.2013.11.015) | 15.06 | 8.06 | +0.4% |
+| ZIF-8 | mof | 1630 | [10.1073/pnas.0602439103](https://doi.org/10.1073/pnas.0602439103) | 2458.9 | +50.9% | 11.6 | lcd | [10.1073/pnas.0602439103](https://doi.org/10.1073/pnas.0602439103) | 11.42 | 3.25 | -1.6% |
+| UiO-66 | mof | 1250 | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 1497.4 | +19.8% | 8.7 | lcd | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 8.48 | 3.14 | -2.5% |
+| MOF-74 | mof | 1580 | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 4661.2 | +195.0% | 11.8 | lcd | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 10.86 | 10.46 | -8.0% |
+| MOF-808 | mof | 2040 | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 3443.5 | +68.8% | 19.9 | lcd | [10.1039/d1ta08021k](https://doi.org/10.1039/d1ta08021k) | 18.02 | 9.79 | -9.5% |
+| MFI | zeolite | 393 | [10.21926/cr.2202009](https://doi.org/10.21926/cr.2202009) | 482.0 | +22.6% | 5.4 | pld | [10.21926/cr.2202009](https://doi.org/10.21926/cr.2202009) | 6.08 | 3.58 | -33.7% |
+| LTA | zeolite | 564 | [10.1016/j.surfin.2026.108989](https://doi.org/10.1016/j.surfin.2026.108989) | 1486.2 | +163.5% | 4.1 | pld | [10.1007/978-3-662-44324-8_1988](https://doi.org/10.1007/978-3-662-44324-8_1988) | 10.17 | 3.67 | -10.5% |
+| FAU | zeolite | 847 | [10.3390/su151511574](https://doi.org/10.3390/su151511574) | 1382.6 | +63.2% | 7.4 | pld | [10.1007/978-3-662-44324-8_1988](https://doi.org/10.1007/978-3-662-44324-8_1988) | 10.60 | 6.82 | -7.9% |
+| SOD | zeolite | 0.8 | [10.1039/D3CE01012K](https://doi.org/10.1039/D3CE01012K) | 0.0 | -100.0% | 2.7 | pld | [10.1039/D3CE01012K](https://doi.org/10.1039/D3CE01012K) | 0.96 | 0.24 | -91.2% |
