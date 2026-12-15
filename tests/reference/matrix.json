@@ -4370,11 +4370,12 @@
       "status": "done",
       "test": "crates/xtalforge-ml/tests/validation_graphs.rs",
       "oracle": [
+        "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24",
-      "material_set": "2 cubic materials",
-      "metric": "edge set, image offset and distance mismatches vs pymatgen on cubic Si and NaCl",
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0",
+      "material_set": "five detailed cells plus 89 readable corpus and CoRE structures",
+      "metric": "edge set, image offset and distance mismatches vs pymatgen and ASE on detailed and campaign fixtures",
       "tolerance": 1e-09,
       "unit": "angstrom",
       "tier": "ci"
@@ -8524,9 +8525,9 @@
         "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 get_all_neighbors",
-      "material_set": "Si, NaCl, rutile, ZnO and quartz",
-      "metric": "edge images and distances",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors and ASE 3.29.0 neighbor_list",
+      "material_set": "five detailed cells plus 89 readable corpus and CoRE structures",
+      "metric": "edge sets, images and distances including the zero-length split-site convention",
       "tolerance": 1e-09,
       "unit": "angstrom",
       "tier": "ci"
@@ -8542,9 +8543,9 @@
         "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 get_all_neighbors",
-      "material_set": "Si, NaCl, rutile, ZnO and quartz",
-      "metric": "edge images and distances",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors and ASE 3.29.0 neighbor_list",
+      "material_set": "five detailed cells plus 89 readable corpus and CoRE structures",
+      "metric": "edge sets, images and distances including the zero-length split-site convention",
       "tolerance": 1e-09,
       "unit": "angstrom",
       "tier": "ci"

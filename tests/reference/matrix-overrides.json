@@ -2822,12 +2822,13 @@
       "test": "crates/xtalforge-ml/tests/validation_graphs.rs",
       "tolerance": 1e-09,
       "unit": "angstrom",
-      "metric": "edge set, image offset and distance mismatches vs pymatgen on cubic Si and NaCl",
+      "metric": "edge set, image offset and distance mismatches vs pymatgen and ASE on detailed and campaign fixtures",
       "oracle": [
+        "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24",
-      "material_set": "2 cubic materials",
+      "reference": "pymatgen 2026.10.24 and ASE 3.29.0",
+      "material_set": "five detailed cells plus 89 readable corpus and CoRE structures",
       "tier": "ci"
     },
     "parity:build_c20": {
@@ -4220,11 +4221,11 @@
         "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 get_all_neighbors",
-      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors and ASE 3.29.0 neighbor_list",
+      "material_set": "five detailed cells plus 89 readable corpus and CoRE structures",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_crystal_graph.py",
-      "metric": "edge images and distances"
+      "metric": "edge sets, images and distances including the zero-length split-site convention"
     },
     "python:crystal_graph_numpy": {
       "status": "done",
@@ -4234,11 +4235,11 @@
         "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 get_all_neighbors",
-      "material_set": "Si, NaCl, rutile, ZnO and quartz",
+      "reference": "pymatgen 2026.10.24 get_all_neighbors and ASE 3.29.0 neighbor_list",
+      "material_set": "five detailed cells plus 89 readable corpus and CoRE structures",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_crystal_graph.py",
-      "metric": "edge images and distances"
+      "metric": "edge sets, images and distances including the zero-length split-site convention"
     },
     "wasm:crystal_graph_info": {
       "status": "done",
