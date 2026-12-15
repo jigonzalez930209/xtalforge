@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- SMILES ring-closure chirality (Task 24.11.15): the parser converts source
+  `@`/`@@` markers to canonical tetrahedral parity from the complete ligand
+  order including implicit hydrogens and ring closures, and the writer emits
+  markers from the actual depth-first neighbour permutation. The ChemBL
+  1,000-molecule campaign now matches RDKit in 1000/1000 isomeric cases;
+  compact chiral ring-closure cases are covered on Rust, CLI, Python and
+  WASM.
 - Resource guard and build hygiene (Task 24.0.11): every local build, test,
   bench and run goes through `scripts/resource-guard.sh`, which enforces an
   8 GiB cgroup memory ceiling with zero swap, leaves all CPUs available and
