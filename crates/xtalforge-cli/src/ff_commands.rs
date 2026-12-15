@@ -3,8 +3,8 @@
 use serde_json::json;
 use xtalforge::ff::{
     Calculator, CalculatorOptions, ChargeOptions, HessianOptions, IrOptions, Minimizer,
-    OptimizeOptions, ThermoOptions, UffCalculator, UffModel, eqeq_charges, hessian, ir_spectrum,
-    minimize, qeq_charges, thermochemistry, vibrational_modes,
+    OptimizeOptions, ThermoOptions, UffModel, eqeq_charges, hessian, ir_spectrum, minimize,
+    qeq_charges, thermochemistry, vibrational_modes,
 };
 
 use crate::engine_commands;
@@ -20,7 +20,7 @@ pub(crate) use crate::ff_args::FfAction;
 /// Returns [`CliError`] for read, calculator or output failures.
 pub(crate) fn run(cli: &Cli, action: &FfAction) -> Result<(), CliError> {
     match action {
-        FfAction::Energy { path } => energy(cli, path),
+        FfAction::Energy { path, engine } => energy(cli, path, engine),
         FfAction::Optimize {
             path,
             minimizer,
@@ -29,6 +29,7 @@ pub(crate) fn run(cli: &Cli, action: &FfAction) -> Result<(), CliError> {
             cell,
             out,
             format,
+            engine,
         } => optimize(
             cli,
             path,
@@ -38,28 +39,38 @@ pub(crate) fn run(cli: &Cli, action: &FfAction) -> Result<(), CliError> {
             *cell,
             out.as_deref(),
             *format,
+            engine,
         ),
         FfAction::Charges {
             path,
             method,
             total_charge,
         } => charges(cli, path, method, *total_charge),
-        FfAction::Vibrations { path, step } => vibrations(cli, path, *step),
+        FfAction::Vibrations { path, step, engine } => vibrations(cli, path, *step, engine),
         FfAction::Raman {
             path,
             tensors,
             fwhm,
-        } => crate::phase19_commands::raman(cli, path, tensors, *fwhm),
-        FfAction::IrBorn { path, born, fwhm } => {
-            crate::phase19_commands::ir_born(cli, path, born, *fwhm)
-        }
-        FfAction::Ir { path, fwhm } => ir(cli, path, *fwhm),
-        FfAction::Selection { path, tolerance } => selection(cli, path, *tolerance),
+            engine,
+        } => crate::phase19_commands::raman(cli, path, tensors, *fwhm, engine),
+        FfAction::IrBorn {
+            path,
+            born,
+            fwhm,
+            engine,
+        } => crate::phase19_commands::ir_born(cli, path, born, *fwhm, engine),
+        FfAction::Ir { path, fwhm, engine } => ir(cli, path, *fwhm, engine),
+        FfAction::Selection {
+            path,
+            tolerance,
+            engine,
+        } => selection(cli, path, *tolerance, engine),
         FfAction::Thermo {
             path,
             temperature,
             pressure,
-        } => thermo(cli, path, *temperature, *pressure),
+            engine,
+        } => thermo(cli, path, *temperature, *pressure, engine),
         FfAction::Types { path } => types(cli, path),
         FfAction::Prepare {
             path,
@@ -73,6 +84,7 @@ pub(crate) fn run(cli: &Cli, action: &FfAction) -> Result<(), CliError> {
             hydrogens,
             check_close_contacts,
             check_charge_balance,
+            engine,
         } => {
             let options = xtalforge::ff::PrepareOptions {
                 minimize: !*no_minimize,
@@ -87,24 +99,30 @@ pub(crate) fn run(cli: &Cli, action: &FfAction) -> Result<(), CliError> {
                 check_charge_balance: *check_charge_balance,
                 ..xtalforge::ff::PrepareOptions::default()
             };
-            engine_commands::prepare(cli, path, &options)
+            engine_commands::prepare(cli, path, &options, engine)
         }
         FfAction::External { action } => engine_commands::external(cli, action),
         FfAction::Engines => engines(cli),
     }
 }
 
-pub(crate) fn calculator() -> Result<UffCalculator, CliError> {
-    UffCalculator::with_defaults().map_err(CliError::ff)
+pub(crate) fn calculator(engine: &str) -> Result<Box<dyn Calculator>, CliError> {
+    let registry = xtalforge::ff::CalculatorRegistry::builtin();
+    let name = engine.trim().to_ascii_lowercase();
+    registry
+        .build(&name, &CalculatorOptions::default())
+        .map_err(CliError::ff)
 }
 
-fn energy(cli: &Cli, path: &str) -> Result<(), CliError> {
+fn energy(cli: &Cli, path: &str, engine: &str) -> Result<(), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
-    let energy = calculator()?.energy(&structure).map_err(CliError::ff)?;
+    let calculator = calculator(engine)?;
+    let name = calculator.name();
+    let energy = calculator.energy(&structure).map_err(CliError::ff)?;
     if cli.json {
-        println!("{}", json!({"calculator": "uff", "energy": energy}));
+        println!("{}", json!({"calculator": name, "energy": energy}));
     } else {
-        println!("UFF energy {energy:.9} eV");
+        println!("{name} energy {energy:.9} eV");
     }
     Ok(())
 }
@@ -119,6 +137,7 @@ fn optimize(
     cell: bool,
     out: Option<&str>,
     format: Option<StructureFormat>,
+    engine: &str,
 ) -> Result<(), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
     let minimizer = match minimizer {
@@ -136,7 +155,8 @@ fn optimize(
         cell,
         ..OptimizeOptions::default()
     };
-    let result = minimize(&calculator()?, &structure, &options, minimizer).map_err(CliError::ff)?;
+    let result =
+        minimize(&*calculator(engine)?, &structure, &options, minimizer).map_err(CliError::ff)?;
     if out.is_some() {
         return output::emit_structure(cli, &result.structure, out, format);
     }
@@ -205,6 +225,7 @@ fn charges(cli: &Cli, path: &str, method: &str, total_charge: f64) -> Result<(),
 fn modes_for(
     path: &str,
     step: f64,
+    engine: &str,
 ) -> Result<(xtalforge::core::Structure, xtalforge::ff::VibrationalModes), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
     let p1 = xtalforge::symmetry::to_p1(&structure).map_err(CliError::core)?;
@@ -212,13 +233,13 @@ fn modes_for(
         step,
         ..HessianOptions::default()
     };
-    let matrix = hessian(&calculator()?, &p1, &options).map_err(CliError::ff)?;
+    let matrix = hessian(&*calculator(engine)?, &p1, &options).map_err(CliError::ff)?;
     let modes = vibrational_modes(&matrix, &p1, &options).map_err(CliError::ff)?;
     Ok((p1, modes))
 }
 
-fn vibrations(cli: &Cli, path: &str, step: f64) -> Result<(), CliError> {
-    let (_, modes) = modes_for(path, step)?;
+fn vibrations(cli: &Cli, path: &str, step: f64, engine: &str) -> Result<(), CliError> {
+    let (_, modes) = modes_for(path, step, engine)?;
     if cli.json {
         println!(
             "{}",
@@ -236,8 +257,8 @@ fn vibrations(cli: &Cli, path: &str, step: f64) -> Result<(), CliError> {
     Ok(())
 }
 
-fn selection(cli: &Cli, path: &str, tolerance: f64) -> Result<(), CliError> {
-    let (structure, modes) = modes_for(path, 0.005)?;
+fn selection(cli: &Cli, path: &str, tolerance: f64, engine: &str) -> Result<(), CliError> {
+    let (structure, modes) = modes_for(path, 0.005, engine)?;
     let rules =
         xtalforge::ff::selection_rules(&structure, &modes, tolerance).map_err(CliError::ff)?;
     if cli.json {
@@ -272,8 +293,8 @@ fn selection(cli: &Cli, path: &str, tolerance: f64) -> Result<(), CliError> {
     Ok(())
 }
 
-fn ir(cli: &Cli, path: &str, fwhm: f64) -> Result<(), CliError> {
-    let (p1, modes) = modes_for(path, 0.005)?;
+fn ir(cli: &Cli, path: &str, fwhm: f64, engine: &str) -> Result<(), CliError> {
+    let (p1, modes) = modes_for(path, 0.005, engine)?;
     let spectrum = ir_spectrum(
         &p1,
         &modes,
@@ -306,8 +327,14 @@ fn ir(cli: &Cli, path: &str, fwhm: f64) -> Result<(), CliError> {
     Ok(())
 }
 
-fn thermo(cli: &Cli, path: &str, temperature: f64, pressure: f64) -> Result<(), CliError> {
-    let (_, modes) = modes_for(path, 0.005)?;
+fn thermo(
+    cli: &Cli,
+    path: &str,
+    temperature: f64,
+    pressure: f64,
+    engine: &str,
+) -> Result<(), CliError> {
+    let (_, modes) = modes_for(path, 0.005, engine)?;
     let result = thermochemistry(
         &modes.frequencies,
         &ThermoOptions {

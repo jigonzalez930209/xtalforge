@@ -8,10 +8,13 @@ use crate::format::StructureFormat;
 /// Subcommands of `xtalforge ff`.
 #[derive(Debug, Subcommand)]
 pub(crate) enum FfAction {
-    /// Print the UFF energy of a structure.
+    /// Print the energy of a structure with a registered calculator.
     Energy {
         /// Input path, or `-` for standard input.
         path: String,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Relax a structure with FIRE or L-BFGS.
     Optimize {
@@ -35,6 +38,9 @@ pub(crate) enum FfAction {
         /// Output format; defaults to the output extension or CIF.
         #[arg(long, value_enum)]
         format: Option<StructureFormat>,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Compute QEq or EQeq charges.
     Charges {
@@ -54,6 +60,9 @@ pub(crate) enum FfAction {
         /// Central-difference step in Angstrom.
         #[arg(long, default_value_t = 0.005)]
         step: f64,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Powder-averaged Raman spectrum from an engine tensor file.
     Raman {
@@ -65,6 +74,9 @@ pub(crate) enum FfAction {
         /// Line width in cm^-1.
         #[arg(long, default_value_t = 10.0)]
         fwhm: f64,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// IR spectrum from Born effective-charge tensors.
     IrBorn {
@@ -76,6 +88,9 @@ pub(crate) enum FfAction {
         /// Line width in cm^-1.
         #[arg(long, default_value_t = 10.0)]
         fwhm: f64,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// IR and Raman selection rules from the molecular point group.
     Selection {
@@ -84,6 +99,9 @@ pub(crate) enum FfAction {
         /// Point-group tolerance in Angstrom.
         #[arg(long, default_value_t = 0.1)]
         tolerance: f64,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Gamma-point IR spectrum.
     Ir {
@@ -92,6 +110,9 @@ pub(crate) enum FfAction {
         /// Line width in cm^-1.
         #[arg(long, default_value_t = 10.0)]
         fwhm: f64,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Harmonic thermochemistry at a temperature.
     Thermo {
@@ -103,6 +124,9 @@ pub(crate) enum FfAction {
         /// Pressure in bar.
         #[arg(long, default_value_t = 1.0)]
         pressure: f64,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Print the UFF atom types with their confidence.
     Types {
@@ -143,6 +167,9 @@ pub(crate) enum FfAction {
         /// Check that the prepared cell is neutral.
         #[arg(long)]
         check_charge_balance: bool,
+        /// Calculator: uff, gfn0, gfn1 or gfn2.
+        #[arg(long, default_value = "uff")]
+        engine: String,
     },
     /// Probe or write inputs for an external engine.
     External {

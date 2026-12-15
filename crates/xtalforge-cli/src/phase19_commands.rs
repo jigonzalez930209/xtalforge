@@ -194,8 +194,14 @@ pub(crate) fn electron(
     Ok(())
 }
 
-pub(crate) fn raman(cli: &Cli, path: &str, tensors: &str, fwhm: f64) -> Result<(), CliError> {
-    let (structure, modes) = modes_for(path)?;
+pub(crate) fn raman(
+    cli: &Cli,
+    path: &str,
+    tensors: &str,
+    fwhm: f64,
+    engine: &str,
+) -> Result<(), CliError> {
+    let (structure, modes) = modes_for(path, engine)?;
     let text = std::fs::read_to_string(tensors)
         .map_err(|error| CliError::input(format!("cannot read {tensors}: {error}")))?;
     let tensors = xtalforge::ff::RamanTensorSet::from_text(&text).map_err(CliError::ff)?;
@@ -232,8 +238,14 @@ pub(crate) fn raman(cli: &Cli, path: &str, tensors: &str, fwhm: f64) -> Result<(
     Ok(())
 }
 
-pub(crate) fn ir_born(cli: &Cli, path: &str, born_path: &str, fwhm: f64) -> Result<(), CliError> {
-    let (structure, modes) = modes_for(path)?;
+pub(crate) fn ir_born(
+    cli: &Cli,
+    path: &str,
+    born_path: &str,
+    fwhm: f64,
+    engine: &str,
+) -> Result<(), CliError> {
+    let (structure, modes) = modes_for(path, engine)?;
     let text = std::fs::read_to_string(born_path)
         .map_err(|error| CliError::input(format!("cannot read {born_path}: {error}")))?;
     let born = xtalforge::ff::BornCharges::from_text(&text).map_err(CliError::ff)?;
@@ -272,11 +284,12 @@ pub(crate) fn ir_born(cli: &Cli, path: &str, born_path: &str, fwhm: f64) -> Resu
 
 fn modes_for(
     path: &str,
+    engine: &str,
 ) -> Result<(xtalforge::core::Structure, xtalforge::ff::VibrationalModes), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
     let p1 = xtalforge::symmetry::to_p1(&structure).map_err(CliError::core)?;
     let options = xtalforge::ff::HessianOptions::default();
-    let matrix = xtalforge::ff::hessian(&crate::ff_commands::calculator()?, &p1, &options)
+    let matrix = xtalforge::ff::hessian(&*crate::ff_commands::calculator(engine)?, &p1, &options)
         .map_err(CliError::ff)?;
     let modes = xtalforge::ff::vibrational_modes(&matrix, &p1, &options).map_err(CliError::ff)?;
     Ok((p1, modes))
