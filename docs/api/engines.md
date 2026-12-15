@@ -33,9 +33,10 @@ external engine binary is needed.
 `F`, species line, fractional coordinates, origin and three cell vectors).
 `write_dftb_hsd(structure, &DftbOptions)` writes a `dftb_in.hsd` that includes
 that file with `<<< "geometry.gen"`, plus the `Hamiltonian = DFTB` block, the
-Slater-Koster folder naming, the k-point mesh and
-`Analysis { PrintForces = Yes }`. H and He always use an `s` shell because the
-standard `mio` sets do not carry `p` parameters for them.
+Slater-Koster folder naming, the k-point mesh,
+`Analysis { PrintForces = Yes }` and `Options { WriteResultsTag = Yes }`. H
+and He always use an `s` shell because the standard `mio` sets do not carry
+`p` parameters for them.
 
 `DftbCalculator::new(options)` writes both files into a scratch folder,
 launches `dftb+` through `run_in_scratch`, reads `detailed.out`, checks the
@@ -43,8 +44,14 @@ force count and exposes the result through `Calculator`. `with_program`,
 `with_timeout`, `keep_scratch` and `cancel_handle` configure the run.
 `parse_dftb_output` reads `detailed.out` (or `results.tag`) for the total
 energy, forces and the stress tensor. The parser is validated against the
-recorded `si_scc_detailed.out` fixture and against a real DFTB+ 25.1 methane
-run (`-87.774977538 eV`, `0.015703 eV/A` maximum force); see the
+recorded `si_scc_detailed.out` fixture and against real DFTB+ 25.1 runs
+recorded in `crates/xtalforge-ff/tests/fixtures/engines/external/`
+(methane, water, benzene and the BDC linker fragment); the
+`tests/reference/materials/external_engines.json` fixture compares engine-raw
+energies/forces at 1e-12 relative and ASE 3.29.0 `Dftb.read_results` values at
+1e-7 relative (the ~8e-9 relative difference is ASE's older CODATA constant),
+while checking that `write_dftb_hsd`/`write_dftb_gen` reproduce the recorded
+inputs. See `validation_external_engines.rs` and the
 [validation campaign](/guide/validation-campaign).
 
 sci-form carries the SCC-DFTB Fock/gamma building blocks
@@ -55,10 +62,13 @@ available in-process (Task 4.10).
 ## xTB
 
 `write_xtb_input` writes the XYZ block plus `$chrg`/`$uhf`; `parse_xtb_output`
-reads `TOTAL ENERGY`, the charge and the forces when present.
-`XtbCalculator` maps GFN1-xTB, GFN2-xTB and GFN-FF to the corresponding `xtb`
-arguments, runs it through the same scratch runner and parses stdout; an
-unsupported method is refused before launch.
+reads `TOTAL ENERGY`, the charge, force blocks and xTB's `$grad` gradient file
+block (negated and converted from Eh/Bohr). `XtbOptions::charge` must be an
+integer in the engine's 32-bit range. `XtbCalculator` maps GFN1-xTB, GFN2-xTB
+and GFN-FF to the corresponding `xtb` arguments, passes `--grad` and the
+integer charge, runs it through the same scratch runner and merges stdout
+with the `gradient` file. Recorded real xTB 6.8.0 runs on methane, water,
+benzene, BDC and the 8-atom Si cell match the parser at 1e-12 relative.
 
 ## ORCA
 
@@ -86,9 +96,11 @@ methods solve the neutral molecule (GFN0 is passed charge `0` because the
 GFN1/GFN2 entry points take no charge).
 
 The registry lists `gfn0`, `gfn1` and `gfn2`; they are `Available` only when
-the feature is enabled. The cross-check against a real `xtb` binary is not run
-here because the binary is not installed; the tests check finite water
-energies, conservative GFN2 forces and the refusal paths.
+the feature is enabled. `tests/reference/materials/external_engines.json`
+compares the in-process GFN0/GFN1/GFN2 energies with real xTB 6.8.0 `energy`
+files on twenty organic molecules at 1e-6 Eh, and
+`validation_external_engines.rs` also checks finite water energies,
+conservative GFN2 forces and the refusal paths.
 
 ## Machine-learning potentials
 
