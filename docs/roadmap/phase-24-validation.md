@@ -1080,15 +1080,20 @@ Rules:
   Result: `ElasticTensor::from_stiffness` builds the tensor from a C_ij
   matrix, and `validation_elastic.rs` matches pymatgen `ElasticTensor`
   Voigt/Reuss/Hill bulk and shear moduli, Young modulus and Poisson ratio at
-  1e-9 relative for cubic, hexagonal and triclinic matrices. The LJ fcc
-  analytic constants, the LAMMPS cross-check and the measured L3 report are
-  moved to Task 24.7.10.
+  1e-9 relative for cubic, hexagonal and triclinic matrices. `elastic_completeness.rs`
+  matches the LJ fcc analytic C11, C12, C44 and Cauchy relation C12 = C44 at
+  1e-6, checks the symmetry-reduced tensors against the full six-probe
+  tensors for Si, Mg and rutile, and covers Born stability, universal
+  anisotropy and relaxed-ion options. The LAMMPS cross-check and measured L3
+  report remain in Task 24.7.10.
 - [ ] 24.7.10 LJ elastic constants and LAMMPS cross-check
   Description: validate `elastic_tensor` on a Lennard-Jones fcc crystal
   against the analytic C11, C12, C44 and the Cauchy relation, compare the
   same potential in LAMMPS for UFF silicon and two MOFs, and report the
-  measured Si, diamond, NaCl and MgO constants. The pymatgen derived-moduli
-  check already passes in `validation_elastic.rs`.
+  measured Si, diamond, NaCl and MgO constants. The LJ analytic constants now
+  pass in `elastic_completeness.rs` and the pymatgen derived-moduli check
+  passes in `validation_elastic.rs`; the LAMMPS and measured comparisons
+  remain open.
 
 - [ ] 24.7.4 Optimizers, cells and scans
   Description: `ff optimize` FIRE and L-BFGS reach the LJ13 (−44.326801 ε)

@@ -236,7 +236,7 @@ named in the acceptance line.
 
 ### Mechanics, defects, disorder, magnetism (`v1.17.0`)
 
-- [ ] 23.2.7 Elastic tensor completeness
+- [x] 23.2.7 Elastic tensor completeness
   Description: symmetry-reduced strain sets, relaxed-ion and clamped-ion
   tensors (internal relaxation at each strain), analytic stress where the
   calculator provides it, Born stability criteria per Laue class,
@@ -245,6 +245,16 @@ named in the acceptance line.
   Acceptance: Phase 24.7.3 (analytic Lennard-Jones fcc with the Cauchy
   relation, pymatgen `ElasticTensor` moduli on the same C_ij, GULP or LAMMPS
   with the identical potential).
+  Result: `elastic_tensor_with_options` adds symmetry-reduced strain probes
+  (cubic, hexagonal and tetragonal; reconstructed from the independent
+  constants), relaxed-ion L-BFGS relaxation per strained cell, the universal
+  anisotropy index and Born stability criteria per lattice system; the
+  legacy `elastic_tensor` remains clamped-ion with the same defaults. Rust,
+  CLI (`--relax-ions`, `--no-symmetry-reduce`), Python and WASM expose the
+  options. `elastic_completeness.rs` checks the LJ fcc analytic C11, C12,
+  C44 and Cauchy relation at 1e-6, reduced-vs-full tensors for Si, Mg and
+  rutile, and the Born/anisotropy reports. LAMMPS and measured L3 constants
+  remain in Task 24.7.10.
 - [x] 23.2.8 CrystalNN exact port
   Description: port pymatgen's CrystalNN (MIT) weights, cation/anion logic
   and solid-angle cutoffs bit-for-bit, keeping the current approximation as

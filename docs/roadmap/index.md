@@ -96,8 +96,8 @@ one names the Phase 23/24 task that closes it:
   missing (Task 24.5.9).
 - 9.3: CrystalNN uses distance, solid-angle and electronegativity weights but
   remains an approximation of pymatgen's bond-order model (Task 23.2.8). The
-  elastic tensor uses stress finite differences of the native UFF calculator
-  (Task 23.2.7).
+  elastic tensor now has symmetry-reduced probes, relaxed-ion relaxation,
+  Born stability and universal anisotropy (Task 23.2.7).
 - 9.5: the ordering search caps decorations and ranks them with the in-process
   Ewald sum; SQS is binary and reports pair/triplet correlations (Task 23.2.9);
   interstitials use Voronoi vertices (Task 23.2.10).
