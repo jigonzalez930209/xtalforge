@@ -108,6 +108,31 @@ def test_slab_terminations_surface() -> None:
     assert all(termination["sites"] for termination in terminations)
 
 
+def test_periodic_slab_clustering_surface() -> None:
+    materials = Path(__file__).parents[3] / "tests" / "materials"
+    zno = (materials / "zno.cif").read_text(encoding="utf-8")
+    zno_terminations = xtalforge.slab_terminations(
+        zno, 1, 1, 0, layers=2, vacuum=10.0
+    )
+    assert len(zno_terminations) == 1
+    assert abs(zno_terminations[0]["shift"] - 0.5) < 1e-3
+    quartz = (materials / "quartz.cif").read_text(encoding="utf-8")
+    quartz_terminations = xtalforge.slab_terminations(
+        quartz, 1, 0, 0, layers=4, vacuum=10.0
+    )
+    assert len(quartz_terminations) == 9
+    for termination in quartz_terminations:
+        sites = termination["sites"]
+        top = max(site["frac"][2] for site in sites)
+        normal_height = termination["lattice"]["c"]
+        elements = {
+            site["element"]
+            for site in sites
+            if (top - site["frac"][2]) * normal_height < 0.1
+        }
+        assert elements in ({"O"}, {"Si"})
+
+
 def test_elastic_tensor_surface() -> None:
     text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
         encoding="utf-8"
