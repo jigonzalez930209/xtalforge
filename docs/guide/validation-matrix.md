@@ -282,10 +282,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:elastic_tensor` | parity | 24.7.3 | L1, L2 | pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit | 1e-06 relative | ci | done |
 | `parity:electron_diffraction` | parity | 24.10.2 | L2 | pymatgen 2026.10.24 TEMCalculator | 0.0001 1/angstrom | ci | done |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0.0001 relative | ci | done |
-| `parity:engine_electronic` | parity | 24.12.2 | L0 | the electronic fixtures | 1e-12 relative | ci | done |
+| `parity:engine_electronic` | parity | 24.12.2 | L0, L2 | pymatgen 2026.10.24, ASE 3.29.0 | 1e-12 relative | ci | done |
 | `parity:engine_inputs` | parity | 24.12.1 | L0 | the VASP/QE/CP2K/CASTEP input fixtures | 1e-12 relative | ci | done |
 | `parity:engine_jobs` | parity | 24.12.3 | L0 | the engine job fixtures | 1e-12 relative | ci | done |
-| `parity:engine_outputs` | parity | 24.12.2 | L0 | the engine output fixtures | 1e-12 relative | ci | done |
+| `parity:engine_outputs` | parity | 24.12.2 | L0, L2 | pymatgen 2026.10.24, ASE 3.29.0 | 1e-12 relative | ci | done |
 | `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 1e-05 relative | ci | done |
 | `parity:error_category` | parity | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `parity:evolutionary_search` | parity | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
