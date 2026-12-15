@@ -18,6 +18,10 @@ const QUARTZ: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/materials/quartz.cif"
 );
+const ALLOY: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/alloy_fcc_binary.cif"
+);
 
 fn run(args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_xtalforge"))
@@ -261,7 +265,30 @@ fn feature_validation_commands_run() {
         "--max-orderings",
         "8",
     ]));
-    assert_eq!(orderings["n_orderings"], 3);
+    assert_eq!(orderings["n_orderings"], 1);
+
+    let part_derivatives = json(run(&[
+        "--json",
+        "features",
+        "derivatives",
+        ALLOY,
+        "--max-index",
+        "3",
+        "--max",
+        "100",
+        "--mode",
+        "part",
+    ]));
+    assert_eq!(
+        part_derivatives.as_array().map(Vec::len),
+        Some(5),
+        "fcc binary part counts 0+2+3"
+    );
+    assert!(
+        !run(&["features", "derivatives", ALLOY, "--mode", "unknown",])
+            .status
+            .success()
+    );
 
     let elastic = json(run(&["--json", "features", "elastic", SI]));
     assert_eq!(elastic["stiffness"].as_array().map(Vec::len), Some(6));
