@@ -1071,16 +1071,25 @@ Rules:
   Result (partial): the Rust, Python, WASM and CLI `orderings`,
   `derivative_structures` and `disorder` rows are backed by their tests. The
   enumlib and Ewald comparisons remain open.
-- [ ] 24.6.5 Special quasirandom structures
+- [x] 24.6.5 Special quasirandom structures
   Description: `special_quasirandom`: the correlation functions of the
   xtalforge SQS evaluated by icet's `ClusterSpace` equal the ones xtalforge
   reports (1e-10), and the objective is no worse than icet's
   `generate_sqs` at the same size and cutoffs (multicomponent after Task
   23.2.9).
-  Result (partial): multicomponent multi-sublattice SQS is implemented and
-  exposed on Rust, CLI, Python and WASM with deterministic shell fixtures;
-  the icet comparison remains open because icet is not installed in this
-  environment.
+  Result: `tests/reference/materials/sqs_icet.json` (from
+  `scripts/reference/materials/sqs_icet.py`, icet 4.0, deterministic
+  `--check`) records two fixed cases. For the fcc Na/K binary 2x2x2 cell at
+  cutoff 4.3 A the xtalforge pair shells `[-1/6, 0]` and triplet 0 match
+  icet's `ClusterSpace` binary cluster vector components within 1e-10, and
+  the xtalforge objective `0.0277778` is below the exhaustive icet SQS
+  objective `0.04`. For the C/N + H/Li two-sublattice 2x2x2 cell at cutoff
+  4.5 A all reported pair and triplet correlations and all non-identity
+  icet cluster vector components are zero, and the xtalforge objective 0 is
+  below icet's `0.015625`. `validation_sqs_icet.rs` checks the correlations
+  at 1e-10 and the objective inequality at 1e-12; multicomponent
+  multi-sublattice SQS stays covered on Rust, CLI, Python and WASM by the
+  existing deterministic shell fixtures.
 - [x] 24.6.6 Interfaces
   Description: `lattice_matches` against pymatgen `ZSLGenerator` (the same
   set of supercell matches, areas and strains, exact up to ordering);
