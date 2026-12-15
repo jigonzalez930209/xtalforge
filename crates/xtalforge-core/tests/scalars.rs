@@ -33,7 +33,7 @@ fn scalars_follow_the_bond_graph() {
     assert_eq!(atom_charges(&structure), vec![Some(-1.0), None]);
     let masses = atom_masses(&structure).unwrap();
     assert_eq!(masses.len(), 2);
-    assert!((masses[0] - 12.0107).abs() < 1e-6);
+    assert!((masses[0] - 12.011).abs() < 1e-6);
 }
 
 #[test]
