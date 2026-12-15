@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Determinism gate (Task 24.14.4): `scripts/check-determinism.sh` repeats the
+  shared CLI/Python/WASM surface reference cases with 1 and 4 threads and
+  twice per thread; runs are byte-identical and native versus WASM has a 0.0
+  maximum absolute difference within 1e-12. A Rust workload repeats symmetry,
+  Wyckoff, reduction, PXRD, parallel UFF energy/forces/stress, QEq, Ewald,
+  porosity, crystal-graph, SOAP and writer results across thread counts and
+  checks every f64 bit pattern. The local gate runs the script.
 - Agent result schemas and MCP conformance (Task 24.14.6):
   `tests/reference/agent/results.schema.json` defines draft 2020-12 schemas
   for all 24 answer variants, all 29 verbs are executed and validated with
