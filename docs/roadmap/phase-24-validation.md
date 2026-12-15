@@ -1277,6 +1277,9 @@ Rules:
   (tbo), UiO-66 (fcu) and ZIF-8 (sod) rebuilt from topology match their
   experimental CIF with StructureMatcher after a UFF4MOF relaxation (cell
   within 2 %).
+  Result (partial): the Rust, Python, WASM and CLI builder/dataset rows are
+  backed by the MOF builder, generation, platform and phase 20 tests. The
+  PORMAKE/mofchecker and experimental-CIF rebuild comparisons remain open.
 - [ ] 24.8.7 Databases, screening and deduplication
   Description: `mof_read_database`, `database_fetch`, `mof_screen`,
   `mof_deduplicate`: checksums, row counts and offline mode; deduplication
