@@ -34,12 +34,20 @@ impl XtbOptions {
     ///
     /// # Errors
     ///
-    /// Returns [`Error::InvalidInput`] for an unsafe method name or a
-    /// non-finite charge.
+    /// Returns [`Error::InvalidInput`] for an unsafe method name, a
+    /// non-finite charge or a charge that is not an integer in the 32-bit
+    /// range.
     pub fn validate(&self) -> Result<(), Error> {
         validate_token("xTB method", &self.method)?;
         if !self.charge.is_finite() {
             return Err(Error::InvalidInput("xTB charge must be finite".to_owned()));
+        }
+        if (self.charge - self.charge.round()).abs() > 1e-9
+            || self.charge.abs() > f64::from(i32::MAX)
+        {
+            return Err(Error::InvalidInput(
+                "xTB charge must be an integer in the 32-bit range".to_owned(),
+            ));
         }
         Ok(())
     }
@@ -105,13 +113,16 @@ pub fn write_xtb_input(structure: &Structure, options: &XtbOptions) -> Result<St
 ///
 /// `TOTAL ENERGY` is in Hartree and converted to eV.  A `TOTAL CHARGE` line is
 /// validated when present.  Force rows printed under a line containing
-/// `forces` are in Hartree/Bohr and converted to eV/Angstrom; no such block
-/// yields an empty vector.
+/// `forces` are in Hartree/Bohr and converted to eV/Angstrom; alternatively a
+/// `$grad` block from xTB's `gradient` file is accepted with the same
+/// conversion and negated sign (xTB stores gradients, not forces).  With
+/// neither block the force vector is empty.
 ///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] when `TOTAL ENERGY` is missing or
-/// malformed, or when `TOTAL CHARGE` is present but malformed.
+/// malformed, when `TOTAL CHARGE` is present but malformed, or when a `$grad`
+/// block contains a non-finite value.
 pub fn parse_xtb_output(text: &str) -> Result<EngineResult, Error> {
     let lines: Vec<&str> = text.lines().collect();
     let energy = find_number(&lines, "TOTAL ENERGY")
@@ -124,16 +135,67 @@ pub fn parse_xtb_output(text: &str) -> Result<EngineResult, Error> {
         })?;
         finite("xTB total charge", charge)?;
     }
-    let forces = lines
+    let forces = if let Some(index) = lines
         .iter()
         .position(|line| line.to_ascii_lowercase().contains("forces"))
-        .map(|index| {
-            super::text::parse_vectors(&lines, index + 1, HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM)
-        })
-        .unwrap_or_default();
+    {
+        super::text::parse_vectors(&lines, index + 1, HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM)
+    } else {
+        parse_gradient_block(&lines)?.unwrap_or_default()
+    };
     Ok(EngineResult {
         energy,
         forces,
         stress: None,
     })
+}
+
+fn parse_gradient_block(lines: &[&str]) -> Result<Option<Vec<[f64; 3]>>, Error> {
+    let Some(start) = lines.iter().position(|line| line.trim() == "$grad") else {
+        return Ok(None);
+    };
+    let mut gradients = Vec::new();
+    for line in lines.iter().skip(start + 1) {
+        let trimmed = line.trim();
+        if trimmed == "$end" {
+            break;
+        }
+        let fields: Vec<&str> = trimmed.split_whitespace().collect();
+        if fields.len() != 3 {
+            continue;
+        }
+        let mut values = [0.0; 3];
+        let mut parsed = true;
+        for (slot, field) in values.iter_mut().zip(&fields) {
+            match field.parse::<f64>() {
+                Ok(value) if value.is_finite() => *slot = value,
+                Ok(_) => {
+                    return Err(Error::InvalidInput(
+                        "xTB gradient contains a non-finite value".to_owned(),
+                    ));
+                }
+                Err(_) => {
+                    parsed = false;
+                    break;
+                }
+            }
+        }
+        if parsed {
+            gradients.push(map_gradient(values));
+        }
+    }
+    if gradients.is_empty() {
+        return Err(Error::InvalidInput(
+            "xTB gradient block has no gradient rows".to_owned(),
+        ));
+    }
+    Ok(Some(gradients))
+}
+
+fn map_gradient(gradient: [f64; 3]) -> [f64; 3] {
+    [
+        -gradient[0] * HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM,
+        -gradient[1] * HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM,
+        -gradient[2] * HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM,
+    ]
 }

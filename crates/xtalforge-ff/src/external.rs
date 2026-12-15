@@ -12,7 +12,7 @@
 //! * [`write_dftb_hsd`] and [`parse_dftb_output`] cover DFTB+ `GenFormat` HSD
 //!   input and `detailed.out` energy, forces and stress.
 //! * [`write_xtb_input`] and [`parse_xtb_output`] cover the xTB coordinate
-//!   file and its `TOTAL ENERGY`, `TOTAL CHARGE` and force blocks.
+//!   file and its `TOTAL ENERGY`, `TOTAL CHARGE`, force and `$grad` blocks.
 //! * [`write_orca_input`] covers ORCA's simple-input format and makes every
 //!   molecule whole across cell faces by translating bonded images, then
 //!   shifts each connected component's centroid back into the cell.
