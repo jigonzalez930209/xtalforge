@@ -372,18 +372,29 @@ pub(crate) fn stack_slabs<'py>(
 
 /// Elastic tensor from UFF stress finite differences.
 #[pyfunction]
-#[pyo3(signature = (text, strain = 0.005, format_hint = None))]
+#[pyo3(signature = (text, strain = 0.005, format_hint = None, relax_ions = false, symmetry_reduce = true, force_tolerance = 1e-3, max_steps = 200))]
+#[allow(clippy::too_many_arguments)] // one Python argument per elasticity option
 pub(crate) fn elastic_tensor(
     text: &str,
     strain: f64,
     format_hint: Option<&str>,
+    relax_ions: bool,
+    symmetry_reduce: bool,
+    force_tolerance: f64,
+    max_steps: usize,
 ) -> PyResult<Py<PyAny>> {
     let calculator = xtalforge::ff::UffCalculator::new(xtalforge::ff::CalculatorOptions::default())
         .map_err(|error| crate::invalid_input(error.to_string()))?;
-    let tensor = xtalforge::ff::elastic_tensor(
+    let tensor = xtalforge::ff::elastic_tensor_with_options(
         &load(text, format_hint)?,
         &calculator,
-        &xtalforge::ff::ElasticOptions { strain },
+        &xtalforge::ff::ElasticTensorOptions {
+            strain,
+            relax_ions,
+            symmetry_reduce,
+            force_tolerance,
+            max_steps,
+        },
     )
     .map_err(crate::map_error)?;
     json_value(&tensor)
