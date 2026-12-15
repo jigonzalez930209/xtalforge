@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Full crystal-graph campaign (Task 24.13.1): all 90 corpus and CoRE CIFs at
+  a 4.5 A cutoff are compared against pymatgen `get_all_neighbors` and ASE
+  `neighbor_list`; all 89 readable structures match on nonzero edge sets,
+  images and 1e-9 A distances. The malformed CIF and the coincident split-site
+  zero-length edge convention of CFA1 are recorded explicitly. `max_neighbors`
+  now keeps the shortest outgoing edges with deterministic
+  `(target, image)` tie-breaking.
 - Property invariant catalogue (Task 24.14.3): proptest suites across core,
   symmetry, IO, force fields, analysis and ML cover P1/supercell commutation,
   symmetry detection under rotation/translation/permutation, standardization
