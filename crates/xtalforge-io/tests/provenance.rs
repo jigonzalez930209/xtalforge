@@ -67,10 +67,10 @@ fn cif_round_trips_provenance() {
 
 #[test]
 fn cif_without_provenance_returns_none() {
-    assert!(provenance(CIF).unwrap().is_none());
+    assert_eq!(provenance(CIF).unwrap(), None);
     let structure = read_cif(CIF).unwrap();
-    assert!(Provenance::from_structure(&structure).unwrap().is_none());
-    assert!(provenance(&structure).unwrap().is_none());
+    assert_eq!(Provenance::from_structure(&structure).unwrap(), None);
+    assert_eq!(provenance(&structure).unwrap(), None);
 }
 
 #[test]
