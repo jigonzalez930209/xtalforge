@@ -27,13 +27,16 @@ shortest distance between defect images reaches the requested value.
 
 ## Orderings of partial occupancies
 
-A disordered site is a group of atoms at the same fractional position with
-different elements and partial occupancies (or an explicit
-`disorder_group`). The group is replicated into the requested supercell and
-every combination of species is enumerated up to `max_orderings`. The
-structure matcher of Task 9.1 removes decorations related by a lattice
-translation, rotation or origin shift. Each remaining ordered cell is ranked
-by the Ewald energy:
+A disordered position carries several elements with partial occupancies. The
+positions are replicated into the requested supercell and grouped by identical
+occupancy composition (the pymatgen `OrderDisorderedStructureTransformation`
+grouping). For each group the summed species occupancies are rounded to the
+nearest integer; a total more than 0.25 from an integer is rejected, and any
+remaining sites become vacancies. The rounded species counts define the
+combinations enumerated up to `max_orderings` (vacancies remove their sites
+from the ordered cell). The structure matcher of Task 9.1 removes decorations
+related by a lattice translation, rotation or origin shift. Each remaining
+ordered cell is ranked by the Ewald energy:
 
 ```
 E = 1/2 sum_ij q_i q_j erfc(alpha r_ij) / r_ij
@@ -41,9 +44,17 @@ E = 1/2 sum_ij q_i q_j erfc(alpha r_ij) / r_ij
   - alpha / sqrt(pi) sum_i q_i^2
 ```
 
-with `S(k) = sum_i q_i exp(i k . r_i)` and the Coulomb constant
-`14.399645 eV Angstrom`. The cell must be charge neutral; a non-neutral
-decoration reports `energy: null` instead of a meaningless number.
+with `S(k) = sum_i q_i exp(i k . r_i)` and the CODATA Coulomb constant
+`14.3996454687 eV Angstrom`. The splitting parameter follows the requested
+accuracy and real-space cutoff, with `accuracy = 1e-10` and
+`real_cutoff = 8 Angstrom` by default. `erfc` is evaluated with `libm`. Site
+charges are taken from explicit `Site::charge` values when every element has
+one (for example `_atom_site_charge` in a CIF); otherwise the oxidation states
+come from the bond-valence report of Task 9.3.3. The cell must be charge
+neutral; a non-neutral decoration reports `energy: null` instead of a
+meaningless number. On the Na/Ca/Cl ordering fixture the ranked energies match
+pymatgen `OrderDisorderedStructureTransformation` in the same order to 1e-8 eV
+absolute (observed error about 1e-9 eV).
 
 ## Special quasirandom structures
 
