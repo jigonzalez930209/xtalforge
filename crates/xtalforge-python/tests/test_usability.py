@@ -74,8 +74,52 @@ def test_substitute_and_guest() -> None:
 
 
 def test_error_category_and_threads() -> None:
-    assert xtalforge.error_category("invalid_input") == "input"
+    input_codes = [
+        "invalid_input",
+        "invalid_argument",
+        "unknown_verb",
+        "unknown_document",
+        "no_document",
+        "io",
+        "typing",
+        "unknown_element",
+        "unknown_type",
+        "topology",
+        "unknown_calculator",
+        "unknown_topology",
+        "unknown_block",
+        "unknown_preset",
+        "unknown_override",
+        "workflow_parse",
+        "workflow_invalid",
+        "workflow_version",
+        "inputs",
+        "checkpoint",
+    ]
+    for code in input_codes:
+        assert xtalforge.error_category(code) == "input", code
+    for code in [
+        "quantum",
+        "engine_parse",
+        "engine_missing",
+        "engine_job",
+        "engine_unavailable",
+    ]:
+        assert xtalforge.error_category(code) == "engine", code
     assert xtalforge.error_category("limit_exceeded") == "limit"
+    assert xtalforge.error_category("symmetry") == "numerical"
+    assert xtalforge.error_category("unsupported") == "unsupported"
+    for code in [
+        "data",
+        "data_compression",
+        "data_checksum",
+        "data_digest",
+        "data_json",
+        "json",
+        "analysis",
+        "unknown_code",
+    ]:
+        assert xtalforge.error_category(code) == "internal", code
     assert xtalforge.set_threads(1) is True
 
 
