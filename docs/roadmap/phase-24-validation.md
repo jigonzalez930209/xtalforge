@@ -2375,6 +2375,9 @@ Rules:
 - [ ] 24.15.2 Burn-down to zero
   Description: the test-strength baseline (24.0.5) is empty; every surviving
   mutant (24.0.8) is killed or justified; the coverage floors hold.
+  Note: the 19-test weak-assertion baseline is now empty (all 19 tests gained
+  concrete count, tolerance or field assertions); the surviving-mutant and
+  coverage-floor parts still depend on Task 24.0.8.
 - [x] 24.15.3 Known subsets reconciled
   Description: every L3 benchmark deviation and every documented subset is
   either closed or recorded in `docs/roadmap/index.md` "Known subsets" with
