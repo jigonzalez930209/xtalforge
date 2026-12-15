@@ -227,6 +227,66 @@ fn lj_argon_dispersion_matches_phonopy() {
 }
 
 #[test]
+fn lj_argon_even_supercell_matches_phonopy() {
+    let reference = fixture();
+    let tolerance = reference.tolerance("frequency_cm").unwrap();
+    let (case, calculator, structure) = argon(&reference);
+    let even = &case["even_supercell"];
+    let supercell = even["supercell"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|value| value.as_u64().unwrap() as u32)
+        .collect::<Vec<_>>();
+    let q_points = case["q_points"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|q| {
+            [
+                q[0].as_f64().unwrap(),
+                q[1].as_f64().unwrap(),
+                q[2].as_f64().unwrap(),
+            ]
+        })
+        .collect::<Vec<_>>();
+    let result = phonons(
+        &calculator,
+        &structure,
+        &PhononOptions {
+            supercell: [supercell[0], supercell[1], supercell[2]],
+            q_path: q_points.clone(),
+            ..PhononOptions::default()
+        },
+    )
+    .unwrap();
+    let mut worst = 0.0_f64;
+    for (index, q) in q_points.iter().enumerate() {
+        let actual = &result.frequencies[index];
+        let expected = even["frequencies"][index].as_array().unwrap();
+        assert_eq!(actual.len(), expected.len());
+        for (value, expected) in actual.iter().zip(expected) {
+            let expected = expected.as_f64().unwrap();
+            let error = (value - expected).abs();
+            worst = worst.max(error);
+            assert!(
+                error <= tolerance,
+                "q {q:?}: {value} vs {expected} (error {error})"
+            );
+        }
+    }
+    let _ = record(Measurement::new(
+        "phonons",
+        "LJ argon 2x2x2 even supercell",
+        "L2",
+        "phonopy 4.14.0",
+        "max_frequency_error_cm",
+        worst,
+        tolerance,
+    ));
+}
+
+#[test]
 fn lj_argon_thermal_properties_match_phonopy() {
     let reference = fixture();
     let free_energy_tolerance = reference.tolerance("thermo_relative").unwrap();
