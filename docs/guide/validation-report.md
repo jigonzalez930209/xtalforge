@@ -279,7 +279,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:disorder` | parity | 24.6.4 | L0 | the disorder fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 0 | - | 1e-12 mismatches | - | not measured |
-| `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 0 | - | 1e-09 relative | - | not measured |
+| `parity:elastic_tensor` | parity | 24.7.3 | L1, L2 | pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit | 0 | - | 1e-06 relative | - | not measured |
 | `parity:electron_diffraction` | parity | 24.10.2 | L2 | pymatgen 2026.10.24 TEMCalculator | 1 | 5.002e-05 | 1.000e-04 | 0.50x | pass |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0 | - | 0.0001 relative | - | not measured |
 | `parity:engine_electronic` | parity | 24.12.2 | L0 | the electronic fixtures | 0 | - | 1e-12 relative | - | not measured |

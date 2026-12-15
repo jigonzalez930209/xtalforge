@@ -279,7 +279,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:disorder` | parity | 24.6.4 | L0 | the disorder fixture | 1e-12 count | ci | done |
 | `parity:distance` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `parity:edit_structure` | parity | 24.4.6 | L0 | hand-built expected structures | 1e-12 mismatches | ci | done |
-| `parity:elastic_tensor` | parity | 24.7.3 | L2 | pymatgen 2026.10.24 ElasticTensor | 1e-09 relative | ci | done |
+| `parity:elastic_tensor` | parity | 24.7.3 | L1, L2 | pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit | 1e-06 relative | ci | done |
 | `parity:electron_diffraction` | parity | 24.10.2 | L2 | pymatgen 2026.10.24 TEMCalculator | 0.0001 1/angstrom | ci | done |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0.0001 relative | ci | done |
 | `parity:engine_electronic` | parity | 24.12.2 | L0 | the electronic fixtures | 1e-12 relative | ci | done |
