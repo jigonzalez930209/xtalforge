@@ -9093,11 +9093,11 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MCP reference fixture",
-      "material_set": "the agent session and MCP fixtures",
+      "reference": "the MCP Python reference client 2.3.0",
+      "material_set": "the 29 agent tools",
       "tier": "ci",
-      "test": "crates/xtalforge-cli/tests/agent.rs",
-      "metric": "initialize and tools/list over stdio"
+      "test": "crates/xtalforge-python/tests/test_mcp_reference.py",
+      "metric": "initialize, tools/list, tools/call and coded errors over stdio"
     },
     "cli:skill": {
       "status": "done",
@@ -9184,11 +9184,11 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the agent session fixture",
-      "material_set": "the agent session and MCP fixtures",
+      "reference": "the agent result JSON Schema",
+      "material_set": "all 29 agent verbs",
       "tier": "ci",
-      "test": "crates/xtalforge-python/tests/test_agent_session.py",
-      "metric": "load and info script answers"
+      "test": "crates/xtalforge-python/tests/test_agent_schema.py",
+      "metric": "every verb result validates against its JSON Schema"
     },
     "wasm:agent_capabilities": {
       "status": "done",
