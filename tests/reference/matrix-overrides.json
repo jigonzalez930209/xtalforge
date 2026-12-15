@@ -11728,6 +11728,48 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/node_worker.mjs",
       "metric": "worker results equal the direct object API and errors are reported"
+    },
+    "parity:cod_fetch": {
+      "status": "done",
+      "test": "crates/xtalforge/tests/validation_fetchers.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24)",
+      "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
+      "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
+      "tier": "ci"
+    },
+    "parity:materials_project_fetch": {
+      "status": "done",
+      "test": "crates/xtalforge/tests/validation_fetchers.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24)",
+      "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
+      "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
+      "tier": "ci"
+    },
+    "parity:optimade_fetch": {
+      "status": "done",
+      "test": "crates/xtalforge/tests/validation_fetchers.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24)",
+      "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
+      "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
+      "tier": "ci"
     }
   }
 }

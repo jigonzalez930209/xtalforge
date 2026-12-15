@@ -4313,15 +4313,15 @@
       "surface": "parity",
       "symbol": "cod_fetch",
       "subtask": "24.12.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge/tests/validation_fetchers.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24)",
+      "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
+      "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -5442,15 +5442,15 @@
       "surface": "parity",
       "symbol": "materials_project_fetch",
       "subtask": "24.12.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge/tests/validation_fetchers.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24)",
+      "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
+      "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -6288,15 +6288,15 @@
       "surface": "parity",
       "symbol": "optimade_fetch",
       "subtask": "24.12.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge/tests/validation_fetchers.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24)",
+      "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
+      "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
