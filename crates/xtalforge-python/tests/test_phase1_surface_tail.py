@@ -114,3 +114,14 @@ def test_elastic_tensor_surface() -> None:
     )
     tensor = xtalforge.elastic_tensor(text)
     assert len(tensor["stiffness"]) == 6
+    assert tensor["evaluations"] == 4
+    assert tensor["born_stability"]["stable"] is True
+    assert tensor["born_stability"]["lattice_system"] == "cubic"
+    assert isinstance(tensor["universal_anisotropy"], float)
+    full = xtalforge.elastic_tensor(text, symmetry_reduce=False)
+    assert full["evaluations"] == 12
+    relaxed = xtalforge.elastic_tensor(
+        text, relax_ions=True, max_steps=5, force_tolerance=0.5
+    )
+    assert relaxed["evaluations"] == 4
+    assert relaxed["born_stability"]["stable"] is True
