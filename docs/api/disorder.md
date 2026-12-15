@@ -31,7 +31,10 @@ No random seed is taken, so the same request gives the same list.
 correlation targets: pair, triplet and quadruplet shells plus an explicit
 seed. `SqsResult` reports the structure, the achieved correlations and the
 target list. The search is deterministic for a seed and reports the deviation
-from each target rather than hiding it.
+from each target rather than hiding it. Binary Ising pair/triplet correlations
+match icet `ClusterSpace` cluster functions, and the objective is validated
+against icet's exhaustive SQS in
+`crates/xtalforge-analysis/tests/validation_sqs_icet.rs`.
 
 ## Cluster-expansion features
 
