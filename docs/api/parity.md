@@ -169,9 +169,9 @@ compares this table with the symbols each surface actually exports.
 | `rdkit_adapter` | 13 | n/a | n/a | done | n/a | RDKit molecule exchange (Task 13.1.4); Python-only optional package |
 | `get_symmetry_dataset` | 13 | n/a | n/a | done | n/a | spglib-shaped symmetry dict (Task 13.1.3); Python-only adapter |
 | `interop_formats` | 13 | done | done | done | done | QE, CASTEP, FHI-aims, CP2K, ABINIT, CRYSTAL, mmCIF/PDBx, PDB, OUTCAR, vasprun.xml, MOL2, SDF/MOL and extxyz (Task 13.2) |
-| `optimade_fetch` | 13 | done | done | n/a | done | OPTIMADE query, parse and export (Tasks 13.3.1/13.3.3); CLI `fetch optimade`, WASM `fetch_optimade` |
-| `cod_fetch` | 13 | done | done | n/a | done | COD CIF fetch (Task 13.3.2); CLI `fetch cod`, WASM `fetch_cod` |
-| `materials_project_fetch` | 13 | done | done | n/a | n/a | Materials Project fetch (Task 13.3.2); API-key handling is host-side |
+| `optimade_fetch` | 13 | done | done | n/a | done | OPTIMADE query, parse and export (Tasks 13.3.1/13.3.3); CLI `fetch optimade`, WASM `fetch_optimade`; validated in 24.12.5 |
+| `cod_fetch` | 13 | done | done | n/a | done | COD CIF fetch (Task 13.3.2); CLI `fetch cod`, WASM `fetch_cod`; validated in 24.12.5 |
+| `materials_project_fetch` | 13 | done | done | n/a | n/a | Materials Project fetch (Task 13.3.2); API-key handling is host-side; validated in 24.12.5 |
 | `python_plugins` | 13 | n/a | n/a | done | n/a | `xtalforge.plugins` entry points (Task 13.4.1); Rust registries cover the CLI and agent |
 | `diffraction_profiles` | 14 | done | done | n/a | n/a | Caglioti/pseudo-Voigt/FCJ profiles and single-crystal factors (Task 14.1); native option structs and file writers |
 | `md` | 14 | done | n/a | n/a | n/a | NVE/Langevin/Nose-Hoover/NPT molecular dynamics (Task 14.2.5); host-side trajectory and seed control |

@@ -66,9 +66,13 @@ xtalforge fetch mp mp-149 --api-key "$MP_API_KEY" --out mp.cif
 ```
 
 The CLI prints a JSON object with `id`, `source`, `license` and the structure
-document. Downloads are cached under `~/.cache/xtalforge/remote`.
-`xtalforge::remote::optimade_export` writes a structure as one OPTIMADE
-`structures` entry for sharing with the same providers.
+document. Downloads and Materials Project responses are cached under
+`~/.cache/xtalforge/remote`. `xtalforge::remote::optimade_export` writes a
+structure as one OPTIMADE `structures` entry for sharing with the same
+providers. The recorded-response fixture compares COD, OPTIMADE and Materials
+Project responses with their catalogue CIFs at RMS <= 1e-6 A, and
+`scripts/reference/materials/remote_fetchers.py --live` checks all 35 COD
+catalogue IDs against live responses.
 
 ## Python plugins
 
