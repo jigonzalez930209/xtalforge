@@ -1,10 +1,10 @@
 //! VASP `OUTCAR` reader (Task 13.2.4).
 //!
 //! Reads the ionic steps of a VASP run: Cartesian positions and forces
-//! (`POSITION ... TOTAL-FORCE`), the total energy (`free energy TOTEN`), the
-//! stress (`in kB`, converted to GPa) and the direct lattice vectors. Frames
-//! use the existing [`crate::trajectory::Trajectory`] model; the structure
-//! reader returns the last frame.
+//! (`POSITION ... TOTAL-FORCE`), the final `energy(sigma->0)` (falling back to
+//! `free energy TOTEN`), the stress (`in kB`, converted to GPa) and the direct
+//! lattice vectors. Frames use the existing [`crate::trajectory::Trajectory`]
+//! model; the structure reader returns the last frame.
 
 #![allow(clippy::indexing_slicing)] // fixed-format parser, lengths checked
 
@@ -21,16 +21,19 @@ type RawStep = (Vec<[f64; 3]>, Vec<[f64; 3]>);
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] when the file has no `TITEL`, no lattice or
-/// no `POSITION ... TOTAL-FORCE` block, or when the atom counts disagree.
+/// Returns [`Error::InvalidInput`] when the file has no `TITEL` (or `POTCAR`)
+/// element lines, no lattice or no `POSITION ... TOTAL-FORCE` block, or when
+/// the atom counts disagree.
 pub fn read_outcar(text: &str) -> Result<Trajectory, Error> {
     let lines: Vec<&str> = text.lines().collect();
     let mut titles: Vec<String> = Vec::new();
+    let mut potcar_titles: Vec<String> = Vec::new();
     let mut counts: Vec<usize> = Vec::new();
     let mut lattices: Vec<[[f64; 3]; 3]> = Vec::new();
     let mut raw_frames: Vec<RawStep> = Vec::new();
-    let mut energies: Vec<f64> = Vec::new();
+    let mut energies: Vec<Option<f64>> = Vec::new();
     let mut stresses: Vec<[[f64; 3]; 3]> = Vec::new();
+    let mut sigma_pending = false;
     let mut index = 0usize;
     while index < lines.len() {
         let line = lines.get(index).copied().unwrap_or("");
@@ -39,6 +42,13 @@ pub fn read_outcar(text: &str) -> Result<Trajectory, Error> {
             && let Some(symbol) = title_element(trimmed)
         {
             titles.push(symbol);
+            index += 1;
+            continue;
+        }
+        if trimmed.starts_with("POTCAR:") {
+            if let Some(symbol) = potcar_title_element(trimmed) {
+                potcar_titles.push(symbol);
+            }
             index += 1;
             continue;
         }
@@ -57,14 +67,24 @@ pub fn read_outcar(text: &str) -> Result<Trajectory, Error> {
         if trimmed.contains("POSITION") && trimmed.contains("TOTAL-FORCE") {
             let (frame, next) = read_force_block(&lines, index + 1)?;
             raw_frames.push(frame);
+            energies.push(None);
             index = next;
             continue;
         }
         let compact = trimmed.split_whitespace().collect::<Vec<_>>().join(" ");
         if compact.contains("free energy TOTEN")
             && let Some(value) = value_after_equals(trimmed)
+            && let Some(last) = energies.last_mut()
         {
-            energies.push(value);
+            *last = Some(value);
+            sigma_pending = true;
+        } else if sigma_pending
+            && compact.contains("energy(sigma->0)")
+            && let Some(value) = value_after_marker(trimmed, "energy(sigma->0)")
+            && let Some(last) = energies.last_mut().and_then(Option::as_mut)
+        {
+            *last = value;
+            sigma_pending = false;
         }
         if trimmed.starts_with("in kB")
             && let Some(values) = six_numbers(trimmed.get(5..).unwrap_or(""))
@@ -72,6 +92,15 @@ pub fn read_outcar(text: &str) -> Result<Trajectory, Error> {
             stresses.push(stress_matrix(&values));
         }
         index += 1;
+    }
+    if titles.is_empty() {
+        let mut collapsed: Vec<String> = Vec::new();
+        for symbol in potcar_titles {
+            if collapsed.last() != Some(&symbol) {
+                collapsed.push(symbol);
+            }
+        }
+        titles = collapsed;
     }
     if raw_frames.is_empty() {
         return Err(Error::InvalidInput(
@@ -119,7 +148,7 @@ pub fn read_outcar(text: &str) -> Result<Trajectory, Error> {
                 .map(|point| lattice.to_frac(*point))
                 .collect(),
             lattice: variable.then_some(matrix),
-            energy: energies.get(step).copied(),
+            energy: energies.get(step).copied().flatten(),
             step: Some(step as u64),
             info,
             forces: Some(forces.clone()),
@@ -151,13 +180,21 @@ pub fn read_outcar_structure(text: &str) -> Result<Structure, Error> {
 
 fn title_element(line: &str) -> Option<String> {
     let (_, rest) = line.split_once('=')?;
-    let fields: Vec<&str> = rest.split_whitespace().collect();
-    fields
-        .iter()
-        .skip(1)
-        .copied()
-        .chain(fields.first().copied())
-        .find_map(|token| parse_symbol(token).ok())
+    element_from_line(rest)
+}
+
+fn potcar_title_element(line: &str) -> Option<String> {
+    let (_, rest) = line.split_once(':')?;
+    element_from_line(rest)
+}
+
+fn element_from_line(text: &str) -> Option<String> {
+    text.split_whitespace()
+        .filter(|token| !token.to_ascii_uppercase().starts_with("PAW"))
+        .find_map(|token| {
+            let cleaned = token.trim_matches(|character: char| !character.is_ascii_alphanumeric());
+            parse_symbol(cleaned).ok()
+        })
 }
 
 fn integers_after_equals(line: &str) -> Vec<usize> {
@@ -171,6 +208,13 @@ fn integers_after_equals(line: &str) -> Vec<usize> {
 
 fn value_after_equals(line: &str) -> Option<f64> {
     let (_, rest) = line.split_once('=')?;
+    rest.split_whitespace()
+        .find_map(|value| value.parse::<f64>().ok())
+}
+
+fn value_after_marker(line: &str, marker: &str) -> Option<f64> {
+    let (_, rest) = line.split_once(marker)?;
+    let (_, rest) = rest.split_once('=')?;
     rest.split_whitespace()
         .find_map(|value| value.parse::<f64>().ok())
 }
@@ -207,7 +251,11 @@ fn read_force_block(lines: &[&str], start: usize) -> Result<(RawStep, usize), Er
         if line.is_empty() {
             continue;
         }
-        if line.starts_with('-') {
+        if line
+            .chars()
+            .all(|character| character == '-' || character.is_whitespace())
+            && line.contains('-')
+        {
             if positions.is_empty() {
                 continue;
             }
