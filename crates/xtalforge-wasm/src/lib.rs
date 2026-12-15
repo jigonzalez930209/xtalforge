@@ -125,8 +125,9 @@ pub use phase6_export::{
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use phase9_analysis_export::{
-    adsorption_sites, interstitials, lattice_matches, orderings, place_molecule, slab_terminations,
-    special_quasirandom, stack_slabs, substitutions, unique_miller_indices, vacancies, wulff,
+    adsorption_sites, interstitials, lattice_matches, multicomponent_sqs, orderings,
+    place_molecule, slab_terminations, special_quasirandom, stack_slabs, substitutions,
+    unique_miller_indices, vacancies, wulff,
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use phase9_bvs_export::{bond_valence_sums, oxidation_states};
