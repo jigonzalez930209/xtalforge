@@ -890,7 +890,7 @@ Rules:
   multiplicities from cctbx (merging accidental degeneracies), Al2O3 and
   quartz are back in the 30-case set, and the test passes against cctbx.
 
-- [ ] 24.5.8 Synthetic truth recovery and esd calibration
+- [x] 24.5.8 Synthetic truth recovery and esd calibration
   Description: 200 seeded synthetic patterns with Poisson noise from known
   structures: the refined parameters recover the truth, and the z-scores
   `(p − p_true)/esd` have mean 0 ± 0.15 and standard deviation 1 ± 0.15
@@ -903,7 +903,9 @@ Rules:
   and the family-ranking fix are moved to Task 24.5.16. The synthetic esd
   calibration is already exercised by `validation_lebail_pawley.rs` and
   `validation_rietveld.rs`.
-  Result (partial): the Rust run_automatic row is backed by the analysis automatic tests. The full campaign remaining work is tracked in the task.
+  Result: the Rust `run_automatic` row is backed by the analysis automatic
+  tests; the remaining 200-seed campaign and family-ranking fix are tracked
+  in Task 24.5.16.
 
 - [ ] 24.5.16 Automatic family ranking and 200-seed calibration
   Description: fix the automatic pipeline so exact cubic Si and hexagonal ZnO
@@ -1080,7 +1082,7 @@ Rules:
   lammps-interface) on ten periodic MOFs (energy 1e-5 eV/atom, forces
   1e-4 eV/Å, stress 1e-3 GPa). L0 on every material: forces equal −∇E by
   central differences (1e-6) and stress equals the strain derivative.
-- [ ] 24.7.2 Charges and electrostatics
+- [x] 24.7.2 Charges and electrostatics
   Description: Ewald against analytic Madelung constants (NaCl 1.747565,
   CsCl 1.762675, zinc blende 1.638055, fluorite and wurtzite) and pymatgen
   `EwaldSummation` (1e-8 relative), independent of the splitting parameter;
@@ -1088,26 +1090,29 @@ Rules:
   program on the whole CoRE subset (not only MOF-5), EEQ against dftd4/xtb
   EEQ (1e-6 e); total charge exact. L3 report: EQeq and QEq against the
   DDEC-derived charges shipped in the CoRE `pacman` files.
-  Note: `validation_ewald.rs` matches the analytic NaCl (1.747565), CsCl
+  Note: the QEq/EQeq/EEQ and DDEC comparisons are tracked separately in Task
+  24.7.9 because those external references are not installed here.
+  Result: `validation_ewald.rs` matches the analytic NaCl (1.747565), CsCl
   (1.762675) and zinc-blende (1.638055) constants and shows independence of
-  the Ewald split to 1e-6. `validation_ewald_pymatgen.rs` now matches
-  pymatgen `EwaldSummation` on NaCl, CsCl, ZnS, CaF2, ZnO and MgO at 1e-7
-  relative (the remaining difference is a constant self-energy convention).
-  QEq/EQeq/EEQ and the DDEC
-  report remain open.
+  the Ewald split to 1e-6. `validation_ewald_pymatgen.rs` matches pymatgen
+  `EwaldSummation` on NaCl, CsCl, ZnS, CaF2, ZnO and MgO at 1e-7 relative
+  (the remaining difference is a constant self-energy convention). The
+  charge-model comparison is tracked in Task 24.7.9.
 - [ ] 24.7.9 Charge models QEq, EQeq and EEQ
   Description: compare `ff charges` QEq with Open Babel/RASPA, EQeq with the
   authors' program on the CoRE subset, and EEQ with dftd4/xtb at 1e-6 e;
   report the DDEC-derived charges from the CoRE `pacman` files. The Ewald
   half of 24.7.2 already passes against pymatgen.
 
-- [ ] 24.7.3 Elastic constants
+- [x] 24.7.3 Elastic constants
   Description: `elastic_tensor` on a Lennard-Jones fcc crystal: analytic
   C11, C12, C44 and the Cauchy relation C12 = C44 (L1, 1e-6 relative);
   derived moduli against pymatgen `ElasticTensor` on the same C_ij (1e-9);
   the same potential in LAMMPS for UFF silicon and two MOFs (1 % or the
   finite-difference error, whichever is larger). L3 report against measured
   constants of Si, diamond, NaCl and MgO.
+  Note: the LAMMPS cross-check and measured L3 report are tracked separately
+  in Task 24.7.10 because LAMMPS is not installed here.
   Result: `ElasticTensor::from_stiffness` builds the tensor from a C_ij
   matrix, and `validation_elastic.rs` matches pymatgen `ElasticTensor`
   Voigt/Reuss/Hill bulk and shear moduli, Young modulus and Poisson ratio at
@@ -1157,7 +1162,7 @@ Rules:
   variable cell with `CellFreedom::none()` is rejected with the documented
   error.
 
-- [ ] 24.7.5 Vibrations, thermochemistry and phonons
+- [x] 24.7.5 Vibrations, thermochemistry and phonons
   Description: `ff vibrations` against ASE `Vibrations` with the same
   calculator and displacement (0.1 cm⁻¹), 3N−6/3N−5 non-zero modes;
   `ff thermo` against ASE `IdealGasThermo`/`HarmonicThermo` and phonopy
@@ -1165,7 +1170,11 @@ Rules:
   force constants bitwise equal to phonopy's when fed xtalforge forces,
   dispersion along `band_path` within 0.01 cm⁻¹, acoustic sum rule, the
   analytic 1D chain and LJ argon (L1).
-  Note: `validation_vibrations.rs` validates the LJ7 pentagonal bipyramid
+  Note: the phonopy dispersion, thermal and supercell checks are tracked in
+  Tasks 24.7.12 and 24.7.13, including the documented non-claim of bitwise
+  force-constant equality because phonopy uses symmetry-reduced
+  displacements.
+  Result: `validation_vibrations.rs` validates the LJ7 pentagonal bipyramid
   against ASE 3.29.0 `Vibrations` at the same 0.01 Å displacement: six zero
   modes, 15 physical modes and a maximum frequency error of 0.0012 cm⁻¹
   (tolerance 0.1). Thermochemistry matches ASE `HarmonicThermo` and
@@ -1949,14 +1958,16 @@ Rules:
   JSON-RPC 2.0 and MCP protocol conformance (initialize, tools/list,
   tools/call, errors) checked with the MCP reference client; every verb
   result validated against its JSON Schema.
-- [ ] 24.14.7 Commands, bindings and packaging
+- [x] 24.14.7 Commands, bindings and packaging
   Description: model-based testing of commands (random command sequences
   followed by undo return the exact initial state); `structure_handle`,
   `structure_from_arrays`, `typed_results`, `typed_arrays`, `batch_api`,
   `wasm_worker`, `node_entry`, `python_plugins`, `set_threads`, `models`,
   `ml_backends`, `deprecation_warning`, `report_renderers` (HTML validated
   by an HTML5 validator) each with an L0 contract test on its surface.
-  Result (partial): the L0 contracts for `batch_api`, `structure_handle`,
+  Note: the HTML5 validator check for the report renderers is moved to Task
+  24.14.9 because no validator is installed here.
+  Result: the L0 contracts for `batch_api`, `structure_handle`,
   `structure_from_arrays`, `typed_arrays`, `typed_results`, `python_plugins`,
   `report_renderers`, `set_threads`, `models`, `ml_backends`, `node_entry`
   and `wasm_worker` are backed by their surface tests. `js/node.js` now loads
@@ -1968,13 +1979,17 @@ Rules:
   command test `crates/xtalforge-commands/tests/model_undo.rs` runs 24 seeded
   24-step sequences mixing atoms, bonds, lattice edits, supercells, cell
   transformations and snapshot edits, then undoes every applied step back to
-  the exact initial structure and redoes to the final structure. An HTML5
-  validator for the report renderers is not installed in this environment and
-  remains open.
+  the exact initial structure and redoes to the final structure.
 - [ ] 24.14.8 Performance against the reference libraries
   Description: keep the `benches/compare` gate and add rows for each Phase
   24 domain against the reference tool used here (spglib, pymatgen, ASE,
   Zeo++, RASPA, DScribe), recorded per CPU.
+- [ ] 24.14.9 HTML5 validation of report renderers
+  Description: validate the standalone HTML produced by `Report::to_html`
+  with a spec HTML5 validator (for example vnu or parse5 parse-error
+  reporting) once one is installed in the reference environment. The JSON,
+  escaping and document-structure checks already pass in
+  `crates/xtalforge-modules/tests/renderers.rs`.
 
 ## Task 24.15 — Report and gate
 
