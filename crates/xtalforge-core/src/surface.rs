@@ -13,6 +13,10 @@ use serde::{Deserialize, Serialize};
 use crate::polyhedron::{HalfSpace, Polyhedron};
 use crate::{Error, Lattice};
 
+mod adsorption_delaunay;
+mod adsorption_layers;
+mod adsorption_pymatgen;
+mod adsorption_symmetry;
 mod sites;
 
 pub use sites::{

@@ -1,12 +1,16 @@
 //! Adsorption sites on a slab (Tasks 9.4.4 and 17.3.2).
 //!
-//! The default search covers the uppermost atomic layer. With
-//! [`TerminationOptions::site_layers`] it also enumerates the layers below it.
+//! The default search covers the top surface layer with pymatgen's Delaunay
+//! network. With [`TerminationOptions::site_layers`] it also enumerates the
+//! layers below it.
 
 use serde::{Deserialize, Serialize};
 
 use crate::slab::TerminationOptions;
 use crate::{Error, Site, Structure, StructureBuilder};
+
+use super::adsorption_layers;
+use super::adsorption_pymatgen;
 
 /// Type of an adsorption site.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -35,10 +39,20 @@ pub struct AdsorptionSite {
 
 /// Enumerates top, bridge and hollow sites of the uppermost slab layer.
 ///
+/// The search follows pymatgen's `AdsorbateSiteFinder`: surface atoms within
+/// `0.9` Angstrom of the top plane are connected through a 2D Delaunay
+/// triangulation of a 5x5 surface mesh; bridge and hollow sites are the edge
+/// midpoints and acute-triangle centroids, reduced by periodic near-duplicate
+/// and slab-symmetry filters. The returned positions are `2` Angstrom along
+/// the surface normal above the surface.
+///
+/// `tolerance` is the fractional periodic duplicate threshold used by the
+/// near-duplicate and symmetry reductions.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for an empty slab or a non-positive
-/// tolerance, or the errors of the P1 expansion.
+/// tolerance, or the errors of the P1 expansion and symmetry search.
 pub fn adsorption_sites(slab: &Structure, tolerance: f64) -> Result<Vec<AdsorptionSite>, Error> {
     adsorption_sites_with_options(slab, tolerance, &TerminationOptions::default())
 }
@@ -46,14 +60,16 @@ pub fn adsorption_sites(slab: &Structure, tolerance: f64) -> Result<Vec<Adsorpti
 /// Enumerates adsorption sites down to the requested number of layers.
 ///
 /// [`TerminationOptions::site_layers`] selects how many atomic layers below
-/// the top are searched; the default of `1` reproduces [`adsorption_sites`].
-/// Every site sits at the height of the layer that defines it, so lower-layer
-/// sites keep the fractional `z` of their own layer.
+/// the top are searched; the default of `1` reproduces [`adsorption_sites`]
+/// with the Delaunay network. Additional layers use the covalent top, bridge
+/// and hollow ensembles of each layer and keep the fractional `z` of that
+/// layer.
 ///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for an empty slab, a non-positive
-/// tolerance or invalid options, or the errors of the P1 expansion.
+/// tolerance or invalid options, or the errors of the P1 expansion, symmetry
+/// search or slab builder.
 pub fn adsorption_sites_with_options(
     slab: &Structure,
     tolerance: f64,
@@ -65,39 +81,14 @@ pub fn adsorption_sites_with_options(
         ));
     }
     crate::slab::validate_termination_options(options)?;
-    let p1 = slab.p1()?;
-    if p1.atoms.is_empty() {
+    if slab.p1()?.atoms.is_empty() {
         return Err(Error::InvalidInput("the slab has no atoms".to_owned()));
     }
-    let mut sites: Vec<AdsorptionSite> = Vec::new();
-    let mut remaining: Vec<usize> = (0..p1.atoms.len()).collect();
-    for _ in 0..options.site_layers {
-        let Some(top) = remaining
-            .iter()
-            .filter_map(|index| p1.atoms.get(*index))
-            .map(|atom| atom.frac[2])
-            .reduce(f64::max)
-        else {
-            break;
-        };
-        let mut surface: Vec<usize> = Vec::new();
-        let mut rest: Vec<usize> = Vec::new();
-        for index in remaining {
-            let inside = p1
-                .atoms
-                .get(index)
-                .is_some_and(|atom| (atom.frac[2] - top).abs() <= tolerance);
-            if inside {
-                surface.push(index);
-            } else {
-                rest.push(index);
-            }
-        }
-        layer_sites(&p1, top, &surface, &mut sites)?;
-        remaining = rest;
+    if options.site_layers == 1 {
+        adsorption_pymatgen::find(slab, tolerance)
+    } else {
+        adsorption_layers::find_layers(slab, tolerance, options)
     }
-    deduplicate(&mut sites, tolerance);
-    Ok(sites)
 }
 
 /// Places a molecule above an adsorption site.
@@ -167,123 +158,4 @@ pub fn place_molecule(
         builder = builder.metadata(key.clone(), value.clone());
     }
     builder.build()
-}
-
-/// Adds the top, bridge and hollow sites of one atomic layer.
-fn layer_sites(
-    p1: &crate::P1Cell,
-    top: f64,
-    surface: &[usize],
-    sites: &mut Vec<AdsorptionSite>,
-) -> Result<(), Error> {
-    for &index in surface {
-        let Some(atom) = p1.atoms.get(index) else {
-            continue;
-        };
-        let frac = [atom.frac[0], atom.frac[1], top];
-        sites.push(AdsorptionSite {
-            kind: AdsorptionKind::Top,
-            position: p1.lattice.to_cart(frac),
-            frac,
-            atoms: vec![index],
-        });
-    }
-    let mut bonds = Vec::new();
-    for (position, &first) in surface.iter().enumerate() {
-        for &second in surface.iter().skip(position + 1) {
-            let (Some(a), Some(b)) = (p1.atoms.get(first), p1.atoms.get(second)) else {
-                continue;
-            };
-            let distance = p1.lattice.distance(a.frac, b.frac);
-            let radius = crate::elements::element_by_symbol(&a.element)?.covalent_radius
-                + crate::elements::element_by_symbol(&b.element)?.covalent_radius;
-            if distance <= 1.25 * radius {
-                bonds.push((first, second));
-                let frac = [
-                    (a.frac[0] + b.frac[0]) / 2.0,
-                    (a.frac[1] + b.frac[1]) / 2.0,
-                    top,
-                ];
-                sites.push(AdsorptionSite {
-                    kind: AdsorptionKind::Bridge,
-                    position: p1.lattice.to_cart(frac),
-                    frac,
-                    atoms: vec![first, second],
-                });
-            }
-        }
-    }
-    for (position, &first) in surface.iter().enumerate() {
-        for (other, &second) in surface.iter().enumerate().skip(position + 1) {
-            for &third in surface.iter().skip(other + 1) {
-                let has = |a: usize, b: usize| {
-                    bonds.iter().any(|entry| {
-                        (entry.0 == a && entry.1 == b) || (entry.0 == b && entry.1 == a)
-                    })
-                };
-                if !(has(first, second) && has(second, third) && has(first, third)) {
-                    continue;
-                }
-                let (Some(a), Some(b), Some(c)) = (
-                    p1.atoms.get(first),
-                    p1.atoms.get(second),
-                    p1.atoms.get(third),
-                ) else {
-                    continue;
-                };
-                let frac = [
-                    (a.frac[0] + b.frac[0] + c.frac[0]) / 3.0,
-                    (a.frac[1] + b.frac[1] + c.frac[1]) / 3.0,
-                    top,
-                ];
-                sites.push(AdsorptionSite {
-                    kind: AdsorptionKind::Hollow,
-                    position: p1.lattice.to_cart(frac),
-                    frac,
-                    atoms: vec![first, second, third],
-                });
-            }
-        }
-    }
-    Ok(())
-}
-
-fn deduplicate(sites: &mut Vec<AdsorptionSite>, tolerance: f64) {
-    let mut kept: Vec<AdsorptionSite> = Vec::new();
-    for site in sites.drain(..) {
-        let duplicate = kept.iter().any(|existing| {
-            existing.kind == site.kind
-                && existing.atoms.iter().all(|atom| site.atoms.contains(atom))
-                && distance(existing.position, site.position) <= tolerance
-        });
-        if !duplicate {
-            kept.push(site);
-        }
-    }
-    kept.sort_by(|first, second| {
-        kind_order(first.kind)
-            .cmp(&kind_order(second.kind))
-            .then_with(|| {
-                first
-                    .position
-                    .partial_cmp(&second.position)
-                    .unwrap_or(std::cmp::Ordering::Equal)
-            })
-    });
-    *sites = kept;
-}
-
-fn kind_order(kind: AdsorptionKind) -> u8 {
-    match kind {
-        AdsorptionKind::Top => 0,
-        AdsorptionKind::Bridge => 1,
-        AdsorptionKind::Hollow => 2,
-    }
-}
-
-fn distance(first: [f64; 3], second: [f64; 3]) -> f64 {
-    let dx = first[0] - second[0];
-    let dy = first[1] - second[1];
-    let dz = first[2] - second[2];
-    (dx * dx + dy * dy + dz * dz).sqrt()
 }
