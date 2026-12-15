@@ -1704,14 +1704,26 @@ Rules:
   Result (partial): the Rust, Python and WASM random/evolutionary/workflow
   rows are backed by the search, workflow and phase 20 tests. The global
   minima and thread-count acceptance remain open.
-- [ ] 24.11.7 Prototypes and substitutions
+- [x] 24.11.7 Prototypes and substitutions
   Description: `prototype_library`, `identify_prototype` against pymatgen
   `AflowPrototypeMatcher` on the catalogue (labels exact where both
   libraries contain the prototype); `substitution_candidates` against
   pymatgen's substitution predictor on the same probability table.
-  Result (partial): the Rust, Python and WASM library/identify/substitution
-  rows are backed by the prototype, substitution, phase 20 and WASM tests.
-  The pymatgen comparison remains open.
+  Result: the catalogue now uses the exact AFLOW Strukturbericht labels
+  (B8_1, D0_3, E2_1, L1_0, L1_2, L2_1), the L1_0 CuAu cell uses a = 2.8 A and
+  c = 3.67 A, and the former short labels remain accepted as aliases resolving
+  to the canonical entry. `tests/reference/materials/prototypes.json` records
+  pymatgen 2026.10.24 `AflowPrototypeMatcher` results for all 19 prototypes;
+  labels match exact where both libraries contain the prototype and
+  `identify_prototype` returns the same canonical label on every built
+  structure. Substitution candidates are compared with pymatgen
+  `SubstitutionPredictor` on a lambda table built from the same Shannon radii
+  (`lambda = -mismatch`, `alpha = -1000`) for B1, B2, C1 and E2_1 at
+  tolerances 0.15 and 0.4; candidate sets and mismatches match exactly (the
+  mismatch is now symmetric, `|r_to - r_from| / max(r_from, r_to)`). Covered
+  by `validation_prototypes.rs` and `scripts/reference/materials/
+  prototypes.py`; the Rust, Python and WASM surface rows stay backed by their
+  existing tests.
 
 ## Task 24.12 — Engines and ecosystem interoperability
 
