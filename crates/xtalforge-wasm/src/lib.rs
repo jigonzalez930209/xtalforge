@@ -59,6 +59,8 @@ mod phase9_local_export;
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 mod phase9_mechanics_export;
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
+mod phase9_multicomponent_export;
+#[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 mod powder_export;
 #[cfg(target_arch = "wasm32")]
 mod remote_export;
@@ -125,9 +127,8 @@ pub use phase6_export::{
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use phase9_analysis_export::{
-    adsorption_sites, interstitials, lattice_matches, multicomponent_sqs, orderings,
-    place_molecule, slab_terminations, special_quasirandom, stack_slabs, substitutions,
-    unique_miller_indices, vacancies, wulff,
+    adsorption_sites, interstitials, lattice_matches, orderings, place_molecule, slab_terminations,
+    special_quasirandom, stack_slabs, substitutions, unique_miller_indices, vacancies, wulff,
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use phase9_bvs_export::{bond_valence_sums, oxidation_states};
@@ -144,6 +145,8 @@ pub use phase9_local_export::{
 };
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 pub use phase9_mechanics_export::{convex_hull, elastic_tensor, eos_fit};
+#[cfg(all(target_arch = "wasm32", feature = "analysis"))]
+pub use phase9_multicomponent_export::multicomponent_sqs;
 #[cfg(all(target_arch = "wasm32", feature = "build"))]
 pub use phase11_build_export::{
     fragment_info, fragment_library_info, molecule_from_smiles, place_guest_info, sketch_roundtrip,
