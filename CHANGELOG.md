@@ -9,6 +9,14 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Error taxonomy and limit validation (Task 24.14.5): `xtalforge_engines`
+  exposes `Error::category()`, CLI error construction derives categories from
+  stable codes, and Python/WASM `error_category` covers the complete code list
+  including engine and numerical errors. New Rust tests check every error
+  variant's code/category across core, FF, MOF, engines, agent and workflow;
+  CLI snapshots cover input, limit, engine and numerical failures; limits at,
+  below and above every soft/hard boundary are checked on Rust, Python, WASM
+  and the CLI supercell path.
 - HTML5 validation of report renderers (Task 24.14.9): the normal and fully
   escaped `Report::to_html` pages are parsed with the WHATWG parse5 parser
   from the docs dependency tree and produce zero HTML5 parse errors.
