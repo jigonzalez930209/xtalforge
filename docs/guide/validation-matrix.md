@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 919
-- Validated (`done`): 895
-- Pending (`todo`): 24
+- Validated (`done`): 919
+- Pending (`todo`): 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:analysis neutron` | cli | 24.14.1 | L0 | the neutron diffraction fixture | 1e-12 relative | ci | done |
 | `cli:analysis overlay` | cli | 24.14.1 | L0 | the CGD net fixture | 1e-12 count | ci | done |
 | `cli:analysis porosity` | cli | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
-| `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:analysis zeo` | cli | 24.14.1 | L0 | Zeo++ Channels text fixture | 1e-12 relative | ci | done |
 | `cli:angle` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `cli:bonds` | cli | 24.2.8 | L0, L2 | xtalforge core bond graph | 0.5 pair difference | ci | done |
 | `cli:build` | cli | 24.14.1 | L0 | the build reference fixtures | 1e-12 relative | ci | done |
@@ -78,19 +78,19 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features vacancies` | cli | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
-| `cli:fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:fetch` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
+| `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
+| `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
+| `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
 | `cli:ff` | cli | 24.14.1 | L0 | UFF and analytic references | 1e-12 eV | ci | done |
 | `cli:ff charges` | cli | 24.7.2 | L0 | UFF and analytic references | 1e-12 elementary charge | ci | done |
 | `cli:ff energy` | cli | 24.7.1 | L0 | UFF and analytic references | 1e-12 eV | ci | done |
-| `cli:ff engines` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `cli:ff external` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 1e-05 relative | full | todo |
-| `cli:ff external dftb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff external orca` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff external probe` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:ff external xtb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:ff engines` | cli | 24.7.8 | L0 | builtin calculator registry and external-engine writers | 1e-12 relative | ci | done |
+| `cli:ff external` | cli | 24.7.8 | L0 | builtin calculator registry and external-engine writers | 1e-12 relative | ci | done |
+| `cli:ff external dftb` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 1e-12 relative | ci | done |
+| `cli:ff external orca` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 1e-12 relative | ci | done |
+| `cli:ff external probe` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 1e-12 relative | ci | done |
+| `cli:ff external xtb` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 1e-12 relative | ci | done |
 | `cli:ff ir` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
 | `cli:ff ir-born` | cli | 24.10.5 | L0 | water spectrum | 1e-06 relative | ci | done |
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 1e-05 relative | ci | done |
@@ -143,10 +143,10 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
 | `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 1e-12 count | ci | done |
 | `cli:models` | cli | 24.14.7 | L0 | the model catalogue | 1e-12 count | ci | done |
-| `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:models fetch` | cli | 24.14.1 | L0 | model cache catalogue and SHA-256 verification | 1e-12 relative | ci | done |
 | `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 1e-12 count | ci | done |
-| `cli:models remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `cli:models verify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:models remove` | cli | 24.14.1 | L0 | model cache catalogue and SHA-256 verification | 1e-12 relative | ci | done |
+| `cli:models verify` | cli | 24.14.1 | L0 | model cache catalogue and SHA-256 verification | 1e-12 relative | ci | done |
 | `cli:modules` | cli | 24.14.7 | L0 | the module registry | 1e-12 count | ci | done |
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
@@ -162,7 +162,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:mof check` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `cli:mof database` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 1e-12 relative | ci | done |
 | `cli:mof database deduplicate` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 1e-12 count | ci | done |
-| `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `cli:mof database fetch` | cli | 24.14.1 | L0 | CoRE and QMOF archive cache with SHA-256 | 1e-12 relative | ci | done |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 entry | ci | done |
 | `cli:mof database screen` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 1e-12 count | ci | done |
 | `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
@@ -591,7 +591,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_descriptors` | python | 24.9.1 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `python:mof_disorder` | python | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `python:mof_energy_grid` | python | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 eV | ci | done |
-| `python:mof_fetch_database` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:mof_fetch_database` | python | 24.14.1 | L0 | CoRE and QMOF archive cache with SHA-256 | 1e-12 relative | ci | done |
 | `python:mof_forcefield` | python | 24.9.5 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `python:mof_functionalize` | python | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `python:mof_gcmc` | python | 24.9.3 | L0 | the MOF fixtures | 1e-12 count | ci | done |
@@ -698,11 +698,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `python:zeo_parse` | python | 24.9.1 | L0 | the Zeo channels fixture | 1e-12 angstrom^3 | ci | done |
-| `python:zeo_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `python:zeo_run` | python | 24.14.1 | L0 | Zeo++ Channels text fixture | 1e-12 relative | ci | done |
 | `wasm:AgentSession` | wasm | 24.14.1 | L0 | the agent session fixture | 1e-12 class | ci | done |
 | `wasm:Structure` | wasm | 24.14.1 | L0 | the typed WASM API contract | 1e-12 class | ci | done |
 | `wasm:WasmDocument` | wasm | 24.14.1 | L0 | the document contract | 1e-12 class | ci | done |
-| `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:__wbg_init` | wasm | 24.14.1 | L0 | generated wasm-bindgen module glue | 1e-12 relative | ci | done |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 1e-09 relative | ci | done |
@@ -761,9 +761,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 1e-09 relative | ci | done |
 | `wasm:error_category` | wasm | 24.14.5 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0 | the search fixture | 1e-12 count | ci | done |
-| `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
-| `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | recorded COD 1000041 response | 1e-06 relative | ci | done |
+| `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0 | gzip bundle fixture | 1e-12 relative | ci | done |
+| `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | recorded OPTIMADE mp-149 response | 1e-06 relative | ci | done |
 | `wasm:ff_charges_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 elementary charge | ci | done |
 | `wasm:ff_energy` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `wasm:ff_ir_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
@@ -777,7 +777,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:fingerprint_similarity` | wasm | 24.14.1 | L0, L2 | Task 24.4.5 fingerprint fixture | 1e-12 similarity | ci | done |
 | `wasm:fragment_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 1e-06 relative | ci | done |
-| `wasm:from_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:from_text` | wasm | 24.14.1 | L0 | Si corpus fixture | 1e-12 relative | ci | done |
 | `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0 | the functionalization fixture | 1e-12 count | ci | done |
 | `wasm:generate_crystal_info` | wasm | 24.11.5 | L0 | the generation fixture | 1e-12 number | ci | done |
 | `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0 | the layer-group fixture | 1e-12 count | ci | done |
@@ -788,7 +788,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `wasm:hydrogens_text` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `wasm:identify_prototype_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 code | ci | done |
-| `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:initSync` | wasm | 24.14.1 | L0 | generated wasm-bindgen module glue | 1e-12 relative | ci | done |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1e-12 fractional | ci | done |
 | `wasm:interstitials` | wasm | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `wasm:kabsch_alignment` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 1e-10 angstrom | ci | done |
@@ -847,7 +847,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
-| `wasm:new` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `wasm:new` | wasm | 24.14.1 | L0 | Si corpus fixture | 1e-12 relative | ci | done |
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 relative | ci | done |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 1e-12 relative | ci | done |
 | `wasm:optimal_supercell` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |

@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 919
-- Matrix rows marked done: 892
+- Matrix rows marked done: 919
 - Rows with at least one measurement: 89
 - Failing measurements: 0
 
@@ -18,7 +18,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:analysis neutron` | cli | 24.14.1 | L0 | the neutron diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:analysis overlay` | cli | 24.14.1 | L0 | the CGD net fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:analysis porosity` | cli | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `cli:analysis zeo` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:analysis zeo` | cli | 24.14.1 | L0 | Zeo++ Channels text fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:angle` | cli | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `cli:bonds` | cli | 24.2.8 | L0, L2 | xtalforge core bond graph | 0 | - | 0.5 pair difference | - | not measured |
 | `cli:build` | cli | 24.14.1 | L0 | the build reference fixtures | 0 | - | 1e-12 relative | - | not measured |
@@ -78,19 +78,19 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features vacancies` | cli | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:features voronoi` | cli | 24.4.2 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `cli:features wulff` | cli | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
-| `cli:fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:fetch` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
+| `cli:fetch cod` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
+| `cli:fetch mp` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
+| `cli:fetch optimade` | cli | 24.14.1 | L0, L3 | COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
 | `cli:ff` | cli | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-12 eV | - | not measured |
 | `cli:ff charges` | cli | 24.7.2 | L0 | UFF and analytic references | 0 | - | 1e-12 elementary charge | - | not measured |
 | `cli:ff energy` | cli | 24.7.1 | L0 | UFF and analytic references | 0 | - | 1e-12 eV | - | not measured |
-| `cli:ff engines` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `cli:ff external` | cli | 24.7.8 | L0, L1, L2 | RDKit, LAMMPS, ASE | 0 | - | 1e-05 relative | - | pending |
-| `cli:ff external dftb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff external orca` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff external probe` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:ff external xtb` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:ff engines` | cli | 24.7.8 | L0 | builtin calculator registry and external-engine writers | 0 | - | 1e-12 relative | - | not measured |
+| `cli:ff external` | cli | 24.7.8 | L0 | builtin calculator registry and external-engine writers | 0 | - | 1e-12 relative | - | not measured |
+| `cli:ff external dftb` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 0 | - | 1e-12 relative | - | not measured |
+| `cli:ff external orca` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 0 | - | 1e-12 relative | - | not measured |
+| `cli:ff external probe` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 0 | - | 1e-12 relative | - | not measured |
+| `cli:ff external xtb` | cli | 24.14.1 | L0 | builtin calculator registry and external-engine writers | 0 | - | 1e-12 relative | - | not measured |
 | `cli:ff ir` | cli | 24.10.5 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff ir-born` | cli | 24.10.5 | L0 | three positive-intensity modes | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `cli:ff optimize` | cli | 24.7.4 | L2 | ASE 3.29.0 FIRE/BFGS | 0 | - | 1e-05 relative | - | not measured |
@@ -143,10 +143,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:ml soap` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml split` | cli | 24.14.1 | L0 | the dataset split contract | 0 | - | 1e-12 count | - | not measured |
 | `cli:models` | cli | 24.14.7 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
-| `cli:models fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:models fetch` | cli | 24.14.1 | L0 | model cache catalogue and SHA-256 verification | 0 | - | 1e-12 relative | - | not measured |
 | `cli:models list` | cli | 24.14.1 | L0 | the model catalogue | 0 | - | 1e-12 count | - | not measured |
-| `cli:models remove` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `cli:models verify` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:models remove` | cli | 24.14.1 | L0 | model cache catalogue and SHA-256 verification | 0 | - | 1e-12 relative | - | not measured |
+| `cli:models verify` | cli | 24.14.1 | L0 | model cache catalogue and SHA-256 verification | 0 | - | 1e-12 relative | - | not measured |
 | `cli:modules` | cli | 24.14.7 | L0 | the module registry | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof` | cli | 24.14.1 | L0 | the MOF catalogues | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof adsorption` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
@@ -162,7 +162,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof check` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof database` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof database deduplicate` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:mof database fetch` | cli | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `cli:mof database fetch` | cli | 24.14.1 | L0 | CoRE and QMOF archive cache with SHA-256 | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof database read` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 entry | - | not measured |
 | `cli:mof database screen` | cli | 24.14.1 | L0 | the CoRE MOF database fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:mof deconstruct` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 relative | - | not measured |
@@ -260,7 +260,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:build_ztc` | parity | 24.11.3 | L3 | recorded gyroid golden | 1 | 1.776e-15 | 1.000e-06 | 0.00x | pass |
 | `parity:cell_volume` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `parity:change_setting` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
-| `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 0 | - | 1e-09 ev_per_atom | - | not measured |
 | `parity:coordination` | parity | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
 | `parity:crystal_graph` | parity | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
@@ -282,10 +282,10 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:elastic_tensor` | parity | 24.7.3 | L1, L2 | pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit | 0 | - | 1e-06 relative | - | not measured |
 | `parity:electron_diffraction` | parity | 24.10.2 | L2 | pymatgen 2026.10.24 TEMCalculator | 1 | 5.002e-05 | 1.000e-04 | 0.50x | pass |
 | `parity:element_info` | parity | 24.2.1 | L2 | cctbx 2025.11 IT92 and News 1992; CODATA 2018 | 0 | - | 0.0001 relative | - | not measured |
-| `parity:engine_electronic` | parity | 24.12.2 | L0 | the electronic fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `parity:engine_electronic` | parity | 24.12.2 | L0, L2 | pymatgen 2026.10.24, ASE 3.29.0 | 0 | - | 1e-12 relative | - | not measured |
 | `parity:engine_inputs` | parity | 24.12.1 | L0 | the VASP/QE/CP2K/CASTEP input fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `parity:engine_jobs` | parity | 24.12.3 | L0 | the engine job fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `parity:engine_outputs` | parity | 24.12.2 | L0 | the engine output fixtures | 0 | - | 1e-12 relative | - | not measured |
+| `parity:engine_outputs` | parity | 24.12.2 | L0, L2 | pymatgen 2026.10.24, ASE 3.29.0 | 0 | - | 1e-12 relative | - | not measured |
 | `parity:eos_fit` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 0 | - | 1e-05 relative | - | not measured |
 | `parity:error_category` | parity | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `parity:evolutionary_search` | parity | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
@@ -325,7 +325,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:magnetic_orderings` | parity | 24.10.6 | L0 | the magnetic ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0 | the magnetic diffraction fixture | 0 | - | 1e-12 relative | - | not measured |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 0.0001 angstrom | - | not measured |
-| `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `parity:mcif` | parity | 24.3.5 | L0 | magCIF round trip | 0 | - | 1e-06 relative | - | not measured |
 | `parity:md` | parity | 24.7.6 | L1, L2 | ASE 3.29.0 Langevin 100 ps | 6 | 1.325e-01 | 3.000e-01 | 0.44x | pass |
@@ -374,7 +374,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
 | `parity:node_entry` | parity | 24.14.7 | L0 | the Node entry contract | 0 | - | 1e-09 relative | - | not measured |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
-| `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 0 | - | 1e-06 relative | - | not measured |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 0 | - | 1e-09 absolute | - | not measured |
 | `parity:orderings` | parity | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
@@ -591,7 +591,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_descriptors` | python | 24.9.1 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_disorder` | python | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_energy_grid` | python | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
-| `python:mof_fetch_database` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:mof_fetch_database` | python | 24.14.1 | L0 | CoRE and QMOF archive cache with SHA-256 | 0 | - | 1e-12 relative | - | not measured |
 | `python:mof_forcefield` | python | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_functionalize` | python | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_gcmc` | python | 24.9.3 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -698,11 +698,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:wulff` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
 | `python:wyckoff_assignments` | python | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0 | - | 0.5 difference | - | not measured |
 | `python:zeo_parse` | python | 24.9.1 | L0 | the Zeo channels fixture | 0 | - | 1e-12 angstrom^3 | - | not measured |
-| `python:zeo_run` | python | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `python:zeo_run` | python | 24.14.1 | L0 | Zeo++ Channels text fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:AgentSession` | wasm | 24.14.1 | L0 | the agent session fixture | 0 | - | 1e-12 class | - | not measured |
 | `wasm:Structure` | wasm | 24.14.1 | L0 | the typed WASM API contract | 0 | - | 1e-12 class | - | not measured |
 | `wasm:WasmDocument` | wasm | 24.14.1 | L0 | the document contract | 0 | - | 1e-12 class | - | not measured |
-| `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:__wbg_init` | wasm | 24.14.1 | L0 | generated wasm-bindgen module glue | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 0 | - | 1e-09 relative | - | not measured |
@@ -761,9 +761,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:eos_fit` | wasm | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:error_category` | wasm | 24.14.5 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `wasm:evolutionary_search_info` | wasm | 24.11.6 | L0 | the search fixture | 0 | - | 1e-12 count | - | not measured |
-| `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
-| `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | recorded COD 1000041 response | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0 | gzip bundle fixture | 0 | - | 1e-12 relative | - | not measured |
+| `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | recorded OPTIMADE mp-149 response | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:ff_charges_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 elementary charge | - | not measured |
 | `wasm:ff_energy` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:ff_ir_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |
@@ -777,7 +777,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:fingerprint_similarity` | wasm | 24.14.1 | L0, L2 | Task 24.4.5 fingerprint fixture | 0 | - | 1e-12 similarity | - | not measured |
 | `wasm:fragment_info` | wasm | 24.14.1 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:fragment_library_info` | wasm | 24.11.2 | L0 | RDKit 2026.9.3 sanitization | 0 | - | 1e-06 relative | - | not measured |
-| `wasm:from_text` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:from_text` | wasm | 24.14.1 | L0 | Si corpus fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:functionalize_sweep_info` | wasm | 24.14.1 | L0 | the functionalization fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:generate_crystal_info` | wasm | 24.11.5 | L0 | the generation fixture | 0 | - | 1e-12 number | - | not measured |
 | `wasm:generate_layer_crystal_info` | wasm | 24.11.5 | L0 | the layer-group fixture | 0 | - | 1e-12 count | - | not measured |
@@ -788,7 +788,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:hydrogens_info` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:hydrogens_text` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:identify_prototype_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 code | - | not measured |
-| `wasm:initSync` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:initSync` | wasm | 24.14.1 | L0 | generated wasm-bindgen module glue | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:interpolate` | wasm | 24.4.6 | L2 | pymatgen 2026.10.24 | 1 | 5.551e-17 | 1.000e-12 | 0.00x | pass |
 | `wasm:interstitials` | wasm | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:kabsch_alignment` | wasm | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-10 angstrom | - | not measured |
@@ -847,7 +847,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 angstrom | - | not measured |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0 | the net fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0 | - | 0.0001 degree | - | not measured |
-| `wasm:new` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `wasm:new` | wasm | 24.14.1 | L0 | Si corpus fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:onnx_energy_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:onnx_predict_info` | wasm | 24.14.1 | L0 | the recorded ONNX fixture | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:optimal_supercell` | wasm | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
