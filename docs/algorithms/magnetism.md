@@ -80,6 +80,16 @@ exact. The reader matches duplicate mCIF labels by site index so expanded
 P1 cells round-trip. Entries `0.1026` and `0.1043` are excluded because their
 parent-setting BNS transform did not reproduce the declared group.
 
+Task 24.10.6 adds the pymatgen `MagneticStructureEnumerator` comparison:
+`tests/reference/materials/magnetic_orderings.json` records hcp Fe, rutile MnO2
+and a P1 two-iron primitive cell with `automatic=False`,
+`truncate_by_symmetry=False` and `max_cell_size=1`, and
+`validation_magnetic_orderings.rs` matches the count (two), every moment
+configuration mapped back to the input site order at 1e-9 and the
+ferro/antiferro classification. The enumerator is restricted to the
+two-magnetic-site fixed-cell cases because its default strategies expand to
+larger cells and further order-parameter families.
+
 ## Limits
 
 - No magnetic exchange constants or spin dynamics; ordering energies are not
