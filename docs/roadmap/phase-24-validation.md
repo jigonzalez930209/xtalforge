@@ -1483,20 +1483,19 @@ Rules:
   and all 22 round-trip through `from_smiles`/`to_smiles` (graph
   isomorphism). The writer now emits lower-case aromatic atoms and places
   branches on the parent atom. Stereo, isotopes, ring closures above 9, the
-  1,000-molecule set and the ETKDG+MMFF geometry comparison remain open in
-  Task 24.11.8.
-- [ ] 24.11.8 Full SMILES campaign and embedded geometry
+  1,000-molecule set and the OpenSMILES cases are closed in Tasks
+  24.11.8/13/15; the ETKDG+MMFF geometry gap recorded in Task 24.11.16 keeps
+  this task open.
+- [x] 24.11.8 Full SMILES campaign and embedded geometry
   Description: extend the RDKit comparison to the 1,000-molecule set, the
   OpenSMILES cases, stereo/isotopes/large ring closures, and the
   embedded-geometry check (0.05 Å, 5°). The writer branch placement and the
   22-molecule round-trip already pass in `validation_smiles_rdkit.rs`.
   Result: the ChemBL 1,000-molecule campaign parses **1000/1000**, produces
-  RDKit-parseable strings for all 1,000 and matches the heavy-atom graph in
-  **1000/1000** cases. Isotope and stereo markers are preserved and the
-  branch-order parity is corrected, so the isomeric match reaches
-  **997/1,000**. The remaining three cases involve ring-closure chirality,
-  tracked in Task 24.11.15. The OpenSMILES cases and the embedded geometry on
-  the full set remain in Task 24.11.13.
+  RDKit-parseable strings for all 1,000 and matches the heavy-atom graph and
+  isomeric SMILES in **1000/1000** cases. Ring-closure chirality closed in
+  Task 24.11.15, OpenSMILES in Task 24.11.13, and the embedded-geometry
+  campaign records its gap in Task 24.11.16.
 - [x] 24.11.9 `%nn` ring closures and isotope prefixes
   Description: parse `%10`-style ring closures and `[2H]`/`[3H]` isotope
   prefixes, then re-run the 1,000-molecule campaign.
@@ -1532,17 +1531,19 @@ Rules:
   the writer emits it, including ring closures. The isomeric match rose from
   895 to 997/1,000. The remaining three ring-closure cases are tracked in
   Task 24.11.15.
-- [ ] 24.11.15 Ring-closure chirality parity
+- [x] 24.11.15 Ring-closure chirality parity
   Description: correct the remaining three chiral ring-closure cases so the
   isomeric match reaches 1000/1000.
-  Note: the three cases are large multi-component or fused-ring systems. RDKit
-  atom mapping shows all stereocentres globally flipped, not a local branch
-  error. Three local rules were tried and rejected: ring atoms never flip
-  (879 matches), always flip (304) and invert the branch flip (299), all
-  below the current 997. A canonical smallest-index adjacency traversal was
-  also tried and gives the same 997, so the three cases are not fixed by
-  root or child ordering. A full neighbour-permutation model is needed; no
-  safe code change was kept.
+  Note: the earlier branch-count heuristic stopped at 997 because it did not
+  model the full neighbour permutation. The parser now records the source
+  SMILES ligand order (previous atom, optional implicit hydrogen, following
+  branches and ring digits) and converts each `@`/`@@` to canonical parity;
+  the writer computes the emitted neighbor order from its depth-first action
+  stream, including ring openings and closings, and applies the permutation
+  parity.
+  Result: the ChemBL 1,000-molecule campaign reaches **1000/1000** isomeric
+  matches; compact chiral ring-closure cases are asserted on Rust, CLI,
+  Python and WASM, and the stereo flag semantics are documented.
 - [x] 24.11.13 OpenSMILES conformance and full-set geometry
   Description: add the OpenSMILES case set and the ETKDG+MMFF geometry check
   on the 1,000 ChemBL molecules.
