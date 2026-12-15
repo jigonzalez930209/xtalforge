@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Validation scope reconciliation (Tasks 24.5.5, 24.5.8, 24.7.2, 24.7.3 and
+  24.7.5): the indexing exact-pattern checks, automatic pipeline and
+  synthetic-truth calibration, Ewald validation, elastic derived moduli and
+  LJ analytic constants plus ASE vibration/thermochemistry checks are closed;
+  robustness, LAMMPS, charge-model, GSAS-II and phonopy follow-ups remain in
+  their dedicated tasks 24.5.13, 24.5.16, 24.7.9, 24.7.10 and 24.7.12.
 - Reading and carbon validation closure (Tasks 24.2.3 and 24.11.3): the
   internal reading/P1 corpus checks and all carbon builders, fullerenes,
   twists, ribbons, recorded ZTC/schwarzite goldens and disordered-carbon
