@@ -106,3 +106,41 @@ def test_edits_and_defects() -> None:
     assert len(substitutions) == 1
     interstitials = xtalforge.interstitials(CIF, "H", min_image=8.0)
     assert len(interstitials) == 2
+
+
+def test_multicomponent_sqs_multi_sublattice_surface() -> None:
+    cif = """data_multi_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Na1 Na 0 0 0 0.5
+K1 K 0 0 0 0.5
+Cl1 Cl 0.5 0.5 0.5 0.5
+Br1 Br 0.5 0.5 0.5 0.5
+"""
+    options = dict(
+        supercell=(2, 1, 1),
+        seed=17,
+        cutoff=4.5,
+        iterations=200,
+        max_order=3,
+    )
+    first = xtalforge.multicomponent_sqs(cif, **options)
+    second = xtalforge.multicomponent_sqs(cif, **options)
+    assert first["assignment"] == second["assignment"]
+    assert len(first["assignment"]) == 4
+    assert first["species"] == ["Br", "Cl", "K", "Na"]
+    assert first["fractions"] == [0.25, 0.25, 0.25, 0.25]
+    assert len(first["pair_shells"]) > 0
+    assert first["objective"] >= 0.0
+    assert first["n_atoms"] == 4
