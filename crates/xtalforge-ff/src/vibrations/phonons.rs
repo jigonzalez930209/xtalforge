@@ -165,8 +165,12 @@ pub fn phonons(
         });
     }
 
-    let constants: ForceConstants =
-        super::qmesh::force_constants(calculator, structure, options.supercell, &options.hessian)?;
+    let constants: ForceConstants = super::folding::force_constants(
+        calculator,
+        structure,
+        options.supercell,
+        &options.hessian,
+    )?;
     let q_points = if options.q_path.is_empty() {
         super::qmesh::q_points(options.q_grid)
     } else {

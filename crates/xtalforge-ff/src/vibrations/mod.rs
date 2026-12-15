@@ -29,6 +29,7 @@
 //! approximation, the module comment says which one.
 
 mod constants;
+mod folding;
 mod hessian;
 mod ir;
 mod ir_born;
