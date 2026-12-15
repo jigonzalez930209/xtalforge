@@ -1,0 +1,709 @@
+{
+  "generator": "scripts/reference/materials/prototypes.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/prototypes.py",
+  "inputs": [
+    {
+      "path": "crates/xtalforge-generation/data/ionic_radii.json",
+      "sha256": "232cb41ce39c98e07d3e2c9c60ea8eea469eaf1e581c53b86f46dd37c3390e61"
+    },
+    {
+      "path": "crates/xtalforge-generation/data/prototypes.json",
+      "sha256": "148b71020b19875178d3a04a7dac1b100caf1fd7e76c7394a633932242fc4d6c"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "mismatch": 1e-12
+  },
+  "cases": [
+    {
+      "kind": "prototype",
+      "label": "A1",
+      "name": "Cu",
+      "space_group": 225,
+      "pymatgen_labels": [
+        "A1"
+      ],
+      "pymatgen_aflow": [
+        "A_cF4_225_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "A2",
+      "name": "W",
+      "space_group": 229,
+      "pymatgen_labels": [
+        "A2"
+      ],
+      "pymatgen_aflow": [
+        "A_cI2_229_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "A3",
+      "name": "Mg",
+      "space_group": 194,
+      "pymatgen_labels": [
+        "A3"
+      ],
+      "pymatgen_aflow": [
+        "A_hP2_194_c"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "A4",
+      "name": "C (diamond)",
+      "space_group": 227,
+      "pymatgen_labels": [
+        "A4"
+      ],
+      "pymatgen_aflow": [
+        "A_cF8_227_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "A15",
+      "name": "Cr3Si",
+      "space_group": 223,
+      "pymatgen_labels": [
+        "A15"
+      ],
+      "pymatgen_aflow": [
+        "A3B_cP8_223_c_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "B1",
+      "name": "NaCl",
+      "space_group": 225,
+      "pymatgen_labels": [
+        "B1"
+      ],
+      "pymatgen_aflow": [
+        "AB_cF8_225_a_b"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "B2",
+      "name": "CsCl",
+      "space_group": 221,
+      "pymatgen_labels": [
+        "B2"
+      ],
+      "pymatgen_aflow": [
+        "AB_cP2_221_b_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "B3",
+      "name": "ZnS (zincblende)",
+      "space_group": 216,
+      "pymatgen_labels": [
+        "B3"
+      ],
+      "pymatgen_aflow": [
+        "AB_cF8_216_c_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "B4",
+      "name": "ZnO (wurtzite)",
+      "space_group": 186,
+      "pymatgen_labels": [
+        "B4"
+      ],
+      "pymatgen_aflow": [
+        "AB_hP4_186_b_b"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "B8_1",
+      "name": "NiAs",
+      "space_group": 194,
+      "pymatgen_labels": [
+        "B8_1"
+      ],
+      "pymatgen_aflow": [
+        "AB_hP4_194_c_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "C1",
+      "name": "CaF2 (fluorite)",
+      "space_group": 225,
+      "pymatgen_labels": [
+        "C1"
+      ],
+      "pymatgen_aflow": [
+        "AB2_cF12_225_a_c"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "C2",
+      "name": "FeS2 (pyrite)",
+      "space_group": 205,
+      "pymatgen_labels": [
+        "C2"
+      ],
+      "pymatgen_aflow": [
+        "AB2_cP12_205_a_c",
+        "AB2_aP12_1_4a_8a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "C14",
+      "name": "MgZn2 (Laves)",
+      "space_group": 194,
+      "pymatgen_labels": [
+        "C14"
+      ],
+      "pymatgen_aflow": [
+        "AB2_hP12_194_f_ah"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "C16",
+      "name": "CuAl2",
+      "space_group": 140,
+      "pymatgen_labels": [
+        "C16"
+      ],
+      "pymatgen_aflow": [
+        "A2B_tI12_140_h_a"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "D0_3",
+      "name": "BiF3",
+      "space_group": 225,
+      "pymatgen_labels": [
+        "D0_3"
+      ],
+      "pymatgen_aflow": [
+        "AB3_cF16_225_a_bc"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "E2_1",
+      "name": "CaTiO3 (perovskite)",
+      "space_group": 221,
+      "pymatgen_labels": [
+        "E2_1"
+      ],
+      "pymatgen_aflow": [
+        "AB3C_cP5_221_a_c_b"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "L1_0",
+      "name": "CuAu",
+      "space_group": 123,
+      "pymatgen_labels": [
+        "L1_0"
+      ],
+      "pymatgen_aflow": [
+        "AB_tP2_123_a_d"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "L1_2",
+      "name": "Cu3Au",
+      "space_group": 221,
+      "pymatgen_labels": [
+        "L1_2"
+      ],
+      "pymatgen_aflow": [
+        "AB3_cP4_221_a_c"
+      ]
+    },
+    {
+      "kind": "prototype",
+      "label": "L2_1",
+      "name": "Cu2MnAl (Heusler)",
+      "space_group": 225,
+      "pymatgen_labels": [
+        "L2_1"
+      ],
+      "pymatgen_aflow": [
+        "AB2C_cF16_225_a_c_b"
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "B1",
+      "tolerance": 0.15,
+      "candidates": [
+        {
+          "from": "Cl",
+          "to": "Br",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.07653061224489792
+        },
+        {
+          "from": "Na",
+          "to": "Ag",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.11304347826086948
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "B2",
+      "tolerance": 0.15,
+      "candidates": [
+        {
+          "from": "Cl",
+          "to": "Br",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.07653061224489792
+        },
+        {
+          "from": "Cs",
+          "to": "Rb",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.08982035928143707
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "C1",
+      "tolerance": 0.15,
+      "candidates": [
+        {
+          "from": "Ca",
+          "to": "Cd",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.050000000000000044
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "E2_1",
+      "tolerance": 0.15,
+      "candidates": [
+        {
+          "from": "Ca",
+          "to": "Cd",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.050000000000000044
+        },
+        {
+          "from": "Ti",
+          "to": "Sn",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.12318840579710141
+        },
+        {
+          "from": "Ti",
+          "to": "Ge",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.12396694214876026
+        },
+        {
+          "from": "Ti",
+          "to": "Hf",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.14788732394366194
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "B1",
+      "tolerance": 0.4,
+      "candidates": [
+        {
+          "from": "Cl",
+          "to": "Br",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.07653061224489792
+        },
+        {
+          "from": "Na",
+          "to": "Ag",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.11304347826086948
+        },
+        {
+          "from": "Cl",
+          "to": "I",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.1772727272727273
+        },
+        {
+          "from": "Na",
+          "to": "Cu",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.24509803921568626
+        },
+        {
+          "from": "Na",
+          "to": "Li",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.2549019607843137
+        },
+        {
+          "from": "Na",
+          "to": "K",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.26086956521739124
+        },
+        {
+          "from": "Cl",
+          "to": "F",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.26519337016574585
+        },
+        {
+          "from": "Na",
+          "to": "Rb",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.32894736842105265
+        },
+        {
+          "from": "Na",
+          "to": "Cs",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.3892215568862275
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "B2",
+      "tolerance": 0.4,
+      "candidates": [
+        {
+          "from": "Cl",
+          "to": "Br",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.07653061224489792
+        },
+        {
+          "from": "Cs",
+          "to": "Rb",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.08982035928143707
+        },
+        {
+          "from": "Cs",
+          "to": "K",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.17365269461077848
+        },
+        {
+          "from": "Cl",
+          "to": "I",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.1772727272727273
+        },
+        {
+          "from": "Cl",
+          "to": "F",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.26519337016574585
+        },
+        {
+          "from": "Cs",
+          "to": "Ag",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.31137724550898205
+        },
+        {
+          "from": "Cs",
+          "to": "Na",
+          "from_charge": 1,
+          "to_charge": 1,
+          "mismatch": 0.3892215568862275
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "C1",
+      "tolerance": 0.4,
+      "candidates": [
+        {
+          "from": "Ca",
+          "to": "Cd",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.050000000000000044
+        },
+        {
+          "from": "Ca",
+          "to": "Sr",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.1525423728813559
+        },
+        {
+          "from": "Ca",
+          "to": "Pb",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.15966386554621845
+        },
+        {
+          "from": "Ca",
+          "to": "Mn",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.17000000000000004
+        },
+        {
+          "from": "Ca",
+          "to": "Fe",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.21999999999999997
+        },
+        {
+          "from": "Ca",
+          "to": "Co",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.255
+        },
+        {
+          "from": "Ca",
+          "to": "Ba",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.2592592592592593
+        },
+        {
+          "from": "Ca",
+          "to": "Zn",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.26
+        },
+        {
+          "from": "F",
+          "to": "Cl",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.26519337016574585
+        },
+        {
+          "from": "Ca",
+          "to": "Cu",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.27
+        },
+        {
+          "from": "Ca",
+          "to": "Mg",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.28
+        },
+        {
+          "from": "Ca",
+          "to": "Ni",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.31000000000000005
+        },
+        {
+          "from": "F",
+          "to": "Br",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.3214285714285714
+        },
+        {
+          "from": "F",
+          "to": "I",
+          "from_charge": -1,
+          "to_charge": -1,
+          "mismatch": 0.39545454545454545
+        }
+      ]
+    },
+    {
+      "kind": "substitution",
+      "prototype": "E2_1",
+      "tolerance": 0.4,
+      "candidates": [
+        {
+          "from": "Ca",
+          "to": "Cd",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.050000000000000044
+        },
+        {
+          "from": "Ti",
+          "to": "Sn",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.12318840579710141
+        },
+        {
+          "from": "Ti",
+          "to": "Ge",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.12396694214876026
+        },
+        {
+          "from": "Ti",
+          "to": "Hf",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.14788732394366194
+        },
+        {
+          "from": "Ca",
+          "to": "Sr",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.1525423728813559
+        },
+        {
+          "from": "Ca",
+          "to": "Pb",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.15966386554621845
+        },
+        {
+          "from": "Ti",
+          "to": "Zr",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.1597222222222222
+        },
+        {
+          "from": "Ca",
+          "to": "Mn",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.17000000000000004
+        },
+        {
+          "from": "Ca",
+          "to": "Fe",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.21999999999999997
+        },
+        {
+          "from": "O",
+          "to": "S",
+          "from_charge": -2,
+          "to_charge": -2,
+          "mismatch": 0.2391304347826088
+        },
+        {
+          "from": "Ca",
+          "to": "Co",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.255
+        },
+        {
+          "from": "Ca",
+          "to": "Ba",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.2592592592592593
+        },
+        {
+          "from": "Ca",
+          "to": "Zn",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.26
+        },
+        {
+          "from": "Ca",
+          "to": "Cu",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.27
+        },
+        {
+          "from": "Ca",
+          "to": "Mg",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.28
+        },
+        {
+          "from": "O",
+          "to": "Se",
+          "from_charge": -2,
+          "to_charge": -2,
+          "mismatch": 0.292929292929293
+        },
+        {
+          "from": "Ca",
+          "to": "Ni",
+          "from_charge": 2,
+          "to_charge": 2,
+          "mismatch": 0.31000000000000005
+        },
+        {
+          "from": "Ti",
+          "to": "Si",
+          "from_charge": 4,
+          "to_charge": 4,
+          "mismatch": 0.3388429752066115
+        }
+      ]
+    }
+  ]
+}
