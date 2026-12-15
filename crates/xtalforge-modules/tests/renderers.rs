@@ -198,8 +198,10 @@ fn the_listing_is_sorted_and_reports_availability() {
 #[test]
 fn an_empty_registry_lists_nothing() {
     let registry = ModuleRegistry::new();
-    assert!(registry.listing().is_empty());
+    assert_eq!(registry.listing().len(), 0);
+    assert_eq!(registry.list().len(), 0);
+    assert_eq!(registry.listing_json().unwrap(), "[]");
     let parsed: Vec<ModuleListing> =
         serde_json::from_str(&registry.listing_json().unwrap()).unwrap();
-    assert!(parsed.is_empty());
+    assert_eq!(parsed.len(), 0);
 }
