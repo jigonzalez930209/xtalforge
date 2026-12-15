@@ -149,6 +149,23 @@ def special_quasirandom(
     iterations: int = 5000,
     format_hint: str | None = None,
 ) -> StructureDict: ...
+def multicomponent_sqs(
+    text: str,
+    supercell: tuple[int, int, int] = (2, 2, 2),
+    seed: int = 0,
+    cutoff: float = 6.0,
+    iterations: int = 20000,
+    max_order: int = 4,
+    distance_tolerance: float = 0.1,
+    max_clusters: int = 200000,
+    pair_weight: float = 1.0,
+    triplet_weight: float = 0.25,
+    quadruplet_weight: float = 0.1,
+    pair_targets: list[float] | None = None,
+    triplet_targets: list[float] | None = None,
+    quadruplet_targets: list[float] | None = None,
+    format_hint: str | None = None,
+) -> StructureDict: ...
 def lattice_matches(
     film: str,
     substrate: str,
