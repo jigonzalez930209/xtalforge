@@ -91,10 +91,14 @@ Pt2 Pt 0.6 0.1 0.6 1
 O1 O 0.1 0.1 0.3 1
 """
     matches = xtalforge.lattice_matches(slab, slab, max_index=1)
-    assert matches
+    assert len(matches) == 1
+    assert matches[0]["strain"] == 0.0
+    assert abs(matches[0]["area"] - 100.0) < 1e-9
     stacked = xtalforge.stack_slabs(slab, slab, gap=2.0, vacuum=15.0)
     assert len(stacked["sites"]) == 6
     assert stacked["formula"] == "Pt4 O2"
+    assert stacked["strain"] == 0.0
+    assert abs(stacked["lattice"]["c"] - 23.0) < 1e-9
 
 
 def test_slab_terminations_surface() -> None:
