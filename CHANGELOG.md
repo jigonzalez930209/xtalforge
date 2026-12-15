@@ -9,6 +9,18 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Cross-tool format validation (Task 24.2.4): `tests/reference/core/formats.json`
+  records reference files from ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5,
+  RDKit 2026.9.3 and Open Babel 3.1.1 for all structure formats, extxyz
+  columns, an ASE cube, an ASE XDATCAR and a trajectory. The Rust, Python and
+  CLI validation suites cover bidirectional round trips and every writable
+  format. Fixes found by the campaign: CIF writes H-M and IT-number tags for
+  ASE, PDB writes correctly aligned `CRYST1` columns for gemmi, SHELX writes
+  element-symbol labels and plain occupancies, cube files use the Gaussian
+  header and z-fastest ordering with 17-digit values (data bitwise equal to
+  ASE), XDATCAR accepts repeated ASE headers and has a `write_xdatcar`
+  writer, CSSR accepts Open Babel headers/labels, and the CLI/Python JSON
+  entries accept pymatgen JSON alongside core structure JSON.
 - Prototype and substitution validation against pymatgen (Task 24.11.7):
   the catalogue uses 19 exact AFLOW Strukturbericht labels (B8_1, D0_3,
   E2_1, L1_0, L1_2, L2_1) with legacy short aliases, and the L1_0 CuAu cell
