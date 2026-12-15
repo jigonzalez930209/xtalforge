@@ -1,87 +1,163 @@
 {
   "benchmarks": {
     "cif_read/xtalforge": {
-      "max_ms": 1.2576,
-      "median_ms": 1.0997,
-      "min_ms": 1.0735,
+      "max_ms": 1.1681,
+      "median_ms": 1.0473,
+      "min_ms": 1.0428,
       "output": {
         "atoms": 114
       },
       "repetitions": 15
     },
+    "engine_parse/xtalforge": {
+      "max_ms": 0.2887,
+      "median_ms": 0.2488,
+      "min_ms": 0.2422,
+      "output": {
+        "steps": 2
+      },
+      "repetitions": 10
+    },
+    "matching/xtalforge": {
+      "max_ms": 24.4613,
+      "median_ms": 24.3467,
+      "min_ms": 23.725,
+      "output": {
+        "matched": true
+      },
+      "repetitions": 5
+    },
+    "mof_build/xtalforge": {
+      "max_ms": 5.9455,
+      "median_ms": 5.4722,
+      "min_ms": 5.2534,
+      "output": {
+        "atoms": 990
+      },
+      "repetitions": 10
+    },
+    "nanotube/xtalforge": {
+      "max_ms": 0.1799,
+      "median_ms": 0.1562,
+      "min_ms": 0.1524,
+      "output": {
+        "atoms": 20
+      },
+      "repetitions": 10
+    },
     "neighbors/xtalforge": {
-      "max_ms": 8.4923,
-      "median_ms": 7.776,
-      "min_ms": 7.1335,
+      "max_ms": 8.2139,
+      "median_ms": 7.2523,
+      "min_ms": 7.2198,
       "output": {
         "pairs": 1592
       },
       "repetitions": 9
     },
+    "neutron/xtalforge": {
+      "max_ms": 17.4913,
+      "median_ms": 17.2267,
+      "min_ms": 16.8159,
+      "output": {
+        "reflections": 10
+      },
+      "repetitions": 3
+    },
     "p1/xtalforge": {
-      "max_ms": 8.1171,
-      "median_ms": 7.7323,
-      "min_ms": 7.3789,
+      "max_ms": 7.9535,
+      "median_ms": 7.5949,
+      "min_ms": 7.0003,
       "output": {
         "atoms": 424
       },
       "repetitions": 9
     },
     "porosity/xtalforge": {
-      "max_ms": 3562.0059,
-      "median_ms": 3559.762,
-      "min_ms": 3530.2514,
+      "max_ms": 3459.6638,
+      "median_ms": 3453.2426,
+      "min_ms": 3450.4245,
       "output": {
         "accessible_volume": 9452.402672
       },
       "repetitions": 5
     },
     "pxrd/xtalforge": {
-      "max_ms": 642.9722,
-      "median_ms": 617.4176,
-      "min_ms": 615.747,
+      "max_ms": 607.5687,
+      "median_ms": 603.0813,
+      "min_ms": 600.6905,
       "output": {
         "reflections": 314
       },
       "repetitions": 5
     },
+    "slab/xtalforge": {
+      "max_ms": 1.3845,
+      "median_ms": 1.3364,
+      "min_ms": 1.2755,
+      "output": {
+        "atoms": 8
+      },
+      "repetitions": 5
+    },
+    "soap/xtalforge": {
+      "max_ms": 1.4643,
+      "median_ms": 1.3633,
+      "min_ms": 1.344,
+      "output": {
+        "features": 6,
+        "rows": 8
+      },
+      "repetitions": 3
+    },
     "supercell/xtalforge": {
-      "max_ms": 3061.488,
-      "median_ms": 3019.99,
-      "min_ms": 3012.57,
+      "max_ms": 2973.851,
+      "median_ms": 2899.962,
+      "min_ms": 2895.794,
       "output": {
         "atoms": 1000000
       },
       "repetitions": 5
     },
     "symmetry/xtalforge": {
-      "max_ms": 100.0728,
-      "median_ms": 95.458,
-      "min_ms": 92.5541,
+      "max_ms": 98.2541,
+      "median_ms": 92.1994,
+      "min_ms": 91.6431,
       "output": {
         "space_group": 225
       },
       "repetitions": 9
+    },
+    "uff/xtalforge": {
+      "max_ms": 0.1069,
+      "median_ms": 0.0839,
+      "min_ms": 0.0747,
+      "output": {
+        "atoms": 3,
+        "energy_ev": 0.022122
+      },
+      "repetitions": 5
     }
   },
   "environment": {
     "cpu_model": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
     "cpu_threads": 28,
     "memory_gib": 14.99,
-    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
     "versions": {
       "ase": "3.29.0",
+      "dscribe": "2.1.3",
       "gemmi": "0.7.5",
       "numpy": "2.5.5",
+      "openbabel": "3.1.1.23",
       "pymatgen": "2026.10.24",
       "python": "3.14.4",
       "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
       "spglib": "2.8.0",
-      "xtalforge": "1.14.1",
-      "xtalforge_cli": "1.14.1"
+      "xtalforge": "1.14.2",
+      "xtalforge_cli": "1.14.2"
     }
   },
-  "release": "1.8.0",
+  "release": "1.14.2",
   "schema_version": 1,
   "suite": "xtalforge-compare",
   "threshold_percent": 10.0

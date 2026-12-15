@@ -3,13 +3,16 @@
 Task 15.1.1 and 15.1.2. The suite runs the same CIF read, P1 expansion,
 symmetry, neighbor list, PXRD, 1,000,000-atom supercell and porosity tasks
 through xtalforge and through gemmi, spglib, ASE and pymatgen when installed.
+Task 24.14.8 adds Phase 24 domain rows (structure matching, slab, UFF,
+MOF build, neutron powder, nanotube, VASP engine parse and SOAP descriptor)
+in `phase24.py`, with DScribe and Open Babel as additional references.
 
 ## Commands
 
 ```bash
 # Full run, committed result shape
 .venv/bin/python benches/compare/run.py \
-  --output benches/compare/results/v1.8.0.json
+  --output benches/compare/results/v1.14.2.json
 
 # Only the xtalforge rows, with a custom repetition count
 .venv/bin/python benches/compare/run.py --only xtalforge --reps 5
@@ -53,8 +56,10 @@ count. There are no timestamps, so a rerun differs only in measured values.
 |---|---|
 | `run.py` | CLI, environment capture and JSON writer |
 | `suite.py` | Inputs, reference implementations, repetitions and timing |
+| `phase24.py` | Phase 24 domain cases and unavailable-reference notes |
 | `compare.py` | Baseline comparison, `--update` and `--self-test` logic |
 | `baseline.json` | Small, machine-specific xtalforge-only regression baseline |
 | `results/v1.8.0.json` | Full 1.8.0 result used by the docs page |
+| `results/v1.14.2.json` | Full 1.14.2 result with the Phase 24 domain rows |
 
 The docs page is [`docs/guide/performance.md`](../../docs/guide/performance.md).

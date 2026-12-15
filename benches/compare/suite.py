@@ -145,6 +145,8 @@ TASK_INFO: dict[str, dict] = {
             "spglib": "no geometric porosity implementation",
             "ase": "no geometric porosity implementation",
             "pymatgen": "no geometric porosity implementation",
+            "zeo++": "no local Zeo++ binary in the benchmark host",
+            "raspa2": "no local RASPA binary in the benchmark host",
         },
     },
 }

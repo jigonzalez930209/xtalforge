@@ -20,12 +20,22 @@ import subprocess
 import sys
 from pathlib import Path
 
-from suite import IMPORT_ERRORS, REPETITIONS, TASK_INFO, cases
+import suite as _suite
+import phase24 as _phase24
+
+IMPORT_ERRORS = _suite.IMPORT_ERRORS
+TASK_INFO = {**_suite.TASK_INFO, **_phase24.TASK_INFO}
+REPETITIONS = {**_suite.REPETITIONS, **_phase24.REPETITIONS}
+
+
+def cases():
+    return _suite.cases() + _phase24.cases()
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITE_VERSION = 1
-RELEASE = "1.8.0"
-LIBRARIES = ["xtalforge", "gemmi", "spglib", "ase", "pymatgen"]
+RELEASE = "1.14.2"
+LIBRARIES = ["xtalforge", "gemmi", "spglib", "ase", "pymatgen", "openbabel", "dscribe"]
 
 
 def _cpu_model() -> str:
@@ -95,6 +105,8 @@ def _environment() -> dict:
         "spglib": _package_version("spglib"),
         "ase": _package_version("ase"),
         "pymatgen": _package_version("pymatgen"),
+        "openbabel": _package_version("openbabel") or _package_version("openbabel-wheel"),
+        "dscribe": _package_version("dscribe"),
         "rustc": _rustc_version(),
     }
     return {
