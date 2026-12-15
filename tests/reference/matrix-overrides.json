@@ -11657,6 +11657,45 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase19.rs",
       "metric": "non-empty ordering array is returned"
+    },
+    "parity:multicomponent_sqs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the multi-sublattice SQS fixtures",
+      "material_set": "binary and two-sublattice SQS fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/cluster_expansion_sqs.rs",
+      "metric": "multiple sublattices preserve per-group species counts deterministically"
+    },
+    "python:multicomponent_sqs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the multi-sublattice SQS fixtures",
+      "material_set": "binary and two-sublattice SQS fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "metric": "multi-sublattice SQS returns four assignments and shells"
+    },
+    "wasm:multicomponent_sqs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the multi-sublattice SQS fixtures",
+      "material_set": "binary and two-sublattice SQS fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "multi-sublattice SQS JSON is deterministic and has four assignments"
     }
   }
 }

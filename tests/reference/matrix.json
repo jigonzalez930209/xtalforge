@@ -6160,6 +6160,23 @@
       "tier": "ci"
     },
     {
+      "capability": "parity:multicomponent_sqs",
+      "surface": "parity",
+      "symbol": "multicomponent_sqs",
+      "subtask": "24.6.5",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/cluster_expansion_sqs.rs",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the multi-sublattice SQS fixtures",
+      "material_set": "binary and two-sublattice SQS fixtures",
+      "metric": "multiple sublattices preserve per-group species counts deterministically",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
+    },
+    {
       "capability": "parity:neighbors",
       "surface": "parity",
       "symbol": "neighbors",
@@ -10378,6 +10395,23 @@
       "tier": "ci"
     },
     {
+      "capability": "python:multicomponent_sqs",
+      "surface": "python",
+      "symbol": "multicomponent_sqs",
+      "subtask": "24.6.5",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_features.py",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the multi-sublattice SQS fixtures",
+      "material_set": "binary and two-sublattice SQS fixtures",
+      "metric": "multi-sublattice SQS returns four assignments and shells",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
+    },
+    {
       "capability": "python:neighbors",
       "surface": "python",
       "symbol": "neighbors",
@@ -14406,6 +14440,23 @@
       "metric": "benzene SMILES builds a molecule",
       "tolerance": 1e-12,
       "unit": "code",
+      "tier": "ci"
+    },
+    {
+      "capability": "wasm:multicomponent_sqs",
+      "surface": "wasm",
+      "symbol": "multicomponent_sqs",
+      "subtask": "24.6.5",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the multi-sublattice SQS fixtures",
+      "material_set": "binary and two-sublattice SQS fixtures",
+      "metric": "multi-sublattice SQS JSON is deterministic and has four assignments",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
