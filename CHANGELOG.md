@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- IR, Raman and neutron phonon DOS validation closure (Tasks 24.10.5 and
+  24.10.9): the neutron-weighted LJ argon DOS matches phonopy at 4.2e-6,
+  fixed-charge and Born-charge IR plus Raman powder spectra are validated,
+  and `selection_rules` reproduces the C2v water 3/3, Td methane 6/9 and Oh
+  SF6 6/6 counts with mutual exclusion on all four surfaces. The
+  phonopy-spectroscopy intensity comparison is split into Task 24.10.10
+  because that package is not installed here.
 - Model-based command undo (Task 24.14.7): 24 seeded 24-step command
   sequences mixing atom, bond, lattice, supercell, transform and snapshot
   edits on a document with an explicit bond undo to the exact initial
