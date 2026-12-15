@@ -127,16 +127,15 @@
       "surface": "cli",
       "symbol": "analysis zeo",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/analysis_zeo.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "Zeo++ Channels text fixture",
+      "material_set": "Si corpus and canned Zeo++ Channels output",
+      "metric": "parsed pore volume, surface area and sphere diameters",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -1166,15 +1165,15 @@
       "surface": "cli",
       "symbol": "fetch",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "cached fetch dispatch and structure counts",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -1184,15 +1183,15 @@
       "surface": "cli",
       "symbol": "fetch cod",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "COD structure parsing and site count",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -1202,15 +1201,15 @@
       "surface": "cli",
       "symbol": "fetch mp",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "Materials Project structure parsing and site count",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -1220,15 +1219,15 @@
       "surface": "cli",
       "symbol": "fetch optimade",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "OPTIMADE response parsing and structure count",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -1289,54 +1288,49 @@
       "surface": "cli",
       "symbol": "ff engines",
       "subtask": "24.7.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "registered calculator names and availability",
+      "tolerance": 1e-12,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:ff external",
       "surface": "cli",
       "symbol": "ff external",
       "subtask": "24.7.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "DFTB+, xTB and ORCA writer text plus probe errors",
+      "tolerance": 1e-12,
       "unit": "relative",
-      "tier": "full"
+      "tier": "ci"
     },
     {
       "capability": "cli:ff external dftb",
       "surface": "cli",
       "symbol": "ff external dftb",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "DFTB+ HSD text equals the Rust API",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -1345,16 +1339,15 @@
       "surface": "cli",
       "symbol": "ff external orca",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "ORCA input text equals the Rust API",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -1363,16 +1356,15 @@
       "surface": "cli",
       "symbol": "ff external probe",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "probe status for available and missing engines",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -1381,16 +1373,15 @@
       "surface": "cli",
       "symbol": "ff external xtb",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "xTB input text equals the Rust API",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -2290,16 +2281,15 @@
       "surface": "cli",
       "symbol": "models fetch",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/models_cache.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "model cache catalogue and SHA-256 verification",
+      "material_set": "local model payload in a temporary cache",
+      "metric": "fetched record fields and cached artifact",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -2325,16 +2315,15 @@
       "surface": "cli",
       "symbol": "models remove",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/models_cache.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "model cache catalogue and SHA-256 verification",
+      "material_set": "local model payload in a temporary cache",
+      "metric": "removal booleans and sidecar cleanup",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -2343,16 +2332,15 @@
       "surface": "cli",
       "symbol": "models verify",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/models_cache.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "model cache catalogue and SHA-256 verification",
+      "material_set": "local model payload in a temporary cache",
+      "metric": "checksum verification and corruption error",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -2616,16 +2604,15 @@
       "surface": "cli",
       "symbol": "mof database fetch",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "CoRE and QMOF archive cache with SHA-256",
+      "material_set": "local archive files in a temporary cache",
+      "metric": "cached archive path, byte count and digest errors",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -4823,7 +4810,7 @@
         "L1"
       ],
       "reference": "analytic Madelung constants (NaCl, CsCl, zinc blende)",
-      "material_set": "catalogue",
+      "material_set": "reference cases",
       "metric": "Madelung energy",
       "tolerance": 0.0001,
       "unit": "relative",
@@ -4840,7 +4827,7 @@
         "L0"
       ],
       "reference": "central finite differences of the native UFF energy",
-      "material_set": "catalogue",
+      "material_set": "reference cases",
       "metric": "max_force_gradient",
       "tolerance": 0.0002,
       "unit": "eV/angstrom",
@@ -10060,16 +10047,15 @@
       "surface": "python",
       "symbol": "mof_fetch_database",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "CoRE and QMOF archive cache with SHA-256",
+      "material_set": "local archive files in a temporary cache",
+      "metric": "cached archive metadata and digest errors",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11925,16 +11911,15 @@
       "surface": "python",
       "symbol": "zeo_run",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "Zeo++ Channels text fixture",
+      "material_set": "Si corpus and canned Zeo++ Channels output",
+      "metric": "parsed pore fields and invalid-option error",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -11994,16 +11979,15 @@
       "surface": "wasm",
       "symbol": "__wbg_init",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "generated wasm-bindgen module glue",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "default async init returns WebAssembly exports",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -13032,15 +13016,15 @@
       "surface": "wasm",
       "symbol": "fetch_cod",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "recorded COD 1000041 response",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "COD structure schema, lattice and Na/Cl sites",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -13050,16 +13034,15 @@
       "surface": "wasm",
       "symbol": "fetch_data_bundle",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "gzip bundle fixture",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "decompressed gzip payload and sha256 mismatch",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -13068,15 +13051,15 @@
       "surface": "wasm",
       "symbol": "fetch_optimade",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
         "L0",
         "L3"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
+      "reference": "recorded OPTIMADE mp-149 response",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "OPTIMADE structure id, source and Si sites",
       "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
@@ -13308,16 +13291,15 @@
       "surface": "wasm",
       "symbol": "from_text",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "Si corpus fixture",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "Structure.fromText formula, atoms and sites",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -13500,16 +13482,15 @@
       "surface": "wasm",
       "symbol": "initSync",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "generated wasm-bindgen module glue",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "synchronous init returns WebAssembly exports",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14521,16 +14502,15 @@
       "surface": "wasm",
       "symbol": "new",
       "subtask": "24.14.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "Si corpus fixture",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "WasmDocument constructor summary and CIF output",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },

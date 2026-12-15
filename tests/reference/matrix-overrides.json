@@ -11772,6 +11772,324 @@
       "material_set": "35 COD catalogue CIFs and recorded COD/OPTIMADE/mp-149 responses",
       "metric": "parsed structure equals the catalogue CIF (RMS <= 1e-6 A)",
       "tier": "ci"
+    },
+    "cli:analysis zeo": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/analysis_zeo.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Zeo++ Channels text fixture",
+      "material_set": "Si corpus and canned Zeo++ Channels output",
+      "metric": "parsed pore volume, surface area and sphere diameters",
+      "tier": "ci"
+    },
+    "cli:fetch": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "cached fetch dispatch and structure counts",
+      "tier": "ci"
+    },
+    "cli:fetch cod": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "COD structure parsing and site count",
+      "tier": "ci"
+    },
+    "cli:fetch mp": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "Materials Project structure parsing and site count",
+      "tier": "ci"
+    },
+    "cli:fetch optimade": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/fetch_validation.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "COD 1000041, OPTIMADE mp-149 and Materials Project recorded responses (pymatgen 2026.10.24)",
+      "material_set": "recorded remote responses in the CLI cache",
+      "metric": "OPTIMADE response parsing and structure count",
+      "tier": "ci"
+    },
+    "cli:ff engines": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "registered calculator names and availability",
+      "tier": "ci"
+    },
+    "cli:ff external": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "DFTB+, xTB and ORCA writer text plus probe errors",
+      "tier": "ci"
+    },
+    "cli:ff external dftb": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "DFTB+ HSD text equals the Rust API",
+      "tier": "ci"
+    },
+    "cli:ff external orca": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "ORCA input text equals the Rust API",
+      "tier": "ci"
+    },
+    "cli:ff external probe": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "probe status for available and missing engines",
+      "tier": "ci"
+    },
+    "cli:ff external xtb": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/external_engines.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "builtin calculator registry and external-engine writers",
+      "material_set": "water fixture format and fake engine binaries",
+      "metric": "xTB input text equals the Rust API",
+      "tier": "ci"
+    },
+    "cli:models fetch": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/models_cache.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "model cache catalogue and SHA-256 verification",
+      "material_set": "local model payload in a temporary cache",
+      "metric": "fetched record fields and cached artifact",
+      "tier": "ci"
+    },
+    "cli:models remove": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/models_cache.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "model cache catalogue and SHA-256 verification",
+      "material_set": "local model payload in a temporary cache",
+      "metric": "removal booleans and sidecar cleanup",
+      "tier": "ci"
+    },
+    "cli:models verify": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/models_cache.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "model cache catalogue and SHA-256 verification",
+      "material_set": "local model payload in a temporary cache",
+      "metric": "checksum verification and corruption error",
+      "tier": "ci"
+    },
+    "cli:mof database fetch": {
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/mof_platform.rs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "CoRE and QMOF archive cache with SHA-256",
+      "material_set": "local archive files in a temporary cache",
+      "metric": "cached archive path, byte count and digest errors",
+      "tier": "ci"
+    },
+    "python:mof_fetch_database": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "CoRE and QMOF archive cache with SHA-256",
+      "material_set": "local archive files in a temporary cache",
+      "metric": "cached archive metadata and digest errors",
+      "tier": "ci"
+    },
+    "python:zeo_run": {
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Zeo++ Channels text fixture",
+      "material_set": "Si corpus and canned Zeo++ Channels output",
+      "metric": "parsed pore fields and invalid-option error",
+      "tier": "ci"
+    },
+    "wasm:__wbg_init": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "generated wasm-bindgen module glue",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "default async init returns WebAssembly exports",
+      "tier": "ci"
+    },
+    "wasm:fetch_cod": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "recorded COD 1000041 response",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "COD structure schema, lattice and Na/Cl sites",
+      "tier": "ci"
+    },
+    "wasm:fetch_data_bundle": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "gzip bundle fixture",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "decompressed gzip payload and sha256 mismatch",
+      "tier": "ci"
+    },
+    "wasm:fetch_optimade": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L3"
+      ],
+      "reference": "recorded OPTIMADE mp-149 response",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "OPTIMADE structure id, source and Si sites",
+      "tier": "ci"
+    },
+    "wasm:from_text": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Si corpus fixture",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "Structure.fromText formula, atoms and sites",
+      "tier": "ci"
+    },
+    "wasm:initSync": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "generated wasm-bindgen module glue",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "synchronous init returns WebAssembly exports",
+      "tier": "ci"
+    },
+    "wasm:new": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/remote.mjs",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "Si corpus fixture",
+      "material_set": "built WASM package and recorded remote responses",
+      "metric": "WasmDocument constructor summary and CIF output",
+      "tier": "ci"
     }
   }
 }
