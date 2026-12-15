@@ -83,21 +83,15 @@ pub fn read_outcar(text: &str) -> Result<Trajectory, Error> {
             "OUTCAR has no direct lattice vectors".to_owned(),
         ));
     }
-    let elements = elements_from_titles(&titles, &counts)?;
+    let atom_count = raw_frames
+        .first()
+        .map_or(0, |(positions, _)| positions.len());
+    let elements = elements_from_titles(&titles, &counts, atom_count)?;
     let first_lattice =
         lattices
             .first()
             .copied()
             .unwrap_or([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]);
-    let atom_count = raw_frames
-        .first()
-        .map_or(0, |(positions, _)| positions.len());
-    if atom_count != elements.len() {
-        return Err(Error::InvalidInput(format!(
-            "OUTCAR has {atom_count} atoms per step but {} element entries",
-            elements.len()
-        )));
-    }
     let variable = lattices.len() == raw_frames.len()
         && lattices.windows(2).any(|pair| pair.first() != pair.get(1));
     let fixed = if variable { None } else { Some(first_lattice) };
@@ -267,13 +261,23 @@ fn stress_matrix(values: &[f64; 6]) -> [[f64; 3]; 3] {
     [[xx, xy, zx], [xy, yy, yz], [zx, yz, zz]]
 }
 
-fn elements_from_titles(titles: &[String], counts: &[usize]) -> Result<Vec<String>, Error> {
+fn elements_from_titles(
+    titles: &[String],
+    counts: &[usize],
+    expected: usize,
+) -> Result<Vec<String>, Error> {
     if titles.is_empty() {
         return Err(Error::InvalidInput(
             "OUTCAR has no TITEL element lines".to_owned(),
         ));
     }
     if counts.is_empty() {
+        if titles.len() != expected {
+            return Err(Error::InvalidInput(format!(
+                "OUTCAR has {expected} atoms per step but {} element entries",
+                titles.len()
+            )));
+        }
         return Ok(titles.to_vec());
     }
     if counts.len() != titles.len() {
@@ -283,7 +287,18 @@ fn elements_from_titles(titles: &[String], counts: &[usize]) -> Result<Vec<Strin
             counts.len()
         )));
     }
-    let mut elements = Vec::new();
+    let total = counts
+        .iter()
+        .try_fold(0usize, |sum, count| sum.checked_add(*count));
+    let Some(total) = total else {
+        return Err(Error::InvalidInput("OUTCAR ion counts overflow".to_owned()));
+    };
+    if total != expected {
+        return Err(Error::InvalidInput(format!(
+            "OUTCAR has {expected} atoms per step but {total} element entries"
+        )));
+    }
+    let mut elements = Vec::with_capacity(total);
     for (title, count) in titles.iter().zip(counts.iter()) {
         for _ in 0..*count {
             elements.push(title.clone());
