@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Optimizer and scan validation (Task 24.7.4): a four-atom dihedral scan
+  against the analytic torsion potential `0.5 (1 - cos(2 phi))` follows the
+  curve within 0.05 degrees and 1e-4 eV with both L-BFGS and FIRE and finds
+  the 0-degree minimum. Together with the existing LJ13/LJ38 ASE FIRE match
+  and the 1 GPa `CellFreedom` stress check, the internal optimizer and scan
+  validation is complete.
 - MOF and molecular-crystal hydrogen strip-restore (Task 24.7.16):
   `add_hydrogens` infers common organic double, triple and aromatic bond
   orders from perceived bond lengths while explicit bonds keep their stored
