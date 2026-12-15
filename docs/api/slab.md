@@ -28,7 +28,8 @@ of Task 9.4 as a `SlabTerminationReport { hkl, terminations }`, where each
 `SlabTermination { shift, slab }` pairs a cut with its slab.
 `slab_terminations_with_options(..., &TerminationOptions)` adds
 `cuts` (extra shifts in interplanar-spacing units), `include_intra_layer`
-(quarter and three-quarter cuts inside each gap) and `layer_tolerance`.
+(quarter and three-quarter cuts inside each gap) and `layer_tolerance`
+(fractional; the default merges planes within 0.1 Angstrom periodically).
 `adsorption_sites_with_options(slab, tolerance, &options)` reads
 `TerminationOptions::site_layers` to enumerate sites down to that many atomic
 layers below the top; the default of one reproduces `adsorption_sites`. The
