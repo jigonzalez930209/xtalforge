@@ -70,7 +70,7 @@ fn generation_commands_run() {
     ]));
     assert!(rod["structure"]["sites"].as_array().is_some());
     let rod_groups = json(run(&["--json", "generate", "rod-groups"]));
-    assert_eq!(rod_groups.as_array().map(Vec::len), Some(14));
+    assert_eq!(rod_groups.as_array().map(Vec::len), Some(75));
 
     let crystal = json(run(&[
         "--json",
