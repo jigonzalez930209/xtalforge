@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Known-subsets reconciliation (Task 24.15.3): the roadmap "Known subsets"
+  section now records every open documented subset and accepted L3/deviation
+  with its measured size and closing task, removing closed items; the
+  coverage and external-validation algorithm pages were brought in line with
+  the recorded DFTB+/xTB fixture, detailed-balance GCMC and runnable RASPA
+  export, and the duplicated Zeo++ table row was removed.
 - Magnetic ordering enumerator validation (Task 24.10.6):
   `tests/reference/materials/magnetic_orderings.json` (from
   `scripts/reference/materials/magnetic_orderings.py`) records pymatgen
