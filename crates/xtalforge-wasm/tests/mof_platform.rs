@@ -12,8 +12,9 @@ use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     mof_charge_balance, mof_check, mof_deconstruct, mof_defects, mof_descriptors, mof_disorder,
-    mof_energy_grid, mof_forcefield, mof_functionalize, mof_gcmc, mof_guests, mof_mixed, mof_mofid,
-    mof_open_metal_sites, mof_pores, mof_raspa, mof_solvent_remove, mof_stack_layers, mof_widom,
+    mof_energy_grid, mof_forcefield, mof_functionalize, mof_gcmc, mof_guests, mof_interpenetrate,
+    mof_mixed, mof_mofid, mof_open_metal_sites, mof_pores, mof_raspa, mof_solvent_remove,
+    mof_stack_layers, mof_widom,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -134,5 +135,18 @@ fn mof_modification_exports() {
         mixed["structure"]["sites"]
             .as_array()
             .is_some_and(|sites| sites.iter().any(|site| site["element"] == "Co"))
+    );
+}
+
+#[wasm_bindgen_test]
+fn mof_interpenetration_export() {
+    let interpenetrated =
+        mof_interpenetrate(MOF5_CIF, "cif", "{\"folds\":2}").expect("interpenetrate");
+    let interpenetrated: Value = serde_json::from_str(&interpenetrated).expect("json");
+    assert_eq!(
+        interpenetrated["structure"]["sites"]
+            .as_array()
+            .map(Vec::len),
+        Some(212)
     );
 }

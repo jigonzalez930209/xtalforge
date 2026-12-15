@@ -34,3 +34,21 @@ fn analysis_exports() {
     assert!(porosity_info("not a structure", 0.5, 1.2).is_err());
     assert!(zeo_parse_info("nothing").is_err());
 }
+
+#[wasm_bindgen_test]
+fn zeo_parse_export_reads_channels() {
+    let channels = "Channels: 1
+Pore Volume (A^3): 1234.5
+Accessible volume (A^3): 1000.25
+Surface Area (A^2): 2500.75
+largest included sphere (A): 12.5
+Largest Free Sphere: 9.25
+Pore Limiting Diameter (A): 3.5
+";
+    let parsed = zeo_parse_info(channels).expect("zeo parse");
+    assert_eq!(property(&parsed, "pore_volume").as_f64(), Some(1234.5));
+    assert_eq!(
+        property(&parsed, "pore_limiting_diameter").as_f64(),
+        Some(3.5)
+    );
+}
