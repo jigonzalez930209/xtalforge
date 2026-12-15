@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Global-search validation and search fixes (Task 24.11.6):
+  `crates/xtalforge-generation/tests/validation_global_search.rs` recovers
+  the LJ13 (-44.326747 vs -44.326801) and LJ38 (-173.928067 vs -173.928427)
+  minima within 1e-3 eV, diamond Si (A4) and rock-salt NaCl (B1) with UFF,
+  proves four concurrent deterministic runs match, and checks that random,
+  evolutionary and file-backed search checkpoints resume to identical final
+  hits. Cut-and-splice crossover now takes complementary halves after
+  recentring both parents, duplicate children are rejected against parents
+  and siblings, and checkpoint chunks replay the seed prefix to make resume
+  exact.
 - Parser fuzzing and bounded-memory hardening (Task 24.14.2): `fuzz/` now has
   26 targets covering CIF/mCIF/mmCIF, POSCAR, XYZ/extxyz, PDB, SDF, CSSR, GEN,
   LAMMPS data/dump/log, SHELX, CUBE, CGD, MOL2, trajectories, SMILES,
