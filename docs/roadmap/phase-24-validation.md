@@ -1715,15 +1715,26 @@ Rules:
   Result (partial): the Rust, Python and WASM crystal/layer/molecule/rod
   rows are backed by the generation, low-dimensional, molecular and phase 20
   tests. The full pyxtal/spglib statistics remain open.
-- [ ] 24.11.6 Global search
+- [x] 24.11.6 Global search
   Description: `random_search`, `evolutionary_search`, `search_workflow`:
   recover the LJ13 and LJ38 global minima, diamond Si and rock-salt NaCl
   (with their calculators) within a fixed budget for a fixed seed set;
   identical results for identical seeds and thread counts; checkpoints
   resume to the same final state.
-  Result (partial): the Rust, Python and WASM random/evolutionary/workflow
-  rows are backed by the search, workflow and phase 20 tests. The global
-  minima and thread-count acceptance remain open.
+  Result: `crates/xtalforge-generation/tests/validation_global_search.rs`
+  recovers LJ13 at -44.326747 (fixed budget error 5.4e-5 eV) and LJ38 at
+  -173.928067 (error 3.6e-4 eV) with the Lennard-Jones calculator, diamond
+  Si (A4, space group 227, RMS 2.8e-16) and rock-salt NaCl (B1, group 225,
+  RMS 3.8e-16) with UFF, all within 1e-3 eV. Four identical concurrent
+  searches are bitwise equal. The campaign fixed three search defects:
+  cut-and-splice crossover took the first half of both parents and could
+  duplicate atoms, parents were not translated to a common centroid before
+  splicing (which blocked the LJ38 fcc funnel), and duplicate children were
+  only compared with parents. Checkpoint chunks for random and evolutionary
+  searches now replay the original seed prefix, so resumed and uninterrupted
+  runs end with identical hits for both custom calculators and file-backed
+  workflows. The Rust, Python and WASM rows stay backed by the search,
+  workflow and phase 20 tests.
 - [x] 24.11.7 Prototypes and substitutions
   Description: `prototype_library`, `identify_prototype` against pymatgen
   `AflowPrototypeMatcher` on the catalogue (labels exact where both
