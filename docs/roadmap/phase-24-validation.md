@@ -1424,13 +1424,35 @@ Rules:
   Result (partial): the Rust, Python and WASM deconstruction/MOFid rows are
   backed by the MOF platform tests; the recorded MOFid/CrystalNets comparison
   remains open.
-- [ ] 24.8.5 Nets, RCSR and interpenetration
+- [x] 24.8.5 Nets, RCSR and interpenetration
   Description: `net_invariants`, `net_contraction` and `mof_data`: every
   keyed RCSR net, embedded from its own CGD data, is identified as itself
   (2,909/2,909); IZA zeolite frameworks give their known RCSR names;
   `mof_interpenetrate` and interpenetration classes against published
   catenation of known frameworks.
-  Result (partial): the Rust, Python and WASM mof_data, mof_interpenetrate, net_contraction and net_invariants rows are backed by the MOF and analysis tests. The RCSR/IZA and interpenetration comparisons remain open.
+  Result: `tests/reference/materials/rcsr_cgd.json` (from
+  `scripts/reference/materials/rcsr_cgd.py`, gemmi 0.7.5 and the 17
+  plane-group operations) records the expansion of all 2,909 keyed RCSR CGD
+  entries (136,800 nodes, 284,887 edges, 68 keyed names in 33 shared
+  fingerprint groups). `validation_rcsr_cgd.rs` expands every keyed entry from
+  the bundled CGD snapshot and identifies all 2,909 with their own name. The
+  simplified IZA CIFs identify LTA as `lta`, FAU as `fau` and SOD as `sod`;
+  MFI is absent from the 2019-06-01 snapshot, so it returns `unknown` with
+  nearest candidates (recorded catalogue deviation). The same test runs
+  `net_contraction` on the pure-silica CIFs (LTA/FAU) and confirms the
+  contracted T-net identity. Catenation classes match Blatov et al.,
+  CrystEngComm 6 (2004) 377: the pcu twofold translation is Class Ia (two
+  components, fold 2), the inversion-related chain pair Class IIa and the
+  unrelated pair Class III. `validation_interpenetration.rs` matches the
+  recorded MOF-5/ZIF-8 twofold site counts (212 and 276), cell, P1 form and
+  shifted positions; `mof_data.rs` remains the full-bundle check. The
+  two-connected contraction splice had added both lattice shifts instead of
+  composing the incoming and outgoing shifts; fixed in
+  `contraction_simplify.rs`. The bundled 2019 snapshot excludes the RCSR
+  weaving subset (`pcu-c`, `dia-c`, `srs-c`), so the published class fixture
+  uses the pcu translation pair and the cited Blatov chain examples; the
+  fixed diagonal `mof_interpenetrate` shift remains a geometric duplication
+  rather than a general topological catenation generator.
 - [ ] 24.8.6 MOF builder
   Description: `build_mof`, `mof_functionalize`, `mof_stack_layers`,
   `mof_mixed`, `mof_defects`, `functionalization_sweep` and `mof_dataset`

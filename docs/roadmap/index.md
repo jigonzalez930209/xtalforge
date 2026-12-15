@@ -162,10 +162,12 @@ closing task and the measured size where one exists, rather than hiding it.
 - MOFid is a deterministic subset: on the one ABAVIJ reference framework the
   external tool returns `rtl` topology with a pyridine-carboxylate linker
   while xtalforge returns `unknown` and a different linker (Task 23.2.5,
-  24.8.4 open). `mof_check`, `mof_open_metal_sites`, net/interpenetration and
-  PORMAKE rebuild comparisons remain open (Tasks 24.8.1-24.8.8); the
-  mofchecker open-metal-site criterion for the CoRE MOF 2019 subset is not
-  implemented.
+  24.8.4 open). `mof_check`, `mof_open_metal_sites`, MOFid/CrystalNets and
+  PORMAKE/mofchecker rebuild comparisons remain open (Tasks 24.8.1-24.8.4,
+  24.8.6-24.8.8); the mofchecker open-metal-site criterion for the CoRE MOF
+  2019 subset is not implemented. All 2,909 keyed RCSR CGD entries now
+  self-identify, and the 2019-06-01 snapshot lacks the RCSR weaving subset
+  (`pcu-c`, `dia-c`, `srs-c`) and MFI (Task 24.8.5).
 - The MOF builder ships the full PORMAKE 0.2.3 bundle behind `mof-data`
   (2,129 topologies and 867 blocks) plus the curated default six-topology /
   eight-block subset; the conversion drops self-loop edges the quotient
