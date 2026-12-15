@@ -263,7 +263,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 0 | - | 1e-09 ev_per_atom | - | not measured |
 | `parity:coordination` | parity | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
-| `parity:crystal_graph` | parity | 24.13.1 | L2 | pymatgen 2026.10.24 get_all_neighbors | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
+| `parity:crystal_graph` | parity | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 1 | 0.000e+00 | 1.000e-09 | 0.00x | pass |
 | `parity:database_fetch` | parity | 24.8.7 | L0 | the database fetch fixture | 0 | - | 1e-12 code | - | not measured |
 | `parity:dataset` | parity | 24.13.3 | L0 | Crystal-Builder dataset schema | 0 | - | 1e-06 relative | - | not measured |
 | `parity:dataset_dedup` | parity | 24.13.3 | L0 | exact duplicate groups | 0 | - | 1e-06 relative | - | not measured |
@@ -502,8 +502,8 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:change_setting` | python | 24.3.3 | L0, L2 | spglib 2.8.0 | 0 | - | 1e-06 relative | - | not measured |
 | `python:convex_hull` | python | 24.6.7 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 EOS/hull | 0 | - | 1e-09 relative | - | not measured |
 | `python:coordination` | python | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 0 | - | 1e-09 relative | - | not measured |
-| `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
-| `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors | 0 | - | 1e-09 angstrom | - | not measured |
+| `python:crystal_graph_arrays` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors and ASE 3.29.0 neighbor_list | 0 | - | 1e-09 angstrom | - | not measured |
+| `python:crystal_graph_numpy` | python | 24.13.1 | L0, L2 | pymatgen 2026.10.24 get_all_neighbors and ASE 3.29.0 neighbor_list | 0 | - | 1e-09 angstrom | - | not measured |
 | `python:deform` | python | 24.4.6 | L0 | target density | 1 | 4.441e-16 | 1.000e-12 | 0.00x | pass |
 | `python:deprecation_warning` | python | 24.14.7 | L0 | the deprecation inventory | 0 | - | 1e-12 count | - | not measured |
 | `python:derivative_structures` | python | 24.6.4 | L0 | the derivative fixture | 0 | - | 1e-12 count | - | not measured |
