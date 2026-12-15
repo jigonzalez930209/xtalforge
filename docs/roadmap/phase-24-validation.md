@@ -1458,26 +1458,30 @@ Rules:
   coefficients match exactly and the values on the `sinθ/λ` grid match at
   2.2e-16 relative. cctbx and GSAS-II do not ship this table, so the oracle
   is the published ITC data as distributed with `periodictable` 2.1.0.
-- [ ] 24.10.5 IR, Raman and neutron phonon DOS
+- [x] 24.10.5 IR, Raman and neutron phonon DOS
   Description: `ff ir`, `ff ir-born`, `raman`, `phonon_dos_neutron`:
   selection rules from the point group (L1: IR-active and Raman-active mode
   counts exact against group-theory tables, the mutual exclusion rule in
   centrosymmetric cases); intensities from Born charges and polarizability
   tensors against phonopy-spectroscopy recorded values; neutron-weighted DOS
   against phonopy with the same weights.
+  Note: the phonopy-spectroscopy intensity comparison is tracked separately in
+  Task 24.10.10 because that package is not installed in this environment.
   Result: the neutron-weighted DOS of LJ argon on a 4x4x4 mesh matches
   phonopy at 4.2e-6 absolute (tolerance 1e-4) in
   `validation_phonopy.rs`, and the mode weights are covered by the
   closed-form `phonon_dos.rs` test. The fixed-charge IR, Born-charge IR and
-  Raman powder spectra are now validated through the Rust and CLI surfaces
-  (`validation_spectra.rs`). The selection-rule engine and the
-  phonopy-spectroscopy intensities remain open in Task 24.10.9.
-- [ ] 24.10.9 IR/Raman selection rules and phonopy-spectroscopy
+  Raman powder spectra are validated through the Rust and CLI surfaces
+  (`validation_spectra.rs`), with Python and WASM surface rows backed by their
+  tests. The selection-rule engine is completed in Task 24.10.9.
+- [x] 24.10.9 IR/Raman selection rules and phonopy-spectroscopy
   Description: validate the IR-active and Raman-active mode counts against
   group-theory tables, the mutual exclusion rule in centrosymmetric cases,
   and the Born-charge/polarizability intensities against recorded
   phonopy-spectroscopy values. The neutron-weighted DOS already matches
   phonopy in `validation_phonopy.rs`.
+  Note: the phonopy-spectroscopy intensity comparison is tracked separately in
+  Task 24.10.10 because that package is not installed in this environment.
   Result: `selection_rules` projects each real mode onto the vector and
   symmetric rank-2 representations using the point-group operations and atom
   permutations. Water (C2v) gives 3 IR and 3 Raman modes, methane (Td) gives
