@@ -13,13 +13,12 @@
 //!
 //! # Rods
 //!
-//! moyo has no rod-group tables. xtalforge ships a documented catalogue of
-//! fourteen common rod groups as explicit operation sets (identity, inversion,
-//! two-, three-, four- and six-fold rotations about the chain axis and their
-//! mirrors). A rod is generated in a wide cell (`a = b = 20 A`) with the chain
-//! repeated along `c`; the requested operation set is verified directly on the
-//! expanded atoms, so this is a real symmetry check rather than a 3D
-//! space-group approximation.
+//! moyo has no rod-group tables. xtalforge ships the complete 75-group rod
+//! catalogue in `data/rod_groups.json` (from PyXtal 1.1.5, MIT). A rod is
+//! generated in a wide cell (`a = b = 20 A`) with the chain repeated along
+//! `c`; the requested operation set is verified directly on the expanded
+//! atoms, so this is a real symmetry check rather than a 3D space-group
+//! approximation.
 
 use std::collections::BTreeSet;
 
@@ -36,6 +35,9 @@ use crate::wyckoff::{Selection, choose_orbit_letters};
 
 /// An optical gap used for the aperiodic stacking direction.
 pub const LAYER_VACUUM: f64 = 20.0;
+
+/// Half-width of the slab in fractional `c`, centred at `z = 1/2`.
+pub const LAYER_Z_SPAN: f64 = 0.15;
 
 /// Options for [`generate_layer_crystal`].
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -248,8 +250,18 @@ fn build_layer(
         let Some(position) = positions.get(chosen.position) else {
             return Ok(None);
         };
-        let free = [rng.uniform(), rng.uniform(), rng.uniform()];
-        let point = wrap(evaluate_template(&position.coordinates, free)?);
+        // The stacking direction is aperiodic: place the slab at z = 1/2 and
+        // draw any free z parameter within a narrow band around the plane.
+        // Wrapping stays clear of 0 and 1, so layer operations that flip z
+        // map the slab onto itself instead of onto its periodic image.
+        let free = [
+            rng.uniform(),
+            rng.uniform(),
+            rng.range(-LAYER_Z_SPAN, LAYER_Z_SPAN),
+        ];
+        let mut raw = evaluate_template(&position.coordinates, free)?;
+        raw[2] += 0.5;
+        let point = wrap(raw);
         let images = orbit(&[point], &group.operations, &lattice);
         if images.len() != position.multiplicity {
             return Ok(None);

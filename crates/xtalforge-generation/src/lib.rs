@@ -46,8 +46,8 @@ pub use evolutionary::{
 };
 pub use functionalize::{FunctionalizationRecord, FunctionalizationSweep, functionalization_sweep};
 pub use lowdim::{
-    LAYER_VACUUM, LayerCrystalOptions, LowDimCrystal, LowDimOptions, generate_layer_crystal,
-    layer_groups, layer_groups_catalogue,
+    LAYER_VACUUM, LAYER_Z_SPAN, LayerCrystalOptions, LowDimCrystal, LowDimOptions,
+    generate_layer_crystal, layer_groups, layer_groups_catalogue,
 };
 pub use mofgen::{
     MofDatasetOptions, MofDatasetReport, MofGenerationRecord, OrientationFit, generate_mof_dataset,
