@@ -1528,8 +1528,8 @@ Rules:
   centrosymmetric cases); intensities from Born charges and polarizability
   tensors against phonopy-spectroscopy recorded values; neutron-weighted DOS
   against phonopy with the same weights.
-  Note: the phonopy-spectroscopy intensity comparison is tracked separately in
-  Task 24.10.10 because that package is not installed in this environment.
+  Note: the phonopy-spectroscopy intensity comparison is closed in Task
+  24.10.10 (`validation_phonopy_spectroscopy.rs`).
   Result: the neutron-weighted DOS of LJ argon on a 4x4x4 mesh matches
   phonopy at 4.2e-6 absolute (tolerance 1e-4) in
   `validation_phonopy.rs`, and the mode weights are covered by the
@@ -1543,17 +1543,30 @@ Rules:
   and the Born-charge/polarizability intensities against recorded
   phonopy-spectroscopy values. The neutron-weighted DOS already matches
   phonopy in `validation_phonopy.rs`.
-  Note: the phonopy-spectroscopy intensity comparison is tracked separately in
-  Task 24.10.10 because that package is not installed in this environment.
+  Note: the phonopy-spectroscopy intensity comparison is closed in Task
+  24.10.10 (`validation_phonopy_spectroscopy.rs`).
   Result: `selection_rules` projects each real mode onto the vector and
   symmetric rank-2 representations using the point-group operations and atom
   permutations. Water (C2v) gives 3 IR and 3 Raman modes, methane (Td) gives
   6 IR and 9 Raman modes, and SF6 (Oh) gives 6/6 with mutual exclusion. The
   Rust, CLI, Python and WASM surfaces are covered. The
-  phonopy-spectroscopy intensities remain open in Task 24.10.10.
-- [ ] 24.10.10 Phonopy-spectroscopy intensities
+  phonopy-spectroscopy intensities are validated in Task 24.10.10.
+- [x] 24.10.10 Phonopy-spectroscopy intensities
   Description: compare the Born-charge and polarizability intensities with
   recorded phonopy-spectroscopy values once that package is available.
+  Result: `tests/reference/materials/phonopy_spectroscopy.json` (from
+  `scripts/reference/materials/phonopy_spectroscopy.py`, using
+  skelton-group/Phonopy-Spectroscopy commit `316fbf4`, MIT) records two
+  Born-charge IR cases (diatomic C-H with two mass-normalised modes and water
+  with three) and one polarizability case with three dielectric-tensor pairs.
+  `crates/xtalforge-ff/tests/validation_phonopy_spectroscopy.rs` checks all
+  five IR sticks and all three Raman activities against the recorded
+  Phonopy-Spectroscopy values within 1e-12 relative: xtalforge's km/mol
+  intensity equals `E2_PER_AMU_TO_KM_PER_MOL` times Phonopy's `e^2 amu^-1`
+  `calculate_ir_intensity`, and `45 * powder_average(T)` equals Phonopy's
+  `scalar_average_raman_activity_tensor` after its two-point
+  `(V / 4 pi) (eps_+ - eps_-) / (2 dQ)` tensor construction. The package was
+  cloned locally for the reference run; its code is not redistributed.
 - [ ] 24.10.6 Magnetic orderings
   Description: `magnetic_orderings` counts and symmetry-distinct
   configurations against pymatgen `MagneticStructureEnumerator` (exact).
