@@ -1,8 +1,8 @@
 //! Phase 9 defect, ordering and SQS commands.
 
 use xtalforge::analysis::{
-    OrderingOptions, SqsOptions, interstitials, orderings, special_quasirandom, substitutions,
-    vacancies,
+    MulticomponentSqsOptions, OrderingOptions, SqsOptions, interstitials, multicomponent_sqs,
+    orderings, special_quasirandom, substitutions, vacancies,
 };
 
 use crate::feature_args::FeatureAction;
@@ -117,9 +117,52 @@ pub(crate) fn run(cli: &Cli, action: &FeatureAction) -> Result<(), CliError> {
             seed,
             cutoff,
             iterations,
+            multicomponent,
             out,
             format,
         } => {
+            if *multicomponent {
+                let result = multicomponent_sqs(
+                    &load(path)?,
+                    &MulticomponentSqsOptions {
+                        supercell: parse_supercell(supercell)?,
+                        seed: *seed,
+                        cutoff: *cutoff,
+                        iterations: *iterations,
+                        ..MulticomponentSqsOptions::default()
+                    },
+                )
+                .map_err(analysis_error)?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::json!({
+                            "assignment": result.assignment,
+                            "species": result.species,
+                            "fractions": result.fractions,
+                            "pair_shells": result.pair_shells,
+                            "triplet_shells": result.triplet_shells,
+                            "quadruplet_shells": result.quadruplet_shells,
+                            "objective": result.objective,
+                            "accepted": result.accepted,
+                            "attempted": result.attempted,
+                            "n_atoms": result.structure.sites().len(),
+                        })
+                    );
+                } else {
+                    println!(
+                        "multicomponent SQS: objective={:.6} accepted={}/{} species={:?}",
+                        result.objective, result.accepted, result.attempted, result.species
+                    );
+                    for shell in &result.pair_shells {
+                        println!(
+                            "  r={:.3} clusters={} correlation={:.4} target={:.4}",
+                            shell.distance, shell.clusters, shell.correlation, shell.target
+                        );
+                    }
+                }
+                return emit_structure(cli, &result.structure, out.as_deref(), *format);
+            }
             let result = special_quasirandom(
                 &load(path)?,
                 &SqsOptions {

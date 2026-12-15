@@ -327,6 +327,9 @@ pub enum FeatureAction {
         /// Number of swap attempts.
         #[arg(long, default_value_t = 5000)]
         iterations: usize,
+        /// Use the multicomponent multi-sublattice SQS search.
+        #[arg(long)]
+        multicomponent: bool,
         /// Output path.
         #[arg(long)]
         out: Option<String>,
