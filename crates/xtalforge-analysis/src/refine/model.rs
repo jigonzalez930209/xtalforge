@@ -298,13 +298,12 @@ pub(super) fn bounds(kind: ParameterKind) -> (f64, f64) {
 
 fn finite_difference(kind: ParameterKind) -> f64 {
     match kind {
-        ParameterKind::Position { .. } => 0.002,
-        ParameterKind::AdpScale => 0.02,
-        ParameterKind::Occupancy { .. } => 0.005,
-        ParameterKind::Zero => 0.005,
-        ParameterKind::Cell { index } if index < 3 => 0.01,
-        ParameterKind::Cell { .. } => 0.02,
-        ParameterKind::WidthScale | ParameterKind::Texture => 0.01,
+        ParameterKind::AdpScale | ParameterKind::Occupancy { .. } => 0.001,
+        ParameterKind::Position { .. }
+        | ParameterKind::Zero
+        | ParameterKind::Cell { .. }
+        | ParameterKind::WidthScale
+        | ParameterKind::Texture => 0.0001,
     }
 }
 
