@@ -27,6 +27,37 @@ fn poscar_round_trip() {
 }
 
 #[test]
+fn poscar_writer_groups_interleaved_species() {
+    let structure = StructureBuilder::new("interleaved", Lattice::cubic(5.0).unwrap())
+        .site(Site::new("Na1", "Na", [0.0, 0.0, 0.0]).unwrap())
+        .site(Site::new("Si1", "Si", [0.25, 0.25, 0.25]).unwrap())
+        .site(Site::new("Na2", "Na", [0.5, 0.5, 0.5]).unwrap())
+        .build()
+        .unwrap();
+    let text = write_poscar(&structure).unwrap();
+    let back = read_poscar(&text).unwrap();
+    let p1 = structure.p1().unwrap();
+    let restored = back.p1().unwrap();
+    assert_eq!(restored.n_atoms(), p1.n_atoms());
+    for atom in &p1.atoms {
+        assert!(
+            restored.atoms.iter().any(|other| {
+                other.element == atom.element
+                    && (0..3).all(|axis| {
+                        let mut delta = (other.frac[axis] - atom.frac[axis]).rem_euclid(1.0);
+                        if delta > 0.5 {
+                            delta -= 1.0;
+                        }
+                        delta.abs() < 1e-9
+                    })
+            }),
+            "missing {:?} after POSCAR round trip",
+            atom.element
+        );
+    }
+}
+
+#[test]
 fn negative_scale_means_target_volume() {
     let text = POSCAR.replace("1.0\n", "-64.0\n");
     let structure = read_poscar(&text).unwrap();
