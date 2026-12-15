@@ -37,5 +37,6 @@ dependencies:
   - xtb=6.8.0
   - pip
   - pip:
+      - mcp==2.3.0
       - pormake==0.2.3
       - pymatgen-analysis-defects==2026.10.24

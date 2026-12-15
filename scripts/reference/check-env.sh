@@ -91,6 +91,7 @@ package pormake
 package onnxruntime
 package pyarrow
 package jsonschema
+package mcp
 package trimesh
 
 echo
