@@ -1,4 +1,4 @@
-//! Slab terminations against pymatgen (Task 24.6.8).
+//! Slab terminations against pymatgen (Tasks 24.6.8 and 24.6.9).
 
 #![allow(
     clippy::unwrap_used,
@@ -28,15 +28,24 @@ fn top_elements(structure: &Structure) -> Vec<String> {
         .iter()
         .map(|site| site.frac()[2])
         .fold(f64::NEG_INFINITY, f64::max);
+    // The slab c vector is normal to the surface, so a physical 0.1 Angstrom
+    // window matches the plane-clustering tolerance and does not depend on the
+    // slab thickness or vacuum.
+    let normal_height = structure.lattice().lengths()[2];
     let mut elements = structure
         .sites()
         .iter()
-        .filter(|site| (site.frac()[2] - top).abs() < 0.01)
+        .filter(|site| (site.frac()[2] - top).abs() * normal_height < 0.1)
         .map(|site| site.element().to_owned())
         .collect::<Vec<_>>();
     elements.sort();
     elements.dedup();
     elements
+}
+
+fn circular_distance(first: f64, second: f64) -> f64 {
+    let difference = (first - second).abs().rem_euclid(1.0);
+    difference.min(1.0 - difference)
 }
 
 #[test]
@@ -47,6 +56,7 @@ fn termination_count_and_top_elements_match_pymatgen() {
             .unwrap();
     reference.verify_inputs(&repository).unwrap();
     let tolerance = reference.tolerance("terminations_exact").unwrap();
+    let shift_tolerance = reference.tolerance("terminations_shift_fraction").unwrap();
     let mut failures = Vec::new();
     let mut compared = 0usize;
     for case in &reference.cases {
@@ -78,13 +88,36 @@ fn termination_count_and_top_elements_match_pymatgen() {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
+        let actual_shifts = report
+            .terminations
+            .iter()
+            .map(|termination| termination.shift)
+            .collect::<Vec<_>>();
+        let expected_shifts = case["shifts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|shift| shift.as_f64().unwrap())
+            .collect::<Vec<_>>();
         compared += 1;
+        let shifts_match = actual_shifts.len() == expected_shifts.len()
+            && actual_shifts.iter().all(|actual| {
+                expected_shifts
+                    .iter()
+                    .any(|expected| circular_distance(*actual, *expected) <= shift_tolerance)
+            });
         if report.n_terminations != case["n_terminations"].as_u64().unwrap() as usize
             || actual != expected
+            || !shifts_match
         {
             failures.push(format!(
-                "{file} {hkl:?}: {} vs {} terminations, {:?} vs {:?}",
-                report.n_terminations, case["n_terminations"], actual, expected
+                "{file} {hkl:?}: {} vs {} terminations, {:?} vs {:?}, {:?} vs {:?}",
+                report.n_terminations,
+                case["n_terminations"],
+                actual,
+                expected,
+                actual_shifts,
+                expected_shifts
             ));
         }
     }
@@ -103,5 +136,5 @@ fn termination_count_and_top_elements_match_pymatgen() {
         failures.len(),
         failures.join("\n")
     );
-    assert!(compared >= 11);
+    assert!(compared >= 14);
 }
