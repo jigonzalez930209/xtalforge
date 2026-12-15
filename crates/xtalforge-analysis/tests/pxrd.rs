@@ -136,7 +136,7 @@ fn diamond_systematic_absences_are_absent() {
     let pattern = calculate_pxrd(&silicon(), &PxrdOptions::default()).unwrap();
     for absent in [[2, 0, 0], [0, 2, 0], [0, 0, 2], [2, 2, 2]] {
         assert!(
-            matches!(reflection(&pattern, absent), None),
+            reflection(&pattern, absent).is_none(),
             "diamond reflection {absent:?} should be systematically absent"
         );
     }
