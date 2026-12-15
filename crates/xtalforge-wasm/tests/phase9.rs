@@ -234,7 +234,19 @@ fn slab_terminations_export() {
 
 #[wasm_bindgen_test]
 fn elastic_tensor_export() {
-    let tensor = elastic_tensor(SI_CIF, "cif", 0.005).expect("elastic tensor");
+    let tensor = elastic_tensor(SI_CIF, "cif", 0.005, None).expect("elastic tensor");
     let tensor: Value = serde_json::from_str(&tensor).expect("json");
     assert_eq!(tensor["stiffness"].as_array().map(Vec::len), Some(6));
+    assert!(tensor["universal_anisotropy"].as_f64().is_some());
+    assert_eq!(tensor["born_stability"]["stable"], true);
+    let full = elastic_tensor(
+        SI_CIF,
+        "cif",
+        0.005,
+        Some("{\"symmetry_reduce\":false}".to_owned()),
+    )
+    .expect("full elastic tensor");
+    let full: Value = serde_json::from_str(&full).expect("json");
+    assert_eq!(full["evaluations"], 12);
+    assert_eq!(tensor["evaluations"], 4);
 }
