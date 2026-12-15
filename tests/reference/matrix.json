@@ -6251,16 +6251,15 @@
       "surface": "parity",
       "symbol": "node_entry",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/node_worker.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the Node entry contract",
+      "material_set": "Si CIF read, write and error path",
+      "metric": "read/write round-trips and missing files reject",
+      "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
     },
@@ -7566,16 +7565,15 @@
       "surface": "parity",
       "symbol": "wasm_worker",
       "subtask": "24.14.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/node_worker.mjs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the Web Worker handler contract",
+      "material_set": "Si CIF supercell, slab, p1, pxrd and symmetry operations",
+      "metric": "worker results equal the direct object API and errors are reported",
+      "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
     },

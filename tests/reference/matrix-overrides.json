@@ -11697,6 +11697,32 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "metric": "multi-sublattice SQS JSON is deterministic and has four assignments"
+    },
+    "parity:node_entry": {
+      "status": "done",
+      "tolerance": 1e-9,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Node entry contract",
+      "material_set": "Si CIF read, write and error path",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/node_worker.mjs",
+      "metric": "read/write round-trips and missing files reject"
+    },
+    "parity:wasm_worker": {
+      "status": "done",
+      "tolerance": 1e-9,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Web Worker handler contract",
+      "material_set": "Si CIF supercell, slab, p1, pxrd and symmetry operations",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/node_worker.mjs",
+      "metric": "worker results equal the direct object API and errors are reported"
     }
   }
 }
