@@ -1426,6 +1426,9 @@ Rules:
 - [ ] 24.10.6 Magnetic orderings
   Description: `magnetic_orderings` counts and symmetry-distinct
   configurations against pymatgen `MagneticStructureEnumerator` (exact).
+  Result (partial): the CLI, Rust, Python and WASM magnetic-ordering rows are
+  backed by the magnetic-ordering and phase 19 tests. The pymatgen enumerator
+  comparison remains open.
 
 ## Task 24.11 — Builders, generation and search
 
