@@ -1,24 +1,4 @@
 {
   "reason": "Task 24.0.5 baseline; may only shrink until 24.15.2 empties it",
-  "tests": {
-    "crates/xtalforge-agent/tests/skill.rs::the_default_directory_is_absolute_or_relative": "weak only",
-    "crates/xtalforge-agent/tests/verbs.rs::required_parameters_have_no_default": "weak only",
-    "crates/xtalforge-analysis/tests/cluster_expansion_sqs.rs::quadruplet_shells_are_reported": "weak only",
-    "crates/xtalforge-analysis/tests/features.rs::orderings_enumerate_and_rank_decorations": "weak only",
-    "crates/xtalforge-analysis/tests/pxrd.rs::diamond_systematic_absences_are_absent": "weak only",
-    "crates/xtalforge-cli/tests/build.rs::ribbons_surfaces_and_polymers_build": "weak only",
-    "crates/xtalforge-cli/tests/phase19.rs::magnetism_disorder_and_derivatives_run": "weak only",
-    "crates/xtalforge-core/tests/bonding.rs::dummy_species_never_bonds": "weak only",
-    "crates/xtalforge-core/tests/bonding.rs::far_atoms_are_not_bonded": "weak only",
-    "crates/xtalforge-core/tests/bonding.rs::metal_metal_pairs_are_not_bonds": "weak only",
-    "crates/xtalforge-core/tests/explicit_bonds.rs::explicit_removal_removes_a_perceived_bond": "weak only",
-    "crates/xtalforge-core/tests/local.rs::bond_angle_distribution_is_not_empty": "weak only",
-    "crates/xtalforge-ff/tests/external_available.rs::a_real_engine_runs_only_when_it_is_installed": "weak only",
-    "crates/xtalforge-ff/tests/prepare.rs::cleanup_lists_close_contacts": "weak only",
-    "crates/xtalforge-generation/tests/substitution.rs::structures_are_produced_for_candidates": "weak only",
-    "crates/xtalforge-io/tests/provenance.rs::cif_without_provenance_returns_none": "weak only",
-    "crates/xtalforge-modules/tests/renderers.rs::an_empty_registry_lists_nothing": "weak only",
-    "crates/xtalforge-mof/tests/mof_data.rs::a_full_bundle_net_builds_a_finite_framework": "weak only",
-    "crates/xtalforge-symmetry/tests/magnetic.rs::standardization_keeps_an_unambiguous_site_moment": "weak only"
-  }
+  "tests": {}
 }
