@@ -198,8 +198,28 @@ pub(crate) fn evaluate_cell(
         .map(|peak| peak_q(peak, wavelength))
         .collect::<Result<Vec<_>, _>>()?;
     let last_q = observed.iter().copied().fold(0.0, f64::max);
-    let predicted = predict_reflections(cell, last_q);
-    if predicted.is_empty() {
+    let last_two_theta = peaks
+        .iter()
+        .map(|peak| peak.two_theta)
+        .fold(f64::MIN, f64::max);
+    // A reflection just outside the last observed Q can still match a line at
+    // the edge of the tolerance window; match against a padded window, then
+    // keep the figures-of-merit window at the last observed Q.
+    let padded_q = peak_q(
+        &Peak {
+            two_theta: last_two_theta + tolerance,
+            intensity: 1.0,
+            fwhm: 0.1,
+        },
+        wavelength,
+    )?;
+    let padded = predict_reflections(cell, padded_q);
+    let predicted: Vec<(f64, [i32; 3])> = padded
+        .iter()
+        .filter(|line| line.0 <= last_q * (1.0 + 1e-9))
+        .copied()
+        .collect();
+    if padded.is_empty() || predicted.is_empty() {
         return Err(Error::InvalidInput(
             "the cell predicts no reflection inside the observed range".to_owned(),
         ));
@@ -209,7 +229,7 @@ pub(crate) fn evaluate_cell(
     let mut error_sum = 0.0;
     for (position, peak) in peaks.iter().enumerate() {
         let q = observed.get(position).copied().unwrap_or(0.0);
-        let Some((line_q, hkl)) = nearest_line(&predicted, q) else {
+        let Some((line_q, hkl)) = nearest_line(&padded, q) else {
             continue;
         };
         let calculated = two_theta_of_q(line_q, wavelength);
