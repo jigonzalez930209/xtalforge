@@ -71,16 +71,20 @@ classification, the effective-mass fit and the smearing normalisation.
 
 ## Validated engines
 
-The 2026-11-17 campaign ran the engines on this machine, not only the
-simulated-executable tests:
+The external runs behind the committed fixture are:
 
-- **DFTB+ 25.1** with the `mio-1-1` set on methane: the generated
-  `dftb_in.hsd`/`geometry.gen` set runs and parses to `-87.774977538 eV` with
-  `0.015703 eV/A` maximum force. The run exposed and fixed the GenFormat,
-  species and force-request defects described in the
-  [validation campaign](./validation-campaign).
-- **xTB 6.8.0** on methane and water: the in-process GFN2 energy agrees within
-  `6.1e-6 eV` and the forces within `1e-5 eV/A`.
+- **DFTB+ 25.1** with the `mio-1-1` set on methane, water, benzene and the BDC
+  MOF linker fragment: the generated `dftb_in.hsd`/`geometry.gen` inputs run
+  and `detailed.out`/`results.tag` parse to energies and forces matching the
+  engine at 1e-12 relative and ASE 3.29.0 `Dftb.read_results` at 1e-7 relative
+  (the difference is ASE's older CODATA unit constant). `mio` has no Si/Zn
+  parameters, so the 8-atom Si cell and metal-containing fragments stay on
+  xTB; see `tests/reference/materials/external_engines.json` and
+  `validation_external_engines.rs`.
+- **xTB 6.8.0** on methane, water, benzene, BDC and the 8-atom Si cell: real
+  `--grad` runs match the parser for energies and forces at 1e-12 relative;
+  GFN0, GFN1 and GFN2 in-process energies match xTB's `energy` files on
+  twenty organic molecules within 1e-6 Eh.
 - **ORCA** remains input-only by design.
 
 The engine probe in `xtalforge capabilities` reports what is installed. A
