@@ -166,7 +166,13 @@ def stack_slabs(
     format_hint: str | None = None,
 ) -> StructureDict: ...
 def elastic_tensor(
-    text: str, strain: float = 0.005, format_hint: str | None = None
+    text: str,
+    strain: float = 0.005,
+    format_hint: str | None = None,
+    relax_ions: bool = False,
+    symmetry_reduce: bool = True,
+    force_tolerance: float = 1e-3,
+    max_steps: int = 200,
 ) -> dict[str, object]: ...
 def eos_fit(
     points: list[tuple[float, float]], model: str = "birch"
