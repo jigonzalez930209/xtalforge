@@ -65,7 +65,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:features interstitials` | cli | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 1e-12 count | ci | done |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
-| `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 1e-12 count | ci | done |
+| `cli:features miller` | cli | 24.14.1 | L0, L2 | pymatgen 2026.10.24 | 1e-12 count | ci | done |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 1e-09 absolute | ci | done |
 | `cli:features orderings` | cli | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0.001 difference | ci | done |

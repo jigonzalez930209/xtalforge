@@ -65,7 +65,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:features interstitials` | cli | 24.6.3 | L0 | the defect fixtures | 0 | - | 1e-12 count | - | not measured |
 | `cli:features lattice-match` | cli | 24.14.1 | L0 | the lattice-match fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features magnetic-orderings` | cli | 24.10.6 | L0 | the magnetic ordering fixture | 0 | - | 1e-12 count | - | not measured |
-| `cli:features miller` | cli | 24.14.1 | L0 | the Miller fixture | 0 | - | 1e-12 count | - | not measured |
+| `cli:features miller` | cli | 24.14.1 | L0, L2 | pymatgen 2026.10.24 | 0 | - | 1e-12 count | - | not measured |
 | `cli:features optimal-supercell` | cli | 24.2.5 | L0, L2 | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5 | 0 | - | 1e-09 absolute | - | not measured |
 | `cli:features orderings` | cli | 24.6.4 | L0 | the ordering fixture | 0 | - | 1e-12 count | - | not measured |
 | `cli:features oxidation` | cli | 24.14.1 | L2 | pymatgen 2026.10.24 | 0 | - | 0.001 difference | - | not measured |
