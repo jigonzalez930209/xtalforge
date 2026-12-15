@@ -97,5 +97,15 @@ Zn1 Zn 0 0 0 0.5
 O1 O 0 0 0 0.5
 """
     orderings = xtalforge.orderings(sqs, supercell=(2, 1, 1), max_orderings=8)
-    assert len(orderings) == 3
+    assert len(orderings) == 1
     assert all(ordering["assignment"] for ordering in orderings)
+
+
+def test_derivative_modes() -> None:
+    alloy = (ROOT / "tests" / "materials" / "alloy_fcc_binary.cif").read_text()
+    derivatives = xtalforge.derivative_structures(
+        alloy, max_index=3, max_structures=100, mode="part"
+    )
+    assert len(derivatives) == 5
+    with pytest.raises(Exception):
+        xtalforge.derivative_structures(alloy, mode="unknown")
