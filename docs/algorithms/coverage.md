@@ -72,8 +72,10 @@ These are documented subsets, not missing pages:
   `docs/roadmap/index.md`.
 - ORB-v3 and MatterSim run through ASE but have no recorded golden comparison;
   MACE does.
-- The external engine launchers are tested with a recorded real DFTB+ Si run
-  plus simulated executables, and the in-process xTB methods use `sci-form`;
-  a live DFTB+/xTB run is Phase 24.7.8.
-- The 2026-11-17 campaign numbers are recorded but their drivers were not
-  committed; Task 24.0.7 rewrites them under `scripts/reference/campaign/`.
+- The external engine launchers are tested with scripted executables and the
+  recorded 29-case DFTB+ 25.1 / xTB 6.8.0 fixture (Task 24.7.8); the live
+  binaries and `mio` Slater-Koster files are not redistributed, so a live
+  rerun stays an optional host check.
+- The 2026-11-17 full-archive campaign numbers are historical; the committed
+  drivers under `scripts/reference/campaign/` currently reproduce the 17-CIF
+  corpus summary, and the full CoRE/QMOF/tmQM reruns remain Task 24.0.7.

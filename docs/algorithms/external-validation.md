@@ -99,11 +99,16 @@ repository yet; the licence and the download size must be checked before it is.
   stays at 1e-12 relative. `mio` has no Si or Zn parameters, so it covers the
   four CHNO cases while xTB covers all five including the 8-atom Si cell and
   BDC linker fragment.
-- The native GCMC is a screening heuristic, not a detailed-balance GCMC: on
-  HKUST-1 at 323 K and 10 bar it gives `0.15` molecules per cell while RASPA
-  gives `11.2 mol/kg`, and the loading barely changes between 1 and 100 bar.
-  The RASPA export is a skeleton (force field, mixing rules and framework CIF)
-  and is not a complete runnable input set.
+- The native GCMC is now a detailed-balance Metropolis estimator, but it
+  still lacks Ewald electrostatics and Peng-Robinson fugacity: on HKUST-1 with
+  CO2 at 323 K and 10 bar the in-tree result is `14.3 mol/kg` while RASPA
+  2.0.50 gives `11.21 mol/kg` (28 % gap); HKUST-1/CH4 gives 2.3, 13.5 and 26
+  molecules per cell at 1, 10 and 100 bar. The RASPA export writes the
+  complete 2.x layout and runs MOF-5/CO2 at 298 K and 1 bar (RASPA `2.02`
+  mol/kg versus in-tree `21.0` mol/kg); the 3-sigma parity in Tasks
+  23.2.1-23.2.3 and 24.9.2-24.9.4 remains open.
 - MOFid's external run on ABAVIJ gives `rtl` topology and a pyridine
   carboxylate linker; xtalforge's documented subset reports `unknown` and does
-  not reproduce that decomposition.
+  not reproduce that decomposition (Task 23.2.5 / 24.8.4 open). The measured
+  sub-set sizes and remaining deviations are collected in the "Known subsets"
+  section of `docs/roadmap/index.md`.
