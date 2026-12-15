@@ -3056,6 +3056,7 @@ dependencies = [
 name = "xtalforge-engines"
 version = "1.14.2"
 dependencies = [
+ "flate2",
  "serde",
  "serde_json",
  "thiserror",

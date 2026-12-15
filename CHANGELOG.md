@@ -9,6 +9,19 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Engine output and electronic-structure validation (Task 24.12.2):
+  `tests/reference/materials/engine_outputs.json` (from
+  `scripts/reference/materials/engine_outputs.py`) records four unmodified
+  ASE 3.29.0 and pymatgen 2026.10.24 VASP outputs under
+  `crates/xtalforge-engines/tests/fixtures/engines/external/`. The parsers
+  and electronic analysis match energies, forces, stresses, Fermi levels,
+  Fe magnetization, k-points, weights, eigenvalues, occupations, gaps,
+  spin-resolved DOS grids, integrated DOS and independently fitted effective
+  masses at 1e-12 relative. Fixed OUTCAR `POTCAR` element fallback, negative
+  force coordinates, `energy(sigma->0)` per ionic frame and the `tot`
+  magnetization column; fixed nested XML eigenvalue/DOS sets, in-calculation
+  DOS/Fermi parsing, DOS spin channels and window-local k-path monotonicity
+  for effective masses.
 - Phonopy-spectroscopy intensity validation (Task 24.10.10):
   `tests/reference/materials/phonopy_spectroscopy.json` records
   skelton-group/Phonopy-Spectroscopy commit `316fbf4` Born-charge IR
