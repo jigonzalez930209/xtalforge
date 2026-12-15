@@ -1,6 +1,10 @@
 """Smoke tests for the Phase 10 Python surface."""
 
+import hashlib
+import json
 from pathlib import Path
+
+import pytest
 
 import xtalforge
 
@@ -111,6 +115,85 @@ def test_mof_database_and_interpenetration(tmp_path) -> None:
     )
     assert len(screened) == 1
     assert xtalforge.mof_deduplicate([MOF5, MOF5]) == [[0, 1]]
+
+
+def test_mof_fetch_database_uses_the_verified_cache(tmp_path: Path) -> None:
+    payload = b"archive"
+    expected = hashlib.sha256(payload).hexdigest()
+    (tmp_path / "core-mof.zip").write_bytes(payload)
+    fetched = json.loads(
+        xtalforge.mof_fetch_database(
+            "https://example.invalid/core.zip",
+            str(tmp_path),
+            expected,
+            True,
+            "core",
+        )
+    )
+    assert fetched["from_cache"] is True
+    assert fetched["bytes"] == len(payload)
+    assert fetched["sha256"] == expected
+    assert fetched["path"].endswith("core-mof.zip")
+
+    (tmp_path / "qmof.zip").write_bytes(payload)
+    qmof = json.loads(
+        xtalforge.mof_fetch_database(
+            "https://example.invalid/qmof.zip",
+            str(tmp_path),
+            expected,
+            True,
+            "qmof",
+        )
+    )
+    assert qmof["from_cache"] is True
+    assert qmof["path"].endswith("qmof.zip")
+
+    with pytest.raises(xtalforge.InputError) as caught:
+        xtalforge.mof_fetch_database(
+            "https://example.invalid/core.zip",
+            str(tmp_path),
+            "0" * 64,
+            True,
+            "core",
+        )
+    assert caught.value.args[0] == "invalid_input"
+    assert "SHA-256 mismatch" in str(caught.value)
+
+
+def test_zeo_run_parses_the_engine_channels(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    channels = """Channels: 1
+Pore Volume (A^3): 1234.5
+Accessible volume (A^3): 1000.25
+Surface Area (A^2): 2500.75
+largest included sphere (A): 12.5
+Largest Free Sphere (A): 9.25
+Pore Limiting Diameter (A): 3.5
+"""
+    script = tmp_path / "zeo++"
+    script.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = "-h" ]; then echo "fake zeo++ 0.3"; exit 0; fi\n'
+        + "".join(
+            f"echo {line!r}\n" for line in channels.splitlines()
+        )
+    )
+    script.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    result = xtalforge.zeo_run(CIF, probe=1.2, samples=100)
+    assert result == {
+        "pore_volume": 1234.5,
+        "accessible_volume": 1000.25,
+        "surface_area": 2500.75,
+        "largest_included_sphere": 12.5,
+        "largest_free_sphere": 9.25,
+        "pore_limiting_diameter": 3.5,
+    }
+    with pytest.raises(xtalforge.InputError) as caught:
+        xtalforge.zeo_run(CIF, probe=-1.0)
+    assert caught.value.args[0] == "invalid_input"
+    assert "probe radius" in str(caught.value)
 
 
 def test_zeo_channel_parser() -> None:
