@@ -27,14 +27,9 @@ impl Structure {
     #[new]
     #[pyo3(signature = (text, format_hint = ""))]
     fn new(text: &str, format_hint: &str) -> PyResult<Self> {
-        let hint = if format_hint.trim().is_empty() {
-            crate::structures::detect_format(text)
-        } else {
-            format_hint
-        };
+        let hint = (!format_hint.trim().is_empty()).then_some(format_hint);
         Ok(Self {
-            inner: xtalforge::io::read_structure(text.trim_start_matches('\u{feff}'), hint)
-                .map_err(crate::map_error)?,
+            inner: crate::structures::parse_structure(text, hint).map_err(crate::map_error)?,
         })
     }
 
