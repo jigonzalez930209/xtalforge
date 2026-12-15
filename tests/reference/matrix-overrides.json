@@ -1508,7 +1508,7 @@
         "L2"
       ],
       "reference": "pymatgen 2026.10.24",
-      "material_set": "15 molecules including C60 Ih",
+      "material_set": "17 molecules including C60 Ih, linear CO2/HCN and 12 NIST CCCBDB experimental geometries",
       "tier": "ci"
     },
     "python:detect_layer_symmetry": {
@@ -1547,7 +1547,7 @@
         "L2"
       ],
       "reference": "pymatgen 2026.10.24",
-      "material_set": "C60",
+      "material_set": "C60, CO2 D*h and HCN C*v",
       "tier": "ci"
     },
     "wasm:layer_groups_info": {
@@ -7015,7 +7015,7 @@
         "L0"
       ],
       "reference": "moyo 0.22 and the symmetry fixtures",
-      "material_set": "Si, NaCl and symmetry fixtures",
+      "material_set": "C60, CO2 D*h, HCN C*v and symmetry fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/symmetry.rs",
       "metric": "molecular point group"
@@ -7250,7 +7250,7 @@
         "L0"
       ],
       "reference": "moyo 0.22 and the symmetry fixtures",
-      "material_set": "Si, NaCl and symmetry fixtures",
+      "material_set": "water, C60, CO2 D*h and HCN C*v",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/symmetry.rs",
       "metric": "molecular point group"
