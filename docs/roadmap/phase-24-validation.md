@@ -1767,13 +1767,28 @@ Rules:
 
 ## Task 24.12 — Engines and ecosystem interoperability
 
-- [ ] 24.12.1 Input sets
+- [x] 24.12.1 Input sets
   Description: `engine_inputs` (VASP, QE, CP2K, LAMMPS, GULP): generated
   files parsed by pymatgen/ASE give the requested parameters; QE and LAMMPS
   inputs accepted by the real programs in a zero-step dry run; VASP sets
   compared key by key with pymatgen `MPRelaxSet`/`MPStaticSet` where the
   preset claims equivalence.
-  Result (partial): the Rust engine-input row is backed by input_sets.rs. The real-program dry-run comparisons remain open.
+  Result: `tests/reference/materials/engine_inputs.json` (from
+  `scripts/reference/materials/engine_inputs.py`) records 15 fixed cases:
+  3 VASP, 5 QE, 3 CP2K, 2 LAMMPS and 2 GULP presets. Pymatgen 2026.10.24
+  (`Incar`, `Kpoints`, `Poscar`, `PWInput`, `Cp2kInput`, `LammpsData`) and
+  ASE 3.29.0 (`read_espresso_in`, `read_lammps_data`) parse every structure,
+  cell, species, k-point mesh, cutoff, pseudopotential and basis/potential
+  parameter; the GULP writer has no pymatgen/ASE parser, so the generator
+  checks its vectors, fractional coordinates, species and UFF keyword with an
+  independent parser. The VASP relax/static sets are compared key by key to
+  pymatgen `MPRelaxSet`/`MPStaticSet`; matching keys and every documented
+  difference (for example `ALGO`, `EDIFF`, `ISMEAR`, `NSW`, `MAGMOM`, and
+  the static `ENCUT`/`LREAL`/`LWAVE` choices) are recorded in the fixture.
+  The generated `qe/scf` input runs through real `pw.x` 7.6 with SSSP 1.1.2
+  pseudopotentials and `nstep = 0` (exit 0, `JOB DONE.`), and both LAMMPS
+  inputs run through real `lmp` 2025.07.22 with `run 0` (exit 0). Covered by
+  `crates/xtalforge-engines/tests/validation_inputs.rs`.
 - [ ] 24.12.2 Output parsers and electronic structure
   Description: `engine_outputs` and `engine_electronic` on recorded outputs
   from pymatgen's and ASE's test files (licence permitting) and the real
