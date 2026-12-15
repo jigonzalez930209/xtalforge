@@ -97,12 +97,21 @@ search.
 
 ## Prototype identification
 
-The signature is the ITA number, the sorted `(multiplicity, Wyckoff letter)`
-pairs and the sorted stoichiometry counts. Candidates with the same signature
-are built from the library, their species are remapped to the input in
-first-appearance order, and the structure matcher reports the RMS. The
-smallest RMS wins. Element identity is deliberately ignored, so KBr identifies
-as the B1 rock-salt prototype.
+The catalogue uses the AFLOW Strukturbericht labels (A1, A2, A3, A4, A15, B1,
+B2, B3, B4, B8_1, C1, C2, C14, C16, D0_3, E2_1, L1_0, L1_2, L2_1); the former
+short labels B8, D03, E1, L10, L12 and L21 remain accepted as aliases of the
+canonical entries. The signature is the ITA number, the sorted `(multiplicity,
+Wyckoff letter)` pairs and the sorted stoichiometry counts. Candidates with
+the same signature are built from the library, their species are remapped to
+the input in first-appearance order, and the structure matcher reports the
+RMS. The smallest RMS wins. Element identity is deliberately ignored, so KBr
+identifies as the B1 rock-salt prototype.
+
+`substitution_candidates` estimates oxidation states with the bond-valence
+machinery and proposes ions from the embedded Shannon table with the same
+charge and symmetric relative radius difference
+`|r_to - r_from| / max(r_from, r_to)` within `radius_tolerance`. Candidates
+are sorted by mismatch, then source element, target element and target charge.
 
 ## MOF enumeration
 
@@ -132,7 +141,16 @@ bundle is a feature (`mof-data`) because of package size.
 | Layer and rod acceptance | `tests/lowdim_generation.rs` |
 | Every prototype builds and re-detects | `tests/prototypes.rs` |
 | Substitution rules | `tests/substitution.rs` |
+| Prototype labels and substitutions against pymatgen | `tests/validation_prototypes.rs` |
 | Ranking, deduplication and generations | `tests/search.rs` |
 | Checkpoint resume and workflow document | `tests/search_workflow.rs` |
 | MOF dataset, orientation and sweeps | `tests/mof_generation.rs` |
 | Layer catalogue | `crates/xtalforge-symmetry/tests/layer_groups.rs` |
+
+`tests/reference/materials/prototypes.json` records pymatgen 2026.10.24
+`AflowPrototypeMatcher` labels for all 19 catalogue prototypes and
+`SubstitutionPredictor` single-substitution candidate sets for B1, B2, C1 and
+E2_1 at tolerances 0.15 and 0.4 on a lambda table built from the same Shannon
+radii (`lambda = -mismatch`, `alpha = -1000`). The validation test checks every
+label exact where pymatgen has the prototype, that `identify_prototype` returns
+it, and that the candidate sets and mismatches agree.
