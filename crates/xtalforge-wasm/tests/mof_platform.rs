@@ -11,9 +11,9 @@
 use serde_json::Value;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    mof_charge_balance, mof_check, mof_deconstruct, mof_descriptors, mof_disorder, mof_energy_grid,
-    mof_forcefield, mof_gcmc, mof_guests, mof_mofid, mof_open_metal_sites, mof_pores, mof_raspa,
-    mof_solvent_remove, mof_widom,
+    mof_charge_balance, mof_check, mof_deconstruct, mof_defects, mof_descriptors, mof_disorder,
+    mof_energy_grid, mof_forcefield, mof_functionalize, mof_gcmc, mof_guests, mof_mixed, mof_mofid,
+    mof_open_metal_sites, mof_pores, mof_raspa, mof_solvent_remove, mof_stack_layers, mof_widom,
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -72,7 +72,11 @@ fn mof_identity_and_adsorption_exports() {
 
     let identity = mof_mofid(SI_CIF, "cif").expect("mofid");
     let identity: Value = serde_json::from_str(&identity).expect("json");
-    assert!(identity["mofid"].as_str().is_some_and(|text| text.starts_with("MOFid:")));
+    assert!(
+        identity["mofid"]
+            .as_str()
+            .is_some_and(|text| text.starts_with("MOFid:"))
+    );
 
     let descriptors = mof_descriptors(MOF5_CIF, "cif").expect("descriptors");
     let descriptors: Value = serde_json::from_str(&descriptors).expect("json");
@@ -82,14 +86,53 @@ fn mof_identity_and_adsorption_exports() {
     let widom: Value = serde_json::from_str(&widom).expect("json");
     assert!(widom["henry"].as_f64().is_some_and(f64::is_finite));
 
-    let gcmc = mof_gcmc(SI_CIF, "cif", "{\"steps\":10,\"pressures\":[1.0]}")
-        .expect("gcmc");
+    let gcmc = mof_gcmc(SI_CIF, "cif", "{\"steps\":10,\"pressures\":[1.0]}").expect("gcmc");
     let gcmc: Value = serde_json::from_str(&gcmc).expect("json");
     assert_eq!(gcmc["points"].as_array().map(Vec::len), Some(1));
 
     let raspa = mof_raspa(SI_CIF, "cif", "{}").expect("raspa");
     let raspa: Value = serde_json::from_str(&raspa).expect("json");
-    assert!(raspa["simulation_input"]
-        .as_str()
-        .is_some_and(|text| text.contains("MonteCarlo")));
+    assert!(
+        raspa["simulation_input"]
+            .as_str()
+            .is_some_and(|text| text.contains("MonteCarlo"))
+    );
+}
+
+#[wasm_bindgen_test]
+fn mof_modification_exports() {
+    let functionalized =
+        mof_functionalize(MOF5_CIF, "cif", "{\"group\":\"amino\",\"fraction\":0.1}")
+            .expect("functionalize");
+    let functionalized: Value = serde_json::from_str(&functionalized).expect("json");
+    assert_eq!(
+        functionalized["structure"]["sites"]
+            .as_array()
+            .map(Vec::len),
+        Some(106)
+    );
+
+    let defects = mof_defects(MOF5_CIF, "cif", "{}").expect("defects");
+    let defects: Value = serde_json::from_str(&defects).expect("json");
+    assert_eq!(defects["removed_linkers"], 0);
+
+    let stacked = mof_stack_layers(MOF5_CIF, "cif", "{\"layers\":2}").expect("stack");
+    let stacked: Value = serde_json::from_str(&stacked).expect("json");
+    assert_eq!(
+        stacked["structure"]["sites"].as_array().map(Vec::len),
+        Some(212)
+    );
+
+    let mixed = mof_mixed(
+        MOF5_CIF,
+        "cif",
+        "{\"map\":{\"Zn\":\"Co\"},\"ordered\":true}",
+    )
+    .expect("mixed");
+    let mixed: Value = serde_json::from_str(&mixed).expect("json");
+    assert!(
+        mixed["structure"]["sites"]
+            .as_array()
+            .is_some_and(|sites| sites.iter().any(|site| site["element"] == "Co"))
+    );
 }

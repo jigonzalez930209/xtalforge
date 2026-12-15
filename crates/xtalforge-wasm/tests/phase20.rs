@@ -12,10 +12,10 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    build_prototype_info, evolutionary_search_info, functionalize_sweep_info,
+    build_mof_text, build_prototype_info, evolutionary_search_info, functionalize_sweep_info,
     generate_crystal_info, generate_layer_crystal_info, generate_molecule_crystal_info,
-    generate_rod_crystal_info, identify_prototype_info, prototype_library_info, random_search_info,
-    search_workflow_info, substitution_candidates_info,
+    generate_rod_crystal_info, identify_prototype_info, mof_dataset_info, prototype_library_info,
+    random_search_info, search_workflow_info, substitution_candidates_info,
 };
 
 const CU_CIF: &str = include_str!("../../../tests/corpus/simple/Cu.cif");
@@ -111,4 +111,22 @@ fn crystal_and_search_generators_export() {
     .expect("workflow");
     let workflow = to_json(&workflow);
     assert_eq!(workflow["workflow_version"], 1);
+}
+
+#[wasm_bindgen_test]
+fn mof_builder_and_dataset_exports() {
+    let cif = build_mof_text("pcu", "Zn4O", "benzene").expect("MOF text");
+    assert!(cif.starts_with("data_"));
+    let dataset = mof_dataset_info(
+        "[\"pcu\"]",
+        "[\"Zn4O\"]",
+        "[\"benzene\"]",
+        1,
+        false,
+        false,
+        0.0,
+    )
+    .expect("MOF dataset");
+    let dataset = to_json(&dataset);
+    assert_eq!(dataset["records"].as_array().map(Vec::len), Some(1));
 }
