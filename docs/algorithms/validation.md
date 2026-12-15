@@ -189,7 +189,7 @@ fails when an export has no row or a `done` row has no test.
 | Wulff shape | `tests/reference/materials/wulff.json` | pymatgen 2026.10.24 WulffShape | 1e-6 relative volume/area/shape factor/anisotropy; cube exact | `crates/xtalforge-analysis/tests/validation_wulff.rs` |
 | Slab terminations | `tests/reference/materials/terminations.json` | pymatgen 2026.10.24 SlabGenerator | exact count, top-layer elements and cut shifts on 14 surfaces | `crates/xtalforge-analysis/tests/validation_terminations.rs` |
 | Adsorption sites | `tests/reference/materials/adsorption.json` | pymatgen 2026.10.24 AdsorbateSiteFinder | exact site kinds and counts, positions 1e-3 Angstrom on five slabs | `crates/xtalforge-analysis/tests/validation_adsorption.rs` |
-| Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | exact symmetrically distinct sets and d-spacings 1e-9 | `crates/xtalforge-analysis/tests/validation_miller.rs` |
+| Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | exact sets and d-spacings 1e-9 on 35 catalogue materials | `crates/xtalforge-analysis/tests/validation_miller.rs` |
 | Indexing | `validation_indexing.rs` | calculated patterns and Niggli equivalence | 0.15 Angstrom/degree; cubic agreement 1e-3 | `crates/xtalforge-analysis/tests/validation_indexing.rs` |
 | Extinction classes | `tests/reference/diffraction/absences.json` | cctbx 2025.11 systematic absences | exact partition on the -4..4 grid for 228 groups | `crates/xtalforge-analysis/tests/validation_absences.rs` |
 | Instrument | `validation_instrument.rs` | analytic Caglioti, Lorentz-polarization and the documented preset table | 1e-12 relative | `crates/xtalforge-analysis/tests/validation_instrument.rs` |

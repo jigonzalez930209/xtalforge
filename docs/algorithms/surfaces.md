@@ -5,14 +5,17 @@
 
 ## Symmetry-unique Miller indices
 
-The point group comes from a symmetry search of the structure. Every reduced
-`(h k l)` inside the index bound is transformed by each rotation and by its
-negative (the Laue class always contains inversion); the family is the set of
-distinct transformed triples. The representative is the family member with the
-largest positive component count and the largest absolute components, which
-picks `(1 0 0)`, `(1 1 0)` and `(1 1 1)` for a cubic crystal. Multiplicity is
-the size of the family and the d-spacing follows the reciprocal metric
-tensor.
+The Miller family symmetry is the holohedry of the reciprocal lattice metric,
+not the crystal decoration, matching pymatgen's
+`get_symmetrically_distinct_miller_indices` for the input cell. The reciprocal
+cell is scaled to unit volume, given a single atom at the origin and searched
+with symmetry detection. Candidates `(h k l)` up to `max_index` are visited in
+ascending pymatgen order (maximum absolute index, absolute sum, then `-h`,
+`-k`, `-l`). Reduced triples with a positive first nonzero component are kept
+when none of their symmetry images is already selected. The family and
+multiplicity include inversion, and the d-spacing follows the reciprocal
+metric tensor. The validation fixture covers exact sets and d-spacings for all
+35 catalogue materials through index 3.
 
 ## Slab terminations
 
