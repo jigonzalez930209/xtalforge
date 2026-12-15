@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Magnetic ordering enumerator validation (Task 24.10.6):
+  `tests/reference/materials/magnetic_orderings.json` (from
+  `scripts/reference/materials/magnetic_orderings.py`) records pymatgen
+  2026.10.24 `MagneticStructureEnumerator` counts and moment configurations
+  for hcp Fe, rutile MnO2 and a P1 two-iron cell, normalised onto the input
+  site order. `validation_magnetic_orderings.rs` matches the count exactly
+  and every moment configuration at 1e-9, with the ferro/antiferro kind, on
+  the primitive two-magnetic-site cells where the enumerator's
+  ferromagnetic/antiferromagnetic strategies enumerate the same fixed-cell
+  classes.
 - Derivative-structure and ordering validation (Task 24.6.4):
   `tests/reference/materials/derivatives_enumlib.json` (from
   `scripts/reference/materials/derivatives_enumlib.py`) records enumlib 2.0.6
