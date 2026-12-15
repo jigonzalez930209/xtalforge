@@ -114,6 +114,11 @@ pub fn zeo_parse_info(text: &str) -> Result<JsValue, JsValue> {
         "largest_free_sphere",
         JsValue::from_f64(result.largest_free_sphere),
     );
+    set(
+        &object,
+        "pore_limiting_diameter",
+        JsValue::from_f64(result.pore_limiting_diameter),
+    );
     Ok(object.into())
 }
 
