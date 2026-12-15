@@ -7116,8 +7116,8 @@
         "L2"
       ],
       "reference": "pymatgen 2026.10.24 SlabGenerator",
-      "material_set": "11 cubic, tetragonal, hexagonal and trigonal surfaces",
-      "metric": "termination count and top-layer elements",
+      "material_set": "14 cubic, tetragonal, hexagonal and trigonal surfaces",
+      "metric": "termination count, top-layer elements and cut shifts",
       "tolerance": 1e-12,
       "unit": "mismatches",
       "tier": "ci"
