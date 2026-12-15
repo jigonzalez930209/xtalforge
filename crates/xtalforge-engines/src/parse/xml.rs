@@ -215,25 +215,6 @@ impl Node {
             child.find_all(name, out);
         }
     }
-
-    /// A `<varray name="...">` with one `<v>` row per line.
-    pub(crate) fn varray(&self, name: &str) -> Option<Vec<Vec<f64>>> {
-        let array = self
-            .children
-            .iter()
-            .find(|child| child.name == "varray" && child.attr("name") == Some(name))?;
-        Some(
-            array
-                .children_named("v")
-                .map(|row| {
-                    row.trimmed()
-                        .split_whitespace()
-                        .filter_map(number)
-                        .collect()
-                })
-                .collect(),
-        )
-    }
 }
 
 /// Reads the rest of the current element (whose start tag was just returned)
