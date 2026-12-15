@@ -81,9 +81,17 @@ fn magnetism_disorder_and_derivatives_run() {
         "--max",
         "2",
     ]));
-    assert!(orderings.as_array().is_some_and(|items| !items.is_empty()));
+    let orderings = orderings.as_array().expect("orderings array");
+    assert_eq!(orderings.len(), 2);
+    assert_eq!(orderings[0]["kind"], "ferromagnetic");
+    assert_eq!(orderings[0]["net_moment"], 8.0);
+    assert_eq!(orderings[1]["kind"], "antiferromagnetic");
+    assert_eq!(orderings[1]["net_moment"], 0.0);
     let disorder = json(run(&["--json", "features", "disorder", &path]));
-    assert!(disorder["groups"].as_array().is_some());
+    assert_eq!(disorder["formula"], "Mn1.500 Fe0.500 O");
+    let groups = disorder["groups"].as_array().expect("disorder groups");
+    assert_eq!(groups.len(), 1);
+    assert!((groups[0]["total_occupancy"].as_f64().unwrap() - 1.0).abs() < 1e-12);
     let derivatives = json(run(&[
         "--json",
         "features",
@@ -94,7 +102,8 @@ fn magnetism_disorder_and_derivatives_run() {
         "--max",
         "2",
     ]));
-    assert!(derivatives.as_array().is_some());
+    let derivative_items = derivatives.as_array().expect("derivatives array");
+    assert!(derivative_items.len() < 3, "max=2 must be respected");
     let _ = std::fs::remove_file(path);
 }
 

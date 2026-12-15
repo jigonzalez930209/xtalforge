@@ -43,11 +43,9 @@ fn ribbons_surfaces_and_polymers_build() {
     let value = json(&run(&[
         "--json", "build", "ribbon", "2", "3", "--vacuum", "12",
     ]));
-    assert!(
-        !value["structure"]["sites"]
-            .as_array()
-            .expect("sites")
-            .is_empty()
+    assert_eq!(
+        value["structure"]["sites"].as_array().expect("sites").len(),
+        12
     );
 
     let value = json(&run(&[
@@ -59,11 +57,9 @@ fn ribbons_surfaces_and_polymers_build() {
         "--cell",
         "12",
     ]));
-    assert!(
-        !value["structure"]["sites"]
-            .as_array()
-            .expect("sites")
-            .is_empty()
+    assert_eq!(
+        value["structure"]["sites"].as_array().expect("sites").len(),
+        288
     );
 
     let value = json(&run(&[
@@ -75,13 +71,20 @@ fn ribbons_surfaces_and_polymers_build() {
         "--cell",
         "12",
     ]));
-    assert!(
-        !value["structure"]["sites"]
-            .as_array()
-            .expect("sites")
-            .is_empty()
+    assert_eq!(
+        value["structure"]["sites"].as_array().expect("sites").len(),
+        192
     );
 
     let value = json(&run(&["--json", "build", "polymer", "C=C", "3"]));
-    assert!(!value["steps"].as_array().expect("steps").is_empty());
+    assert_eq!(
+        value["structure"]["sites"].as_array().expect("sites").len(),
+        6
+    );
+    let steps = value["steps"].as_array().expect("steps");
+    assert_eq!(steps.len(), 4);
+    assert!(steps.iter().any(|step| {
+        step.as_str()
+            .is_some_and(|text| text.contains("joined 3 repeat units"))
+    }));
 }
