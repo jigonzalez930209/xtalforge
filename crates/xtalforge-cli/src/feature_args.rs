@@ -379,6 +379,18 @@ pub enum FeatureAction {
         /// Applied engineering strain.
         #[arg(long, default_value_t = 0.005)]
         strain: f64,
+        /// Relax the internal coordinates in every strained cell.
+        #[arg(long)]
+        relax_ions: bool,
+        /// Use all six Voigt strains instead of the symmetry-reduced set.
+        #[arg(long)]
+        no_symmetry_reduce: bool,
+        /// Force tolerance of the internal relaxation in eV/Angstrom.
+        #[arg(long, default_value_t = 1e-3)]
+        force_tolerance: f64,
+        /// Maximum optimizer steps per strained cell.
+        #[arg(long, default_value_t = 200)]
+        max_steps: usize,
     },
     /// Equation-of-state fits from energy-volume points.
     Eos {
