@@ -39,9 +39,11 @@ over a list of groups and reports failures in place.
 
 `layer_groups` returns the 80 layer groups and their Wyckoff tables.
 `generate_layer_crystal` (CLI `generate layer`) uses a slab-shaped cell with a
-20 Å vacuum gap; `generate_rod_crystal` (CLI `generate rod`) uses the
-fourteen-group rod catalogue (identity, inversion, two-, three-, four- and
-six-fold axes and their mirrors) in a wide cell.
+20 Å vacuum gap, places the slab at `z = 1/2` and draws free `z` inside
+`±LAYER_Z_SPAN` (0.15, 6 Å for the default cell). `generate_rod_crystal`
+(CLI `generate rod`) uses the complete 75-rod-group catalogue in
+`crates/xtalforge-generation/data/rod_groups.json` (derived from PyXtal
+1.1.5, MIT) with its Wyckoff affine maps in a wide cell.
 
 ## Molecular crystals
 
@@ -115,6 +117,7 @@ points to slot directions is tried and the smallest RMSD wins.
 |---|---|---|
 | `crates/xtalforge-generation/data/prototypes.json` | 19 prototype entries | Published crystallographic facts and Strukturbericht/AFLOW labels; no AFLOW record copied |
 | `crates/xtalforge-generation/data/ionic_radii.json` | 48 Shannon radii (CN VI) | Shannon (1976), factual values |
+| `crates/xtalforge-generation/data/rod_groups.json` | 75 rod groups with full operation sets and Wyckoff affine maps | Derived from PyXtal 1.1.5 rod-group tables (MIT) |
 
 ## Errors
 
@@ -127,8 +130,7 @@ attempts reports the last rejection reason.
 
 - The generator caps a conventional cell at 400 atoms and a molecular
   asymmetric unit at 400 atoms per copy.
-- The rod catalogue is a documented subset of the 75 rod groups; it is not a
-  complete table.
+- The rod catalogue contains all 75 rod groups from the PyXtal-derived table.
 - The prototype library is a curated subset, not the full AFLOW encyclopedia.
 - The evolutionary crossover is P1 cut-and-splice; it does not enforce a space
   group on the child.

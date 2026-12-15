@@ -205,7 +205,7 @@ compares this table with the symbols each surface actually exports.
 | `generate_molecule_crystal` | 20 | done | done | done | done | Rigid molecules on Wyckoff positions (Task 20.1.2) |
 | `layer_groups` | 20 | done | done | done | done | The 80 layer groups and their Wyckoff positions (Tasks 2.8.1 and 20.1.3) |
 | `generate_layer_crystal` | 20 | done | done | done | done | Layer generator (Task 20.1.3) |
-| `generate_rod_crystal` | 20 | done | done | done | done | The fourteen-rod-group subset (Task 20.1.3) |
+| `generate_rod_crystal` | 20 | done | done | done | done | Complete 75-rod-group catalogue (Task 20.1.3, validated in 24.11.5) |
 | `random_search` | 20 | done | done | done | done | AIRSS-style relaxation, deduplication and ranking (Task 20.2.1); WASM callers run it in a worker |
 | `evolutionary_search` | 20 | done | done | done | done | Cut-and-splice, mutation and diversity (Task 20.2.2) |
 | `search_workflow` | 20 | done | done | done | done | Checkpointed workflow document and resumable chunks (Task 20.2.3); WASM emits the document, checkpoints stay host-side |
