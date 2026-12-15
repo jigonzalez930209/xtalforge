@@ -140,7 +140,10 @@ producing engine. Parsers map malformed or truncated files to
 
 The fixtures under `crates/xtalforge-engines/tests/fixtures/engines/` are
 hand-written representative outputs (repository license) with provenance in
-their README; they are not copied third-party data.
+their README; they are not copied third-party data. Every `Error` exposes its
+stable `code()` and `category()`: `unknown_preset`/`unknown_override` are
+`input`, the four `engine_*` codes are `engine`, and core errors keep their
+core category.
 
 ## Electronic structure
 

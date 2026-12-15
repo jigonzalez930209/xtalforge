@@ -20,9 +20,13 @@ These helpers close the audit findings without changing the 1.x API.
   `--threads` uses a scoped `ParallelOptions` pool, the Rust
   `ParallelOptions::install` does the same for a single call. WASM records
   the browser-thread exception.
-- `error_category(code)` maps a stable code to `input`, `unsupported`,
-  `numerical`, `limit`, `engine` or `internal`. Every crate error also exposes
-  `Error::category()`, and the CLI/WASM error objects carry `category`.
+- `error_category(code)` maps every stable code to `input`, `unsupported`,
+  `numerical`, `limit`, `engine` or `internal`: validation and workflow input
+  errors are `input`, core `symmetry` and its CIF/mCIF expansions are
+  `numerical`, `limit_exceeded` is `limit`, `quantum` and `engine_*` codes are
+  `engine`, and data/JSON analysis failures are `internal`. Every crate error
+  also exposes `Error::category()` (including `xtalforge_engines::Error`), and
+  the CLI/WASM error objects carry `category`.
 - `StructureWarning` is the structured warning type (`code`, `message`,
   `atoms`, `fields`, `hint`); `Structure::warnings()` collects it from the
   reader metadata and every `StructureSummary` includes it.
