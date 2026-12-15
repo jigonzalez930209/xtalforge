@@ -9509,10 +9509,10 @@
         "L0"
       ],
       "reference": "the error taxonomy",
-      "material_set": "limit and invalid-input errors",
+      "material_set": "all core, FF, MOF, engine, agent and workflow error codes",
       "tier": "ci",
-      "test": "crates/xtalforge-core/tests/limits.rs",
-      "metric": "limit_exceeded maps to the limit category"
+      "test": "crates/xtalforge-core/tests/error.rs",
+      "metric": "every crate error code maps to its stable category"
     },
     "python:error_category": {
       "status": "done",
@@ -9522,10 +9522,10 @@
         "L0"
       ],
       "reference": "the error taxonomy",
-      "material_set": "limit and invalid-input errors",
+      "material_set": "all stable error codes",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_usability.py",
-      "metric": "invalid and limit codes map to input and limit"
+      "metric": "input, engine, limit, numerical, unsupported and internal maps are complete"
     },
     "wasm:error_category": {
       "status": "done",
@@ -9535,10 +9535,10 @@
         "L0"
       ],
       "reference": "the error taxonomy",
-      "material_set": "limit and invalid-input errors",
+      "material_set": "all stable error codes",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase11.rs",
-      "metric": "invalid, limit and unknown codes map to input, limit and internal"
+      "metric": "input, engine, limit, numerical, unsupported and internal maps are complete"
     },
     "cli:ff energy": {
       "status": "done",

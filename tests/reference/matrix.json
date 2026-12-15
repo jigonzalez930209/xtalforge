@@ -4780,13 +4780,13 @@
       "symbol": "error_category",
       "subtask": "24.14.5",
       "status": "done",
-      "test": "crates/xtalforge-core/tests/limits.rs",
+      "test": "crates/xtalforge-core/tests/error.rs",
       "oracle": [
         "L0"
       ],
       "reference": "the error taxonomy",
-      "material_set": "limit and invalid-input errors",
-      "metric": "limit_exceeded maps to the limit category",
+      "material_set": "all core, FF, MOF, engine, agent and workflow error codes",
+      "metric": "every crate error code maps to its stable category",
       "tolerance": 1e-12,
       "unit": "code",
       "tier": "ci"
@@ -8939,8 +8939,8 @@
         "L0"
       ],
       "reference": "the error taxonomy",
-      "material_set": "limit and invalid-input errors",
-      "metric": "invalid and limit codes map to input and limit",
+      "material_set": "all stable error codes",
+      "metric": "input, engine, limit, numerical, unsupported and internal maps are complete",
       "tolerance": 1e-12,
       "unit": "code",
       "tier": "ci"
@@ -12999,8 +12999,8 @@
         "L0"
       ],
       "reference": "the error taxonomy",
-      "material_set": "limit and invalid-input errors",
-      "metric": "invalid, limit and unknown codes map to input, limit and internal",
+      "material_set": "all stable error codes",
+      "metric": "input, engine, limit, numerical, unsupported and internal maps are complete",
       "tolerance": 1e-12,
       "unit": "code",
       "tier": "ci"
