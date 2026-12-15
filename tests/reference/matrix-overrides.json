@@ -11497,29 +11497,31 @@
     },
     "parity:engine_outputs": {
       "status": "done",
+      "test": "crates/xtalforge-engines/tests/validation_engine_outputs.rs",
       "tolerance": 1e-12,
       "unit": "relative",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the engine output fixtures",
-      "material_set": "Si, MCIF and engine fixtures",
-      "tier": "ci",
-      "test": "crates/xtalforge-engines/tests/parsers.rs",
-      "metric": "engine outputs parse into typed results"
+      "reference": "pymatgen 2026.10.24, ASE 3.29.0",
+      "material_set": "recorded ASE/pymatgen VASP outputs",
+      "metric": "scalar fields and arrays (energy, forces, stress, Fermi, magnetization, DOS)",
+      "tier": "ci"
     },
     "parity:engine_electronic": {
       "status": "done",
+      "test": "crates/xtalforge-engines/tests/validation_engine_outputs.rs",
       "tolerance": 1e-12,
       "unit": "relative",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the electronic fixtures",
-      "material_set": "Si, MCIF and engine fixtures",
-      "tier": "ci",
-      "test": "crates/xtalforge-engines/tests/electronic.rs",
-      "metric": "bands, gap, DOS and effective masses"
+      "reference": "pymatgen 2026.10.24, ASE 3.29.0",
+      "material_set": "recorded ASE/pymatgen VASP outputs",
+      "metric": "band arrays, occupations, gaps, effective masses and DOS",
+      "tier": "ci"
     },
     "parity:engine_jobs": {
       "status": "done",
