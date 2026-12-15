@@ -6235,9 +6235,9 @@
       "oracle": [
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 NDCalculator",
+      "reference": "pymatgen 2026.10.24 NDCalculator; GSAS-II 5.7.3 (5851) simulation",
       "material_set": "NaCl, Si, CaF2 and LiH",
-      "metric": "2theta positions and normalized Lorentz-corrected intensities vs pymatgen NDCalculator",
+      "metric": "2theta positions, d-spacing, multiplicity and normalized Lorentz-corrected intensities vs pymatgen NDCalculator and GSAS-II 5.7.3",
       "tolerance": 0.0001,
       "unit": "degrees",
       "tier": "ci"
