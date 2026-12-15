@@ -3,6 +3,13 @@
 use serde::{Deserialize, Serialize};
 use xtalforge_core::Error;
 
+mod parsing;
+mod stereo;
+
+use parsing::{bracket_atom, organic_atom};
+pub(crate) use stereo::{Ligand, canonical_ligands, ligand_parity};
+use stereo::{ParsedLigand, canonical_parity, initial_ligands, resolve_ring};
+
 /// One atom of a parsed SMILES graph.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SmilesAtom {
@@ -16,7 +23,8 @@ pub struct SmilesAtom {
     pub hydrogens: u8,
     /// Isotope mass number from a bracket atom (`[2H]`, `[13C]`).
     pub isotope: Option<u16>,
-    /// Tetrahedral marker: `Some(false)` for `@`, `Some(true)` for `@@`.
+    /// Canonical tetrahedral parity (hydrogen first, then sorted neighbour
+    /// indices); `@`/`@@` are converted to this frame while parsing.
     pub stereo: Option<bool>,
 }
 
@@ -53,7 +61,10 @@ pub struct SmilesMolecule {
 /// and embedded. A bond
 /// between two aromatic atoms without an explicit symbol receives the aromatic
 /// order `1.5`; explicit symbols keep their order.
-/// The 3D embedding (Task 6.1.2) is not implemented here.
+/// Tetrahedral `@`/`@@` markers are converted from the SMILES neighbour order
+/// (previous atom, implicit hydrogen, following tokens in occurrence order)
+/// to canonical parity: implicit hydrogen first, then neighbour atom indices
+/// sorted ascending. The 3D embedding (Task 6.1.2) is not implemented here.
 ///
 /// # Errors
 ///
@@ -65,6 +76,7 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
     }
     let mut atoms = Vec::new();
     let mut bonds = Vec::new();
+    let mut orders: Vec<Vec<ParsedLigand>> = Vec::new();
     let mut stack = Vec::new();
     let mut previous: Option<usize> = None;
     let mut rings: std::collections::BTreeMap<String, (usize, Option<bool>)> =
@@ -155,26 +167,18 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                         "ring closure without an atom".to_owned(),
                     ));
                 };
-                let key = character.to_string();
-                if let Some((other, opening)) = rings.remove(&key) {
-                    push_bond(
-                        other,
-                        current,
-                        order,
-                        explicit,
-                        direction.or(opening),
-                        &atoms,
-                        &mut bonds,
-                    );
-                    order = 1.0;
-                    explicit = false;
-                    direction = None;
-                } else {
-                    rings.insert(key, (current, direction));
-                    order = 1.0;
-                    explicit = false;
-                    direction = None;
-                }
+                ring_step(
+                    character.to_string(),
+                    current,
+                    (order, explicit, direction),
+                    &mut rings,
+                    &atoms,
+                    &mut bonds,
+                    &mut orders,
+                );
+                order = 1.0;
+                explicit = false;
+                direction = None;
             }
             '%' => {
                 let Some(first) = characters.next() else {
@@ -198,25 +202,18 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     ));
                 };
                 let key = format!("%{first}{second}");
-                if let Some((other, opening)) = rings.remove(&key) {
-                    push_bond(
-                        other,
-                        current,
-                        order,
-                        explicit,
-                        direction.or(opening),
-                        &atoms,
-                        &mut bonds,
-                    );
-                    order = 1.0;
-                    explicit = false;
-                    direction = None;
-                } else {
-                    rings.insert(key, (current, direction));
-                    order = 1.0;
-                    explicit = false;
-                    direction = None;
-                }
+                ring_step(
+                    key,
+                    current,
+                    (order, explicit, direction),
+                    &mut rings,
+                    &atoms,
+                    &mut bonds,
+                    &mut orders,
+                );
+                order = 1.0;
+                explicit = false;
+                direction = None;
             }
             '[' => {
                 let mut inner = String::new();
@@ -232,10 +229,13 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                     return Err(Error::InvalidInput("unclosed bracket atom".to_owned()));
                 }
                 let atom = bracket_atom(&inner)?;
-                let index = atoms.len();
-                atoms.push(atom);
-                attach(
-                    previous, index, order, explicit, direction, &atoms, &mut bonds,
+                let index = add_atom(
+                    atom,
+                    previous,
+                    (order, explicit, direction),
+                    &mut atoms,
+                    &mut bonds,
+                    &mut orders,
                 );
                 previous = Some(index);
                 order = 1.0;
@@ -243,17 +243,20 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
                 direction = None;
             }
             '*' => {
-                let index = atoms.len();
-                atoms.push(SmilesAtom {
-                    element: "X".to_owned(),
-                    aromatic: false,
-                    charge: 0,
-                    hydrogens: 0,
-                    isotope: None,
-                    stereo: None,
-                });
-                attach(
-                    previous, index, order, explicit, direction, &atoms, &mut bonds,
+                let index = add_atom(
+                    SmilesAtom {
+                        element: "X".to_owned(),
+                        aromatic: false,
+                        charge: 0,
+                        hydrogens: 0,
+                        isotope: None,
+                        stereo: None,
+                    },
+                    previous,
+                    (order, explicit, direction),
+                    &mut atoms,
+                    &mut bonds,
+                    &mut orders,
                 );
                 previous = Some(index);
                 order = 1.0;
@@ -262,10 +265,13 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
             }
             _ => {
                 let (atom, width) = organic_atom(character, &mut characters)?;
-                let index = atoms.len();
-                atoms.push(atom);
-                attach(
-                    previous, index, order, explicit, direction, &atoms, &mut bonds,
+                let index = add_atom(
+                    atom,
+                    previous,
+                    (order, explicit, direction),
+                    &mut atoms,
+                    &mut bonds,
+                    &mut orders,
                 );
                 previous = Some(index);
                 order = 1.0;
@@ -283,20 +289,77 @@ pub fn parse_smiles(text: &str) -> Result<SmilesMolecule, Error> {
     if atoms.is_empty() {
         return Err(Error::InvalidInput("SMILES has no atoms".to_owned()));
     }
+    for (index, atom) in atoms.iter_mut().enumerate() {
+        let Some(raw) = atom.stereo else {
+            continue;
+        };
+        let neighbours = bonds.iter().filter_map(|bond| {
+            if bond.a == index {
+                Some(bond.b)
+            } else if bond.b == index {
+                Some(bond.a)
+            } else {
+                None
+            }
+        });
+        let canonical = canonical_ligands(atom.hydrogens, neighbours);
+        if let Some(original) = orders.get(index)
+            && let Some(parity) = canonical_parity(raw, original, &canonical)
+        {
+            atom.stereo = Some(parity);
+        }
+    }
     Ok(SmilesMolecule { atoms, bonds })
 }
 
-fn attach(
+fn add_atom(
+    atom: SmilesAtom,
     previous: Option<usize>,
-    index: usize,
-    order: f64,
-    explicit: bool,
-    direction: Option<bool>,
+    bond: (f64, bool, Option<bool>),
+    atoms: &mut Vec<SmilesAtom>,
+    bonds: &mut Vec<SmilesBond>,
+    orders: &mut Vec<Vec<ParsedLigand>>,
+) -> usize {
+    let index = atoms.len();
+    let (order, explicit, direction) = bond;
+    let ligands = initial_ligands(previous, atom.hydrogens);
+    atoms.push(atom);
+    orders.push(ligands);
+    if let Some(parent) = previous {
+        push_bond(parent, index, order, explicit, direction, atoms, bonds);
+        if let Some(list) = orders.get_mut(parent) {
+            list.push(ParsedLigand::Atom(index));
+        }
+    }
+    index
+}
+
+fn ring_step(
+    key: String,
+    current: usize,
+    bond: (f64, bool, Option<bool>),
+    rings: &mut std::collections::BTreeMap<String, (usize, Option<bool>)>,
     atoms: &[SmilesAtom],
     bonds: &mut Vec<SmilesBond>,
+    orders: &mut [Vec<ParsedLigand>],
 ) {
-    if let Some(previous) = previous {
-        push_bond(previous, index, order, explicit, direction, atoms, bonds);
+    let (order, explicit, direction) = bond;
+    if let Some((other, opening)) = rings.remove(&key) {
+        push_bond(
+            other,
+            current,
+            order,
+            explicit,
+            direction.or(opening),
+            atoms,
+            bonds,
+        );
+        resolve_ring(orders, other, &key, current);
+    } else {
+        rings.insert(key.clone(), (current, direction));
+        if let Some(list) = orders.get_mut(current) {
+            list.push(ParsedLigand::Ring(key));
+        }
     }
 }
 
@@ -326,171 +389,4 @@ fn inferred_order(atoms: &[SmilesAtom], a: usize, b: usize, order: f64, explicit
     let aromatic = atoms.get(a).is_some_and(|atom| atom.aromatic)
         && atoms.get(b).is_some_and(|atom| atom.aromatic);
     if aromatic { 1.5 } else { order }
-}
-
-fn organic_atom(
-    first: char,
-    characters: &mut std::iter::Peekable<std::str::Chars<'_>>,
-) -> Result<(SmilesAtom, usize), Error> {
-    if matches!(first, 'C' | 'c') && characters.peek() == Some(&'l') {
-        characters.next();
-        return Ok((
-            SmilesAtom {
-                element: "Cl".to_owned(),
-                aromatic: false,
-                charge: 0,
-                hydrogens: 0,
-                isotope: None,
-                stereo: None,
-            },
-            2,
-        ));
-    }
-    if matches!(first, 'B' | 'b') && characters.peek() == Some(&'r') {
-        characters.next();
-        return Ok((
-            SmilesAtom {
-                element: "Br".to_owned(),
-                aromatic: false,
-                charge: 0,
-                hydrogens: 0,
-                isotope: None,
-                stereo: None,
-            },
-            2,
-        ));
-    }
-    let (element, aromatic) = match first {
-        'B' | 'C' | 'N' | 'O' | 'P' | 'S' | 'F' | 'I' => (first.to_string(), false),
-        'b' | 'c' | 'n' | 'o' | 'p' | 's' => (first.to_ascii_uppercase().to_string(), true),
-        other => {
-            return Err(Error::InvalidInput(format!(
-                "unsupported SMILES atom {other:?}"
-            )));
-        }
-    };
-    Ok((
-        SmilesAtom {
-            element,
-            aromatic,
-            charge: 0,
-            hydrogens: 0,
-            isotope: None,
-            stereo: None,
-        },
-        1,
-    ))
-}
-
-fn bracket_atom(inner: &str) -> Result<SmilesAtom, Error> {
-    let mut characters = inner.chars().peekable();
-    let first = characters
-        .next()
-        .ok_or_else(|| Error::InvalidInput("empty bracket atom".to_owned()))?;
-    if first == '*' {
-        return Ok(SmilesAtom {
-            element: "X".to_owned(),
-            aromatic: false,
-            charge: 0,
-            hydrogens: 0,
-            isotope: None,
-            stereo: None,
-        });
-    }
-    let mut first_element = first;
-    let mut isotope = None;
-    if first.is_ascii_digit() {
-        let mut digits = String::new();
-        digits.push(first);
-        while let Some(next) = characters.peek().copied() {
-            if next.is_ascii_digit() {
-                digits.push(next);
-                characters.next();
-            } else {
-                break;
-            }
-        }
-        isotope = digits.parse::<u16>().ok();
-        first_element = characters
-            .next()
-            .ok_or_else(|| Error::InvalidInput("bad bracket element".to_owned()))?;
-    }
-    if !first_element.is_ascii_alphabetic() {
-        return Err(Error::InvalidInput("bad bracket element".to_owned()));
-    }
-    let aromatic = first_element.is_ascii_lowercase();
-    let mut element = String::new();
-    element.push(if aromatic {
-        first_element.to_ascii_uppercase()
-    } else {
-        first_element
-    });
-    while element.len() < 2 {
-        let Some(next) = characters.peek().copied() else {
-            break;
-        };
-        if !next.is_ascii_lowercase() {
-            break;
-        }
-        element.push(next);
-        characters.next();
-    }
-    if !element.chars().all(|value| value.is_ascii_alphabetic()) {
-        return Err(Error::InvalidInput("bad bracket element".to_owned()));
-    }
-    let mut hydrogens = 0u8;
-    let mut stereo = None;
-    let mut charge = 0;
-    let mut sign = 0;
-    while let Some(character) = characters.next() {
-        match character {
-            '@' => {
-                if characters.peek() == Some(&'@') {
-                    characters.next();
-                    stereo = Some(true);
-                } else {
-                    stereo = Some(false);
-                }
-            }
-            'H' => {
-                let mut count = 1u8;
-                if let Some(next) = characters.peek().copied()
-                    && next.is_ascii_digit()
-                {
-                    characters.next();
-                    count = next.to_digit(10).unwrap_or(1) as u8;
-                }
-                hydrogens = count;
-            }
-            '+' => {
-                if sign == 0 {
-                    charge = 1;
-                } else {
-                    charge += 1;
-                }
-                sign = 1;
-            }
-            '-' => {
-                if sign == 0 {
-                    charge = -1;
-                } else {
-                    charge -= 1;
-                }
-                sign = -1;
-            }
-            value if value.is_ascii_digit() && sign != 0 => {
-                charge = sign * value.to_digit(10).unwrap_or(0) as i32;
-                sign = 0;
-            }
-            _ => {}
-        }
-    }
-    Ok(SmilesAtom {
-        element,
-        aromatic,
-        charge,
-        hydrogens,
-        isotope,
-        stereo,
-    })
 }
