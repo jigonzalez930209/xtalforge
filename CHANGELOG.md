@@ -9,6 +9,10 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- CoRE MOF deduplication against pymatgen (Task 24.8.7): the 18-framework
+  CoRE MOF 2019 subset plus two translated copies reproduces pymatgen
+  StructureMatcher's exact partition (two paired classes and sixteen
+  singletons); the fixture records the input digests and reference groups.
 - Error taxonomy and limit validation (Task 24.14.5): `xtalforge_engines`
   exposes `Error::category()`, CLI error construction derives categories from
   stable codes, and Python/WASM `error_category` covers the complete code list
