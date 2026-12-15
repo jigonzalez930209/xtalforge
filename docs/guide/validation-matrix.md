@@ -344,7 +344,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_data` | parity | 24.8.5 | L0 | the MOF data bundle | 1e-12 count | ci | done |
 | `parity:mof_dataset` | parity | 24.8.6 | L0 | the MOF dataset fixture | 1e-12 count | ci | done |
 | `parity:mof_deconstruct` | parity | 24.8.4 | L0 | the MOF fixtures | 1e-12 relative | ci | done |
-| `parity:mof_deduplicate` | parity | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
+| `parity:mof_deduplicate` | parity | 24.8.7 | L0, L2 | pymatgen 2026.10.24 StructureMatcher | 0.5 difference count | ci | done |
 | `parity:mof_defects` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `parity:mof_descriptors` | parity | 24.9.1 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `parity:mof_disorder` | parity | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |

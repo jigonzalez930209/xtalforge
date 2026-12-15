@@ -344,7 +344,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_data` | parity | 24.8.5 | L0 | the MOF data bundle | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_dataset` | parity | 24.8.6 | L0 | the MOF dataset fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_deconstruct` | parity | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 relative | - | not measured |
-| `parity:mof_deduplicate` | parity | 24.8.7 | L0 | the MOF database fixtures | 0 | - | 1e-12 count | - | not measured |
+| `parity:mof_deduplicate` | parity | 24.8.7 | L0, L2 | pymatgen 2026.10.24 StructureMatcher | 0 | - | 0.5 difference count | - | not measured |
 | `parity:mof_defects` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_descriptors` | parity | 24.9.1 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_disorder` | parity | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
