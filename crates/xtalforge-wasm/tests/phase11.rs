@@ -37,6 +37,10 @@ fn structure_adds_hydrogens() {
 #[wasm_bindgen_test]
 fn sketch_and_fragments_and_substitution() {
     assert!(!sketch_roundtrip("c1ccccc1").unwrap_or_default().is_empty());
+    assert_eq!(
+        sketch_roundtrip("F[C@H](CCCC1C)1").expect("chiral sketch"),
+        "F[C@@H]1CCCC1C"
+    );
     let fragments = fragment_library_info().expect("fragments");
     let fragments: Value = serde_json::from_str(&fragments).expect("json");
     assert_eq!(fragments.as_array().map(Vec::len), Some(49));
