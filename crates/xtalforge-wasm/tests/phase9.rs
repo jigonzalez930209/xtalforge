@@ -18,6 +18,7 @@ use xtalforge_wasm::{
 };
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const MG_CIF: &str = include_str!("../../../tests/materials/mg.cif");
 const ZNO_CIF: &str = include_str!("../../../tests/materials/zno.cif");
 const QUARTZ_CIF: &str = include_str!("../../../tests/materials/quartz.cif");
 const SQS_CIF: &str = "data_sqs
@@ -97,6 +98,19 @@ fn miller_and_voronoi_exports_return_json() {
     let indices = unique_miller_indices(SI_CIF, "cif", "{\"max_index\":1}").expect("miller");
     let indices: Value = serde_json::from_str(&indices).expect("json");
     assert_eq!(indices.as_array().map(Vec::len), Some(3));
+    let hexagonal = unique_miller_indices(MG_CIF, "cif", r#"{"max_index":3,"symprec":0.01}"#)
+        .expect("hexagonal miller");
+    let hexagonal: Value = serde_json::from_str(&hexagonal).expect("json");
+    let hexagonal = hexagonal.as_array().expect("miller array");
+    assert_eq!(hexagonal.len(), 29);
+    assert!(hexagonal.iter().any(|index| {
+        index["hkl"] == serde_json::json!([1, 0, 0]) && index["multiplicity"] == 6
+    }));
+    assert!(
+        !hexagonal
+            .iter()
+            .any(|index| index["hkl"] == serde_json::json!([0, 1, 0]))
+    );
     let cells = voronoi(SI_CIF, "cif", 4.0).expect("voronoi");
     let cells: Value = serde_json::from_str(&cells).expect("json");
     assert_eq!(cells["cells"].as_array().map(Vec::len), Some(8));
