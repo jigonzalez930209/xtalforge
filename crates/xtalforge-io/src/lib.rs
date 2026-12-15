@@ -82,7 +82,7 @@ pub use stream::{
 pub use text::{decode_text, read_text};
 pub use trajectory::{
     Frame, Trajectory, XyzIndex, read_geo_end, read_lammps_dump, read_lammps_dump_with_types,
-    read_trajectory, read_trajectory_xyz, read_xdatcar, write_trajectory_xyz,
+    read_trajectory, read_trajectory_xyz, read_xdatcar, write_trajectory_xyz, write_xdatcar,
 };
 pub use vasp::{read_outcar, read_outcar_structure, read_vasprun, read_vasprun_structure};
 pub use xy::{PatternPoint, read_xy, write_xy};

@@ -189,6 +189,101 @@ pub fn write_trajectory_xyz(trajectory: &Trajectory) -> Result<String, Error> {
     Ok(out)
 }
 
+/// Writes a fixed-cell trajectory as a VASP XDATCAR.
+///
+/// The species order and counts follow the atom order in
+/// [`Trajectory::elements`]. Every frame must use the same cell and carry one
+/// fractional coordinate per element.
+///
+/// # Errors
+///
+/// Returns [`Error::InvalidInput`] for an empty trajectory, a missing or
+/// changing cell, mismatched atom counts or invalid fractional coordinates.
+pub fn write_xdatcar(trajectory: &Trajectory) -> Result<String, Error> {
+    let first = trajectory
+        .frames
+        .first()
+        .ok_or_else(|| Error::InvalidInput("an XDATCAR needs at least one frame".to_owned()))?;
+    if trajectory.elements.is_empty() {
+        return Err(Error::InvalidInput(
+            "an XDATCAR needs at least one atom".to_owned(),
+        ));
+    }
+    let matrix = trajectory
+        .lattice
+        .or(first.lattice)
+        .ok_or_else(|| Error::InvalidInput("an XDATCAR frame needs a lattice".to_owned()))?;
+    Lattice::new(matrix)?;
+    for frame in &trajectory.frames {
+        if frame.frac.len() != trajectory.elements.len() {
+            return Err(Error::InvalidInput(
+                "an XDATCAR frame must carry one coordinate per element".to_owned(),
+            ));
+        }
+        if let Some(lattice) = frame.lattice
+            && lattice
+                .iter()
+                .flatten()
+                .zip(matrix.iter().flatten())
+                .any(|(left, right)| (left - right).abs() > 1e-9)
+        {
+            return Err(Error::InvalidInput(
+                "an XDATCAR needs a fixed cell across all frames".to_owned(),
+            ));
+        }
+        if frame.frac.iter().flatten().any(|value| !value.is_finite()) {
+            return Err(Error::InvalidInput(
+                "XDATCAR coordinates must be finite".to_owned(),
+            ));
+        }
+    }
+    let mut groups: Vec<(String, usize)> = Vec::new();
+    for element in &trajectory.elements {
+        if let Some((last, count)) = groups.last_mut()
+            && last == element
+        {
+            *count += 1;
+        } else {
+            groups.push((element.clone(), 1));
+        }
+    }
+    let mut out = String::new();
+    out.push_str("xtalforge XDATCAR\n");
+    out.push_str("  1.0\n");
+    for row in matrix {
+        out.push_str(&format!(
+            "{:20.12} {:20.12} {:20.12}\n",
+            row[0], row[1], row[2]
+        ));
+    }
+    out.push_str(
+        &groups
+            .iter()
+            .map(|(element, _)| element.as_str())
+            .collect::<Vec<_>>()
+            .join(" "),
+    );
+    out.push('\n');
+    out.push_str(
+        &groups
+            .iter()
+            .map(|(_, count)| count.to_string())
+            .collect::<Vec<_>>()
+            .join(" "),
+    );
+    out.push('\n');
+    for (index, frame) in trajectory.frames.iter().enumerate() {
+        out.push_str(&format!("Direct configuration= {:6}\n", index + 1));
+        for point in &frame.frac {
+            out.push_str(&format!(
+                "{:20.12} {:20.12} {:20.12}\n",
+                point[0], point[1], point[2]
+            ));
+        }
+    }
+    Ok(out)
+}
+
 pub(crate) fn parse_info(comment: &str) -> BTreeMap<String, String> {
     let mut info = BTreeMap::new();
     let mut tokens = Vec::new();
