@@ -123,6 +123,84 @@ fn mof_identity_descriptors_and_edits_run() {
 }
 
 #[test]
+fn mof_database_fetch_uses_cached_archives_and_checks_digests() {
+    let root = std::env::temp_dir().join(format!("xtalforge-mof-fetch-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(&root).expect("cache directory");
+    let path = root.to_string_lossy().into_owned();
+    let digest = "0eb3e36bfb24dcd9bb1d1bece1531216b59539a8fde17ee80224af0653c92aa3";
+    std::fs::write(root.join("core-mof.zip"), b"archive").expect("core cache");
+
+    let value = json(run(&[
+        "--json",
+        "mof",
+        "database",
+        "fetch",
+        "https://example.invalid/core.zip",
+        "--cache",
+        &path,
+        "--offline",
+        "--sha256",
+        digest,
+    ]));
+    assert_eq!(value["from_cache"], true);
+    assert_eq!(value["bytes"], 7);
+    assert_eq!(value["sha256"], digest);
+    assert!(
+        value["path"]
+            .as_str()
+            .is_some_and(|target| target.ends_with("core-mof.zip"))
+    );
+
+    std::fs::write(root.join("qmof.zip"), b"archive").expect("qmof cache");
+    let value = json(run(&[
+        "--json",
+        "mof",
+        "database",
+        "fetch",
+        "https://example.invalid/qmof.zip",
+        "--cache",
+        &path,
+        "--offline",
+        "--sha256",
+        digest,
+        "--kind",
+        "qmof",
+    ]));
+    assert_eq!(value["from_cache"], true);
+    assert!(
+        value["path"]
+            .as_str()
+            .is_some_and(|target| target.ends_with("qmof.zip"))
+    );
+
+    let output = run(&[
+        "--json",
+        "mof",
+        "database",
+        "fetch",
+        "https://example.invalid/core.zip",
+        "--cache",
+        &path,
+        "--offline",
+        "--sha256",
+        &"0".repeat(64),
+    ]);
+    assert!(!output.status.success());
+    let error: serde_json::Value =
+        serde_json::from_slice(&output.stderr).expect("error JSON on stderr");
+    assert_eq!(error["error"]["code"], "invalid_input");
+    assert_eq!(error["error"]["category"], "input");
+    assert!(
+        error["error"]["message"]
+            .as_str()
+            .is_some_and(|text| text.contains("SHA-256 mismatch")),
+        "{error}"
+    );
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
 fn mof_modifications_adsorption_and_deduplication_run() {
     let root = std::env::temp_dir().join(format!("xtalforge-mof-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
