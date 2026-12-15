@@ -45,10 +45,23 @@ larger facets, as the construction requires.
 
 ## Adsorption sites
 
-The top layer is the set of atoms within a fractional tolerance of the maximum
-`z`. Top sites sit on each surface atom; bridge sites at the midpoint of two
-surface atoms within `1.25 * (r_i + r_j)` covalent radii; hollow sites at the
-centroid of three pairwise-bonded surface atoms. Duplicate sites are removed
-by position. `place_molecule` translates the molecule centroid to the site
-plus an offset along the surface normal and appends its atoms in the slab
-cell.
+The one-layer search follows pymatgen's `AdsorbateSiteFinder`. The surface
+normal is the cross product of the first two lattice vectors. Atoms within
+0.9 Angstrom of the highest normal projection are surface atoms; projected
+in-plane duplicates within 0.05 fractional coordinates are removed, keeping
+the highest atom. Top sites are those surface atoms. A 5x5 supercell of the
+surface layer is projected into an orthonormal frame and triangulated with a
+2D Delaunay triangulation. Bridge candidates are the opposite-edge midpoints
+of every triangle; hollow candidates are triangle centroids whose three
+corners are all acute (`cosine >= 1e-5`). Bridge and hollow candidates keep
+fractional `x` and `y` strictly between 1 and 4, are near-deduplicated in
+periodic fractional coordinates with `tolerance`, wrapped into the cell and
+deduplicated under the slab space group at `symprec = 0.1 Angstrom`. Every
+site is then shifted `2` Angstrom along the surface normal. `place_molecule`
+translates the molecule centroid to the site plus an offset along the surface
+normal and appends its atoms in the slab cell.
+
+When `TerminationOptions::site_layers` is greater than one, the additional
+layers use the covalent per-layer path of Task 17.3.2: bridge sites sit
+between surface atoms within `1.25 * (r_i + r_j)` covalent radii and hollow
+sites at centroids of three pairwise-bonded surface atoms.
