@@ -316,6 +316,14 @@ essential release, then `0.x.y`).
   the pymatgen volume-normalized RMS is compared at 1e-4 A and the Kabsch
   coordinates at 1e-10.
 
+### Changed
+
+- Repository hygiene: the five source and test files that exceeded the
+  500-line rule were split or compacted (polyhedron face helpers, the matcher
+  Hungarian solver, the Python package entry point and the Phase 1 Python and
+  CLI test modules), and the stale carbon atomic-mass assertion in the scalar
+  tests now uses the current 12.011 value. `scripts/check-rules.sh` passes.
+
 ### Breaking
 
 - `MagneticDataset` gained the `bns_number` field; Rust struct literals must
