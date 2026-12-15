@@ -21,6 +21,7 @@
 
 pub mod evolutionary;
 mod evolutionary_check;
+mod evolutionary_crossover;
 pub mod functionalize;
 pub mod geometry;
 pub mod lowdim;

@@ -25,6 +25,7 @@ use xtalforge_core::{Error, Site, Structure, StructureBuilder};
 use xtalforge_ff::{CalculatorOptions, Minimizer, OptimizeOptions, UffCalculator, minimize};
 use xtalforge_symmetry::{MatcherOptions, match_structures};
 
+use crate::evolutionary_crossover::crossover;
 use crate::random::{RandomSearchOptions, SearchCalculator, SearchHit, random_search_with};
 use crate::rng::SplitMix64;
 
@@ -278,7 +279,9 @@ pub fn evolutionary_search_with(
                 converged: relaxed.converged,
                 duplicate: false,
             };
-            if !is_duplicate(&result.structure, &parents, &options.matcher)? {
+            if !is_duplicate(&result.structure, &parents, &options.matcher)?
+                && !is_duplicate(&result.structure, &children, &options.matcher)?
+            {
                 children.push(result);
             } else {
                 duplicates += 1;
@@ -358,67 +361,6 @@ fn summarize(
 
 fn atom_count(structure: &Structure) -> Result<usize, Error> {
     Ok(structure.p1()?.atoms.len())
-}
-
-fn crossover(
-    first: &Structure,
-    second: &Structure,
-    rng: &mut SplitMix64,
-) -> Result<Structure, Error> {
-    let first_p1 = first.p1()?;
-    let second_p1 = second.p1()?;
-    let count = first_p1.atoms.len().min(second_p1.atoms.len());
-    let normal = normalize([
-        rng.range(-1.0, 1.0),
-        rng.range(-1.0, 1.0),
-        rng.range(-1.0, 1.0),
-    ]);
-    let offset = rng.range(-0.5, 0.5);
-    let split = count / 2;
-    let mut first_atoms = first_p1.atoms.clone();
-    let mut second_atoms = second_p1.atoms.clone();
-    first_atoms.sort_by(|left, right| {
-        signed_distance(left.frac, normal, offset)
-            .total_cmp(&signed_distance(right.frac, normal, offset))
-    });
-    second_atoms.sort_by(|left, right| {
-        signed_distance(left.frac, normal, offset)
-            .total_cmp(&signed_distance(right.frac, normal, offset))
-    });
-    let mut builder = StructureBuilder::new("crossover", first_p1.lattice);
-    let mut label = 0usize;
-    for atom in first_atoms.iter().take(split) {
-        label += 1;
-        builder = builder.site(Site::new(
-            format!("{}{label}", atom.element),
-            &atom.element,
-            atom.frac,
-        )?);
-    }
-    for atom in second_atoms.iter().take(count - split) {
-        label += 1;
-        let cart = second_p1.lattice.to_cart(atom.frac);
-        let frac = first_p1.lattice.to_frac(cart);
-        builder = builder.site(Site::new(
-            format!("{}{label}", atom.element),
-            &atom.element,
-            frac,
-        )?);
-    }
-    builder.build()
-}
-
-fn signed_distance(frac: [f64; 3], normal: [f64; 3], offset: f64) -> f64 {
-    normal[0] * (frac[0] - offset) + normal[1] * (frac[1] - offset) + normal[2] * (frac[2] - offset)
-}
-
-fn normalize([x, y, z]: [f64; 3]) -> [f64; 3] {
-    let norm = (x * x + y * y + z * z).sqrt();
-    if norm < 1e-9 {
-        [1.0, 0.0, 0.0]
-    } else {
-        [x / norm, y / norm, z / norm]
-    }
 }
 
 fn mutate(
