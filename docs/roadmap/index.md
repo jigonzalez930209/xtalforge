@@ -97,11 +97,14 @@ closing task and the measured size where one exists, rather than hiding it.
   `scripts/reference/campaign/` (Task 24.0.7 still needs the full-archive
   rerun). The 72-CIF Crystal-Builder corpus and its 21-CIF COD subset are
   bundled with the repository.
-- GSAS-II is not installed, so the GSAS-II profile, Le Bail/Pawley, Rietveld,
-  neutron and magnetic-powder cross-checks stay open (Tasks 24.5.12, 24.5.14,
-  24.5.15, 24.10.3 and 24.10.7). Their pymatgen/L1/synthetic-truth comparisons
-  pass against the recorded fixtures (2.5e-15 electron, 7e-14 degree neutron
-  positions, 1e-3 intensity targets as applicable).
+- GSAS-II is available for the neutron cross-check (Task 24.10.7 closed:
+  GSAS-II 5.7.3 matches NaCl, Si, CaF2 and LiH positions and normalized
+  intensities in `validation_neutron_gsas.rs`); the GSAS-II profile,
+  Le Bail/Pawley, Rietveld and magnetic-powder cross-checks stay open
+  (Tasks 24.5.12, 24.5.14, 24.5.15 and 24.10.3). Their pymatgen/L1/
+  synthetic-truth comparisons pass against the recorded fixtures (2.5e-15
+  electron, 7e-14 degree neutron positions, 1e-3 intensity targets as
+  applicable).
 - NIST SRM measured patterns, NIST ISODB isotherms, IZA framework data,
   RRUFF/AMCSD data and MAGNDATA downloads beyond the committed 46 entries are
   not bundled (Task 24.1.5). The reference-molecule fixture covers 17

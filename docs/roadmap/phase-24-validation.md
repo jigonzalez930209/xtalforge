@@ -1561,12 +1561,22 @@ Rules:
   (the last with the negative H scattering length) at 1.5406 A. The
   reflection positions match pymatgen's `NDCalculator` at 7.1e-14 degrees
   and the Lorentz-corrected normalized intensities at 1.5e-15 relative.
-  GSAS-II is not installed; its independent neutron simulation is tracked
-  as Task 24.10.7.
-- [ ] 24.10.7 GSAS-II neutron cross-check
+  The independent GSAS-II simulation is in Task 24.10.7.
+- [x] 24.10.7 GSAS-II neutron cross-check
   Description: repeat the neutron powder comparison with GSAS-II on the
   same four structures once GSAS-II is available. The pymatgen
   `NDCalculator` check already passes in `validation_neutron_powder.rs`.
+  Result: GSAS-II 5.7.3 (package revision 5851) ran the four P1 cells through
+  `GSASIIscriptable` at 1.5406 A in
+  `scripts/reference/materials/neutron_powder_gsas.py`, writing
+  `tests/reference/materials/neutron_powder_gsas.json` (with the neutron table
+  and pymatgen fixture as verified inputs). The generator pins Uiso = 0, zero
+  shift 0 and the NIST scattering lengths of `neutron.json` so the two codes
+  share model inputs rather than GSAS-II's updated default H/Li/Si/Cl atom
+  table. `validation_neutron_gsas.rs` matches all reflection families of NaCl,
+  Si, CaF2 and LiH: positions within 1e-4 degree (measured <1e-12), d-spacing
+  within 1e-6 A (measured <1e-12), multiplicities exact and normalized
+  intensities within 1e-3 relative (measured <1e-10).
 - [x] 24.10.2 Electron diffraction
   Description: `electron_diffraction` against pymatgen `TEMCalculator` for
   several zone axes (spot positions 1e-4 Å⁻¹, kinematic intensities 1e-3).
