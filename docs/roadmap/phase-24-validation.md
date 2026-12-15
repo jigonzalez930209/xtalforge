@@ -1606,12 +1606,22 @@ Rules:
   `scalar_average_raman_activity_tensor` after its two-point
   `(V / 4 pi) (eps_+ - eps_-) / (2 dQ)` tensor construction. The package was
   cloned locally for the reference run; its code is not redistributed.
-- [ ] 24.10.6 Magnetic orderings
+- [x] 24.10.6 Magnetic orderings
   Description: `magnetic_orderings` counts and symmetry-distinct
   configurations against pymatgen `MagneticStructureEnumerator` (exact).
-  Result (partial): the CLI, Rust, Python and WASM magnetic-ordering rows are
-  backed by the magnetic-ordering and phase 19 tests. The pymatgen enumerator
-  comparison remains open.
+  Result: `tests/reference/materials/magnetic_orderings.json` (from
+  `scripts/reference/materials/magnetic_orderings.py` and the input cells in
+  `tests/materials/magnetic_orderings.json`) records pymatgen 2026.10.24
+  `MagneticStructureEnumerator` output for hcp Fe, rutile MnO2 and a
+  low-symmetry P1 two-iron cell with `automatic=False`,
+  `truncate_by_symmetry=False` and `transformation_kwargs={"max_cell_size":1}`
+  so the enumerator keeps the primitive two-site cell and its ferromagnetic
+  and antiferromagnetic strategies cover the fixed-cell sign classes.
+  `validation_magnetic_orderings.rs` matches the count exactly (2), maps the
+  pymatgen configurations back onto the input site order and matches every
+  moment configuration at 1e-9 and the ferro/antiferro kind. The existing
+  Rust, CLI, Python and WASM magnetic-ordering tests remain the surface
+  coverage for the larger sign-pattern enumeration and ranking.
 
 ## Task 24.11 — Builders, generation and search
 
