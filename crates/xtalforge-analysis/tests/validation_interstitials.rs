@@ -46,7 +46,16 @@ fn interstitial_sites_match_pymatgen_analysis_defects() {
             ));
             continue;
         }
-        let dataset = detect_symmetry(&structure, SymmetryOptions::default()).unwrap();
+        // CIF coordinate rounding needs the same 0.05 A symprec as the
+        // generator so quartz keeps its six operations.
+        let dataset = detect_symmetry(
+            &structure,
+            SymmetryOptions {
+                symprec: 0.05,
+                ..SymmetryOptions::default()
+            },
+        )
+        .unwrap();
         for position in expected {
             let frac = [
                 position[0].as_f64().unwrap(),
@@ -67,7 +76,7 @@ fn interstitial_sites_match_pymatgen_analysis_defects() {
     }
     let _ = record(Measurement::new(
         "interstitials",
-        "six catalogue materials",
+        "eight catalogue materials",
         "L2",
         "pymatgen-analysis-defects 2026.10.24",
         "mismatched_cases",
@@ -80,5 +89,5 @@ fn interstitial_sites_match_pymatgen_analysis_defects() {
         failures.len(),
         failures.join("\n")
     );
-    assert!(compared >= 6);
+    assert!(compared >= 8);
 }
