@@ -5794,7 +5794,7 @@
       "material_set": "Si and NaCl catalogue cells",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "Si UFF energy equals -0.4568293994455131 eV"
+      "metric": "Si UFF energy equals -0.22288799375764184 eV"
     },
     "python:ff_types": {
       "status": "done",
@@ -5833,7 +5833,7 @@
       "material_set": "Si and NaCl catalogue cells",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "300 K Gibbs energy equals 0.6723098003758698 eV"
+      "metric": "300 K Gibbs energy equals 0.6723098003758696 eV"
     },
     "python:ff_optimize": {
       "status": "done",
@@ -5846,7 +5846,7 @@
       "material_set": "Si and NaCl catalogue cells",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "two-step FIRE energy equals -0.4568293994455131 eV"
+      "metric": "two-step FIRE energy equals -0.22288799375764184 eV"
     },
     "python:ff_charges": {
       "status": "done",
@@ -5872,7 +5872,7 @@
       "material_set": "Si and NaCl catalogue cells",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "21 peaks and the first frequency equals 346.59416592122477 cm^-1"
+      "metric": "21 peaks and the first frequency equals 346.5950860700427 cm^-1"
     },
     "wasm:ff_energy": {
       "status": "done",

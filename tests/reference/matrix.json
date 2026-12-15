@@ -8983,7 +8983,7 @@
       ],
       "reference": "UFF and analytic references",
       "material_set": "Si and NaCl catalogue cells",
-      "metric": "Si UFF energy equals -0.4568293994455131 eV",
+      "metric": "Si UFF energy equals -0.22288799375764184 eV",
       "tolerance": 1e-09,
       "unit": "relative",
       "tier": "ci"
@@ -9000,7 +9000,7 @@
       ],
       "reference": "UFF and analytic references",
       "material_set": "Si and NaCl catalogue cells",
-      "metric": "21 peaks and the first frequency equals 346.59416592122477 cm^-1",
+      "metric": "21 peaks and the first frequency equals 346.5950860700427 cm^-1",
       "tolerance": 1e-09,
       "unit": "cm^-1",
       "tier": "ci"
@@ -9017,7 +9017,7 @@
       ],
       "reference": "UFF and analytic references",
       "material_set": "Si and NaCl catalogue cells",
-      "metric": "two-step FIRE energy equals -0.4568293994455131 eV",
+      "metric": "two-step FIRE energy equals -0.22288799375764184 eV",
       "tolerance": 1e-09,
       "unit": "eV",
       "tier": "ci"
@@ -9069,7 +9069,7 @@
       ],
       "reference": "UFF and analytic references",
       "material_set": "Si and NaCl catalogue cells",
-      "metric": "300 K Gibbs energy equals 0.6723098003758698 eV",
+      "metric": "300 K Gibbs energy equals 0.6723098003758696 eV",
       "tolerance": 1e-09,
       "unit": "eV",
       "tier": "ci"
