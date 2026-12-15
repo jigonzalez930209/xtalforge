@@ -57,13 +57,27 @@ temperature, some uphill moves. The objective is
 
 ## Interfaces
 
-Zur-McGill matching enumerates integer 2x2 supercells of the two in-plane
-cells up to `max_index`, rejects determinants that leave the area bound,
-and compares the transformed lengths and angles. A match requires the maximum
-relative length mismatch and the angle mismatch to stay inside the tolerances;
-matches are ranked by strain and then area.
+Zur-McGill matching follows pymatgen's `ZSLGenerator`. Each pair of in-plane
+lattice rows is mapped to an orthonormal 2D frame that preserves lengths,
+angles and orientation. Candidate area multiples whose area ratio is within
+`area_ratio_tolerance` (0.09 by default, in either direction) are enumerated
+up to `max_area` (400 A^2 by default). Supercells use the Hermite form
+`[[i, j], [0, n / i]]` for every factor `i` of `n` and `0 <= j < n / i`; the
+transformed vectors are reduced with the Zur-McGill algorithm. A pair matches
+when both relative length mismatches `|s|/|f| - 1` are within
+`length_tolerance` (0.03), the relative angle mismatch is within
+`angle_ratio_tolerance` (0.01), and the optional absolute degree cap
+`angle_tolerance` holds. Results report the transformation matrices, reduced
+vectors, match area, maximum strain and angle mismatch. `max_index = 0`
+(default) leaves the transformation entries unbounded; a positive value caps
+every entry. The validation fixture compares the complete match sets against
+pymatgen on square, strained rectangular, hexagonal graphene/h-BN and tilted
+cells.
 
-Stacking maps the film Cartesian coordinates onto the substrate in-plane
-cell (which applies the film strain), places the film `gap` Angstrom above the
-substrate and adds the requested vacuum. The in-plane shift is a translation
-in substrate fractional coordinates.
+Stacking places the substrate bottom at height zero, maps film in-plane
+fractional coordinates onto the substrate `a` and `b` vectors (applying the
+film strain), and starts the film `gap` Angstrom above the highest substrate
+atom. The combined `c` length is the substrate thickness plus gap plus film
+thickness plus `vacuum`, with the film top exactly `vacuum` below the cell
+top. The in-plane `shift` translates the film in substrate fractional
+coordinates.
