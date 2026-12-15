@@ -77,6 +77,18 @@ def case() -> dict:
         phonon.run_qpoints([q])
         values = phonon.get_qpoints_dict()["frequencies"][0]
         frequencies.append([float(value) * THzToCm for value in values])
+    even = Phonopy(
+        unitcell,
+        supercell_matrix=[[2, 0, 0], [0, 2, 0], [0, 0, 2]],
+    )
+    even.generate_displacements(distance=0.01)
+    even.forces = [lj_forces(sc) for sc in even.supercells_with_displacements]
+    even.produce_force_constants()
+    even_frequencies = []
+    for q in Q_POINTS:
+        even.run_qpoints([q])
+        values = even.get_qpoints_dict()["frequencies"][0]
+        even_frequencies.append([float(value) * THzToCm for value in values])
     phonon.run_mesh([4, 4, 4])
     phonon.run_thermal_properties(t_min=TEMPERATURE, t_max=TEMPERATURE, t_step=1.0)
     thermal = phonon.get_thermal_properties_dict()
@@ -110,6 +122,10 @@ def case() -> dict:
         "supercell": [SUPERCELL, SUPERCELL, SUPERCELL],
         "q_points": Q_POINTS,
         "frequencies": frequencies,
+        "even_supercell": {
+            "supercell": [2, 2, 2],
+            "frequencies": even_frequencies,
+        },
         "force_constant_00": phonon.force_constants[0, 0].tolist(),
         "mesh_frequencies": mesh_frequencies,
         "mesh_weights": mesh_weights,
