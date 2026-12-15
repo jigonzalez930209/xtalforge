@@ -138,6 +138,39 @@ fn feature_validation_commands_run() {
     ]));
     assert_eq!(sqs["n_atoms"], 8);
 
+    let multi_sqs = directory.join("multi-sqs.cif");
+    std::fs::write(
+        &multi_sqs,
+        "data_sqs\n_cell_length_a 4\n_cell_length_b 4\n_cell_length_c 4\n\
+         _cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 90\n\
+         loop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n\
+         _atom_site_fract_y\n_atom_site_fract_z\n_atom_site_occupancy\n\
+         Na1 Na 0 0 0 0.5\nK1 K 0 0 0 0.5\nCli Cl 0.5 0.5 0.5 0.5\n\
+         Br1 Br 0.5 0.5 0.5 0.5\n",
+    )
+    .expect("multi sqs");
+    let multi = first_json(run(&[
+        "--json",
+        "features",
+        "sqs",
+        multi_sqs.to_str().expect("utf8"),
+        "--multicomponent",
+        "--supercell",
+        "2,1,1",
+        "--seed",
+        "17",
+        "--iterations",
+        "200",
+    ]));
+    assert_eq!(multi["n_atoms"], 4);
+    assert_eq!(multi["assignment"].as_array().map(Vec::len), Some(4));
+    assert_eq!(multi["species"].as_array().map(Vec::len), Some(4));
+    assert!(
+        multi["pair_shells"]
+            .as_array()
+            .is_some_and(|items| !items.is_empty())
+    );
+
     let hull = directory.join("hull.json");
     std::fs::write(
         &hull,
