@@ -7,17 +7,26 @@ Murnaghan (1944); Voigt (1889), Reuss (1929) and Hill (1952).
 ## Elastic tensor
 
 The stiffness is the derivative of the stress with respect to an engineering
-strain. For each Voigt component `j`, two structures are built with
-`+epsilon` and `-epsilon`:
+strain, using Voigt order `(xx, yy, zz, yz, xz, xy)` and engineering shear
+strains `gamma = 2 epsilon`. For each Voigt component `j`, two structures are
+built with `+epsilon` and `-epsilon`:
 
 ```
 C_ij = (sigma_i(+epsilon) - sigma_i(-epsilon)) / (2 epsilon)
 ```
 
 The stress comes from the engine's analytic stress (GPa); UFF is the native
-default, and any `Calculator` that reports stress can be used. The matrix is
-symmetrized as `(C_ij + C_ji)/2` to remove finite-difference noise. The
-compliance `S = C^-1` gives the Reuss moduli,
+default, and any `Calculator` that reports stress can be used. Cubic,
+hexagonal and tetragonal (groups 89-142) crystals probe only the independent
+uniaxial and shear directions (2, 3 and 4 components instead of 6) and
+reconstruct the full symmetric matrix from the elastic-symmetry constraints;
+lower-symmetry systems keep all six probes. The matrix is symmetrized as
+`(C_ij + C_ji)/2` to remove finite-difference noise. With `relax_ions` on,
+each strained cell is relaxed in its fractional coordinates with L-BFGS before
+the stress is read, giving the relaxed-ion tensor; the default keeps the
+coordinates fixed (clamped-ion).
+
+The compliance `S = C^-1` gives the Reuss moduli,
 
 ```
 B_R = 1 / (S11 + S22 + S33 + 2 (S12 + S13 + S23))
@@ -27,9 +36,13 @@ G_R = 15 / (4 (S11 + S22 + S33) - 4 (S12 + S13 + S23)
 
 and the Voigt moduli use the stiffness directly. The Hill values are the
 arithmetic means; Young's modulus and Poisson's ratio follow from
-`E = 9 B G / (3 B + G)` and `nu = (3 B - 2 G) / (2 (3 B + G))`. The stability
-flag is a Cholesky factorization of the stiffness: positive definiteness is
-the Born criterion in this approximation.
+`E = 9 B G / (3 B + G)` and `nu = (3 B - 2 G) / (2 (3 B + G))`. The universal
+anisotropy index is `A^U = 5 G_V/G_R + B_V/B_R - 6` (zero for an isotropic
+solid). Born stability is reported per lattice system: explicit inequalities
+for cubic, hexagonal, tetragonal and orthorhombic classes, and the positive
+definiteness of the 6x6 stiffness for trigonal, monoclinic and triclinic
+classes. The legacy `stable` flag is the triclinic positive-definiteness
+result.
 
 ## Equation of state
 

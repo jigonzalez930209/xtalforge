@@ -181,7 +181,7 @@ fails when an export has no row or a `done` row has no test.
 | Phonon thermal properties | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 ThermalProperties | 2e-6 relative free energy; 1e-5 entropy | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Analytic 1D chain | `sqrt(4k/m) sin(pi q)` | L1 | 1e-8 cm^-1 | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
 | Crystal graphs | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 get_all_neighbors | exact edge sets and images, 1e-9 A distances on five cells | `crates/xtalforge-ml/tests/validation_graphs.rs` |
-| Elastic moduli | `tests/reference/materials/elastic.json` | pymatgen 2026.10.24 ElasticTensor | 1e-9 relative on cubic, hexagonal and triclinic C_ij | `crates/xtalforge-ff/tests/validation_elastic.rs` |
+| Elastic moduli | `tests/reference/materials/elastic.json` | pymatgen 2026.10.24 ElasticTensor | 1e-9 relative on cubic, hexagonal and triclinic C_ij; LJ fcc analytic constants and Cauchy 1e-6 | `crates/xtalforge-ff/tests/validation_elastic.rs`, `elastic_completeness.rs` |
 | Optimizer pressure | analytic `stress = -P I` | L0 on UFF silicon at 1 GPa | 0.01 GPa; held angles exact | `crates/xtalforge-ff/tests/validation_cell_pressure.rs` |
 | Ewald | `tests/reference/materials/ewald.json` | pymatgen 2026.10.24 EwaldSummation | 1e-7 relative on six ionic crystals | `crates/xtalforge-ff/tests/validation_ewald_pymatgen.rs` |
 | Interstitials | `tests/reference/materials/interstitials.json` | pymatgen-analysis-defects 2026.10.24 | count and symmetry-equivalent positions 1e-2 Angstrom on eight materials | `crates/xtalforge-analysis/tests/validation_interstitials.rs` |
