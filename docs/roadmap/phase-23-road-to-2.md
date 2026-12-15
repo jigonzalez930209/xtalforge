@@ -321,10 +321,17 @@ named in the acceptance line.
   workflows) accepts `progress=` and honours `KeyboardInterrupt`; `tqdm`
   integration when installed. Removes the "Python progress callbacks" parity
   exception. Finishes the remaining part of 12.1.4.
-- [ ] 23.3.2 GIL release and parallel batch
+- [x] 23.3.2 GIL release and parallel batch
   Description: `xtalforge.batch.*` releases the GIL and runs in parallel with
   results in input order (rule 6); a test compares 1 and N threads byte for
   byte. Finishes the 12.2.3 note.
+  Result: the Python bindings for `read`, `detect_symmetry` and `pxrd` release
+  the GIL with `py.detach`, and `xtalforge.batch` dispatches items through a
+  bounded `ThreadPoolExecutor` while preserving input order. `read`,
+  `detect_symmetry` and `pxrd` accept `threads=`; `test_usability.py` compares
+  1 and 4 threads byte for byte for all three helpers and checks ordering and
+  the positive-thread error. A GIL-release probe ticks concurrently while a
+  200-item batch runs.
 - [ ] 23.3.3 `sci-form` GFN methods on every surface
   Description: CLI flag, Python and WASM calculator selection for the
   in-process GFN0/GFN1/GFN2 methods; removes that parity exception.

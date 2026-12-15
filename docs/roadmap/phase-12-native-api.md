@@ -53,9 +53,8 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
   Description: `xtalforge.batch.read(paths)`, `batch.detect_symmetry`,
   `batch.pxrd` releasing the GIL and running in parallel, returning lists in
   input order (rule 6).
-  Note: the batch helpers preserve input order and accept
-  `pxrd(..., threads=)`; GIL release and parallel batch execution move with
-  12.1.4.
+  Note: the batch helpers preserve input order and accept `threads=`;
+  GIL release and parallel execution closed in Task 23.3.2.
 
 ## Task 12.3 — JavaScript/TypeScript object API
 
