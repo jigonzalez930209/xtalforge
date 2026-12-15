@@ -118,7 +118,7 @@ compares this table with the symbols each surface actually exports.
 | `special_quasirandom` | 9 | done | done | done | done | SQS generation with pair and triplet correlations (Task 9.5.3) |
 | `lattice_matches` | 9 | done | done | done | done | Zur-McGill 2D lattice matching (Task 9.5.4) |
 | `stack_slabs` | 9 | done | done | done | done | Heterostructure stacking (Task 9.5.4) |
-| `elastic_tensor` | 9 | done | done | done | done | Stress finite differences, Voigt-Reuss-Hill moduli (Task 9.6.1) |
+| `elastic_tensor` | 9 | done | done | done | done | Symmetry-reduced and relaxed-ion stress finite differences, Voigt-Reuss-Hill moduli, Born stability and universal anisotropy (Tasks 9.6.1/23.2.7) |
 | `eos_fit` | 9 | done | done | done | done | Birch-Murnaghan, Vinet and Murnaghan fits (Task 9.6.2); Rust `fit_eos`, CLI `features eos` |
 | `convex_hull` | 9 | done | done | done | done | Formation energies and hull distances (Task 9.6.3) |
 | `mof_check` | 10 | done | done | done | done | MOF quality checker (Task 10.1.1); CLI `mof check` |

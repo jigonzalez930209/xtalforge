@@ -179,13 +179,20 @@ heterostructure stacking with a gap, in-plane shift and vacuum.
 
 ### `elastic_tensor`
 
-Applies the six Voigt strains with a central difference, reads the analytic
-stress of any `Calculator`, symmetrizes the 6x6 stiffness, inverts it to the
-compliance and reports Voigt, Reuss and Hill moduli, Young's modulus,
-Poisson's ratio and a positive-definiteness stability flag.
+Applies central-difference Voigt strains, reads the analytic stress of any
+`Calculator`, symmetrizes the 6x6 stiffness and reports Voigt, Reuss and Hill
+moduli, Young's modulus, Poisson's ratio, the universal anisotropy index
+`A^U = 5 G_V/G_R + B_V/B_R - 6`, and a Born stability report with criteria for
+the crystal's lattice system. Cubic, hexagonal and tetragonal crystals use
+the symmetry-reduced strain set by default; pass `--no-symmetry-reduce` to
+probe all six Voigt components. `--relax-ions` relaxes the fractional
+coordinates in every strained cell for the relaxed-ion tensor; the default is
+the clamped-ion tensor.
 
 ```bash
 xtalforge features elastic si.cif --strain 0.005
+xtalforge features elastic si.cif --relax-ions --force-tolerance 1e-3 --max-steps 200
+xtalforge features elastic si.cif --no-symmetry-reduce
 ```
 
 ### `eos_fit`
