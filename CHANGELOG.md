@@ -18,6 +18,14 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Interfaces against pymatgen and hand-built stacks (Task 24.6.6):
+  `lattice_matches` now follows `ZSLGenerator` (area multiples, Hermite
+  transformation matrices, reduced vectors, pymatgen default tolerances) and
+  matches five square, rectangular, hexagonal and tilted cells at 1e-9
+  relative. `stack_slabs` now preserves substrate geometry, maps the film
+  through its fractional in-plane coordinates, and produces the exact gap,
+  total cell height and fractional registry verified against hand-built
+  references. Binding defaults use the ZSL tolerances and unbounded matrices.
 - Miller indices against pymatgen (Task 24.6.1): `unique_miller_indices`
   now searches the holohedry of the unit-volume reciprocal lattice and uses
   pymatgen's candidate ordering and family test. The 35-material fixture
