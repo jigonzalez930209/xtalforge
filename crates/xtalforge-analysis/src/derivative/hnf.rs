@@ -1,8 +1,11 @@
-//! Hermite-normal-form supercell helper and coordinate expansion.
+//! Hermite-normal-form supercells, lattice point groups and coordinate expansion.
 
-use std::collections::BTreeSet;
+#![allow(clippy::indexing_slicing, clippy::needless_range_loop)] // fixed 3x3 integer kernels
 
-use xtalforge_core::{Error, Lattice};
+use std::collections::{BTreeMap, BTreeSet};
+
+use xtalforge_core::{Error, Lattice, Site, StructureBuilder};
+use xtalforge_symmetry::{SymmetryOptions, detect_symmetry};
 
 /// Largest HNF index accepted by [`hnf_supercells`].
 pub const MAX_HNF_INDEX: u32 = 128;
@@ -89,6 +92,172 @@ pub(super) fn supercell_positions(
         }
     }
     Ok(positions)
+}
+
+/// The integer rotations of a Bravais lattice in the parent fractional basis.
+///
+/// The returned matrices act on column fractional coordinates (`x' = R x`).
+pub(super) fn lattice_point_group(lattice: &Lattice) -> Result<Vec<[[i32; 3]; 3]>, Error> {
+    let dummy = StructureBuilder::new("lattice", *lattice)
+        .site(Site::new("H0", "H", [0.0, 0.0, 0.0])?)
+        .build()?;
+    let dataset = detect_symmetry(&dummy, SymmetryOptions::default())?;
+    let mut rotations: BTreeSet<[[i32; 3]; 3]> = BTreeSet::new();
+    for operation in &dataset.operations {
+        rotations.insert(operation.rotation());
+    }
+    Ok(rotations.into_iter().collect())
+}
+
+/// Picks one HNF representative for every superlattice orbit of one index.
+pub(super) fn orbit_representatives(
+    index: u32,
+    rotations: &[[[i32; 3]; 3]],
+) -> Result<Vec<[[i32; 3]; 3]>, Error> {
+    let matrices = hnf_supercells(index)?;
+    let index_of: BTreeMap<[[i32; 3]; 3], usize> = matrices
+        .iter()
+        .copied()
+        .enumerate()
+        .map(|(position, matrix)| (matrix, position))
+        .collect();
+    let mut seen = vec![false; matrices.len()];
+    let mut representatives = Vec::new();
+    for (position, matrix) in matrices.iter().copied().enumerate() {
+        if seen[position] {
+            continue;
+        }
+        seen[position] = true;
+        representatives.push(matrix);
+        for rotation in rotations {
+            let Some(transformed) = rotate_hnf(matrix, *rotation) else {
+                continue;
+            };
+            if let Some(other) = index_of.get(&transformed) {
+                seen[*other] = true;
+            }
+        }
+    }
+    Ok(representatives)
+}
+
+/// Canonical row-Hermite key of a unimodular orbit of one integer matrix.
+pub(super) fn canonical_hnf_orbit(
+    matrix: [[i32; 3]; 3],
+    rotations: &[[[i32; 3]; 3]],
+) -> Option<[[i32; 3]; 3]> {
+    let reduced = row_hnf(matrix.map(|row| row.map(i64::from)))?;
+    let mut best = reduced;
+    for rotation in rotations {
+        if let Some(transformed) = rotate_hnf(reduced, *rotation)
+            && transformed < best
+        {
+            best = transformed;
+        }
+    }
+    Some(best)
+}
+
+pub(super) fn rotate_hnf(matrix: [[i32; 3]; 3], rotation: [[i32; 3]; 3]) -> Option<[[i32; 3]; 3]> {
+    let mut product = [[0_i64; 3]; 3];
+    for row in 0..3 {
+        for column in 0..3 {
+            let mut value = 0_i64;
+            for shared in 0..3 {
+                // The row action of `x' = R x` is `x' = x R^T`.
+                value += i64::from(matrix[row][shared]) * i64::from(rotation[column][shared]);
+            }
+            product[row][column] = value;
+        }
+    }
+    row_hnf(product)
+}
+
+/// Whether a parent-lattice rotation preserves the supercell row lattice.
+pub(super) fn preserves_supercell(matrix: [[i32; 3]; 3], rotation: [[i32; 3]; 3]) -> bool {
+    let Some(canonical) = row_hnf(matrix.map(|row| row.map(i64::from))) else {
+        return false;
+    };
+    rotate_hnf(matrix, rotation) == Some(canonical)
+}
+
+/// Row Hermite normal form with positive diagonal and upper off-diagonal
+/// entries reduced modulo the diagonal below them.
+pub(super) fn row_hnf(mut matrix: [[i64; 3]; 3]) -> Option<[[i32; 3]; 3]> {
+    for column in 0..3 {
+        loop {
+            let mut pivot: Option<(usize, i64)> = None;
+            for row in column..3 {
+                let value = matrix[row][column];
+                if value != 0 && pivot.is_none_or(|(_, current)| value.abs() < current) {
+                    pivot = Some((row, value.abs()));
+                }
+            }
+            let (pivot_row, _) = pivot?;
+            if pivot_row != column {
+                matrix.swap(column, pivot_row);
+            }
+            if matrix[column][column] < 0 {
+                for value in &mut matrix[column] {
+                    *value = -*value;
+                }
+            }
+            let pivot_value = matrix[column][column];
+            let mut changed = false;
+            for row in (column + 1)..3 {
+                let entry = matrix[row][column];
+                if entry == 0 {
+                    continue;
+                }
+                let quotient = entry.div_euclid(pivot_value);
+                if quotient != 0 {
+                    let source = matrix[column];
+                    for (target, value) in matrix[row].iter_mut().zip(source) {
+                        *target -= quotient * value;
+                    }
+                }
+                if matrix[row][column] != 0 {
+                    changed = true;
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+        if matrix[column][column] < 0 {
+            for value in &mut matrix[column] {
+                *value = -*value;
+            }
+        }
+        let pivot_value = matrix[column][column];
+        for row in 0..column {
+            let entry = matrix[row][column];
+            if entry == 0 {
+                continue;
+            }
+            let quotient = entry.div_euclid(pivot_value);
+            if quotient != 0 {
+                let source = matrix[column];
+                for (target, value) in matrix[row].iter_mut().zip(source) {
+                    *target -= quotient * value;
+                }
+            }
+        }
+    }
+    let mut output = [[0_i32; 3]; 3];
+    for row in 0..3 {
+        for column in 0..3 {
+            let value = matrix[row][column];
+            if value < i64::from(i32::MIN) || value > i64::from(i32::MAX) {
+                return None;
+            }
+            output[row][column] = value as i32;
+        }
+    }
+    if output[0][0] == 0 || output[1][1] == 0 || output[2][2] == 0 {
+        return None;
+    }
+    Some(output)
 }
 
 fn position_key(frac: [f64; 3]) -> [i64; 3] {
