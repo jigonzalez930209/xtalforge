@@ -144,13 +144,22 @@ fn wulff_and_adsorption_exports() {
 
     let sites = adsorption_sites(SLAB_CIF, "cif", 0.05).expect("sites");
     let sites: Value = serde_json::from_str(&sites).expect("json");
-    assert_eq!(sites.as_array().map(Vec::len), Some(2));
+    let entries = sites.as_array().expect("sites");
+    assert_eq!(entries.len(), 6);
+    let top = entries.iter().filter(|site| site["kind"] == "top").count();
+    let bridge = entries
+        .iter()
+        .filter(|site| site["kind"] == "bridge")
+        .count();
+    let hollow = entries
+        .iter()
+        .filter(|site| site["kind"] == "hollow")
+        .count();
+    assert_eq!((top, bridge, hollow), (2, 4, 0));
     assert!(
-        sites
-            .as_array()
-            .expect("sites")
+        entries
             .iter()
-            .all(|site| site["kind"] == "top")
+            .all(|site| (site["position"][2].as_f64().unwrap_or(0.0) - 8.0).abs() < 1e-9)
     );
 }
 
