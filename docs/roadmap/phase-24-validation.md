@@ -1062,15 +1062,33 @@ Rules:
   the reference generator; `validation_interstitials.rs` matches all eight
   materials at 1e-2 Angstrom.
 
-- [ ] 24.6.4 Orderings and derivative structures
+- [x] 24.6.4 Orderings and derivative structures
   Description: `orderings`, `derivative_structures`, `disorder` against
   enumlib (pymatgen `EnumerateStructureTransformation`) for fcc, bcc and hcp
   binaries and ternaries up to cell size 8: counts exact, and equal to the
   published Hart-Forcade tables (L3); the Ewald ranking against pymatgen
   `OrderDisorderedStructureTransformation` (same order, energies 1e-8).
-  Result (partial): the Rust, Python, WASM and CLI `orderings`,
-  `derivative_structures` and `disorder` rows are backed by their tests. The
-  enumlib and Ewald comparisons remain open.
+  Result: `tests/reference/materials/derivatives_enumlib.json` (from
+  `scripts/reference/materials/derivatives_enumlib.py`) records enumlib 2.0.6
+  `part` counts for fcc/bcc binary and ternary parents through index 8 and hcp
+  binary/ternary parents through index 4 (8 atoms per cell), equal to
+  Hart-Forcade Tables V/VII (PRB 77, 224115) and Table II (PRB 80, 014120) for
+  hcp binary; pymatgen `EnumerateStructureTransformation` fixed-occupancy
+  counts; pymatgen composition, density and occupancy data for `disorder`; and
+  six ranked `OrderDisorderedStructureTransformation` Ewald energies on a
+  Na/Ca/Cl cell. `validation_derivatives.rs` matches all counts exactly,
+  occupancies/composition at 1e-6, density at 1e-4 relative (atomic-mass table
+  difference) and energies in the same order at 1e-8 eV absolute (observed
+  ~1e-9 eV). `derivative_structures` gained `DerivativeMode`
+  (`occupancy`/`full`/`part`, exposed as CLI `--mode`, Python `mode=` and WASM
+  trailing `mode`) with parent point-group HNF orbits, parent-derived
+  supercell stabilizers, a superperiodic filter and exact stabilizer symmetry
+  counts; global fixed-occupancy counts match pymatgen. `orderings` now
+  groups by occupancy composition, rounds summed occupancies to integer counts
+  (and vacancies), prefers explicit site charges and refuses inconsistent
+  occupancies; pymatgen fixed-charge ranking matches. The analysis Ewald sum
+  uses `libm::erfc`, the CODATA constant and accuracy-driven splitting to
+  reach ~1e-9 eV against pymatgen.
 - [x] 24.6.5 Special quasirandom structures
   Description: `special_quasirandom`: the correlation functions of the
   xtalforge SQS evaluated by icet's `ClusterSpace` equal the ones xtalforge
