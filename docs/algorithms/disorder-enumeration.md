@@ -38,10 +38,14 @@ survivors, not a post-hoc symmetry count.
 
 The binary SQS search keeps its pair/triplet correlation objective.
 Multicomponent SQS adds a target for each pair, triplet and quadruplet shell
-and an explicit seed. The greedy search proposes swaps, keeps the swap that
-reduces the summed squared deviation and never accepts a worse target; the
-reported correlations are the achieved values, so a caller can see the
-residual. Determinism comes from the seed and the fixed site order.
+and an explicit seed. It accepts any number of disorder groups (sublattices)
+and split positions: each group is expanded and shuffled independently with
+its own species counts, swaps stay inside one group, and the shell
+correlation is the cluster average product of each site's centred occupation
+variable of its active species. The greedy search proposes swaps, keeps the
+swap that reduces the summed squared deviation and never accepts a worse
+target; the reported correlations are the achieved values, so a caller can
+see the residual. Determinism comes from the seed and the fixed site order.
 
 ## Cluster expansion
 
