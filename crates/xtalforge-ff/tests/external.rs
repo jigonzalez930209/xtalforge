@@ -50,6 +50,8 @@ fn dftb_writer_contains_the_required_blocks() {
     assert!(text.contains("SCC = Yes"));
     assert!(text.contains("Analysis {"), "{text}");
     assert!(text.contains("PrintForces = Yes"), "{text}");
+    assert!(text.contains("Options {"), "{text}");
+    assert!(text.contains("WriteResultsTag = Yes"), "{text}");
     assert!(text.contains("H = \"s\""));
     assert!(text.contains("O = \"p\""));
 
@@ -130,6 +132,28 @@ TOTAL CHARGE        -0.000000000000 e
     assert!((result.forces[1][1] + 0.2 * 51.4220674763).abs() < 1e-6);
     assert!(result.stress.is_none());
     assert!(parse_xtb_output("TOTAL ENERGY nonsense Eh\n").is_err());
+}
+
+#[test]
+fn xtb_parser_reads_a_gradient_file_block() {
+    let text = "\
+TOTAL ENERGY        -5.000000000000 Eh
+$grad
+  cycle = 1 SCF energy = -5.0 |dE/dxyz| = 0.1
+    0.0 0.0 0.0 O
+    1.0 0.0 0.0 H
+ 0.002 -0.001 0.0
+ -0.002 0.001 0.0
+$end
+";
+    let result = parse_xtb_output(text).unwrap();
+    assert_eq!(result.forces.len(), 2);
+    assert!((result.forces[0][0] + 0.002 * 51.422_067_476_3).abs() < 1e-6);
+    assert!((result.forces[1][1] + 0.001 * 51.422_067_476_3).abs() < 1e-6);
+    let bad = "TOTAL ENERGY -5.0 Eh\n$grad\n1.0 0.0 0.0 H\nNaN 0.0 0.0\n$end\n";
+    assert!(parse_xtb_output(bad).is_err());
+    let empty = "TOTAL ENERGY -5.0 Eh\n$grad\n1.0 0.0 0.0 H\n$end\n";
+    assert!(parse_xtb_output(empty).is_err());
 }
 
 #[test]
@@ -224,6 +248,11 @@ fn writers_reject_bad_inputs() {
         ..XtbOptions::default()
     };
     assert!(write_xtb_input(&water(), &bad_xtb).is_err());
+    let fractional = XtbOptions {
+        charge: 0.5,
+        ..XtbOptions::default()
+    };
+    assert!(write_xtb_input(&water(), &fractional).is_err());
     let bad_orca = OrcaOptions {
         multiplicity: 0,
         ..OrcaOptions::default()
