@@ -9,6 +9,10 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Model-based command undo (Task 24.14.7): 24 seeded 24-step command
+  sequences mixing atom, bond, lattice, supercell, transform and snapshot
+  edits on a document with an explicit bond undo to the exact initial
+  structure and redo to the final structure.
 - Node entry and Web Worker contracts (Task 24.14.7): `js/node.js` now
   initializes the WASM module synchronously for Node and calls the real
   snake-case structure methods, round-tripping CIF, POSCAR and JSON files.
