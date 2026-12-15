@@ -87,3 +87,13 @@ def test_mof_open_metal_sites_and_descriptors() -> None:
     descriptors = xtalforge.mof_descriptors(MOF5)
     assert descriptors["metals"] == ["Zn"]
     assert descriptors["n_atoms"] == 106
+
+
+def test_mof_functionalization_and_dataset() -> None:
+    functionalized = xtalforge.mof_functionalize(MOF5, group="amino", fraction=0.1)
+    assert functionalized["n_sites"] == 106
+    dataset = xtalforge.mof_dataset(
+        ["pcu"], ["Zn4O"], ["benzene"], limit=1, relax=False
+    )
+    assert len(dataset["records"]) == 1
+    assert dataset["built"] == 1
