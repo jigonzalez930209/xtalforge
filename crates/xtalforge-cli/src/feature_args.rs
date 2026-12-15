@@ -435,5 +435,8 @@ pub enum FeatureAction {
         /// Maximum number of structures.
         #[arg(long, default_value_t = 8)]
         max: usize,
+        /// Labeling convention: occupancy, full or part.
+        #[arg(long, default_value = "occupancy")]
+        mode: String,
     },
 }

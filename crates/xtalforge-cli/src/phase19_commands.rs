@@ -90,11 +90,15 @@ pub(crate) fn feature(cli: &Cli, action: &FeatureAction) -> Result<(), CliError>
             path,
             max_index,
             max,
+            mode,
         } => {
             let structure = input::read_structure_path(path).map_err(CliError::core)?;
+            let mode = xtalforge::analysis::DerivativeMode::parse(mode)
+                .map_err(|error| CliError::input(error.to_string()))?;
             let options = xtalforge::analysis::DerivativeOptions {
                 max_index: *max_index,
                 max_structures: *max,
+                mode,
                 ..xtalforge::analysis::DerivativeOptions::default()
             };
             let derivatives = xtalforge::analysis::derivative_structures(&structure, &options)
