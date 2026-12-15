@@ -308,7 +308,16 @@ fn cleanup_lists_close_contacts() {
         ..PrepareOptions::default()
     };
     let report = prepare(&calculator, &structure, &options).unwrap();
-    assert!(!report.close_contacts.is_empty());
+    assert_eq!(report.close_contacts.len(), 1);
+    let contact = &report.close_contacts[0];
+    assert_eq!(contact.i, 0);
+    assert_eq!(contact.j, 1);
+    assert_eq!(contact.elements, ["H".to_owned(), "H".to_owned()]);
+    assert!(
+        (contact.distance - 0.8).abs() < 1e-9,
+        "{}",
+        contact.distance
+    );
 }
 
 #[test]

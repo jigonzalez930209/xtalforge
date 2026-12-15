@@ -168,7 +168,12 @@ fn a_real_engine_runs_only_when_it_is_installed() {
     let outcome = try_run_engine(EngineKind::Xtb, &water(), &options, cancel_flag()).unwrap();
     match outcome {
         EngineRunStatus::Completed(result) => {
-            assert!(result.energy.is_finite());
+            assert!(
+                result.energy < -100.0,
+                "xTB water energy {} eV is not a molecular total energy",
+                result.energy
+            );
+            assert_eq!(result.forces.len(), 3);
         }
         other => panic!("xTB was probed as available but the run gave {other:?}"),
     }
