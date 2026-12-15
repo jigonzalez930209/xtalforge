@@ -207,7 +207,10 @@ fn diamond_is_periodic_and_symmetric() {
     assert_eq!(model.n_angles(), 48);
     assert_eq!(model.n_torsions(), 144);
     assert_eq!(model.n_inversions(), 0);
-    assert!((model.energy().unwrap() - 1.720_045_716_9).abs() < 1e-6);
+    // The periodic van der Waals term applies half weight to self-image
+    // pairs so that a supercell energy is the repeat count times the cell
+    // energy.
+    assert!((model.energy().unwrap() - 1.908_774_965_6).abs() < 1e-6);
     let (_, forces) = model.energy_forces().unwrap();
     let maximum = forces
         .iter()
