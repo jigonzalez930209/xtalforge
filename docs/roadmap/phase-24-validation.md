@@ -1827,13 +1827,36 @@ Rules:
   pseudopotentials and `nstep = 0` (exit 0, `JOB DONE.`), and both LAMMPS
   inputs run through real `lmp` 2025.07.22 with `run 0` (exit 0). Covered by
   `crates/xtalforge-engines/tests/validation_inputs.rs`.
-- [ ] 24.12.2 Output parsers and electronic structure
+- [x] 24.12.2 Output parsers and electronic structure
   Description: `engine_outputs` and `engine_electronic` on recorded outputs
   from pymatgen's and ASE's test files (licence permitting) and the real
   runs of 24.7.8: energies, forces, stress, magnetization, band structures,
   gaps, effective masses and DOS identical to pymatgen/ASE parsers (exact
   values, identical arrays).
-  Result (partial): the Rust engine-output and electronic rows are backed by parsers.rs and electronic.rs. The pymatgen/ASE fixture comparisons remain open.
+  Result: `tests/reference/materials/engine_outputs.json` (from
+  `scripts/reference/materials/engine_outputs.py`) records four unmodified
+  test outputs in `crates/xtalforge-engines/tests/fixtures/engines/external/`:
+  ASE 3.29.0 `OUTCAR_example_1` and pymatgen 2026.10.24
+  `OUTCAR.vasp.6.2.0.gz`, `vasprun.indirect.xml.gz` and
+  `vasprun.static.xml.gz`. Every scalar and array matches pymatgen/ASE at
+  1e-12 relative: energies, forces, stresses (GPa = VASP kB * 0.1 = the
+  negative of ASE stress / GPa), Fermi levels, Fe magnetization 2.191 uB,
+  k-points and weights, eigenvalues and occupations, indirect/direct gaps
+  and VBM/CBM indices, total and spin-resolved DOS grids and integrated DOS,
+  and effective masses from an independent NumPy least-squares fit at
+  1e-12 relative. Parser fixes found by the campaign: OUTCAR falls back to
+  `POTCAR` element lines when `TITEL` is absent and accepts negative
+  coordinate rows in force blocks; OUTCAR energy uses `energy(sigma->0)`
+  per ionic frame; OUTCAR magnetization uses the `tot` column; the vasprun
+  XML reader unwraps the outer `<set>` around eigenvalues and DOS, reads
+  Fermi/DOS inside `<calculation>` and exposes spin-up/spin-down DOS
+  channels; and the parabolic fit requires strictly increasing path
+  coordinates only inside its fit window so band-path breaks do not block a
+  local mass. The existing real DFTB+ 25.1 methane and xTB 6.8 methane/water
+  campaign runs remain covered by the external-parser tests in
+  `xtalforge-ff`; this fixture adds the full pymatgen/ASE field comparison.
+  The Rust, Python and WASM rows stay backed by their parser, electronic and
+  surface tests.
 - [x] 24.12.3 Job scripts
   Description: `engine_jobs` scripts pass `shellcheck` and the scheduler
   syntax checks available offline; failure patterns tested on recorded
