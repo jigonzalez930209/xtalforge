@@ -85,7 +85,7 @@ pub struct SubstitutionCandidate {
     pub from_radius: f64,
     /// Radius of the proposed ion.
     pub to_radius: f64,
-    /// Relative radius difference.
+    /// Symmetric relative radius difference, `|r_to - r_from| / max(r_from, r_to)`.
     pub mismatch: f64,
 }
 
@@ -134,7 +134,8 @@ pub fn substitution_candidates(
             if options.same_charge && charge != 0 && ion.charge != charge {
                 continue;
             }
-            let mismatch = (ion.radius - original.radius).abs() / original.radius.max(1e-6);
+            let mismatch =
+                (ion.radius - original.radius).abs() / original.radius.max(ion.radius).max(1e-6);
             if mismatch > options.radius_tolerance {
                 continue;
             }

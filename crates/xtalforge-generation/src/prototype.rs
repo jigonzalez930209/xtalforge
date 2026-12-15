@@ -25,6 +25,23 @@ use crate::geometry::evaluate_template;
 
 const PROTOTYPES_JSON: &str = include_str!("../data/prototypes.json");
 
+/// Legacy short labels accepted by [`build_prototype`] for compatibility.
+const LEGACY_ALIASES: [(&str, &str); 6] = [
+    ("B8", "B8_1"),
+    ("D03", "D0_3"),
+    ("E1", "E2_1"),
+    ("L10", "L1_0"),
+    ("L12", "L1_2"),
+    ("L21", "L2_1"),
+];
+
+fn matches_label(canonical: &str, requested: &str) -> bool {
+    canonical.eq_ignore_ascii_case(requested)
+        || LEGACY_ALIASES.iter().any(|(alias, label)| {
+            requested.eq_ignore_ascii_case(alias) && canonical.eq_ignore_ascii_case(label)
+        })
+}
+
 #[derive(Debug, Clone, Deserialize)]
 struct PrototypeFile {
     prototypes: Vec<Prototype>,
@@ -131,6 +148,10 @@ pub fn prototype_names() -> Result<Vec<String>, Error> {
 
 /// Builds one prototype by label.
 ///
+/// The labels are the AFLOW spelling (`B8_1`, `D0_3`, `E2_1`, `L1_0`, `L1_2`,
+/// `L2_1`). The former short aliases (`B8`, `D03`, `E1`, `L10`, `L12`, `L21`)
+/// are still accepted and resolve to the canonical entry.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for an unknown label or invalid scale, and
@@ -144,7 +165,7 @@ pub fn build_prototype(label: &str, options: &PrototypeOptions) -> Result<Struct
     let library = prototype_library()?;
     let prototype = library
         .iter()
-        .find(|prototype| prototype.label.eq_ignore_ascii_case(label))
+        .find(|prototype| matches_label(&prototype.label, label))
         .ok_or_else(|| {
             Error::InvalidInput(format!(
                 "unknown prototype `{label}`; known labels: {}",
