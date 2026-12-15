@@ -907,11 +907,31 @@ Rules:
   tests; the remaining 200-seed campaign and family-ranking fix are tracked
   in Task 24.5.16.
 
-- [ ] 24.5.16 Automatic family ranking and 200-seed calibration
+- [x] 24.5.16 Automatic family ranking and 200-seed calibration
   Description: fix the automatic pipeline so exact cubic Si and hexagonal ZnO
   reach their true family and cell, then run the 200 seeded Poisson patterns
   and check the z-score mean and standard deviation. The tetragonal pipeline
   already passes in `validation_automatic.rs`.
+  Result: `index_pattern` now caps completeness at 95 %, removes overfit
+  cells whose mean position error is more than a tenth of the tolerance above
+  the best cell in their completeness class, removes cells whose `M20` is
+  below one twentieth of the best in the class, and matches lines in a
+  tolerance-padded `Q` window while keeping `M20`, `F_N` and `coverage` in
+  the observed range. The general ranking uses error class (mean error within
+  20 %, 40 % or 60 % of tolerance), completeness class, highest symmetry,
+  coverage, `M20`, volume and `F_N`; the golden and unit indexing tests match
+  equivalent lattices by Niggli parameters. Diagonal integer supercells are
+  dropped before ranking. `run_automatic` refines every detected peak and takes
+  the Pawley result from the first ranked leading-cell row, so exact cubic Si
+  and hexagonal ZnO return their true cells (Si a = 5.4309 A; ZnO a = 3.2416,
+  c = 5.1875 A), families (cubic, hexagonal) and space-group classes including
+  227 and 186; `validation_automatic.rs` covers both.
+  `refine_phase` uses 1e-4 central-difference steps for position, zero, cell,
+  width and texture (1e-3 for ADP/occupancy) and floors the reduced
+  chi-squared covariance scaling at one; the coarse 0.01 A cell step had
+  inflated cell esds about eightfold. `test_refine_calibration.py` refines 200
+  seeded Poisson Si patterns (seeds 0..199) and checks the `cell.0` z-scores
+  have |mean| <= 0.15 and |std - 1| <= 0.15.
 
 ## Task 24.6 — Surfaces, defects, disorder and thermodynamic fits
 
