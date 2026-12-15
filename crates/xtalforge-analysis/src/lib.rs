@@ -102,7 +102,8 @@ pub use dataset::{DATASET_VERSION, Dataset, DatasetMetadata, DatasetRecord, Prop
 pub use dedup::{DedupGroup, DedupOptions, DedupReport, DedupResult, deduplicate};
 pub use defects::{DefectKind, PointDefect, interstitials, substitutions, vacancies};
 pub use derivative::{
-    DerivativeOptions, DerivativeStructure, MAX_HNF_INDEX, derivative_structures, hnf_supercells,
+    DerivativeMode, DerivativeOptions, DerivativeStructure, MAX_HNF_INDEX, derivative_structures,
+    hnf_supercells,
 };
 pub use descriptors::{
     CompositionFeatures, CoulombMatrix, CoulombMatrixOptions, MAX_SOAP_FEATURES, MAX_SOAP_L,
