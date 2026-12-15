@@ -1,0 +1,479 @@
+{
+  "generator": "scripts/reference/materials/derivatives_enumlib.py",
+  "tool_versions": {
+    "enumlib": "2.0.6",
+    "pymatgen": "2026.10.24",
+    "spglib": "2.8.0"
+  },
+  "command": "python scripts/reference/materials/derivatives_enumlib.py",
+  "inputs": [
+    {
+      "path": "tests/materials/alloy_bcc_binary.cif",
+      "sha256": "6e4f9bfc67df0e15aa3d185ad74ad74d1afbcc2b25adc194e0bd08d6604f08e2"
+    },
+    {
+      "path": "tests/materials/alloy_bcc_ternary.cif",
+      "sha256": "7248af3c7f75bdf5b17c1e656bcabc2fbd721167ef5698e2a4cb8010f62702f1"
+    },
+    {
+      "path": "tests/materials/alloy_fcc_binary.cif",
+      "sha256": "b411d946cfd8ccbe27fc4d1f52618b3b49a49a37399602bdc4f83aaad97b94a9"
+    },
+    {
+      "path": "tests/materials/alloy_fcc_ternary.cif",
+      "sha256": "f82f5ebce1d97dc38169a14fbb8b9b722caf97a2dcb7e51daeafd6f79d42725b"
+    },
+    {
+      "path": "tests/materials/alloy_hcp_binary.cif",
+      "sha256": "8a8840f7d85edd6d77aae1b441d435b03f16bc1493e4e88bd22d510b8acfda05"
+    },
+    {
+      "path": "tests/materials/alloy_hcp_ternary.cif",
+      "sha256": "11976b4e85b7fa8b3141c61268e820b5aead6ec78ec614c52b006c768c59a666"
+    },
+    {
+      "path": "tests/materials/ordering_disordered.cif",
+      "sha256": "3d87bf0168eba3b8dcb92969b1b3f2acfcb0f0e8edd3a2aa089d9d2e1b4d30aa"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "composition_absolute": 1e-06,
+    "count_exact": 0.5,
+    "density_relative": 0.0001,
+    "ewald_absolute": 1e-08,
+    "occupancy_absolute": 1e-06
+  },
+  "cases": [
+    {
+      "name": "fcc-binary",
+      "file": "tests/materials/alloy_fcc_binary.cif",
+      "max_index": 8,
+      "part_counts": {
+        "1": 0,
+        "2": 2,
+        "3": 3,
+        "4": 12,
+        "5": 14,
+        "6": 50,
+        "7": 52,
+        "8": 229
+      },
+      "published_part_counts": {
+        "2": 2,
+        "3": 3,
+        "4": 12,
+        "5": 14,
+        "6": 50,
+        "7": 52,
+        "8": 229
+      },
+      "occupancy_counts": {
+        "2": 2,
+        "4": 5,
+        "6": 20,
+        "8": 94
+      },
+      "disorder": {
+        "n_sites": 1,
+        "composition": [
+          {
+            "element": "K",
+            "amount": 0.5
+          },
+          {
+            "element": "Na",
+            "amount": 0.5
+          }
+        ],
+        "density": 3.2218645235397623,
+        "sites": [
+          {
+            "frac": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.5
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fcc-ternary",
+      "file": "tests/materials/alloy_fcc_ternary.cif",
+      "max_index": 8,
+      "part_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 3,
+        "4": 13,
+        "5": 23,
+        "6": 130,
+        "7": 197,
+        "8": 1267
+      },
+      "published_part_counts": {
+        "3": 3,
+        "4": 13,
+        "5": 23,
+        "6": 130,
+        "7": 197,
+        "8": 1267
+      },
+      "occupancy_counts": {
+        "3": 3,
+        "6": 100
+      },
+      "disorder": {
+        "n_sites": 1,
+        "composition": [
+          {
+            "element": "K",
+            "amount": 0.333333333333
+          },
+          {
+            "element": "Li",
+            "amount": 0.333333333333
+          },
+          {
+            "element": "Na",
+            "amount": 0.333333333333
+          }
+        ],
+        "density": 2.3880305506361212,
+        "sites": [
+          {
+            "frac": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Li",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.333333333333
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bcc-binary",
+      "file": "tests/materials/alloy_bcc_binary.cif",
+      "max_index": 8,
+      "part_counts": {
+        "1": 0,
+        "2": 2,
+        "3": 3,
+        "4": 12,
+        "5": 14,
+        "6": 50,
+        "7": 52,
+        "8": 229
+      },
+      "published_part_counts": {
+        "2": 2,
+        "3": 3,
+        "4": 12,
+        "5": 14,
+        "6": 50,
+        "7": 52,
+        "8": 229
+      },
+      "occupancy_counts": {
+        "2": 2,
+        "4": 5,
+        "6": 20,
+        "8": 94
+      },
+      "disorder": {
+        "n_sites": 1,
+        "composition": [
+          {
+            "element": "K",
+            "amount": 0.5
+          },
+          {
+            "element": "Na",
+            "amount": 0.5
+          }
+        ],
+        "density": 1.6109322617399477,
+        "sites": [
+          {
+            "frac": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.5
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bcc-ternary",
+      "file": "tests/materials/alloy_bcc_ternary.cif",
+      "max_index": 8,
+      "part_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 3,
+        "4": 13,
+        "5": 23,
+        "6": 130,
+        "7": 197,
+        "8": 1267
+      },
+      "published_part_counts": {
+        "3": 3,
+        "4": 13,
+        "5": 23,
+        "6": 130,
+        "7": 197,
+        "8": 1267
+      },
+      "occupancy_counts": {
+        "3": 3,
+        "6": 100
+      },
+      "disorder": {
+        "n_sites": 1,
+        "composition": [
+          {
+            "element": "K",
+            "amount": 0.333333333333
+          },
+          {
+            "element": "Li",
+            "amount": 0.333333333333
+          },
+          {
+            "element": "Na",
+            "amount": 0.333333333333
+          }
+        ],
+        "density": 1.1940152752958741,
+        "sites": [
+          {
+            "frac": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Li",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.333333333333
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "hcp-binary",
+      "file": "tests/materials/alloy_hcp_binary.cif",
+      "max_index": 4,
+      "part_counts": {
+        "1": 1,
+        "2": 7,
+        "3": 30,
+        "4": 163
+      },
+      "published_part_counts": {
+        "2": 7,
+        "3": 30,
+        "4": 163
+      },
+      "occupancy_counts": {
+        "1": 1,
+        "2": 4,
+        "3": 10,
+        "4": 68
+      },
+      "disorder": {
+        "n_sites": 2,
+        "composition": [
+          {
+            "element": "K",
+            "amount": 1.0
+          },
+          {
+            "element": "Na",
+            "amount": 1.0
+          }
+        ],
+        "density": 1.1391011263294022,
+        "sites": [
+          {
+            "frac": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.5
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.5
+              }
+            ]
+          },
+          {
+            "frac": [
+              0.6666666666666666,
+              0.3333333333333333,
+              0.5
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.5
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "hcp-ternary",
+      "file": "tests/materials/alloy_hcp_ternary.cif",
+      "max_index": 4,
+      "part_counts": {
+        "1": 0,
+        "2": 7,
+        "3": 72,
+        "4": 945
+      },
+      "published_part_counts": {},
+      "occupancy_counts": {
+        "3": 57
+      },
+      "disorder": {
+        "n_sites": 2,
+        "composition": [
+          {
+            "element": "K",
+            "amount": 0.666666666666
+          },
+          {
+            "element": "Li",
+            "amount": 0.666666666666
+          },
+          {
+            "element": "Na",
+            "amount": 0.666666666666
+          }
+        ],
+        "density": 0.8442962980175281,
+        "sites": [
+          {
+            "frac": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Li",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.333333333333
+              }
+            ]
+          },
+          {
+            "frac": [
+              0.6666666666666666,
+              0.3333333333333333,
+              0.5
+            ],
+            "occupants": [
+              {
+                "element": "K",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Li",
+                "occupancy": 0.333333333333
+              },
+              {
+                "element": "Na",
+                "occupancy": 0.333333333333
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ewald-orderings",
+      "file": "tests/materials/ordering_disordered.cif",
+      "charges": {
+        "Na": 1,
+        "Ca": 2,
+        "Cl": -1
+      },
+      "n_orderings": 6,
+      "energies_ev": [
+        -81.53466142629456,
+        -78.51227116288217,
+        -77.86480193432192,
+        -77.47161401383184,
+        -75.26085520585782,
+        -74.74036068959435
+      ]
+    }
+  ]
+}
