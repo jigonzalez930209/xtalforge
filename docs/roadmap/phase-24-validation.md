@@ -1974,10 +1974,24 @@ Rules:
   the UFF van der Waals term now gives self-image pairs half weight so
   supercell energies are exact multiples of the primitive-cell energy (the
   diamond periodic anchor updates from 1.7200457169 to 1.9087749656 eV).
-- [ ] 24.14.4 Determinism
+- [x] 24.14.4 Determinism
   Description: every matrix row run with `--threads 1` and `--threads N`,
   twice, and native versus WASM for the `ci` subset: bitwise identical or
   documented ≤ 1e-12 differences with the reason.
+  Result: `scripts/check-determinism.sh` runs the shared surface reference
+  cases (98 fields over eight docs samples, porosity, MOF assembly, Le Bail,
+  Pawley, Rietveld, automatic powder analysis and the parallel UFF MOF-5
+  energy) with `--threads 1` and `--threads 4`, twice each on the CLI and
+  Python surfaces, and twice on WASM. Repeated runs and both thread counts
+  are byte-identical, and native CLI/Python versus WASM has a maximum
+  absolute difference of `0.0` inside the documented `1e-12` tolerance.
+  `crates/xtalforge/tests/determinism.rs` repeats symmetry, Wyckoff,
+  reduction, PXRD, UFF energy/forces/stress on a parallel MOF-5 block path,
+  QEq, Ewald, porosity, crystal-graph, SOAP and format-writer workloads under
+  1 and 4 threads twice and compares every `f64` bit pattern; the existing
+  `uff_parallel` suite also checks bit-identical MOF-5 and MIL-53 forces. The
+  gate includes the new determinism script; single-threaded algorithms are
+  covered by the same workload and the shared surface reference cases.
 - [x] 24.14.5 Errors and limits
   Description: every error code has at least one test on each surface;
   `error_category`, CLI exit codes and messages snapshot-tested; limits at,
