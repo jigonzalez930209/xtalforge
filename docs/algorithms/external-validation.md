@@ -21,6 +21,7 @@ under which licence, and what it can and cannot prove.
 | EQeq authors' program, MOF-5 (`tests/fixtures/eqeq`) | numbers only, GPL program not copied | 424 EQeq charges on the COD MOF-5 cell | `charges.rs`, maximum difference `1.6e-4 e` |
 | sci-form UFF (`sci-form`, MIT) | MIT | UFF total energy on methane and stretched water | `external_validation.rs`, within `1e-4` kcal/mol |
 | DFTB+ recorded Si SCC output (`tests/fixtures/dftb`) | MIT / recorded output | energy, forces, stress parser | `external.rs`, energy `-69.2989 eV` |
+| Real DFTB+ 25.1 (`mio-1-1`, CC BY-SA 4.0, not redistributed) and xTB 6.8.0 recorded runs (`crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/`) | engine outputs, derived data only | DFTB+ 25.1 on methane/water/benzene/BDC and xTB 6.8.0 GFN2 on those plus the 8-atom Si cell: engine-raw energies and forces at 1e-12 relative, ASE 3.29.0 `Dftb` at 1e-7 relative, in-process GFN0/GFN1/GFN2 on twenty molecules at 1e-6 Eh | `external_engines.json`, `validation_external_engines.rs` |
 | Analytic spring phonon model (`tests/golden/phase-4/phonons`) | project | q-mesh folding and dispersion | `phonons.rs` |
 | CoRE MOF 2019 subset (`tests/external/core_mof/`, 18 CIF) | CC BY 4.0 (Zenodo 14184621) | CIF parsing, P1 expansion, cell volume, formula, bonding, porosity and PXRD on charged and mixed-metal frameworks | `crates/xtalforge-io/tests/external_core_mof.rs`, `crates/xtalforge-analysis/tests/external_core_mof.rs` |
 | tmQM 2024 subset (`tests/external/tmqm/`, 18 XYZ) | MIT repository licence; citation in that directory's README | XYZ parsing and stoichiometry, perceived metal coordination, UFF/UFF4MOF types and forces for Sc-Ir | `crates/xtalforge-io/tests/external_tmqm.rs`, `crates/xtalforge-ff/tests/external_tmqm.rs` |
@@ -89,9 +90,15 @@ repository yet; the licence and the download size must be checked before it is.
 - Phonons use an analytic spring model and a phonopy golden file from Phase 4;
   the 2026-11-17 run used xtalforge UFF forces with phonopy, not an external
   force-constant reference.
-- The external engine **launchers** were exercised with real xTB 6.8 and
-  DFTB+ 25.1 on this machine in the 2026-11-17 campaign; the committed CI
-  suite still uses simulated executables for speed.
+- The external engine **launchers** are exercised in CI with scripted engines
+  and recorded real DFTB+ 25.1/xTB 6.8.0 fixtures from Task 24.7.8; the real
+  binaries and the `mio` Slater-Koster files are not redistributed, so a live
+  binary rerun stays an optional host check. ASE 3.29.0 uses older CODATA
+  constants (~8e-9 relative below xtalforge's 2018 values), which is why the
+  ASE comparison tolerance is 1e-7 relative while the engine-raw comparison
+  stays at 1e-12 relative. `mio` has no Si or Zn parameters, so it covers the
+  four CHNO cases while xTB covers all five including the 8-atom Si cell and
+  BDC linker fragment.
 - The native GCMC is a screening heuristic, not a detailed-balance GCMC: on
   HKUST-1 at 323 K and 10 bar it gives `0.15` molecules per cell while RASPA
   gives `11.2 mol/kg`, and the loading barely changes between 1 and 100 bar.
