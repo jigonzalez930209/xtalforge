@@ -198,9 +198,9 @@ Rules:
   `cargo fuzz`) with one target per text or binary parser (Task 24.14.2) and
   a committed seed corpus; the `full` tier runs 10 minutes per target and
   every crash becomes a regression test in the owning crate.
-  Result: `fuzz/` with 15 targets (one per text/binary parser), a valid seed
-  corpus and `scripts/reference/fuzz.sh`; the full tier calls it. No 10-minute
-  session was run in this change.
+  Result: `fuzz/` with one target per text/binary parser (26 targets after
+  Task 24.14.2), a valid seed corpus and `scripts/reference/fuzz.sh`; the full
+  tier calls it. No 10-minute session was run in this change.
 - [x] 24.0.11 Resource guard and build hygiene
   Description: every local build, test, bench and run goes through
   `scripts/resource-guard.sh`, which starts a cgroup v2 scope with
@@ -1995,12 +1995,23 @@ Rules:
   deprecation, set-threads and ML-backend rows are backed by the CLI, docs,
   freeze, deprecation and usability tests. The remaining rows still need one
   reference case per surface.
-- [ ] 24.14.2 Fuzz targets
+- [x] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
   workflows, JSON structure schema, project archives, VASP/QE/CP2K/CASTEP
   outputs, Zeo++ outputs. No panic, no hang, bounded memory; every crash
   becomes a test.
+  Result: `fuzz/fuzz_targets/` has 26 targets covering the listed parsers
+  plus MOL2, trajectories and GULP/LAMMPS engine outputs, and
+  `fuzz/corpus/` seeds every target with small reference or hand-written
+  files. The smoke campaign (10 s per target through the resource guard with
+  a 2 GiB RSS limit and 5 s timeout) passed all 26 targets after fixing
+  unbounded allocations from wire counts in CUBE, XYZ/extxyz, GEN and
+  XDATCAR, and the same pattern in OUTCAR ion-count expansion, ABINIT
+  repetitions and the streaming XYZ/LAMMPS readers. Regression tests are in
+  `crates/xtalforge-io/tests/robustness.rs`, `trajectory.rs` and
+  `vasp_outputs.rs`; `scripts/reference/fuzz.sh` keeps the full 10-minute
+  per-target tier.
 - [x] 24.14.3 Invariant catalogue (proptest)
   Description: at least: P1 expansion commutes with supercells; symmetry
   detection invariant under rotation, translation and permutation;
