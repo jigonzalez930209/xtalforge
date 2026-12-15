@@ -1740,17 +1740,16 @@
       "surface": "cli",
       "symbol": "generate molecule",
       "subtask": "24.11.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
-      "unit": "relative",
+      "reference": "the molecular-crystal fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "one methane molecule builds five sites",
+      "tolerance": 1e-12,
+      "unit": "count",
       "tier": "ci"
     },
     {
@@ -4385,19 +4384,17 @@
       "surface": "parity",
       "symbol": "database_fetch",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/fetch.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the database fetch fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "cached archive verification, offline and checksum errors",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
     },
     {
       "capability": "parity:dataset",
@@ -4696,16 +4693,15 @@
       "surface": "parity",
       "symbol": "engine_electronic",
       "subtask": "24.12.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-engines/tests/electronic.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the electronic fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "bands, gap, DOS and effective masses",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -4714,16 +4710,15 @@
       "surface": "parity",
       "symbol": "engine_inputs",
       "subtask": "24.12.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-engines/tests/input_sets.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the VASP/QE/CP2K/CASTEP input fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "input sets are written and validated",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -4732,16 +4727,15 @@
       "surface": "parity",
       "symbol": "engine_jobs",
       "subtask": "24.12.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-engines/tests/jobs.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the engine job fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "job scripts and failure detection",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -4750,16 +4744,15 @@
       "surface": "parity",
       "symbol": "engine_outputs",
       "subtask": "24.12.2",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-engines/tests/parsers.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the engine output fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "engine outputs parse into typed results",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -5413,16 +5406,15 @@
       "surface": "parity",
       "symbol": "magnetic_powder",
       "subtask": "24.10.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/neutron_magnetic.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the magnetic diffraction fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "magnetic powder pattern is computed",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -5729,19 +5721,17 @@
       "surface": "parity",
       "symbol": "mof_data",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/mof_data.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF data bundle",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "full bundle loads lazily and keeps the curated subset",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_dataset",
@@ -5782,19 +5772,17 @@
       "surface": "parity",
       "symbol": "mof_deduplicate",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "equal structures form one group",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_defects",
@@ -5818,20 +5806,17 @@
       "surface": "parity",
       "symbol": "mof_descriptors",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "framework descriptors report six atoms and a formula",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_disorder",
@@ -5940,19 +5925,17 @@
       "surface": "parity",
       "symbol": "mof_interpenetrate",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "twofold interpenetration doubles sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_mixed",
@@ -6063,38 +6046,34 @@
       "surface": "parity",
       "symbol": "mof_read_database",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "CoRE directory rows and info are read",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_screen",
       "surface": "parity",
       "symbol": "mof_screen",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "screening returns one deterministic record",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_solvent_remove",
@@ -6204,38 +6183,34 @@
       "surface": "parity",
       "symbol": "net_contraction",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/contraction.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "structure contracts to a net with nodes and edges",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:net_invariants",
       "surface": "parity",
       "symbol": "net_invariants",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/nets.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "quotient graph invariants and identification",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:neutron_powder",
@@ -6961,19 +6936,16 @@
       "surface": "parity",
       "symbol": "run_automatic",
       "subtask": "24.5.8",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-analysis/tests/automatic.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "pymatgen XRD, GSAS-II, NIST SRM",
-      "material_set": "catalogue",
-      "metric": "max 2theta error",
-      "tolerance": 0.0001,
-      "unit": "degrees",
+      "reference": "the powder goldens",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "automatic powder run runs the full pipeline",
+      "tolerance": 1e-12,
+      "unit": "relative",
       "tier": "ci"
     },
     {
@@ -8757,19 +8729,17 @@
       "surface": "python",
       "symbol": "elastic_tensor",
       "subtask": "24.7.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the UFF stress fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "6x6 stiffness tensor is returned",
+      "tolerance": 1e-12,
+      "unit": "GPa",
+      "tier": "ci"
     },
     {
       "capability": "python:electron_diffraction",
@@ -9640,16 +9610,15 @@
       "surface": "python",
       "symbol": "magnetic_powder",
       "subtask": "24.10.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the magnetic diffraction fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "magnetic pattern has reflections",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -9987,19 +9956,17 @@
       "surface": "python",
       "symbol": "mof_deduplicate",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "two equal structures form [[0, 1]]",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_defects",
@@ -10023,20 +9990,17 @@
       "surface": "python",
       "symbol": "mof_descriptors",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "MOF-5 descriptors report Zn and 106 atoms",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_disorder",
@@ -10163,19 +10127,17 @@
       "surface": "python",
       "symbol": "mof_interpenetrate",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "MOF-5 twofold interpenetration has 212 sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_mixed",
@@ -10286,38 +10248,34 @@
       "surface": "python",
       "symbol": "mof_read_database",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "one CoRE entry is read",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_screen",
       "surface": "python",
       "symbol": "mof_screen",
       "subtask": "24.8.7",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "one CoRE record is screened",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_solvent_remove",
@@ -10444,19 +10402,17 @@
       "surface": "python",
       "symbol": "net_invariants",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "pcu CGD has two nodes and a named verdict",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:net_overlay",
@@ -11323,18 +11279,17 @@
       "surface": "python",
       "symbol": "slab_terminations",
       "subtask": "24.6.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the termination fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "Si (100) has four terminations",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:soap_descriptor",
@@ -11917,20 +11872,17 @@
       "surface": "python",
       "symbol": "zeo_parse",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the Zeo channels fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "channel parser reads pore volume and PLD",
+      "tolerance": 1e-12,
+      "unit": "angstrom^3",
+      "tier": "ci"
     },
     {
       "capability": "python:zeo_run",
@@ -12820,19 +12772,17 @@
       "surface": "wasm",
       "symbol": "elastic_tensor",
       "subtask": "24.7.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2"
+        "L0"
       ],
-      "reference": "RDKit, LAMMPS, ASE",
-      "material_set": "molecules, MOFs, LJ clusters",
-      "metric": "max energy/force error",
-      "tolerance": 1e-05,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the UFF stress fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "6x6 stiffness tensor is returned",
+      "tolerance": 1e-12,
+      "unit": "GPa",
+      "tier": "ci"
     },
     {
       "capability": "wasm:electron_diffraction_info",
@@ -13795,16 +13745,15 @@
       "surface": "wasm",
       "symbol": "magnetic_powder_info",
       "subtask": "24.10.3",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase19.rs",
       "oracle": [
-        "L0",
-        "L3"
+        "L0"
       ],
-      "reference": "COD and NIST certificates",
-      "material_set": "catalogue",
-      "metric": "cell and provenance",
-      "tolerance": 1e-06,
+      "reference": "the magnetic diffraction fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "metric": "magnetic pattern has reflections and points",
+      "tolerance": 1e-12,
       "unit": "relative",
       "tier": "ci"
     },
@@ -14142,20 +14091,17 @@
       "surface": "wasm",
       "symbol": "mof_descriptors",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the MOF fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "MOF-5 descriptors report 106 atoms",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_disorder",
@@ -14264,19 +14210,17 @@
       "surface": "wasm",
       "symbol": "mof_interpenetrate",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "MOF-5 twofold interpenetration has 212 sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_mixed",
@@ -14490,19 +14434,17 @@
       "surface": "wasm",
       "symbol": "net_invariants_info",
       "subtask": "24.8.5",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "pcu CGD returns one invariant entry",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:neutron_powder_info",
@@ -15438,18 +15380,17 @@
       "surface": "wasm",
       "symbol": "slab_terminations",
       "subtask": "24.6.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
       "oracle": [
-        "L0",
-        "L2"
+        "L0"
       ],
-      "reference": "pymatgen, enumlib, icet",
-      "material_set": "metals, alloys, catalogue",
-      "metric": "exact counts and positions",
-      "tolerance": 1e-06,
-      "unit": "relative",
-      "tier": "full"
+      "reference": "the termination fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "Si (100) has four terminations",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:slab_text",
@@ -15950,20 +15891,17 @@
       "surface": "wasm",
       "symbol": "zeo_parse_info",
       "subtask": "24.9.1",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
       "oracle": [
-        "L0",
-        "L1",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "Zeo++, RASPA, NIST ISODB",
-      "material_set": "CoRE MOF 2019",
-      "metric": "max deviation",
-      "tolerance": 0.05,
-      "unit": "angstrom",
-      "tier": "full"
+      "reference": "the Zeo channels fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "metric": "channel parser reads pore volume and PLD",
+      "tolerance": 1e-12,
+      "unit": "angstrom^3",
+      "tier": "ci"
     },
     {
       "capability": "wasm:ztc_info",

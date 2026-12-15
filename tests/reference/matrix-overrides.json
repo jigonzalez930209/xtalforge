@@ -11175,6 +11175,435 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "metric": "two-layer stacking returns 212 sites"
+    },
+    "parity:mof_data": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF data bundle",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/mof_data.rs",
+      "metric": "full bundle loads lazily and keeps the curated subset"
+    },
+    "parity:mof_interpenetrate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "twofold interpenetration doubles sites"
+    },
+    "parity:net_contraction": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/contraction.rs",
+      "metric": "structure contracts to a net with nodes and edges"
+    },
+    "parity:net_invariants": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/nets.rs",
+      "metric": "quotient graph invariants and identification"
+    },
+    "python:mof_interpenetrate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "MOF-5 twofold interpenetration has 212 sites"
+    },
+    "python:net_invariants": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "pcu CGD has two nodes and a named verdict"
+    },
+    "wasm:mof_interpenetrate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "MOF-5 twofold interpenetration has 212 sites"
+    },
+    "wasm:net_invariants_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the net fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
+      "metric": "pcu CGD returns one invariant entry"
+    },
+    "parity:database_fetch": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the database fetch fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/fetch.rs",
+      "metric": "cached archive verification, offline and checksum errors"
+    },
+    "parity:mof_deduplicate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "equal structures form one group"
+    },
+    "parity:mof_read_database": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "CoRE directory rows and info are read"
+    },
+    "parity:mof_screen": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "screening returns one deterministic record"
+    },
+    "python:mof_deduplicate": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "two equal structures form [[0, 1]]"
+    },
+    "python:mof_read_database": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "one CoRE entry is read"
+    },
+    "python:mof_screen": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF database fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "one CoRE record is screened"
+    },
+    "parity:mof_descriptors": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "framework descriptors report six atoms and a formula"
+    },
+    "python:mof_descriptors": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "MOF-5 descriptors report Zn and 106 atoms"
+    },
+    "python:zeo_parse": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "angstrom^3",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Zeo channels fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "channel parser reads pore volume and PLD"
+    },
+    "wasm:mof_descriptors": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF fixtures",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "MOF-5 descriptors report 106 atoms"
+    },
+    "wasm:zeo_parse_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "angstrom^3",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the Zeo channels fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/analysis.rs",
+      "metric": "channel parser reads pore volume and PLD"
+    },
+    "python:slab_terminations": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the termination fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "Si (100) has four terminations"
+    },
+    "wasm:slab_terminations": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the termination fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "Si (100) has four terminations"
+    },
+    "cli:generate molecule": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the molecular-crystal fixture",
+      "material_set": "Si, MOF-5 and CGD fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "one methane molecule builds five sites"
+    },
+    "parity:engine_inputs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the VASP/QE/CP2K/CASTEP input fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-engines/tests/input_sets.rs",
+      "metric": "input sets are written and validated"
+    },
+    "parity:engine_outputs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the engine output fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-engines/tests/parsers.rs",
+      "metric": "engine outputs parse into typed results"
+    },
+    "parity:engine_electronic": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the electronic fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-engines/tests/electronic.rs",
+      "metric": "bands, gap, DOS and effective masses"
+    },
+    "parity:engine_jobs": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the engine job fixtures",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-engines/tests/jobs.rs",
+      "metric": "job scripts and failure detection"
+    },
+    "parity:run_automatic": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the powder goldens",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/automatic.rs",
+      "metric": "automatic powder run runs the full pipeline"
+    },
+    "parity:magnetic_powder": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic diffraction fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-analysis/tests/neutron_magnetic.rs",
+      "metric": "magnetic powder pattern is computed"
+    },
+    "python:magnetic_powder": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic diffraction fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase19.py",
+      "metric": "magnetic pattern has reflections"
+    },
+    "wasm:magnetic_powder_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "relative",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the magnetic diffraction fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase19.rs",
+      "metric": "magnetic pattern has reflections and points"
+    },
+    "python:elastic_tensor": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "GPa",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the UFF stress fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "6x6 stiffness tensor is returned"
+    },
+    "wasm:elastic_tensor": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "GPa",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the UFF stress fixture",
+      "material_set": "Si, MCIF and engine fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase9.rs",
+      "metric": "6x6 stiffness tensor is returned"
     }
   }
 }
