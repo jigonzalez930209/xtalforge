@@ -27,6 +27,7 @@ pub mod parallel;
 pub mod param_presets;
 pub mod params;
 pub mod polyhedron;
+mod polyhedron_helpers;
 pub mod provenance;
 pub mod rings;
 pub mod scalars;
