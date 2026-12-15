@@ -2993,6 +2993,7 @@ name = "xtalforge-analysis"
 version = "1.14.2"
 dependencies = [
  "flate2",
+ "libm",
  "proptest",
  "serde",
  "serde_json",

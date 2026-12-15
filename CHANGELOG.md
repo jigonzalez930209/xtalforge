@@ -9,6 +9,31 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Derivative-structure and ordering validation (Task 24.6.4):
+  `tests/reference/materials/derivatives_enumlib.json` (from
+  `scripts/reference/materials/derivatives_enumlib.py`) records enumlib 2.0.6
+  `part` counts for fcc/bcc binary and ternary parents through index 8 and
+  hcp binary/ternary parents through index 4 (8 atoms per cell); the
+  fcc/bcc binary and ternary counts equal Hart-Forcade Tables V and VII
+  (PRB 77, 224115) and the hcp binary counts equal Table II (PRB 80, 014120).
+  It also records pymatgen `EnumerateStructureTransformation`
+  fixed-occupancy counts, pymatgen disorder composition/density/site data, and
+  six ranked `OrderDisorderedStructureTransformation` Ewald energies for a
+  Na/Ca/Cl cell. `validation_derivatives.rs` matches every count exactly,
+  occupancies and composition at 1e-6, density at 1e-4 relative, and the
+  ranked Ewald energies in the same order at 1e-8 eV absolute. The derivative
+  enumerator now works with symmetry-group orbits (parent point-group
+  supercell representatives, parent operations preserving the supercell,
+  superperiodic filter, stabilizer counts) and adds `DerivativeMode`
+  (`occupancy`, `full`, `part`; CLI `--mode`, Python `mode=`, WASM trailing
+  `mode`); fixed-occupancy counts match pymatgen globally across disorder
+  groups. `orderings` now groups sites by occupancy composition, rounds summed
+  occupancies to integer species counts with vacancies, and prefers explicit
+  site charges, matching pymatgen ranking; duplicate removal and sorting are
+  unchanged. The analysis Ewald sum uses `libm::erfc`, the CODATA Coulomb
+  constant and an accuracy-driven splitting parameter, reaching about 1e-9 eV
+  against pymatgen. The existing Rust, Python, WASM and CLI surface tests keep
+  their coverage and the new mode/rounding counters are pinned.
 - `sci-form` GFN calculator selection on every surface (Task 23.3.3):
   `--engine` on the CLI and `engine=`/`engine` on Python and WASM select
   `uff`, `gfn0`, `gfn1` or `gfn2` for energy, optimization, vibrations,
