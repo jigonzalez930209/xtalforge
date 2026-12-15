@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Engine input-set validation (Task 24.12.1):
+  `tests/reference/materials/engine_inputs.json` records 15 VASP, QE, CP2K,
+  LAMMPS and GULP presets parsed with pymatgen 2026.10.24 and ASE 3.29.0,
+  key-by-key comparisons with `MPRelaxSet`/`MPStaticSet`, and zero-step dry
+  runs with real `pw.x` 7.6 (SSSP 1.1.2) and `lmp` 2025.07.22. Covered by
+  `crates/xtalforge-engines/tests/validation_inputs.rs` and the reproducible
+  `scripts/reference/materials/engine_inputs.py` generator.
 - Engine job-script validation (Task 24.12.3):
   `tests/reference/materials/engine_jobs.json` records SLURM and PBS scripts
   that pass `shellcheck` 0.11.0 with empty output and `bash -n`, plus six
