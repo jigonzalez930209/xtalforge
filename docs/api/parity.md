@@ -116,6 +116,7 @@ compares this table with the symbols each surface actually exports.
 | `interstitials` | 9 | done | done | done | done | Interstitial candidates (Task 9.5.1) |
 | `orderings` | 9 | done | done | done | done | Ordered decorations ranked by Ewald energy (Task 9.5.2) |
 | `special_quasirandom` | 9 | done | done | done | done | SQS generation with pair and triplet correlations (Task 9.5.3) |
+| `multicomponent_sqs` | 23 | done | done | done | done | Multi-species, multi-sublattice SQS with pair, triplet and quadruplet shells (Tasks 19.2.3/23.2.9) |
 | `lattice_matches` | 9 | done | done | done | done | Zur-McGill 2D lattice matching (Task 9.5.4) |
 | `stack_slabs` | 9 | done | done | done | done | Heterostructure stacking (Task 9.5.4) |
 | `elastic_tensor` | 9 | done | done | done | done | Symmetry-reduced and relaxed-ion stress finite differences, Voigt-Reuss-Hill moduli, Born stability and universal anisotropy (Tasks 9.6.1/23.2.7) |

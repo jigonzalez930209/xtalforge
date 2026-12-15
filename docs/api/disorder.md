@@ -41,4 +41,4 @@ from each target rather than hiding it.
 Each vector stores the shell label, cluster order and correlation value for
 external fitting. No fitting engine is shipped; this is the feature export.
 
-Parity keys: `disorder`, `derivative_structures`, `sqs`, `cluster_expansion`.
+Parity keys: `disorder`, `derivative_structures`, `sqs`, `multicomponent_sqs`, `cluster_expansion`.
