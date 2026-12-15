@@ -331,6 +331,16 @@ essential release, then `0.x.y`).
   `py.detach`; tests compare 1 and 4 threads byte for byte and verify the
   order of mixed inputs.
 
+- Elastic tensor completeness (Tasks 23.2.7/24.7.3): `elastic_tensor_with_options`
+  adds symmetry-reduced strain probes for cubic, hexagonal and tetragonal
+  crystals, relaxed-ion L-BFGS relaxation per strained cell, the universal
+  anisotropy index and Born stability criteria per lattice system. The
+  legacy `elastic_tensor` stays clamped-ion; the CLI (`--relax-ions`,
+  `--no-symmetry-reduce`), Python keyword arguments and the WASM optional
+  options JSON expose the new controls. `elastic_completeness.rs` checks the
+  analytic Lennard-Jones fcc C11, C12, C44 and Cauchy relation at 1e-6,
+  reduced-vs-full tensors for Si, Mg and rutile, and the new reports.
+
 ### Breaking
 
 - `MagneticDataset` gained the `bns_number` field; Rust struct literals must
