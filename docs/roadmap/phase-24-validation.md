@@ -1127,7 +1127,7 @@ Rules:
   passes in `validation_elastic.rs`; the LAMMPS and measured comparisons
   remain open.
 
-- [ ] 24.7.4 Optimizers, cells and scans
+- [x] 24.7.4 Optimizers, cells and scans
   Description: `ff optimize` FIRE and L-BFGS reach the LJ13 (−44.326801 ε)
   and LJ38 (−173.928427 ε) minima from the Cambridge Cluster Database
   starting geometries; the same final geometry as ASE FIRE/LBFGS with the
@@ -1135,12 +1135,17 @@ Rules:
   `stress = −P·I` within the force tolerance and the held `CellFreedom`
   quantities stay exact; scans of a dihedral against an analytic torsion
   potential.
-  Note: `validation_lj_clusters.rs` builds an in-test Lennard-Jones cluster
-  calculator and matches ASE FIRE on LJ13 and LJ38 (energy 1e-5 eV, sorted
-  pair distances 1e-5 Å) from fixed FCC starts. Our L-BFGS reaches the FIRE
-  minimum on both clusters; ASE BFGS finds a deeper LJ38 local minimum from
-  the same start, which is a documented path difference. The
-  variable-cell/pressure checks are covered by Task 24.7.11.
+  Result: `validation_lj_clusters.rs` matches ASE FIRE on LJ13 and LJ38
+  (energy 1e-5 eV, sorted pair distances 1e-5 Å) from fixed FCC starts;
+  our L-BFGS reaches the FIRE minimum on both clusters, while ASE BFGS
+  finds a deeper LJ38 local minimum from the same start (documented path
+  difference). `validation_cell_pressure.rs` relaxes UFF silicon at 1 GPa
+  with `CellFreedom::lengths_only` and holds `stress = -P I` to 5.3e-3 GPa
+  (0.01 GPa tolerance) with angles exact. `validation_scan_torsion.rs` scans
+  a four-atom dihedral from -120 to 120 degrees with both L-BFGS and FIRE
+  against the analytic potential `0.5 (1 - cos(2 phi))`: every point stays
+  within 0.05 degrees of its target and 1e-4 eV of the analytic curve, and
+  the minimum lands at 0 degrees.
 - [x] 24.7.11 LJ38 and variable-cell optimizer checks
   Description: reconcile the LJ38 local-minimum path with ASE, and validate
   `stress = -P I` and the held `CellFreedom` under pressure. The LJ13
