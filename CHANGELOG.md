@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Even-supercell force constants (Task 24.7.13): phonon folding now
+  distributes each supercell Hessian block over every shortest periodic image
+  under the supercell lattice, matching phonopy's shortest-vector convention.
+  A 2x2x2 LJ argon reference matches phonopy at the interior (0.25, 0.25,
+  0.25) point and at every other sampled q-point within 0.01 cm^-1; the
+  3x3x3 dispersion, DOS, thermal and analytic-chain checks remain green.
 - SMILES ring-closure chirality (Task 24.11.15): the parser converts source
   `@`/`@@` markers to canonical tetrahedral parity from the complete ligand
   order including implicit hydrogens and ring closures, and the writer emits
@@ -195,7 +201,7 @@ essential release, then `0.x.y`).
   point, L and X, the Gamma acoustic modes stay below 1e-3 cm^-1, the
   analytic 1D chain matches `sqrt(4k/m) sin(pi q)` at 7.5e-12 cm^-1, and
   the 4x4x4 mesh free energy and entropy match at 1.6e-6 and 1e-5 relative.
-  Even supercells need the boundary-image distribution tracked as 24.7.13.
+  The even-supercell boundary-image distribution was completed in Task 24.7.13.
 - Crystal-graph validation (Task 24.13.1): cubic Si and NaCl edge sets,
   image offsets and distances match pymatgen at 1e-9 Angstrom. Non-cubic
   boundary images are tracked as Task 24.13.7.
