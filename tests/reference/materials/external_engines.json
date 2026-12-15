@@ -1,0 +1,1608 @@
+{
+  "generator": "scripts/reference/materials/external_engines.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "dftb+": "25.1 (mio-1-1)",
+    "numpy": "2.5.5",
+    "pymatgen": "2026.10.24",
+    "xtalforge": "1.14.2",
+    "xtb": "6.8.0"
+  },
+  "command": "python scripts/reference/materials/external_engines.py",
+  "inputs": [
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.detailed.out",
+      "sha256": "74d44f0bf30bee3ec513f95296ad5be2116d70ab6600454f21b7e0f0de56e27a"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.gen",
+      "sha256": "035306db5b6d61d97a385cc09e1a87794643cad434fd6a10eaaa3a74c6f949bb"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.hsd",
+      "sha256": "156dd84dece838785d842ae229cbe7d75dd65bde59fbda40f846c4783fae3b4f"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.results.tag",
+      "sha256": "b3b70e945d54198596631752be73c9fd4d338858c779df639a498813dec9572b"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.xtb.coord.xyz",
+      "sha256": "133f52355e910bd2913d7e27ed3c16b6d196d9423b6561db111734a68216c0a3"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.xtb.gradient",
+      "sha256": "575819314405eddd7d5b824ce59686c7f82dbfb1d28f77415b2a9a923179eae2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.xtb.out",
+      "sha256": "50cfb81b48fd1df0ad4117abdfb0b6f2f3d4f8f2454f8def6cd4b26621b17f75"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.detailed.out",
+      "sha256": "b26d41eae5e9ff7a158095390fb764ac08b49d99a63e388ea17c449468a98aef"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.gen",
+      "sha256": "872cc4d58767a24df29924505887b1fbde258cf8cf388fce32f7d071777f5311"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.hsd",
+      "sha256": "ca008130ee04e21fda7f886932694bedf46a122741e220fdd076cccc828fbcad"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.results.tag",
+      "sha256": "41bcd2354543193eeb2ccc19d5b11adfd521b08b179cf8df1ff3930a316764a2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.xtb.coord.xyz",
+      "sha256": "cd031487fb0d6bc701b9995c96f5badd328718e7b0d6f144c6c19e30845f4ab1"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.xtb.gradient",
+      "sha256": "bb86eb117057847e62bae92ddefc1de3e22fe94642039282c29b96dabac99cf2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.xtb.out",
+      "sha256": "1f1f53a5b15fa962317feec78949ea92d58ee34e70317ede2b06a7dd59aa9b5d"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.detailed.out",
+      "sha256": "e25082ac52500a8f4cfa4ef551ebca84a2b07456ecd0ee63879ca4dfc95e30d1"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.gen",
+      "sha256": "07a240f1aeaae2e12bb7e22fd29363cbe59ca9a69963e6bc1966adfaa8a9cc47"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.hsd",
+      "sha256": "ca008130ee04e21fda7f886932694bedf46a122741e220fdd076cccc828fbcad"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.results.tag",
+      "sha256": "5a8333e2203a9904bde245b5c6063533e9e342c3ecb6ba7f5657da45b32dcd23"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.xtb.coord.xyz",
+      "sha256": "ea4dc002a60a5f8e96e6ea87f24db1f371f6f37c2f691704ac67fa94b77016b6"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.xtb.gradient",
+      "sha256": "90ce9c41f750c9a88f9b704bc3b44e975daec7de19422b2796aa6762da736e15"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.xtb.out",
+      "sha256": "c10ca0cf32c7023770dadb67c575c4940916708d5a551d404ddfdc00d780d3d0"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/si8.xtb.coord.xyz",
+      "sha256": "4fe0a7c094407252c211f05f2d7e3afb81d1a84065bb0c9f85a6282b0780a4b3"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/si8.xtb.gradient",
+      "sha256": "7a8b99d973896540a4585971c30c2b6d1dcfcb8795c2ca6fb0f2a9af4051a470"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/si8.xtb.out",
+      "sha256": "7ea52faf087ebead7358d574398d3c8691c17f56971150ced543a4565644969f"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.detailed.out",
+      "sha256": "5665235fa6b61337692200f3219de6e1f8213bcf025d44fb0e61b6bb138da4a6"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.gen",
+      "sha256": "f0b6d71a1b2f193d4946ccc8d04526fcc565d3fbed89b010b2812db9ed2593f0"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.hsd",
+      "sha256": "d41c1f58cfd0b75905400cd4f2b3518e890513c893e48148dcc53c383e33c671"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.results.tag",
+      "sha256": "5b6d634833143f9b3192f9088a4ccc884e97545f4f0874162f787ac2664c4854"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.xtb.coord.xyz",
+      "sha256": "90f53dabfc0e51fba365641738ff63e7b08bba994517a0d7762e6b1c1c45f207"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.xtb.gradient",
+      "sha256": "7104298249fef630d136dab824bb632d02a6b404927dfb72f1642f25ca2412d4"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.xtb.out",
+      "sha256": "e39d216fa7db3207799223b753d35609729d0de98c83f82f56330b220e318742"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetaldehyde.gfn0.energy",
+      "sha256": "a338570eab751f2a352b26a0aeb34cf34d7f0ff8cdf3d8b2199804d2d99e17d7"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetaldehyde.gfn1.energy",
+      "sha256": "31637cea719645edbba42c8db5396490e9e18e3d03f06edd8f73cbc940df1bc4"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetaldehyde.gfn2.energy",
+      "sha256": "7ea29d90f6c01d2a219d3ffea4d5a4f510fb29ae2d4f1b22630f933e8824298a"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetaldehyde.xyz",
+      "sha256": "3330fec99dcc3464227de076f6f17b9a5a33c52c8dd59ae4870ba32c68f56ff9"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetone.gfn0.energy",
+      "sha256": "06bb8a9227a265bdb7b19d01b7b118438ac6d1225fe0d58dface4e7272203afb"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetone.gfn1.energy",
+      "sha256": "6760e1167602051b7f9a55386329eb170cdcc684a202d23fd0251bde43cd90ff"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetone.gfn2.energy",
+      "sha256": "4a7bb182d2eb05a074a966fba90079a6e93b02666d39c4cac163df9cf2d6eb56"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetone.xyz",
+      "sha256": "a1b02076a3c2952d1b391d74371b606c8b1e8674aec8c50199f2dff79dd6f5b1"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetonitrile.gfn0.energy",
+      "sha256": "a3dc0bf80b59ef13bb2be7f2aa571315adef8145500177fd07fbe5b5df3d8705"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetonitrile.gfn1.energy",
+      "sha256": "415f64551d6f02f8208f6e29b1da4cd2e7e94b0ac8bfa9ff470b6e3ff17c3feb"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetonitrile.gfn2.energy",
+      "sha256": "ee40eb172885713596cca2b4355cb0951914ee3358346b3ecd985c2b064dc4c5"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetonitrile.xyz",
+      "sha256": "2e029ad5d38d2cb4fc70003e428eca5966057931141a261d01965833de4b2e59"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/allene.gfn0.energy",
+      "sha256": "d3c8482b5b6d477dd9afe2eafa4c0cc7903fcc6c82d2a961ed3cd5c13b158f17"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/allene.gfn1.energy",
+      "sha256": "4bac9de23c08aa73bf18e09051d0e9aaaa0cb3d94ef4e4432085fc3c5ccd31c7"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/allene.gfn2.energy",
+      "sha256": "3443be2157985a6d5909ddcee27dce45aa4f57f09adeaba5c641c21a55456c64"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/allene.xyz",
+      "sha256": "98ec162fc1b82de2ee3051ccd22260026662a43629a377be944d34f60cbbe23b"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ammonia.gfn0.energy",
+      "sha256": "653f9c2509072ab9ef3af9b49fc2f9cf69636dfe4520197e9d1e7473de8e4bc6"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ammonia.gfn1.energy",
+      "sha256": "54e923e4d1da4e23202d128b5aea8c5985dd5d2fbdb3a554bcdb06b1ed5824ad"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ammonia.gfn2.energy",
+      "sha256": "d2ad039786f866741d70f944f52f6567cb414e8543f74397774bddc88eed4744"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ammonia.xyz",
+      "sha256": "3def71b86533e28f431a2e9635516a9a9624b57c5fb8d2308e53ebb0fc6f23e1"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/benzene.gfn0.energy",
+      "sha256": "d0bd6fa2f41b58936352588d86b6e11ae185d26b5fc309cee9d5b33544eb501a"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/benzene.gfn1.energy",
+      "sha256": "5f55829ad4cb6dd4b40d789febc918881899731265fe61b1d3f93eef683ea09e"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/benzene.gfn2.energy",
+      "sha256": "c5657fcd06badd7de7c3fb73f4536a2c949e7c77568761bfb1b5828a482fbd81"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/benzene.xyz",
+      "sha256": "e0a262484e8f39d5ad6f0663f7b1910d991051383c43f6f010f2bf0ea5cc6fbd"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/cyclohexane.gfn0.energy",
+      "sha256": "d8c1c66f390e6686bc9201e6018bc91910ef188e5dc697873049643e0db55458"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/cyclohexane.gfn1.energy",
+      "sha256": "10c6ff96dcc981440e9506d62cc5cc4352cc54e5cd1d604d8948b6c38444b0db"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/cyclohexane.gfn2.energy",
+      "sha256": "949e55cc524c85b87a322480ec2e6afc04eb21f5f87e8ed62492055d6e88be40"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/cyclohexane.xyz",
+      "sha256": "2ddbb7754b54dae23df7a59c887677aaa5d23cc6b9cc7ebbd9b04889efdbe984"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/dimethyl_ether.gfn0.energy",
+      "sha256": "47d81a6c9379aa04cc21597e8199dcfc9550bce746f1119191138f548d4bc782"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/dimethyl_ether.gfn1.energy",
+      "sha256": "617cab2595c3ba30170bb006c2328c518309c12140b28afe19af77d18cf8a037"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/dimethyl_ether.gfn2.energy",
+      "sha256": "0cb087f6391da47f002236b4a5bf556cd8474deddd9f447db9e8093e130cd49f"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/dimethyl_ether.xyz",
+      "sha256": "a4af034530435027e630a568826682d8292acfd2d842924952ce06681d030d82"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethane.gfn0.energy",
+      "sha256": "5385ccf3dca450a8aa8047caa833ade026fbe5f2634a850d3219e44fc599f9d2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethane.gfn1.energy",
+      "sha256": "43ad4c978a018e04fa9fd193eb34b2856ef7fb299ce0004bfedf7a67f6c4ddd3"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethane.gfn2.energy",
+      "sha256": "9176850b3ca0eec3403d5408fe13fce2d56d59be8a65ab49d74016980c1f8ad2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethane.xyz",
+      "sha256": "786e42c74aa03076dcff19f03c7b303d8d6303ead236f410ef4bdd6116567eb9"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethanol.gfn0.energy",
+      "sha256": "dc26264eba0c797b9adfa5fb85196fe25bc9abe17896d30036644a2f18ff94f7"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethanol.gfn1.energy",
+      "sha256": "83c358ba26d39e6e6f29ddaf92d5ce9d494f907507c8bfa307484829594e765f"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethanol.gfn2.energy",
+      "sha256": "483d07b3fbad8cfb8771dbfb1883ab8f4fc0405dfd4b5bd9a5fde8990fe9f5b0"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethanol.xyz",
+      "sha256": "6a20afc527ba813836143cbd6584a4ea65a5901335b32f95b26fd756e6cd10aa"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethyne.gfn0.energy",
+      "sha256": "80a4d214b7421adb9a051dddfdd38b2b762dc3b5602d08047cb09ee9165cf0ca"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethyne.gfn1.energy",
+      "sha256": "3d05e0b6f8a0a47ec03df164fb3a7ed2bf9bc8a8ace696afcae7b80f280fed7b"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethyne.gfn2.energy",
+      "sha256": "fbe466f0bb831bd39ab3c3aed8b4e0102dd9a4f0a573a2c1d333758bb40dfb21"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethyne.xyz",
+      "sha256": "d29e2619a799163522b4b944fa9b0d6b7cd3b824b72eb2d84ebce0d4710b7510"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/formaldehyde.gfn0.energy",
+      "sha256": "aa0be541dc582259e69077d6e3528f1ad0a0ad5f4125123ec3f73386d8718885"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/formaldehyde.gfn1.energy",
+      "sha256": "0bf4e50568f4f543b7ee7f56a77e63c39a38b561aa553c20f009a3ee7cfd5d02"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/formaldehyde.gfn2.energy",
+      "sha256": "89cbb4817058c1cc6ea3f057f6c2eedb71c1990633a4804ebc9713fafff9133e"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/formaldehyde.xyz",
+      "sha256": "f7784f95005adef7cdd42db5dae05aac5a9f54c6e5a337f02a433d47b63add5e"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/h2o2.gfn0.energy",
+      "sha256": "3ee5f6f6d46862167e9437cd0905d46670627e0e9270062714929cda8078b065"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/h2o2.gfn1.energy",
+      "sha256": "4f5a128287fc4957d18a655d31275570766d86c96dcbe67d50d159e2a991a555"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/h2o2.gfn2.energy",
+      "sha256": "842286a5cb89ccd2e750fc9c461928b46fbbc71ba7cd19a4838cce199c3cdeab"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/h2o2.xyz",
+      "sha256": "fb14a0562e96600efe7fad03b31860f1490f735d390de4cd2df57c1bf3940cf5"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methane.gfn0.energy",
+      "sha256": "ef443491494d06f1583232dd9d54a6d0db04e69f79bd3348a5e98a81a3649704"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methane.gfn1.energy",
+      "sha256": "dbc241717c93873ce6b3d3752c091aa513934568d592cb1ae1e590df30ee2d6f"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methane.gfn2.energy",
+      "sha256": "1a51e14e74468fb843f324de6a2b6cc99d8d41798ca83d305fc2f352e40430db"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methane.xyz",
+      "sha256": "76c50011b6c63ba2cc86251f2c71f1fcfecf9972c8338101b0003d6f7e1fbcd9"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methanol.gfn0.energy",
+      "sha256": "026d2dd9df71887b8a578194a07fd650399816a220158d3920721472b034ab23"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methanol.gfn1.energy",
+      "sha256": "5be01fd3769454e6525febb691596c57e503c4933d2e22cfd2fc124b3548bb27"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methanol.gfn2.energy",
+      "sha256": "99fceaca611d7fdf3808d4727258a9f33d7500a7079cb91438886de190bf43f2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methanol.xyz",
+      "sha256": "ab96289ee85b5391759fbedb351ccb47f7eed636aeb2362ff7d84b8ef64eec8d"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methylamine.gfn0.energy",
+      "sha256": "58bc71c6b090d44c836fe09e9c98c8dd6eb8efe3db35dc2cf521f3621decb3df"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methylamine.gfn1.energy",
+      "sha256": "74a34a84c0a13303d12b81f2b385e3f824ee88a57cf24d8fbad3c9bf38bab216"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methylamine.gfn2.energy",
+      "sha256": "b7b350d6bfeb0cce44b4c5cfc651e4d7772c073695ffa0d21af8d1f9d5cb59a3"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methylamine.xyz",
+      "sha256": "3068e5d6d00295a7935478e6632d8333c70c0dcdb21ba59ac48d9aaa63cf6df7"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/propene.gfn0.energy",
+      "sha256": "49367308a3ad30ee9f8cfc0e011fdd2c72dd93fda2e3779bbee301f02c6dc4ca"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/propene.gfn1.energy",
+      "sha256": "b8dc26334d03bbee0b25015f68b9aff57b91353bf2d623cd635b1f3e87c77eed"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/propene.gfn2.energy",
+      "sha256": "d1cf2197bf56ef3e704189b3aa595d142010033d4acca1c3bb71fc3f35c99de7"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/propene.xyz",
+      "sha256": "d3fa7995720450c42da505af9bd3ee15684a93dbf5549cc2203943e8395b4d91"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyridine.gfn0.energy",
+      "sha256": "6a41fc7ec2c839ee1fe0bcaa003a2a0f232473fb7c84753baaf49ead85280530"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyridine.gfn1.energy",
+      "sha256": "36a1d9c74075adc794d82056c9332353479298ee058d0b6bba18108ec1967641"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyridine.gfn2.energy",
+      "sha256": "fcc1b233ccbc2de6e26f362825d88441ecc0b515b5406753e44de6bbb361ea1c"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyridine.xyz",
+      "sha256": "503291c543db0f6c05263dc203490b8da11e218f10e2dc1b543c56f298127eb7"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyrrole.gfn0.energy",
+      "sha256": "d2418714df7a701b4507a891fc751368b1ee344558f9f39ea20b95e5bd064636"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyrrole.gfn1.energy",
+      "sha256": "801d6ad525e85cf8b48e88a35554e5d70504b1ef99986ac25baccaceef9b0893"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyrrole.gfn2.energy",
+      "sha256": "32a9805a56680e6edbcac69a700dbd8497196b8bdee48d393e2f4242e2a04409"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyrrole.xyz",
+      "sha256": "1203a08f7ca78520e03cc92b5ed7f2dc83f130e36c18748cd228a70455e70978"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/water.gfn0.energy",
+      "sha256": "dbac8bd1912ca4a3c1c6cc30e5eabe83cb0b1bcec10660c482b8a1ce78f966d2"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/water.gfn1.energy",
+      "sha256": "f461e8c492ed6081bb119bfefee066977262e1853a249915852cde82acec64bd"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/water.gfn2.energy",
+      "sha256": "1ca3904f646ba8cefe1d716453dbf42dc582d55c4d62779dfb7d7e4a6ad46160"
+    },
+    {
+      "path": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/water.xyz",
+      "sha256": "42995b644e35dd57ef8f9d8e161806e9edd09dffea8c430066d88d037f4a0279"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/materials/molecules/bdc.xyz",
+      "sha256": "868efb3f4bb9203860a594b33405f0722044d2fa36d929c27699a526061c74e6"
+    },
+    {
+      "path": "tests/materials/molecules/benzene.xyz",
+      "sha256": "e0a262484e8f39d5ad6f0663f7b1910d991051383c43f6f010f2bf0ea5cc6fbd"
+    },
+    {
+      "path": "tests/materials/molecules/methane.xyz",
+      "sha256": "76c50011b6c63ba2cc86251f2c71f1fcfecf9972c8338101b0003d6f7e1fbcd9"
+    },
+    {
+      "path": "tests/materials/molecules/water.xyz",
+      "sha256": "42995b644e35dd57ef8f9d8e161806e9edd09dffea8c430066d88d037f4a0279"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "ase_relative": 1e-07,
+    "engine_relative": 1e-12,
+    "gfn_eh": 1e-06
+  },
+  "cases": [
+    {
+      "kind": "dftb_run",
+      "name": "methane",
+      "engine": "DFTB+ 25.1 (mio-1-1)",
+      "structure": "tests/materials/molecules/methane.xyz",
+      "input_hsd": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.hsd",
+      "input_gen": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.gen",
+      "detailed_out": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.detailed.out",
+      "results_tag": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.dftb.results.tag",
+      "engine_energy_hartree": -3.225645664,
+      "engine_forces_hartree_per_bohr": [
+        [
+          8.9606e-08,
+          8.95456e-07,
+          1.11191e-06
+        ],
+        [
+          -0.001746238646,
+          0.000759940944,
+          0.000888554533
+        ],
+        [
+          0.000232999289,
+          -0.002021353206,
+          0.000529177628
+        ],
+        [
+          -0.000148943024,
+          0.000164387959,
+          -0.002091019585
+        ],
+        [
+          0.001662092776,
+          0.001096128847,
+          0.000672175514
+        ]
+      ],
+      "energy_eV": -87.77429005580042,
+      "forces_eV_per_A": [
+        [
+          4.607725778283657e-06,
+          4.604619885408087e-05,
+          5.717671104760151e-05
+        ],
+        [
+          -0.08979520148437996,
+          0.03907773450039079,
+          0.04569131115232124
+        ],
+        [
+          0.011981305160893956,
+          -0.10394216095241966,
+          0.02721140769397808
+        ],
+        [
+          -0.007658958230256026,
+          0.008453168719993492,
+          -0.10752455019418897
+        ],
+        [
+          0.0854682468793858,
+          0.05636521153318129,
+          0.03456465463684204
+        ]
+      ],
+      "ase_energy_eV": -87.7742893409304,
+      "ase_forces_eV_per_A": [
+        [
+          4.6077024818921035e-06,
+          4.604618182748355e-05,
+          5.7176730074319565e-05
+        ],
+        [
+          -0.08979520082184758,
+          0.03907773421342237,
+          0.04569131081648686
+        ],
+        [
+          0.01198130506968005,
+          -0.10394216017038133,
+          0.02721140747591319
+        ],
+        [
+          -0.007658958181116364,
+          0.008453168655503213,
+          -0.1075245493969075
+        ],
+        [
+          0.08546824623080054,
+          0.056365211119627154,
+          0.034564654374432874
+        ]
+      ]
+    },
+    {
+      "kind": "dftb_run",
+      "name": "water",
+      "engine": "DFTB+ 25.1 (mio-1-1)",
+      "structure": "tests/materials/molecules/water.xyz",
+      "input_hsd": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.hsd",
+      "input_gen": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.gen",
+      "detailed_out": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.detailed.out",
+      "results_tag": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.dftb.results.tag",
+      "engine_energy_hartree": -4.0778244226,
+      "engine_forces_hartree_per_bohr": [
+        [
+          -3.358972e-05,
+          -0.007542948615,
+          0.0
+        ],
+        [
+          0.002114732174,
+          0.003762124163,
+          -0.0
+        ],
+        [
+          -0.002081142454,
+          0.003780824451,
+          0.0
+        ]
+      ],
+      "energy_eV": -110.96325540669159,
+      "forces_eV_per_A": [
+        [
+          -0.0017272528483508933,
+          -0.3878740126509889,
+          0.0
+        ],
+        [
+          0.10874390054578534,
+          0.19345620256410206,
+          -0.0
+        ],
+        [
+          -0.10701664769743445,
+          0.19441781003546477,
+          0.0
+        ]
+      ],
+      "ase_energy_eV": -110.96325450296106,
+      "ase_forces_eV_per_A": [
+        [
+          -0.0017272528430642207,
+          -0.38787400972529595,
+          1.164429207364228e-15
+        ],
+        [
+          0.10874389972929738,
+          0.19345620112452527,
+          -3.68840730131095e-15
+        ],
+        [
+          -0.10701664688623218,
+          0.19441780860077168,
+          2.5239780142447655e-15
+        ]
+      ]
+    },
+    {
+      "kind": "dftb_run",
+      "name": "benzene",
+      "engine": "DFTB+ 25.1 (mio-1-1)",
+      "structure": "tests/materials/molecules/benzene.xyz",
+      "input_hsd": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.hsd",
+      "input_gen": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.gen",
+      "detailed_out": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.detailed.out",
+      "results_tag": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.dftb.results.tag",
+      "engine_energy_hartree": -12.5681358947,
+      "engine_forces_hartree_per_bohr": [
+        [
+          -0.002331007394,
+          0.004729638841,
+          -0.000184909042
+        ],
+        [
+          0.002931417271,
+          0.004386875262,
+          -2.1167238e-05
+        ],
+        [
+          0.005262313835,
+          -0.000342801552,
+          0.000163757616
+        ],
+        [
+          0.00233102253,
+          -0.004729561121,
+          0.000184951241
+        ],
+        [
+          -0.002931371318,
+          -0.00438698786,
+          2.1106468e-05
+        ],
+        [
+          -0.005262451646,
+          0.000342826747,
+          -0.000163802955
+        ],
+        [
+          0.003330739461,
+          -0.0067575479,
+          0.000264341483
+        ],
+        [
+          -0.004188400968,
+          -0.006267923503,
+          3.0211975e-05
+        ],
+        [
+          -0.007518903423,
+          0.000489792068,
+          -0.000234076551
+        ],
+        [
+          -0.003330551702,
+          0.006757669157,
+          -0.000264191757
+        ],
+        [
+          0.004188375247,
+          0.006267889112,
+          -3.0256321e-05
+        ],
+        [
+          0.007518818107,
+          -0.000489869251,
+          0.000234035081
+        ]
+      ],
+      "energy_eV": -341.99640022274764,
+      "forces_eV_per_A": [
+        [
+          -0.11986521950208257,
+          0.24320780762055377,
+          -0.009508405234706778
+        ],
+        [
+          0.1507395367106291,
+          0.2255821957327888,
+          -0.0010884631407234494
+        ],
+        [
+          0.27059905710497323,
+          -0.017627564537933238,
+          0.008420755179714263
+        ],
+        [
+          0.11986599782649587,
+          -0.2432038110974695,
+          0.00951057519453221
+        ],
+        [
+          -0.15073717371236234,
+          -0.2255879857547425,
+          0.001085338221682913
+        ],
+        [
+          -0.2706061436315142,
+          0.017628860116923304,
+          -0.008423086604831573
+        ],
+        [
+          0.1712735093096033,
+          -0.3474870840883043,
+          0.013592985575618052
+        ],
+        [
+          -0.21537623719440463,
+          -0.3223095853077149,
+          0.0015535622170430707
+        ],
+        [
+          -0.38663755916548365,
+          0.0251861207700652,
+          -0.012036700200147637
+        ],
+        [
+          -0.17126385435363603,
+          0.34749331937394023,
+          -0.013585286355143092
+        ],
+        [
+          0.2153749145674071,
+          0.3223078168513923,
+          -0.001555842580047376
+        ],
+        [
+          0.38663317204037484,
+          -0.02519008967949922,
+          0.012034567727009395
+        ]
+      ],
+      "ase_energy_eV": -341.9963974373879,
+      "ase_forces_eV_per_A": [
+        [
+          -0.11986521858792198,
+          0.24320780579846044,
+          -0.00950840517300214
+        ],
+        [
+          0.15073953556343073,
+          0.22558219405444413,
+          -0.001088463133010146
+        ],
+        [
+          0.2705990550568916,
+          -0.017627564417436018,
+          0.008420755133952197
+        ],
+        [
+          0.11986599693873623,
+          -0.24320380927621663,
+          0.009510575123735503
+        ],
+        [
+          -0.15073717256567898,
+          -0.22558798404075023,
+          0.0010853382329670137
+        ],
+        [
+          -0.27060614161151864,
+          0.017628859974862188,
+          -0.008423086546871307
+        ],
+        [
+          0.17127350801766822,
+          -0.347487081487334,
+          0.013592985456750847
+        ],
+        [
+          -0.2153762355704579,
+          -0.32230958288637196,
+          0.0015535622009734634
+        ],
+        [
+          -0.3866375562771552,
+          0.025186120562103224,
+          -0.012036700095530558
+        ],
+        [
+          -0.17126385308108286,
+          0.3474933167809204,
+          -0.013585286235325941
+        ],
+        [
+          0.2153749129760775,
+          0.32230781445141665,
+          -0.0015558425898203217
+        ],
+        [
+          0.3866331691410061,
+          -0.025190089514104997,
+          0.012034567625181302
+        ]
+      ]
+    },
+    {
+      "kind": "dftb_run",
+      "name": "bdc",
+      "engine": "DFTB+ 25.1 (mio-1-1)",
+      "structure": "tests/materials/molecules/bdc.xyz",
+      "input_hsd": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.hsd",
+      "input_gen": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.gen",
+      "detailed_out": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.detailed.out",
+      "results_tag": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.dftb.results.tag",
+      "engine_energy_hartree": -29.3430072956,
+      "engine_forces_hartree_per_bohr": [
+        [
+          -0.003474204776,
+          -0.004106034157,
+          -0.005804165314
+        ],
+        [
+          0.024374232238,
+          -0.005586394761,
+          0.002394240927
+        ],
+        [
+          -0.021548525381,
+          0.010107068307,
+          0.00367485786
+        ],
+        [
+          0.000258406962,
+          -0.006028465367,
+          -0.006675759861
+        ],
+        [
+          0.01403989112,
+          0.000471464943,
+          0.005547407588
+        ],
+        [
+          -0.011811649526,
+          0.001332679095,
+          -0.002719832466
+        ],
+        [
+          -0.000258370641,
+          0.006028530904,
+          0.006675691769
+        ],
+        [
+          -0.024374210336,
+          0.005586766495,
+          -0.002394175882
+        ],
+        [
+          0.003474114052,
+          0.004105827061,
+          0.005804091402
+        ],
+        [
+          0.021548370725,
+          -0.010106807042,
+          -0.003674988747
+        ],
+        [
+          -0.014039731764,
+          -0.000471583409,
+          -0.00554784898
+        ],
+        [
+          0.011811626772,
+          -0.001333082834,
+          0.002720057255
+        ],
+        [
+          -0.005782308492,
+          0.005520744467,
+          0.004105942304
+        ],
+        [
+          -0.004082340822,
+          -0.002439227852,
+          -0.004206042523
+        ],
+        [
+          0.005731996363,
+          -0.003513824308,
+          -0.001902456151
+        ],
+        [
+          0.005782280787,
+          -0.005520813911,
+          -0.004105844823
+        ],
+        [
+          0.004082404897,
+          0.002439434758,
+          0.004205979504
+        ],
+        [
+          -0.005731982176,
+          0.003513717612,
+          0.001902846137
+        ]
+      ],
+      "energy_eV": -798.4639051394154,
+      "forces_eV_per_A": [
+        [
+          -0.17865079241804566,
+          -0.21114076548135288,
+          -0.2984621804202582
+        ],
+        [
+          1.2533734148260738,
+          -0.2872639683495354,
+          0.12311681850277503
+        ],
+        [
+          -1.108069726157103,
+          0.5197263484703889,
+          0.18896878884282656
+        ],
+        [
+          0.013287820236316378,
+          -0.3099961528805677,
+          -0.34328137402808995
+        ],
+        [
+          0.7219602285329086,
+          0.02424370211166814,
+          0.28525916730881823
+        ],
+        [
+          -0.6073794389326846,
+          0.06852911434737892,
+          -0.13985940859095383
+        ],
+        [
+          -0.01328595253540357,
+          0.3099995229286039,
+          0.3432778725966713
+        ],
+        [
+          -1.2533722885799519,
+          0.28728308368036665,
+          -0.12311347375439605
+        ],
+        [
+          0.17864612720239595,
+          0.21113011617686678,
+          0.2984583797124069
+        ],
+        [
+          1.1080617734258353,
+          -0.5197129136839296,
+          -0.18897551932297232
+        ],
+        [
+          -0.7219520341179239,
+          -0.02424979387831379,
+          -0.28528186459802574
+        ],
+        [
+          0.6073782688749614,
+          -0.06854987544147974,
+          0.13987096770607976
+        ],
+        [
+          -0.29733825744455616,
+          0.2838880945016268,
+          0.21113604221018897
+        ],
+        [
+          -0.20992240521024366,
+          -0.12543013919567744,
+          -0.21628340242600197
+        ],
+        [
+          0.29475110375224056,
+          -0.18068811066593013,
+          -0.09782822856747322
+        ],
+        [
+          0.29733683279617673,
+          -0.2838916654556806,
+          -0.2111310295356293
+        ],
+        [
+          0.2099257000792172,
+          0.1254407787299707,
+          0.2162801618587317
+        ],
+        [
+          -0.29475037422736927,
+          0.18068262413701866,
+          0.09784828245388005
+        ]
+      ],
+      "ase_energy_eV": -798.4638986363959,
+      "ase_forces_eV_per_A": [
+        [
+          -0.1786507910886526,
+          -0.21114076387951702,
+          -0.2984621781576252
+        ],
+        [
+          1.2533734054000676,
+          -0.287263966216721,
+          0.12311681760364139
+        ],
+        [
+          -1.1080697178334253,
+          0.5197263445716633,
+          0.188968787427861
+        ],
+        [
+          0.013287820120279788,
+          -0.3099961505683055,
+          -0.3432813714353356
+        ],
+        [
+          0.7219602231175039,
+          0.024243701913075497,
+          0.2852591651625806
+        ],
+        [
+          -0.6073794344007676,
+          0.06852911382265625,
+          -0.13985940752169004
+        ],
+        [
+          -0.013285952426177604,
+          0.3099995206163698,
+          0.3432778700388744
+        ],
+        [
+          -1.2533722791819997,
+          0.2872830815335938,
+          -0.12311347283393448
+        ],
+        [
+          0.17864612588361642,
+          0.21113011459074263,
+          0.2984583774911036
+        ],
+        [
+          1.108061765097034,
+          -0.5197129097826104,
+          -0.1889755179283796
+        ],
+        [
+          -0.7219520287234219,
+          -0.02424979368587519,
+          -0.2852818624720252
+        ],
+        [
+          0.6073782643101325,
+          -0.06854987491750889,
+          0.13987096666190602
+        ],
+        [
+          -0.2973382552212761,
+          0.283888092365116,
+          0.21113604060474478
+        ],
+        [
+          -0.20992240362344997,
+          -0.12543013825992208,
+          -0.21628340079575223
+        ],
+        [
+          0.29475110152102946,
+          -0.1806881093216568,
+          -0.09782822783949972
+        ],
+        [
+          0.297336830543117,
+          -0.2838916633476401,
+          -0.2111310279446482
+        ],
+        [
+          0.20992569850616755,
+          0.1254407777952637,
+          0.2162801602407452
+        ],
+        [
+          -0.2947503719997807,
+          0.18068262277126174,
+          0.0978482816974436
+        ]
+      ]
+    },
+    {
+      "kind": "xtb_run",
+      "name": "methane",
+      "engine": "xTB 6.8.0 (GFN2-xTB)",
+      "structure": "tests/materials/molecules/methane.xyz",
+      "input_coord": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.xtb.coord.xyz",
+      "stdout": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.xtb.out",
+      "gradient": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/methane.xtb.gradient",
+      "engine_energy_hartree": -4.174962213633,
+      "energy_eV": -113.60650935757262,
+      "forces_eV_per_A": [
+        [
+          -4.316024856910113e-07,
+          -5.981885109007681e-08,
+          5.80356104808744e-08
+        ],
+        [
+          -0.2856488090575126,
+          0.12431451276782508,
+          0.145353682499013
+        ],
+        [
+          0.03809794313594782,
+          -0.3305120564265962,
+          0.0865314362282057
+        ],
+        [
+          -0.02434925855125351,
+          0.02687975618333556,
+          -0.3418505794990574
+        ],
+        [
+          0.27190055607530533,
+          0.17931784729428957,
+          0.10996540273622482
+        ]
+      ]
+    },
+    {
+      "kind": "xtb_run",
+      "name": "water",
+      "engine": "xTB 6.8.0 (GFN2-xTB)",
+      "structure": "tests/materials/molecules/water.xyz",
+      "input_coord": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.xtb.coord.xyz",
+      "stdout": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.xtb.out",
+      "gradient": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/water.xtb.gradient",
+      "engine_energy_hartree": -5.070208012626,
+      "energy_eV": -137.96738857906928,
+      "forces_eV_per_A": [
+        [
+          -0.0034303314598402726,
+          -0.7729533295859999,
+          9.85509265164597e-08
+        ],
+        [
+          -0.1662432754131921,
+          0.38722148246814797,
+          -2.4586180192727773e-09
+        ],
+        [
+          0.16967360687303554,
+          0.3857318471178417,
+          -9.60923084971916e-08
+        ]
+      ]
+    },
+    {
+      "kind": "xtb_run",
+      "name": "benzene",
+      "engine": "xTB 6.8.0 (GFN2-xTB)",
+      "structure": "tests/materials/molecules/benzene.xyz",
+      "input_coord": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.xtb.coord.xyz",
+      "stdout": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.xtb.out",
+      "gradient": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/benzene.xtb.gradient",
+      "engine_energy_hartree": -15.878843369798,
+      "energy_eV": -432.085340075119,
+      "forces_eV_per_A": [
+        [
+          -0.14615582117082998,
+          0.2965418597876268,
+          -0.011568864353470333
+        ],
+        [
+          0.18379132170695187,
+          0.27504676086782626,
+          -0.0013241460139970997
+        ],
+        [
+          0.329945747726103,
+          -0.021496097705253934,
+          0.010245463984496654
+        ],
+        [
+          0.14615554000648356,
+          -0.29654018465573867,
+          0.011570140035401529
+        ],
+        [
+          -0.18379169913117172,
+          -0.2750488015629819,
+          0.0013203526613210599
+        ],
+        [
+          -0.3299496082966045,
+          0.02149588504053208,
+          -0.010248035837849497
+        ],
+        [
+          -0.10115300044658349,
+          0.20524917644289567,
+          -0.008003888588146577
+        ],
+        [
+          0.12720743131663612,
+          0.19036699626889178,
+          -0.0009175414881823749
+        ],
+        [
+          0.22836370087955896,
+          -0.014879052906285597,
+          0.007090300963701502
+        ],
+        [
+          0.10116356039227924,
+          -0.20524215188448652,
+          0.00801381824093665
+        ],
+        [
+          -0.12720864625339565,
+          -0.1903691081311809,
+          0.0009150226960645745
+        ],
+        [
+          -0.22836852672942734,
+          0.014874718438156525,
+          -0.007092622300275571
+        ]
+      ]
+    },
+    {
+      "kind": "xtb_run",
+      "name": "bdc",
+      "engine": "xTB 6.8.0 (GFN2-xTB)",
+      "structure": "tests/materials/molecules/bdc.xyz",
+      "input_coord": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.xtb.coord.xyz",
+      "stdout": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.xtb.out",
+      "gradient": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/bdc.xtb.gradient",
+      "engine_energy_hartree": -36.460858665077,
+      "energy_eV": -992.1505079957885,
+      "forces_eV_per_A": [
+        [
+          0.4885786342475958,
+          0.4609212259329752,
+          0.6920455237668824
+        ],
+        [
+          -0.08412443281675024,
+          -0.2228332457003051,
+          -0.28026267889197853
+        ],
+        [
+          -0.4454540355814397,
+          -0.39611640738655624,
+          -0.6038657426543274
+        ],
+        [
+          0.34088249806805976,
+          -0.16870567968671504,
+          -0.06771394864120955
+        ],
+        [
+          0.6273700044542425,
+          -0.01120687229662316,
+          0.211465296527147
+        ],
+        [
+          -0.5032526233930253,
+          0.03238244969009062,
+          -0.14335903961494198
+        ],
+        [
+          -0.3408774133620284,
+          0.1687091148812451,
+          0.06770638635819907
+        ],
+        [
+          0.08412443948544676,
+          0.22285251116548307,
+          0.2802605512364915
+        ],
+        [
+          -0.4885850672401746,
+          -0.4609286399295166,
+          -0.6920480406428065
+        ],
+        [
+          0.445451153190986,
+          0.3961302314116044,
+          0.6038592938196843
+        ],
+        [
+          -0.6273681018489559,
+          0.011206160374731416,
+          -0.2114850838724041
+        ],
+        [
+          0.5032566205414688,
+          -0.03240496508033805,
+          0.1433677926569352
+        ],
+        [
+          0.14454836218822156,
+          0.3116411368872506,
+          0.4015509827453268
+        ],
+        [
+          -0.009447031697878005,
+          0.24745192456093476,
+          0.27448909018941764
+        ],
+        [
+          -0.1177813269110235,
+          0.23249130044104688,
+          0.21901547324092582
+        ],
+        [
+          -0.14455153791094835,
+          -0.31164967413100464,
+          -0.401540860961319
+        ],
+        [
+          0.009451320295243346,
+          -0.2474400402832811,
+          -0.27449488402579864
+        ],
+        [
+          0.11777853829093643,
+          -0.23250053085102576,
+          -0.2189901112362807
+        ]
+      ]
+    },
+    {
+      "kind": "xtb_run",
+      "name": "si8",
+      "engine": "xTB 6.8.0 (GFN2-xTB)",
+      "structure": "tests/corpus/simple/Si.cif",
+      "input_coord": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/si8.xtb.coord.xyz",
+      "stdout": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/si8.xtb.out",
+      "gradient": "crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/si8.xtb.gradient",
+      "engine_energy_hartree": -13.280165082545,
+      "energy_eV": -361.3717014716151,
+      "forces_eV_per_A": [
+        [
+          0.5689547286979098,
+          0.5689593143956571,
+          0.568962318122449
+        ],
+        [
+          1.4528660521085728,
+          1.449464660799334,
+          1.4285524600209387
+        ],
+        [
+          1.449515513173552,
+          1.4528873719297648,
+          1.4285903965199902
+        ],
+        [
+          1.432039964451949,
+          1.4320300075780488,
+          1.5265094245622857
+        ],
+        [
+          -1.3429914393350646,
+          -1.3429917272008378,
+          -1.336544656399113
+        ],
+        [
+          -1.3921303452574794,
+          -1.2910842190488903,
+          -1.343062993406473
+        ],
+        [
+          -1.2910541693070563,
+          -1.3920926201341328,
+          -1.3430259493235701
+        ],
+        [
+          -0.877200304532383,
+          -0.8771727883189441,
+          -0.9299810000964043
+        ]
+      ]
+    },
+    {
+      "kind": "gfn",
+      "name": "water",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/water.xyz",
+      "gfn0_eh": -4.3667682702,
+      "gfn1_eh": -5.76843341335,
+      "gfn2_eh": -5.07020801255
+    },
+    {
+      "kind": "gfn",
+      "name": "ammonia",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ammonia.xyz",
+      "gfn0_eh": -4.57553929853,
+      "gfn1_eh": -4.82993833037,
+      "gfn2_eh": -4.42603226257
+    },
+    {
+      "kind": "gfn",
+      "name": "methane",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methane.xyz",
+      "gfn0_eh": -4.35920935071,
+      "gfn1_eh": -4.27417693949,
+      "gfn2_eh": -4.17496221363
+    },
+    {
+      "kind": "gfn",
+      "name": "benzene",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/benzene.xyz",
+      "gfn0_eh": -15.96131393723,
+      "gfn1_eh": -15.89439107514,
+      "gfn2_eh": -15.87884337025
+    },
+    {
+      "kind": "gfn",
+      "name": "ethane",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethane.xyz",
+      "gfn0_eh": -7.58489270154,
+      "gfn1_eh": -7.46985242785,
+      "gfn2_eh": -7.33618264146
+    },
+    {
+      "kind": "gfn",
+      "name": "allene",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/allene.xyz",
+      "gfn0_eh": -8.49693548616,
+      "gfn1_eh": -8.41540659888,
+      "gfn2_eh": -8.37471770082
+    },
+    {
+      "kind": "gfn",
+      "name": "h2o2",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/h2o2.xyz",
+      "gfn0_eh": -7.57025391527,
+      "gfn1_eh": -10.35345532754,
+      "gfn2_eh": -9.05053963958
+    },
+    {
+      "kind": "gfn",
+      "name": "cyclohexane",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/cyclohexane.xyz",
+      "gfn0_eh": -19.37168042757,
+      "gfn1_eh": -19.18936818576,
+      "gfn2_eh": -18.98594039276
+    },
+    {
+      "kind": "gfn",
+      "name": "methanol",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methanol.xyz",
+      "gfn0_eh": -7.59810246523,
+      "gfn1_eh": -8.96058352207,
+      "gfn2_eh": -8.22549564298
+    },
+    {
+      "kind": "gfn",
+      "name": "ethanol",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethanol.xyz",
+      "gfn0_eh": -10.83254372132,
+      "gfn1_eh": -12.16241987978,
+      "gfn2_eh": -11.39335157341
+    },
+    {
+      "kind": "gfn",
+      "name": "formaldehyde",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/formaldehyde.xyz",
+      "gfn0_eh": -6.46721696775,
+      "gfn1_eh": -7.84495262148,
+      "gfn2_eh": -7.17413314511
+    },
+    {
+      "kind": "gfn",
+      "name": "acetaldehyde",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetaldehyde.xyz",
+      "gfn0_eh": -9.71051051447,
+      "gfn1_eh": -11.05888375359,
+      "gfn2_eh": -10.35525160436
+    },
+    {
+      "kind": "gfn",
+      "name": "pyridine",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyridine.xyz",
+      "gfn0_eh": -16.25618511138,
+      "gfn1_eh": -16.42135447008,
+      "gfn2_eh": -16.14831645059
+    },
+    {
+      "kind": "gfn",
+      "name": "pyrrole",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/pyrrole.xyz",
+      "gfn0_eh": -14.13953351758,
+      "gfn1_eh": -14.32644801974,
+      "gfn2_eh": -14.01629254345
+    },
+    {
+      "kind": "gfn",
+      "name": "methylamine",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/methylamine.xyz",
+      "gfn0_eh": -7.8305870554,
+      "gfn1_eh": -8.00921947821,
+      "gfn2_eh": -7.58648312377
+    },
+    {
+      "kind": "gfn",
+      "name": "dimethyl_ether",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/dimethyl_ether.xyz",
+      "gfn0_eh": -10.82843584351,
+      "gfn1_eh": -12.15717656876,
+      "gfn2_eh": -11.38776350256
+    },
+    {
+      "kind": "gfn",
+      "name": "acetone",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetone.xyz",
+      "gfn0_eh": -12.94996838373,
+      "gfn1_eh": -14.27241617252,
+      "gfn2_eh": -13.53273411035
+    },
+    {
+      "kind": "gfn",
+      "name": "ethyne",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/ethyne.xyz",
+      "gfn0_eh": -5.27911359713,
+      "gfn1_eh": -5.21590640839,
+      "gfn2_eh": -5.20631804478
+    },
+    {
+      "kind": "gfn",
+      "name": "acetonitrile",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/acetonitrile.xyz",
+      "gfn0_eh": -8.8229318544,
+      "gfn1_eh": -8.99674245914,
+      "gfn2_eh": -8.68694399175
+    },
+    {
+      "kind": "gfn",
+      "name": "propene",
+      "engine": "xTB 6.8.0 (GFN0, GFN1, GFN2)",
+      "structure": "crates/xtalforge-ff/tests/fixtures/engines/external/gfn_xtb/propene.xyz",
+      "gfn0_eh": -9.6579609341,
+      "gfn1_eh": -9.54570392496,
+      "gfn2_eh": -9.44151765339
+    }
+  ]
+}
