@@ -38,3 +38,8 @@ algorithm page; the weights are squared scattering lengths, not a full
 dynamical structure factor.
 
 Parity keys: `ir_born`, `raman`, `phonon_dos`, `phonon_dos_neutron`.
+
+Born-charge IR sticks and polarizability Raman activities match recorded
+Phonopy-Spectroscopy values in
+`crates/xtalforge-ff/tests/validation_phonopy_spectroscopy.rs` at 1e-12
+relative (with the documented unit conversion and Raman factor 45).

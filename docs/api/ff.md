@@ -140,3 +140,9 @@ tensors, or the QEq/EQeq diagonal) and
 `RamanSpectrum`. `phonon_dos`, `NeutronWeights` and `inelastic_neutron_dos`
 turn a `PhononResult` into a DOS and mode-weighted inelastic-neutron curve.
 See [Spectroscopy](spectroscopy.md).
+
+The Born-charge and Raman stick intensities are validated against
+Phonopy-Spectroscopy values in
+`crates/xtalforge-ff/tests/validation_phonopy_spectroscopy.rs` at 1e-12
+relative, after the documented `E2_PER_AMU_TO_KM_PER_MOL` and factor-45
+conventions.
