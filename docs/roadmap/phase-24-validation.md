@@ -277,16 +277,25 @@ Rules:
   the structure onto itself. The structures are analytical general
   positions, not pyxtal random crystals, and the test takes five minutes so
   it is the slowest committed case.
-- [ ] 24.1.4 Reference molecules
+- [x] 24.1.4 Reference molecules
   Description: H2O (C2v), NH3 (C3v), CH4 (Td), benzene (D6h), CO2 (D∞h),
   HCN (C∞v), SF6 (Oh), C60 (Ih), ferrocene (D5d/D5h), ethane (D3d), allene
   (D2d), H2O2 (C2), CHFClBr (C1), cyclohexane chair (D3d), BDC and BTC
   linkers, a porphyrin; experimental geometries from NIST CCCBDB with
   citations.
-  Note: `scripts/reference/materials/molecules.py` commits 13 generated
-  molecules plus analytic SF6 and ferrocene (RDKit ETKDGv3/MMFF94, fixed
-  seed) and their pymatgen point groups. The NIST CCCBDB geometries and the
-  missing C60/CO2/HCN linear cases are still open.
+  Result: `scripts/reference/materials/molecules.py` (data in
+  `molecules_data.py`) commits 17 molecules: 12 NIST CCCBDB Release 22
+  experimental geometries with per-molecule reference, DOI where assigned and
+  access URL (`tests/materials/molecules/cccbdb/`), RDKit ETKDGv3/MMFF94
+  BDC/BTC/porphine linkers, analytic staggered ferrocene and the committed
+  ideal truncated-icosahedron C60. `validation_molecules.rs` verifies every
+  input digest and matches pymatgen `PointGroupAnalyzer` exactly on all 17,
+  including linear CO2 `D*h` and HCN `C*v`. The detector now classifies
+  collinear molecules as `D*h` (inversion centre) or `C*v`, reports zero
+  operation counts for the infinite groups, rejects finite operation-list
+  requests for them, and measures non-collinearity by perpendicular distance
+  instead of raw cross-product norm so experimental water at 0.3 A is not
+  mistaken for linear. CLI, Python and WASM tests cover the linear cases.
 - [ ] 24.1.5 Measured data sets (licence check first)
   Description: NIST SRM 640 (Si), 660 (LaB6) and 676 (Al2O3) certificate
   values; measured powder patterns (the CPD Rietveld round-robin PbSO4 data,
@@ -640,7 +649,7 @@ Rules:
   Two-element general-position layers built from the pyxtal operations are
   detected as their own group for all 80, and graphene (80), h-BN (78) and
   the 1H-MoS2 model (72) match the catalogue. The molecular fixture now has
-  15 molecules including C60 `Ih`; the classifier deduplicates near-duplicate
+  17 molecules including C60 `Ih` (Task 24.1.4); the classifier deduplicates near-duplicate
   candidate rotations with a radius-scaled threshold and counts mirrors by
   operation order. CLI, Python and WASM expose the layer catalogue, the layer
   detector and the molecular point group with MAGNDATA/pyxtal-verified

@@ -104,9 +104,10 @@ closing task and the measured size where one exists, rather than hiding it.
   positions, 1e-3 intensity targets as applicable).
 - NIST SRM measured patterns, NIST ISODB isotherms, IZA framework data,
   RRUFF/AMCSD data and MAGNDATA downloads beyond the committed 46 entries are
-  not bundled (Task 24.1.5). The NIST/CCCBDB reference molecules list is
-  covered by 15 committed molecules, with the remaining C60/CO2/HCN linear
-  geometries open (Task 24.1.4).
+  not bundled (Task 24.1.5). The reference-molecule fixture covers 17
+  molecules: 12 NIST CCCBDB Release 22 experimental geometries with citations,
+  RDKit BDC/BTC/porphine, analytic ferrocene and ideal C60; linear CO2/HCN are
+  classified as `D*h`/`C*v` (Task 24.1.4 closed).
 - Real DFTB+ 25.1 and xTB 6.8.0 binaries are not redistributed; the committed
   fixture records 29 external-engine cases (DFTB+ methane/water/benzene/BDC
   and xTB GFN2 plus 20 GFN0/1/2 molecules, Task 24.7.8). `mio` lacks Si and
@@ -227,8 +228,8 @@ closing task and the measured size where one exists, rather than hiding it.
   remain open.
 - The 919-row validation matrix records the surface existence tests (L0) for
   every export; rows whose scientific oracle is still open remain L0 or cite
-  the committed fixture and are listed above. The test-strength baseline has
-  19 known weak tests (Task 24.15.2 open); coverage floors and mutation
+  the committed fixture and are listed above. The test-strength baseline is
+  empty (Task 24.15.2 weak-assertion part closed); coverage floors and mutation
   survivors are not recorded yet (Task 24.0.8), the 10-minute per-target
   fuzzing sessions were not run in this change (Task 24.0.10), and the full
   archives are outside CI (Task 24.0.7). The `campaign`/`full` validation
