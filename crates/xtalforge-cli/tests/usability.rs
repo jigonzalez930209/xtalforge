@@ -180,6 +180,11 @@ fn molecule_sketch_fragment_and_guest_commands_run() {
             .is_some_and(|text| !text.is_empty())
     );
 
+    let chiral = run(&["--json", "sketch", "F[C@H](CCCC1C)1"]);
+    assert!(chiral.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&chiral.stdout).expect("JSON");
+    assert_eq!(value["roundtrip"], "F[C@@H]1CCCC1C");
+
     let fragments = run(&["--json", "fragment"]);
     assert!(fragments.status.success());
     let value: serde_json::Value = serde_json::from_slice(&fragments.stdout).expect("JSON");
