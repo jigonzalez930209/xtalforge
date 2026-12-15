@@ -9,6 +9,15 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- GSAS-II neutron powder cross-check (Task 24.10.7):
+  `scripts/reference/materials/neutron_powder_gsas.py` runs GSAS-II 5.7.3
+  (revision 5851) on the four P1 neutron cells of `neutron_powder.json`
+  (NaCl, Si, CaF2, LiH) using the shared NIST scattering lengths, Uiso = 0
+  and zero shift 0, and writes
+  `tests/reference/materials/neutron_powder_gsas.json`.
+  `validation_neutron_gsas.rs` matches every reflection family within 1e-4
+  degree, 1e-6 A d-spacing, exact multiplicity and 1e-3 relative normalized
+  intensity (measured errors below 1e-12 degrees / 1e-10 relative).
 - Reference molecules and linear point groups (Task 24.1.4):
   `scripts/reference/materials/molecules.py` (data in `molecules_data.py`)
   now commits 17 molecules: 12 NIST CCCBDB Release 22 experimental geometries
