@@ -189,6 +189,11 @@ pub fn slab_terminations_with_options(
 }
 
 /// Fractional heights of the atomic planes in the surface basis.
+///
+/// Heights are clustered periodically with single linkage: planes closer than
+/// `tolerance` belong to one layer, including a cluster that wraps across the
+/// `0`/`1` boundary. Each layer is represented by the circular mean of its
+/// heights, matching pymatgen's periodic clustering.
 fn plane_heights(
     structure: &Structure,
     basis: &[[i32; 3]; 3],
@@ -210,8 +215,69 @@ fn plane_heights(
             .partial_cmp(second)
             .unwrap_or(std::cmp::Ordering::Equal)
     });
-    heights.dedup_by(|first, second| (*first - *second).abs() <= tolerance);
-    Ok(heights)
+    let mut centers: Vec<f64> = cluster_heights(&heights, tolerance)
+        .iter()
+        .map(|members| circular_mean(members))
+        .collect();
+    centers.sort_by(|first, second| {
+        first
+            .partial_cmp(second)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    Ok(centers)
+}
+
+/// Single-linkage clusters of sorted fractional heights on the periodic circle.
+fn cluster_heights(heights: &[f64], tolerance: f64) -> Vec<Vec<f64>> {
+    if heights.is_empty() {
+        return Vec::new();
+    }
+    if heights.len() == 1 {
+        return vec![heights.to_vec()];
+    }
+    let first = heights.first().copied().unwrap_or(0.0);
+    let mut start = 0usize;
+    let mut largest_gap = f64::NEG_INFINITY;
+    for (index, &height) in heights.iter().enumerate() {
+        let next = heights.get(index + 1).copied().unwrap_or(first + 1.0);
+        let gap = next - height;
+        if gap > largest_gap {
+            largest_gap = gap;
+            start = (index + 1) % heights.len();
+        }
+    }
+    if largest_gap <= tolerance {
+        return vec![heights.to_vec()];
+    }
+    let mut clusters = Vec::new();
+    let mut current = Vec::new();
+    let mut previous: Option<f64> = None;
+    for offset in 0..heights.len() {
+        let index = (start + offset) % heights.len();
+        let wrapped = index < start;
+        let height = heights.get(index).copied().unwrap_or(0.0) + if wrapped { 1.0 } else { 0.0 };
+        if previous.is_some_and(|previous| height - previous > tolerance) {
+            clusters.push(std::mem::take(&mut current));
+        }
+        current.push(height);
+        previous = Some(height);
+    }
+    if !current.is_empty() {
+        clusters.push(current);
+    }
+    clusters
+}
+
+/// Circular mean of fractional heights, returned in `[0, 1)`.
+fn circular_mean(heights: &[f64]) -> f64 {
+    let mut sin_sum = 0.0;
+    let mut cos_sum = 0.0;
+    for &height in heights {
+        let angle = std::f64::consts::TAU * height;
+        sin_sum += angle.sin();
+        cos_sum += angle.cos();
+    }
+    (sin_sum.atan2(cos_sum) / std::f64::consts::TAU).rem_euclid(1.0)
 }
 
 pub(crate) fn validate(options: &TerminationOptions) -> Result<(), Error> {
