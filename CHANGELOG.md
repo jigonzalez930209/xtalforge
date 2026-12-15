@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Weak-assertion burn-down (Task 24.15.2): all 19 tests in the
+  `test-strength-baseline.json` baseline now assert concrete counts,
+  tolerances, exact fields or structural values instead of only finiteness,
+  emptiness or sign, and the committed baseline is empty. The remaining
+  coverage-floor and mutation-analysis clauses of Task 24.15.2 stay tied to
+  Task 24.0.8.
 - Experimental MOF and zeolite benchmarks (Task 24.9.6):
   `tests/reference/materials/experimental_benchmarks.json` (from
   `scripts/reference/materials/experimental_benchmarks.py`) records published
