@@ -5,9 +5,19 @@ use xtalforge_core::{Error, Structure, StructureBuilder};
 use super::MulticomponentSqsOptions;
 
 pub(super) fn host_without_position(p1: &Structure, frac: [f64; 3]) -> Result<Structure, Error> {
+    host_without_positions(p1, &[frac])
+}
+
+pub(super) fn host_without_positions(
+    p1: &Structure,
+    positions: &[[f64; 3]],
+) -> Result<Structure, Error> {
     let mut builder = StructureBuilder::new(p1.name(), *p1.lattice());
     for site in p1.sites() {
-        if !same_position(site.frac(), frac) {
+        if !positions
+            .iter()
+            .any(|position| same_position(site.frac(), *position))
+        {
             builder = builder.site(site.clone());
         }
     }
