@@ -324,6 +324,13 @@ essential release, then `0.x.y`).
   CLI test modules), and the stale carbon atomic-mass assertion in the scalar
   tests now uses the current 12.011 value. `scripts/check-rules.sh` passes.
 
+- Python batch GIL release (Task 23.3.2): `xtalforge.batch.read`,
+  `detect_symmetry` and `pxrd` accept `threads=` and run items concurrently
+  through a bounded thread pool while preserving input order. The underlying
+  `read`, `detect_symmetry` and `pxrd` bindings release the GIL with
+  `py.detach`; tests compare 1 and 4 threads byte for byte and verify the
+  order of mixed inputs.
+
 ### Breaking
 
 - `MagneticDataset` gained the `bns_number` field; Rust struct literals must
