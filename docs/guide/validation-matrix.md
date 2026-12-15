@@ -237,7 +237,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 0.05 angstrom | ci | done |
-| `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
+| `parity:adsorption_sites` | parity | 24.6.2 | L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 0.001 angstrom | ci | done |
 | `parity:agent_capabilities` | parity | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `parity:agent_run` | parity | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
 | `parity:agent_verbs` | parity | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
@@ -474,7 +474,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:XtalforgeError` | python | 24.14.1 | L0 | the error taxonomy | 1e-12 code | ci | done |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
-| `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
+| `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 1e-09 relative | ci | done |
 | `python:agent_capabilities` | python | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `python:agent_run` | python | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
 | `python:agent_verbs` | python | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
@@ -705,7 +705,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
-| `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
+| `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 1e-09 relative | ci | done |
 | `wasm:agent_capabilities` | wasm | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `wasm:agent_run` | wasm | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
 | `wasm:agent_verbs` | wasm | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |

@@ -237,7 +237,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:version` | cli | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `parity:acsf_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `parity:add_hydrogens` | parity | 24.7.7 | L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
-| `parity:adsorption_sites` | parity | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
+| `parity:adsorption_sites` | parity | 24.6.2 | L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 0 | - | 0.001 angstrom | - | not measured |
 | `parity:agent_capabilities` | parity | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `parity:agent_run` | parity | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
 | `parity:agent_verbs` | parity | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
@@ -474,7 +474,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:XtalforgeError` | python | 24.14.1 | L0 | the error taxonomy | 0 | - | 1e-12 code | - | not measured |
 | `python:acsf_descriptor` | python | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
-| `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
+| `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 0 | - | 1e-09 relative | - | not measured |
 | `python:agent_capabilities` | python | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `python:agent_run` | python | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
 | `python:agent_verbs` | python | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
@@ -705,7 +705,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:__wbg_init` | wasm | 24.14.1 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `wasm:acsf_descriptor_info` | wasm | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 0 | - | 5e-06 relative | - | not measured |
 | `wasm:add_hydrogens` | wasm | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
-| `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 0 | - | 1e-09 relative | - | not measured |
+| `wasm:adsorption_sites` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:agent_capabilities` | wasm | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `wasm:agent_run` | wasm | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:agent_verbs` | wasm | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
