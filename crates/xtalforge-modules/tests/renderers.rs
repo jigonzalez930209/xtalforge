@@ -7,10 +7,41 @@
     clippy::indexing_slicing
 )]
 
+use std::io::Write;
+use std::process::{Command, Stdio};
+
 use serde_json::Value;
 use xtalforge_modules::{
     Module, ModuleInfo, ModuleListing, ModuleRegistry, Report, ReportSection, test_module,
 };
+
+fn validate_html5(html: &str) {
+    let script = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/html5_validate.mjs");
+    let mut child = Command::new("node")
+        .arg(script)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("node with the docs parse5 dependency is required");
+    child
+        .stdin
+        .take()
+        .expect("stdin")
+        .write_all(html.as_bytes())
+        .expect("write HTML");
+    let output = child.wait_with_output().expect("node must finish");
+    assert!(
+        output.status.success(),
+        "HTML5 parse errors:\n{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        String::from_utf8_lossy(&output.stdout).contains("0 HTML5 parse errors"),
+        "unexpected validator output: {}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+}
 
 fn sample() -> Report {
     Report {
@@ -58,6 +89,7 @@ fn html_has_the_document_structure() {
     assert!(html.contains("<li>Crystal-Builder golden data</li>"));
     assert!(html.ends_with("</body>\n</html>\n"));
     assert!(!html.ends_with("\n\n"));
+    validate_html5(&html);
 }
 
 #[test]
@@ -101,6 +133,7 @@ fn html_escapes_every_dynamic_string() {
     assert!(html.contains("<li>R&amp;D &lt;https://example.org?a=1&amp;b=2&gt;</li>"));
     assert!(!html.contains("<script>"));
     assert!(!html.contains("<img "));
+    validate_html5(&html);
 }
 
 #[test]
