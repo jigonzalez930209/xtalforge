@@ -193,7 +193,7 @@ compares this table with the symbols each surface actually exports.
 | `engine_jobs` | 18 | done | done | done | done | Scheduler scripts and failure patterns (Task 18.4); process execution is a host-side exception |
 | `magnetic_moments` | 19 | done | done | done | done | Collinear and vector moments on sites, preserved by P1/supercell/slab (Task 19.1.1); mCIF and the JSON schema |
 | `mcif` | 19 | done | done | done | done | magCIF reader/writer with magnetic operations and moments (Task 19.1.3) |
-| `magnetic_orderings` | 19 | done | done | done | done | Ferro/antiferro/ferri enumeration ranked by magnetic symmetry (Task 19.1.4) |
+| `magnetic_orderings` | 19 | done | done | done | done | Ferro/antiferro/ferri enumeration ranked by magnetic symmetry; pymatgen enumerator validated (Tasks 19.1.4/24.10.6) |
 | `disorder` | 19 | done | done | done | done | Partial-occupancy groups, composition, density and scattering weights; pymatgen/enumlib parents validated (Tasks 19.2.1/24.6.4) |
 | `derivative_structures` | 19 | done | done | done | done | HNF supercells and symmetry-distinct decorations in occupancy/full/part modes; enumlib and Hart-Forcade counts validated (Tasks 19.2.2/24.6.4) |
 | `neutron_powder` | 19 | done | done | done | done | Nuclear neutron pattern, constant wavelength and TOF (Task 19.3.1) |
