@@ -134,7 +134,12 @@ fn feature_validation_commands_run() {
         "adsorption",
         slab.to_str().expect("utf8"),
     ]));
-    assert_eq!(adsorption.as_array().map(Vec::len), Some(2));
+    let sites = adsorption.as_array().expect("adsorption sites");
+    assert_eq!(sites.len(), 6);
+    let top = sites.iter().filter(|site| site["kind"] == "top").count();
+    let bridge = sites.iter().filter(|site| site["kind"] == "bridge").count();
+    let hollow = sites.iter().filter(|site| site["kind"] == "hollow").count();
+    assert_eq!((top, bridge, hollow), (2, 4, 0));
 
     let stacked = first_json(run(&[
         "--json",
