@@ -74,10 +74,11 @@ stores the options, the completed seed or generation count and the hits.
 
 `prototype_library` returns the curated Strukturbericht/AFLOW-label subset in
 `crates/xtalforge-generation/data/prototypes.json` (A1, A2, A3, A4, A15, B1,
-B2, B3, B4, B8, C1, C2, C14, C16, D03, E1, L10, L12, L21) with their lattice
-ratios, Wyckoff letters and ideal free parameters. `build_prototype(label,
-scale)` builds one; CLI `generate prototypes` lists them and `generate
-prototype B1` builds one.
+B2, B3, B4, B8_1, C1, C2, C14, C16, D0_3, E2_1, L1_0, L1_2, L2_1) with their
+lattice ratios, Wyckoff letters and ideal free parameters. The labels use the
+AFLOW spelling; `build_prototype(label, scale)` builds one and still accepts
+the former short aliases (B8, D03, E1, L10, L12, L21). CLI `generate
+prototypes` lists them and `generate prototype B1` builds one.
 
 `identify_prototype(structure)` detects the space group, the sorted
 `(multiplicity, letter)` signature and the stoichiometry, filters the library
@@ -86,8 +87,8 @@ reports the label, the common name, the signature and the RMS.
 
 `substitution_candidates` (CLI `generate substitute`) estimates oxidation
 states with the bond-valence machinery and proposes ions from the embedded
-Shannon radius table with the same charge and a radius within
-`radius_tolerance`.
+Shannon radius table with the same charge and a symmetric relative radius
+difference `|r_to - r_from| / max(r_from, r_to)` within `radius_tolerance`.
 
 ## Hypothetical MOFs
 
