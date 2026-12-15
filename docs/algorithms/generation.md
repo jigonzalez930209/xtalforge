@@ -80,14 +80,18 @@ candidate index, so the ranking is deterministic.
 
 1. The initial population comes from the random search or from a checkpoint.
 2. The best `ceil(population * survival)` survive.
-3. Each child is cut-and-splice crossover in the first parent's P1 cell: a
-   random plane splits both parents and the child takes half the atoms from
-   each (mapped into the first cell).
+3. Each child is cut-and-splice crossover in the first parent's P1 cell:
+   both parents are translated so their centroids coincide at the cell
+   centre, then a random plane splits them and the child takes one side from
+   each (the second parent is mapped into the first cell). Complementing the
+   sides preserves the atom count without duplicating atoms; the recentring
+   leaves periodic crystals unchanged and keeps cluster and molecule halves
+   together.
 4. With probability `mutation_rate`, each coordinate is displaced by
    `±mutation_sigma` and each lattice vector is strained by
    `±strain_sigma`.
-5. The child is relaxed, rejected if it matches a population member, and the
-   population is truncated back to `population`.
+5. The child is relaxed and rejected if it matches a parent or an already
+   accepted sibling, and the population is truncated back to `population`.
 6. The loop stops after `convergence_generations` without a `1e-4 eV/atom`
    improvement.
 
@@ -144,6 +148,7 @@ bundle is a feature (`mof-data`) because of package size.
 | Prototype labels and substitutions against pymatgen | `tests/validation_prototypes.rs` |
 | Ranking, deduplication and generations | `tests/search.rs` |
 | Checkpoint resume and workflow document | `tests/search_workflow.rs` |
+| LJ13/LJ38 minima, Si/NaCl prototypes, determinism and checkpoint equality | `tests/validation_global_search.rs` |
 | MOF dataset, orientation and sweeps | `tests/mof_generation.rs` |
 | Layer catalogue | `crates/xtalforge-symmetry/tests/layer_groups.rs` |
 
