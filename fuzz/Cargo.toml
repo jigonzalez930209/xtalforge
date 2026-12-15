@@ -9,8 +9,13 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
-xtalforge-io = { path = "../crates/xtalforge-io" }
+serde_json = "1.0"
+xtalforge-agent = { path = "../crates/xtalforge-agent" }
+xtalforge-analysis = { path = "../crates/xtalforge-analysis" }
+xtalforge-build = { path = "../crates/xtalforge-build" }
 xtalforge-core = { path = "../crates/xtalforge-core" }
+xtalforge-engines = { path = "../crates/xtalforge-engines" }
+xtalforge-io = { path = "../crates/xtalforge-io" }
 
 [workspace]
 members = ["."]
@@ -28,87 +33,179 @@ name = "cgd"
 path = "fuzz_targets/cgd.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
 name = "cif"
 path = "fuzz_targets/cif.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "castep"
+path = "fuzz_targets/castep.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cp2k"
+path = "fuzz_targets/cp2k.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "cssr"
 path = "fuzz_targets/cssr.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
 name = "cube"
 path = "fuzz_targets/cube.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "engines"
+path = "fuzz_targets/engines.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "extxyz"
 path = "fuzz_targets/extxyz.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
 name = "gen"
 path = "fuzz_targets/gen.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "json"
+path = "fuzz_targets/json.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "lammps"
 path = "fuzz_targets/lammps.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "mcif"
+path = "fuzz_targets/mcif.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "mmcif"
 path = "fuzz_targets/mmcif.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "mol2"
+path = "fuzz_targets/mol2.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "pdb"
 path = "fuzz_targets/pdb.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
 name = "poscar"
 path = "fuzz_targets/poscar.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
-name = "projections"
-path = "fuzz_targets/projections.rs"
+name = "project"
+path = "fuzz_targets/project.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "qe"
+path = "fuzz_targets/qe.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "sdf"
 path = "fuzz_targets/sdf.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
 name = "shelx"
 path = "fuzz_targets/shelx.rs"
 test = false
 doc = false
+bench = false
+
+[[bin]]
+name = "smiles"
+path = "fuzz_targets/smiles.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "trajectory"
+path = "fuzz_targets/trajectory.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vasp"
+path = "fuzz_targets/vasp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "workflow"
+path = "fuzz_targets/workflow.rs"
+test = false
+doc = false
+bench = false
 
 [[bin]]
 name = "xyz"
 path = "fuzz_targets/xyz.rs"
 test = false
 doc = false
+bench = false
 
 [[bin]]
 name = "zeo"
 path = "fuzz_targets/zeo.rs"
 test = false
 doc = false
+bench = false
