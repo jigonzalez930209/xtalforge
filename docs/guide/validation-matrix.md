@@ -5,8 +5,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 `docs/api/parity.md`). Do not edit by hand; `scripts/check-validation-matrix.sh`
 fails when this page, the JSON matrix and the exports disagree.
 
-- Capabilities: 916
-- Validated (`done`): 887
+- Capabilities: 919
+- Validated (`done`): 890
 - Pending (`todo`): 29
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
@@ -367,6 +367,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_widom` | parity | 24.9.2 | L0 | the MOF fixtures | 1e-12 mol/kg/bar | ci | done |
 | `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 | 1e-12 mismatches | ci | done |
+| `parity:multicomponent_sqs` | parity | 24.6.5 | L0 | the multi-sublattice SQS fixtures | 1e-12 count | ci | done |
 | `parity:neighbors` | parity | 24.2.7 | L0, L2 | ASE 3.29.0 and matscipy 1.3.1 at 3, 5 and 8 A | 0.0005 angstrom | ci | done |
 | `parity:net_contraction` | parity | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `parity:net_invariants` | parity | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
@@ -610,6 +611,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_widom` | python | 24.9.2 | L0 | the MOF fixtures | 1e-12 mol/kg/bar | ci | done |
 | `python:molecular_point_group` | python | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `python:molecule_from_smiles` | python | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
+| `python:multicomponent_sqs` | python | 24.6.5 | L0 | the multi-sublattice SQS fixtures | 1e-12 count | ci | done |
 | `python:neighbors` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `python:net_invariants` | python | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `python:net_overlay` | python | 24.14.1 | L0 | the CGD fixture | 1e-12 relative | ci | done |
@@ -841,6 +843,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_topologies_info` | wasm | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `wasm:mof_widom` | wasm | 24.9.2 | L0 | the MOF fixtures | 1e-12 mol/kg/bar | ci | done |
 | `wasm:molecule_from_smiles` | wasm | 24.11.1 | L0 | the SMILES fixture | 1e-12 code | ci | done |
+| `wasm:multicomponent_sqs` | wasm | 24.6.5 | L0 | the multi-sublattice SQS fixtures | 1e-12 count | ci | done |
 | `wasm:neighbors` | wasm | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 angstrom | ci | done |
 | `wasm:net_invariants_info` | wasm | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `wasm:neutron_powder_info` | wasm | 24.10.1 | L0, L2 | pymatgen NDCalculator/TEMCalculator 2026.10.24, NIST scattering lengths | 0.0001 degree | ci | done |
