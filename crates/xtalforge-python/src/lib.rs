@@ -13,6 +13,7 @@ use pyo3::prelude::*;
 mod agent;
 mod analysis;
 mod classes;
+mod errors;
 mod lebail;
 mod ml;
 mod phase10;
@@ -40,6 +41,9 @@ mod workflow_py;
 
 use analysis::{angle, bonds, distance, groups, neighbors, pxrd, ring_paths, rings, torsion};
 use classes::{Lattice, P1Cell, Site};
+pub(crate) use errors::{
+    error_category, invalid_input, map_agent_error, map_error, map_ff_error, map_mof_error,
+};
 use lebail::powder_lebail;
 use phase3::{
     Document, param_schema, project_pack, project_read, workspace_archive, workspace_open,
@@ -131,55 +135,6 @@ fn set_threads(threads: usize) -> PyResult<bool> {
     }
 }
 
-/// Machine-readable category for a stable error code.
-#[pyfunction]
-fn error_category(code: &str) -> &'static str {
-    match code {
-        "invalid_input" | "invalid_argument" | "unknown_verb" | "unknown_document"
-        | "no_document" | "io" | "typing" | "unknown_element" | "unknown_type" | "topology"
-        | "unknown_calculator" | "unknown_topology" | "unknown_block" => "input",
-        "limit_exceeded" => "limit",
-        "quantum" => "engine",
-        "unsupported" => "unsupported",
-        _ => "internal",
-    }
-}
-
-fn map_error(error: xtalforge::core::Error) -> PyErr {
-    let args = (error.code(), error.message());
-    match error {
-        xtalforge::core::Error::InvalidInput(_) => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-fn map_mof_error(error: xtalforge::mof::Error) -> PyErr {
-    let args = (error.code(), error.message());
-    match error {
-        xtalforge::mof::Error::InvalidInput(_) => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-fn map_agent_error(error: xtalforge::agent::Error) -> PyErr {
-    let args = (error.code(), error.to_string());
-    match error {
-        xtalforge::agent::Error::Argument { .. } => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-fn map_ff_error(error: xtalforge::ff::Error) -> PyErr {
-    let args = (error.code(), error.message());
-    match error {
-        xtalforge::ff::Error::InvalidInput(_) => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-pub(crate) fn invalid_input(message: impl Into<String>) -> PyErr {
-    InputError::new_err(("invalid_input", message.into()))
-}
 /// Volume of a cell in cubic Angstrom.
 #[pyfunction]
 #[pyo3(signature = (a, b, c, alpha, beta, gamma))]
