@@ -58,9 +58,11 @@ fn layer_and_rod_options_are_validated() {
 }
 
 #[test]
-fn rod_catalogue_has_fourteen_groups() {
+fn rod_catalogue_has_seventy_five_groups() {
     let groups = rod_groups().expect("groups");
-    assert_eq!(groups.len(), 14);
+    assert_eq!(groups.len(), 75);
+    assert_eq!(groups[0].symbol, "p1");
+    assert_eq!(groups[74].symbol, "p6/mmc");
     assert!(groups.iter().any(|group| group.symbol == "p6mm"));
 }
 
