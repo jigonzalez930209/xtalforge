@@ -63,5 +63,9 @@ fn install_writes_every_document() {
 #[test]
 fn the_default_directory_is_absolute_or_relative() {
     let path = default_directory();
-    assert!(!path.as_os_str().is_empty());
+    let text = path.to_string_lossy();
+    assert!(
+        path.ends_with("xtalforge/skill") || path == std::path::Path::new("xtalforge-skill"),
+        "unexpected default skill directory {text}"
+    );
 }
