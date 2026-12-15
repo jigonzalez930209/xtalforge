@@ -1742,15 +1742,24 @@ Rules:
 
 ## Task 24.13 — ML, datasets, workflows and provenance
 
-- [ ] 24.13.1 Crystal graphs
+- [x] 24.13.1 Crystal graphs
   Description: `crystal_graph` edges, image offsets and distances identical
   to ASE `neighbor_list` and pymatgen `get_all_neighbors` on the catalogue
   and the CoRE subset (exact edge sets, 1e-9 Å); kNN truncation ties
   documented.
-  Note: `validation_graphs.rs` matches pymatgen edge sets, image offsets and
-  distances for cubic Si and NaCl at 1e-9 A. Rutile, ZnO and quartz expose
-  boundary-image and edge-count differences (rutile 312 vs 276 edges), moved
-  to Task 24.13.7.
+  Result: `tests/reference/materials/graphs_campaign.json` records all 90
+  corpus and CoRE CIFs at a 4.5 Å cutoff: 89 readable structures match both
+  pymatgen `get_all_neighbors` and ASE `neighbor_list(self_interaction=False)`
+  with identical nonzero edge sets, image offsets and distances within 1e-9
+  Å (the malformed CIF is the only `read_failed` case). CFA1 has 36 zero-length
+  edges between coincident disordered split sites: xtalforge and ASE keep
+  them, while pymatgen drops zero-distance pairs; the campaign records that
+  convention explicitly and matches both references after filtering. The
+  detailed five-cell fixture (`graphs.json`) still checks every edge. kNN
+  truncation now really keeps the shortest outgoing edges, with ties broken
+  deterministically by `(target, image)` after sorting by `(source, distance,
+  target, image)` before the per-source cap; the publicly documented ordering
+  is covered by `graph_knn_keeps_the_shortest_edges_and_breaks_ties_by_image`.
 - [x] 24.13.7 Crystal-graph images on non-cubic cells
   Description: reconcile the boundary-image enumeration with pymatgen so
   rutile, ZnO and quartz have identical edge sets and counts, then add them
