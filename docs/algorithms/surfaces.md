@@ -16,12 +16,17 @@ tensor.
 
 ## Slab terminations
 
-The atomic layers are the fractional heights in the surface basis
-(`surface_basis`, Task 1.8), taken modulo one. Every gap between consecutive
-layers defines a cut shift at the midpoint; `make_slab` builds the slab for
-each shift. A signature over `(element, z, x, y)` removes cuts that produce the
-same decoration. A symmetric slab mirrors every atom across the middle of the
-film. The net dipole is `sum q_i z_i` along the surface normal, with the
+The atomic planes are the fractional heights in the surface basis
+(`surface_basis`, Task 1.8), taken modulo one. By default planes within
+0.1 Angstrom along the surface normal are merged into one layer by periodic
+single-linkage clustering (including across the `0`/`1` boundary), and each
+layer takes the circular mean of its heights, matching pymatgen's clustering.
+`TerminationOptions::layer_tolerance` overrides the fractional threshold.
+Every gap between consecutive layers defines a cut shift at the midpoint;
+`make_slab` builds the slab for each shift. A signature over
+`(element, z, x, y)` removes cuts that produce the same decoration. A
+symmetric slab mirrors every atom across the middle of the film. The net
+dipole is `sum q_i z_i` along the surface normal, with the
 oxidation states of Task 9.3.3 as charges when available, and a dipole above
 `1e-4 e Angstrom` marks a polar surface. The minimal slab for a thickness
 uses `ceil(thickness / d_hkl)` layers.
