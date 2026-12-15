@@ -9,6 +9,18 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Real external-engine validation (Task 24.7.8):
+  `tests/reference/materials/external_engines.json` records 29 cases from
+  recorded DFTB+ 25.1 (`mio-1-1`) runs on methane, water, benzene and the BDC
+  linker fragment, xTB 6.8.0 GFN2 runs on those plus the 8-atom Si cell, and
+  xTB GFN0/GFN1/GFN2 energies on twenty organic molecules. The committed
+  fixture checks engine-raw energies and forces at 1e-12 relative, ASE 3.29.0
+  `Dftb` agreement at 1e-7 relative (CODATA constant difference), and
+  in-process GFN0/GFN1/GFN2 agreement within 1e-6 Eh. Fixed xTB's integer
+  `--chrg` formatting, added `--grad` plus `$grad` gradient-file parsing in
+  `XtbCalculator`, and added `WriteResultsTag = Yes` to `write_dftb_hsd` for
+  ASE `results.tag` compatibility. Covered by
+  `crates/xtalforge-ff/tests/validation_external_engines.rs`.
 - Cross-surface validation closure (Task 24.14.1): the last 24 validation
   matrix rows are covered by
   `crates/xtalforge-cli/tests/{analysis_zeo,external_engines,models_cache}.rs`,
