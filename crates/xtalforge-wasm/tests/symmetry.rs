@@ -255,6 +255,26 @@ fn molecular_point_group_export() {
         Some("Ih")
     );
     assert_eq!(property(&group, "order").as_f64(), Some(120.0));
+    for (text, symbol, inversion) in [
+        (
+            "3\nCO2\nC 0.0 0.0 0.0\nO 0.0 0.0 1.1621\nO 0.0 0.0 -1.1621\n",
+            "D*h",
+            true,
+        ),
+        (
+            "3\nHCN\nC 0.0 0.0 0.0\nH 0.0 0.0 1.064\nN 0.0 0.0 -1.156\n",
+            "C*v",
+            false,
+        ),
+    ] {
+        let group = pointgroup_info(text, 1e-3).expect("linear point group");
+        assert_eq!(
+            property(&group, "schoenflies").as_string().as_deref(),
+            Some(symbol)
+        );
+        assert_eq!(property(&group, "order").as_f64(), Some(0.0));
+        assert_eq!(property(&group, "has_inversion").as_bool(), Some(inversion));
+    }
 }
 
 #[wasm_bindgen_test]
