@@ -103,11 +103,30 @@ pub(crate) struct CliError {
     pub(crate) message: String,
 }
 
+/// Category derived from a stable error code when the originating crate is
+/// not available to carry its own [`Error::category`].
+fn category_for_code(code: &str) -> &'static str {
+    match code {
+        "invalid_input" | "invalid_argument" | "unknown_verb" | "unknown_document"
+        | "no_document" | "io" | "io_error" | "typing" | "unknown_element" | "unknown_type"
+        | "topology" | "unknown_calculator" | "unknown_topology" | "unknown_block"
+        | "unknown_preset" | "unknown_override" | "workflow_parse" | "workflow_invalid"
+        | "workflow_version" | "inputs" | "checkpoint" => "input",
+        "limit_exceeded" => "limit",
+        "quantum" | "engine_parse" | "engine_missing" | "engine_job" | "engine_unavailable" => {
+            "engine"
+        }
+        "symmetry" => "numerical",
+        "unsupported" => "unsupported",
+        _ => "internal",
+    }
+}
+
 impl CliError {
     pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
         Self {
             code,
-            category: "internal",
+            category: category_for_code(code),
             message: message.into(),
         }
     }
