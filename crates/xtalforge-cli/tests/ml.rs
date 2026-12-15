@@ -45,17 +45,24 @@ fn json(output: Output) -> serde_json::Value {
 #[test]
 fn ml_descriptors_and_workflow_run() {
     let graph = json(run(&["--json", "ml", "graph", SI]));
-    assert!(graph["elements"].as_array().is_some());
+    assert_eq!(graph["elements"].as_array().map(Vec::len), Some(8));
+    assert_eq!(graph["distances"].as_array().map(Vec::len), Some(224));
     let soap = json(run(&["--json", "ml", "soap", SI]));
-    assert!(soap["rows"].as_array().is_some());
+    assert_eq!(soap["rows"].as_array().map(Vec::len), Some(8));
+    assert_eq!(soap["layout"].as_array().map(Vec::len), Some(50));
     let acsf = json(run(&["--json", "ml", "acsf", SI]));
-    assert!(acsf["rows"].as_array().is_some());
+    assert_eq!(acsf["rows"].as_array().map(Vec::len), Some(8));
+    assert_eq!(acsf["names"].as_array().map(Vec::len), Some(5));
     let mbtr = json(run(&["--json", "ml", "mbtr", SI]));
-    assert!(mbtr["features"].as_array().is_some());
+    assert_eq!(mbtr["features"].as_array().map(Vec::len), Some(128));
+    assert_eq!(mbtr["distance_grid"].as_array().map(Vec::len), Some(64));
+    assert_eq!(mbtr["angle_grid"].as_array().map(Vec::len), Some(64));
     let mof = json(run(&["--json", "ml", "mof-features", SI]));
-    assert!(mof["racs"].as_array().is_some());
+    assert_eq!(mof["racs"].as_array().map(Vec::len), Some(12));
+    assert_eq!(mof["pore_vector"].as_array().map(Vec::len), Some(9));
     let workflow = json(run(&["--json", "ml", "active-workflow"]));
-    assert!(workflow["steps"].as_array().is_some());
+    assert_eq!(workflow["steps"].as_array().map(Vec::len), Some(6));
+    assert_eq!(workflow["name"], "active-learning");
 }
 
 #[test]

@@ -128,11 +128,13 @@ fn search_and_evolution_commands_run() {
         "--seed",
         "3",
     ]));
-    assert!(
-        search["hits"]
-            .as_array()
-            .is_some_and(|hits| !hits.is_empty())
-    );
+    assert_eq!(search["generated"], 2);
+    assert_eq!(search["relaxed"], 2);
+    assert_eq!(search["duplicates_removed"], 1);
+    assert_eq!(search["calculator"], "uff");
+    assert_eq!(search["seed"], 3);
+    assert_eq!(search["hits"].as_array().map(Vec::len), Some(1));
+    assert_eq!(search["hits"][0]["space_group"], 225);
     let evolve = json(run(&[
         "--json",
         "generate",
@@ -148,11 +150,12 @@ fn search_and_evolution_commands_run() {
         "--seed",
         "3",
     ]));
-    assert!(
-        evolve["hits"]
-            .as_array()
-            .is_some_and(|hits| !hits.is_empty())
-    );
+    assert_eq!(evolve["generations"].as_array().map(Vec::len), Some(2));
+    assert_eq!(evolve["relaxations"], 3);
+    assert_eq!(evolve["calculator"], "uff");
+    assert_eq!(evolve["seed"], 3);
+    assert_eq!(evolve["hits"].as_array().map(Vec::len), Some(2));
+    assert_eq!(evolve["hits"][0]["space_group"], 225);
 }
 
 #[test]
