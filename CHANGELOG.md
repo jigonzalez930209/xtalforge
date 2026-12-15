@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Experimental MOF and zeolite benchmarks (Task 24.9.6):
+  `tests/reference/materials/experimental_benchmarks.json` (from
+  `scripts/reference/materials/experimental_benchmarks.py`) records published
+  BET areas and pore sizes with DOIs for six prepared MOFs and four simplified
+  zeolites alongside xtalforge geometric values at a 1.82 A nitrogen probe and
+  1.5 A grid. `validation_experimental.rs` verifies input digests and
+  repeatability, and `scripts/reference/report.py` appends the reported
+  deviations table to the validation report: geometric ASA is +50-197 % above
+  BET for accessible frameworks, MOF LCD matches around -9.5 % to +0.4 %, and
+  zeolite PLDs are 9-25 % low (SOD inaccessible with extra-framework ions).
 - RCSR CGD, IZA and catenation validation (Task 24.8.5):
   `tests/reference/materials/rcsr_cgd.json` (from
   `scripts/reference/materials/rcsr_cgd.py`) records the expansion of all
