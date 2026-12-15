@@ -1040,15 +1040,23 @@ Rules:
   exposed on Rust, CLI, Python and WASM with deterministic shell fixtures;
   the icet comparison remains open because icet is not installed in this
   environment.
-- [ ] 24.6.6 Interfaces
+- [x] 24.6.6 Interfaces
   Description: `lattice_matches` against pymatgen `ZSLGenerator` (the same
   set of supercell matches, areas and strains, exact up to ordering);
   `stack_slabs` interlayer distance and registry against hand-built
   references.
-  Result (partial): the Rust, Python and WASM `lattice_matches` and
-  `stack_slabs` rows are backed by the feature, object and phase 9 tests;
-  the Python `stack_slabs` export was missing from the package namespace and
-  is now exposed. The pymatgen ZSL set comparison remains open.
+  Result: `lattice_matches` now follows `ZSLGenerator` with area-multiple
+  enumeration, Hermite transformation matrices, Zur-McGill vector reduction
+  and pymatgen default tolerances; `max_index = 0` means unbounded and a
+  positive value remains an optional matrix-entry cap. `tests/reference/core/interfaces.json`
+  records five square, strained rectangular, hexagonal and tilted cells, and
+  `validation_interfaces.rs` matches every transformation pair, area, strain,
+  angle and vector length at 1e-9 relative. `stack_slabs` now places the
+  substrate bottom at zero, maps film fractional coordinates onto the
+  substrate cell, and sets the exact interlayer gap, total height and
+  fractional registry; the hand-built reference checks all of them at 1e-9 A.
+  CLI, Python and WASM tests exercise the updated binding defaults and stack
+  geometry.
 - [x] 24.6.7 EOS and convex hulls
   Description: `eos_fit` against pymatgen `EOS` and ASE `EquationOfState`
   on identical E-V data for every form (relative 1e-6), plus noisy synthetic
