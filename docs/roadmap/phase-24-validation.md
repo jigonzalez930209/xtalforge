@@ -646,8 +646,8 @@ Rules:
   detector and the molecular point group with MAGNDATA/pyxtal-verified
   values.
   Accepted deviations: the three layer origin/setting aliases above; the
-  fourteen-entry rod catalogue is not part of this subtask's acceptance and
-  remains covered by the generation tests in 24.11.5.
+  rod catalogue was a fourteen-entry subset at the time of this subtask and
+  Task 24.11.5 replaced it with the complete 75-group table.
 - [x] 24.3.8 Space-group catalogue
   Description: `spacegroup` browsing output for all 230 groups and 530
   settings against spglib/cctbx (symbols, operations, Wyckoff tables,
@@ -1714,16 +1714,41 @@ Rules:
   double bonds of polyacetylene. Covered by `validation_polymer.rs` in
   `xtalforge-build` and `xtalforge-cli`, `test_polymer.py` in Python and the
   WASM info/text exports.
-- [ ] 24.11.5 Random crystals
+- [x] 24.11.5 Random crystals
   Description: `generate_crystal`, `generate_molecule_crystal`,
   `generate_layer_crystal`, `generate_rod_crystal`: for every space, layer
   and rod group and several compositions, spglib (or pyxtal for layer/rod)
   detects exactly the requested group, multiplicities match the chosen
   Wyckoff positions, minimum distances respected; acceptance statistics
   compared with pyxtal.
-  Result (partial): the Rust, Python and WASM crystal/layer/molecule/rod
-  rows are backed by the generation, low-dimensional, molecular and phase 20
-  tests. The full pyxtal/spglib statistics remain open.
+  Result: `tests/reference/materials/random_crystals.json` (from
+  `scripts/reference/materials/random_crystals.py`) records 396 group
+  entries: all 230 space groups with binary and ternary compositions, all
+  80 layer groups with binary and ternary compositions, all 75 rod groups
+  with binary and ternary compositions, and 11 molecular crystals of water
+  across the crystal systems. Every generated structure was checked with
+  spglib (space and layer group numbers), with the PyXtal 1.1.5 group
+  operations (rod invariance), and against the PyXtal Wyckoff multiplicity
+  tables for every selected orbit (site by site); the reference script also
+  checks the 1.0 A minimum distance with ASE neighbor lists, the layer slab
+  against spglib's aperiodic-axis layer detector, and the water molecule's
+  rigid geometry and intermolecular distance. Acceptance statistics over
+  seeds 1-3 were recorded alongside PyXtal for every composition: at 64
+  attempts xtalforge succeeds 1307/1380 space-group cases, 478/480 layer
+  cases and 449/450 rod cases, versus 1380/1380, 480/480 and 450/450 for
+  PyXtal at `max_count = 10`; the fixture also records the per-case mean
+  attempts. To make the complete campaign possible, the rod catalogue now
+  contains all 75 rod groups and their Wyckoff affine maps in
+  `crates/xtalforge-generation/data/rod_groups.json` (derived from PyXtal
+  1.1.5, MIT), the rod generator selects Wyckoff orbits like the crystal
+  and layer generators, and layer slabs are placed at `z = 1/2` within
+  `LAYER_Z_SPAN = 0.15` so operations that flip z stay inside one
+  aperiodic slab and spglib detects the requested group. Covered by
+  `crates/xtalforge-generation/tests/validation_random_crystals.rs`, which
+  validates all fixture metadata and replays 28 representative cases across
+  the groups; the full 396-group replay is kept as an `#[ignore]` slow test.
+  The Rust, Python and WASM crystal/layer/molecule/rod rows stay backed by
+  the generation, low-dimensional, molecular and phase 20 tests.
 - [x] 24.11.6 Global search
   Description: `random_search`, `evolutionary_search`, `search_workflow`:
   recover the LJ13 and LJ38 global minima, diamond Si and rock-salt NaCl

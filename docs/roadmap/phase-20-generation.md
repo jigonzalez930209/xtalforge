@@ -26,6 +26,9 @@ generator takes an explicit seed (AGENTS.md rule 6).
   on general and special positions with site-symmetry compatibility checks.
   Result: `generate_molecular_crystal` with the geometric compatibility test.
 - [x] 20.1.3 Low-dimensional generators: 2D layer groups and 1D rod groups.
+  Result: 80 layer groups (slab at `z = 1/2` within `LAYER_Z_SPAN`) and the
+  complete 75-rod-group catalogue in `data/rod_groups.json` with Wyckoff
+  selection; validated in Task 24.11.5.
 
 ## Task 20.2 — Global search
 
