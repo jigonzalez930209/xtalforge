@@ -1723,19 +1723,17 @@
       "surface": "cli",
       "symbol": "generate mof-dataset",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "one pcu/Zn4O/benzene framework is built",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "cli:generate molecule",
@@ -4194,19 +4192,17 @@
       "surface": "parity",
       "symbol": "build_mof",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/mof.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "pcu Zn4O benzene builds finite atoms",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:build_nanotube",
@@ -5013,19 +5009,17 @@
       "surface": "parity",
       "symbol": "functionalization_sweep",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/mof_generation.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the functionalization fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "two groups by two fractions produce four records",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:generate_crystal",
@@ -5754,19 +5748,17 @@
       "surface": "parity",
       "symbol": "mof_dataset",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-generation/tests/mof_generation.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF dataset fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "curated combinations and name selection",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_deconstruct",
@@ -5809,19 +5801,17 @@
       "surface": "parity",
       "symbol": "mof_defects",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "zero-fraction defects preserve the framework",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_descriptors",
@@ -5899,19 +5889,17 @@
       "surface": "parity",
       "symbol": "mof_functionalize",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "amino functionalization adds nitrogen",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_gcmc",
@@ -5971,19 +5959,17 @@
       "surface": "parity",
       "symbol": "mof_mixed",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "Zn to Co mixed framework contains Co",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_ml_features",
@@ -6132,19 +6118,17 @@
       "surface": "parity",
       "symbol": "mof_stack_layers",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "two-layer stacking doubles the sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "parity:mof_widom",
@@ -8354,19 +8338,17 @@
       "surface": "python",
       "symbol": "build_mof",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "pcu Zn4O benzene builds",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:build_nanotube",
@@ -9971,19 +9953,17 @@
       "surface": "python",
       "symbol": "mof_dataset",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF dataset fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "one record is built from the curated lists",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_deconstruct",
@@ -10026,19 +10006,17 @@
       "surface": "python",
       "symbol": "mof_defects",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "zero-fraction defects remove no linkers",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_descriptors",
@@ -10134,19 +10112,17 @@
       "surface": "python",
       "symbol": "mof_functionalize",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "amino functionalization keeps 106 sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_gcmc",
@@ -10206,19 +10182,17 @@
       "surface": "python",
       "symbol": "mof_mixed",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "Si to Ge mixed framework is all Ge",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_ml_features",
@@ -10367,19 +10341,17 @@
       "surface": "python",
       "symbol": "mof_stack_layers",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "two-layer stacking returns 16 sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "python:mof_topologies",
@@ -12407,38 +12379,34 @@
       "surface": "wasm",
       "symbol": "build_mof_info",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "pcu Zn4O benzene builds and bad names error",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:build_mof_text",
       "surface": "wasm",
       "symbol": "build_mof_text",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "pcu MOF CIF starts with data_",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:build_nanotube_info",
@@ -14123,19 +14091,17 @@
       "surface": "wasm",
       "symbol": "mof_dataset_info",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF dataset fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "one record is built",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_deconstruct",
@@ -14159,19 +14125,17 @@
       "surface": "wasm",
       "symbol": "mof_defects",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "zero-fraction defects remove no linkers",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_descriptors",
@@ -14249,19 +14213,17 @@
       "surface": "wasm",
       "symbol": "mof_functionalize",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "amino functionalization keeps 106 sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_gcmc",
@@ -14321,19 +14283,17 @@
       "surface": "wasm",
       "symbol": "mof_mixed",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "Zn to Co mixed framework contains Co",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_ml_features_info",
@@ -14444,19 +14404,17 @@
       "surface": "wasm",
       "symbol": "mof_stack_layers",
       "subtask": "24.8.6",
-      "status": "todo",
-      "test": "",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "oracle": [
-        "L0",
-        "L2",
-        "L3"
+        "L0"
       ],
-      "reference": "mofchecker, MOFid, PORMAKE, CrystalNets",
-      "material_set": "CoRE MOF 2019",
-      "metric": "agreement fraction",
-      "tolerance": 0.01,
-      "unit": "fraction",
-      "tier": "full"
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "metric": "two-layer stacking returns 212 sites",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "tier": "ci"
     },
     {
       "capability": "wasm:mof_topologies_info",

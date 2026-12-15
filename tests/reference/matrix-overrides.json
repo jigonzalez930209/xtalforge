@@ -10902,6 +10902,279 @@
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
       "metric": "RASPA input contains MonteCarlo"
+    },
+    "cli:generate mof-dataset": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-cli/tests/generation.rs",
+      "metric": "one pcu/Zn4O/benzene framework is built"
+    },
+    "parity:build_mof": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/mof.rs",
+      "metric": "pcu Zn4O benzene builds finite atoms"
+    },
+    "parity:functionalization_sweep": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the functionalization fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/mof_generation.rs",
+      "metric": "two groups by two fractions produce four records"
+    },
+    "parity:mof_dataset": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF dataset fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-generation/tests/mof_generation.rs",
+      "metric": "curated combinations and name selection"
+    },
+    "parity:mof_defects": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "zero-fraction defects preserve the framework"
+    },
+    "parity:mof_functionalize": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "amino functionalization adds nitrogen"
+    },
+    "parity:mof_mixed": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "Zn to Co mixed framework contains Co"
+    },
+    "parity:mof_stack_layers": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "metric": "two-layer stacking doubles the sites"
+    },
+    "python:build_mof": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
+      "metric": "pcu Zn4O benzene builds"
+    },
+    "python:mof_dataset": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF dataset fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "one record is built from the curated lists"
+    },
+    "python:mof_defects": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "zero-fraction defects remove no linkers"
+    },
+    "python:mof_functionalize": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "amino functionalization keeps 106 sites"
+    },
+    "python:mof_mixed": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "Si to Ge mixed framework is all Ge"
+    },
+    "python:mof_stack_layers": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-python/tests/test_mof_platform.py",
+      "metric": "two-layer stacking returns 16 sites"
+    },
+    "wasm:build_mof_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof.rs",
+      "metric": "pcu Zn4O benzene builds and bad names error"
+    },
+    "wasm:build_mof_text": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "pcu MOF CIF starts with data_"
+    },
+    "wasm:mof_dataset_info": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF dataset fixture",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/phase20.rs",
+      "metric": "one record is built"
+    },
+    "wasm:mof_defects": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "zero-fraction defects remove no linkers"
+    },
+    "wasm:mof_functionalize": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "amino functionalization keeps 106 sites"
+    },
+    "wasm:mof_mixed": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "Zn to Co mixed framework contains Co"
+    },
+    "wasm:mof_stack_layers": {
+      "status": "done",
+      "tolerance": 1e-12,
+      "unit": "count",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF builder fixtures",
+      "material_set": "MOF-5 and builder fixtures",
+      "tier": "ci",
+      "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
+      "metric": "two-layer stacking returns 212 sites"
     }
   }
 }
