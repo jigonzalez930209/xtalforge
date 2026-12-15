@@ -271,12 +271,17 @@ fn standardization_keeps_an_unambiguous_site_moment() {
     let result =
         xtalforge_symmetry::standardize(&structure, xtalforge_symmetry::SymmetryOptions::default())
             .unwrap();
-    assert!(!result.structure.sites().is_empty());
+    let mut checked = 0usize;
     for site in result.structure.sites() {
-        assert!(
-            site.magnetic_moment().is_some(),
-            "moment lost at {}",
-            site.label()
-        );
+        let moment = site
+            .magnetic_moment()
+            .unwrap_or_else(|| panic!("moment lost at {}", site.label()));
+        assert!((moment.magnitude() - 2.2).abs() < 1e-9);
+        let [x, y, z] = moment.components();
+        assert!(x.abs() < 1e-12);
+        assert!(y.abs() < 1e-12);
+        assert!((z.abs() - 2.2).abs() < 1e-9);
+        checked += 1;
     }
+    assert_ne!(checked, 0);
 }
