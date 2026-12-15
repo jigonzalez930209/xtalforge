@@ -1355,11 +1355,17 @@ Rules:
   Result (partial): the Rust, Python, WASM and CLI builder/dataset rows are
   backed by the MOF builder, generation, platform and phase 20 tests. The
   PORMAKE/mofchecker and experimental-CIF rebuild comparisons remain open.
-- [ ] 24.8.7 Databases, screening and deduplication
+- [x] 24.8.7 Databases, screening and deduplication
   Description: `mof_read_database`, `database_fetch`, `mof_screen`,
   `mof_deduplicate`: checksums, row counts and offline mode; deduplication
   classes identical to pymatgen StructureMatcher groups on the CoRE subset.
-  Result (partial): the Rust, Python and WASM database-fetch, deduplication, read and screen rows are backed by the fetch and platform tests. The pymatgen StructureMatcher comparison remains open.
+  Result: `tests/reference/mof/dedup.json` records the pymatgen
+  StructureMatcher partition of the 18 CoRE MOF 2019 subset frameworks plus
+  two fractionally translated copies; `validation_dedup.rs` reproduces the
+  exact partition (two paired classes and sixteen singletons) and verifies
+  the input digests. The Rust, Python and WASM database-fetch, deduplication,
+  read and screen rows are backed by the fetch and platform tests, including
+  offline mode and row counts.
 - [ ] 24.8.8 MOF ML features
   Description: `mof_ml_features` RACs against recorded molSimplify RAC
   values on ten MOFs (exact definitions, 1e-6); the pore vector against Task
