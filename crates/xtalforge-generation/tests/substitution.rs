@@ -92,12 +92,22 @@ fn structures_are_produced_for_candidates() {
         },
     )
     .expect("variants");
-    assert!(!variants.is_empty());
-    assert!(
-        variants
-            .iter()
-            .all(|(_, variant)| !variant.sites().is_empty())
-    );
+    assert_eq!(variants.len(), 2);
+    for (candidate, variant) in &variants {
+        assert_ne!(candidate.from, candidate.to);
+        assert!(candidate.mismatch <= 0.15 + 1e-12);
+        assert_eq!(variant.sites().len(), structure.sites().len());
+        assert_eq!(
+            variant
+                .p1()
+                .unwrap()
+                .atoms
+                .iter()
+                .filter(|atom| atom.element == candidate.from)
+                .count(),
+            0
+        );
+    }
 }
 
 #[test]
