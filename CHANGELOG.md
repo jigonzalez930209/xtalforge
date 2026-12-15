@@ -450,6 +450,9 @@ essential release, then `0.x.y`).
   asymmetric-unit expansion and the 70-ion International Tables C 4.4.5
   form factors are recorded as complete, backed by the 50-case MAGNDATA
   expansion test and the 19-ion coefficient/grid validation.
+- Magnetic-ordering rows (Task 24.10.6): the CLI, Rust, Python and WASM rows
+  are backed by the ordering and phase 19 tests. The matrix now records 887
+  done and 29 pending.
 - MOF net/database/pore and remaining surface rows: the Rust, Python, WASM
   and CLI rows for `mof_data`, interpenetration, net invariants/contraction,
   database read/screen/deduplicate, descriptors, `zeo_parse`,
