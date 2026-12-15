@@ -1,7 +1,10 @@
 """Tests for the Phase 11 usability surface."""
 
+import json
 import os
 import tempfile
+
+import pytest
 
 import xtalforge
 
@@ -96,3 +99,49 @@ def test_object_api_numpy_and_batch() -> None:
     batch = __import__("xtalforge.batch", fromlist=["detect_symmetry", "pxrd"])
     assert len(batch.detect_symmetry([CIF])) == 1
     assert len(batch.pxrd([CIF])) == 1
+
+
+def test_batch_parallel_matches_single_thread() -> None:
+    import xtalforge.batch as batch
+
+    cif_b = CIF.replace("Si1 Si", "Ge1 Ge").replace("5.430941", "5.5")
+    texts = [CIF, cif_b, CIF, cif_b]
+    single = batch.detect_symmetry(texts, threads=1)
+    multi = batch.detect_symmetry(texts, threads=4)
+    assert json.dumps(single, sort_keys=True) == json.dumps(multi, sort_keys=True)
+    assert [item["number"] for item in multi] == [227, 227, 227, 227]
+    assert [item["std_elements"][0] for item in multi] == [
+        "Si",
+        "Ge",
+        "Si",
+        "Ge",
+    ]
+    pxrd_single = batch.pxrd(texts, threads=1)
+    pxrd_multi = batch.pxrd(texts, threads=4)
+    assert json.dumps(pxrd_single, sort_keys=True) == json.dumps(pxrd_multi, sort_keys=True)
+    assert len(pxrd_multi) == 4
+    assert pxrd_multi[0] != pxrd_multi[1]
+    assert pxrd_multi[0] == pxrd_multi[2]
+    with tempfile.TemporaryDirectory() as directory:
+        paths = []
+        for index, text in enumerate(texts):
+            path = os.path.join(directory, f"structure-{index}.cif")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(text)
+            paths.append(path)
+        read_single = batch.read(paths, threads=1)
+        read_multi = batch.read(paths, threads=4)
+        assert json.dumps(read_single, sort_keys=True) == json.dumps(
+            read_multi, sort_keys=True
+        )
+        assert [item["formula"] for item in read_multi] == [
+            "Si8",
+            "Ge8",
+            "Si8",
+            "Ge8",
+        ]
+        assert [item["lattice"]["a"] for item in read_multi] == pytest.approx(
+            [5.430941, 5.5, 5.430941, 5.5]
+        )
+    with pytest.raises(ValueError):
+        batch.read([], threads=0)
