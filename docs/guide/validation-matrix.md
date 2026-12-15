@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 919
-- Validated (`done`): 892
-- Pending (`todo`): 27
+- Validated (`done`): 895
+- Pending (`todo`): 24
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -260,7 +260,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:build_ztc` | parity | 24.11.3 | L3 | recorded gyroid golden | 1e-06 relative | ci | done |
 | `parity:cell_volume` | parity | 24.2.2 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `parity:change_setting` | parity | 24.3.3 | L0, L2 | spglib 2.8.0 | 1e-06 relative | ci | done |
-| `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:cod_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
 | `parity:convex_hull` | parity | 24.6.7 | L2 | pymatgen 2026.10.24 PhaseDiagram | 1e-09 ev_per_atom | ci | done |
 | `parity:coordination` | parity | 24.4.4 | L0, L2, L3 | pymatgen 2026.10.24 CrystalNN/MinimumDistanceNN/VoronoiNN | 1e-09 relative | ci | done |
 | `parity:crystal_graph` | parity | 24.13.1 | L0, L2 | pymatgen 2026.10.24 and ASE 3.29.0 | 1e-09 angstrom | ci | done |
@@ -325,7 +325,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:magnetic_orderings` | parity | 24.10.6 | L0 | the magnetic ordering fixture | 1e-12 count | ci | done |
 | `parity:magnetic_powder` | parity | 24.10.3 | L0 | the magnetic diffraction fixture | 1e-12 relative | ci | done |
 | `parity:match_structures` | parity | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0.0001 angstrom | ci | done |
-| `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:materials_project_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
 | `parity:mbtr_descriptor` | parity | 24.13.2 | L0, L2 | DScribe 2.1.3 and ASE 3.29.0 | 5e-06 relative | ci | done |
 | `parity:mcif` | parity | 24.3.5 | L0 | magCIF round trip | 1e-06 relative | ci | done |
 | `parity:md` | parity | 24.7.6 | L1, L2 | ASE 3.29.0 VelocityVerlet and canonical invariants | 1e-06 angstrom | ci | done |
@@ -374,7 +374,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 0.0001 degrees | ci | done |
 | `parity:node_entry` | parity | 24.14.7 | L0 | the Node entry contract | 1e-09 relative | ci | done |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
-| `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD, OPTIMADE and Materials Project recorded HTTP responses (pymatgen 2026.10.24) | 1e-06 relative | ci | done |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 1e-09 absolute | ci | done |
 | `parity:orderings` | parity | 24.6.4 | L0 | the ordering fixture | 1e-12 count | ci | done |
 | `parity:oxidation_states` | parity | 24.4.3 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
