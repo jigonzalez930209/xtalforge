@@ -9380,7 +9380,7 @@
       "material_set": "the object API and packaging fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_usability.py",
-      "metric": "Python batch detect_symmetry and pxrd return one result"
+      "metric": "Python batch read, detect_symmetry and pxrd match across 1 and 4 threads"
     },
     "parity:structure_from_arrays": {
       "status": "done",

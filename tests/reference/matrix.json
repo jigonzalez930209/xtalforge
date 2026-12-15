@@ -4058,7 +4058,7 @@
       ],
       "reference": "the batch API contract",
       "material_set": "the object API and packaging fixtures",
-      "metric": "Python batch detect_symmetry and pxrd return one result",
+      "metric": "Python batch read, detect_symmetry and pxrd match across 1 and 4 threads",
       "tolerance": 1e-12,
       "unit": "count",
       "tier": "ci"
