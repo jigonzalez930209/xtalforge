@@ -317,8 +317,10 @@ fn empty_pores() -> crate::platform::porosity::PoreDescriptors {
 /// Returns the errors of MOFid or the matcher.
 pub fn deduplicate(structures: &[Structure]) -> Result<Vec<Vec<usize>>, Error> {
     let mut keys = Vec::with_capacity(structures.len());
+    let mut compositions = Vec::with_capacity(structures.len());
     for structure in structures {
         keys.push(mofid(structure)?.mofkey);
+        compositions.push(composition_counts(structure)?);
     }
     let mut groups: Vec<Vec<usize>> = Vec::new();
     let mut representatives: Vec<usize> = Vec::new();
@@ -332,6 +334,9 @@ pub fn deduplicate(structures: &[Structure]) -> Result<Vec<Vec<usize>>, Error> {
             let Some(other) = structures.get(*representative) else {
                 continue;
             };
+            if compositions.get(index) != compositions.get(*representative) {
+                continue;
+            }
             if keys.get(index) == keys.get(*representative)
                 || match_structures(other, structure, &options)
                     .map(|outcome| outcome.matched)
@@ -354,4 +359,15 @@ pub fn deduplicate(structures: &[Structure]) -> Result<Vec<Vec<usize>>, Error> {
         }
     }
     Ok(groups)
+}
+
+/// Element counts of the P1 cell; the structure matcher compares exact
+/// species, so different compositions can never be one deduplication class.
+fn composition_counts(structure: &Structure) -> Result<BTreeMap<String, usize>, Error> {
+    let p1 = structure.p1()?;
+    let mut counts = BTreeMap::new();
+    for atom in &p1.atoms {
+        *counts.entry(atom.element.clone()).or_insert(0) += 1;
+    }
+    Ok(counts)
 }
