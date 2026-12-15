@@ -1,0 +1,143 @@
+{
+  "generator": "scripts/reference/materials/rcsr_cgd.py",
+  "tool_versions": {
+    "gemmi": "0.7.5",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/rcsr_cgd.py",
+  "inputs": [
+    {
+      "path": "data/rcsr/RCSRnets-2019-06-01.cgd.gz",
+      "sha256": "15503a7cb3cdedcdeeeab9036382ea6428446a4ce88f1e5d0053da7728f696f9"
+    },
+    {
+      "path": "data/rcsr/rcsr-2019-06-01.json.gz",
+      "sha256": "731c91f5a045ee572309e9cc0d3e9a59584804f2ec73948ed40cd8d6e74f2fa1"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-5.cif",
+      "sha256": "cb7808e5d340129680c9c4cd41fe42e90dd37ebb7bfbec3cc1aedd77edfb937e"
+    },
+    {
+      "path": "tests/corpus/prepared/ZIF-8.cif",
+      "sha256": "d25ca945c31394f348d7f6ab08bf4d2f99615d3a59caa298a57aba5d19657a32"
+    },
+    {
+      "path": "tests/corpus/simple/FAU.cif",
+      "sha256": "3fe25021edebeeb0bc6eed47cf28d41eadd2b52adbf03dabab526655b3dfc858"
+    },
+    {
+      "path": "tests/corpus/simple/LTA.cif",
+      "sha256": "bd475f4d336686f31b9369bb8042582e8e57b7e8437eddd85f89b59b8af782fb"
+    },
+    {
+      "path": "tests/corpus/simple/MFI.cif",
+      "sha256": "095009e9c0a35a3e40807269e68b2b0d77ec7dc3dbf3d5d27e97fe806b1e3446"
+    },
+    {
+      "path": "tests/corpus/simple/SOD.cif",
+      "sha256": "358a483dfc8247a415e38499640e34ee7fa880b38d7b79169d92dee7e9740bc8"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "class_exact": 0.5,
+    "edges_exact": 0.5,
+    "fold_exact": 0.5,
+    "identification_exact": 0.5,
+    "nodes_exact": 0.5,
+    "sites_exact": 0.5
+  },
+  "cases": [
+    {
+      "kind": "rcsr_cgd",
+      "keyed": 2909,
+      "total_catalogue": 2931,
+      "expanded_keyed": 2909,
+      "failed_keyed": 0,
+      "ambiguous_keyed": 68,
+      "shared_tokens": 33,
+      "total_nodes": 136800,
+      "total_edges": 284887
+    },
+    {
+      "kind": "iza",
+      "name": "MFI",
+      "file": "tests/corpus/simple/MFI.cif",
+      "channel_size": 10,
+      "expected_rcsr": []
+    },
+    {
+      "kind": "iza",
+      "name": "LTA",
+      "file": "tests/corpus/simple/LTA.cif",
+      "channel_size": 8,
+      "expected_rcsr": [
+        "lta"
+      ]
+    },
+    {
+      "kind": "iza",
+      "name": "FAU",
+      "file": "tests/corpus/simple/FAU.cif",
+      "channel_size": 12,
+      "expected_rcsr": [
+        "fau"
+      ]
+    },
+    {
+      "kind": "iza",
+      "name": "SOD",
+      "file": "tests/corpus/simple/SOD.cif",
+      "channel_size": 6,
+      "expected_rcsr": [
+        "sod"
+      ]
+    },
+    {
+      "kind": "catenation",
+      "name": "pcu-twofold-translation",
+      "net": "pcu",
+      "shift": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "expected_class": 1,
+      "expected_components": 2,
+      "expected_fold": 2,
+      "source": "Blatov et al., CrystEngComm 6 (2004) 377, class Ia translation pair; pcu-c"
+    },
+    {
+      "kind": "catenation",
+      "name": "inversion-pair",
+      "expected_class": 2,
+      "expected_components": 2,
+      "expected_fold": 2,
+      "source": "Blatov et al. (2004) class IIa inversion-related chains"
+    },
+    {
+      "kind": "catenation",
+      "name": "unrelated-pair",
+      "expected_class": 3,
+      "expected_components": 2,
+      "expected_fold": 2,
+      "source": "Blatov et al. (2004) class III unrelated chains"
+    },
+    {
+      "kind": "mof_interpenetrate",
+      "name": "MOF-5",
+      "file": "tests/corpus/prepared/MOF-5.cif",
+      "folds": 2,
+      "expected_sites": 212
+    },
+    {
+      "kind": "mof_interpenetrate",
+      "name": "ZIF-8",
+      "file": "tests/corpus/prepared/ZIF-8.cif",
+      "folds": 2,
+      "expected_sites": 276
+    }
+  ]
+}
