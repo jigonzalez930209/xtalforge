@@ -18,10 +18,11 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
-- Physical slab layer clustering (Task 24.6.9): the default plane
-  tolerance is now pymatgen's 0.1 A along the normal instead of 1e-4
-  fractional, keeping the 11 validated surfaces exact. The ZnO (110) and
-  quartz (100) cut shifts remain open.
+- Physical slab layer clustering (Task 24.6.9): the default 0.1 A plane
+  tolerance is clustered periodically across the cell boundary with circular
+  means, so rounded CIF special positions no longer add spurious cuts. The
+  termination fixture now covers 14 surfaces including ZnO (110) and quartz
+  (100), matching pymatgen terminations, top-layer elements and cut shifts.
 - LJ cluster optimization (Task 24.7.4/24.7.11): an in-test Lennard-Jones
   calculator and FIRE match ASE FIRE on the LJ13 and LJ38 energies and sorted
   pair distances at 1e-5, and L-BFGS never ends above the FIRE minimum. ASE
