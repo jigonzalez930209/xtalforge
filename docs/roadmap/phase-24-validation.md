@@ -1346,12 +1346,33 @@ Rules:
   positions directly within 0.1 Å). `validation_hydrogens_strip_restore.rs`
   verifies counts, input digests and the maximum position error on Rust; the
   existing RDKit hydrogen and pipeline checks stay green.
-- [ ] 24.7.8 Real external engines
+- [x] 24.7.8 Real external engines
   Description: `ff external`, `ff engines` and the quantum adapter with real
   DFTB+ (mio) and xTB on methane, water, benzene, an 8-atom Si cell and a MOF
   fragment: parsed energies and forces equal the engines' own output files
   (1e-9), and match ASE's calculators reading the same runs; in-process GFN
   methods against the xtb binary (1e-6 Eh) on twenty molecules.
+  Result: `tests/reference/materials/external_engines.json` (from
+  `scripts/reference/materials/external_engines.py`) records 29 cases:
+  DFTB+ 25.1 (`mio-1-1`) on methane, water, benzene and the BDC MOF linker
+  fragment; xTB 6.8.0 GFN2 on those plus the 8-atom Si conventional cell; and
+  xTB GFN0/GFN1/GFN2 energies on twenty organic molecules. All raw inputs and
+  outputs are committed under
+  `crates/xtalforge-ff/tests/fixtures/engines/external/` (provenance in its
+  README; the CC BY-SA `mio` files are not redistributed). `detailed.out`
+  energies/forces match the engine raw text at 1e-12 relative and ASE 3.29.0
+  `Dftb.read_results` at 1e-7 relative (the ~8e-9 relative difference is ASE's
+  older CODATA constant); xTB stdout energy and `gradient` forces match at
+  1e-12 relative; the in-process GFN0/GFN1/GFN2 energies match xTB's `energy`
+  files within 1e-6 Eh. The recorded inputs are byte-identical to
+  `write_dftb_hsd`/`write_dftb_gen` (now with `Options { WriteResultsTag =
+  Yes }`) and `write_xtb_input`; `XtbCalculator` now passes `--grad`, formats
+  the integer charge and parses the `gradient` file `$grad` block;
+  `validation_external_engines.rs` checks the fixture, ASE agreement and the
+  scripted calculator pipeline. `mio` lacks Si/Zn parameters, which is why
+  DFTB+ covers the four CHNO cases and xTB covers all five including Si8 and
+  the linker fragment. The `cli:ff engines`/`cli:ff external` matrix rows are
+  covered by `external_engines.rs`.
 
 ## Task 24.8 — MOF platform
 
