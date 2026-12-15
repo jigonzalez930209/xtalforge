@@ -3,29 +3,30 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common  # noqa: E402
 
-MATERIALS = ["Si.cif", "Cu.cif", "Fe.cif"]
-
-
-def material_path(name: str) -> Path:
-    path = common.ROOT / "tests" / "corpus" / "simple" / name
-    if not path.is_file():
-        path = common.ROOT / "tests" / "materials" / name.lower()
-    return path
+MATERIALS_JSON = common.ROOT / "tests" / "materials" / "materials.json"
 MAX_INDEX = 3
-TOLERANCES = {"d_spacing_A": 1e-9, "count_exact": 0.5}
+TOLERANCES = {"d_spacing_A": 1e-9}
 
 
-def case_for(name: str) -> dict:
+def material_paths() -> list[Path]:
+    document = json.loads(MATERIALS_JSON.read_text())
+    return sorted(
+        (common.ROOT / material["file"] for material in document["materials"]),
+        key=lambda path: path.as_posix(),
+    )
+
+
+def case_for(path: Path) -> dict:
     from pymatgen.core import Structure
     from pymatgen.core.surface import get_symmetrically_distinct_miller_indices
 
-    path = material_path(name)
     structure = Structure.from_file(str(path))
     indices = get_symmetrically_distinct_miller_indices(structure, MAX_INDEX)
     return {
@@ -40,12 +41,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     common.add_check_argument(parser)
     arguments = parser.parse_args()
-    cases = [case_for(name) for name in MATERIALS]
-    inputs = [material_path(name) for name in MATERIALS]
+    paths = material_paths()
+    cases = [case_for(path) for path in paths]
     document = common.envelope(
         generator="scripts/reference/core/miller.py",
         command="python scripts/reference/core/miller.py",
-        inputs=inputs,
+        inputs=[MATERIALS_JSON, *paths],
         tool_versions=common.versions("pymatgen", "numpy"),
         tolerances=TOLERANCES,
         cases=cases,
