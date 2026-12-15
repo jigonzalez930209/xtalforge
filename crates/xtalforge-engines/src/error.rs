@@ -42,4 +42,14 @@ impl Error {
             Self::Unavailable(_) => "engine_unavailable",
         }
     }
+
+    /// Stable machine-readable category for the JSON error object.
+    #[must_use]
+    pub fn category(&self) -> &'static str {
+        match self {
+            Self::Core(error) => error.category(),
+            Self::UnknownPreset(_) | Self::UnknownOverride(_) => "input",
+            Self::Parse(_) | Self::Missing(_) | Self::Job(_) | Self::Unavailable(_) => "engine",
+        }
+    }
 }
