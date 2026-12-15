@@ -5292,17 +5292,16 @@
     },
     "parity:adsorption_sites": {
       "status": "done",
-      "tolerance": 1e-09,
-      "unit": "relative",
+      "tolerance": 0.001,
+      "unit": "angstrom",
       "oracle": [
-        "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
-      "material_set": "NaCl and synthetic Pt/O slabs",
+      "reference": "pymatgen 2026.10.24 AdsorbateSiteFinder",
+      "material_set": "fcc(111)/(100), hcp(0001), bcc(110) and rutile(110) slabs",
       "tier": "ci",
-      "test": "crates/xtalforge-core/tests/adsorption.rs",
-      "metric": "top and lower layer sites"
+      "test": "crates/xtalforge-analysis/tests/validation_adsorption.rs",
+      "metric": "site kinds, counts and positions"
     },
     "python:adsorption_sites": {
       "status": "done",
@@ -5312,11 +5311,11 @@
         "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
-      "material_set": "NaCl and synthetic Pt/O slabs",
+      "reference": "pymatgen 2026.10.24 AdsorbateSiteFinder",
+      "material_set": "synthetic Pt/O slab",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_recipes.py",
-      "metric": "two top sites"
+      "metric": "top and bridge site counts"
     },
     "python:wulff": {
       "status": "done",
@@ -5340,11 +5339,11 @@
         "L0",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 Wulff and the core slab fixtures",
-      "material_set": "NaCl and synthetic Pt/O slabs",
+      "reference": "pymatgen 2026.10.24 AdsorbateSiteFinder",
+      "material_set": "synthetic Pt/O slab",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
-      "metric": "two top sites"
+      "metric": "top and bridge site counts"
     },
     "wasm:wulff": {
       "status": "done",
