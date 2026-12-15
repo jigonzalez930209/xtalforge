@@ -125,7 +125,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-09 relative | ci | done |
 | `cli:man` | cli | 24.14.7 | L0 | the manual page contract | 1e-12 code | ci | done |
-| `cli:mcp` | cli | 24.14.6 | L0 | the MCP reference fixture | 1e-12 count | ci | done |
+| `cli:mcp` | cli | 24.14.6 | L0 | the MCP Python reference client 2.3.0 | 1e-12 count | ci | done |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 1e-12 relative | ci | done |
 | `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 1e-12 count | ci | done |
 | `cli:ml acsf` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 1e-12 count | ci | done |
@@ -476,7 +476,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 1e-09 relative | ci | done |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 1e-09 relative | ci | done |
 | `python:agent_capabilities` | python | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
-| `python:agent_run` | python | 24.14.6 | L0 | the agent session fixture | 1e-12 count | ci | done |
+| `python:agent_run` | python | 24.14.6 | L0 | the agent result JSON Schema | 1e-12 count | ci | done |
 | `python:agent_verbs` | python | 24.14.6 | L0 | the agent verb catalogue | 1e-12 count | ci | done |
 | `python:angle` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 1e-09 degree | ci | done |
 | `python:ase_to_structure_json` | python | 24.14.1 | L0 | ASE 3.29.0 | 1e-12 relative | ci | done |

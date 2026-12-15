@@ -125,7 +125,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:hydrogens` | cli | 24.7.7 | L0, L2 | RDKit 2026.9.3 hydrogen placement and the preparation pipeline | 0 | - | 1e-09 relative | - | not measured |
 | `cli:info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-09 relative | - | not measured |
 | `cli:man` | cli | 24.14.7 | L0 | the manual page contract | 0 | - | 1e-12 code | - | not measured |
-| `cli:mcp` | cli | 24.14.6 | L0 | the MCP reference fixture | 0 | - | 1e-12 count | - | not measured |
+| `cli:mcp` | cli | 24.14.6 | L0 | the MCP Python reference client 2.3.0 | 0 | - | 1e-12 count | - | not measured |
 | `cli:mesh` | cli | 24.14.1 | L0 | the mesh interchange contract | 0 | - | 1e-12 relative | - | not measured |
 | `cli:ml` | cli | 24.14.1 | L0 | the ML fixture set | 0 | - | 1e-12 count | - | not measured |
 | `cli:ml acsf` | cli | 24.14.1 | L0 | the DScribe-matched fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -476,7 +476,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:add_hydrogens` | python | 24.7.7 | L0, L2 | RDKit 2026.9.3 AddHs | 2 | 2.976e-03 | 5.000e-02 | 0.06x | pass |
 | `python:adsorption_sites` | python | 24.6.2 | L0, L2 | pymatgen 2026.10.24 AdsorbateSiteFinder | 0 | - | 1e-09 relative | - | not measured |
 | `python:agent_capabilities` | python | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
-| `python:agent_run` | python | 24.14.6 | L0 | the agent session fixture | 0 | - | 1e-12 count | - | not measured |
+| `python:agent_run` | python | 24.14.6 | L0 | the agent result JSON Schema | 0 | - | 1e-12 count | - | not measured |
 | `python:agent_verbs` | python | 24.14.6 | L0 | the agent verb catalogue | 0 | - | 1e-12 count | - | not measured |
 | `python:angle` | python | 24.2.7 | L0, L2 | ASE 3.29.0, RDKit 2026.9.3 | 0 | - | 1e-09 degree | - | not measured |
 | `python:ase_to_structure_json` | python | 24.14.1 | L0 | ASE 3.29.0 | 0 | - | 1e-12 relative | - | not measured |
