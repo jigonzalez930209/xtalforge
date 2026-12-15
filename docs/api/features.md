@@ -127,8 +127,9 @@ variants.
 
 ### `unique_miller_indices`
 
-Enumerates symmetry-unique `(h k l)` up to a maximum index under the point
-group of the crystal, with multiplicity, family and d-spacing.
+Enumerates symmetry-unique `(h k l)` up to a maximum index under the holohedry
+of the reciprocal lattice metric, matching pymatgen's input-cell Miller
+families, with multiplicity, family and d-spacing.
 
 ### `slab_terminations`
 
