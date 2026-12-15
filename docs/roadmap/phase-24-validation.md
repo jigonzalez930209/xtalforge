@@ -2032,7 +2032,7 @@ Rules:
 
 ## Task 24.14 — Surfaces, robustness and determinism
 
-- [ ] 24.14.1 Cross-surface parity on every capability
+- [x] 24.14.1 Cross-surface parity on every capability
   Description: extend `scripts/check-surfaces.sh` from 97 fields to one
   reference case per matrix row on CLI, Python and WASM (`1e-9` relative),
   including error codes and categories; recorded exceptions only where the
@@ -2115,6 +2115,22 @@ Rules:
   deprecation, set-threads and ML-backend rows are backed by the CLI, docs,
   freeze, deprecation and usability tests. The remaining rows still need one
   reference case per surface.
+  Result (closure): the last 24 pending matrix rows are now covered. The CLI
+  `analysis zeo` command and Python `zeo_run` parse a canned Zeo++ Channels
+  block (and report a missing binary or bad sample count); the CLI model-cache
+  fetch/verify/remove commands and MOF database fetch use local archives and
+  SHA-256 checks; the CLI `ff engines` and `ff external` writers and probes
+  match the Rust API and report missing/unknown engines; WASM default init,
+  `initSync`, `Structure.fromText`, `WasmDocument` construction, `fetch_cod`,
+  `fetch_optimade` and `fetch_data_bundle` are covered by
+  `crates/xtalforge-wasm/tests/remote.mjs` using recorded COD/OPTIMADE
+  responses and a mocked fetch. `scripts/check-surfaces.sh` runs that contract.
+  The four capabilities not bound on Python/WASM (`ff_ir_born`, `render`,
+  `script`, `trajectory`) are now explicit recorded exceptions in
+  `docs/api/parity.md` with Rust/CLI or object-buffer alternatives; the
+  `ff_selection_rules` note is corrected to all four surfaces. The matrix
+  builder now derives `24.14.x` metadata from the two-component prefix. Matrix
+  totals: 919 capabilities, 919 done, 0 pending.
 - [x] 24.14.2 Fuzz targets
   Description: one target per parser: CIF, mCIF, POSCAR, XYZ/extxyz, PDB,
   mmCIF, SDF, CSSR, GEN, LAMMPS data/dump, SHELX, CUBE, CGD, SMILES, YAML
