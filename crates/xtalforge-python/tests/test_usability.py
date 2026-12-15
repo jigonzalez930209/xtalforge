@@ -45,6 +45,7 @@ def test_molecule_and_sketch() -> None:
     molecule = xtalforge.molecule_from_smiles("c1ccccc1")
     assert molecule["formula"] == "C6"
     assert xtalforge.sketch_roundtrip("c1ccccc1")
+    assert xtalforge.sketch_roundtrip("F[C@H](CCCC1C)1") == "F[C@@H]1CCCC1C"
     names = xtalforge.fragment_names()
     assert "Water" in names
     library = xtalforge.fragment_library()
