@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Agent result schemas and MCP conformance (Task 24.14.6):
+  `tests/reference/agent/results.schema.json` defines draft 2020-12 schemas
+  for all 24 answer variants, all 29 verbs are executed and validated with
+  `jsonschema`, and the official MCP Python client 2.3.0 checks initialize,
+  tools/list, tools/call and coded tool errors against `xtalforge mcp`.
+  `workflow_validate` now serializes `kind: "workflow_validation"` to match
+  the catalogue and `Answer::kind()`.
 - Full crystal-graph campaign (Task 24.13.1): all 90 corpus and CoRE CIFs at
   a 4.5 A cutoff are compared against pymatgen `get_all_neighbors` and ASE
   `neighbor_list`; all 89 readable structures match on nonzero edge sets,
