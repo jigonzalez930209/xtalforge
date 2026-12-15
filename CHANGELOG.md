@@ -9,6 +9,20 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Random-crystal validation and complete rod-group catalogue (Task 24.11.5):
+  `tests/reference/materials/random_crystals.json` (from
+  `scripts/reference/materials/random_crystals.py`) records 230 space groups
+  (binary and ternary compositions), 80 layer groups, 75 rod groups and 11
+  water molecular crystals, validated with spglib 2.8.0, PyXtal 1.1.5 and ASE
+  3.29.0 for group identity, Wyckoff orbit multiplicities, rod invariance and
+  the 1.0 A minimum distance. Acceptance over three seeds matches PyXtal
+  closely (xtalforge 1307/1380 space, 478/480 layer, 449/450 rod at 64
+  attempts; PyXtal 1380/1380, 480/480, 450/450 at `max_count=10`). The rod
+  catalogue now holds all 75 rod groups with full operations and Wyckoff maps
+  in `crates/xtalforge-generation/data/rod_groups.json` (PyXtal 1.1.5, MIT),
+  the rod generator selects Wyckoff orbits, and layer slabs sit at `z = 1/2`
+  within `±LAYER_Z_SPAN = 0.15` so spglib detects the aperiodic layer group;
+  covered by `crates/xtalforge-generation/tests/validation_random_crystals.rs`.
 - Engine input-set validation (Task 24.12.1):
   `tests/reference/materials/engine_inputs.json` records 15 VASP, QE, CP2K,
   LAMMPS and GULP presets parsed with pymatgen 2026.10.24 and ASE 3.29.0,
