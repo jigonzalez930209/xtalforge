@@ -1781,11 +1781,20 @@ Rules:
   gaps, effective masses and DOS identical to pymatgen/ASE parsers (exact
   values, identical arrays).
   Result (partial): the Rust engine-output and electronic rows are backed by parsers.rs and electronic.rs. The pymatgen/ASE fixture comparisons remain open.
-- [ ] 24.12.3 Job scripts
+- [x] 24.12.3 Job scripts
   Description: `engine_jobs` scripts pass `shellcheck` and the scheduler
   syntax checks available offline; failure patterns tested on recorded
   failing outputs.
-  Result (partial): the Rust job-script row is backed by jobs.rs. The external scheduler checks remain open.
+  Result: `tests/reference/materials/engine_jobs.json` (from
+  `scripts/reference/materials/engine_jobs.py`) records the SLURM and PBS
+  scripts produced by `scheduler_script`, which pass `shellcheck` 0.11.0
+  with empty output and `bash -n` with exit 0. Six committed logs in
+  `crates/xtalforge-engines/tests/fixtures/engines/failures/` cover all five
+  documented failure codes (`scf_not_converged`, `zbrent`,
+  `walltime_exceeded`, `out_of_memory`, `missing_pseudopotential`) plus a
+  normal completion. `validation_jobs.rs` verifies input digests, script
+  text, syntax, shellcheck when available and every failure classification;
+  real scheduler probes remain host-side parity exceptions.
 - [x] 24.12.4 Adapters
   Description: `ase_adapter`, `pymatgen_adapter`, `phonopy_adapter`,
   `rdkit_adapter`: round trips through the foreign objects preserve cell,
