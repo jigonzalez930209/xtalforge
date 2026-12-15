@@ -322,12 +322,11 @@ impl Structure {
         })
     }
 
-    /// Returns the UFF energy in eV.
-    fn ff_energy(&self) -> PyResult<f64> {
-        let calculator =
-            xtalforge::ff::UffCalculator::new(xtalforge::ff::CalculatorOptions::default())
-                .map_err(|error| crate::invalid_input(error.to_string()))?;
-        xtalforge::ff::Calculator::energy(&calculator, &self.inner).map_err(crate::map_ff_error)
+    /// Returns the energy in eV from a registered calculator.
+    #[pyo3(signature = (engine = "uff"))]
+    fn ff_energy(&self, engine: &str) -> PyResult<f64> {
+        let calculator = crate::phase4::calculator(engine)?;
+        xtalforge::ff::Calculator::energy(&*calculator, &self.inner).map_err(crate::map_ff_error)
     }
 
     /// Adds the missing hydrogens and returns a new structure.
