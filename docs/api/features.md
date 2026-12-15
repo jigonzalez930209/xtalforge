@@ -177,8 +177,10 @@ correlation.
 
 ### `lattice_matches` and `stack_slabs`
 
-Zur-McGill-style 2D lattice matching with a strain and area report, and
-heterostructure stacking with a gap, in-plane shift and vacuum.
+Zur-McGill lattice matching following pymatgen's `ZSLGenerator` defaults
+(area multiples, Hermite transformations, reduced vectors, areas and strains),
+and heterostructure stacking with the substrate normal, exact gap, vacuum,
+in-plane strain and fractional substrate registry.
 
 ## Mechanical and thermodynamic basics
 
