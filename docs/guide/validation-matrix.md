@@ -6,8 +6,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 fails when this page, the JSON matrix and the exports disagree.
 
 - Capabilities: 919
-- Validated (`done`): 890
-- Pending (`todo`): 29
+- Validated (`done`): 892
+- Pending (`todo`): 27
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
 |---|---|---|---|---|---|---|---|
@@ -372,7 +372,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:net_contraction` | parity | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `parity:net_invariants` | parity | 24.8.5 | L0 | the net fixtures | 1e-12 count | ci | done |
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 0.0001 degrees | ci | done |
-| `parity:node_entry` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:node_entry` | parity | 24.14.7 | L0 | the Node entry contract | 1e-09 relative | ci | done |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 1e-06 absolute | ci | done |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 1e-09 absolute | ci | done |
@@ -447,7 +447,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:vacancies` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 1e-12 mismatches | ci | done |
 | `parity:version` | parity | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0.0001 angstrom^3 | ci | done |
-| `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 1e-06 relative | ci | todo |
+| `parity:wasm_worker` | parity | 24.14.7 | L0 | the Web Worker handler contract | 1e-09 relative | ci | done |
 | `parity:workflow` | parity | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0.5 byte difference | ci | done |
 | `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 1e-05 angstrom | ci | done |

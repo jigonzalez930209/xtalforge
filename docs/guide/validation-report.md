@@ -5,7 +5,7 @@ and the measurement log written by the validation tests. Do not edit by
 hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 919
-- Matrix rows marked done: 890
+- Matrix rows marked done: 892
 - Rows with at least one measurement: 83
 - Failing measurements: 0
 
@@ -372,7 +372,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:net_contraction` | parity | 24.8.5 | L0 | the net fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:net_invariants` | parity | 24.8.5 | L0 | the net fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:neutron_powder` | parity | 24.10.1 | L2 | pymatgen 2026.10.24 NDCalculator | 1 | 7.105e-14 | 1.000e-04 | 0.00x | pass |
-| `parity:node_entry` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:node_entry` | parity | 24.14.7 | L0 | the Node entry contract | 0 | - | 1e-09 relative | - | not measured |
 | `parity:onnx_inference` | parity | 24.13.4 | L0, L2 | onnxruntime 1.32.0, NumPy 2.3.4 | 0 | - | 1e-06 absolute | - | not measured |
 | `parity:optimade_fetch` | parity | 24.12.5 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
 | `parity:optimal_supercell` | parity | 24.2.5 | L0, L1, L2 | ASE 3.29.0 find_optimal_cell_shape | 0 | - | 1e-09 absolute | - | not measured |
@@ -447,7 +447,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:vacancies` | parity | 24.6.3 | L2 | pymatgen 2026.10.24 and spglib 2.8.0 | 0 | - | 1e-12 mismatches | - | not measured |
 | `parity:version` | parity | 24.2.1 | L0, L2 | Cargo package version | 0 | - | 1e-12 version | - | not measured |
 | `parity:voronoi` | parity | 24.4.2 | L1, L2 | Voro++ 0.4.5, pymatgen 2026.10.24 | 0 | - | 0.0001 angstrom^3 | - | not measured |
-| `parity:wasm_worker` | parity | 24.14.7 | L0, L3 | COD and NIST certificates | 0 | - | 1e-06 relative | - | pending |
+| `parity:wasm_worker` | parity | 24.14.7 | L0 | the Web Worker handler contract | 0 | - | 1e-09 relative | - | not measured |
 | `parity:workflow` | parity | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
 | `parity:workspace_archive` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `parity:write` | parity | 24.2.4 | L0 | xtalforge CIF/POSCAR/XYZ round trip | 0 | - | 1e-05 angstrom | - | not measured |
