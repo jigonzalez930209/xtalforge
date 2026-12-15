@@ -32,8 +32,10 @@ of Task 9.4 as a `SlabTerminationReport { hkl, terminations }`, where each
 (fractional; the default merges planes within 0.1 Angstrom periodically).
 `adsorption_sites_with_options(slab, tolerance, &options)` reads
 `TerminationOptions::site_layers` to enumerate sites down to that many atomic
-layers below the top; the default of one reproduces `adsorption_sites`. The
-CLI exposes `--intra-layer`, `--cut` and `--site-layers`.
+layers below the top; the default of one reproduces `adsorption_sites` and uses
+the pymatgen-compatible Delaunay network with the 2 Angstrom normal offset.
+Additional layers use the covalent per-layer path. The CLI exposes
+`--intra-layer`, `--cut` and `--site-layers`.
 
 ## Bond carrying
 

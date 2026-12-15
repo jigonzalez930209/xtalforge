@@ -145,7 +145,11 @@ directions with the detected point group.
 
 ### `adsorption_sites`
 
-Enumerates top, bridge and hollow sites of the uppermost slab layer.
+Enumerates top, bridge and hollow sites with pymatgen's `AdsorbateSiteFinder`
+algorithm: surface atoms within 0.9 Angstrom of the top plane, a periodic 5x5
+surface Delaunay triangulation, acute-triangle hollow filtering, near-duplicate
+and slab-symmetry reduction, and the 2 Angstrom surface-normal offset.
+`TerminationOptions::site_layers` adds lower-layer covalent sites.
 `place_molecule` puts a molecule above a chosen site with an offset along the
 surface normal.
 

@@ -110,7 +110,7 @@ compares this table with the symbols each surface actually exports.
 | `unique_miller_indices` | 9 | done | done | done | done | Symmetry-unique Miller indices (Task 9.4.1) |
 | `slab_terminations` | 9 | done | done | done | done | All slab terminations (Task 9.4.2); 17.3.2 adds intra-layer cuts and lower-layer adsorption sites |
 | `wulff` | 9 | done | done | done | done | Wulff construction (Task 9.4.3) |
-| `adsorption_sites` | 9 | done | done | done | done | Top, bridge and hollow sites (Task 9.4.4) |
+| `adsorption_sites` | 9 | done | done | done | done | Top, bridge and hollow sites (Task 9.4.4); pymatgen Delaunay network (Task 24.6.10) |
 | `vacancies` | 9 | done | done | done | done | Symmetry-unique vacancies (Task 9.5.1) |
 | `substitutions` | 9 | done | done | done | done | Symmetry-unique substitutions (Task 9.5.1) |
 | `interstitials` | 9 | done | done | done | done | Interstitial candidates (Task 9.5.1) |
