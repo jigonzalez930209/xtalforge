@@ -125,6 +125,7 @@ fails when an export has no row or a `done` row has no test.
 | Rietveld | `validation_rietveld.rs` | synthetic Si and displaced-coordinate truth | cell/ADP/position within 3 esd; scale/background 1e-6; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_rietveld.rs` |
 | Le Bail and Pawley | `validation_lebail_pawley.rs` | synthetic CsCl truth with noise | cell/zero within 3 esd; intensities within 3 combined esd; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_lebail_pawley.rs` |
 | LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
+| Torsion scan | analytic `0.5 (1 - cos(2 phi))` | L1 | L-BFGS and FIRE within 0.05 deg and 1e-4 eV across -120..120 deg | `crates/xtalforge-ff/tests/validation_scan_torsion.rs` |
 | Vibrations | `tests/reference/materials/vibrations.json` | ASE 3.29.0 Vibrations | 0.1 cm^-1 on LJ7; six zero modes | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
 | SMILES graphs || Crystal graph | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 | 1e-9 A edges, images and distances on Si, NaCl, rutile, ZnO and quartz | `crates/xtalforge-ml/tests/validation_graphs.rs` |
