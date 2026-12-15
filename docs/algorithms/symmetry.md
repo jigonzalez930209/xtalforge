@@ -103,13 +103,24 @@ parameters and differ from pymatgen's cell-dependent paths (Task 24.3.6).
 
 The detector takes a non-collinear pair of atom vectors as a frame, maps it
 onto every pair with the same element pattern and both normal orientations,
-and keeps the rotations that permute the molecule. Candidate rotations that
-are closer than a radius-scaled threshold are deduplicated so noisy fullerene
-coordinates do not inflate the group order. Proper rotations, mirrors and the
-inversion are counted and mapped to a Schoenflies symbol; a mirror is an
-improper operation of order two, not merely a trace near one. The table covers
-the common crystallographic and molecular groups including `Ih` (C60); linear
-molecules and groups outside the table are rejected.
+and keeps the rotations that permute the molecule. The pair test uses the
+perpendicular distance `|v_i x v_j| / max(|v_i|, |v_j|)`, so a small bent
+molecule at a 0.3 A tolerance is not mistaken for a collinear one. Candidate
+rotations that are closer than a radius-scaled threshold are deduplicated so
+noisy fullerene coordinates do not inflate the group order. Proper rotations,
+mirrors and the inversion are counted and mapped to a Schoenflies symbol; a
+mirror is an improper operation of order two, not merely a trace near one. The
+table covers the common crystallographic and molecular groups including `Ih`
+(C60); groups outside the table are rejected.
+
+A molecule whose atoms lie on one line within the tolerance is classified
+without building a finite operation list: `D*h` (`D∞h`) when every atom has an
+identical element at its inverted position, otherwise `C*v` (`C∞v`). Those
+infinite groups report zero operation counts and the finite operation-list
+APIs reject them. Validation covers 17 molecules: 12 NIST CCCBDB Release 22
+experimental geometries with per-molecule citations, RDKit BDC/BTC/porphine,
+analytic staggered ferrocene and ideal truncated-icosahedron C60, all matching
+pymatgen `PointGroupAnalyzer` exactly.
 
 ## Layer groups
 

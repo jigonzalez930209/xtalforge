@@ -26,6 +26,7 @@ under which licence, and what it can and cannot prove.
 | CoRE MOF 2019 subset (`tests/external/core_mof/`, 18 CIF) | CC BY 4.0 (Zenodo 14184621) | CIF parsing, P1 expansion, cell volume, formula, bonding, porosity and PXRD on charged and mixed-metal frameworks | `crates/xtalforge-io/tests/external_core_mof.rs`, `crates/xtalforge-analysis/tests/external_core_mof.rs` |
 | tmQM 2024 subset (`tests/external/tmqm/`, 18 XYZ) | MIT repository licence; citation in that directory's README | XYZ parsing and stoichiometry, perceived metal coordination, UFF/UFF4MOF types and forces for Sc-Ir | `crates/xtalforge-io/tests/external_tmqm.rs`, `crates/xtalforge-ff/tests/external_tmqm.rs` |
 | QMOF subset (`tests/external/qmof/`, 14 CIF) | CC BY 4.0 (Figshare 13147324 v18) | CIF parsing, cell volume, density, formula, round-trip and space-group recovery on DFT-relaxed MOFs | `crates/xtalforge-io/tests/external_qmof.rs` |
+| NIST CCCBDB Release 22 (`tests/materials/molecules/cccbdb/`, 12 XYZ) | NIST SRD 101; per-molecule reference, DOI and URL in `molecules.json` | experimental molecular geometries (including linear CO2 and HCN) and Schoenflies symbols | `crates/xtalforge-symmetry/tests/validation_molecules.rs`, 12/12 exact vs pymatgen |
 
 ## Validation campaign (2026-11-17)
 
