@@ -272,10 +272,18 @@ named in the acceptance line.
   `cation_anion` oxidation-state filter is a documented deviation: xtalforge
   sites carry an optional charge rather than pymatgen species, and the
   default pymatgen configuration leaves the filter disabled.
-- [ ] 23.2.9 Multicomponent SQS
+- [x] 23.2.9 Multicomponent SQS
   Description: SQS for any number of species and sublattices with pair and
   triplet cluster correlations and the objective of `icet`/`mcsqs`.
   Acceptance: Phase 24.6.5.
+  Result: `multicomponent_sqs` now accepts any number of disorder groups and
+  split positions, allocates species counts per sublattice, uses site-specific
+  centred occupation variables for pair/triplet/quadruplet shells and keeps
+  the legacy single-sublattice path unchanged. Rust tests cover two binary
+  sublattices and split positions; CLI `features sqs --multicomponent`,
+  Python `multicomponent_sqs` and WASM `multicomponent_sqs` cover the same
+  case deterministically. The icet `ClusterSpace`/`generate_sqs` oracle
+  remains tracked in Phase 24.6.5.
 - [x] 23.2.10 Symmetry-distinct interstitials
   Description: Voronoi-node interstitial generation with symmetry
   clustering and a minimum-distance filter, as in

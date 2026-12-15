@@ -1016,6 +1016,10 @@ Rules:
   reports (1e-10), and the objective is no worse than icet's
   `generate_sqs` at the same size and cutoffs (multicomponent after Task
   23.2.9).
+  Result (partial): multicomponent multi-sublattice SQS is implemented and
+  exposed on Rust, CLI, Python and WASM with deterministic shell fixtures;
+  the icet comparison remains open because icet is not installed in this
+  environment.
 - [ ] 24.6.6 Interfaces
   Description: `lattice_matches` against pymatgen `ZSLGenerator` (the same
   set of supercell matches, areas and strains, exact up to ordering);
@@ -1977,7 +1981,7 @@ machine-checked version of this table.
 | 24.6.2 | `wulff`, `adsorption_sites` |
 | 24.6.3 | `vacancies`, `substitutions`, `interstitials` |
 | 24.6.4 | `orderings`, `derivative_structures`, `disorder` |
-| 24.6.5 | `special_quasirandom` |
+| 24.6.5 | `special_quasirandom`, `multicomponent_sqs` |
 | 24.6.6 | `lattice_matches`, `stack_slabs` |
 | 24.6.7 | `eos_fit`, `convex_hull` |
 | 24.7.1 | `ff energy`, `ff types` |

@@ -99,8 +99,9 @@ one names the Phase 23/24 task that closes it:
   elastic tensor now has symmetry-reduced probes, relaxed-ion relaxation,
   Born stability and universal anisotropy (Task 23.2.7).
 - 9.5: the ordering search caps decorations and ranks them with the in-process
-  Ewald sum; SQS is binary and reports pair/triplet correlations (Task 23.2.9);
-  interstitials use Voronoi vertices (Task 23.2.10).
+  Ewald sum; multicomponent multi-sublattice SQS is implemented with pair,
+  triplet and quadruplet shells (Task 23.2.9), while the icet oracle remains
+  open in 24.6.5.
 - 10.2: deconstruction uses the all-node rule with metal-adjacent non-carbon
   atoms in the node; MOFid is a deterministic subset of the published syntax
   and returns `unknown` where the reference tool returns a topology (Task
