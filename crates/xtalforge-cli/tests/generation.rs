@@ -175,3 +175,35 @@ fn mof_dataset_command_runs() {
     assert_eq!(dataset["records"].as_array().map(Vec::len), Some(1));
     assert_eq!(dataset["built"], 1);
 }
+
+#[test]
+fn generate_molecule_command_runs() {
+    let directory = std::env::temp_dir().join(format!("xtalforge-molecule-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    std::fs::create_dir_all(&directory).expect("temp dir");
+    let molecule = directory.join("methane.xyz");
+    std::fs::write(
+        &molecule,
+        "5\nmethane\nC 0 0 0\nH 0.629 0.629 0.629\nH -0.629 -0.629 0.629\n\
+         H -0.629 0.629 -0.629\nH 0.629 -0.629 -0.629\n",
+    )
+    .expect("molecule");
+    let result = json(run(&[
+        "--json",
+        "generate",
+        "molecule",
+        "--molecule",
+        molecule.to_str().expect("utf8"),
+        "--space-group",
+        "1",
+        "--copies",
+        "1",
+        "--seed",
+        "7",
+    ]));
+    assert_eq!(
+        result["structure"]["sites"].as_array().map(Vec::len),
+        Some(5)
+    );
+    let _ = std::fs::remove_dir_all(&directory);
+}
