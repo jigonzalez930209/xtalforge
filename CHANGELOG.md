@@ -9,6 +9,14 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Phonopy-spectroscopy intensity validation (Task 24.10.10):
+  `tests/reference/materials/phonopy_spectroscopy.json` records
+  skelton-group/Phonopy-Spectroscopy commit `316fbf4` Born-charge IR
+  intensities for two diatomic and three water modes, and one Raman case with
+  three two-point dielectric-tensor derivatives and scalar activities.
+  `crates/xtalforge-ff/tests/validation_phonopy_spectroscopy.rs` matches all
+  five IR sticks and all three Raman activities at 1e-12 relative after the
+  documented km/mol conversion and factor-45 Raman convention.
 - Remote fetcher validation (Task 24.12.5):
   `tests/reference/materials/remote_fetchers.json` records two COD responses,
   an OPTIMADE `mp-149` response and a Materials Project `mp-149` response;
