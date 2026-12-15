@@ -169,9 +169,9 @@ def multicomponent_sqs(
 def lattice_matches(
     film: str,
     substrate: str,
-    max_index: int = 3,
-    max_area: float = 200.0,
-    tolerance: float = 0.05,
+    max_index: int = 0,
+    max_area: float = 400.0,
+    tolerance: float = 0.03,
     format_hint: str | None = None,
 ) -> list[dict[str, object]]: ...
 def stack_slabs(
