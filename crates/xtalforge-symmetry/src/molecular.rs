@@ -1,10 +1,12 @@
-//! Molecular point groups for finite molecules (Task 2.8.3).
+//! Molecular point groups for finite and linear molecules (Task 2.8.3).
 //!
 //! The detector builds candidate rotations by mapping a non-collinear triple
 //! of atom vectors onto every triple with the same element pattern and Gram
 //! matrix, then keeps the candidates that permute the whole molecule. The
 //! Schoenflies symbol is read from the counts of proper rotations, mirrors and
-//! inversion. Linear molecules (infinite groups) are rejected.
+//! inversion. Linear molecules are classified as the infinite groups `C*v` and
+//! `D*h` (`C∞v` and `D∞h`) with zero operation counts; finite operation lists
+//! are rejected for them.
 
 use nalgebra::{Matrix3, Vector3};
 use serde::Serialize;
@@ -13,17 +15,19 @@ use xtalforge_core::Error;
 /// Point-group summary of a molecule.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct MolecularPointGroup {
-    /// Schoenflies symbol, for example `C2v` or `Td`.
+    /// Schoenflies symbol, for example `C2v` or `Td`; linear molecules use
+    /// pymatgen's ASCII symbols `C*v` and `D*h` for `C∞v` and `D∞h`.
     pub schoenflies: String,
-    /// Group order, including improper operations.
+    /// Group order, including improper operations; `0` for the infinite linear
+    /// groups `C*v` and `D*h`.
     pub order: usize,
-    /// Number of proper rotations.
+    /// Number of proper rotations; `0` for linear groups.
     pub proper_rotations: usize,
-    /// Number of improper operations.
+    /// Number of improper operations; `0` for linear groups.
     pub improper_operations: usize,
     /// Whether the inversion is present.
     pub has_inversion: bool,
-    /// Number of mirror planes.
+    /// Number of mirror planes; `0` for linear groups.
     pub mirrors: usize,
 }
 
@@ -41,14 +45,21 @@ pub struct MolecularOperation {
 /// The points are Cartesian coordinates in Angstrom; elements are used to
 /// restrict candidate permutations.
 ///
+/// Linear molecules return `C*v` or `D*h` with zero operation counts.
+///
 /// # Errors
 ///
-/// Returns [`Error::Symmetry`] for fewer than two atoms, a collinear molecule
-/// or a group outside the supported Schoenflies table.
+/// Returns [`Error::Symmetry`] for fewer than two atoms, a non-positive
+/// tolerance, coincident atoms or a non-linear group outside the supported
+/// Schoenflies table.
 pub fn molecular_point_group(
     points: &[(String, [f64; 3])],
     tolerance: f64,
 ) -> Result<MolecularPointGroup, Error> {
+    validate_input(points, tolerance)?;
+    if let Some(group) = crate::molecular_linear::linear_point_group(points, tolerance) {
+        return Ok(group);
+    }
     Ok(detect(points, tolerance)?.0)
 }
 
@@ -60,11 +71,13 @@ pub fn molecular_point_group(
 ///
 /// # Errors
 ///
-/// Returns the errors of [`molecular_point_group`].
+/// Returns [`Error::Symmetry`] for an invalid tolerance, a linear molecule
+/// (whose group is infinite) or a group outside the supported table.
 pub fn molecular_point_group_operations(
     points: &[(String, [f64; 3])],
     tolerance: f64,
 ) -> Result<Vec<[[f64; 3]; 3]>, Error> {
+    reject_linear(points, tolerance)?;
     let (_, operations) = detect(points, tolerance)?;
     Ok(operations
         .iter()
@@ -94,11 +107,13 @@ pub fn molecular_point_group_operations(
 ///
 /// # Errors
 ///
-/// Returns the errors of [`molecular_point_group`].
+/// Returns [`Error::Symmetry`] for an invalid tolerance, a linear molecule
+/// (whose group is infinite) or a group outside the supported table.
 pub fn molecular_point_group_with_operations(
     points: &[(String, [f64; 3])],
     tolerance: f64,
 ) -> Result<(MolecularPointGroup, Vec<MolecularOperation>), Error> {
+    reject_linear(points, tolerance)?;
     let (summary, operations) = detect(points, tolerance)?;
     Ok((
         summary,
@@ -133,10 +148,7 @@ struct DetectedOperation {
     permutation: Vec<usize>,
 }
 
-fn detect(
-    points: &[(String, [f64; 3])],
-    tolerance: f64,
-) -> Result<(MolecularPointGroup, Vec<DetectedOperation>), Error> {
+fn validate_input(points: &[(String, [f64; 3])], tolerance: f64) -> Result<(), Error> {
     if points.len() < 2 {
         return Err(Error::Symmetry(
             "a point group needs at least two atoms".to_owned(),
@@ -147,6 +159,24 @@ fn detect(
             "point-group tolerance must be positive, got {tolerance}"
         )));
     }
+    Ok(())
+}
+
+fn reject_linear(points: &[(String, [f64; 3])], tolerance: f64) -> Result<(), Error> {
+    validate_input(points, tolerance)?;
+    if crate::molecular_linear::linear_point_group(points, tolerance).is_some() {
+        return Err(Error::Symmetry(
+            "linear molecules have infinite point-group operations".to_owned(),
+        ));
+    }
+    Ok(())
+}
+
+fn detect(
+    points: &[(String, [f64; 3])],
+    tolerance: f64,
+) -> Result<(MolecularPointGroup, Vec<DetectedOperation>), Error> {
+    validate_input(points, tolerance)?;
     let count = points.len() as f64;
     let mut center = Vector3::zeros();
     for (_, point) in points {
@@ -231,7 +261,11 @@ fn reference_pair(vectors: &[Vector3<f64>], tolerance: f64) -> Result<[usize; 2]
             else {
                 continue;
             };
-            if first != second && first_vector.cross(second_vector).norm() > tolerance {
+            let scale = first_vector.norm().max(second_vector.norm());
+            if first != second
+                && scale > tolerance
+                && first_vector.cross(second_vector).norm() / scale > tolerance
+            {
                 return Ok([first, second]);
             }
         }

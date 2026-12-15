@@ -19,6 +19,7 @@ mod matcher_assignment;
 mod matcher_canonical;
 mod matcher_lattice;
 pub mod molecular;
+mod molecular_linear;
 pub mod reduction;
 pub mod spacegroup;
 pub mod standardize;
