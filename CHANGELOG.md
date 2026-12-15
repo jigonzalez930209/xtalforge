@@ -18,6 +18,12 @@ essential release, then `0.x.y`).
   allow and explicit leak APIs. The Cargo runner re-enters the guard for
   prebuilt test and run binaries. Disk bandwidth is not throttled; the
   100 MB/s write cap was dropped on 2026-12-12.
+- Miller indices against pymatgen (Task 24.6.1): `unique_miller_indices`
+  now searches the holohedry of the unit-volume reciprocal lattice and uses
+  pymatgen's candidate ordering and family test. The 35-material fixture
+  matches exact hkl sets and d-spacings at 1e-9 A through index 3, fixing
+  hexagonal and other non-cubic families (Mg drops from 57 to 29 classes);
+  CLI, Python and WASM checks cover the hexagonal case.
 - Adsorption sites against pymatgen (Task 24.6.10): `adsorption_sites` now
   follows `AdsorbateSiteFinder` with surface atoms within 0.9 A, a periodic
   5x5 Delaunay network, acute-triangle hollow filtering, near-duplicate and
