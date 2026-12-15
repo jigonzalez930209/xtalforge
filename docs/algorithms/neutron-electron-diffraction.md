@@ -50,7 +50,12 @@ Dynamical scattering, thickness fringes and Kikuchi lines are out of scope.
 All three paths sort reflections deterministically and use the shared P1
 expansion. The neutron scattering-length table and the magnetic form-factor
 table are embedded data with their sources in `THIRD_PARTY.md`; the fixtures
-used by the tests are hand-written representative patterns, not measured data.
+used by the tests include hand-written representative patterns and the
+committed pymatgen `NDCalculator` and GSAS-II 5.7.3 reference patterns. The
+GSAS-II cross-check (`validation_neutron_gsas.rs`) supplies the same NIST
+scattering lengths, zero shift and Uiso = 0 as the P1 fixture, then matches
+positions, d-spacings, multiplicities and normalized intensities on NaCl, Si,
+CaF2 and LiH.
 
 ## Limits
 

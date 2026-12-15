@@ -27,6 +27,7 @@ under which licence, and what it can and cannot prove.
 | tmQM 2024 subset (`tests/external/tmqm/`, 18 XYZ) | MIT repository licence; citation in that directory's README | XYZ parsing and stoichiometry, perceived metal coordination, UFF/UFF4MOF types and forces for Sc-Ir | `crates/xtalforge-io/tests/external_tmqm.rs`, `crates/xtalforge-ff/tests/external_tmqm.rs` |
 | QMOF subset (`tests/external/qmof/`, 14 CIF) | CC BY 4.0 (Figshare 13147324 v18) | CIF parsing, cell volume, density, formula, round-trip and space-group recovery on DFT-relaxed MOFs | `crates/xtalforge-io/tests/external_qmof.rs` |
 | NIST CCCBDB Release 22 (`tests/materials/molecules/cccbdb/`, 12 XYZ) | NIST SRD 101; per-molecule reference, DOI and URL in `molecules.json` | experimental molecular geometries (including linear CO2 and HCN) and Schoenflies symbols | `crates/xtalforge-symmetry/tests/validation_molecules.rs`, 12/12 exact vs pymatgen |
+| GSAS-II 5.7.3 neutron simulation (`scripts/reference/materials/neutron_powder_gsas.py`) | GSAS-II open-source licence (UChicago Argonne); only derived reflection values are committed | neutron powder positions, d-spacing, multiplicities and normalized intensities for NaCl, Si, CaF2 and LiH, using the shared NIST scattering-length table | `crates/xtalforge-analysis/tests/validation_neutron_gsas.rs`, positions <1e-12 deg and intensities <1e-10 relative |
 
 ## Validation campaign (2026-11-17)
 
