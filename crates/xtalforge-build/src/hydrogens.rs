@@ -215,6 +215,38 @@ fn bond_length(element: &str, options: &HydrogenOptions) -> f64 {
     }
 }
 
+/// Bond order for valence inference.
+///
+/// Explicit bonds keep their stored order. Perceived bonds come from a
+/// distance-only connectivity graph with every order set to 1, so common
+/// organic double, triple and aromatic pairs are recovered from their
+/// bond length before counting valence. Other pairs stay single.
+fn inferred_bond_order(
+    first: &str,
+    second: &str,
+    distance: f64,
+    stored: f64,
+    explicit: bool,
+) -> f64 {
+    if explicit || (stored - 1.0).abs() > 1e-9 {
+        return stored;
+    }
+    let pair = if first <= second {
+        (first, second)
+    } else {
+        (second, first)
+    };
+    match pair {
+        ("C", "C") if distance <= 1.25 => 3.0,
+        ("C", "C") if distance <= 1.46 => 1.5,
+        ("C", "N") if distance <= 1.22 => 3.0,
+        ("C", "N") if distance <= 1.44 => 1.5,
+        ("C", "O") if distance <= 1.33 => 2.0,
+        ("N", "N") | ("N", "O") if distance <= 1.30 => 2.0,
+        _ => 1.0,
+    }
+}
+
 /// Formal charge of a site when the stored charge is a near-integer value.
 fn formal_charge(site: &Site) -> i32 {
     let Some(charge) = site.charge() else {
@@ -312,12 +344,19 @@ fn bonded_directions(
         let Some(bond) = graph.bonds.get(*bond_index) else {
             continue;
         };
-        used_order += bond.order;
-        max_order = max_order.max(bond.order);
         let other = if bond.i == index { bond.j } else { bond.i };
         let Some(neighbour) = p1.atoms.get(other) else {
             continue;
         };
+        let order = inferred_bond_order(
+            &atom.element,
+            &neighbour.element,
+            bond.distance,
+            bond.order,
+            bond.explicit,
+        );
+        used_order += order;
+        max_order = max_order.max(order);
         let delta = [
             neighbour.frac[0] - atom.frac[0],
             neighbour.frac[1] - atom.frac[1],
