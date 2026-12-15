@@ -16,6 +16,7 @@ include = ["src/**", "data/**"]
 
 [dependencies]
 flate2 = { workspace = true }
+moyo = { workspace = true }
 rayon = { workspace = true, optional = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
