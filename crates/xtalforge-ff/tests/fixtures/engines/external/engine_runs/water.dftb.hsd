@@ -1,0 +1,27 @@
+Geometry = GenFormat {
+  <<< "geometry.gen"
+}
+Hamiltonian = DFTB {
+  SCC = Yes
+  MaxAngularMomentum = {
+    H = "s"
+    O = "p"
+  }
+  SlaterKosterFiles = Type2FileNames {
+    Prefix = "slakos/"
+    Separator = "-"
+    Suffix = ".skf"
+  }
+  KPointsAndWeights = SupercellFolding {
+    1 0 0
+    0 1 0
+    0 0 1
+    0.5 0.5 0.5
+  }
+}
+Analysis {
+  PrintForces = Yes
+}
+Options {
+  WriteResultsTag = Yes
+}
