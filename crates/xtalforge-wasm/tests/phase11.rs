@@ -101,7 +101,53 @@ fn mesh_text_exports_return_obj_and_gltf() {
 
 #[wasm_bindgen_test]
 fn error_category_export() {
-    assert_eq!(error_category("invalid_input"), "input");
+    let input = [
+        "invalid_input",
+        "invalid_argument",
+        "unknown_verb",
+        "unknown_document",
+        "no_document",
+        "io",
+        "typing",
+        "unknown_element",
+        "unknown_type",
+        "topology",
+        "unknown_calculator",
+        "unknown_topology",
+        "unknown_block",
+        "unknown_preset",
+        "unknown_override",
+        "workflow_parse",
+        "workflow_invalid",
+        "workflow_version",
+        "inputs",
+        "checkpoint",
+    ];
+    for code in input {
+        assert_eq!(error_category(code), "input", "{code}");
+    }
+    for code in [
+        "quantum",
+        "engine_parse",
+        "engine_missing",
+        "engine_job",
+        "engine_unavailable",
+    ] {
+        assert_eq!(error_category(code), "engine", "{code}");
+    }
     assert_eq!(error_category("limit_exceeded"), "limit");
-    assert_eq!(error_category("unknown_code"), "internal");
+    assert_eq!(error_category("symmetry"), "numerical");
+    assert_eq!(error_category("unsupported"), "unsupported");
+    for code in [
+        "data",
+        "data_compression",
+        "data_checksum",
+        "data_digest",
+        "data_json",
+        "json",
+        "analysis",
+        "unknown_code",
+    ] {
+        assert_eq!(error_category(code), "internal", "{code}");
+    }
 }
