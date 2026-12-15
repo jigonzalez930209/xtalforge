@@ -93,8 +93,9 @@ pub fn read_trajectory_xyz(text: &str) -> Result<Trajectory, Error> {
         if fixed_lattice.is_none() {
             fixed_lattice = lattice;
         }
-        let mut frac = Vec::with_capacity(count);
-        let mut frame_elements = Vec::with_capacity(count);
+        let remaining = lines.len().saturating_sub(index);
+        let mut frac = Vec::with_capacity(count.min(remaining));
+        let mut frame_elements = Vec::with_capacity(count.min(remaining));
         for _ in 0..count {
             let line = lines.get(index).ok_or_else(|| {
                 Error::InvalidInput("trajectory ended before all atoms".to_owned())

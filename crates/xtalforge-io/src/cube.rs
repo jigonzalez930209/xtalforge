@@ -46,6 +46,11 @@ pub fn read_cube(text: &str) -> Result<CubeData, Error> {
         ));
     }
     let dataset_ids = atom_count < 0.0;
+    if atom_count.abs() > text.len() as f64 {
+        return Err(Error::InvalidInput(
+            "a cube header atom count exceeds the input size".to_owned(),
+        ));
+    }
     let atoms = atom_count.abs() as usize;
     let values_per_point = counts.get(4).map_or(1, |value| *value as i64);
     if values_per_point != 1 {
@@ -66,7 +71,12 @@ pub fn read_cube(text: &str) -> Result<CubeData, Error> {
             .split_whitespace()
             .filter_map(|v| v.parse().ok())
             .collect();
-        if values.len() < 4 || values[0].fract() != 0.0 || values[0] == 0.0 {
+        if values.len() < 4
+            || !values[0].is_finite()
+            || values[0].fract() != 0.0
+            || values[0] == 0.0
+            || values[0].abs() > text.len() as f64
+        {
             return Err(Error::InvalidInput(
                 "a cube voxel line needs a non-zero integer count and three steps".to_owned(),
             ));
@@ -108,7 +118,15 @@ pub fn read_cube(text: &str) -> Result<CubeData, Error> {
     if dataset_ids {
         let _ = lines.next();
     }
-    let expected = shape[0] * shape[1] * shape[2];
+    let expected = shape[0]
+        .checked_mul(shape[1])
+        .and_then(|value| value.checked_mul(shape[2]))
+        .ok_or_else(|| Error::InvalidInput("cube grid shape overflows".to_owned()))?;
+    if expected > text.len() {
+        return Err(Error::InvalidInput(
+            "a cube grid shape exceeds the input size".to_owned(),
+        ));
+    }
     let mut raw = Vec::with_capacity(expected);
     for line in lines {
         for value in line.split_whitespace() {
