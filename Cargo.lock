@@ -2962,6 +2962,7 @@ dependencies = [
  "xtalforge-modules",
  "xtalforge-mof",
  "xtalforge-symmetry",
+ "xtalforge-testkit",
  "xtalforge-view",
 ]
 

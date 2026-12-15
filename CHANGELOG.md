@@ -9,6 +9,18 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Remote fetcher validation (Task 24.12.5):
+  `tests/reference/materials/remote_fetchers.json` records two COD responses,
+  an OPTIMADE `mp-149` response and a Materials Project `mp-149` response;
+  pymatgen and the xtalforge matcher confirm every fetched structure equals
+  its catalogue CIF at RMS <= 1e-6 A. The `--live` mode of
+  `scripts/reference/materials/remote_fetchers.py` queried all 35 COD IDs of
+  the materials catalogue and matched 35/35 structures, including retries
+  for transient HTTP resets. `materials_project_fetch` now reuses cached
+  `<id>.json` responses. Covered by `crates/xtalforge/tests/
+  validation_fetchers.rs` and `crates/xtalforge-cli/tests/
+  fetch_validation.rs`, which serves all three CLI fetchers from recorded
+  responses without network; the matrix moves 895 rows to `done`.
 - Random-crystal validation and complete rod-group catalogue (Task 24.11.5):
   `tests/reference/materials/random_crystals.json` (from
   `scripts/reference/materials/random_crystals.py`) records 230 space groups
