@@ -30,14 +30,16 @@ pub struct MillerIndex {
 
 /// Enumerates the symmetry-unique `(h k l)` up to `max_index`.
 ///
-/// The point group is taken from a symmetry search of the structure and
-/// inversion is always included (Laue class), as in pymatgen's
-/// `get_symmetrically_distinct_miller_indices`.
+/// The symmetry is the holohedry of the reciprocal lattice metric, matching
+/// pymatgen's `get_symmetrically_distinct_miller_indices` with the input cell.
+/// The reciprocal lattice is scaled to unit volume, given a single site and
+/// searched with [`detect_symmetry`].
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] for a negative maximum index, or the errors
-/// of [`detect_symmetry`] and [`Lattice::d_spacing`].
+/// Returns [`Error::InvalidInput`] for a negative maximum index or a
+/// degenerate reciprocal cell, or the errors of [`detect_symmetry`] and
+/// [`Lattice::d_spacing`].
 pub fn unique_miller_indices(
     structure: &Structure,
     max_index: i32,
@@ -48,81 +50,115 @@ pub fn unique_miller_indices(
             "the Miller index bound must be positive".to_owned(),
         ));
     }
+    let reciprocal = structure.lattice().reciprocal(false)?;
+    let volume = reciprocal.volume();
+    if volume <= 0.0 || !volume.is_finite() {
+        return Err(Error::InvalidInput(
+            "the reciprocal cell has no volume".to_owned(),
+        ));
+    }
+    let scale = volume.powf(-1.0 / 3.0);
+    let matrix = reciprocal
+        .matrix()
+        .map(|row| row.map(|value| value * scale));
+    let pseudo = StructureBuilder::new("reciprocal", Lattice::new(matrix)?)
+        .site(Site::new("H1", "H", [0.0, 0.0, 0.0])?)
+        .build()?;
     let dataset = detect_symmetry(
-        structure,
+        &pseudo,
         SymmetryOptions {
             symprec,
             ..SymmetryOptions::default()
         },
     )?;
-    let rotations: Vec<[[i32; 3]; 3]> = dataset
-        .operations
-        .iter()
-        .map(|operation| operation.rotation())
-        .collect();
-    let mut seen: BTreeSet<[i32; 3]> = BTreeSet::new();
-    let mut indices: Vec<MillerIndex> = Vec::new();
+    let operations = &dataset.operations;
+    let mut candidates = Vec::new();
     for h in -max_index..=max_index {
         for k in -max_index..=max_index {
             for l in -max_index..=max_index {
-                if h == 0 && k == 0 && l == 0 {
-                    continue;
-                }
-                let gcd = gcd(gcd(h.abs(), k.abs()), l.abs()).max(1);
-                if gcd > 1 {
-                    continue;
-                }
-                let mut family = BTreeSet::new();
-                for rotation in &rotations {
-                    for sign in [1, -1] {
-                        // A reciprocal vector transforms with the transpose of
-                        // the direct-space rotation.
-                        let transformed = multiply_rotation(
-                            transpose_rotation(*rotation),
-                            [h * sign, k * sign, l * sign],
-                        );
-                        family.insert(transformed);
-                    }
-                }
-                let Some(canonical) = family
-                    .iter()
-                    .copied()
-                    .filter(|vector| canonical_direction(*vector) == *vector)
-                    .min_by_key(|vector| {
-                        let positive = vector.iter().filter(|value| **value > 0).count() as i32;
-                        (
-                            -positive,
-                            -vector[0].abs(),
-                            -vector[1].abs(),
-                            -vector[2].abs(),
-                            *vector,
-                        )
-                    })
-                else {
-                    continue;
-                };
-                if seen.contains(&canonical) {
-                    continue;
-                }
-                seen.insert(canonical);
-                let d_spacing = structure.lattice().d_spacing(canonical.map(f64::from))?;
-                indices.push(MillerIndex {
-                    hkl: canonical,
-                    d_spacing,
-                    multiplicity: family.len(),
-                    family: family.into_iter().collect(),
-                });
+                candidates.push([h, k, l]);
             }
         }
     }
-    indices.sort_by(|first, second| {
+    candidates.sort_by_key(|hkl| hkl_key(*hkl));
+    let mut selected: Vec<MillerIndex> = Vec::new();
+    let mut selected_set: BTreeSet<[i32; 3]> = BTreeSet::new();
+    for hkl in candidates {
+        let common = gcd(gcd(hkl[0].abs(), hkl[1].abs()), hkl[2].abs());
+        if common != 1 || !first_nonzero_positive(hkl) {
+            continue;
+        }
+        if in_miller_family(hkl, &selected_set, operations) {
+            continue;
+        }
+        let mut family = BTreeSet::new();
+        for operation in operations {
+            for sign in [1, -1] {
+                let transformed = multiply_rotation(
+                    operation.rotation(),
+                    [hkl[0] * sign, hkl[1] * sign, hkl[2] * sign],
+                );
+                family.insert(transformed);
+            }
+        }
+        let d_spacing = structure.lattice().d_spacing(hkl.map(f64::from))?;
+        selected_set.insert(hkl);
+        selected.push(MillerIndex {
+            hkl,
+            d_spacing,
+            multiplicity: family.len(),
+            family: family.into_iter().collect(),
+        });
+    }
+    selected.sort_by(|first, second| {
         second
             .d_spacing
             .partial_cmp(&first.d_spacing)
             .unwrap_or(std::cmp::Ordering::Equal)
             .then_with(|| first.hkl.cmp(&second.hkl))
     });
-    Ok(indices)
+    Ok(selected)
+}
+
+fn hkl_key(hkl: [i32; 3]) -> (i32, i32, i32, i32, i32) {
+    let [h, k, l] = hkl;
+    (
+        h.abs().max(k.abs()).max(l.abs()),
+        h.abs() + k.abs() + l.abs(),
+        -h,
+        -k,
+        -l,
+    )
+}
+
+fn first_nonzero_positive(hkl: [i32; 3]) -> bool {
+    hkl.iter()
+        .find(|value| **value != 0)
+        .is_some_and(|value| *value > 0)
+}
+
+fn in_miller_family(
+    hkl: [i32; 3],
+    selected: &BTreeSet<[i32; 3]>,
+    operations: &[xtalforge_core::SymOp],
+) -> bool {
+    if selected.is_empty() {
+        return false;
+    }
+    let point = hkl.map(f64::from);
+    operations.iter().any(|operation| {
+        let image = operation.apply(point);
+        let rounded = image.map(f64::round);
+        if image
+            .iter()
+            .zip(rounded.iter())
+            .all(|(value, rounded)| (value - rounded).abs() < 1e-8)
+        {
+            selected.contains(&[rounded[0] as i32, rounded[1] as i32, rounded[2] as i32])
+        } else {
+            false
+        }
+    })
 }
 
 /// One distinct termination of a slab.
@@ -348,26 +384,6 @@ fn slab_signature(structure: &Structure) -> String {
         .map(|(z, element, x, y)| format!("{element}:{z}:{x}:{y}"))
         .collect::<Vec<_>>()
         .join("|")
-}
-
-fn canonical_direction(vector: [i32; 3]) -> [i32; 3] {
-    for value in vector {
-        if value > 0 {
-            return vector;
-        }
-        if value < 0 {
-            return [-vector[0], -vector[1], -vector[2]];
-        }
-    }
-    vector
-}
-
-fn transpose_rotation(rotation: [[i32; 3]; 3]) -> [[i32; 3]; 3] {
-    [
-        [rotation[0][0], rotation[1][0], rotation[2][0]],
-        [rotation[0][1], rotation[1][1], rotation[2][1]],
-        [rotation[0][2], rotation[1][2], rotation[2][2]],
-    ]
 }
 
 fn multiply_rotation(rotation: [[i32; 3]; 3], hkl: [i32; 3]) -> [i32; 3] {
