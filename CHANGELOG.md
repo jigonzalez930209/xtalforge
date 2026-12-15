@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- MOF and molecular-crystal hydrogen strip-restore (Task 24.7.16):
+  `add_hydrogens` infers common organic double, triple and aromatic bond
+  orders from perceived bond lengths while explicit bonds keep their stored
+  order. Prepared MOF-5, HKUST-1 and MOF-74 restore 24, 24 and 6 aromatic
+  hydrogens within 0.1 A after H-only UFF relaxation, and RDKit benzene,
+  naphthalene and 1,4-benzoquinone molecular crystals with explicit bond
+  orders match counts and hydrogen positions directly within 0.1 A.
 - Even-supercell force constants (Task 24.7.13): phonon folding now
   distributes each supercell Hessian block over every shortest periodic image
   under the supercell lattice, matching phonopy's shortest-vector convention.
@@ -75,8 +82,8 @@ essential release, then `0.x.y`).
   pyridine and naphthalene hydrogen positions within 0.0030 Angstrom after
   a hydrogen-only UFF relaxation. The preparation pipeline matches its
   individual hydrogens, minimize, charges and vibrations steps exactly. The
-  MOF strip-restore pass needs explicit bond orders and is tracked as
-  Task 24.7.16.
+  MOF strip-restore pass with explicit or length-inferred bond orders was
+  completed in Task 24.7.16.
 - Crystal graphs (Task 24.13.1): the cubic Si and NaCl edge sets, image
   offsets and distances match pymatgen `get_all_neighbors` at 1e-9 Angstrom.
   The non-cubic boundary-image reconciliation stays in Task 24.13.7.
