@@ -100,20 +100,26 @@ pub(crate) fn slab<'py>(
     Ok(dict)
 }
 
-pub(crate) fn load_structure(text: &str, format_hint: Option<&str>) -> PyResult<Structure> {
+pub(crate) fn parse_structure(
+    text: &str,
+    format_hint: Option<&str>,
+) -> Result<Structure, xtalforge::core::Error> {
     let text = strip_bom(text);
     if text.trim_start().starts_with('{') {
-        let structure = if text.contains("\"schema_version\"") {
-            xtalforge::core::StructureDocument::from_json(text).map(|document| document.structure)
-        } else {
-            serde_json::from_str(text).map_err(|error| {
-                xtalforge::core::Error::InvalidInput(format!("invalid structure JSON: {error}"))
-            })
-        };
-        return structure.map_err(crate::map_error);
+        if text.contains("\"schema_version\"") {
+            return xtalforge::core::StructureDocument::from_json(text)
+                .map(|document| document.structure);
+        }
+        return serde_json::from_str(text).map_err(|error| {
+            xtalforge::core::Error::InvalidInput(format!("invalid structure JSON: {error}"))
+        });
     }
     let hint = format_hint.unwrap_or_else(|| detect_format(text));
-    xtalforge::io::read_structure(text, hint).map_err(crate::map_error)
+    xtalforge::io::read_structure(text, hint)
+}
+
+pub(crate) fn load_structure(text: &str, format_hint: Option<&str>) -> PyResult<Structure> {
+    parse_structure(text, format_hint).map_err(crate::map_error)
 }
 
 fn strip_bom(text: &str) -> &str {

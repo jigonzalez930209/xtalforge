@@ -31,7 +31,10 @@ fn load(text: &str, hint: Option<&str>) -> PyResult<xtalforge::core::Structure> 
 /// Reads a structure from a filesystem path.
 #[pyfunction]
 pub(crate) fn read<'py>(py: Python<'py>, path: &str) -> PyResult<Bound<'py, PyDict>> {
-    let result = xtalforge::read(path).map_err(crate::map_error)?;
+    let path = path.to_owned();
+    let result = py
+        .detach(move || xtalforge::read(&path))
+        .map_err(crate::map_error)?;
     let dict = structure_payload(py, &result.structure)?;
     dict.set_item(
         "warnings",
