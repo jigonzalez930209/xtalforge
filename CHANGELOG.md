@@ -9,6 +9,20 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Automatic family ranking and refinement esd calibration (Task 24.5.16):
+  `index_pattern` ranks by an error class (20%, 40% or 60% of the tolerance),
+  a 95% completeness class, symmetry and coverage; filters overfit cells
+  whose mean position error exceeds the best in the class by a tenth of the
+  tolerance and cells below one twentieth of the best `M20`; and matches
+  reflections in a tolerance-padded `Q` window while keeping the figures of
+  merit inside the observed range; diagonal integer supercells are dropped
+  before ranking. `run_automatic` refines the detected peaks before indexing
+  and selects the Pawley result from the first ranked leading-cell row, so exact
+  cubic Si and hexagonal ZnO reach their true cell, family and space-group
+  class (Fd-3m and P6_3mc). `refine_phase` uses small central-difference steps
+  for the complete-model Jacobian and floors the reduced chi-squared
+  covariance scaling at one; 200 seeded Poisson Si patterns give `cell.0`
+  z-scores within the 0.15 mean and standard-deviation tolerance.
 - Determinism gate (Task 24.14.4): `scripts/check-determinism.sh` repeats the
   shared CLI/Python/WASM surface reference cases with 1 and 4 threads and
   twice per thread; runs are byte-identical and native versus WASM has a 0.0
