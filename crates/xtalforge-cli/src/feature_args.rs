@@ -343,14 +343,14 @@ pub enum FeatureAction {
         film: String,
         /// Substrate structure.
         substrate: String,
-        /// Maximum matrix entry.
-        #[arg(long, default_value_t = 3)]
+        /// Maximum absolute transformation-matrix entry; 0 disables the bound.
+        #[arg(long, default_value_t = 0)]
         max_index: i32,
         /// Maximum matched area in square Angstrom.
-        #[arg(long, default_value_t = 200.0)]
+        #[arg(long, default_value_t = 400.0)]
         max_area: f64,
         /// Maximum relative length mismatch.
-        #[arg(long, default_value_t = 0.05)]
+        #[arg(long, default_value_t = 0.03)]
         tolerance: f64,
     },
     /// Stack a film slab on a substrate slab.
