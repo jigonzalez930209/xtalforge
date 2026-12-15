@@ -2494,15 +2494,16 @@
     },
     "parity:elastic_tensor": {
       "status": "done",
-      "test": "crates/xtalforge-ff/tests/validation_elastic.rs",
-      "tolerance": 1e-09,
+      "test": "crates/xtalforge-ff/tests/elastic_completeness.rs",
+      "tolerance": 1e-06,
       "unit": "relative",
-      "metric": "bulk, shear, Young and Poisson moduli",
+      "metric": "symmetry-reduced and relaxed tensors, Born stability, anisotropy and analytic LJ fcc constants",
       "oracle": [
+        "L1",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 ElasticTensor",
-      "material_set": "cubic, hexagonal and triclinic C_ij",
+      "reference": "pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit",
+      "material_set": "Si, Mg, rutile and LJ fcc fixtures",
       "tier": "ci"
     },
     "cli:ff optimize": {
@@ -8678,7 +8679,7 @@
       "material_set": "Si and slab/hull fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/features_validation.rs",
-      "metric": "a 6x6 stiffness tensor is returned"
+      "metric": "a 6x6 stiffness tensor with symmetry reduction and Born stability is returned"
     },
     "cli:analysis nets": {
       "status": "done",
@@ -11590,7 +11591,7 @@
       "material_set": "Si, MCIF and engine fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
-      "metric": "6x6 stiffness tensor is returned"
+      "metric": "6x6 stiffness tensor, Born stability and anisotropy are returned"
     },
     "wasm:elastic_tensor": {
       "status": "done",
@@ -11603,7 +11604,7 @@
       "material_set": "Si, MCIF and engine fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase9.rs",
-      "metric": "6x6 stiffness tensor is returned"
+      "metric": "6x6 stiffness tensor and options JSON are returned"
     },
     "cli:features magnetic-orderings": {
       "status": "done",

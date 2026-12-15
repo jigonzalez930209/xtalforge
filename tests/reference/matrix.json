@@ -811,7 +811,7 @@
       ],
       "reference": "the UFF stress fixture",
       "material_set": "Si and slab/hull fixtures",
-      "metric": "a 6x6 stiffness tensor is returned",
+      "metric": "a 6x6 stiffness tensor with symmetry reduction and Born stability is returned",
       "tolerance": 1e-12,
       "unit": "GPa",
       "tier": "ci"
@@ -4642,14 +4642,15 @@
       "symbol": "elastic_tensor",
       "subtask": "24.7.3",
       "status": "done",
-      "test": "crates/xtalforge-ff/tests/validation_elastic.rs",
+      "test": "crates/xtalforge-ff/tests/elastic_completeness.rs",
       "oracle": [
+        "L1",
         "L2"
       ],
-      "reference": "pymatgen 2026.10.24 ElasticTensor",
-      "material_set": "cubic, hexagonal and triclinic C_ij",
-      "metric": "bulk, shear, Young and Poisson moduli",
-      "tolerance": 1e-09,
+      "reference": "pymatgen 2026.10.24 ElasticTensor and the analytic LJ fcc limit",
+      "material_set": "Si, Mg, rutile and LJ fcc fixtures",
+      "metric": "symmetry-reduced and relaxed tensors, Born stability, anisotropy and analytic LJ fcc constants",
+      "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -8734,7 +8735,7 @@
       ],
       "reference": "the UFF stress fixture",
       "material_set": "Si, MCIF and engine fixtures",
-      "metric": "6x6 stiffness tensor is returned",
+      "metric": "6x6 stiffness tensor, Born stability and anisotropy are returned",
       "tolerance": 1e-12,
       "unit": "GPa",
       "tier": "ci"
@@ -12776,7 +12777,7 @@
       ],
       "reference": "the UFF stress fixture",
       "material_set": "Si, MCIF and engine fixtures",
-      "metric": "6x6 stiffness tensor is returned",
+      "metric": "6x6 stiffness tensor and options JSON are returned",
       "tolerance": 1e-12,
       "unit": "GPa",
       "tier": "ci"
