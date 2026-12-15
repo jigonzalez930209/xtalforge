@@ -12,7 +12,8 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
-    derivative_structures_info, disorder_groups_info, magnetic_powder_info, orderings,
+    derivative_structures_info, disorder_groups_info, magnetic_orderings_info,
+    magnetic_powder_info, orderings,
 };
 
 const SQS_CIF: &str = "data_sqs
@@ -140,4 +141,13 @@ fn magnetic_powder_export() {
         serde_json::from_str(&text.as_string().expect("text")).expect("json");
     assert!(pattern["reflections"].is_array());
     assert!(pattern["points"].is_array());
+}
+
+#[wasm_bindgen_test]
+fn magnetic_orderings_export() {
+    let orderings = magnetic_orderings_info(MCIF, 1, 4).expect("magnetic orderings");
+    let text = js_sys::JSON::stringify(&orderings).expect("stringify");
+    let orderings: serde_json::Value =
+        serde_json::from_str(&text.as_string().expect("text")).expect("json");
+    assert!(orderings.as_array().is_some_and(|items| !items.is_empty()));
 }
