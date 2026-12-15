@@ -168,6 +168,12 @@ closing task and the measured size where one exists, rather than hiding it.
   2019 subset is not implemented. All 2,909 keyed RCSR CGD entries now
   self-identify, and the 2019-06-01 snapshot lacks the RCSR weaving subset
   (`pcu-c`, `dia-c`, `srs-c`) and MFI (Task 24.8.5).
+- Experimental BET and pore benchmarks are reported as deviations rather
+  than pass/fail (Task 24.9.6): six MOFs and four simplified zeolites are
+  compared in the validation report; geometric ASA is +50 % to +197 % above
+  BET for the nine accessible frameworks (the simplified SOD CIF is blocked
+  by extra-framework Na/Cl, -100 %), MOF LCDs are within 9.5 %, and zeolite
+  PLDs are 9-25 % below published apertures.
 - The MOF builder ships the full PORMAKE 0.2.3 bundle behind `mof-data`
   (2,129 topologies and 867 blocks) plus the curated default six-topology /
   eight-block subset; the conversion drops self-loop edges the quotient

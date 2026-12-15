@@ -1523,10 +1523,24 @@ Rules:
   Result (partial): the Rust, Python and WASM energy-grid, guest and
   force-field rows are backed by the MOF platform tests. The direct-summation,
   RASPA-grid and isosurface comparisons remain open.
-- [ ] 24.9.6 Experimental benchmarks (reported)
+- [x] 24.9.6 Experimental benchmarks (reported)
   Description: geometric surface areas against published BET areas and pore
   sizes for the catalogue MOFs and zeolites; recorded as deviations in the
   validation report, not as pass/fail.
+  Result: `tests/reference/materials/experimental_benchmarks.json` (from
+  `scripts/reference/materials/experimental_benchmarks.py`) records published
+  BET areas and pore diameters with DOIs for six prepared MOFs (HKUST-1,
+  MOF-5, ZIF-8, UiO-66, MOF-74, MOF-808) and four simplified zeolites (MFI,
+  LTA, FAU, SOD), plus xtalforge 1.14.2 geometric values at a 1.82 A nitrogen
+  probe and 1.5 A grid. `validation_experimental.rs` checks the input digests
+  and repeats the geometric values within 1e-6; deviations are reported, not
+  gated. In the generated validation report, geometric ASA is +50.3 % to
+  +196.6 % above BET for the nine accessible frameworks (SOD is 0 m2/g because
+  the simplified CIF carries extra-framework Na/Cl, -100 %), while the MOF
+  LCDs are within 9.5 % of the published cavities (-9.5 % to +0.4 %) and the
+  zeolite PLDs are 9.3 % to 25.4 % below the published apertures (SOD 0 A).
+  `scripts/reference/report.py` renders the reported table as its
+  "Experimental benchmarks" section.
 
 ## Task 24.10 — Neutron, electron and magnetic diffraction; spectroscopy
 
