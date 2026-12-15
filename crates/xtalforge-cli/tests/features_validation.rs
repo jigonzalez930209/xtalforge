@@ -13,6 +13,11 @@ const SI: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/corpus/simple/Si.cif"
 );
+const ZNO: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/materials/zno.cif");
+const QUARTZ: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/materials/quartz.cif"
+);
 
 fn run(args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_xtalforge"))
@@ -65,6 +70,29 @@ fn feature_validation_commands_run() {
     ]));
     assert!(terminations["n_terminations"].as_u64().unwrap_or(0) > 0);
     assert!(terminations["terminations"].is_array());
+
+    let zno_terminations = first_json(run(&[
+        "--json",
+        "features",
+        "terminations",
+        ZNO,
+        "--hkl",
+        "1,1,0",
+    ]));
+    assert_eq!(zno_terminations["n_terminations"], 1);
+    let zno_shift = zno_terminations["terminations"][0]["shift"]
+        .as_f64()
+        .unwrap_or(0.0);
+    assert!((zno_shift - 0.5).abs() < 1e-3, "{zno_shift}");
+    let quartz_terminations = first_json(run(&[
+        "--json",
+        "features",
+        "terminations",
+        QUARTZ,
+        "--hkl",
+        "1,0,0",
+    ]));
+    assert_eq!(quartz_terminations["n_terminations"], 9);
 
     let matches = json(run(&[
         "--json",
