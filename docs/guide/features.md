@@ -9,7 +9,7 @@ downstream crate can be built directly with or without them.
 |---|---|---|---|
 | `full` | yes | facade | Keeps the previous default surface: analysis, build, ff, MOF, engines, generation, ML (including ONNX and Parquet), modules and agent. Disable it for the base tier. |
 | `parallel` | yes | core, io, symmetry, ff | Reserves Rayon for the parallel algorithms. The current algorithms are single-threaded and deterministic; the feature exists so builds can already opt out with `--no-default-features`. |
-| `sci-form` | no | force fields | Links the published MIT crate `sci-form` 2.0.0 for in-process GFN0/GFN1/GFN2 (Task 4.10). The methods are molecular only; GFN2 returns forces and the registry lists `gfn0`, `gfn1` and `gfn2`. |
+| `sci-form` | no | force fields | Links the published MIT crate `sci-form` 2.0.0 for in-process GFN0/GFN1/GFN2 (Task 4.10). The methods are molecular only; GFN2 returns forces and the registry lists `gfn0`, `gfn1` and `gfn2`. The CLI, Python wheel and full WASM package enable this feature, and the force-field operations accept an `engine` selector (`--engine` on the CLI). |
 | `generation` | yes | facade | Re-exports `xtalforge-generation`: random, molecular and low-dimensional crystals, global search, prototypes and hypothetical MOFs; implies `mof`. |
 | `ml` | yes | facade | Re-exports `xtalforge-ml`: crystal graphs, SOAP/ACSF/MBTR, MOF features, splits, imports, inference and active learning; implies `analysis`. |
 | `ml-onnx` | yes | ML | Adds tract ONNX inference and the descriptor-based calculator. Included in `full`. |
