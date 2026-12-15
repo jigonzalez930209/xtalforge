@@ -45,7 +45,8 @@ DEFAULT = (["L0"], "internal invariants", "reference cases", "max deviation", 1e
 
 
 def metadata_for(subtask: str) -> dict:
-    prefix = subtask[:4] if subtask[:3] == "24." else ""
+    parts = subtask.split(".")
+    prefix = ".".join(parts[:2]) if len(parts) >= 2 else ""
     oracle, reference, material, metric, tolerance, unit, tier = DOMAINS.get(prefix, DEFAULT)
     return {
         "oracle": list(oracle),
