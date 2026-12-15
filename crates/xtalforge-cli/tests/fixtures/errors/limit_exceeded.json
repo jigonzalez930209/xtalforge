@@ -1,0 +1,11 @@
+{
+  "description": "limit refusal: a supercell beyond the standard hard budget",
+  "args": ["--limits", "standard", "supercell", "a.cif", "100", "100", "100"],
+  "exit_code": 3,
+  "error": {
+    "category": "limit",
+    "code": "limit_exceeded",
+    "message": "the new cell would have 8.0 M atoms over the 200,000 the Large structures setting allows; 29 x 29 x 29 is the largest that fits"
+  },
+  "message_contains": ["8.0 M atoms", "200,000"]
+}

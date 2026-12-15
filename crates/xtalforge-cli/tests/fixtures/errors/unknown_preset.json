@@ -1,0 +1,11 @@
+{
+  "description": "failed engine input set: an unknown preset",
+  "args": ["engines", "inputs", "nope/preset", "a.cif", "--out", "out"],
+  "exit_code": 3,
+  "error": {
+    "category": "input",
+    "code": "unknown_preset",
+    "message": "unknown engine preset nope/preset"
+  },
+  "message_contains": ["unknown engine preset nope/preset"]
+}
