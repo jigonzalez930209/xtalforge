@@ -22,7 +22,9 @@ spin channel. A metal reports a zero or negative gap with `metallic = true`.
 `effective_mass` fits `E(k) = E0 + a (k - k0) + b (k - k0)^2` over a window
 around a band edge by least squares. The mass is
 `m* = ELECTRON_MASS_FACTOR / (2 b)` in electron masses, with the factor
-`7.619964222971922 eV Angstrom^2`. A hole band has a negative mass; the
+`7.619964222971922 eV Angstrom^2`. The path coordinates must increase strictly
+inside the fit window; repeated positions at a band-path discontinuity outside
+it do not prevent a local fit. A hole band has a negative mass; the
 magnitude is reported separately. `band_edge_masses` applies the fit to both
 edges of a gap and `spin_band_edge_masses` to both spin channels. When no
 Cartesian reciprocal path is supplied, the fractional path distance is used
