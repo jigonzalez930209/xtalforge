@@ -593,3 +593,22 @@ O1 O 0.1 0.1 0.3 1
     stacked = xtalforge.stack_slabs(slab, slab, gap=2.0, vacuum=15.0)
     assert len(stacked["sites"]) == 6
     assert stacked["formula"] == "Pt4 O2"
+
+
+def test_slab_terminations_surface() -> None:
+    text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
+        encoding="utf-8"
+    )
+    terminations = xtalforge.slab_terminations(
+        text, 1, 0, 0, layers=1, vacuum=10.0
+    )
+    assert len(terminations) == 4
+    assert all(termination["sites"] for termination in terminations)
+
+
+def test_elastic_tensor_surface() -> None:
+    text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
+        encoding="utf-8"
+    )
+    tensor = xtalforge.elastic_tensor(text)
+    assert len(tensor["stiffness"]) == 6

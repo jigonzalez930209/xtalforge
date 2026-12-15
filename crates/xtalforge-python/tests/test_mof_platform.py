@@ -97,3 +97,31 @@ def test_mof_functionalization_and_dataset() -> None:
     )
     assert len(dataset["records"]) == 1
     assert dataset["built"] == 1
+
+
+def test_mof_database_and_interpenetration(tmp_path) -> None:
+    path = tmp_path / "MOF-5.cif"
+    path.write_text(MOF5)
+    interpenetrated = xtalforge.mof_interpenetrate(MOF5, 2)
+    assert len(interpenetrated["sites"]) == 212
+    database = xtalforge.mof_read_database(str(tmp_path))
+    assert database["info"]["entries"] == 1
+    screened = xtalforge.mof_screen(
+        str(tmp_path), limit=1, samples=4, spacing=2.0
+    )
+    assert len(screened) == 1
+    assert xtalforge.mof_deduplicate([MOF5, MOF5]) == [[0, 1]]
+
+
+def test_zeo_channel_parser() -> None:
+    channels = """Channels: 1
+Pore Volume (A^3): 1234.5
+Accessible volume (A^3): 1000.25
+Surface Area (A^2): 2500.75
+largest included sphere (A): 12.5
+Largest Free Sphere: 9.25
+Pore Limiting Diameter (A): 3.5
+"""
+    parsed = xtalforge.zeo_parse(channels)
+    assert parsed["pore_volume"] == 1234.5
+    assert parsed["pore_limiting_diameter"] == 3.5
