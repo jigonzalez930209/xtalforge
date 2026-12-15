@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Property invariant catalogue (Task 24.14.3): proptest suites across core,
+  symmetry, IO, force fields, analysis and ML cover P1/supercell commutation,
+  symmetry detection under rotation/translation/permutation, standardization
+  and Niggli idempotence, asymmetric expansion, minimum-image bounds,
+  write/read round trips for all writable cell formats, forces = -grad E,
+  Ewald split independence, supercell extensivity, PXRD setting invariance and
+  SOAP/ACSF symmetry invariance. The tests found and fixed two defects: the
+  POSCAR writer now groups interleaved species into their declared blocks, and
+  UFF self-image van der Waals pairs now carry half weight so supercell
+  energies are extensive; the diamond periodic anchor is now 1.9087749656 eV.
 - CoRE MOF deduplication against pymatgen (Task 24.8.7): the 18-framework
   CoRE MOF 2019 subset plus two translated copies reproduces pymatgen
   StructureMatcher's exact partition (two paired classes and sixteen
