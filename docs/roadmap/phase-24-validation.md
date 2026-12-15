@@ -1267,12 +1267,23 @@ Rules:
   ethene and acetylene; counts, X-H bonds and the benzene/pyridine/
   naphthalene positions still pass. The MOF strip-restore needs explicit
   bond orders that a CIF does not carry, so it is moved to Task 24.7.16.
-- [ ] 24.7.16 MOF strip-restore with explicit bond orders
+- [x] 24.7.16 MOF strip-restore with explicit bond orders
   Description: validate the strip-restore pass on a curated H-bearing MOF
   and molecular-crystal subset (counts exact, 0.1 Å) using structures that
   carry aromatic and double bond orders, or add bond-order inference from
   bond lengths. A P1 CIF strip-restore overfills aromatic C and carboxylate
   O because every perceived bond is single.
+  Result: `add_hydrogens` now infers common organic C-C, C-N, C-O, N-N and
+  N-O double, triple and aromatic orders from perceived bond lengths while
+  explicit bonds keep their stored order. The committed
+  `hydrogens_strip_restore.json` fixture covers three H-bearing prepared MOFs
+  (MOF-5, HKUST-1, MOF-74, where strip-restore restores 24, 24 and 6 aromatic
+  hydrogens and stays within 0.1 Å after a hydrogen-only UFF relaxation) and
+  three RDKit molecular crystals with explicit aromatic and double bond orders
+  (benzene, naphthalene and 1,4-benzoquinone, matching counts and hydrogen
+  positions directly within 0.1 Å). `validation_hydrogens_strip_restore.rs`
+  verifies counts, input digests and the maximum position error on Rust; the
+  existing RDKit hydrogen and pipeline checks stay green.
 - [ ] 24.7.8 Real external engines
   Description: `ff external`, `ff engines` and the quantum adapter with real
   DFTB+ (mio) and xTB on methane, water, benzene, an 8-atom Si cell and a MOF
