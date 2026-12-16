@@ -43,6 +43,88 @@ export interface MeshBuffers {
   indices: Uint32Array;
 }
 
+export interface BondEntry {
+  i: number;
+  j: number;
+  image: [number, number, number];
+  distance: number;
+  order: number;
+  explicit: boolean;
+}
+
+export interface RingEntry {
+  size: number;
+  atoms: number[];
+}
+
+export interface GroupEntry {
+  kind: string;
+  atoms: number[];
+}
+
+export interface NeighborEntry {
+  i: number;
+  j: number;
+  image: [number, number, number];
+  distance: number;
+}
+
+export interface WyckoffEntry {
+  atom: number;
+  element: string;
+  label: string;
+  letter: string;
+  multiplicity: number;
+  site_symmetry: string;
+  coordinates: string;
+}
+
+export interface BrillouinZone {
+  vertices: [number, number, number][];
+  faces: number[][];
+  edges: [number, number][];
+}
+
+export interface ToleranceRange {
+  min: number;
+  max: number;
+  number: number;
+  hall_number: number;
+  hm_symbol: string;
+}
+
+export interface KpathData {
+  bravais: string;
+  special_points: Record<string, [number, number, number]>;
+  path: [string, string][];
+  vertices: { label: string; cartesian: [number, number, number]; distance: number }[];
+}
+
+export interface PorosityData {
+  cell_volume: number;
+  accessible_volume: number;
+  pore_volume: number;
+  surface_area: number;
+  largest_included_diameter: number;
+  probe_occupiable_volume: number;
+  pov_per_mass: number;
+  accessible_surface_area: number;
+  asa_per_mass: number;
+  percolating_directions: boolean[];
+  pore_limiting_diameter: number;
+}
+
+export interface PxrdPatternData {
+  reflections: {
+    hkl: [number, number, number];
+    d: number;
+    two_theta: number;
+    multiplicity: number;
+    intensity: number;
+  }[];
+  points: [number, number][];
+}
+
 export interface StructureHandle {
   readonly formula: string;
   readonly nSites: number;
@@ -58,11 +140,60 @@ export interface StructureHandle {
   supercell(na: number, nb: number, nc: number): StructureHandle;
   slab(h: number, k: number, l: number, layers: number, vacuum: number): StructureHandle;
   p1(): StructureHandle;
-  detectSymmetry(symprec: number): string;
+  detectSymmetry(symprec: number, angleTolerance?: number): string;
   pxrd(): string;
-  ffEnergy(): number;
+  ffEnergy(engine?: string): number;
   addHydrogens(distance: number): StructureHandle;
   setPositions(positions: Float64Array): StructureHandle;
+  bonds(): BondEntry[];
+  rings(maxSize: number): RingEntry[];
+  groups(): GroupEntry[];
+  neighbors(cutoff: number): NeighborEntry[];
+  distance(i: number, j: number): number;
+  angle(i: number, j: number, k: number): number;
+  torsion(i: number, j: number, k: number, l: number): number;
+  wyckoff(symprec: number): WyckoffEntry[];
+  brillouinZone(): BrillouinZone;
+  toleranceLadder(): ToleranceRange[];
+  diagnose(symbol: string): {
+    max_displacement: number;
+    mean_displacement: number;
+    atoms: { atom: number; element: string; displacement: number }[];
+  };
+  kpath(): KpathData;
+  porosity(spacing: number, probe: number): PorosityData;
+  pxrdPattern(radiation: string, maxTwoTheta: number, step: number): PxrdPatternData;
+  sceneData(style: string, scale: number): Record<string, unknown>;
+  writeFormat(format: string): string;
+  meshStl(style: string, scale: number): string;
+  asymmetrize(symprec: number): StructureHandle;
+  standardize(symprec: number): StructureHandle;
+  primitive(symprec: number): StructureHandle;
+  reduceStructure(algorithm: string): StructureHandle;
+  matchStructure(other: StructureHandle, optionsJson: string): string;
+  deformStructure(optionsJson: string): StructureHandle;
+  voronoiJson(cutoff: number): string;
+  radialDistributionJson(rMax: number, binWidth: number, smoothing: number): string;
+  wulffJson(optionsJson: string): string;
+  elasticTensorJson(strain: number, optionsJson: string): string;
+  ffCharges(method: string, totalCharge: number): { per_atom: number[]; total: number; iterations: number };
+  ffTypes(): { atom: number; type: string; reason: string }[];
+  ffOptimize(
+    minimizer: string,
+    maxSteps: number,
+    forceTolerance: number,
+    cell: boolean,
+    engine?: string,
+  ): StructureHandle;
+  ffVibrations(step: number, engine?: string): {
+    frequencies: number[];
+    imaginary: number[];
+    zero_modes: number[];
+  };
+  mofCheckJson(): string;
+  mofPoresJson(spacing: number, probe: number): string;
+  mofMofidJson(): string;
+  mofDeconstructJson(): string;
   free(): void;
 }
 
