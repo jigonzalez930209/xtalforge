@@ -1072,6 +1072,27 @@ Rules:
   seeded Poisson Si patterns (seeds 0..199) and checks the `cell.0` z-scores
   have |mean| <= 0.15 and |std - 1| <= 0.15.
 
+- [x] 24.5.17 Doublet-tolerant automatic indexing ranking
+  Description: keep the true rutile lattice first in the automatic run on the
+  Cu K alpha1+K alpha2 Rietveld golden pattern, whose K alpha2 satellites
+  otherwise reward dense overfit cells that index more lines, without
+  regressing the exact Si/ZnO family ranking or the perturbed-cell indexing
+  tests.
+  Result: dense overfit cells with prediction coverage below 2 % are removed
+  before ranking, and the `M20` quality filter is applied within each metric
+  family at one tenth of the family's best `M20` (instead of one twentieth
+  within each completeness class), so the hexagonal and monoclinic
+  pseudo-lattices drop out while an exact match in another family cannot
+  discard the real lattice through its inflated error-floor figure. The error
+  classes and completeness/symmetry order are unchanged. Both
+  `automatic_run_screens_space_groups_from_absences` and the Python
+  `test_powder_automatic_leading_cell_table` find group 136 as the first
+  leading row again, and the Python `test_powder_index_surface` keeps the
+  tetragonal cell, while the unit, golden, GSAS-II, robustness and Si/ZnO
+  automatic family tests still pass. Documented in
+  `docs/algorithms/indexing.md`, `docs/algorithms/powder.md` and
+  `docs/api/powder.md`.
+
 ## Task 24.6 — Surfaces, defects, disorder and thermodynamic fits
 
 - [x] 24.6.1 Miller indices and terminations
