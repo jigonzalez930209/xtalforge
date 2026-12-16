@@ -1,10 +1,44 @@
-//! Periodic marching tetrahedra for scalar grids (Task 5.4).
+//! Marching cubes for scalar grids (Task 5.4, validated in Task 24.9.5).
 
-#![allow(clippy::indexing_slicing)] // fixed grid indexing, bounds checked by loops
+#![allow(clippy::indexing_slicing)] // fixed lookup tables and bounded grid loops
 
 use serde::{Deserialize, Serialize};
 use xtalforge_core::Error;
 use xtalforge_io::grid::Grid3;
+
+/// Classic marching-cubes triangle table (256 cases x 16 int8 entries).
+///
+/// Derived from scikit-image 0.26.0 `_marching_cubes_lewiner_luts.CASESCLASSIC`
+/// (BSD-3-Clause); see `data/README.md` and `THIRD_PARTY.md`.
+const TRIANGLES: &[u8; 4096] = include_bytes!("../data/marching_cubes_tri.bin");
+
+/// Cube corners in the order of the classic marching-cubes table.
+const CORNERS: [(usize, usize, usize); 8] = [
+    (0, 0, 0),
+    (1, 0, 0),
+    (1, 1, 0),
+    (0, 1, 0),
+    (0, 0, 1),
+    (1, 0, 1),
+    (1, 1, 1),
+    (0, 1, 1),
+];
+
+/// The twelve cube edges as corner pairs.
+const EDGES: [(usize, usize); 12] = [
+    (0, 1),
+    (1, 2),
+    (2, 3),
+    (3, 0),
+    (4, 5),
+    (5, 6),
+    (6, 7),
+    (7, 4),
+    (0, 4),
+    (1, 5),
+    (2, 6),
+    (3, 7),
+];
 
 /// A triangle mesh in Cartesian coordinates.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -29,10 +63,12 @@ impl TriangleMesh {
     }
 }
 
-/// Extracts an isosurface with marching tetrahedra.
+/// Extracts an isosurface with marching cubes.
 ///
-/// The grid is split into six tetrahedra per cell, which avoids the ambiguous
-/// cases of marching cubes. Values equal to the isovalue produce no triangle.
+/// Each grid cell uses the classic 256-case triangle table with linear edge
+/// interpolation. Every emitted triangle has its own three vertices, in the
+/// same layout as the earlier marching-tetrahedra extractor. Values equal to
+/// the isovalue count as outside the surface.
 ///
 /// # Errors
 ///
@@ -54,83 +90,56 @@ pub fn isosurface(grid: &Grid3, isovalue: f64) -> Result<TriangleMesh, Error> {
     for z in 0..grid.shape[2] - 1 {
         for y in 0..grid.shape[1] - 1 {
             for x in 0..grid.shape[0] - 1 {
-                let corners = [
-                    (x, y, z),
-                    (x + 1, y, z),
-                    (x + 1, y + 1, z),
-                    (x, y + 1, z),
-                    (x, y, z + 1),
-                    (x + 1, y, z + 1),
-                    (x + 1, y + 1, z + 1),
-                    (x, y + 1, z + 1),
-                ];
-                // Kuhn decomposition about the 0-7 diagonal, in the corner
-                // order of the reference marching-tetrahedra table.
-                let tetrahedra = [
-                    [0, 4, 7, 6],
-                    [0, 4, 5, 6],
-                    [0, 3, 7, 6],
-                    [0, 3, 2, 6],
-                    [0, 1, 5, 6],
-                    [0, 1, 2, 6],
-                ];
-                for tetrahedron in tetrahedra {
-                    let points = tetrahedron.map(|index| corners[index]);
-                    tetrahedron_triangles(grid, points, isovalue, &mut mesh)?;
-                }
+                cell_triangles(grid, [x, y, z], isovalue, &mut mesh)?;
             }
         }
     }
     Ok(mesh)
 }
 
-fn tetrahedron_triangles(
+fn cell_triangles(
     grid: &Grid3,
-    corners: [(usize, usize, usize); 4],
+    cell: [usize; 3],
     isovalue: f64,
     mesh: &mut TriangleMesh,
 ) -> Result<(), Error> {
-    let mut points = [[0.0; 3]; 4];
-    let mut values = [0.0; 4];
-    for index in 0..4 {
-        let corner = corners[index];
+    let mut corners = [(0usize, 0usize, 0usize); 8];
+    let mut values = [0.0_f64; 8];
+    for (index, offset) in CORNERS.iter().enumerate() {
+        let corner = (cell[0] + offset.0, cell[1] + offset.1, cell[2] + offset.2);
+        corners[index] = corner;
         values[index] = grid
             .get(corner.0, corner.1, corner.2)
             .ok_or_else(|| Error::InvalidInput("grid corner is out of range".to_owned()))?;
-        points[index] = grid.position(corner.0, corner.1, corner.2);
     }
-    let mut pattern = 0u8;
+    let mut pattern = 0usize;
     for (index, value) in values.iter().enumerate() {
-        if *value >= isovalue {
+        if *value > isovalue {
             pattern |= 1 << index;
         }
     }
-    let triangles: &[[usize; 3]] = match pattern {
-        0b0001 | 0b1110 => &[[0, 1, 2]],
-        0b0010 | 0b1101 => &[[0, 3, 4]],
-        0b0100 | 0b1011 => &[[1, 3, 5]],
-        0b1000 | 0b0111 => &[[2, 4, 5]],
-        0b0011 | 0b1100 => &[[1, 2, 4], [1, 4, 3]],
-        0b0101 | 0b1010 => &[[0, 2, 5], [0, 5, 3]],
-        0b1001 | 0b0110 => &[[0, 1, 5], [0, 5, 4]],
-        _ => &[],
-    };
-    for triangle in triangles {
-        let mut crossing = [[0.0; 3]; 3];
-        for (slot, edge) in triangle.iter().enumerate() {
-            let (u, v) = tet_edge(*edge);
-            crossing[slot] = crossing_point(points[u], points[v], values[u], values[v], isovalue);
+    let row = &TRIANGLES[pattern * 16..pattern * 16 + 16];
+    for entry in row.chunks_exact(3) {
+        if entry[0] == 0xFF {
+            break;
+        }
+        let mut crossing = [[0.0_f64; 3]; 3];
+        for (slot, edge) in entry.iter().enumerate() {
+            let edge = usize::from(*edge);
+            let (start, end) = EDGES
+                .get(edge)
+                .copied()
+                .ok_or_else(|| Error::InvalidInput("invalid marching-cubes edge".to_owned()))?;
+            let start_corner = corners[start];
+            let end_corner = corners[end];
+            let start_point = grid.position(start_corner.0, start_corner.1, start_corner.2);
+            let end_point = grid.position(end_corner.0, end_corner.1, end_corner.2);
+            crossing[slot] =
+                crossing_point(start_point, end_point, values[start], values[end], isovalue);
         }
         add_triangle(mesh, crossing[0], crossing[1], crossing[2]);
     }
     Ok(())
-}
-
-/// The six edges of a tetrahedron, in the reference table's order.
-const TET_EDGES: [(usize, usize); 6] = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)];
-
-fn tet_edge(index: usize) -> (usize, usize) {
-    TET_EDGES.get(index).copied().unwrap_or((0, 1))
 }
 
 fn crossing_point(
