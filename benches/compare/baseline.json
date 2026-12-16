@@ -1,108 +1,130 @@
 {
   "benchmarks": {
     "cif_read/xtalforge": {
-      "max_ms": 1.1681,
-      "median_ms": 1.0473,
-      "min_ms": 1.0428,
+      "max_ms": 1.2616,
+      "median_ms": 1.128,
+      "min_ms": 1.0391,
       "output": {
         "atoms": 114
       },
       "repetitions": 15
     },
     "engine_parse/xtalforge": {
-      "max_ms": 0.2887,
-      "median_ms": 0.2488,
-      "min_ms": 0.2422,
+      "max_ms": 0.3222,
+      "median_ms": 0.2573,
+      "min_ms": 0.2414,
       "output": {
         "steps": 2
       },
       "repetitions": 10
     },
     "matching/xtalforge": {
-      "max_ms": 24.4613,
-      "median_ms": 24.3467,
-      "min_ms": 23.725,
+      "max_ms": 25.4675,
+      "median_ms": 25.098,
+      "min_ms": 23.2184,
       "output": {
         "matched": true
       },
       "repetitions": 5
     },
     "mof_build/xtalforge": {
-      "max_ms": 5.9455,
-      "median_ms": 5.4722,
-      "min_ms": 5.2534,
+      "max_ms": 6.0755,
+      "median_ms": 5.7083,
+      "min_ms": 5.3403,
       "output": {
         "atoms": 990
       },
       "repetitions": 10
     },
     "nanotube/xtalforge": {
-      "max_ms": 0.1799,
-      "median_ms": 0.1562,
-      "min_ms": 0.1524,
+      "max_ms": 0.1985,
+      "median_ms": 0.1631,
+      "min_ms": 0.1526,
       "output": {
         "atoms": 20
       },
       "repetitions": 10
     },
     "neighbors/xtalforge": {
-      "max_ms": 8.2139,
-      "median_ms": 7.2523,
-      "min_ms": 7.2198,
+      "max_ms": 8.3007,
+      "median_ms": 7.3627,
+      "min_ms": 7.1974,
       "output": {
         "pairs": 1592
       },
       "repetitions": 9
     },
     "neutron/xtalforge": {
-      "max_ms": 17.4913,
-      "median_ms": 17.2267,
-      "min_ms": 16.8159,
+      "max_ms": 17.9337,
+      "median_ms": 16.6691,
+      "min_ms": 16.615,
       "output": {
         "reflections": 10
       },
       "repetitions": 3
     },
     "p1/xtalforge": {
-      "max_ms": 7.9535,
-      "median_ms": 7.5949,
-      "min_ms": 7.0003,
+      "max_ms": 8.3179,
+      "median_ms": 7.5044,
+      "min_ms": 7.0532,
       "output": {
         "atoms": 424
       },
       "repetitions": 9
     },
+    "parse_once/xtalforge": {
+      "max_ms": 201.8192,
+      "median_ms": 197.4976,
+      "min_ms": 195.8368,
+      "output": {
+        "atoms": 424,
+        "bonds": 512,
+        "calls": 20
+      },
+      "repetitions": 7
+    },
+    "parse_once_text/xtalforge": {
+      "max_ms": 385.6534,
+      "median_ms": 381.8127,
+      "min_ms": 379.0434,
+      "output": {
+        "atoms": 424,
+        "bonds": 512,
+        "calls": 20
+      },
+      "repetitions": 7
+    },
     "porosity/xtalforge": {
-      "max_ms": 3459.6638,
-      "median_ms": 3453.2426,
-      "min_ms": 3450.4245,
+      "max_ms": 3611.0421,
+      "median_ms": 3582.4428,
+      "min_ms": 3574.6261,
       "output": {
         "accessible_volume": 9452.402672
       },
       "repetitions": 5
     },
     "pxrd/xtalforge": {
-      "max_ms": 607.5687,
-      "median_ms": 603.0813,
-      "min_ms": 600.6905,
+      "max_ms": 620.6045,
+      "median_ms": 608.4155,
+      "min_ms": 607.1628,
       "output": {
         "reflections": 314
       },
       "repetitions": 5
     },
     "slab/xtalforge": {
-      "max_ms": 1.3845,
-      "median_ms": 1.3364,
-      "min_ms": 1.2755,
+      "max_ms": 1.5945,
+      "median_ms": 1.4552,
+      "min_ms": 1.323,
       "output": {
         "atoms": 8
       },
       "repetitions": 5
     },
     "soap/xtalforge": {
-      "max_ms": 1.4643,
-      "median_ms": 1.3633,
-      "min_ms": 1.344,
+      "max_ms": 1.4047,
+      "median_ms": 1.36,
+      "min_ms": 1.3405,
       "output": {
         "features": 6,
         "rows": 8
@@ -110,27 +132,27 @@
       "repetitions": 3
     },
     "supercell/xtalforge": {
-      "max_ms": 2973.851,
-      "median_ms": 2899.962,
-      "min_ms": 2895.794,
+      "max_ms": 2965.647,
+      "median_ms": 2917.562,
+      "min_ms": 2911.521,
       "output": {
         "atoms": 1000000
       },
       "repetitions": 5
     },
     "symmetry/xtalforge": {
-      "max_ms": 98.2541,
-      "median_ms": 92.1994,
-      "min_ms": 91.6431,
+      "max_ms": 98.1603,
+      "median_ms": 94.1744,
+      "min_ms": 92.6324,
       "output": {
         "space_group": 225
       },
       "repetitions": 9
     },
     "uff/xtalforge": {
-      "max_ms": 0.1069,
-      "median_ms": 0.0839,
-      "min_ms": 0.0747,
+      "max_ms": 0.1038,
+      "median_ms": 0.0796,
+      "min_ms": 0.0684,
       "output": {
         "atoms": 3,
         "energy_ev": 0.022122

@@ -12,7 +12,7 @@ import io
 import warnings
 from pathlib import Path
 
-from suite import Case, SI_TEXT
+from suite import Case, MOF5_TEXT, SI_TEXT
 
 ROOT = Path(__file__).resolve().parents[2]
 WATER_TEXT = (ROOT / "tests" / "materials" / "molecules" / "water.xyz").read_text()
@@ -101,6 +101,32 @@ TASK_INFO = {
         "references": ["dscribe"],
         "unavailable": {"spglib": "spglib has no descriptor", "pymatgen": "pymatgen has no SOAP implementation"},
     },
+    "parse_once": {
+        "title": "Structure handle reuse",
+        "input": "tests/corpus/cod/MOF-5.cif parsed once, 20 summary+bonds calls",
+        "description": "Parse one Structure handle and reuse it for repeated inspection.",
+        "timed": "one parse plus twenty summary and bond-perception calls on the handle",
+        "references": [],
+        "unavailable": {
+            "pymatgen": "pymatgen has no equivalent preparse handle benchmark contract",
+            "ase": "ASE has no equivalent bond-perception API",
+            "gemmi": "gemmi has no equivalent bond-perception API",
+            "spglib": "spglib has no structure handle",
+        },
+    },
+    "parse_once_text": {
+        "title": "Text API reparsing",
+        "input": "tests/corpus/cod/MOF-5.cif, 20 summary+bonds calls",
+        "description": "Repeat the same inspection calls through the text API.",
+        "timed": "twenty text-in summary and bond-perception calls (one parse each)",
+        "references": [],
+        "unavailable": {
+            "pymatgen": "pymatgen has no equivalent preparse handle benchmark contract",
+            "ase": "ASE has no equivalent bond-perception API",
+            "gemmi": "gemmi has no equivalent bond-perception API",
+            "spglib": "spglib has no structure handle",
+        },
+    },
 }
 
 REPETITIONS = {
@@ -112,6 +138,8 @@ REPETITIONS = {
     "nanotube": 10,
     "engine_parse": 10,
     "soap": 3,
+    "parse_once": 7,
+    "parse_once_text": 7,
 }
 
 
@@ -177,6 +205,31 @@ def cases() -> list[Case]:
                 "features": descriptor["n_features"],
             }
 
+        def _xf_parse_once() -> dict:
+            handle = xf.Structure(MOF5_TEXT)
+            summary = handle.summary()
+            bonds = handle.bonds()
+            for _ in range(19):
+                summary = handle.summary()
+                bonds = handle.bonds()
+            return {
+                "atoms": summary["n_atoms"],
+                "bonds": len(bonds),
+                "calls": 20,
+            }
+
+        def _xf_parse_once_text() -> dict:
+            summary = xf.read_cif(MOF5_TEXT)
+            bonds = xf.bonds(MOF5_TEXT)
+            for _ in range(19):
+                summary = xf.read_cif(MOF5_TEXT)
+                bonds = xf.bonds(MOF5_TEXT)
+            return {
+                "atoms": summary["n_atoms"],
+                "bonds": len(bonds),
+                "calls": 20,
+            }
+
         result.extend([
             Case("matching", "xtalforge", _xf_matching, REPETITIONS["matching"]),
             Case("slab", "xtalforge", _xf_slab, REPETITIONS["slab"]),
@@ -186,6 +239,8 @@ def cases() -> list[Case]:
             Case("nanotube", "xtalforge", _xf_nanotube, REPETITIONS["nanotube"]),
             Case("engine_parse", "xtalforge", _xf_engine_parse, REPETITIONS["engine_parse"]),
             Case("soap", "xtalforge", _xf_soap, REPETITIONS["soap"]),
+            Case("parse_once", "xtalforge", _xf_parse_once, REPETITIONS["parse_once"]),
+            Case("parse_once_text", "xtalforge", _xf_parse_once_text, REPETITIONS["parse_once_text"]),
         ])
     if StructureMatcher is not None and CifParser is not None:
         def _matching() -> dict:
