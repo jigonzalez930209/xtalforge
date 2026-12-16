@@ -131,19 +131,36 @@ agreement remains above the 99 % acceptance threshold.
 
 ## Native PLD, LCD and ASA
 
-The distance grid stores `distance to the nearest atom surface`. LCD is
-`2 * max(field)`. PLD is the largest probe radius for which a connected
-component of samples spans the cell in at least one axis. Samples are added in
-decreasing field order; a union-find joins active periodic neighbours and
-records which of the six faces the component touches. The first threshold at
-which a component touches opposite faces is the PLD radius, so the PLD is
-`2 * radius`. Channel dimensionality repeats the union-find at a fixed probe
-radius and counts the axes with a percolating component.
+The distance grid stores `distance to the nearest atom surface`. Its voxel
+LCD is `2 * max(field)` and its voxel PLD is the largest probe radius for
+which a connected component of samples spans the cell in at least one axis.
+Samples are added in decreasing field order; a union-find joins active
+periodic neighbours and records which of the six faces the component touches.
+The first threshold at which a component touches opposite faces is the voxel
+PLD radius, so the voxel PLD is `2 * radius`. Channel dimensionality repeats
+the union-find at a fixed probe radius and counts the axes with a percolating
+component.
+
+The Zeo++-compatible fields `di`, `df` and `dif` do not come from the grid.
+`zeo_pore_geometry` builds the periodic radical (power) Voronoi diagram over
+atom spheres using the `radical_voronoi` cells and their polyhedron edges.
+Nearby Voronoi vertices within 0.02 A are merged into network nodes; each
+node radius is the minimum generating-atom `distance - radius` over the
+cells that produce it, and each edge radius is the minimum generating-atom
+distance to the edge segment minus its radius. A maximum-bottleneck
+potential union-find over the directed periodic edges finds `D_f` as the
+largest bottleneck of a non-zero lattice cycle. `D_i` is twice the largest
+node radius, and `D_if` is twice the largest node radius in a percolating
+component at the `D_f` threshold. This matches Zeo++ 0.3 `network -res` on
+the five committed prepared MOFs within 1.4e-5 A, including the radical
+vertex/edge clearance convention. The grid's voxel percolation value stays
+`pld`/`pld_voxel` in 1.x; from 2.0 `pld` becomes `df`.
 
 Accessible volume is the number of samples with field at least the probe
 radius times the sample volume. Void fraction is that volume over the cell
 volume. Accessible surface area counts the grid faces whose two sides straddle
 the probe threshold and multiplies by the face area; the area is reported per
-mass (`A / (m * 1.66054) * 1e4`) and per volume (`A / V * 1e4`). These are
+mass (`A / (m * 1.66054) * 1e4`) and per volume (`A / V * 1e4`). These remain
 voxelized estimates that converge from below as the spacing shrinks, exactly
-like the generic distance grid of Task 5.2.
+like the generic distance grid of Task 5.2; Zeo++-style Monte-Carlo
+ASA/AV/POAV is still open in Task 23.2.4.

@@ -96,11 +96,15 @@ van der Waals radii, probe 1.2 A, 1000 samples, spacing 0.35 A):
 | MOF-74 | 10.84 / 11.57 A | 10.10 / 10.88 A | 458 / 716 A^3 |
 | SIFSIX-3-Ni | 3.84 / 3.93 A | 3.69 / 3.49 A | 16 / 85 A^3 |
 
-`D_i` agrees with Zeo++ within the grid resolution. `D_f` and the volumes do
-not, because a voxel count of accessible samples is not Zeo++'s union of probe
-spheres and because a percolating component can cross a periodic face inside a
-cavity. Treat the native report as a fast geometric screen; use
-`run_zeo`/`parse_zeo_channels` when Zeo++ values are required.
+That table describes the voxel grid at 0.35 A. The `PorosityReport` and
+`PoreDescriptors` now also carry `di`, `df` and `dif` from
+`zeo_pore_geometry` (radical Voronoi network): on the five prepared MOFs with
+the Zeo++ 0.3 radii those fields match `network -res` within 1.4e-5 A for all
+three diameters. The grid's `pore_limiting_diameter` remains the voxel
+threshold in 1.x (explicitly `pore_limiting_diameter_voxel`), and its
+accessible volume/area remain voxel counts rather than Zeo++'s union of probe
+spheres; use `run_zeo`/`parse_zeo_channels` for external Zeo++ runs, or the
+new `di`/`df`/`dif` fields for native radical-Voronoi diameters.
 
 Cost is `prod(round(L_i / spacing)) * N_atoms`: every sample is compared with
 every atom, which is exact but meant for small and medium cells. The grid

@@ -78,24 +78,36 @@ screening estimate until that task closes.
 
 ### Zeo++ comparison
 
-`tests/reference/mof/zeo_pores.json` holds real Zeo++ 0.3 values for five
-prepared frameworks. At the default 0.8 A grid the current descriptors give:
+`tests/reference/mof/zeo_pores.json` holds real Zeo++ 0.3 `network -res`
+values for five prepared frameworks with the default `radTable`. The
+radical Voronoi network (`zeo_pore_geometry`) reproduces `D_i`, `D_f` and
+`D_if` on all five within the fixture's 1e-5 A print precision:
 
-| Framework | Zeo D_i | voxel LCD | error | Zeo D_f | voxel PLD | error |
-|---|---|---|---|---|---|---|
-| HKUST-1 | 13.287 | 11.327 | 1.96 | 6.796 | 5.531 | 1.27 |
-| MOF-5 | 15.062 | 15.062 | 0.00 | 8.184 | 6.822 | 1.36 |
-| ZIF-8 | 11.921 | 11.418 | 0.50 | 3.392 | 3.216 | 0.18 |
-| MOF-74 | 11.569 | 10.814 | 0.76 | 10.842 | 9.071 | 1.77 |
-| UiO-66 | 8.703 | 8.483 | 0.22 | 3.822 | 2.939 | 0.88 |
+| Framework | Zeo `D_i` | xtalforge `di` | Zeo `D_f` | xtalforge `df` | Zeo `D_if` | xtalforge `dif` | worst error |
+|---|---|---|---|---|---|---|---|
+| HKUST-1 | 13.28663 | 13.28663 | 6.79615 | 6.79615 | 13.28663 | 13.28663 | 1.8e-6 A |
+| MOF-5 | 15.06192 | 15.06193 | 8.18352 | 8.18352 | 15.06192 | 15.06193 | 1.4e-5 A |
+| ZIF-8 | 11.92105 | 11.92104 | 3.39217 | 3.39217 | 11.92105 | 11.92104 | 6.6e-6 A |
+| MOF-74 | 11.56946 | 11.56946 | 10.84217 | 10.84217 | 11.56946 | 11.56946 | 3.9e-6 A |
+| UiO-66 | 8.70307 | 8.70307 | 3.82175 | 3.82175 | 8.70307 | 8.70307 | 4.5e-6 A |
 
-The 6-neighbour periodic union in the percolation step wrongly counted a
-cavity cut by the cell boundary as a through-channel; it now uses a
-non-wrapped 26-neighbour graph, which removed the largest spurious paths.
-`PoreOptions::zeo_radii` selects the Zeo++ 0.3 `radTable`; at 0.2 A the
-HKUST-1 and MOF-5 LCD are exact and the PLD errors are 0.14-0.25 A. The PLD
-is still a voxel threshold, not the Zeo++ free sphere; the test treats these
-numbers as a regression guard, not as parity. Task 23.2.4 remains open.
+The network uses the periodic radical (power) diagram of atom spheres. A
+cell vertex is merged with nearby occurrences within 0.02 A and its node
+radius is the minimum generating-atom clearance (`distance - radius`);
+each polyhedron edge is measured by the minimum distance from its
+generating atom centres to the edge segment minus the radius. `D_i` is twice
+the largest node radius, `D_f` is twice the maximum bottleneck of a
+non-zero lattice cycle (a potential union-find over edges in descending
+weight), and `D_if` is twice the largest node radius in a percolating
+component at the `D_f` threshold. `PoreOptions::zeo_radii` selects the Zeo++
+0.3 `radTable`; with the default van der Waals radii the same fields report
+the crystal's own radii.
+
+The `pld`/`pld_voxel` field remains the voxel percolation threshold in 1.x
+(from 2.0 `pld` becomes `df`). The grid still supplies ASA, accessible
+volume, void fraction and channel dimension; Monte-Carlo ASA/AV/POAV with
+Zeo++ sphere-union semantics and a 100-framework CoRE MOF campaign remain
+open in Tasks 23.2.4 and 24.9.1.
 
 ## Energy grids and RASPA export
 
