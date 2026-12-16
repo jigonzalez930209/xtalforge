@@ -132,8 +132,9 @@ pub use extinction::{
 };
 pub use fit::{FitOptions, FitResult, least_squares};
 pub use grid::{
-    DistanceGrid, Percolation, PoreSizeBin, PorosityOptions, PorosityReport, ZeoPoreGeometry,
-    default_radii, distance_grid, distance_grid_with_control, porosity_report, zeo_pore_geometry,
+    DistanceGrid, MonteCarloPorosity, MonteCarloPorosityOptions, Percolation, PoreSizeBin,
+    PorosityOptions, PorosityReport, ZeoPoreGeometry, default_radii, distance_grid,
+    distance_grid_with_control, monte_carlo_porosity, porosity_report, zeo_pore_geometry,
 };
 pub use indexing::{
     CellMetric, CubicIndex, FiguresOfMerit, IndexedCell, IndexedPeak, IndexingAgreement,
