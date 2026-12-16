@@ -364,7 +364,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_screen` | parity | 24.8.7 | L0 | the MOF database fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_solvent_remove` | parity | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_stack_layers` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
-| `parity:mof_widom` | parity | 24.9.2 | L0 | the MOF fixtures | 0 | - | 1e-12 mol/kg/bar | - | not measured |
+| `parity:mof_widom` | parity | 24.9.2 | L0, L2 | RASPA 2.0.50 Widom mode (direct truncated Coulomb/LJ, 15 A, no tail corrections) | 0 | - | 3 sigma | - | not measured |
 | `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0 | - | 0.5 difference | - | not measured |
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 MolFromSmiles | 1 | 0.000e+00 | 0.000e+00 | 0.00x | pass |
 | `parity:multicomponent_sqs` | parity | 24.6.5 | L0 | the multi-sublattice SQS fixtures | 0 | - | 1e-12 count | - | not measured |

@@ -364,7 +364,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_screen` | parity | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
 | `parity:mof_solvent_remove` | parity | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |
 | `parity:mof_stack_layers` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
-| `parity:mof_widom` | parity | 24.9.2 | L0 | the MOF fixtures | 1e-12 mol/kg/bar | ci | done |
+| `parity:mof_widom` | parity | 24.9.2 | L0, L2 | RASPA 2.0.50 Widom mode (direct truncated Coulomb/LJ, 15 A, no tail corrections) | 3 sigma | ci | done |
 | `parity:molecular_point_group` | parity | 24.3.7 | L2 | pymatgen 2026.10.24 | 0.5 difference | ci | done |
 | `parity:molecule_from_smiles` | parity | 24.11.1 | L2 | RDKit 2026.9.3 | 1e-12 mismatches | ci | done |
 | `parity:multicomponent_sqs` | parity | 24.6.5 | L0 | the multi-sublattice SQS fixtures | 1e-12 count | ci | done |
