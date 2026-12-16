@@ -1666,7 +1666,13 @@ Rules:
   (MC error); channel dimensionality exact; the voxel values reported
   separately with their convergence in grid spacing. Second reference:
   PoreBlazer pore-size distributions and RASPA helium void fractions.
-  Result (partial): the Rust, Python and WASM mof_descriptors and zeo_parse rows are backed by the MOF and analysis tests; the WASM channel parser now exposes pore_limiting_diameter. The Zeo++ comparison remains open.
+  Result (partial): the Rust, Python and WASM mof_descriptors and zeo_parse
+  rows are backed by the MOF and analysis tests; the WASM channel parser now
+  exposes pore_limiting_diameter. `zeo_pore_geometry` adds the radical
+  Voronoi network and matches Zeo++ 0.3 `-res` D_i/D_f/D_if within 1.4e-5 A
+  on the five prepared MOFs with the Zeo++ radius table (`zeo_pores.rs`).
+  The 100-framework CoRE campaign, channel-dimensionality parity, Monte-Carlo
+  ASA/AV within 2 % and PoreBlazer/RASPA helium void fractions remain open.
 - [x] 24.9.2 Widom insertion
   Description: `mof_widom` against RASPA with identical force field,
   cutoff, tail correction and charges on five CoRE frameworks for CH4, CO2
@@ -2625,7 +2631,7 @@ Rules:
   tree: closed items removed (indexing demo, SQS icet, GFN engine selection,
   magnetic form factors, MAGNDATA expansion, complete rod/layer catalogues),
   open subsets measured and tied to their tasks (full external archives, GSAS-II
-  and NIST data, Zeo++ LCD/PLD errors on 5 MOFs, GCMC/RASPA loading gaps,
+  and NIST data, the remaining Zeo++ ASA/AV and 100-framework campaign, GCMC/RASPA loading gaps,
   MOFid ABAVIJ gap, PORMAKE 2,129/867 bundle versus 6/8 curated, 19
   prototypes, 48 ionic radii, 49 fragments, SMILES 1,000/1,000 and geometry
   643 embedded, YAML 31/406, ML 90-CIF campaign skips, 50-case magnetic

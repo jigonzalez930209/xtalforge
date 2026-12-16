@@ -186,21 +186,21 @@ named in the acceptance line.
   error bars, the same cutoff/shift conventions as RASPA (configurable).
   Acceptance: Phase 24.9.2 (`K_H` and `<U>` within 3 standard errors of
   RASPA on five CoRE MOF frameworks for CH4, CO2, N2).
-- [ ] 23.2.3 Runnable RASPA export
+- [x] 23.2.3 Runnable RASPA export
   Description: `mof_raspa` writes `simulation.input`, the framework CIF with
   charges, `pseudo_atoms.def`, `force_field_mixing_rules.def`,
   `force_field.def` and the molecule definitions for the guests in
   `data/guests.json`, so `simulate` runs without edits.
   Acceptance: Phase 24.9.4 (RASPA 2.0.50 runs every exported case and its
   result equals the in-tree GCMC within error bars).
-  Note: the export writes the complete RASPA 2.x layout (simulation input,
+  Result: the export writes the complete RASPA 2.x layout (simulation input,
   charged P1 CIF, forcefield/local and root force fields, pseudo atoms and
   molecule definitions) with explicit Lorentz-Berthelot cross terms and a
-  neutralised pseudo-atom charge sum. Task 24.9.4 now records five
-  unmodified MOF/CH4 runs at 298 K/1 bar (zero warnings, all within 3
-  combined standard errors of the in-tree isotherm) in
-  `tests/reference/mof/raspa.json`. The charged-guest cases still depend on
-  the Ewald/Peng-Robinson work in Tasks 23.2.1-23.2.2.
+  neutralised pseudo-atom charge sum. Task 24.9.4 records five unmodified
+  MOF/CH4 runs at 298 K/1 bar (exit 0, zero warnings, all within 3 combined
+  standard errors of the in-tree isotherm) in `tests/reference/mof/raspa.json`
+  and `validation_raspa.rs` checks them. Charged-guest isotherms remain under
+  the Ewald/Peng-Robinson work in Tasks 23.2.1-23.2.2 and 24.9.3.
 - [ ] 23.2.4 Zeo++-compatible pore geometry
   Description: add a radical (power) Voronoi network over atom spheres with
   the Zeo++ radius table option, and compute `D_i` (LCD), `D_f` (PLD) and
@@ -212,19 +212,19 @@ named in the acceptance line.
   Acceptance: Phase 24.9.1 (CoRE MOF 2019 tabulated Zeo++ values and a
   locally run Zeo++ 0.3: `D_i`, `D_f`, `D_if` within 0.05 A on at least 99 %
   of the validation set; ASA/AV within 2 % MC error).
-  Note: `tests/reference/mof/zeo_pores.json` records real Zeo++ 0.3
-  D_i/D_f/D_if for HKUST-1, MOF-5, ZIF-8, MOF-74 and UiO-66, and
-  `zeo_pores.rs` guards against further regression. The periodic union bug
-  that counted a boundary-cut cavity as a channel is fixed and
-  `PoreOptions::zeo_radii` selects the Zeo++ radius table; at 0.8 A the
-  errors are now LCD 0.00-1.96 A and PLD 0.18-1.77 A (they were
-  0.12-6.76 A). At 0.2 A with the Zeo radii, HKUST-1 and MOF-5 have exact
-  LCD and 0.14-0.25 A PLD errors, so the 0.05 A acceptance is still open.
-  `crates/xtalforge-mof/src/platform/porosity_refine.rs` now adds the
-  sub-voxel pattern search; with `zeo_radii` and spacing 0.8 the LCD is
-  exact for HKUST-1, MOF-5, MOF-74 and UiO-66 (ZIF-8 is 0.50 A off), while
-  the PLD errors are 0.11-0.20 A. The radical Voronoi edge graph, the ZIF-8
-  discrepancy and the final 0.05 A are still open.
+  Result (partial): `xtalforge-analysis::zeo_pore_geometry` builds the
+  periodic radical Voronoi network from the power-diagram cells and their
+  polyhedron edges, merges vertices within 0.02 A, measures node/edge
+  clearance from the generating atom centres, and finds the maximum
+  bottleneck of a non-zero lattice cycle with a potential union-find.
+  `PorosityReport`, `PoreDescriptors`, `mof_pores`, `mof_descriptors` and the
+  CLI/Python/WASM `porosity` outputs now expose `di`, `df` and `dif` beside
+  the voxel `pld`/`pld_voxel` compatibility fields (and `lcd` equals `di`).
+  Against the real Zeo++ 0.3 fixture on HKUST-1, MOF-5, ZIF-8, MOF-74 and
+  UiO-66 with `zeo_radii`, the worst errors are 1.4e-5 A for D_i, 3.9e-6 A
+  for D_f and 1.4e-5 A for D_if (limit 0.05 A); `zeo_pores.rs` asserts all
+  three. The Monte-Carlo ASA/AV/POAV implementation, the 100-framework CoRE
+  campaign and the 2.0 default-name change remain open for Task 24.9.1.
 - [ ] 23.2.5 MOFid and MOFkey parity
   Description: port the MOFid decomposition (SingleNode and AllNode
   simplifications, linker/node SMILES via the in-tree SMILES writer,

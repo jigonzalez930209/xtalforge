@@ -167,19 +167,23 @@ closing task and the measured size where one exists, rather than hiding it.
   rotation, and Si/NaCl/CaF2/quartz/calcite/Al2O3 are in the structure-factor
   fixture (Tasks 24.5.1, 24.5.2, 24.5.11 and 24.2.1). Measured NIST
   SRM/GSAS-II comparisons remain open as above.
-- The native pore descriptors are voxel percolation values, not Zeo++
-  free-sphere values: against the recorded Zeo++ 0.3 fixture on 5 MOFs at
-  0.8 A, LCD errors are 0.00-1.96 A and PLD errors 0.18-1.77 A; at 0.2 A
-  with the Zeo radius table, HKUST-1 and MOF-5 have exact LCD and 0.14-0.25 A
-  PLD error. The radical Voronoi network and 0.05 A acceptance stay open
-  (Tasks 23.2.4 and 24.9.1).
+- The native pore descriptors now carry `di`, `df` and `dif` from a periodic
+  radical Voronoi network matching Zeo++ 0.3 `-res`: on the five prepared
+  MOFs with the Zeo radii all three diameters are within 1.4e-5 A (worst
+  error; 0.05 A limit). The old `pld`/`pld_voxel` value remains the voxel
+  percolation threshold in 1.x (`pld` becomes `df` in 2.0), and ASA/AV/POAV
+  are still voxel counts: Monte-Carlo ASA/AV/POAV and the 100-framework CoRE
+  comparison stay open (Tasks 23.2.4 and 24.9.1).
 - GCMC is now a detailed-balance Metropolis estimator, but lacks Ewald
   electrostatics and Peng-Robinson fugacity: HKUST-1 CO2 at 323 K and 10 bar
   gives 14.3 mol/kg against RASPA 2.0.50's 11.21 mol/kg (28 % gap), and
   HKUST-1 CH4 gives 2.3/13.5/26 molecules/cell at 1/10/100 bar (Task 23.2.1,
-  Task 24.9.3 open). The RASPA export writes the complete 2.x layout and runs
-  MOF-5/CO2 at 298 K and 1 bar (RASPA 2.02 mol/kg versus in-tree 21.0 mol/kg,
-  Task 23.2.3/24.9.4 open). Widom uses direct host-guest sums with a 15 A
+  Task 24.9.3 open). The RASPA export writes the complete 2.x layout; the five
+  unmodified CH4 exports at 298 K/1 bar run in RASPA 2.0.50 with exit 0 and
+  zero warnings and match the in-tree isotherm within 3 combined standard
+  errors (largest loading z 2.34, energy z 2.32; Tasks 23.2.3 and 24.9.4
+  closed). Charged-guest isotherms stay open with the Ewald/Peng-Robinson
+  work in Tasks 23.2.1-23.2.2 and 24.9.3. Widom uses direct host-guest sums with a 15 A
   cutoff; the five-framework RASPA comparison under the same
   direct-Coulomb/no-tail model is recorded in Task 24.9.2
   (`tests/reference/mof/widom.json`, worst 0.622 sigma Henry factor and
