@@ -74,12 +74,31 @@ their generated loose signatures until 2.0 (recorded in the parity matrix).
 `FinalizationRegistry`, `js/worker.js` runs supercell/slab/P1/PXRD/symmetry in
 a Web Worker, and `js/node.js` provides Node `read`/`write` file helpers.
 
+The handle also carries the inspection, measurement, symmetry-analysis,
+scene, porosity, PXRD, transform, matcher, deformation, Voronoi, Wulff, RDF,
+elastic, force-field and MOF methods used by the playground panels
+(`bonds`, `rings`, `groups`, `neighbors`, `distance`/`angle`/`torsion`,
+`wyckoff`, `brillouinZone`, `kpath`, `toleranceLadder`, `diagnose`,
+`porosity`, `pxrdPattern`, `sceneData`, `meshStl`, `writeFormat`,
+`asymmetrize`, `standardize`, `primitive`, `reduceStructure`,
+`matchStructure`, `deformStructure`, `voronoiJson`, `radialDistributionJson`,
+`wulffJson`, `elasticTensorJson`, `ffCharges`, `ffTypes`, `ffOptimize`,
+`ffVibrations`, `mofCheckJson`, `mofPoresJson`, `mofMofidJson` and
+`mofDeconstructJson`). The camelCase aliases `toCif`, `toJson`, `toPoscar`,
+`detectSymmetry`, `addHydrogens`, `setPositions` and `ffEnergy` match the
+typed interface.
+
 ## Parse-once gain
 
-A handle owns the parsed Rust value; repeated calls (supercell, slab, PXRD,
-symmetry) do not tokenize or parse the CIF again. The measured benchmark and
-the playground migration are tracked by Task 12.4.1; the text API keeps the
-old behaviour for compatibility.
+A handle owns the parsed Rust value; repeated calls (bonds, rings, summary,
+supercell, slab, PXRD, symmetry, Voronoi, Wulff, RDF, elastic and the feature
+exports) do not tokenize or parse the CIF again. On MOF-5, twenty
+summary-plus-bond calls took 197.5 ms median (196.5 ms minimum) through the
+`Structure` handle against 382.1 ms (381.4 ms minimum) through the text API —
+about **1.9×** faster. The benchmark rows are `parse_once` and
+`parse_once_text` in `benches/compare/phase24.py`; the playground uses the
+same handle, including the new compare, deform, Voronoi, Wulff, RDF and
+elastic panels. The text API keeps its old behaviour for compatibility.
 
 ## Ecosystem adapters
 
