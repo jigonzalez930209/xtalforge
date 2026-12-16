@@ -7,6 +7,8 @@
 //! [`crate::polyhedron`], and each face is assigned to the neighbor that
 //! created it, which yields solid-angle weights for coordination analysis.
 
+use std::collections::BTreeSet;
+
 use serde::{Deserialize, Serialize};
 
 use crate::polyhedron::{HalfSpace, Polyhedron};
@@ -42,6 +44,9 @@ pub struct VoronoiCell {
     /// Voronoi vertices relative to the central atom, in Cartesian
     /// coordinates.
     pub vertices: Vec<[f64; 3]>,
+    /// Undirected polyhedron edges as sorted vertex-index pairs.
+    #[serde(default)]
+    pub edges: Vec<[usize; 2]>,
 }
 
 /// All Voronoi cells of a structure.
@@ -345,6 +350,17 @@ fn build_cell(
             .then_with(|| (first.index, first.image).cmp(&(second.index, second.image)))
     });
     let volume = polyhedron.volume();
+    let mut edge_set = BTreeSet::new();
+    for face in &polyhedron.faces {
+        for (position, &first) in face.iter().enumerate() {
+            let Some(&second) = face.get((position + 1) % face.len()) else {
+                continue;
+            };
+            if first != second {
+                edge_set.insert([first.min(second), first.max(second)]);
+            }
+        }
+    }
     let covered: f64 = faces.iter().map(|face| face.solid_angle).sum();
     let closed = !exact || (covered - 4.0 * std::f64::consts::PI).abs() <= 1e-3;
     Ok((
@@ -353,6 +369,7 @@ fn build_cell(
             volume,
             neighbors: faces,
             vertices: polyhedron.vertices,
+            edges: edge_set.into_iter().collect(),
         },
         closed,
     ))
