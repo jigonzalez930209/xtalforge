@@ -6,7 +6,10 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure};
 
-use super::{DistanceGrid, ZeoPoreGeometry, cross_length, distance_grid, zeo_pore_geometry};
+use super::{
+    DistanceGrid, MonteCarloPorosityOptions, ZeoPoreGeometry, cross_length, distance_grid,
+    monte_carlo_porosity, zeo_pore_geometry,
+};
 
 /// Cubic centimetres per cubic Angstrom.
 const CM3_PER_A3: f64 = 1.0e-24;
@@ -112,6 +115,14 @@ impl PorosityOptions {
             }
         };
         let grams = mass * GRAMS_PER_AMU;
+        let mc = monte_carlo_porosity(
+            structure,
+            &grid.radii,
+            &MonteCarloPorosityOptions {
+                probe_radius: self.probe_radius,
+                ..MonteCarloPorosityOptions::default()
+            },
+        )?;
         Ok(PorosityReport {
             probe_radius: self.probe_radius,
             spacing: self.spacing,
@@ -126,6 +137,11 @@ impl PorosityOptions {
             di: zeo.di,
             df: zeo.df,
             dif: zeo.dif,
+            mc_accessible_surface_area: mc.accessible_surface_area,
+            mc_asa_per_mass: mc.accessible_surface_area * M2_PER_A2 / grams,
+            mc_accessible_volume: mc.accessible_volume,
+            mc_probe_occupiable_volume: mc.probe_occupiable_volume,
+            mc_pov_per_mass: mc.probe_occupiable_volume * CM3_PER_A3 / grams,
         })
     }
 }
@@ -145,10 +161,9 @@ pub struct PorosityReport {
     /// Probe-occupiable volume in cubic Angstrom per cell.
     ///
     /// In this voxel model every sample where the probe fits can be occupied,
-    /// so it equals [`PorosityReport::accessible_volume`]. Zeo++'s `POAV`
-    /// additionally unions the probe spheres around the accessible samples and
-    /// is not reproduced here; the field is kept so a report maps directly to
-    /// the Zeo++ pore record.
+    /// so it equals [`PorosityReport::accessible_volume`]. See
+    /// [`PorosityReport::mc_probe_occupiable_volume`] for the Zeo++ `-volpo`
+    /// Monte-Carlo value.
     pub probe_occupiable_volume: f64,
     /// Probe-occupiable volume per cell mass, in cubic centimetres per gram.
     pub pov_per_mass: f64,
@@ -171,6 +186,18 @@ pub struct PorosityReport {
     /// Zeo++ `-res` included sphere diameter along a free path `D_if`, in
     /// Angstrom.
     pub dif: f64,
+    /// Zeo++ `-sa` Monte-Carlo accessible surface area in square Angstrom per
+    /// cell (1000 directions per atom, seed 1 by default).
+    pub mc_accessible_surface_area: f64,
+    /// Monte-Carlo ASA per cell mass, in square metres per gram.
+    pub mc_asa_per_mass: f64,
+    /// Zeo++ `-vol` Monte-Carlo accessible volume in cubic Angstrom per cell.
+    pub mc_accessible_volume: f64,
+    /// Zeo++ `-volpo` Monte-Carlo probe-occupiable volume in cubic Angstrom
+    /// per cell.
+    pub mc_probe_occupiable_volume: f64,
+    /// Monte-Carlo POAV per cell mass, in cubic centimetres per gram.
+    pub mc_pov_per_mass: f64,
 }
 
 /// Builds a distance grid and returns its Zeo++-style porosity quantities.
