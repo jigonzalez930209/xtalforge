@@ -41,7 +41,7 @@ the committed CI suite because the programs or archives are not redistributed.
 
 | Source | Licence | What it validates | Result |
 |---|---|---|---|
-| Full CoRE MOF 2019 v2 | CC BY 4.0 | 19,081 CIF: parsing, formula, cell, density, space group | 0 parse/geometry/density differences; 9/18,848 space-group tolerance-boundary cases |
+| Full CoRE MOF 2019 v2 | CC BY 4.0 | 19,081 CIF: parsing, formula, cell, density, space group | 0 volume/density differences; the campaign driver records 590 space-group differences at `symprec = 1e-3` and zero regressions |
 | Full QMOF v18 | CC BY 4.0 | 20,372 DFT-relaxed CIF: parsing, formula, cell, density, space group | 0 geometry/density differences; 97.8 % space-group agreement with spglib; the campaign driver records 578 space-group differences and zero regressions |
 | Full tmQM X1-X3 | MIT | 108,541 XYZ, 7.2 M atoms: parsing and stoichiometry | 0 parse errors, 0 formula mismatches; the campaign driver streams all three files through xtalforge and ASE |
 | Seeded COD sample | CC0 | 2,000 CIF from `scripts/reference/campaign/cod_sample.json` | 1,815 fully compared; zero volume differences; 10 density and 7 space-group differences; 756 unsupported/disordered inputs skipped |
