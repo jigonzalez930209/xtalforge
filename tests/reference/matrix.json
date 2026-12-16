@@ -6481,15 +6481,16 @@
       "symbol": "powder_index",
       "subtask": "24.5.5",
       "status": "done",
-      "test": "crates/xtalforge-analysis/tests/validation_indexing.rs",
+      "test": "crates/xtalforge-analysis/tests/validation_indexing_robustness.rs",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the known catalogue cell",
-      "material_set": "Si, rutile and ZnO",
-      "metric": "Niggli cell difference",
-      "tolerance": 0.15,
-      "unit": "angstrom_or_degree",
+      "reference": "GSAS-II 5.11.2 M20, independent Smith-Snyder F_N and calculated Cu K-alpha patterns with drops/impurities",
+      "material_set": "LiFePO4, gypsum, ZnO and five golden cells",
+      "metric": "true cell rank and M20/F_N relative error",
+      "tolerance": 0.001,
+      "unit": "relative",
       "tier": "ci"
     },
     {
