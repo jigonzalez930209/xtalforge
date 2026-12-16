@@ -54,6 +54,9 @@ fn the_isotherm_responds_to_pressure_with_block_errors() {
         assert!(point.loading_error < point.loading);
         assert!(point.loading_mol_per_kg > 0.0);
         assert!(point.loading_cm3_stp_per_g > 0.0);
+        assert!(point.mean_energy_error > 0.0);
+        assert!(point.mean_energy_error < -point.mean_energy);
+        assert!((point.heat_of_adsorption + point.mean_energy).abs() < 1e-12);
         assert!(point.heat_of_adsorption > 0.0);
         assert!(point.acceptance > 0.05 && point.acceptance < 1.0);
     }
