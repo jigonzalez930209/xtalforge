@@ -4,7 +4,9 @@ use wasm_bindgen::prelude::*;
 
 use crate::common::{parse_any, set, summary_object, to_js_error};
 
-fn calculator(engine: Option<&str>) -> Result<Box<dyn xtalforge::ff::Calculator>, JsValue> {
+pub(crate) fn calculator(
+    engine: Option<&str>,
+) -> Result<Box<dyn xtalforge::ff::Calculator>, JsValue> {
     let registry = xtalforge::ff::CalculatorRegistry::builtin();
     let name = engine.unwrap_or("uff").trim().to_ascii_lowercase();
     registry
@@ -156,7 +158,7 @@ pub fn ff_charges_info(text: &str, method: &str, total_charge: f64) -> Result<Js
     Ok(object.into())
 }
 
-fn p1_modes(
+pub(crate) fn p1_modes(
     text: &str,
     step: f64,
     engine: Option<&str>,
@@ -344,7 +346,7 @@ pub fn ff_types_info(text: &str) -> Result<js_sys::Array, JsValue> {
     Ok(array)
 }
 
-fn ff_error(error: xtalforge::ff::Error) -> JsValue {
+pub(crate) fn ff_error(error: xtalforge::ff::Error) -> JsValue {
     let value = js_sys::Object::new();
     let _ = js_sys::Reflect::set(
         &value,

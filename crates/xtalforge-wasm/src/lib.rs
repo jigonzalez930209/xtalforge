@@ -74,8 +74,18 @@ mod powder_export;
 mod remote_export;
 #[cfg(target_arch = "wasm32")]
 mod scene_export;
+#[cfg(all(target_arch = "wasm32", feature = "full"))]
+mod structure_features;
+#[cfg(all(target_arch = "wasm32", feature = "full"))]
+mod structure_forcefield;
+#[cfg(all(target_arch = "wasm32", feature = "analysis"))]
+mod structure_inspect;
+#[cfg(all(target_arch = "wasm32", feature = "full"))]
+mod structure_mof;
 #[cfg(target_arch = "wasm32")]
 mod structure_object;
+#[cfg(all(target_arch = "wasm32", feature = "symmetry"))]
+mod structure_symmetry;
 #[cfg(all(target_arch = "wasm32", any(feature = "symmetry", feature = "build")))]
 mod structure_text;
 #[cfg(all(target_arch = "wasm32", feature = "symmetry"))]

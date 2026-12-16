@@ -11,7 +11,7 @@ use crate::common::to_js_error;
 /// `js/structure-registry.js` registers it with `FinalizationRegistry`.
 #[wasm_bindgen]
 pub struct Structure {
-    inner: xtalforge::core::Structure,
+    pub(crate) inner: xtalforge::core::Structure,
 }
 
 #[wasm_bindgen]
@@ -148,6 +148,55 @@ impl Structure {
                 .supercell(na, nb, nc)
                 .map_err(to_js_error)?,
         })
+    }
+
+    /// Versioned structure JSON (object API name).
+    #[wasm_bindgen(js_name = toJson)]
+    pub fn to_json_object(&self) -> Result<String, JsValue> {
+        self.to_json()
+    }
+
+    /// CIF text (object API name).
+    #[wasm_bindgen(js_name = toCif)]
+    pub fn to_cif_object(&self) -> Result<String, JsValue> {
+        self.to_cif()
+    }
+
+    /// POSCAR text (object API name).
+    #[wasm_bindgen(js_name = toPoscar)]
+    pub fn to_poscar_object(&self) -> Result<String, JsValue> {
+        self.to_poscar()
+    }
+
+    /// Symmetry dataset as JSON (object API name).
+    #[cfg(feature = "symmetry")]
+    #[wasm_bindgen(js_name = detectSymmetry)]
+    pub fn detect_symmetry_object(
+        &self,
+        symprec: f64,
+        angle_tolerance: Option<f64>,
+    ) -> Result<String, JsValue> {
+        self.detect_symmetry(symprec, angle_tolerance)
+    }
+
+    /// Adds missing hydrogens (object API name).
+    #[cfg(feature = "build")]
+    #[wasm_bindgen(js_name = addHydrogens)]
+    pub fn add_hydrogens_object(&self, distance: f64) -> Result<Structure, JsValue> {
+        self.add_hydrogens(distance)
+    }
+
+    /// Replaces P1 fractional positions (object API name).
+    #[wasm_bindgen(js_name = setPositions)]
+    pub fn set_positions_object(&self, positions: Vec<f64>) -> Result<Structure, JsValue> {
+        self.set_positions(positions)
+    }
+
+    /// Returns the energy in eV (object API name).
+    #[cfg(feature = "full")]
+    #[wasm_bindgen(js_name = ffEnergy)]
+    pub fn ff_energy_object(&self, engine: Option<String>) -> Result<f64, JsValue> {
+        self.ff_energy(engine)
     }
 
     /// Cuts a slab.
