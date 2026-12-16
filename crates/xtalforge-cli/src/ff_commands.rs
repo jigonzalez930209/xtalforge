@@ -189,9 +189,15 @@ fn optimize(
 
 fn charges(cli: &Cli, path: &str, method: &str, total_charge: f64) -> Result<(), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
-    let options = ChargeOptions {
-        total_charge,
-        ..ChargeOptions::default()
+    let options = match method {
+        "eqeq" => ChargeOptions {
+            total_charge,
+            ..ChargeOptions::eqeq()
+        },
+        _ => ChargeOptions {
+            total_charge,
+            ..ChargeOptions::default()
+        },
     };
     let charges = match method {
         "qeq" => qeq_charges(&structure, &options),
