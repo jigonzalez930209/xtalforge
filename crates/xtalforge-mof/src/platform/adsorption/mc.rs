@@ -91,6 +91,44 @@ fn block_error(samples: &[f64]) -> (f64, f64) {
     (mean, (variance / means.len() as f64).sqrt())
 }
 
+/// Block standard error of a Boltzmann-weighted mean energy.
+fn weighted_block_error(factors: &[f64], energies: &[f64], mean: f64) -> f64 {
+    if factors.len() < 4 || factors.len() != energies.len() {
+        return 0.0;
+    }
+    let block_length = (factors.len() / 20).max(1);
+    let blocks = factors.len() / block_length;
+    if blocks < 2 {
+        return 0.0;
+    }
+    let mut values = Vec::with_capacity(blocks);
+    for block in 0..blocks {
+        let start = block * block_length;
+        let end = start + block_length;
+        let mut weight = 0.0;
+        let mut weighted = 0.0;
+        for index in start..end {
+            let factor = factors.get(index).copied().unwrap_or(0.0);
+            let energy = energies.get(index).copied().unwrap_or(0.0);
+            weight += factor;
+            weighted += factor * energy;
+        }
+        values.push(if weight > 0.0 {
+            weighted / weight
+        } else {
+            mean
+        });
+    }
+    let average = values.iter().sum::<f64>() / values.len() as f64;
+    let mut variance = 0.0;
+    for value in &values {
+        let delta = value - average;
+        variance += delta * delta;
+    }
+    variance /= (values.len() - 1) as f64;
+    (variance / values.len() as f64).sqrt()
+}
+
 /// Widom insertion with a deterministic seed.
 ///
 /// The Henry coefficient is reported as the dimensionless average Boltzmann
@@ -146,7 +184,7 @@ pub fn widom_insertion(
         minimum
     };
     let henry_error = block_error(&factors).1;
-    let mean_energy_error = block_error(&energies).1;
+    let mean_energy_error = weighted_block_error(&factors, &energies, mean_energy);
     Ok(WidomResult {
         guest: guest.name.clone(),
         temperature: options.temperature,
