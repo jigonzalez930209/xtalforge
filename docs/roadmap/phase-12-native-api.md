@@ -28,14 +28,18 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
 - [x] 12.1.3 `mypy --strict` without `Any`
   Description: the `.pyi` stubs contain no `Any` in public signatures; a test
   greps for it.
-- [ ] 12.1.4 Context managers and progress
+- [x] 12.1.4 Context managers and progress
   Description: long operations accept `progress=` callbacks and honour
   `KeyboardInterrupt` through the cancellation token; `tqdm` integration when
   installed.
-  Note: partly done by 17.1.6 (`Structure` is a context manager and the Rust
-  `RunControl` carries progress and cancellation). The Python `progress=`
-  argument and `KeyboardInterrupt` wiring on every long operation remain
-  open; owned now by Task 23.3.1.
+  Result: completed by Task 23.3.1. `Structure` is a context manager, and the
+  Python long operations (`powder_automatic`, `powder_lebail`, `powder_pawley`,
+  `powder_refine`, `ff_optimize`, `porosity`, `mof_widom`, `mof_gcmc`,
+  `random_search`, `evolutionary_search`, `Workflow.run`) accept a callable
+  event callback, a `tqdm` bar/updater or `True`; their Rust `RunControl` loops
+  check signals and cancel on `KeyboardInterrupt` before re-raising it.
+  `crates/xtalforge-python/tests/test_progress.py` covers events, `tqdm`
+  updates and interruption.
 
 ## Task 12.2 — NumPy
 

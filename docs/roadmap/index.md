@@ -252,9 +252,10 @@ closing task and the measured size where one exists, rather than hiding it.
   cross-origin isolation and is built by `scripts/build-wasm-threaded.sh`
   (Tasks 23.3.4/12.3.5). The Python/WASM parity exceptions `ff_ir_born`,
   `render`, `script` and `trajectory` are recorded in `docs/api/parity.md`;
-  Python progress callbacks/KeyboardInterrupt (Task 23.3.1), the playground
-  object-API migration and parse-once benchmark (Task 23.3.5) and the split
-  npm tier upload (Task 23.3.6, maintainer token) remain open.
+  Python progress callbacks/KeyboardInterrupt were closed by Task 23.3.1,
+  while the playground object-API migration and parse-once benchmark
+  (Task 23.3.5) and the split npm tier upload (Task 23.3.6, maintainer token)
+  remain open.
 - The 919-row validation matrix records the surface existence tests (L0) for
   every export; rows whose scientific oracle is still open remain L0 or cite
   the committed fixture and are listed above. The test-strength baseline is

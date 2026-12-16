@@ -91,12 +91,13 @@ state of the tree at `08772c0` (release `1.14.2`).
 7. **Unit convention breach.** `docs/api/naming.md` records the angle
    tolerance in radians in Rust and Python and in degrees in the CLI, while
    AGENTS.md section 8 fixes degrees at every API boundary.
-8. **Open binding debts.** Python progress callbacks and `KeyboardInterrupt`
-   for long operations, GIL release in `batch`, NumPy results for PXRD,
-   forces, stress and grids (deferred to 2.0), the optional threaded WASM
-   build, the playground migration to the object API, the `sci-form` GFN
-   methods on CLI/Python/WASM, and the split npm tier upload (needs the
-   maintainer's token).
+8. **Open binding debts.** At the review, Python progress callbacks and
+   `KeyboardInterrupt` for long operations, GIL release in `batch`, NumPy
+   results for PXRD, forces, stress and grids (deferred to 2.0), the optional
+   threaded WASM build, the playground migration to the object API, the
+   `sci-form` GFN methods on CLI/Python/WASM, and the split npm tier upload
+   (needs the maintainer's token). Progress, interruption, `batch`, `sci-form`
+   and the threaded build closed in Tasks 23.3.1-23.3.4; the rest remain.
 9. **Reference environment drift.** The campaign used gemmi 0.7.5, spglib
    2.8.0, ASE 3.29.0 and pymatgen 2026.10.24; the repository `.venv` matches,
    but phonopy, DScribe, RDKit, pyxtal and every external binary (Zeo++,
@@ -342,12 +343,31 @@ named in the acceptance line.
 
 ## Task 23.3 — Binding and platform debts (`v1.15.0`)
 
-- [ ] 23.3.1 Python progress and interruption
+- [x] 23.3.1 Python progress and interruption
   Description: every long operation that takes a `RunControl` in Rust
   (refinements, optimizers, scans, MD, porosity grids, Widom/GCMC, searches,
   workflows) accepts `progress=` and honours `KeyboardInterrupt`; `tqdm`
   integration when installed. Removes the "Python progress callbacks" parity
   exception. Finishes the remaining part of 12.1.4.
+  Result: Rust gains additive control variants for every Python long
+  operation: `le_bail_with_control`, `pawley_refine_with_control`,
+  `refine_phase_with_control`, `run_automatic_with_control`,
+  `distance_grid_with_control`, `widom_insertion_with_control`,
+  `gcmc_isotherm_with_control`, `random_search_control`,
+  `evolutionary_search_control` and `run_workflow_with_control` (the existing
+  `RunControl` loops in `minimize_with`, scans, MD and the profile/whole-range
+  entries are unchanged). Python exposes `progress=` on `powder_automatic`,
+  `powder_lebail`, `powder_pawley`, `powder_refine`, `ff_optimize`,
+  `porosity`, `mof_widom`, `mof_gcmc`, `random_search`, `evolutionary_search`
+  and `Workflow.run`; the helper accepts a callable receiving event
+  dictionaries, a `tqdm` bar or `update(n)` object, or `True` to create a
+  `tqdm` bar when installed. Computation releases the GIL and each callback
+  checks Python signals; `KeyboardInterrupt` or a callback exception cancels
+  the Rust token and is re-raised. `test_progress.py` covers events, `tqdm`
+  updates, pre-cancelled controls and interruption; Rust integration tests in
+  `profile_refinement.rs`, `automatic.rs`, `porosity.rs`, `validation_gcmc.rs`,
+  `search.rs` and `workflow_runner.rs` check the new control paths. The
+  "Python progress callbacks" parity exception is removed.
 - [x] 23.3.2 GIL release and parallel batch
   Description: `xtalforge.batch.*` releases the GIL and runs in parallel with
   results in input order (rule 6); a test compares 1 and N threads byte for
