@@ -9,6 +9,23 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- GSAS-II calculated PXRD validation (Task 24.5.1):
+  `scripts/reference/diffraction/pxrd_gsas.py` records GSAS-II v5.11.2
+  reflection tables for all 35 materials of the reference catalogue at six
+  radiations (Cu Kα doublet-weighted average, Cu Kα1, Mo, Co, Cr and 0.5 Å;
+  210 cases), with IT92 form factors, zero anomalous dispersion and the CIF
+  isotropic/anisotropic ADPs. `validation_pxrd_gsas.rs` matches positions
+  within 5.0e-9° after fixture rounding (1e-4° tolerance), exact
+  multiplicities and normalized intensities within 0.033 on the 0-100 scale
+  (1e-3 relative target).
+- NIST SRM measured PXRD patterns (Task 24.5.1):
+  `scripts/reference/materials/srm_patterns.py` downloads the NIST SRM 640f
+  and 660c archives on demand and commits derived Kα1 peak positions for all
+  20 archived patterns per SRM. `validation_pxrd_srm.rs` verifies the
+  certified cells at 2.8e-14° and each measured pattern after one fitted zero
+  shift at 0.025° raw-pattern precision (worst 0.0056° Si and 0.0211° LaB6);
+  specimen displacement, axial asymmetry and measurement-temperature cells
+  limit raw-pattern centroids and are documented as a deviation.
 - CoRE MOF 2019 open-metal-site criterion (Task 24.8.3):
   `open_metal_sites` gains `OpenMetalCriterion::Core` (CLI `--criterion core`,
   Python `criterion="core"`, WASM options JSON), ported from the MIT
