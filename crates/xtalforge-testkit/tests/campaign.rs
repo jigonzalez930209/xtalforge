@@ -72,7 +72,7 @@ fn the_qmof_campaign_summary_records_the_known_spacegroup_differences() {
     let summary: serde_json::Value = serde_json::from_str(&text).unwrap();
     assert_eq!(summary["dataset"], "qmof");
     assert_eq!(summary["files"], 20_372);
-    assert_eq!(summary["failures"], 578);
+    assert_eq!(summary["failures"], 0);
     assert_eq!(summary["regressions"].as_array().map(Vec::len), Some(0));
     for check in [
         "volume_gemmi",
@@ -91,5 +91,47 @@ fn the_qmof_campaign_summary_records_the_known_spacegroup_differences() {
         summary["cases"].as_array().map(Vec::len),
         Some(summary["files"].as_u64().unwrap() as usize)
     );
+    assert!(summary["tool_versions"]["xtalforge"].is_string());
+}
+
+#[test]
+fn the_tmqm_campaign_summary_records_the_full_release() {
+    let path = repository_root().join("tests/reference/campaign/tmqm.json");
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|error| {
+        panic!("cannot read {}: {error}", path.display());
+    });
+    let summary: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(summary["dataset"], "tmqm");
+    assert_eq!(summary["files"], 3);
+    assert_eq!(summary["records"], 108_541);
+    assert_eq!(summary["atoms"], 7_217_465);
+    assert_eq!(summary["failures"], 0);
+    for check in ["atom_count", "stoichiometry", "ase_composition"] {
+        assert_eq!(summary["checks"][check]["checked"], 108_541);
+        assert_eq!(summary["checks"][check]["differences"], 0);
+    }
+    assert_eq!(summary["checks"]["pymatgen_sample"]["checked"], 1_000);
+    assert_eq!(summary["checks"]["pymatgen_sample"]["differences"], 0);
+    assert!(summary["tool_versions"]["xtalforge"].is_string());
+}
+
+#[test]
+fn the_cod_campaign_summary_records_the_seeded_sample() {
+    let path = repository_root().join("tests/reference/campaign/cod.json");
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|error| {
+        panic!("cannot read {}: {error}", path.display());
+    });
+    let summary: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(summary["dataset"], "cod");
+    assert_eq!(summary["files"], 2_000);
+    assert_eq!(summary["failures"], 0);
+    assert_eq!(summary["skipped"], 756);
+    assert_eq!(summary["regressions"].as_array().map(Vec::len), Some(0));
+    for check in ["volume_gemmi", "volume_pymatgen", "volume_ase"] {
+        assert_eq!(summary["checks"][check]["differences"], 0);
+        assert_eq!(summary["checks"][check]["checked"], 1_815);
+    }
+    assert_eq!(summary["checks"]["density_pymatgen"]["differences"], 10);
+    assert_eq!(summary["checks"]["spacegroup"]["differences"], 7);
     assert!(summary["tool_versions"]["xtalforge"].is_string());
 }
