@@ -19,6 +19,7 @@ use xtalforge_wasm::{
 
 const SI_CIF: &str = include_str!("../../../tests/corpus/simple/Si.cif");
 const MOF5_CIF: &str = include_str!("../../../tests/corpus/prepared/MOF-5.cif");
+const ADATOQ_CIF: &str = include_str!("../../../tests/external/core_mof/ADATOQ_clean_pacman.cif");
 
 #[wasm_bindgen_test]
 fn mof_check_and_pores_return_json() {
@@ -67,9 +68,16 @@ fn mof_cleaning_disorder_and_charge_balance_exports() {
 
 #[wasm_bindgen_test]
 fn mof_identity_and_adsorption_exports() {
-    let open = mof_open_metal_sites(MOF5_CIF, "cif").expect("open sites");
+    let open = mof_open_metal_sites(MOF5_CIF, "cif", "{}").expect("open sites");
     let open: Value = serde_json::from_str(&open).expect("json");
     assert!(open.is_array());
+    let core = mof_open_metal_sites(ADATOQ_CIF, "cif", "{\"criterion\":\"core\"}")
+        .expect("core open sites");
+    let core: Value = serde_json::from_str(&core).expect("json");
+    assert!(
+        core.as_array()
+            .is_some_and(|sites| sites.iter().any(|site| site["element"] == "Ag"))
+    );
 
     let identity = mof_mofid(SI_CIF, "cif").expect("mofid");
     let identity: Value = serde_json::from_str(&identity).expect("json");
