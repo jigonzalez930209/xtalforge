@@ -171,8 +171,14 @@ Rules:
   and that no regression is recorded against the previous summary.
   Result: `scripts/reference/campaign/{sources.json,download.py,run.py}`,
   real checksums for CoRE MOF (Zenodo 14184621), QMOF (Figshare 13147324)
-  and tmQM, a 17-CIF corpus summary and its schema test. The full archives
-  were not downloaded or compared in this change.
+  and tmQM, a 17-CIF corpus summary and its schema test. The runner now
+  supports `--tier campaign` (the entry point used by `scripts/validate.sh`)
+  and a process-pool/Python-binding engine; `download.py` retries transient
+  connection failures and extracts the nested QMOF relaxed-structure archive.
+  The full QMOF archive was downloaded and compared: 20,372 files, zero
+  volume or density differences against gemmi, pymatgen and ASE, 578
+  space-group differences (the known 97.8 % agreement), and zero regressions
+  against the previous summary. The full CoRE, tmQM and COD runs remain open.
 - [ ] 24.0.8 Coverage and mutation analysis
   Description: `cargo llvm-cov` per crate with a recorded floor that can
   only rise (start from the measured value; target ≥ 85 % lines on core,
