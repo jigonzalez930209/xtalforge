@@ -9,6 +9,22 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Radical Voronoi pore diameters (Task 23.2.4, partial): `zeo_pore_geometry`
+  builds the periodic power diagram over atom spheres, merges Voronoi vertices
+  within 0.02 A, measures node/edge clearance from the generating atom centres
+  and finds the largest free sphere from the maximum bottleneck non-zero
+  lattice cycle. `PorosityReport`, `PoreDescriptors`, `mof_pores`,
+  `mof_descriptors` and the CLI/Python/WASM `porosity` outputs now expose
+  `di`, `df` and `dif` (`D_i`, `D_f`, `D_if`); `lcd` equals `di` and the
+  existing `pld`/`pld_voxel` stay as the voxel compatibility value until 2.0.
+  With the Zeo++ 0.3 radius table all 15 diameters on HKUST-1, MOF-5, ZIF-8,
+  MOF-74 and UiO-66 match `network -res` within 1.4e-5 A (limit 0.05 A), and
+  `VoronoiCell` now carries its polyhedron `edges`. Monte-Carlo ASA/AV/POAV
+  and the 100-framework CoRE comparison remain open. Experimental benchmark
+  LCD values were refreshed from the exact network where the old grid search
+  differed (ZIF-8 11.70 A, MOF-74 11.57 A, MFI 6.40 A, LTA 10.56 A, FAU
+  10.64 A, SOD 0.92 A).
+
 - Playground on the object API, Phase 9 panels and parse-once benchmark
   (Task 23.3.5, closing Tasks 9.7.2 and 12.4.1): the playground parses each
   loaded structure once into the WebAssembly `Structure` handle and all
@@ -105,7 +121,7 @@ essential release, then `0.x.y`).
   `download.py` retries transient failures and extracts the nested QMOF
   archive. The full QMOF archive was compared (20,372 files, zero volume or
   density differences, 578 known space-group differences, zero regressions).
-- RASPA export parity (Task 24.9.4):
+- RASPA export parity (Tasks 24.9.4 and 23.2.3):
   `scripts/reference/mof/raspa.py` runs the unmodified export for HKUST-1,
   MOF-5, ZIF-8, MOF-74 and UiO-66 with CH4 at 298 K and 1 bar in RASPA
   2.0.50. Every run exits 0 with zero warnings, and the host-adsorbate
@@ -881,6 +897,14 @@ essential release, then `0.x.y`).
 
 ### Changed
 
+- Validation matrix and rustdoc hygiene: the five `Structure` handle exports
+  added with the playground object API (`ff_charges`, `mof_check_json`,
+  `porosity`, `voronoi_json` and `wyckoff_assignments`) now have matrix rows,
+  WASM tests in `phase11.rs`, and the regenerated 924-row matrix/report; the
+  two broken intra-doc links in `lebail/profile.rs` and `pawley/profile.rs`
+  point at `super::le_bail` / `super::pawley_refine`, so
+  `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps` passes.
+
 - Repository hygiene: the five source and test files that exceeded the
   500-line rule were split or compacted (polyhedron face helpers, the matcher
   Hungarian solver, the Python package entry point and the Phase 1 Python and
@@ -911,8 +935,8 @@ essential release, then `0.x.y`).
   `multicomponent_sqs` and WASM `multicomponent_sqs`. The legacy
   single-sublattice and binary paths are unchanged; `cluster_expansion_sqs.rs`,
   `test_features.py` and the WASM phase 9 tests cover two-sublattice and split
-  position cases deterministically. The matrix now records 919 capabilities,
-  890 done and 29 pending.
+  position cases deterministically. After registering the object-handle
+  exports below the matrix records 924 capabilities, all 924 done.
 
 ### Breaking
 
