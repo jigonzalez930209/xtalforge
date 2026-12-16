@@ -105,6 +105,24 @@ fn background_envelope_follows_the_baseline_not_the_peaks() {
 }
 
 #[test]
+fn background_envelope_preserves_a_constant_baseline() {
+    let points: Vec<PatternPoint> = (0..120)
+        .map(|index| PatternPoint {
+            two_theta: 10.0 + index as f64 * 0.02,
+            intensity: 1.0,
+            uncertainty: None,
+        })
+        .collect();
+    let envelope = xtalforge_analysis::background_envelope(&points, 20);
+    for (index, value) in envelope.iter().enumerate() {
+        assert!(
+            (value - 1.0).abs() < 1e-9,
+            "{index}: {value} does not preserve the baseline"
+        );
+    }
+}
+
+#[test]
 fn fit_peaks_recovers_center_height_and_width() {
     let points: Vec<PatternPoint> = (0..400)
         .map(|index| {
