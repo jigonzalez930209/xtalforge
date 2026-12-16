@@ -7,8 +7,13 @@
     clippy::indexing_slicing
 )]
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use xtalforge_analysis::{Cancellation, RunControl};
 use xtalforge_generation::{
-    EvolutionaryOptions, RandomSearchOptions, evolutionary_search, random_search,
+    EvolutionaryOptions, RandomSearchOptions, evolutionary_search, evolutionary_search_control,
+    random_search, random_search_control,
 };
 
 fn composition() -> Vec<(String, u32)> {
@@ -41,6 +46,45 @@ fn random_search_ranks_by_energy_per_atom() {
     }
     assert!(report.best().is_some());
     assert_eq!(report.calculator, "uff");
+}
+
+#[test]
+fn searches_honour_progress_and_cancellation() {
+    let random = RandomSearchOptions {
+        composition: composition(),
+        space_groups: vec![225],
+        n_structures: 2,
+        seed: 3,
+        relax: false,
+        ..RandomSearchOptions::new(composition(), vec![225], 2, 3)
+    };
+    let evolutionary = EvolutionaryOptions {
+        population: 2,
+        generations: 1,
+        max_steps: 1,
+        ..EvolutionaryOptions::new(composition(), vec![225], 5)
+    };
+    let token = Cancellation::new();
+    token.cancel();
+    let cancelled = RunControl::new().with_cancellation(token);
+    assert!(random_search_control(&random, &cancelled).is_err());
+    assert!(evolutionary_search_control(&evolutionary, &cancelled).is_err());
+
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert!(progress.done <= 4);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    assert_eq!(
+        random_search_control(&random, &control).unwrap(),
+        random_search(&random).unwrap()
+    );
+    assert_eq!(
+        evolutionary_search_control(&evolutionary, &control).unwrap(),
+        evolutionary_search(&evolutionary).unwrap()
+    );
+    assert!(events.load(Ordering::SeqCst) >= 2);
 }
 
 #[test]
