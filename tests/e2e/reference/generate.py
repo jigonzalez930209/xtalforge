@@ -136,34 +136,104 @@ def reciprocal_vectors(lattice: np.ndarray) -> np.ndarray:
     return np.linalg.inv(lattice).T
 
 
-def debye_waller(site, metric: np.ndarray, hkl: tuple[int, int, int]) -> float:
-    """Thermal attenuation of one site.
+def scattering_sites(structure: gemmi.SmallStructure) -> list[dict[str, object]]:
+    """Expand the sites with the CIF anisotropic tensors of each image.
 
-    ``gemmi.Site.aniso`` keeps the CIF ``U_ij`` in the crystal basis, so the
-    exponent uses the reciprocal metric tensor. Isotropic ``U_iso`` values use
-    the usual ``B s^2`` form with ``B = 8 pi^2 U``.
+    The CIF ``U_ij`` is contracted with the reciprocal cell lengths, averaged
+    over the site-symmetry operations and rotated to every P1 image, matching
+    the cctbx convention used by the Rust engine.
     """
-    aniso = site.aniso
-    if aniso is not None and aniso.nonzero():
-        h, k, l = hkl
-        u = [aniso.u11, aniso.u22, aniso.u33, aniso.u12, aniso.u13, aniso.u23]
-        exponent = (
-            h * h * metric[0, 0] * u[0]
-            + k * k * metric[1, 1] * u[1]
-            + l * l * metric[2, 2] * u[2]
-            + 2.0 * h * k * metric[0, 1] * u[3]
-            + 2.0 * h * l * metric[0, 2] * u[4]
-            + 2.0 * k * l * metric[1, 2] * u[5]
-        )
+    if not any(site.aniso.nonzero() for site in structure.sites):
+        return [
+            {
+                "element": element_of(site),
+                "occ": float(site.occ),
+                "frac": (float(site.fract.x), float(site.fract.y), float(site.fract.z)),
+                "u_star": None,
+                "u_iso": max(0.0, float(site.u_iso)),
+            }
+            for site in expanded_sites(structure)
+        ]
+    lattice = cell_matrix(structure)
+    reciprocal = reciprocal_vectors(lattice)
+    lengths = np.linalg.norm(reciprocal, axis=1)
+    operations = list(structure.spacegroup.operations())
+    images: list[dict[str, object]] = []
+    for site in structure.sites:
+        frac = np.array([site.fract.x, site.fract.y, site.fract.z], dtype=float)
+        element = element_of(site)
+        u_star = None
+        if site.aniso.nonzero():
+            a11, a22, a33 = (site.aniso.u11, site.aniso.u22, site.aniso.u33)
+            a12, a13, a23 = (site.aniso.u12, site.aniso.u13, site.aniso.u23)
+            tensor = np.array(
+                [[a11, a12, a13], [a12, a22, a23], [a13, a23, a33]], dtype=float
+            )
+            base = tensor * np.outer(lengths, lengths)
+            projected = np.zeros((3, 3))
+            count = 0
+            for operation in operations:
+                rotation = np.array(
+                    [[operation.rot[row][column] / 24.0 for column in range(3)]
+                     for row in range(3)],
+                    dtype=float,
+                )
+                translation = np.array(
+                    [operation.tran[row] / 24.0 for row in range(3)], dtype=float
+                )
+                mapped = rotation @ frac + translation
+                delta = mapped - frac
+                delta -= np.round(delta)
+                if float(np.linalg.norm(delta @ lattice)) <= 0.05:
+                    projected += rotation @ base @ rotation.T
+                    count += 1
+            u_star = projected / count if count else base
+        site_images: list[dict[str, object]] = []
+        for operation in operations:
+            rotation = np.array(
+                [[operation.rot[row][column] / 24.0 for column in range(3)]
+                 for row in range(3)],
+                dtype=float,
+            )
+            translation = np.array(
+                [operation.tran[row] / 24.0 for row in range(3)], dtype=float
+            )
+            position = rotation @ frac + translation
+            position = position - np.floor(position)
+            duplicate = False
+            for image in site_images:
+                delta = position - np.asarray(image["frac"], dtype=float)
+                delta -= np.round(delta)
+                if float(np.linalg.norm(delta @ lattice)) <= 0.05:
+                    duplicate = True
+                    break
+            if duplicate:
+                continue
+            site_images.append(
+                {
+                    "element": element,
+                    "occ": float(site.occ),
+                    "frac": (float(position[0]), float(position[1]), float(position[2])),
+                    "u_star": None if u_star is None else rotation @ u_star @ rotation.T,
+                    "u_iso": max(0.0, float(site.u_iso)),
+                }
+            )
+        images.extend(site_images)
+    return images
+
+
+def debye_waller(site: dict[str, object], reciprocal: np.ndarray, hkl: tuple[int, int, int]) -> float:
+    h = np.array(hkl, dtype=float)
+    if site["u_star"] is not None:
+        exponent = float(h @ site["u_star"] @ h)
         return math.exp(-2.0 * math.pi**2 * exponent)
-    if site.u_iso:
-        g = np.array(hkl, dtype=float) @ np.linalg.cholesky(metric)
-        return math.exp(-2.0 * math.pi**2 * float(site.u_iso) * float(g @ g))
+    if site["u_iso"]:
+        g = h @ reciprocal
+        return math.exp(-2.0 * math.pi**2 * float(site["u_iso"]) * float(g @ g))
     return 1.0
 
 
-def pxrd_peaks(lattice: np.ndarray, sites) -> list[dict[str, object]]:
-    reciprocal = reciprocal_vectors(lattice)
+def pxrd_peaks(lattice: np.ndarray, sites, reciprocal: np.ndarray) -> list[dict[str, object]]:
     wavelength = CU_KA
     d_min = wavelength / (2.0 * math.sin(math.radians(MAX_TWO_THETA / 2.0)))
     limits = [
@@ -202,16 +272,23 @@ def pxrd_peaks(lattice: np.ndarray, sites) -> list[dict[str, object]]:
             entry["hkl"] = [h, k, l]
     # Integrated intensity |F|^2 m LP with the gemmi IT92 form factors and the
     # site Debye-Waller factors, as an independent check of the relative
-    # intensities. The reciprocal metric is G* = A^-1 A^-T.
-    metric = reciprocal @ reciprocal.T
+    # intensities.
     for entry in peaks.values():
         h, k, l = entry["hkl"]
         s2 = 1.0 / (4.0 * float(entry["d"]) ** 2)
         factor = sum(
-            site.occ
-            * site.element.it92.calculate_sf(s2)
-            * debye_waller(site, metric, (h, k, l))
-            * np.exp(2j * math.pi * (h * site.fract.x + k * site.fract.y + l * site.fract.z))
+            float(site["occ"])
+            * gemmi.Element(str(site["element"])).it92.calculate_sf(s2)
+            * debye_waller(site, reciprocal, (h, k, l))
+            * np.exp(
+                2j
+                * math.pi
+                * (
+                    h * site["frac"][0]
+                    + k * site["frac"][1]
+                    + l * site["frac"][2]
+                )
+            )
             for site in sites
         )
         theta = math.radians(float(entry["two_theta"]) / 2.0)
@@ -258,7 +335,11 @@ def sample_reference(name: str, path: Path) -> dict[str, object]:
             for site in sites
         ],
         "neighbours": neighbour_reference(structure),
-        "pxrd": pxrd_peaks(lattice, sites),
+        "pxrd": pxrd_peaks(
+            lattice,
+            scattering_sites(structure),
+            reciprocal_vectors(lattice),
+        ),
     }
     return reference
 
