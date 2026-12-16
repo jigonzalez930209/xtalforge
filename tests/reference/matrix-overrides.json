@@ -5112,7 +5112,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/phase1.rs",
@@ -5127,7 +5127,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_phase1_surface.py",
@@ -5142,7 +5142,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/phase11.rs",
@@ -5157,7 +5157,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/web.rs",

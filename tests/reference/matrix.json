@@ -3177,7 +3177,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "metric": "peak positions and reflections",
       "tolerance": 0.0001,
@@ -10896,7 +10896,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "metric": "peak positions and reflections",
       "tolerance": 0.0001,
@@ -14970,7 +14970,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "metric": "typed PXRD buffers",
       "tolerance": 0.0001,
@@ -15006,7 +15006,7 @@
         "L2",
         "L3"
       ],
-      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM",
+      "reference": "pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM",
       "material_set": "catalogue materials",
       "metric": "peak positions and reflections",
       "tolerance": 0.0001,
