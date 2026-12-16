@@ -68,6 +68,17 @@ pub(crate) fn porosity<'py>(
     dict.set_item("di", report.di)?;
     dict.set_item("df", report.df)?;
     dict.set_item("dif", report.dif)?;
+    dict.set_item(
+        "mc_accessible_surface_area",
+        report.mc_accessible_surface_area,
+    )?;
+    dict.set_item("mc_asa_per_mass", report.mc_asa_per_mass)?;
+    dict.set_item("mc_accessible_volume", report.mc_accessible_volume)?;
+    dict.set_item(
+        "mc_probe_occupiable_volume",
+        report.mc_probe_occupiable_volume,
+    )?;
+    dict.set_item("mc_pov_per_mass", report.mc_pov_per_mass)?;
     Ok(dict)
 }
 
