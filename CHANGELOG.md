@@ -9,6 +9,12 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Campaign driver progress (Task 24.0.7):
+  `scripts/reference/campaign/run.py` now accepts `--tier campaign`, uses a
+  process pool and can compare through the Python binding as well as the CLI;
+  `download.py` retries transient failures and extracts the nested QMOF
+  archive. The full QMOF archive was compared (20,372 files, zero volume or
+  density differences, 578 known space-group differences, zero regressions).
 - RASPA export parity (Task 24.9.4):
   `scripts/reference/mof/raspa.py` runs the unmodified export for HKUST-1,
   MOF-5, ZIF-8, MOF-74 and UiO-66 with CH4 at 298 K and 1 bar in RASPA
