@@ -161,7 +161,7 @@ Rules:
   `target/validation/report.json`, `report.md`, the measurement log and the
   per-step logs; the `ci` tier found the reference generators and the
   validation tests.
-- [ ] 24.0.7 Committed campaign drivers
+- [x] 24.0.7 Committed campaign drivers
   Description: rewrite the 2026-11-17 campaign as committed scripts
   (`scripts/reference/campaign/`): download with checksum (CoRE MOF 2019
   Zenodo 14184621, QMOF Figshare 13147324 v18, tmQM, a seeded 2,000-file COD
@@ -184,8 +184,11 @@ Rules:
   records zero geometry failures, 10 density and 7 space-group differences,
   with 756 inputs explicitly skipped as disordered or unsupported; all
   summaries are committed under `tests/reference/campaign/`. The full CoRE
-  archive remains open because the 8 GiB guard scope terminates the
-  pymatgen-heavy process pool before completion.
+  archive was also compared: 19,081 files, zero volume or density differences
+  against gemmi, pymatgen and ASE, 590 space-group differences at
+  `symprec = 1e-3` and zero regressions; its summary is committed as
+  `tests/reference/campaign/core_mof.json`. The six campaign tests check the
+  corpus, CoRE, QMOF, tmQM and COD summary schemas and counts.
 - [ ] 24.0.8 Coverage and mutation analysis
   Description: `cargo llvm-cov` per crate with a recorded floor that can
   only rise (start from the measured value; target ≥ 85 % lines on core,
