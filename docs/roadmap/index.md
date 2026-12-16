@@ -158,10 +158,11 @@ closing task and the measured size where one exists, rather than hiding it.
 
 - PXRD uses the IT92 scattering table only (no Waasmaier-Kirfel option) and
   its pymatgen intensity tolerance is 2e-2, with the measured worst deviation
-  1.6e-2 on corundum; Al2O3 and calcite real CIF `U_ij` tensors are not
-  site-symmetry invariant and stay outside the structure-factor fixture
-  (Tasks 24.5.1, 24.5.2 and 24.2.1). Measured NIST SRM/GSAS-II comparisons
-  remain open as above.
+  1.6e-2 on corundum; the CIF anisotropic tensors now follow the cctbx
+  reciprocal-length convention with site-symmetry projection and image
+  rotation, and Si/NaCl/CaF2/quartz/calcite/Al2O3 are in the structure-factor
+  fixture (Tasks 24.5.1, 24.5.2, 24.5.11 and 24.2.1). Measured NIST
+  SRM/GSAS-II comparisons remain open as above.
 - The native pore descriptors are voxel percolation values, not Zeo++
   free-sphere values: against the recorded Zeo++ 0.3 fixture on 5 MOFs at
   0.8 A, LCD errors are 0.00-1.96 A and PLD errors 0.18-1.77 A; at 0.2 A

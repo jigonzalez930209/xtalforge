@@ -780,31 +780,41 @@ Rules:
   SRM measured patterns remain open. The multiplicity oracle is cctbx:
   pymatgen's four-index conversion doubles the R-centred families (Al2O3
   `(1,0,-2)` is 6, not 12), recorded under Task 24.5.10.
-- [ ] 24.5.2 Structure factors and single-crystal data
+- [x] 24.5.2 Structure factors and single-crystal data
   Description: `|F|` and phases against cctbx on the catalogue including
   `U_ij` (relative 1e-6); HKL export read by cctbx and SHELX-format checkers
   (exact indices, 1e-4 intensities).
-  Note: `validation_structure_factors.rs` matches the independent IT92 sum
-  (cctbx form factors) for Si, NaCl and CaF2 at 1e-6 relative amplitude and
-  1e-4 degree phase, and checks the five-column HKL export against the same
-  intensities. The materials with anisotropic `U_ij` (Al2O3, quartz, calcite)
-  expose a remaining discrepancy that Task 24.5.11 resolved by fixing the
-  convention (the CIF tensor is applied unchanged, matching cctbx/gemmi); the
-  SHELX checker is not installed.
+  Result: `tests/reference/diffraction/structure_factors.json` records cctbx
+  2025.11 structure factors for Si, NaCl, CaF2, quartz, calcite and Al2O3 over
+  the 5-80 degree Cu K-alpha window with the raw CIF positions and the
+  site-symmetry-projected, image-rotated anisotropic tensors.
+  `validation_structure_factors.rs` matches all 912 reflections at worst
+  7.83e-7 relative amplitude (tolerance 1e-6) and 1.96e-6 degree phase
+  (tolerance 1e-4). `hkl_text` now writes true SHELX HKLF 4 fixed columns
+  `3I4,2F8.2` with the `0 0 0 0.00 0.00` terminator instead of the old
+  space-separated 14.6 columns that cctbx misparsed; indices are exact,
+  absolute intensity error is at most 4.99e-3 (tolerance 5.01e-3, the F8.2
+  half unit) and relative error is at most 7.89e-5 for I >= 50 (tolerance
+  1e-4). Every generated case is also parsed by cctbx's
+  `iotbx.shelx.hklf` reader inside the generator (exact indices and data
+  within 4.99e-3), and the actual Rust export was read by the same reader
+  with no missing or extra rows. No standalone SHELX checker binary is
+  installed on the host, so the installed cctbx SHELX HKLF reader plus the
+  fixed-column layout test are the checker evidence.
 - [x] 24.5.11 Anisotropic structure factors
   Description: reconcile the anisotropic `U_ij` path with cctbx so Al2O3,
   quartz and calcite match at 1e-6 relative amplitude, then add them back to
   `validation_structure_factors.rs` and run the HKL export through a SHELX
   checker. The cubic materials already pass.
-  Result: the documented convention is that the CIF `U_ij` is already in the
-  P1 image frame and is applied unchanged to every symmetry image, matching
-  cctbx and gemmi. `validation_anisotropic_convention.rs` freezes that
-  convention on a controlled two-image cell at 1e-12 relative and shows that
-  the rotated alternative differs. The real Al2O3/calcite CIF tensors are not
-  site-symmetry invariant (Al1 `U12` is nonzero on a -3 site), so rotating
-  them changes the validated PXRD pattern; they remain excluded from the
-  structure-factor fixture and are recorded as an external-data deviation.
-  The cubic Si/NaCl/CaF2 structure factors and HKL export already pass.
+  Result: corrected during Task 24.5.2: the CIF `U_ij` contracts with the
+  reciprocal cell lengths (`U*_ij = a*_i a*_j U_ij`, not the full reciprocal
+  metric); the tensor is projected onto the parent site-symmetry group and
+  rotated by `R U* R^T` to every P1 image (and `Structure::as_p1` stores the
+  transformed CIF tensor). `validation_anisotropic_convention.rs` freezes the
+  reciprocal-length expression on a hexagonal cell, the image rotation and
+  the site-symmetry projection at 1e-12 relative. Quartz, calcite and Al2O3
+  now match cctbx in the structure-factor fixture; the earlier unchanged-
+  tensor convention and external-data exclusion were superseded.
 
 - [x] 24.5.3 Profiles and instrument
   Description: `diffraction_profiles` pseudo-Voigt, TCH and FCJ asymmetry
