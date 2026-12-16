@@ -9,6 +9,25 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Energy grids, guests and isosurface validation (Task 24.9.5):
+  `tests/reference/materials/adsorption_energy.json` (from
+  `scripts/reference/materials/adsorption_energy.py`) records the cited TraPPE,
+  Sun/Siepmann and SPC/E guest tables, Rappe et al. 1992 UFF host rows and a
+  RASPA 2.0.50 `MakeASCIGrid` for CH4 on carbon in a 32 A cube (10x10x10
+  points, cutoff 15 A, truncated unshifted LJ, zero warnings).
+  `validation_adsorption.rs` checks guest/UFF parameters exactly, compares
+  `guest_energy` with an independent direct sum for all five guests at 1,000
+  random positions and orientations within 1e-8 relative, checks all 1,000
+  charged-framework CO2 grid values at 1e-8 relative, and matches the RASPA
+  grid within 1e-5 relative. The guest table was corrected where it did not
+  match its sources: N2 now uses the central dummy charge (+0.964), H2 the
+  TraPPE three-site quadrupole (+0.47 H / -0.94 X), and SPC/E water its
+  1.0 A / 109.47 degree geometry. `isosurface` now runs classic marching
+  cubes with the scikit-image 0.26.0 BSD-3 triangle table embedded in
+  `crates/xtalforge-analysis/data/marching_cubes_tri.bin`;
+  `tests/reference/materials/isosurfaces.json` and
+  `validation_isosurface.rs` match scikit-image area and enclosed volume
+  within 1e-6 relative on three sphere grids.
 - GSAS-II neutron powder cross-check (Task 24.10.7):
   `scripts/reference/materials/neutron_powder_gsas.py` runs GSAS-II 5.7.3
   (revision 5851) on the four P1 neutron cells of `neutron_powder.json`
