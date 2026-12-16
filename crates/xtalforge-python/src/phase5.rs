@@ -61,6 +61,13 @@ pub(crate) fn porosity<'py>(
         report.percolating_directions.to_vec(),
     )?;
     dict.set_item("pore_limiting_diameter", report.pore_limiting_diameter)?;
+    dict.set_item(
+        "pore_limiting_diameter_voxel",
+        report.pore_limiting_diameter_voxel,
+    )?;
+    dict.set_item("di", report.di)?;
+    dict.set_item("df", report.df)?;
+    dict.set_item("dif", report.dif)?;
     Ok(dict)
 }
 
