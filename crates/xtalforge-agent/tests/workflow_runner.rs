@@ -8,10 +8,14 @@
 )]
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use xtalforge_agent::workflow::{
     ItemStatus, RunOptions, Workflow, WorkflowCheckpoint, expand_inputs, run_workflow,
+    run_workflow_with_control,
 };
+use xtalforge_analysis::{Cancellation, RunControl};
 
 const NACL: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 const SI: &str = include_str!("../../../tests/corpus/simple/Si.cif");
@@ -66,6 +70,33 @@ fn every_input_runs_in_deterministic_order() {
     }
     assert!(directory.join("out/NaCl.cif").is_file());
     assert!(directory.join("out/Si.cif").is_file());
+    let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
+fn workflow_run_honours_progress_and_cancellation() {
+    let directory = setup("control");
+    let token = Cancellation::new();
+    token.cancel();
+    assert!(
+        run_workflow_with_control(
+            &workflow(),
+            &options(&directory, 1),
+            &RunControl::new().with_cancellation(token)
+        )
+        .is_err()
+    );
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert_eq!(progress.stage, "workflow");
+        assert!(progress.done <= 2);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    let report =
+        run_workflow_with_control(&workflow(), &options(&directory, 2), &control).expect("run");
+    assert_eq!(report.succeeded, 2);
+    assert!(events.load(Ordering::SeqCst) >= 2);
     let _ = std::fs::remove_dir_all(&directory);
 }
 
