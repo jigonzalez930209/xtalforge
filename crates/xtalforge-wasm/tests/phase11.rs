@@ -81,10 +81,46 @@ fn structure_handle_and_typed_buffers() {
     assert_eq!(handle.cell().length(), 9);
     let supercell = handle.supercell(2, 1, 1).expect("supercell");
     assert_eq!(supercell.n_atoms().unwrap_or(0), 16);
-    assert!(!handle.ff_charges("eqeq", 0.0).expect("charges").is_undefined());
-    assert!(!handle.porosity(1.0, 1.2).expect("porosity").is_undefined());
-    assert!(handle.voronoi_json(4.0).expect("voronoi").contains("\"cells\""));
-    assert!(handle.mof_check_json().expect("mof check").contains("\"findings\""));
+    assert!(
+        !handle
+            .ff_charges("eqeq", 0.0)
+            .expect("charges")
+            .is_undefined()
+    );
+    let porosity = handle.porosity(1.0, 1.2).expect("porosity");
+    assert!(!porosity.is_undefined());
+    for field in [
+        "mc_accessible_surface_area",
+        "mc_asa_per_mass",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+        "mc_pov_per_mass",
+    ] {
+        let value = js_sys::Reflect::get(&porosity, &wasm_bindgen::JsValue::from_str(field))
+            .expect("porosity field");
+        assert!(
+            value.as_f64().is_some_and(f64::is_finite),
+            "missing {field}"
+        );
+    }
+    assert!(
+        handle
+            .mof_pores_json(1.0, 1.2)
+            .expect("mof pores")
+            .contains("\"mc_accessible_volume\"")
+    );
+    assert!(
+        handle
+            .voronoi_json(4.0)
+            .expect("voronoi")
+            .contains("\"cells\"")
+    );
+    assert!(
+        handle
+            .mof_check_json()
+            .expect("mof check")
+            .contains("\"findings\"")
+    );
     assert!(handle.wyckoff_assignments(1e-3).expect("wyckoff").length() >= 1);
     let buffers = scene_buffers(SI_CIF, "cif").expect("scene buffers");
     assert!(!buffers.is_undefined());

@@ -32,6 +32,18 @@ fn analysis_exports() {
             "missing {field}"
         );
     }
+    for field in [
+        "mc_accessible_surface_area",
+        "mc_asa_per_mass",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+        "mc_pov_per_mass",
+    ] {
+        assert!(
+            property(&metrics, field).as_f64().is_some(),
+            "missing {field}"
+        );
+    }
     let cgd =
         "CRYSTAL\nNAME pcu\nGROUP P1\nNODE A 6 0 0 0\nNODE B 6 0.5 0 0\nEDGE 0 0 0 0.5 0 0\nEND\n";
     let nets = net_invariants_info(cgd, 0.01).expect("nets");

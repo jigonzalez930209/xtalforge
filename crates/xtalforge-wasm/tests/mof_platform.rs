@@ -36,6 +36,16 @@ fn mof_check_and_pores_return_json() {
     for field in ["di", "df", "dif"] {
         assert!(pores["descriptors"][field].is_number(), "missing {field}");
     }
+    for field in [
+        "mc_asa_m2_g",
+        "mc_asa_m2_cm3",
+        "mc_accessible_volume",
+        "mc_void_fraction",
+        "mc_probe_occupiable_volume",
+        "mc_pov_per_mass",
+    ] {
+        assert!(pores["descriptors"][field].is_number(), "missing {field}");
+    }
 }
 
 #[wasm_bindgen_test]
