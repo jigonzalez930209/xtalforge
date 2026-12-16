@@ -2831,9 +2831,9 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF-5 open-metal fixture",
-      "material_set": "Si and MOF-5 catalogue cells",
-      "metric": "MOF-5 open Zn sites are listed",
+      "reference": "the MOF-5 and CoRE ADATOQ open-metal fixtures",
+      "material_set": "MOF-5 and CoRE ADATOQ catalogue cells",
+      "metric": "MOF-5 open Zn sites are listed and --criterion core reports Ag",
       "tolerance": 1e-12,
       "unit": "count",
       "tier": "ci"
@@ -5990,16 +5990,17 @@
       "symbol": "mof_open_metal_sites",
       "subtask": "24.8.3",
       "status": "done",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "test": "crates/xtalforge-mof/tests/validation_open_metal_sites.rs",
       "oracle": [
-        "L0"
+        "L0",
+        "L3"
       ],
-      "reference": "the MOF-5 fixture",
-      "material_set": "Si and MOF-5 fixtures",
-      "metric": "open metal sites report coordination and missing ligands",
-      "tolerance": 1e-12,
-      "unit": "relative",
-      "tier": "ci"
+      "reference": "CoRE MOF 2019 ASR/FSR 20241119 Has_OMS and Open_Metal_Sites columns; mofchecker 0.9.6 subset comparison",
+      "material_set": "19,081 CoRE MOF 2019 frameworks (18 committed subset)",
+      "metric": "presence and element-set disagreement fraction; every mofchecker/CoRE difference listed",
+      "tolerance": 0.01,
+      "unit": "fraction",
+      "tier": "full"
     },
     {
       "capability": "parity:mof_pores",
@@ -10213,9 +10214,9 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF-5 fixture",
-      "material_set": "Si and MOF-5 fixtures",
-      "metric": "open metal sites list is returned",
+      "reference": "the MOF-5 fixture and CoRE ADATOQ Ag case",
+      "material_set": "MOF-5 and CoRE ADATOQ fixtures",
+      "metric": "open metal sites list is returned and criterion=core reports Ag",
       "tolerance": 1e-12,
       "unit": "count",
       "tier": "ci"
@@ -14307,9 +14308,9 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF-5 fixture",
-      "material_set": "Si and MOF-5 fixtures",
-      "metric": "open metal sites array is returned",
+      "reference": "the MOF-5 fixture and CoRE ADATOQ Ag case",
+      "material_set": "MOF-5 and CoRE ADATOQ fixtures",
+      "metric": "open metal sites array is returned and criterion=core reports Ag",
       "tolerance": 1e-12,
       "unit": "count",
       "tier": "ci"

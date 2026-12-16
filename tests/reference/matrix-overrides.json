@@ -8146,11 +8146,11 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF-5 open-metal fixture",
-      "material_set": "Si and MOF-5 catalogue cells",
+      "reference": "the MOF-5 and CoRE ADATOQ open-metal fixtures",
+      "material_set": "MOF-5 and CoRE ADATOQ catalogue cells",
       "tier": "ci",
       "test": "crates/xtalforge-cli/tests/mof_platform.rs",
-      "metric": "MOF-5 open Zn sites are listed"
+      "metric": "MOF-5 open Zn sites are listed and --criterion core reports Ag"
     },
     "cli:mof solvent-remove": {
       "status": "done",
@@ -10680,16 +10680,17 @@
     },
     "parity:mof_open_metal_sites": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "relative",
+      "tolerance": 0.01,
+      "unit": "fraction",
       "oracle": [
-        "L0"
+        "L0",
+        "L3"
       ],
-      "reference": "the MOF-5 fixture",
-      "material_set": "Si and MOF-5 fixtures",
-      "tier": "ci",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
-      "metric": "open metal sites report coordination and missing ligands"
+      "reference": "CoRE MOF 2019 ASR/FSR 20241119 Has_OMS and Open_Metal_Sites columns; mofchecker 0.9.6 subset comparison",
+      "material_set": "19,081 CoRE MOF 2019 frameworks (18 committed subset)",
+      "tier": "full",
+      "test": "crates/xtalforge-mof/tests/validation_open_metal_sites.rs",
+      "metric": "presence and element-set disagreement fraction; every mofchecker/CoRE difference listed"
     },
     "python:mof_open_metal_sites": {
       "status": "done",
@@ -10698,11 +10699,11 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF-5 fixture",
-      "material_set": "Si and MOF-5 fixtures",
+      "reference": "the MOF-5 fixture and CoRE ADATOQ Ag case",
+      "material_set": "MOF-5 and CoRE ADATOQ fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-python/tests/test_mof_platform.py",
-      "metric": "open metal sites list is returned"
+      "metric": "open metal sites list is returned and criterion=core reports Ag"
     },
     "wasm:mof_open_metal_sites": {
       "status": "done",
@@ -10711,11 +10712,11 @@
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF-5 fixture",
-      "material_set": "Si and MOF-5 fixtures",
+      "reference": "the MOF-5 fixture and CoRE ADATOQ Ag case",
+      "material_set": "MOF-5 and CoRE ADATOQ fixtures",
       "tier": "ci",
       "test": "crates/xtalforge-wasm/tests/mof_platform.rs",
-      "metric": "open metal sites array is returned"
+      "metric": "open metal sites array is returned and criterion=core reports Ag"
     },
     "parity:mof_deconstruct": {
       "status": "done",
