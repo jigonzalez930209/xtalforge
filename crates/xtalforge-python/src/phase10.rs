@@ -81,12 +81,22 @@ pub(crate) fn mof_mofid(text: &str, format_hint: Option<&str>) -> PyResult<Py<Py
 
 /// Coordinatively unsaturated metals.
 #[pyfunction]
-#[pyo3(signature = (text, format_hint = None))]
-pub(crate) fn mof_open_metal_sites(text: &str, format_hint: Option<&str>) -> PyResult<Py<PyAny>> {
+#[pyo3(signature = (text, format_hint = None, criterion = "voronoi"))]
+pub(crate) fn mof_open_metal_sites(
+    text: &str,
+    format_hint: Option<&str>,
+    criterion: &str,
+) -> PyResult<Py<PyAny>> {
+    let criterion = criterion
+        .parse::<xtalforge::mof::OpenMetalCriterion>()
+        .map_err(crate::map_error)?;
     json_value(
         &xtalforge::mof::open_metal_sites(
             &load(text, format_hint)?,
-            &xtalforge::mof::OpenMetalOptions::default(),
+            &xtalforge::mof::OpenMetalOptions {
+                criterion,
+                ..xtalforge::mof::OpenMetalOptions::default()
+            },
         )
         .map_err(crate::map_error)?,
     )
