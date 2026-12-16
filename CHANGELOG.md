@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Optional threaded WebAssembly package (Tasks 23.3.4 and 12.3.5):
+  `xtalforge-wasm` gains the additive `threaded` feature and
+  `scripts/build-wasm-threaded.sh` builds `xtalforge-wasm-threaded` into
+  `pkg/threaded/` with `wasm-bindgen-rayon`, shared imported memory,
+  `initThreadPool` and the `no-bundler` worker helper on a pinned nightly
+  toolchain. `crates/xtalforge-wasm/tests/threaded.py` checks in a
+  cross-origin-isolated Chromium page that the threaded package starts two
+  Web Workers and returns identical structure, PXRD, supercell and UFF
+  results to the single-threaded package. The default packages remain
+  single-threaded.
 - GSAS-II calculated PXRD validation (Task 24.5.1):
   `scripts/reference/diffraction/pxrd_gsas.py` records GSAS-II v5.11.2
   reflection tables for all 35 materials of the reference catalogue at six
