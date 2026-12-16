@@ -79,7 +79,7 @@ repository yet; the licence and the download size must be checked before it is.
 | Phonopy example cells | phonon dispersions and DOS | BSD-3-Clause; a real phonopy 4.10 run with xtalforge UFF forces was executed on 2026-11-17; no external force-constant reference is bundled |
 | DFTB+ test suite | HSD/output coverage | LGPL-3.0 code and CC BY-SA 4.0 docs; not copied; a real DFTB+ 25.1 methane run covers the generated input and parser |
 | MOFid | MOFid/MOFkey identity | GPL tool built and run on 2026-11-17; xtalforge's documented subset still differs (see the campaign notes) |
-| RASPA2 | GCMC isotherms and Widom insertion | RASPA 2.0.50 built and run on 2026-11-17; native GCMC is not quantitatively comparable yet |
+| RASPA2 | GCMC isotherms and Widom insertion | RASPA 2.0.50 built and run on 2026-11-17; exported GCMC and Widom models agree within 3 combined standard errors (Tasks 24.9.2/24.9.4); native GCMC Ewald/Peng-Robinson parity remains open |
 | xTB benchmark sets | GFN0/GFN1/GFN2 energies and geometries | licences vary by set; the in-process methods are compared with sci-form instead |
 
 ## What the current suite does not prove
@@ -119,7 +119,12 @@ repository yet; the licence and the download size must be checked before it is.
   2.32 sigma (energy), with zero warnings (Task 24.9.4,
   `tests/reference/mof/raspa.json`). Ewald electrostatics and
   Peng-Robinson fugacity are still not implemented, so charged-guest isotherm
-  parity with RASPA's defaults in Tasks 24.9.2-24.9.3 remains open.
+  parity with RASPA's defaults in Task 24.9.3 remains open. Widom insertion
+  is separately checked against RASPA 2.0.50 on five CoRE frameworks for CH4,
+  CO2 and N2 with the same direct truncated-Coulomb/LJ model
+  (`tests/reference/mof/widom.json`; Task 24.9.2, worst 0.622 sigma Henry
+  factor and 2.699 sigma mean energy); Ewald and tail corrections remain open
+  in Task 23.2.2.
 - MOFid's external run on ABAVIJ gives `rtl` topology and a pyridine
   carboxylate linker; xtalforge's documented subset reports `unknown` and does
   not reproduce that decomposition (Task 23.2.5 / 24.8.4 open). The measured

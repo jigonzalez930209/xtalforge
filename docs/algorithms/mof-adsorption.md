@@ -120,8 +120,18 @@ the ideal-gas pressure. `tests/reference/mof/raspa.json` records the
 unmodified RASPA 2.0.50 runs on HKUST-1, MOF-5, ZIF-8, MOF-74 and UiO-66 with
 CH4 at 298 K and 1 bar. All five exit 0 with zero warnings; the largest
 loading/energy differences are 2.34 and 2.32 combined standard errors, inside
-the 3-sigma acceptance. `validation_raspa.rs` checks the fixture and the
-exported settings. Charged guests still use the direct truncated-Coulomb
-screening model documented above; Ewald and Peng-Robinson parity remain in
-Tasks 23.2.1-23.2.2 and 24.9.2-24.9.3.
+the 3-sigma acceptance. `validation_raspa.rs` checks the fixture and the exported settings. Charged
+guests still use the direct truncated-Coulomb screening model documented
+above; Ewald and Peng-Robinson parity remain open in Tasks 23.2.1-23.2.2 and
+24.9.3. The five-framework Widom comparison in Task 24.9.2 uses the same
+direct model on both sides: `tests/reference/mof/widom.json` records RASPA
+2.0.50 Widom-mode Rosenbluth weights and `<U_gh>_1-<U_h>_0` means and block
+errors for CH4, CO2 and N2 on AHOKAJ, AGUWUV, ABAVIJ, ELOFIU and IRISAD01 at
+298 K. All 15 runs finish with zero warnings, and `validation_widom.rs`
+recomputes the in-tree 50,000-insertion estimates and checks both
+observables within 3 combined standard errors (worst 0.622 sigma for the
+Henry factor and 2.699 sigma for the mean energy). The charged-probe error
+bars are huge because rare close Coulomb contacts dominate the Boltzmann
+average; the fixture records them rather than hiding the heavy-tail
+uncertainty.
 
