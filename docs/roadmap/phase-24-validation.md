@@ -901,11 +901,32 @@ Rules:
   (monoclinic) expose a subcell/supercell ambiguity, and peak drops or
   impurities can prefer a subcell; the robustness, the missing families and
   the GSAS-II M20/F_N comparison are moved to Task 24.5.13.
-- [ ] 24.5.13 Indexing robustness and figures of merit
+- [x] 24.5.13 Indexing robustness and figures of merit
   Description: resolve the orthorhombic/monoclinic subcell ambiguity, keep
   the true cell in the top five with dropped peaks and impurities, and
   compare M20/F_N with GSAS-II at 1e-3. The cubic/tetragonal/hexagonal exact
   patterns already pass in `validation_indexing.rs`.
+  Result: the `-0.0` duplicate-combination bug in the monoclinic metric
+  enumeration and the diagonal-subcell filter were fixed. The filter now drops
+  a larger cell only when the smaller cell indexes at least as many peaks with
+  no worse mean error, so the `c/2` ZnO subcell (three-quarter completeness)
+  no longer hides the true hexagonal cell. Orthorhombic and monoclinic searches
+  try peak-window offsets and order subsets to avoid weak impurity lines;
+  monoclinic solves the zero-cross-term `A, B, C` block from three lines,
+  determines `D` from a high-intensity window line, shortlists by predicted
+  reflection count and refines the top 32 cells after ranking.
+  `validation_indexing_robustness.rs` recovers LiFePO4 and gypsum on the exact
+  pattern, with every eighth peak dropped, and with dropped peaks plus three
+  inserted impurity lines, with the true lattice ranked within the top five in
+  all cases and the true ZnO cell first.
+  `scripts/reference/diffraction/indexing_gsas.py` records GSAS-II 5.11.2
+  `calc_M20` on the five golden cells
+  in `tests/reference/diffraction/indexing_fom.json`; `validation_indexing_gsas.rs`
+  matches the GSAS-II M20 convention to 1e-3 relative and the independent
+  Smith-Snyder `F_N` to 1e-3 relative. GSAS-II 5.11.2 defines
+  `M20 = Q20/(2 sum |dQ|)` without `N20` (and with its `X20` divisor) and has
+  no `F_N`; the convention difference is documented in
+  `docs/algorithms/indexing.md`.
 
 - [x] 24.5.6 Le Bail and Pawley
   Description: `powder_lebail` and `powder_pawley` against GSAS-II on the
