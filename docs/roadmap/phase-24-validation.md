@@ -177,8 +177,15 @@ Rules:
   connection failures and extracts the nested QMOF relaxed-structure archive.
   The full QMOF archive was downloaded and compared: 20,372 files, zero
   volume or density differences against gemmi, pymatgen and ASE, 578
-  space-group differences (the known 97.8 % agreement), and zero regressions
-  against the previous summary. The full CoRE, tmQM and COD runs remain open.
+  space-group differences (the known 97.8 % agreement), and zero regressions.
+  The full tmQM release was streamed through xtalforge and ASE over 108,541
+  records / 7,217,465 atoms with zero atom-count or stoichiometry differences
+  (and a 1,000-record pymatgen spot check). The seeded 2,000-file COD sample
+  records zero geometry failures, 10 density and 7 space-group differences,
+  with 756 inputs explicitly skipped as disordered or unsupported; all
+  summaries are committed under `tests/reference/campaign/`. The full CoRE
+  archive remains open because the 8 GiB guard scope terminates the
+  pymatgen-heavy process pool before completion.
 - [ ] 24.0.8 Coverage and mutation analysis
   Description: `cargo llvm-cov` per crate with a recorded floor that can
   only rise (start from the measured value; target ≥ 85 % lines on core,
