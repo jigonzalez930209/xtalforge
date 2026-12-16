@@ -6,7 +6,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 919
 - Matrix rows marked done: 919
-- Rows with at least one measurement: 95
+- Rows with at least one measurement: 99
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -195,7 +195,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 0 | - | 1e-12 document | - | not measured |
 | `cli:project pack` | cli | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `cli:provenance` | cli | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
-| `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
+| `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | NIST SRM archived measured patterns and certified cell | 4 | 2.111e-02 | 2.500e-02 | 0.84x | pass |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0 | - | 0.5 byte difference | - | not measured |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0 | - | 0.5 ring difference | - | not measured |
 | `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 0 | - | 1e-12 document | - | not measured |
@@ -393,7 +393,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:project_pack` | parity | 24.2.9 | L0 | writer bytes; Python 3.14 zipfile | 0 | - | 0.5 byte difference | - | not measured |
 | `parity:prototype_library` | parity | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:provenance` | parity | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
-| `parity:pxrd` | parity | 24.5.1 | L0, L2 | pymatgen 2026.10.24 (IT92 vs Waasmaier-Kirfel deviation) | 0 | - | 0.02 relative | - | not measured |
+| `parity:pxrd` | parity | 24.5.1 | L0, L2 | NIST SRM archived measured patterns and certified cell | 4 | 2.111e-02 | 2.500e-02 | 0.84x | pass |
 | `parity:pymatgen_adapter` | parity | 24.12.4 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:python_plugins` | parity | 24.14.7 | L0 | the plugin registry contract | 0 | - | 1e-12 class | - | not measured |
 | `parity:radial_distribution` | parity | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
@@ -639,7 +639,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `python:prototype_library` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 0 | - | 1e-12 document | - | not measured |
-| `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
+| `python:pxrd` | python | 24.5.1 | L0, L2, L3 | NIST SRM archived measured patterns and certified cell | 4 | 2.111e-02 | 2.500e-02 | 0.84x | pass |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 0 | - | 1e-12 relative | - | not measured |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0 | - | 0.002 angstrom^3 | - | not measured |
@@ -873,9 +873,9 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:project_info` | wasm | 24.14.1 | L0 | the project archive schema | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:project_pack` | wasm | 24.2.9 | L0 | writer bytes | 0 | - | 0.5 byte difference | - | not measured |
 | `wasm:prototype_library_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 0 | - | 1e-12 count | - | not measured |
-| `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
+| `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | NIST SRM archived measured patterns and certified cell | 4 | 2.111e-02 | 2.500e-02 | 0.84x | pass |
 | `wasm:pxrd_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 0 | - | 1e-12 relative | - | not measured |
-| `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
+| `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM | 0 | - | 0.0001 degree | - | not measured |
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 0 | - | 1e-09 absolute | - | not measured |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 0 | - | 1e-09 angstrom^3 | - | not measured |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 0 | - | 1e-09 relative | - | not measured |

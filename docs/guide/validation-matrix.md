@@ -195,7 +195,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:project info` | cli | 24.2.3 | L0, L2 | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24 | 1e-12 document | ci | done |
 | `cli:project pack` | cli | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `cli:provenance` | cli | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
-| `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
+| `cli:pxrd` | cli | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM | 0.0001 degree | ci | done |
 | `cli:render` | cli | 24.2.10 | L0, L1 | committed render goldens | 0.5 byte difference | ci | done |
 | `cli:rings` | cli | 24.2.8 | L0, L2 | xtalforge core ring graph | 0.5 ring difference | ci | done |
 | `cli:run` | cli | 24.13.5 | L0, L2 | yaml-test-suite da267a5c, jsonschema 4.26.0, CLI workflow runner | 1e-12 document | ci | done |
@@ -639,7 +639,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:project_read` | python | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `python:prototype_library` | python | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
 | `python:provenance` | python | 24.13.6 | L0, L2 | SHA-256 canonical JSON, CIF/extxyz/project writers | 1e-12 document | ci | done |
-| `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
+| `python:pxrd` | python | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM | 0.0001 degree | ci | done |
 | `python:pymatgen_to_structure_json` | python | 24.14.1 | L0 | pymatgen 2026.10.24 | 1e-12 relative | ci | done |
 | `python:radial_distribution` | python | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `python:radical_voronoi` | python | 24.14.1 | L1, L2 | Voro++ 0.4.5 | 0.002 angstrom^3 | ci | done |
@@ -873,9 +873,9 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:project_info` | wasm | 24.14.1 | L0 | the project archive schema | 1e-12 relative | ci | done |
 | `wasm:project_pack` | wasm | 24.2.9 | L0 | writer bytes | 0.5 byte difference | ci | done |
 | `wasm:prototype_library_info` | wasm | 24.11.7 | L0 | the prototype and substitution fixtures | 1e-12 count | ci | done |
-| `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
+| `wasm:pxrd` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM | 0.0001 degree | ci | done |
 | `wasm:pxrd_buffers` | wasm | 24.14.1 | L0 | the scene/PXRD/mesh buffer schema | 1e-12 relative | ci | done |
-| `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, NIST SRM | 0.0001 degree | ci | done |
+| `wasm:pxrd_info` | wasm | 24.5.1 | L0, L2, L3 | pymatgen XRDCalculator 2026.10.24, cctbx 2025.11, GSAS-II 5.11.2, NIST SRM | 0.0001 degree | ci | done |
 | `wasm:radial_distribution` | wasm | 24.4.5 | L2 | ASE 3.29.0 | 1e-09 absolute | ci | done |
 | `wasm:radical_voronoi` | wasm | 24.14.1 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:raman_powder_average_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
