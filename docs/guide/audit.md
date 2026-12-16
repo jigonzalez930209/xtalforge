@@ -139,7 +139,7 @@ ASE neighbour lists and geometry checks). It found and fixed:
     nodes.
 15. **ZTC and Schwarz P carbons were not sp2.** They are now the relaxed dual
     of the remeshed surface (see below); the sampled grid also gained the
-    closing plane that the marching tetrahedra need for a closed surface.
+    closing plane that the marching-cubes sampler needs for a closed surface.
 16. **Wyckoff letters used moyo's origin.** Silicon at `0, 0, 0` in origin
     choice 1 was reported as `8b`. When the input basis is the conventional one
     (or a signed axis permutation in a cubic group) the letter is now matched

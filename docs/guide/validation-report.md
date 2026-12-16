@@ -348,11 +348,11 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_defects` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_descriptors` | parity | 24.9.1 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_disorder` | parity | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
-| `parity:mof_energy_grid` | parity | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 eV | - | not measured |
-| `parity:mof_forcefield` | parity | 24.9.5 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
+| `parity:mof_energy_grid` | parity | 24.9.5 | L1, L2 | direct summation and RASPA 2.0.50 MakeASCIGrid | 0 | - | 1e-05 relative | - | not measured |
+| `parity:mof_forcefield` | parity | 24.9.5 | L0 | Rappe et al. 1992 UFF Table 1 and guest table | 0 | - | 1e-12 relative | - | not measured |
 | `parity:mof_functionalize` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_gcmc` | parity | 24.9.3 | L0 | the MOF fixtures | 0 | - | 1e-12 count | - | not measured |
-| `parity:mof_guests` | parity | 24.9.5 | L0 | the TraPPE guest table | 0 | - | 1e-12 count | - | not measured |
+| `parity:mof_guests` | parity | 24.9.5 | L0 | TraPPE/Sun/Siepmann and SPC/E parameter tables | 0 | - | 1e-12 relative | - | not measured |
 | `parity:mof_interpenetrate` | parity | 24.8.5 | L0, L1 | recorded MOF-5 and ZIF-8 catenation fixture | 0 | - | 0.5 count | - | not measured |
 | `parity:mof_mixed` | parity | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
