@@ -448,6 +448,7 @@ def test_analysis_and_hydrogens_surface() -> None:
     assert isinstance(metrics, xtalforge.PorosityReport)
     assert metrics["cell_volume"] > 0.0
     assert metrics["surface_area"] >= 0.0
+    assert metrics["pore_limiting_diameter"] == metrics["pore_limiting_diameter_voxel"] and all(isinstance(metrics[field], float) and math.isfinite(metrics[field]) for field in ("di", "df", "dif"))
     names = xtalforge.rcsr_names()
     assert "pcu" in names
     assert len(names) > 2_900

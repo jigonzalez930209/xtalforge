@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,10 @@ def test_mof_check_and_pores() -> None:
     assert isinstance(report["findings"], list)
     pores = xtalforge.mof_pores(CIF, spacing=1.5)
     assert pores["descriptors"]["lcd"] >= 0.0
+    assert pores["descriptors"]["pld"] == pores["descriptors"]["pld_voxel"]
+    for field in ("di", "df", "dif"):
+        assert isinstance(pores["descriptors"][field], float)
+        assert math.isfinite(pores["descriptors"][field])
     assert 0 <= pores["descriptors"]["channel_dimension"] <= 3
 
 
