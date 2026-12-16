@@ -1567,12 +1567,23 @@ Rules:
   adsorption within errors. L3 report against NIST ISODB isotherms.
   Result (partial): the Rust, Python and WASM GCMC rows are backed by the
   platform tests; the RASPA/NIST comparisons remain open.
-- [ ] 24.9.4 RASPA export
+- [x] 24.9.4 RASPA export
   Description: every `mof_raspa` export runs unmodified in RASPA 2.0.50
   (exit 0, no warnings about missing definitions) and gives the in-tree GCMC
   result within errors (acceptance of Task 23.2.3).
-  Result (partial): the Rust, Python and WASM RASPA export rows are backed by
-  the platform tests; the RASPA run comparison remains open.
+  Result: `scripts/reference/mof/raspa.py` writes the export for HKUST-1,
+  MOF-5, ZIF-8, MOF-74 and UiO-66 with CH4 at 298 K and 1 bar and runs it
+  unmodified. Every run exits 0 with zero warnings; the export now declares
+  the same model as the in-tree GCMC (`ChargeMethod CoulombTruncated`, 15 A
+  VDW/Coulomb cutoffs, truncated unshifted Lennard-Jones, a fixed
+  `RandomSeed`, enough unit cells for the cutoff) and both codes sum every
+  periodic image inside the cutoff. The committed fixture
+  `tests/reference/mof/raspa.json` records the RASPA/in-tree loadings, host-
+  adsorbate energies and block errors; the largest z-score is 2.34 for
+  loading and 2.32 for energy, below the 3-sigma acceptance.
+  `validation_raspa.rs` checks the fixture, the zero-warning runs and the
+  exported settings. The charged-guest isotherms remain covered by the
+  in-tree/RASPA physics tests in Tasks 24.9.2-24.9.3.
 - [x] 24.9.5 Energy grids, guests and isosurfaces
   Description: `mof_energy_grid` values against direct summation at 1,000
   random points (1e-8 relative) and RASPA grids; `mof_guests` and
