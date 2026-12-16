@@ -132,14 +132,17 @@ The crate also exposes documented geometric helpers:
   deterministic Widom insertion, dimensionless Henry coefficient, mean
   interaction energy and heat of adsorption.
 - `mof_gcmc(text, guest="CO2", temperature=298, pressures=[1,5], steps=1000,
-  seed=0)`: a Henry/Langmuir screening estimate with an ideal-gas chemical
-  potential, not a calibrated GCMC replacement for RASPA; nearly
-  pressure-independent. Rust `gcmc_isotherm`.
+  seed=0)`: seeded Metropolis grand-canonical Monte Carlo with an ideal-gas
+  chemical potential and direct truncated Coulomb/LJ sums over every periodic
+  image. It reports block errors for the loading and mean host-guest energy;
+  use RASPA when Ewald electrostatics or Peng-Robinson fugacity is required.
+  Rust `gcmc_isotherm`.
 - `mof_energy_grid(text, guest="CO2", spacing=1.0)`: guest energy grid
   summary for binding-site inspection.
-- `mof_raspa(text, guest="CO2", temperature=298, pressure=1)`: a RASPA input
-  skeleton whose runnability is not yet validated against RASPA 2.0.50 (Task
-  23.2.3).
+- `mof_raspa(text, guest="CO2", temperature=298, pressure=1)`: a complete
+  RASPA 2.x run directory. The five prepared-MOF CH4 exports run unmodified in
+  RASPA 2.0.50 with zero warnings and match the in-tree isotherm within three
+  combined standard errors (Task 24.9.4).
 - Rust names are `guests`, `force_field`, `widom_insertion`,
   `gcmc_isotherm`, `energy_grid` and `raspa_input`; CLI commands live under
   `mof adsorption`.
