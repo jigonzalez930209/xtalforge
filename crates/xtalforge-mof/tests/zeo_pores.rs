@@ -1,4 +1,4 @@
-//! Zeo++ pore comparison and regression guard (Tasks 24.9.1 and 23.2.4).
+//! Zeo++ 0.3 pore diameter parity and regression guard (Tasks 23.2.4 and 24.9.1).
 
 #![allow(
     clippy::unwrap_used,
@@ -20,29 +20,15 @@ fn root() -> PathBuf {
         .to_path_buf()
 }
 
-// Current measured deviations from Zeo++ 0.3. The task stays open until they
-// are <= 0.05 A; the test fails if they grow.
-fn baseline(file: &str) -> (f64, f64) {
-    if file.contains("HKUST-1") {
-        (1.96, 2.92)
-    } else if file.contains("MOF-5") {
-        (0.01, 5.31)
-    } else if file.contains("ZIF-8") {
-        (0.51, 6.76)
-    } else if file.contains("MOF-74") {
-        (0.76, 1.48)
-    } else {
-        (0.22, 0.12)
-    }
-}
-
 #[test]
-fn the_voxel_pld_deviation_does_not_grow() {
+fn radical_voronoi_diameters_match_zeo_plus_plus() {
     let repository = root();
     let reference =
         ReferenceFile::load(repository.join("tests/reference/mof/zeo_pores.json")).unwrap();
     reference.verify_inputs(&repository).unwrap();
-    assert_eq!(reference.cases.len(), 5);
+    let tolerance = reference.tolerance("di_A").unwrap();
+    assert_eq!(reference.tolerance("df_A").unwrap(), tolerance);
+    assert_eq!(reference.tolerance("dif_A").unwrap(), tolerance);
     let hkust = read_structure(
         &std::fs::read_to_string(repository.join("tests/corpus/prepared/HKUST-1.cif")).unwrap(),
         "cif",
@@ -51,27 +37,10 @@ fn the_voxel_pld_deviation_does_not_grow() {
     let radii = zeo_radii(&hkust).unwrap();
     assert!((radii["Cu"] - 1.4).abs() < 1e-12);
     assert!((radii["O"] - 1.52).abs() < 1e-12);
+    let mut worst_di = 0.0_f64;
+    let mut worst_df = 0.0_f64;
+    let mut worst_dif = 0.0_f64;
     for case in &reference.cases {
-        if !case["file"].as_str().unwrap().contains("ZIF-8") {
-            let file = case["file"].as_str().unwrap();
-            let text = std::fs::read_to_string(repository.join(file)).unwrap();
-            let structure = read_structure(&text, "cif").unwrap();
-            let report = pore_descriptors(
-                &structure,
-                &PoreOptions {
-                    spacing: 0.8,
-                    zeo_radii: true,
-                    ..PoreOptions::default()
-                },
-            )
-            .unwrap();
-            let di = case["di"].as_f64().unwrap();
-            let lcd_error = (report.descriptors.lcd - di).abs();
-            assert!(
-                lcd_error <= 0.05,
-                "{file}: Zeo-radius LCD error {lcd_error:.3}"
-            );
-        }
         let file = case["file"].as_str().unwrap();
         let text = std::fs::read_to_string(repository.join(file)).unwrap();
         let structure = read_structure(&text, "cif").unwrap();
@@ -79,44 +48,68 @@ fn the_voxel_pld_deviation_does_not_grow() {
             &structure,
             &PoreOptions {
                 spacing: 0.8,
+                zeo_radii: true,
                 ..PoreOptions::default()
             },
         )
         .unwrap();
+        let descriptors = &report.descriptors;
         let di = case["di"].as_f64().unwrap();
         let df = case["df"].as_f64().unwrap();
-        let lcd_error = (report.descriptors.lcd - di).abs();
+        let dif = case["dif"].as_f64().unwrap();
+        let di_error = (descriptors.di - di).abs();
+        let df_error = (descriptors.df - df).abs();
+        let dif_error = (descriptors.dif - dif).abs();
         println!(
-            "{file}: lcd {:.3} (zeo {:.3}) pld {:.3} (zeo {:.3})",
-            report.descriptors.lcd, di, report.descriptors.pld, df
+            "{file}: di {:.5} ({di:.5}) df {:.5} ({df:.5}) dif {:.5} ({dif:.5})",
+            descriptors.di, descriptors.df, descriptors.dif
         );
-        let pld_error = (report.descriptors.pld - df).abs();
-        let (lcd_base, pld_base) = baseline(file);
+        assert_eq!(descriptors.lcd, descriptors.di);
+        assert_eq!(descriptors.pld, descriptors.pld_voxel);
+        assert!(descriptors.pld_voxel.is_finite() && descriptors.pld_voxel >= 0.0);
+        assert!(
+            di_error <= tolerance,
+            "{file}: D_i error {di_error:.5} A exceeds {tolerance}"
+        );
+        assert!(
+            df_error <= tolerance,
+            "{file}: D_f error {df_error:.5} A exceeds {tolerance}"
+        );
+        assert!(
+            dif_error <= tolerance,
+            "{file}: D_if error {dif_error:.5} A exceeds {tolerance}"
+        );
+        worst_di = worst_di.max(di_error);
+        worst_df = worst_df.max(df_error);
+        worst_dif = worst_dif.max(dif_error);
         let _ = record(Measurement::new(
             "porosity",
             file,
             "L2",
             "Zeo++ 0.3 D_i",
-            "lcd_error_A",
-            lcd_error,
-            0.05,
+            "di_error_A",
+            di_error,
+            tolerance,
         ));
         let _ = record(Measurement::new(
             "porosity",
             file,
             "L2",
             "Zeo++ 0.3 D_f",
-            "pld_error_A",
-            pld_error,
-            0.05,
+            "df_error_A",
+            df_error,
+            tolerance,
         ));
-        assert!(
-            lcd_error <= lcd_base + 1e-3,
-            "{file}: LCD error {lcd_error:.3} grew past the baseline {lcd_base:.3}"
-        );
-        assert!(
-            pld_error <= pld_base + 1e-3,
-            "{file}: PLD error {pld_error:.3} grew past the baseline {pld_base:.3}"
-        );
+        let _ = record(Measurement::new(
+            "porosity",
+            file,
+            "L2",
+            "Zeo++ 0.3 D_if",
+            "dif_error_A",
+            dif_error,
+            tolerance,
+        ));
     }
+    assert_eq!(reference.cases.len(), 5);
+    let _ = (worst_di, worst_df, worst_dif);
 }
