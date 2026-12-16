@@ -175,7 +175,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `cli:mof modify mixed` | cli | 24.14.1 | L0 | the mixed-framework fixture | 1e-12 relative | ci | done |
 | `cli:mof modify stack-layers` | cli | 24.14.1 | L0 | the stacking fixture | 1e-12 relative | ci | done |
 | `cli:mof mofid` | cli | 24.14.1 | L0 | the MOFid subset | 1e-12 relative | ci | done |
-| `cli:mof open-metal-sites` | cli | 24.14.1 | L0 | the MOF-5 open-metal fixture | 1e-12 count | ci | done |
+| `cli:mof open-metal-sites` | cli | 24.14.1 | L0 | the MOF-5 and CoRE ADATOQ open-metal fixtures | 1e-12 count | ci | done |
 | `cli:mof pores` | cli | 24.14.1 | L0 | the MOF platform fixtures | 1e-12 angstrom | ci | done |
 | `cli:mof solvent-remove` | cli | 24.14.1 | L0 | the solvent-removal fixture | 1e-12 relative | ci | done |
 | `cli:mof topologies` | cli | 24.14.1 | L0 | the topology catalogue | 1e-12 count | ci | done |
@@ -357,7 +357,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:mof_mixed` | parity | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `parity:mof_mofid` | parity | 24.8.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
-| `parity:mof_open_metal_sites` | parity | 24.8.3 | L0 | the MOF-5 fixture | 1e-12 relative | ci | done |
+| `parity:mof_open_metal_sites` | parity | 24.8.3 | L0, L3 | CoRE MOF 2019 ASR/FSR 20241119 Has_OMS and Open_Metal_Sites columns; mofchecker 0.9.6 subset comparison | 0.01 fraction | full | done |
 | `parity:mof_pores` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `parity:mof_raspa` | parity | 24.9.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
 | `parity:mof_read_database` | parity | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
@@ -600,7 +600,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `python:mof_mixed` | python | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `python:mof_mofid` | python | 24.8.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
-| `python:mof_open_metal_sites` | python | 24.8.3 | L0 | the MOF-5 fixture | 1e-12 count | ci | done |
+| `python:mof_open_metal_sites` | python | 24.8.3 | L0 | the MOF-5 fixture and CoRE ADATOQ Ag case | 1e-12 count | ci | done |
 | `python:mof_pores` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `python:mof_raspa` | python | 24.9.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
 | `python:mof_read_database` | python | 24.8.7 | L0 | the MOF database fixtures | 1e-12 count | ci | done |
@@ -835,7 +835,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_mixed` | wasm | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
 | `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 1e-09 relative | ci | done |
 | `wasm:mof_mofid` | wasm | 24.8.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
-| `wasm:mof_open_metal_sites` | wasm | 24.8.3 | L0 | the MOF-5 fixture | 1e-12 count | ci | done |
+| `wasm:mof_open_metal_sites` | wasm | 24.8.3 | L0 | the MOF-5 fixture and CoRE ADATOQ Ag case | 1e-12 count | ci | done |
 | `wasm:mof_pores` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `wasm:mof_raspa` | wasm | 24.9.4 | L0 | the MOF fixtures | 1e-12 code | ci | done |
 | `wasm:mof_solvent_remove` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 count | ci | done |

@@ -16,10 +16,13 @@ xtalforge mof deconstruct ordered.cif
 xtalforge mof mofid ordered.cif
 xtalforge mof descriptors ordered.cif
 xtalforge mof open-metal-sites ordered.cif
+xtalforge mof open-metal-sites ordered.cif --criterion core
 ```
 
 `mof check` reports overlaps, fragments, valence problems, disorder, missing
-metal coordination and the charge verdict. `mof solvent-remove` removes free
+metal coordination and the charge verdict. `mof open-metal-sites` uses the
+geometric Voronoi criterion by default and the CoRE MOF 2019 plane criterion
+with `--criterion core`. `mof solvent-remove` removes free
 water, DMF, ethanol and the other formulas in the embedded table while
 keeping bound solvent and, by default, counter-ions. The deconstruction lists
 nodes, linkers, connection points and the contracted net; `mof mofid` prints
