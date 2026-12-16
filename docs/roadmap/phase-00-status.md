@@ -70,9 +70,10 @@ To close it:
 
 - **0.5.4 Python interop.** ASE `Atoms` and pymatgen `Structure` helpers need
   the public `Structure` type; they start in Phase 1 Task 1.17.2.
-- **0.5.5 threaded WASM.** The opt-in `wasm-bindgen-rayon` build is documented
-  in `docs/api/bindings.md`; it is enabled only when a threaded use case
-  exists, because it requires cross-origin isolation.
+- **0.5.5 threaded WASM.** The opt-in `wasm-bindgen-rayon` package is built by
+  `scripts/build-wasm-threaded.sh` and documented in `docs/api/bindings.md` and
+  `docs/guide/features.md` (Task 23.3.4); it requires cross-origin isolation
+  and stays opt-in.
 
 ## Closing checklist
 

@@ -279,8 +279,10 @@ duplicating.
   threaded build with `wasm-bindgen-rayon` documented; `console_error_panic_hook`
   only in debug builds. Size budget recorded and checked in CI.
   Note: web, nodejs and bundler builds work; the panic hook is debug-only; the
-  threaded build is documented as a reserved opt-in; the 200 KiB budget and
-  `scripts/check-wasm-size.sh` are in place.
+  opt-in threaded package is now built by `scripts/build-wasm-threaded.sh`
+  (Task 23.3.4) while the default package stays single-threaded; the 200 KiB
+  budget was superseded by later growth and `scripts/check-wasm-size.sh` now
+  checks the split-package budgets.
 - [x] 0.5.6 Parity matrix and shared test vectors
   `docs/api/parity.md` lists every public capability with four columns and a
   status. `scripts/check-parity.sh` compares the matrix with the actual

@@ -76,11 +76,15 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
   Description: an optional worker wrapper (`xtalforge-wasm/worker`) that runs
   heavy operations off the main thread with progress and cancellation; a Node
   entry with file helpers.
-- [ ] 12.3.5 Optional threads
+- [x] 12.3.5 Optional threads
   Description: a second WASM build with `wasm-bindgen-rayon` for browsers with
   cross-origin isolation; same results as the single-threaded build.
-  Note: still open. No `wasm-bindgen-rayon` build exists; owned now by Task
-  23.3.4.
+  Result: completed by Task 23.3.4. The additive `threaded` feature and
+  `scripts/build-wasm-threaded.sh` produce `pkg/threaded/xtalforge_wasm_threaded`
+  with shared imported memory, `initThreadPool(n)` and two-worker
+  cross-origin-isolated Chromium determinism checks in
+  `crates/xtalforge-wasm/tests/threaded.py`; the default package stays
+  single-threaded.
 
 ## Task 12.4 — Surfaces and docs
 

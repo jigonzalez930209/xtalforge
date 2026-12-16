@@ -374,10 +374,28 @@ named in the acceptance line.
   optimization, typed unknown-calculator errors, `ff_energy` object selection
   and the parity exception removal; CLI, Python and WASM build and test with
   the methods enabled.
-- [ ] 23.3.4 Optional threaded WASM build
+- [x] 23.3.4 Optional threaded WASM build
   Description: a second package built with `wasm-bindgen-rayon` for
   cross-origin-isolated pages; same results as the single-threaded build
   (determinism test). Finishes 12.3.5.
+  Result: `xtalforge-wasm` has an additive `threaded` feature (the
+  `wasm-bindgen-rayon` dependency with `no-bundler`, re-exporting
+  `initThreadPool` on `wasm32`). `scripts/build-wasm-threaded.sh` builds the
+  full `xtalforge-wasm-threaded` package into `pkg/threaded/` with nightly
+  `-Z build-std=panic_abort,std`, `+atomics,+bulk-memory,+mutable-globals`,
+  shared imported memory with a 1 GiB maximum, TLS exports and the `web`
+  target; the default packages remain single-threaded. The generated module
+  imports shared memory and creates two Web Workers through
+  `initThreadPool(2)`. `crates/xtalforge-wasm/tests/threaded.py` loads both
+  packages in a cross-origin-isolated Chromium page and verifies zero workers
+  on the default package, two workers on the threaded package, and identical
+  version, structure summary, PXRD peak list, supercell CIF and UFF energies
+  (exact JSON/number equality). The worker helper emits wasm-bindgen's legacy
+  positional-init deprecation notice on the console; it is a dependency
+  notice, not a result difference. The threaded artifact skips binaryen
+  optimization by default (42 MiB unoptimized) because `wasm-opt -Oz` on the
+  ONNX/Parquet surface exceeds the practical build time; `XTALFORGE_WASM_OPT=1`
+  opts in.
 - [ ] 23.3.5 Playground on the object API and parse-once benchmark
   Description: move `Playground*.vue` to the `Structure` handle, add the
   Phase 9 panels that are still missing (compare, deform, Voronoi, Wulff,
