@@ -6110,15 +6110,16 @@
       "symbol": "mof_widom",
       "subtask": "24.9.2",
       "status": "done",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
+      "test": "crates/xtalforge-mof/tests/validation_widom.rs",
       "oracle": [
-        "L0"
+        "L0",
+        "L2"
       ],
-      "reference": "the MOF fixtures",
-      "material_set": "Si and MOF-5 fixtures",
-      "metric": "Henry coefficient is finite",
-      "tolerance": 1e-12,
-      "unit": "mol/kg/bar",
+      "reference": "RASPA 2.0.50 Widom mode (direct truncated Coulomb/LJ, 15 A, no tail corrections)",
+      "material_set": "5 CoRE MOF 2019 frameworks x CH4, CO2, N2",
+      "metric": "max combined standard error (Henry coefficient and mean energy)",
+      "tolerance": 3.0,
+      "unit": "sigma",
       "tier": "ci"
     },
     {
