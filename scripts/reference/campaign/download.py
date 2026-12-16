@@ -14,6 +14,7 @@ Only derived numbers are committed; the archives stay in ``target/`` (rule 9).
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import gzip
 import hashlib
 import json
@@ -76,7 +77,7 @@ def safe_extract(archive: Path, destination: Path, kind: str) -> None:
             shutil.copyfileobj(source, sink, length=1 << 20)
 
 
-def download(source: dict, name: str, root: Path) -> None:
+def download(source: dict, name: str, root: Path, workers: int = 1) -> None:
     directory = root / name
     if "files_sha256" in source:
         for file_name, expected in source["files_sha256"].items():
@@ -89,10 +90,19 @@ def download(source: dict, name: str, root: Path) -> None:
         return
     if source.get("archive") == "cif-list":
         sample = json.loads((ROOT / source["sample"]).read_text())
-        for cod_id in sample["ids"]:
-            destination = directory / f"{cod_id}.cif"
-            if not destination.is_file():
-                fetch(f"{source['url']}{cod_id}.cif", destination)
+        pending = [
+            cod_id
+            for cod_id in sample["ids"]
+            if not (directory / f"{cod_id}.cif").is_file()
+        ]
+        def one(cod_id: str) -> None:
+            fetch(f"{source['url']}{cod_id}.cif", directory / f"{cod_id}.cif")
+        if workers > 1:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                list(pool.map(one, pending))
+        else:
+            for cod_id in pending:
+                one(cod_id)
         return
     suffix = ".zip" if source["archive"] == "zip" else ".tar.gz"
     archive = directory / (name + suffix)
@@ -111,6 +121,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", default=None)
     parser.add_argument("--root", default="target/campaign")
+    parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--list", action="store_true")
     arguments = parser.parse_args()
     sources = json.loads(SOURCES.read_text())["sources"]
@@ -123,7 +134,7 @@ def main() -> int:
         if name not in sources:
             print(f"unknown dataset: {name}", file=sys.stderr)
             return 2
-        download(sources[name], name, ROOT / arguments.root)
+        download(sources[name], name, ROOT / arguments.root, arguments.workers)
     return 0
 
 
