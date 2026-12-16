@@ -18,10 +18,18 @@ essential release, then `0.x.y`).
   CoRE archive is recorded at 19,081 files with zero volume/density
   differences, 590 space-group differences and zero regressions; all four
   archive summaries are committed under `tests/reference/campaign/`.
-- Widom insertion robustness (Task 24.9.2, partial):
-  the guest energy now sums every periodic image inside the cutoff and
+- Widom insertion validation (Task 24.9.2):
+  the guest energy sums every periodic image inside the cutoff and
   `mean_energy_error` is the block error of the Boltzmann-weighted mean energy
-  instead of the raw overlap-dominated samples.
+  instead of the raw overlap-dominated samples. `scripts/reference/mof/widom.py`
+  now runs RASPA 2.0.50 Widom mode with the exported force field for CH4, CO2
+  and N2 on five CoRE MOF 2019 frameworks (AHOKAJ, AGUWUV, ABAVIJ, ELOFIU and
+  IRISAD01) at 298 K, 1,000 cycles and 50,000 in-tree insertions. Both sides
+  use direct truncated Coulomb/LJ at 15 A with no tail corrections; all 15
+  runs exit 0 with zero warnings. `tests/reference/mof/widom.json` and
+  `validation_widom.rs` record both estimates and check the Henry coefficient
+  and mean energy within 3 combined standard errors (worst 0.622 sigma and
+  2.699 sigma); the large charged-probe block errors are recorded explicitly.
 - Campaign driver progress (Task 24.0.7):
   `scripts/reference/campaign/run.py` now accepts `--tier campaign`, uses a
   process pool and can compare through the Python binding as well as the CLI;
