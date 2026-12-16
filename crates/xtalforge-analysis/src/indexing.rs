@@ -10,6 +10,8 @@ mod agreement;
 mod cubic;
 mod fom;
 mod general;
+mod metric;
+mod monoclinic;
 mod ranking;
 
 pub use agreement::{
@@ -169,16 +171,11 @@ impl CellMetric {
         self.a * self.b * self.c * cosine.max(0.0).sqrt()
     }
 
-    /// `Q = 1/d^2` of a reflection, or `None` for the 000 reflection.
+    /// Reciprocal metric terms `s11, s22, s33, s12, s13, s23` and `1/V^2`.
     ///
-    /// Uses the reciprocal metric tensor, so every family (including the
-    /// oblique ones) takes the same path.
+    /// Evaluating many reflections of one cell precomputes these once.
     #[must_use]
-    pub fn reciprocal_squared(&self, hkl: [i32; 3]) -> Option<f64> {
-        if hkl == [0, 0, 0] {
-            return None;
-        }
-        let [h, k, l] = hkl.map(f64::from);
+    pub(crate) fn reciprocal_terms(&self) -> Option<[f64; 7]> {
         let alpha = self.alpha.to_radians();
         let beta = self.beta.to_radians();
         let gamma = self.gamma.to_radians();
@@ -192,14 +189,33 @@ impl CellMetric {
         let s12 = self.a * self.b * self.c * self.c * (alpha.cos() * beta.cos() - gamma.cos());
         let s13 = self.a * self.b * self.b * self.c * (alpha.cos() * gamma.cos() - beta.cos());
         let s23 = self.a * self.a * self.b * self.c * (beta.cos() * gamma.cos() - alpha.cos());
-        let q = (h * h * s11
-            + k * k * s22
-            + l * l * s33
-            + 2.0 * h * k * s12
-            + 2.0 * h * l * s13
-            + 2.0 * k * l * s23)
-            / (volume * volume);
+        Some([s11, s22, s33, s12, s13, s23, 1.0 / (volume * volume)])
+    }
+
+    /// `Q = 1/d^2` from precomputed [`reciprocal_terms`](Self::reciprocal_terms).
+    #[must_use]
+    pub(crate) fn reciprocal_squared_with(terms: [f64; 7], hkl: [i32; 3]) -> Option<f64> {
+        if hkl == [0, 0, 0] {
+            return None;
+        }
+        let [h, k, l] = hkl.map(f64::from);
+        let q = (h * h * terms[0]
+            + k * k * terms[1]
+            + l * l * terms[2]
+            + 2.0 * h * k * terms[3]
+            + 2.0 * h * l * terms[4]
+            + 2.0 * k * l * terms[5])
+            * terms[6];
         (q > 0.0 && q.is_finite()).then_some(q)
+    }
+
+    /// `Q = 1/d^2` of a reflection, or `None` for the 000 reflection.
+    ///
+    /// Uses the reciprocal metric tensor, so every family (including the
+    /// oblique ones) takes the same path.
+    #[must_use]
+    pub fn reciprocal_squared(&self, hkl: [i32; 3]) -> Option<f64> {
+        Self::reciprocal_squared_with(self.reciprocal_terms()?, hkl)
     }
 
     /// Rounded key used to merge the same cell found by several families.
@@ -378,7 +394,13 @@ pub fn index_pattern(
         ));
     }
     let found = general::index_general(peaks, wavelength, options)?;
-    let found = ranking::filter_and_rank(found, options);
+    let mut found = ranking::filter_and_rank(found, options);
+    for candidate in found.iter_mut().take(32) {
+        if let Some(refined) = metric::refine_candidate(candidate, peaks, wavelength, options) {
+            *candidate = refined;
+        }
+    }
+    found.sort_by(|first, second| ranking::rank(first, second, options.tolerance));
     let mut merged: Vec<(ReducedKey, IndexedCell)> = Vec::new();
     for candidate in found {
         let key = reduced_key(&candidate.cell);
