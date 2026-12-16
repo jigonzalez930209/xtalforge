@@ -9,6 +9,17 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- CoRE MOF 2019 open-metal-site criterion (Task 24.8.3):
+  `open_metal_sites` gains `OpenMetalCriterion::Core` (CLI `--criterion core`,
+  Python `criterion="core"`, WASM options JSON), ported from the MIT
+  `open_metal_detector` 2018.12.3 algorithm with the embedded Cordero covalent
+  radii table. The 18-framework committed CoRE subset matches the published
+  `Has_OMS` / `Open_Metal_Sites` columns exactly; the full 19,081-file archive
+  reaches 19,077/19,081 presence agreement (99.979 %) and 19,075/19,081 exact
+  element sets (99.969 %), with all six disagreements listed in
+  `tests/reference/campaign/core_mof_oms.json`. The subset fixture also records
+  mofchecker 0.9.6 and its three definition disagreements with the CoRE columns.
+  The existing geometric Voronoi criterion remains the default.
 - Measured-data source manifest (Task 24.1.5):
   `scripts/reference/materials/measured_sources.py` records seven measured
   sources (NIST SRM 640f/660c/676a, CPD PbSO4, RRUFF, GSAS-II tutorials, NIST
