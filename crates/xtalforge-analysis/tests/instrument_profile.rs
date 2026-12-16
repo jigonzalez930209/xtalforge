@@ -62,7 +62,9 @@ fn caglioti_and_tch_widths_match_the_documented_formulas() {
         + 0.078_42 * ratio.powi(4)
         + ratio.powi(5);
     let expected_fwhm = gaussian * polynomial.powf(0.2);
-    let expected_eta = 1.366_03 * ratio - 0.477_19 * ratio.powi(2) + 0.111_16 * ratio.powi(3);
+    let fraction = lorentzian / expected_fwhm;
+    let expected_eta =
+        1.366_03 * fraction - 0.477_19 * fraction.powi(2) + 0.111_16 * fraction.powi(3);
     let (fwhm, eta) = tch.width(two_theta);
     assert!((fwhm - expected_fwhm).abs() < 1e-12);
     assert!((eta - expected_eta).abs() < 1e-12);
