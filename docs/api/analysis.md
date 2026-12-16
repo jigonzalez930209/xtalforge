@@ -60,7 +60,12 @@ tetragonal, hexagonal, orthorhombic and monoclinic metric families and returns
 family, the refined `CellMetric { a, b, c, alpha, beta, gamma }`, the indexed
 peaks, `completeness`, `mean_error`, the de Wolff `m20`, the Smith-Snyder
 `f_n` and the prediction `coverage`. The search is bounded by `max_index`,
-`max_volume`, `min_completeness` and `max_evaluations`.
+`max_volume`, `min_completeness` and `max_evaluations`; orthorhombic and
+monoclinic searches try peak-window offsets to skip impurity lines, and the
+monoclinic solver separates the zero-cross-term `A, B, C` block from `D`. The
+GSAS-II 5.11.2 M20 convention is documented on the algorithm page; GSAS-II
+provides no `F_N`, so `F_N` is compared with the independent Smith-Snyder
+reference.
 
 `figures_of_merit(&cell, peaks, wavelength, tolerance)` evaluates one cell and
 `predict_reflections(&cell, max_q)` / `match_peaks(...)` expose the prediction
