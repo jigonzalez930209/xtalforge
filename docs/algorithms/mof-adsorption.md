@@ -8,8 +8,10 @@ Potoff and Siepmann 2001; Chen and Siepmann 2000), RASPA, UFF (Rappe et al.
 
 Framework atoms carry UFF Lennard-Jones parameters (`sigma = x1`,
 `epsilon = d1`) and EQeq charges from Task 4.3. Guests are the embedded
-TraPPE models: CO2 (three sites, charges +0.70/-0.35), N2 (two sites,
-+/-0.482), CH4 (one site), H2 (two sites) and SPC/E water. Mixing is
+TraPPE models: CO2 (three sites, charges +0.70/-0.35), N2 (two N sites
+with -0.482 and a central dummy X with +0.964), CH4 (one site), H2 (two H
+sites with +0.47 and a central dummy X with -0.94) and SPC/E water (SPC/E
+charges and LJ oxygen with the 1.0 A, 109.47 degree geometry). Mixing is
 Lorentz-Berthelot:
 
 ```

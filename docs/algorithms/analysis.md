@@ -107,14 +107,22 @@ accessible fraction and a positive surface area; the reference values are in
 
 ## Isosurfaces
 
-`isosurface` runs **marching tetrahedra** (six tetrahedra per grid cell) over a
-periodic scalar grid; there are no ambiguous marching-cube cases. The four
-crossings of a 2-2 sign pattern are ordered around their quadrilateral, so
-neighbouring tetrahedra share the same diagonal and the surface is watertight;
-vertices are welded by fractional position and the periodic boundaries close by
-wraparound. `TriangleMesh { vertices, triangles }` holds Cartesian vertices and
-index triples; it stores no normals. Used by the gyroid/Schwarzite carbon
-builders.
+`isosurface` runs **marching cubes** over a scalar grid: the classic
+256-case triangle table (`marching_cubes_tri.bin`, derived from scikit-image
+0.26.0's BSD-3-Clause `CASESCLASSIC` table) with linear interpolation along
+each crossed grid edge. The cell pattern treats values strictly greater than
+the isovalue as inside. `TriangleMesh { vertices, triangles }` stores three
+vertices per triangle in Cartesian coordinates and index triples; it stores no
+normals. Vertices are welded by fractional position downstream and the
+periodic boundaries close by wraparound. Used by the gyroid/Schwarzite carbon
+builders; the disordered-carbon recipe keeps a private marching-tetrahedra
+extractor because its remesher was validated on that unambiguous mesh
+topology. Validation against scikit-image 0.26.0 marching cubes is recorded in
+`tests/reference/materials/isosurfaces.json` (three sphere grids, area and
+enclosed volume within 1e-6 relative; `crates/xtalforge-analysis/tests/validation_isosurface.rs`).
+The classic table has no asymptotic-decider ambiguity resolution, so grids
+with ambiguous saddle cells can differ from scikit-image's default Lewiner
+variant; the committed validation grids avoid those cells.
 
 ## Nets
 
