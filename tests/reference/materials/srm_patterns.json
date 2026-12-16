@@ -1,0 +1,5955 @@
+{
+  "generator": "scripts/reference/materials/srm_patterns.py",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "command": "python scripts/reference/materials/srm_patterns.py",
+  "inputs": [
+    {
+      "path": "tests/reference/materials/srm_certificates.json",
+      "sha256": "f67bba78f9106fae5f2b0c1b164be725ee97b7fd59d737a23d8ea1bf8dfd8079"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "certified_position_deg": 0.0001,
+    "measured_position_deg": 0.025,
+    "zero_shift_bound_deg": 0.1
+  },
+  "cases": [
+    {
+      "id": "SRM 640f",
+      "archive": "https://data.nist.gov/od/ds/mds2-2251/srm640f_cifs_20200601a.zip",
+      "archive_sha256": "f135999e3c1639a9825b3d09c464756db569fab7d690ef028992daad8ffe0b96",
+      "patterns": [
+        {
+          "file": "cif_gen_20180612_073551.10.0.tan.cif",
+          "temperature_C": 20.455,
+          "vertical_displacement_mm": -0.01756,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42569
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28663
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10671
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11387
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35968
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01098
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93492
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68741
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06891
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51961
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87046
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180612_111150.10.0.tan.cif",
+          "temperature_C": 20.536,
+          "vertical_displacement_mm": -0.02294,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42898
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.29012
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10936
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11563
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36213
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01383
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93588
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68806
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07074
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52071
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86936
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180612_150239.10.0.tan.cif",
+          "temperature_C": 20.558,
+          "vertical_displacement_mm": -0.02045,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.4265
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28821
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10705
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11531
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35971
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.0121
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93349
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.686
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.0687
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52032
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86911
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180613_062509.10.0.tan.cif",
+          "temperature_C": 20.456,
+          "vertical_displacement_mm": -0.01595,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42616
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28679
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10635
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11385
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35976
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01051
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93342
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68768
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06972
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52073
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86893
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180613_103139.10.0.tan.cif",
+          "temperature_C": 20.547,
+          "vertical_displacement_mm": -0.02395,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42914
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.2903
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.11027
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.1174
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.3621
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01376
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.9362
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68994
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07138
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52275
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87087
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180613_151334.10.0.tan.cif",
+          "temperature_C": 20.544,
+          "vertical_displacement_mm": -0.01731,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42646
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28703
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10711
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11201
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35931
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01026
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93417
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68621
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06887
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52025
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86928
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180614_074258.10.0.tan.cif",
+          "temperature_C": 20.361,
+          "vertical_displacement_mm": -0.01526,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42495
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28621
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10567
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11344
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.3584
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01024
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93237
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68533
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06829
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51809
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86608
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180614_111857.10.0.tan.cif",
+          "temperature_C": 20.495,
+          "vertical_displacement_mm": -0.01718,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42644
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28702
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10699
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11329
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36017
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01141
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93368
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68704
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07007
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52076
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.8703
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180615_062737.10.0.tan.cif",
+          "temperature_C": 20.441,
+          "vertical_displacement_mm": -0.03415,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.43442
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.29468
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.11388
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.1211
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36652
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.0172
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93912
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.69211
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07363
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52337
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87008
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180615_100342.10.0.tan.cif",
+          "temperature_C": 20.52,
+          "vertical_displacement_mm": -0.00876,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42207
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28334
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10281
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11196
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35642
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.00907
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93227
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68486
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06728
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51816
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.8693
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180618_073945.10.0.tan.cif",
+          "temperature_C": 20.421,
+          "vertical_displacement_mm": -0.02714,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.43139
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.29155
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.11062
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11765
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36303
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01489
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93708
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68957
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07367
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52393
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87029
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180618_111550.10.0.tan.cif",
+          "temperature_C": 20.504,
+          "vertical_displacement_mm": -0.02061,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42768
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28802
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10832
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11367
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36006
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01242
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93472
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68907
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06986
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51976
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86989
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180618_145147.10.0.tan.cif",
+          "temperature_C": 20.54,
+          "vertical_displacement_mm": -0.03561,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.43553
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.29583
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.11464
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.121
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36732
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01783
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.94114
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.69276
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07409
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52411
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87306
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180619_065230.10.0.tan.cif",
+          "temperature_C": 20.441,
+          "vertical_displacement_mm": -0.01301,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42347
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.28443
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10449
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11246
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.3574
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.00886
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93277
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68595
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06859
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51851
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.8676
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180619_102830.10.0.tan.cif",
+          "temperature_C": 20.507,
+          "vertical_displacement_mm": -0.01609,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42444
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.2859
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10604
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11138
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35868
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.9326
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68575
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06769
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51884
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86929
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180619_144515.10.0.tan.cif",
+          "temperature_C": 20.521,
+          "vertical_displacement_mm": -0.01958,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.4271
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.2888
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10794
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11458
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36137
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01316
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93511
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.69069
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07126
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.5215
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87018
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180620_071548.10.0.tan.cif",
+          "temperature_C": 20.448,
+          "vertical_displacement_mm": -0.02261,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.42839
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.2888
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.10851
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11564
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36083
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.0131
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93434
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68702
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06987
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.5211
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.87036
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180620_105144.10.0.tan.cif",
+          "temperature_C": 20.524,
+          "vertical_displacement_mm": -0.00104,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.41869
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.27911
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.09871
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.1085
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35373
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.00482
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.92738
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68072
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.0656
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51601
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.867
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20180620_151551.10.0.tan.cif",
+          "temperature_C": 20.528,
+          "vertical_displacement_mm": -0.02951,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.4318
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.29261
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.11312
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.11957
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.36459
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.01657
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.93912
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.69062
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.07317
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.52206
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.8717
+            }
+          ]
+        },
+        {
+          "file": "cif_gen_20181018_115623.10.0.tan.cif",
+          "temperature_C": 20.519,
+          "vertical_displacement_mm": 0.003,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 28.41685
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 47.27761
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 56.09741
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 69.10548
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 76.35149
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 88.00315
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 94.92607
+            },
+            {
+              "hkl": [
+                4,
+                4,
+                0
+              ],
+              "observed_two_theta": 106.68155
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                1
+              ],
+              "observed_two_theta": 114.06344
+            },
+            {
+              "hkl": [
+                6,
+                2,
+                0
+              ],
+              "observed_two_theta": 127.51582
+            },
+            {
+              "hkl": [
+                5,
+                3,
+                3
+              ],
+              "observed_two_theta": 136.86479
+            }
+          ]
+        }
+      ],
+      "material": "Si",
+      "certificate_url": "https://tsapps.nist.gov/srmext/certificates/archives/640f.pdf",
+      "cell": [
+        5.431144,
+        5.431144,
+        5.431144,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "uncertainty_A": [
+        8e-06,
+        8e-06,
+        8e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wavelength_A": 1.5405929
+    },
+    {
+      "id": "SRM 660c",
+      "archive": "https://data.nist.gov/od/ds/mds2-2315/srm_660c_cifs_20201029_081700.zip",
+      "archive_sha256": "92034d06498161db365420831fe35d91ec18bad4ed17385329a1761658da2c42",
+      "patterns": [
+        {
+          "file": "660_cert_cif_mosaic_consensus_1000a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.03987,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36601
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.38991
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.44821
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.51339
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.96609
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 53.99696
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.22759
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.55794
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.7545
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.85302
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.87949
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.85485
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80102
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68052
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.65166
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67147
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.75951
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.94445
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.25528
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73407
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42196
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.81694
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.79521
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70576
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_1000b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07946,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38172
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.41309
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.47311
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53805
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.99012
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.02041
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.249
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57824
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77604
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.87321
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.89996
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87436
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.82014
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69992
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66946
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68721
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77544
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95819
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.2709
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.7474
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43348
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82905
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80427
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71364
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_100a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07877,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38105
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.41431
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.47318
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.5389
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98984
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.02128
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.25059
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57818
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77676
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.87517
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.90084
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87611
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.82202
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69996
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66949
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68755
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77652
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95927
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26995
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74654
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43491
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82821
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80297
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71553
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_100b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07596,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38154
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.41371
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.47037
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53709
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98736
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.01932
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24843
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57722
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77594
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.87243
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.8985
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87371
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.8186
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69856
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66808
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68645
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77379
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95788
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.2691
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74723
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43324
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82582
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80329
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71046
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_200a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.04605,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36056
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.39499
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.45081
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.51835
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.97035
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.00147
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.23124
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.5604
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.75811
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.85665
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88266
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.85854
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80427
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68401
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.65542
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67387
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76237
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.9463
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.25872
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73785
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42565
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.81832
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.799
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70699
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_200b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07009,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.37938
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.40837
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.46696
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53328
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.9845
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.01605
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24481
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57511
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77205
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.87014
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.89532
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87115
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.81617
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69534
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66557
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68348
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77158
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95684
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26707
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74505
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43189
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.8264
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80381
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71025
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_300a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.0705,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38169
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.41043
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.46716
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53363
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98465
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.01602
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24472
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57426
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77103
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.86968
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.89631
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87076
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.81657
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69596
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66604
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68413
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77333
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95506
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26682
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74491
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43136
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82436
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80411
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.7109
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_300b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.05766,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.3703
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.40063
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.45886
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.52603
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.97806
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.0081
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.23783
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.56678
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.7649
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.8636
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88937
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.86397
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80997
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68964
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66055
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67895
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76689
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95015
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26213
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74129
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42745
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82128
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80102
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70858
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_400a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.04183,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36183
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.39177
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.44992
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.5165
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.96709
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 53.99883
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.22907
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.55816
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.75643
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.85556
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88191
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.85614
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80284
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68199
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.65366
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67222
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76011
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.94499
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.25771
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73509
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42477
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.81643
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.79616
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.7048
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_400b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07069,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.37862
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.40858
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.46706
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53356
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98379
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.01517
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24538
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57449
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77325
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.86988
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.89624
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87107
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.8165
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69522
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66455
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68378
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77242
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95562
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26496
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74405
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43154
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.824
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80275
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71114
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_500a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.0485,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36707
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.39577
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.45373
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.51997
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.97232
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.00277
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.2322
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.56218
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.76019
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.85774
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88468
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.86023
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80592
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68588
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.656
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67513
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76363
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.9473
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.25937
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73764
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.4263
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.81869
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.79749
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70551
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_500b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.11365,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.40779
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.43601
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.49364
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.56047
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 49.01085
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.04074
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.26925
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.59767
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.79465
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.89199
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.91651
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.89199
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.83652
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.71421
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.68393
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.70065
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.78895
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.9715
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.2814
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.75947
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.44204
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.83473
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.81158
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71773
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_600a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.04428,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36242
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.39296
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.45017
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.51841
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.96938
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.0003
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.22942
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.56001
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.75686
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.85618
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88247
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.85822
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80435
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68373
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.65406
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67363
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76213
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.94614
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.25715
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73682
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42436
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.81891
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.79712
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70606
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_600b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.05452,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36936
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.39919
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.45685
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.52425
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.97534
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.00662
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.23595
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.56619
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.76307
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.86169
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88732
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.86333
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80886
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68812
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.65893
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67772
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76644
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.9488
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26083
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73907
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42589
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82155
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.7996
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70683
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_700a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.08232,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38682
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.41684
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.47589
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.54034
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.99185
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.02283
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.25247
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.58029
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77719
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.87644
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.90173
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87641
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.82136
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.7004
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.67063
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68762
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.7774
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.96009
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26986
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74788
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43448
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82757
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80558
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71193
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_700b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07176,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.37944
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.40993
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.46938
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.536
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98505
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.01632
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24679
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57515
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77198
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.86978
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.8956
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87066
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.81771
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.6957
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66656
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68458
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77268
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95567
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26732
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74485
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43155
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82486
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80242
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.7117
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_800a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07045,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38057
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.4093
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.46853
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53401
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98525
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.0162
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24625
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57539
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77177
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.86963
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.89567
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.87012
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.81666
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69723
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66724
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68492
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.77409
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95565
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26828
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74581
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43186
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82609
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80281
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71082
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_800b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.07712,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.38597
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.41218
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.47062
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.53648
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.98741
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.01949
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.24809
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.57777
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.77445
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.87239
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.89865
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.8735
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.81929
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.69695
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.66803
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.68642
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.7744
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.95791
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26924
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.74689
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.43299
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.82694
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.80403
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.71258
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_900a.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.13616,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.42202
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.45104
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.50769
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.57466
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 49.02211
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.05353
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.28128
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.61072
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.80641
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.90454
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.92892
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.90364
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.84808
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.72372
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.69393
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.71061
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.79728
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.97896
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.28971
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.76586
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.44949
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.8389
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.81527
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.72491
+            }
+          ]
+        },
+        {
+          "file": "660_cert_cif_mosaic_consensus_900b.cif",
+          "temperature_C": 20.85,
+          "vertical_displacement_mm": -0.05098,
+          "peaks": [
+            {
+              "hkl": [
+                1,
+                0,
+                0
+              ],
+              "observed_two_theta": 21.36384
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                0
+              ],
+              "observed_two_theta": 30.3975
+            },
+            {
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "observed_two_theta": 37.45524
+            },
+            {
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "observed_two_theta": 43.52077
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                0
+              ],
+              "observed_two_theta": 48.97212
+            },
+            {
+              "hkl": [
+                2,
+                1,
+                1
+              ],
+              "observed_two_theta": 54.00362
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "observed_two_theta": 63.23374
+            },
+            {
+              "hkl": [
+                3,
+                0,
+                0
+              ],
+              "observed_two_theta": 67.56339
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                0
+              ],
+              "observed_two_theta": 71.76118
+            },
+            {
+              "hkl": [
+                3,
+                1,
+                1
+              ],
+              "observed_two_theta": 75.85957
+            },
+            {
+              "hkl": [
+                2,
+                2,
+                2
+              ],
+              "observed_two_theta": 79.88581
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                0
+              ],
+              "observed_two_theta": 83.86131
+            },
+            {
+              "hkl": [
+                3,
+                2,
+                1
+              ],
+              "observed_two_theta": 87.80832
+            },
+            {
+              "hkl": [
+                4,
+                0,
+                0
+              ],
+              "observed_two_theta": 95.68675
+            },
+            {
+              "hkl": [
+                4,
+                1,
+                0
+              ],
+              "observed_two_theta": 99.6584
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                0
+              ],
+              "observed_two_theta": 103.67666
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                1
+              ],
+              "observed_two_theta": 107.76453
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                0
+              ],
+              "observed_two_theta": 111.94871
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                1
+              ],
+              "observed_two_theta": 116.26116
+            },
+            {
+              "hkl": [
+                3,
+                3,
+                2
+              ],
+              "observed_two_theta": 120.73868
+            },
+            {
+              "hkl": [
+                4,
+                2,
+                2
+              ],
+              "observed_two_theta": 130.42738
+            },
+            {
+              "hkl": [
+                5,
+                0,
+                0
+              ],
+              "observed_two_theta": 135.81971
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                0
+              ],
+              "observed_two_theta": 141.79879
+            },
+            {
+              "hkl": [
+                5,
+                1,
+                1
+              ],
+              "observed_two_theta": 148.70907
+            }
+          ]
+        }
+      ],
+      "material": "LaB6",
+      "certificate_url": "https://tsapps.nist.gov/srmext/certificates/660c.pdf",
+      "cell": [
+        4.156826,
+        4.156826,
+        4.156826,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "uncertainty_A": [
+        8e-06,
+        8e-06,
+        8e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wavelength_A": 1.5405929
+    }
+  ]
+}
