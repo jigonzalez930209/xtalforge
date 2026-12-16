@@ -116,6 +116,11 @@ export interface PorosityData {
   di: number;
   df: number;
   dif: number;
+  mc_accessible_surface_area: number;
+  mc_asa_per_mass: number;
+  mc_accessible_volume: number;
+  mc_probe_occupiable_volume: number;
+  mc_pov_per_mass: number;
 }
 
 export interface PxrdPatternData {
