@@ -122,12 +122,14 @@ closing task and the measured size where one exists, rather than hiding it.
   tmQM subset covers one complex for each of 18 metals (Sc-Ir); no published
   UFF energy exists for the 18 CoRE MOF subset and UFF energy/forces/stress on
   larger periodic cells are not cross-validated by LAMMPS (Tasks 24.7.1 and
-  24.7.10). The EQeq external program was run on one MOF-5 cell (424 charges,
-  maximum difference 1.6e-4 e); QEq/RASPA and DDEC comparisons on the CoRE
-  subset remain open (Tasks 24.7.9 and 24.7.2). LAMMPS lacks the UFF pair
-  style, so the UFF silicon/two-MOF LAMMPS elastic cross-check and measured
-  elastic L3 report remain open (Task 24.7.10); the LJ fcc analytic constants
-  and pymatgen moduli already pass.
+  24.7.10). Charge models are validated (Task 24.7.9 closed): QEq matches Open
+  Babel on five molecules within 1.2e-5 e (RASPA has no QEq), EEQ matches
+  dftd4 periodic EEQ2019 within 2.8e-8 e, and EQeq matches the authors'
+  program on all 18 CoRE frameworks within 2.1e-4 e; the DDEC6 mean absolute
+  errors (5.152 e QEq, 0.464 e EQeq) are reported rather than gated. LAMMPS
+  lacks the UFF pair style, so the UFF silicon/two-MOF LAMMPS elastic
+  cross-check and measured elastic L3 report remain open (Task 24.7.10); the
+  LJ fcc analytic constants and pymatgen moduli already pass.
 - `cctbx` is available for element tables, space groups and subgroup data;
   `cctbx`'s full maximal-subgroup list, R.I.N.G.S. primitive rings, the Khronos
   glTF validator and a SHELX checker are absent. The accepted measured
