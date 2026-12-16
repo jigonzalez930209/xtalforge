@@ -9,6 +9,13 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Campaign archives (Task 24.0.7):
+  the full tmQM release is streamed through xtalforge and ASE (108,541
+  records, 7,217,465 atoms, zero count or stoichiometry differences), and the
+  seeded COD sample records zero volume failures with its density,
+  space-group and unsupported-input exceptions explicit. The full QMOF run is
+  recorded at zero failures with 578 known space-group differences. The full
+  CoRE archive remains limited by the 8 GiB guard scope.
 - Widom insertion robustness (Task 24.9.2, partial):
   the guest energy now sums every periodic image inside the cutoff and
   `mean_energy_error` is the block error of the Boltzmann-weighted mean energy
