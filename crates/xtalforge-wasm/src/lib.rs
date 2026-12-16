@@ -16,6 +16,14 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen::prelude::*;
 
+/// Starts the shared Rayon worker pool in the optional threaded package.
+///
+/// The generated `initThreadPool(n)` JavaScript export comes from
+/// `wasm-bindgen-rayon`; it must be awaited after module initialization on a
+/// cross-origin-isolated page before calling parallel operations.
+#[cfg(all(target_arch = "wasm32", feature = "threaded"))]
+pub use wasm_bindgen_rayon::init_thread_pool;
+
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 mod agent_export;
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
