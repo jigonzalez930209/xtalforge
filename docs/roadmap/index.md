@@ -253,9 +253,9 @@ closing task and the measured size where one exists, rather than hiding it.
   (Tasks 23.3.4/12.3.5). The Python/WASM parity exceptions `ff_ir_born`,
   `render`, `script` and `trajectory` are recorded in `docs/api/parity.md`;
   Python progress callbacks/KeyboardInterrupt were closed by Task 23.3.1,
-  while the playground object-API migration and parse-once benchmark
-  (Task 23.3.5) and the split npm tier upload (Task 23.3.6, maintainer token)
-  remain open.
+  the playground object-API migration, Phase 9 panels and parse-once
+  benchmark were closed by Task 23.3.5, and the split npm tier upload
+  (Task 23.3.6, maintainer token) remains open.
 - The 919-row validation matrix records the surface existence tests (L0) for
   every export; rows whose scientific oracle is still open remain L0 or cite
   the committed fixture and are listed above. The test-strength baseline is

@@ -138,12 +138,15 @@ written from the published algorithms; any ported code is recorded in
   algorithm pages are complete for `v1.2.0`. The playground panels and the
   Playwright reference extensions are tracked as Task 9.7.2 so the release
   gate (Tasks 9.1-9.6) is not blocked by user-interface work.
-- [ ] 9.7.2 Playground views and e2e references for Phase 9
+- [x] 9.7.2 Playground views and e2e references for Phase 9
   Description: add compare, deform, Voronoi, Wulff, RDF and elastic panels to
   `docs/.vitepress/components/Playground.vue`, and extend
   `tests/e2e/reference/generate.py` with pymatgen/ASE references for the
   matcher, Voronoi volumes, coordination numbers, RDFs and elastic tensors.
-  Note: still open. The playground has the tour, structure, symmetry,
-  analysis, powder, force-field and MOF tabs but no compare, deform, Voronoi,
-  Wulff, RDF or elastic panels, and `tests/e2e/reference/reference.json` has
-  no Phase 9 rows. Owned now by Task 23.3.5.
+  Result: completed by Task 23.3.5. The `Features` tab renders the six
+  standalone `Playground*Panel.vue` components on the `Structure` handle;
+  `tests/e2e/reference/features.py` records pymatgen/ASE references in
+  `tests/e2e/reference/reference.json`, and `tests/e2e/test_features_ui.py`
+  checks each panel (matcher against `StructureMatcher`, Voronoi volumes and
+  total, cube Wulff volume/area, first RDF peak with tetrahedral coordination,
+  and pymatgen-derived elastic moduli).

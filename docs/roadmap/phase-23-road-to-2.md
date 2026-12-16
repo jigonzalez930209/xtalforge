@@ -416,11 +416,27 @@ named in the acceptance line.
   optimization by default (42 MiB unoptimized) because `wasm-opt -Oz` on the
   ONNX/Parquet surface exceeds the practical build time; `XTALFORGE_WASM_OPT=1`
   opts in.
-- [ ] 23.3.5 Playground on the object API and parse-once benchmark
+- [x] 23.3.5 Playground on the object API and parse-once benchmark
   Description: move `Playground*.vue` to the `Structure` handle, add the
   Phase 9 panels that are still missing (compare, deform, Voronoi, Wulff,
   RDF, elastic) and measure the parse-once gain in `benches/compare`.
   Finishes 9.7.2 and 12.4.1.
+  Result: `Playground.vue` parses each loaded structure once into the
+  WebAssembly `Structure` handle and sends the handle to the structure,
+  symmetry, analysis, powder, force-field, MOF and new Features panels;
+  transforms and feature operations call object methods (new handle methods
+  cover inspection, measurements, symmetry analysis, scene data, PXRD,
+  porosity, transforms, matching, deformation, Voronoi, Wulff, RDF, elastic,
+  charges, typing, minimization, vibrations and MOF checks, plus camelCase
+  aliases matching the documented object interface). Six new standalone
+  panels implement compare, deform, Voronoi, Wulff, RDF and elastic in a new
+  Features tab. `tests/e2e/reference/features.py` records pymatgen/ASE
+  references in `reference.json`; `tests/e2e/test_features_ui.py` checks all
+  six panels. `benches/compare/phase24.py` adds `parse_once` and
+  `parse_once_text`: twenty MOF-5 summary/bond calls take 197.5 ms vs
+  382.1 ms median (1.94×; minimum 196.5 vs 381.4 ms) and baseline.json
+  tracks both rows. The tutorial, object API page, playground page and
+  performance page record the change; Tasks 9.7.2 and 12.4.1 are closed.
 - [ ] 23.3.6 Split npm tiers
   Description: publish the five tier packages with the maintainer's token
   (`scripts/publish-npm-packages.sh`) and record the names in the install

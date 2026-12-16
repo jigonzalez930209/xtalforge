@@ -92,8 +92,14 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
 
 ## Task 12.4 — Surfaces and docs
 
-- [ ] 12.4.1 Parity matrix, API pages, tutorials and the playground move to
+- [x] 12.4.1 Parity matrix, API pages, tutorials and the playground move to
   the object API; benchmarks show the parse-once gain.
-  Note: the parity matrix (7 rows) and `docs/api/objects.md` are done; the
-  tutorial, playground migration and measured parse-once benchmark remain
-  open. Owned now by Task 23.3.5.
+  Result: completed by Task 23.3.5. The tutorial has an object-API section
+  (`docs/guide/tutorials.md`), `docs/api/objects.md` records the measured
+  parse-once gain, the `Structure` handle exposes the inspection, symmetry,
+  scene, transform, feature, force-field and MOF methods used by the browser
+  panels, and the playground passes the handle through every panel. The
+  `parse_once` / `parse_once_text` rows in `benches/compare/phase24.py`
+  measure 197.5 ms vs 382.1 ms median for twenty MOF-5 summary/bond calls
+  (1.94× on the validation host); `benches/compare/baseline.json` tracks
+  both rows.
