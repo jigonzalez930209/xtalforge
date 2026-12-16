@@ -4,7 +4,7 @@ import PlaygroundRefinePanel from './PlaygroundRefinePanel.vue'
 
 const props = defineProps<{
   wasm: any
-  text: string
+  structure: any
   busy: boolean
 }>()
 
@@ -72,8 +72,7 @@ const ticks = computed(() => {
 
 function calculate() {
   try {
-    pattern.value = props.wasm.pxrd_info(
-      props.text,
+    pattern.value = props.structure.pxrdPattern(
       radiation.value,
       Number(maxAngle.value),
       0.02,
@@ -86,13 +85,13 @@ function calculate() {
 }
 
 watch(
-  () => props.text,
+  () => props.structure,
   () => {
-    if (props.wasm && props.text) calculate()
+    if (props.structure) calculate()
   },
 )
 onMounted(() => {
-  if (props.wasm && props.text) calculate()
+  if (props.structure) calculate()
 })
 
 function downloadCsv() {
@@ -163,6 +162,6 @@ function downloadCsv() {
         </tbody>
       </table>
     </template>
-    <PlaygroundRefinePanel :wasm="wasm" :text="text" :busy="busy" />
+    <PlaygroundRefinePanel :wasm="wasm" :structure="structure" :busy="busy" />
   </section>
 </template>

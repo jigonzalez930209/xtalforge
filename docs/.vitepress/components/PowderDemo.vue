@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import PlaygroundRefinePanel from './PlaygroundRefinePanel.vue'
 
 const wasm = ref(null)
+const structure = ref(null)
 const text = ref('')
 const busy = ref(false)
 const error = ref('')
@@ -15,6 +16,7 @@ onMounted(async () => {
     const base = import.meta.env.BASE_URL
     const response = await fetch(`${base}samples/TiO2.cif`)
     text.value = await response.text()
+    structure.value = module.Structure.fromText(text.value, '')
   } catch (caught) {
     error.value = caught?.message ?? String(caught)
   }
@@ -25,7 +27,7 @@ onMounted(async () => {
   <div class="powder-demo">
     <p v-if="error" class="error">{{ error }}</p>
     <p v-else-if="!wasm" class="status">Loading the WebAssembly module…</p>
-    <PlaygroundRefinePanel v-if="wasm" :wasm="wasm" :text="text" :busy="busy" />
+    <PlaygroundRefinePanel v-if="wasm && structure" :wasm="wasm" :structure="structure" :busy="busy" />
   </div>
 </template>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const props = defineProps<{ wasm: any; text: string; busy: boolean }>()
+const props = defineProps<{ wasm: any; structure: any; busy: boolean }>()
 
 type Point = [number, number]
 const patternText = ref('')
@@ -43,21 +43,22 @@ async function onFile(event: Event) {
 }
 
 function run() {
-  if (!props.wasm || !patternText.value) return
+  if (!props.structure || !patternText.value) return
   running.value = true
   error.value = ''
   calculated.value = []
   try {
     const wasm = props.wasm
-    if (method.value === 'lebail') result.value = plain(wasm.powder_lebail_info(props.text, patternText.value))
+    const text = props.structure.writeFormat('cif')
+    if (method.value === 'lebail') result.value = plain(wasm.powder_lebail_info(text, patternText.value))
     if (method.value === 'pawley') {
-      result.value = plain(wasm.powder_pawley_width_info(props.text, patternText.value, 'pseudo_voigt', true, true))
+      result.value = plain(wasm.powder_pawley_width_info(text, patternText.value, 'pseudo_voigt', true, true))
       calculated.value = result.value.calculated ?? []
     }
     if (method.value === 'rietveld') {
-      result.value = plain(wasm.powder_refine_info(props.text, patternText.value, true, true, false, true, true, true, false, true))
+      result.value = plain(wasm.powder_refine_info(text, patternText.value, true, true, false, true, true, true, false, true))
     }
-    if (method.value === 'automatic') result.value = plain(wasm.powder_automatic_info(props.text, patternText.value))
+    if (method.value === 'automatic') result.value = plain(wasm.powder_automatic_info(text, patternText.value))
   } catch (caught: any) {
     error.value = caught?.code ? `${caught.code}: ${caught.message}` : String(caught?.message ?? caught)
     result.value = null

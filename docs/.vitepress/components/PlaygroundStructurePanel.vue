@@ -4,6 +4,7 @@ import type { Inspection, SceneStats } from '../playground/wasm'
 
 const props = defineProps<{
   wasm: any
+  structure: any
   text: string
   inspection: Inspection | null
   scene: SceneStats | null
