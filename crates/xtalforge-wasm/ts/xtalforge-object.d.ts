@@ -112,6 +112,10 @@ export interface PorosityData {
   asa_per_mass: number;
   percolating_directions: boolean[];
   pore_limiting_diameter: number;
+  pore_limiting_diameter_voxel: number;
+  di: number;
+  df: number;
+  dif: number;
 }
 
 export interface PxrdPatternData {
