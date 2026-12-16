@@ -34,7 +34,7 @@ Run on the same working tree:
 | Surface | Command | Result |
 |---|---|---|
 | Rust | `cargo test --workspace --all-features` | **1,456 passed, 0 failed** (303 test targets) |
-| Browser/WASM | `scripts/e2e.sh --skip-build` | **68 passed, 0 failed** |
+| Browser/WASM | `scripts/e2e.sh --skip-build` | **74 passed, 0 failed** |
 | Python | `pytest crates/xtalforge-python/tests` | **110 passed, 4 skipped** |
 | WASM | `wasm-pack test --node --release` | **58 passed, 0 failed** (14 suites) |
 | CLI/Python/WASM | `scripts/check-surfaces.sh` | **97 fields, 0 differences** |

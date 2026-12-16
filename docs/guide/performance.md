@@ -173,6 +173,18 @@ silently dropped. The xtalforge-only rows still gate regressions through
 `benches/compare/baseline.json`; the benchmark gate now tracks 15 xtalforge
 rows including all eight new Phase 24 rows.
 
+## Parse-once object handle (1.14.3 development)
+
+`benches/compare/phase24.py` adds two xtalforge rows for Task 23.3.5:
+`parse_once` parses MOF-5 once into a `Structure` handle and repeats twenty
+`summary()` + `bonds()` calls; `parse_once_text` repeats the same calls
+through the text API (one parse each). On the Xeon E5-2680 v4 validation
+host the handle took **197.5 ms median / 196.5 ms minimum** and the text API
+**382.1 ms median / 381.4 ms minimum**, a **1.94×** speed-up (both rows
+report 424 atoms, 512 bonds and 20 calls). `benches/compare/baseline.json`
+now tracks 17 xtalforge rows including these two; the playground uses the
+same handle for every panel.
+
 ## Regression gate
 
 `scripts/check-bench.sh` runs the xtalforge rows, compares each against

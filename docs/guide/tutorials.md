@@ -117,8 +117,35 @@ The disordered-carbon recipe is seeded and deterministic. It reports density,
 ring census, mean C-C and periodicity in `--json` mode. Run `info` and
 diagnostics afterwards: an unconsumed edge appears as a dangling atom.
 
+## 9. Object API and the playground
+
+```python
+from pathlib import Path
+
+import xtalforge
+
+with xtalforge.Structure.from_cif(Path("tests/corpus/cod/MOF-5.cif").read_text()) as structure:
+    assert structure.bonds()
+    cell = structure.supercell(2, 2, 2)
+    cell.write("mof5-222.cif")
+```
+
+In Python `xtalforge.Structure(cif)` and `Structure.from_cif(text)` parse
+once; `supercell`, `slab`, `bonds`, `rings`, `summary`, `positions`,
+`frac_positions`, `cell`, `numbers`, `add_hydrogens`, `ff_energy` and
+`to_dict` work on the Rust value without re-reading the file. Free functions
+still accept a `Structure` for the common operations. In the browser the
+[playground](/playground) holds the same handle: the tabs reuse one parse for
+loading, scene rendering, measurement, transforms, features (compare, deform,
+Voronoi, Wulff, RDF, elastic), force field, MOF, powder and export. The
+parse-once benchmark in `benches/compare` measures 197.5 ms median for twenty
+structure-handle summary/bond calls against 382.1 ms through the text API on
+MOF-5.
+
 ## Where to go next
 
+- [Object API and arrays](../api/objects): `Structure`, typed results and
+  typed buffers.
 - [Agent API](../api/agent): the same work as JSON verbs.
 - [Algorithms](../algorithms/): what each number means and its tolerances.
 - [Migration guide](./migration): the Crystal-Builder equivalent of each step.

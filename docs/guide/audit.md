@@ -20,10 +20,12 @@ committed; the browser never reads it.
 
 ## What the battery exercises
 
-The suite has 68 checks (49 from the first audit, plus the porosity, MOF and
+The suite has 74 checks (49 from the first audit, plus the porosity, MOF and
 refinement-panel checks against Python, the Wyckoff letter
 checks against spglib for the eight samples, the PXRD intensity
-checks for Si, NaCl, TiO2 and Fe and the guided tour). For every sample in `Si`, `NaCl`, `diamond`,
+checks for Si, NaCl, TiO2 and Fe, the guided tour and the six Phase 9
+Features-panel checks for compare, deform, Voronoi, Wulff, RDF and elastic
+against the pymatgen/ASE reference rows). For every sample in `Si`, `NaCl`, `diamond`,
 `graphene`, `TiO2`, `MFI`, `MOF-5` and `Fe` it verifies:
 
 - formula, cell volume and density against gemmi;
@@ -304,7 +306,7 @@ The surface suites on the same commit completed with no failures:
 | Python types | `mypy --strict` and `scripts/check-python-stubs.sh` | clean |
 | WASM | `wasm-pack test --node --release` | 58 passed, 0 failed (14 suites) |
 | WASM split tiers | `scripts/build-wasm-packages.sh core symmetry analysis build full` | all five packages load and exercise their tiers; 2051 / 2930 / 3229 / 2469 / 24104 KiB, all under budget |
-| Browser/WASM | `scripts/e2e.sh --skip-build` | 68 passed, 0 failed |
+| Browser/WASM | `scripts/e2e.sh --skip-build` | 74 passed, 0 failed |
 | Dependency audit | `cargo deny check` | advisories, bans, licences and sources OK after the documented `chrono` ignore |
 | Benchmarks | `scripts/check-bench.sh --reps 1` | baseline regenerated on this CPU; all seven rows within 5 % and the gate passes |
 | Docs | `npm run docs:build` | clean |
