@@ -25,7 +25,7 @@ pub(crate) enum AdsorptionAction {
         #[arg(long, default_value_t = 0)]
         seed: u64,
     },
-    /// Single-component GCMC isotherm (screening estimate, not RASPA parity).
+    /// Single-component GCMC isotherm (ideal-gas chemical potential, direct truncated Coulomb/LJ).
     Gcmc {
         path: String,
         #[arg(long, default_value = "CO2")]
@@ -48,7 +48,7 @@ pub(crate) enum AdsorptionAction {
         #[arg(long, default_value_t = 1.0)]
         spacing: f64,
     },
-    /// Write a RASPA input skeleton (runnability not yet validated).
+    /// Write a complete RASPA 2.x run directory.
     Raspa {
         path: String,
         #[arg(long, default_value = "CO2")]

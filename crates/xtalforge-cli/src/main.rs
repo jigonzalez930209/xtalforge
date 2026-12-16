@@ -104,7 +104,7 @@ pub(crate) struct CliError {
 }
 
 /// Category derived from a stable error code when the originating crate is
-/// not available to carry its own [`Error::category`].
+/// not available to carry its own [`xtalforge::core::Error::category`].
 fn category_for_code(code: &str) -> &'static str {
     match code {
         "invalid_input" | "invalid_argument" | "unknown_verb" | "unknown_document"
