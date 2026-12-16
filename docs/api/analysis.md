@@ -146,21 +146,27 @@ cubes for area and enclosed volume (Task 24.9.5).
 distance grid and returns `PorosityReport { probe_radius, spacing,
 accessible_volume, probe_occupiable_volume, pov_per_mass, surface_area,
 asa_per_mass, percolating_directions, pore_limiting_diameter,
-pore_limiting_diameter_voxel, di, df, dif }`. The voxel quantities
-(`pore_limiting_diameter`, its explicit alias `pore_limiting_diameter_voxel`,
-accessible volume, surface area and channel directions) are grid estimates.
-`di`, `df` and `dif` are Zeo++ 0.3 `-res` `D_i` (largest included sphere),
-`D_f` (largest free sphere) and `D_if` (included sphere along a free path),
-computed by `zeo_pore_geometry(structure, radii)` from the periodic radical
-Voronoi network (`ZeoPoreGeometry { di, df, dif }`). A single-atom P1 cell
-falls back to the grid estimates. The percolation test is a periodic union-find
-over the samples where the probe fits; a direction counts when one component
-reaches both opposite faces. `porosity_report`, Python `porosity` and WASM
+pore_limiting_diameter_voxel, di, df, dif, mc_accessible_surface_area,
+mc_asa_per_mass, mc_accessible_volume, mc_probe_occupiable_volume,
+mc_pov_per_mass }`. The voxel quantities (`pore_limiting_diameter`, its
+explicit alias `pore_limiting_diameter_voxel`, accessible volume, surface area
+and channel directions) are grid estimates. `di`, `df` and `dif` are Zeo++
+0.3 `-res` `D_i` (largest included sphere), `D_f` (largest free sphere) and
+`D_if` (included sphere along a free path), computed by
+`zeo_pore_geometry(structure, radii)` from the periodic radical Voronoi
+network (`ZeoPoreGeometry { di, df, dif }`). A single-atom P1 cell falls back
+to the grid estimates. The percolation test is a periodic union-find over the
+samples where the probe fits; a direction counts when one component reaches
+both opposite faces. `porosity_report`, Python `porosity` and WASM
 `porosity_info` return the same fields, and `xtalforge analysis porosity`
-prints them. The probe-occupiable volume equals the accessible volume in this
-voxel model; Monte-Carlo ASA/AV/POAV following Zeo++'s sphere union remains
-open in Task 23.2.4, and `pore_limiting_diameter` becomes the Zeo++ value only
-in 2.0.
+prints them. The probe-occupiable volume equals the accessible volume in the
+voxel model; the `mc_*` quantities are the Zeo++-style Monte-Carlo estimates
+from `monte_carlo_porosity(structure, radii, &MonteCarloPorosityOptions)`
+(1000 randomized Fibonacci directions per atom, 100000 uniform cell samples,
+seed 1 by default; `MonteCarloPorosity { accessible_surface_area,
+accessible_volume, probe_occupiable_volume }`). `pore_limiting_diameter`
+becomes the Zeo++ value only in 2.0. Pocket-excluded channel classification
+and the 100-framework CoRE campaign remain open in Task 24.9.1.
 
 ## Distance grid
 
