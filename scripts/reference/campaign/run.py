@@ -296,7 +296,7 @@ def tool_versions() -> dict[str, str]:
     import importlib.metadata
 
     versions = {}
-    for distribution in ("gemmi", "spglib", "ase", "pymatgen"):
+    for distribution in ("gemmi", "spglib", "ase", "pymatgen", "xtalforge"):
         try:
             versions[distribution] = importlib.metadata.version(distribution)
         except importlib.metadata.PackageNotFoundError:
