@@ -678,19 +678,26 @@ essential release, then `0.x.y`).
   Lorentz-polarization factors match their analytic laws at 1e-12, and the
   seven presets are checked against their documented coefficients. GSAS-II
   point-by-point profiles are tracked as Task 24.5.12.
-- Anisotropic U convention (Task 24.5.11): the CIF tensor is applied unchanged
-  to every P1 image, matching cctbx/gemmi; a controlled two-image test freezes
-  the convention. The non-symmetry-invariant Al2O3/calcite CIF tensors remain
-  an external-data deviation.
-- Anisotropic structure-factor reference (Task 24.5.11): an image rotation
-  `R U R^T` was implemented and proved analytically, but it changes the
-  validated Al2O3 PXRD pattern (17 to 24 reflections) because the CIF tensor
-  convention is not settled; the rotation was reverted until a validated
-  anisotropic oracle exists.
-- Single-crystal structure factors (Task 24.5.2): Si, NaCl and CaF2 match
-  the independent IT92 sum with cctbx form factors at 1e-6 relative
-  amplitude and 1e-4 degree phase, and the HKL export is checked against the
-  same intensities. Anisotropic U_ij cases are recorded under Task 24.5.11.
+- Anisotropic U convention (Tasks 24.5.2/24.5.11): the CIF `U_ij` is converted
+  with the reciprocal cell lengths (`a*, b*, c*`), projected onto the parent
+  site-symmetry group and rotated (`R U* R^T`) to every P1 image, matching
+  cctbx. `Structure::as_p1` stores the projected and rotated tensor on
+  each P1 site; PXRD, Rietveld, neutron, electron and single-crystal structure
+  factors share the corrected path. `validation_anisotropic_convention.rs`
+  freezes the hexagonal reciprocal-length expression, image rotation and
+  site-symmetry projection at 1e-12 relative. The earlier unchanged-tensor
+  convention and the claim that Al2O3/calcite were external-data deviations
+  are superseded.
+- Single-crystal structure factors (Task 24.5.2):
+  `tests/reference/diffraction/structure_factors.json` now covers Si, NaCl,
+  CaF2, quartz, calcite and Al2O3 with cctbx 2025.11 IT92 structure factors;
+  `validation_structure_factors.rs` matches 912 reflections at worst 7.83e-7
+  relative amplitude and 1.96e-6 degree phase. `hkl_text` now writes true
+  SHELX HKLF 4 fixed columns `3I4,2F8.2` with the `0 0 0 0.00 0.00`
+  terminator (the old space-separated 14.6 columns were misparsed by cctbx);
+  the cctbx `iotbx.shelx.hklf` reader recovers exact indices and intensities
+  within 0.005 (1e-4 relative for I >= 50). The end-to-end PXRD reference was
+  updated to the same convention.
 - Rhombohedral/trigonal PXRD multiplicity (Task 24.5.10): the engine's
   `h @ R^-1` reciprocal orbit is correct; cctbx and spglib confirm 6 for
   Al2O3 `(1,0,-2)`, while pymatgen's four-index conversion doubles it to 12.
