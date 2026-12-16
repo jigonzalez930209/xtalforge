@@ -1564,7 +1564,11 @@ Rules:
   and N2: `K_H` and `<U>` within 3 combined standard errors (acceptance of
   Task 23.2.2).
   Result (partial): the Rust, Python and WASM Widom rows are backed by the
-  platform tests; the RASPA comparison remains open.
+  platform tests. Guest energies now sum every periodic image inside the
+  cutoff, and `mean_energy_error` is the block error of the Boltzmann-weighted
+  mean instead of the raw sample energies (which are dominated by close
+  overlaps). The RASPA five-framework comparison for CH4, CO2 and N2 remains
+  open.
 - [ ] 24.9.3 Grand-canonical Monte Carlo
   Description: `mof_gcmc` after Task 23.2.1: L1 ideal-gas box (`<N> =
   βfV`) and a Langmuir single-site lattice (`θ = KP/(1 + KP)`) within 3

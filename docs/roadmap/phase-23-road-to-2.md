@@ -175,8 +175,9 @@ named in the acceptance line.
   Acceptance: Phase 24.9.3 (ideal-gas box, Langmuir lattice, RASPA on
   HKUST-1/CO2, IRMOF-1/CH4 and ZIF-8/CH4 within 3 combined standard errors).
 - [ ] 23.2.2 Widom insertion and Henry coefficient parity
-  Note: block-average `henry_error` and `mean_energy_error` shipped on
-  2026-12-10; the RASPA five-framework comparison of 24.9.2 is still open.
+  Note: block-average `henry_error` and the Boltzmann-weighted
+  `mean_energy_error` shipped on 2026-12-10; the RASPA five-framework
+  comparison of 24.9.2 is still open.
   Description: Ewald for charged probes, tail corrections, blocking-based
   error bars, the same cutoff/shift conventions as RASPA (configurable).
   Acceptance: Phase 24.9.2 (`K_H` and `<U>` within 3 standard errors of
