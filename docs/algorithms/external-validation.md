@@ -73,14 +73,25 @@ repository yet; the licence and the download size must be checked before it is.
 | tmQM (full release) | transition-metal geometries | MIT repository licence; 108,541 complexes / 7.2 M atoms validated on 2026-11-17, not redistributed |
 | QMOF (full archive) | quantum MOF geometries and properties | CC BY 4.0; 20,372 CIFs validated on 2026-11-17, not redistributed |
 | Materials Project | structures, phonons, elastic constants | terms page returned 403 and an API key is required; licence not verified, not bundled |
-| NIST SRM 640/660 | PXRD line positions and instrument profiles | certified reference material; redistribution terms not verified, not bundled |
-| RRUFF | mineral XRD/Raman references | non-commercial terms; not bundled |
+| NIST SRM 640f/660c/676a | PXRD line positions and instrument profiles | NIST Standard Reference Material certificates: US Government work; certified cells and values are recorded in `tests/reference/materials/srm_certificates.json`, certificate PDFs are fetched on demand and not redistributed |
+| CPD PbSO4 round robin | measured X-ray and neutron Rietveld patterns | GSAS-II open-source licence for the distributed test inputs (UChicago Argonne); IUCr CPD round-robin research data are not redistributed; on-demand URLs in `measured_sources.json` |
+| RRUFF quartz, calcite and corundum | measured XRD/Raman references | free for research and non-commercial use; redistribution requires permission; not bundled |
+| GSAS-II tutorial data | measured powder patterns | GSAS-II open-source licence (UChicago Argonne); not redistributed; `measured_sources.json` records the tutorial URL |
+| NIST ISODB (SRD-205) | HKUST-1, MOF-5, ZIF-8 and UiO-66 CO2/CH4/N2 isotherms | NIST/ARPA-E public database, citation required; not redistributed; API access recorded in `measured_sources.json` |
+| IZA framework data | ring sizes, T-atom counts and topology codes | IZA Structure Commission database, free academic access with citation; not redistributed; the simplified LTA/FAU/SOD CIFs remain the compact validation subset |
+| MAGNDATA | magnetic structures via download | Bilbao Crystallographic Server free academic access with citation; 46 entries are committed with their citations and the full catalogue is downloaded on demand |
 | AMCSD | mineral structures and powder patterns | public-domain status not verified; not bundled |
 | Phonopy example cells | phonon dispersions and DOS | BSD-3-Clause; a real phonopy 4.10 run with xtalforge UFF forces was executed on 2026-11-17; no external force-constant reference is bundled |
 | DFTB+ test suite | HSD/output coverage | LGPL-3.0 code and CC BY-SA 4.0 docs; not copied; a real DFTB+ 25.1 methane run covers the generated input and parser |
 | MOFid | MOFid/MOFkey identity | GPL tool built and run on 2026-11-17; xtalforge's documented subset still differs (see the campaign notes) |
 | RASPA2 | GCMC isotherms and Widom insertion | RASPA 2.0.50 built and run on 2026-11-17; exported GCMC and Widom models agree within 3 combined standard errors (Tasks 24.9.2/24.9.4); native GCMC Ewald/Peng-Robinson parity remains open |
 | xTB benchmark sets | GFN0/GFN1/GFN2 energies and geometries | licences vary by set; the in-process methods are compared with sci-form instead |
+
+`scripts/reference/materials/measured_sources.py --list` prints the curated
+licence/access catalogue and `--download <id>` fetches direct files into
+`target/measured/<id>/`; no measured file is committed unless the table says
+so. The NIST SRM certified cells and certificate values are committed as
+derived facts and checked by `validation_pxrd_srm.rs`.
 
 ## What the current suite does not prove
 
