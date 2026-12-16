@@ -125,7 +125,7 @@ The crate also exposes documented geometric helpers:
 
 ### Adsorption
 
-- `mof_guests()`: the embedded TraPPE CO2, N2, CH4, H2 and H2O models.
+- `mof_guests()`: the embedded TraPPE CO2, N2, CH4 and H2 models plus SPC/E H2O.
 - `mof_forcefield(text)`: UFF host parameters, EQeq framework charges and
   Lorentz-Berthelot mixing.
 - `mof_widom(text, guest="CO2", temperature=298, samples=1000, seed=0)`:

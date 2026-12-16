@@ -120,10 +120,11 @@ unique, several are an ambiguous set, and none gives the nearest candidates.
 ## Isosurfaces
 
 `isosurface(&Grid3, value)` extracts a `TriangleMesh { vertices, triangles }`
-with marching tetrahedra (six tetrahedra per cell, no ambiguous marching-cube
-cases). The four crossings of a 2-2 sign pattern are ordered around their
-quadrilateral, so adjacent tetrahedra share the same diagonal and the surface
-is watertight. It rejects grids with fewer than two samples along an axis.
+with marching cubes: the classic 256-case triangle table with linear edge
+interpolation. Each triangle carries its own three vertices; values equal to
+the isovalue count as outside the surface. It rejects grids with fewer than
+two samples along an axis. Validated against scikit-image 0.26.0 marching
+cubes for area and enclosed volume (Task 24.9.5).
 
 ## Porosity report
 
