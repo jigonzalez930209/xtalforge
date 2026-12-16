@@ -71,16 +71,24 @@ The Debye-Waller factor is
 T(hkl) = exp(-2 pi^2 sum_ij h_i h_j a_i^* a_j^* U_ij)
 ```
 
-with `U_ij` in Angstrom squared. A site with only `U_iso` keeps the isotropic
-form `exp(-8 pi^2 U_iso sin^2 theta / lambda^2)`. Rietveld and the
-single-crystal structure factors read the same tensor.
+with `U_ij` in Angstrom squared and `a_i^*` the reciprocal cell lengths
+(`|a*|, |b*|, |c*|`, not the full reciprocal metric). The dimensionless
+tensor `U*_ij = a_i^* a_j^* U_ij` is projected onto the parent site's
+site-symmetry operations and rotated with `R U* R^T` (direct fractional
+rotation `R`) to each P1 image, matching cctbx. A site with only `U_iso`
+keeps the isotropic form `exp(-8 pi^2 U_iso sin^2 theta / lambda^2)`.
+Rietveld, PXRD and the single-crystal structure factors read the same tensor,
+and `Structure::as_p1` stores the projected and rotated CIF tensor on each P1
+site.
 
 ## Single crystal and HKL
 
 `structure_factors` returns `h, k, l, |F|, F_real, F_imag, phase, d` for every
-reflection in a `d` range. `write_hkl` emits the SHELX HKLF 4 layout.
-`electron_diffraction` builds the same reflections with electron form factors
-and returns the kinematic intensities.
+reflection in a `d` range. `write_hkl` emits the SHELX HKLF 4 fixed-column
+layout `3I4,2F8.2` (`h k l F^2 sigma(F^2)`) with the `0 0 0 0.00 0.00`
+terminator; `hkl_text` returns the same text. `electron_diffraction` builds
+the same reflections with electron form factors and returns the kinematic
+intensities.
 
 ## Refinable parameters
 
@@ -93,9 +101,16 @@ the old option structs remain valid and keep the `1.6.0` defaults.
 - Synthetic patterns with a known `U, V, W` recover the widths within 1e-3.
 - A pseudo-Voigt with `eta = 1` equals the Lorentzian and `eta = 0` the
   Gaussian within 1e-9.
-- Anisotropic and isotropic Debye-Waller agree for a diagonal `U_ij` equal to
-  `U_iso`.
-- HKL round trips keep the reflection list and phases.
+- The anisotropic Debye-Waller factor matches the CIF reciprocal-length
+  expression on a hexagonal cell at 1e-12 relative; in an orthogonal cell a
+  diagonal `U_ij` equal to `U_iso` agrees with the isotropic form. Site-symmetry
+  projection and image rotation (`R U* R^T`) are frozen on controlled cells.
+- Si, NaCl, CaF2, quartz, calcite and corundum structure factors match cctbx
+  (IT92 form factors, site-symmetry projection and image rotation) at worst
+  7.8e-7 relative amplitude and 2.0e-6 degree phase; the HKLF4 export uses
+  28-character fixed columns, the terminator, exact indices and intensities
+  read by cctbx's `iotbx.shelx.hklf` reader within 0.005 (1e-4 relative for
+  I >= 50).
 - Neutron and electron patterns are checked against the bundled constants and
   the analytic two-atom interference.
 - GSAS-II v5.11.2 profile functions: pseudo-Voigt values within 5.1e-7

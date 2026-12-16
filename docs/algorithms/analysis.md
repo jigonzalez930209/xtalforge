@@ -28,9 +28,11 @@ are kept in `Pattern::reflections`.
 Validation: the rutile pattern from Crystal-Builder/rietx and the NaCl
 calculated pattern (`tests/golden/phase-7`, corpus tests). The profile is a
 model, not an instrument: the FWHM is an input (one Gaussian of unit area, no
-Caglioti width) and no axial divergence or sample broadening is applied. An
-isotropic `U_iso` enters as `exp(-8 pi^2 U s^2)`; anisotropic parameters and
-anomalous scattering are ignored.
+Caglioti width) and no axial divergence or sample broadening is applied. The
+Debye-Waller factor uses the site's isotropic `U_iso` (`exp(-8 pi^2 U s^2)`)
+or the CIF anisotropic `U_ij` tensor with site-symmetry projection and image
+rotation (see the [diffraction model](./diffraction-model.md)); anomalous
+scattering is ignored.
 
 The atomic scattering factors are the neutral-atom International Tables
 Vol. C (1992) Table 6.1.1.4 fit, `f(s) = sum a_i exp(-b_i s^2) + c`, embedded
