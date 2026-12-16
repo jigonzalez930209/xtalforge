@@ -57,23 +57,41 @@ fn structure_factors_match_cctbx_and_the_hkl_export() {
     let amplitude_tolerance = reference.tolerance("amplitude_relative").unwrap();
     let phase_tolerance = reference.tolerance("phase_deg").unwrap();
     let intensity_tolerance = reference.tolerance("intensity_relative").unwrap();
+    let export_absolute_tolerance = reference.tolerance("hkl_intensity_absolute").unwrap();
     let mut worst_amplitude = 0.0_f64;
     let mut worst_phase = 0.0_f64;
-    let mut worst_export = 0.0_f64;
+    let mut worst_export_absolute = 0.0_f64;
+    let mut worst_export_relative = 0.0_f64;
     for case in &reference.cases {
         let file = case["file"].as_str().unwrap();
         let text = std::fs::read_to_string(repository.join(file)).unwrap();
         let structure = read_cif(&text).unwrap();
         let wavelength = case["wavelength"].as_f64().unwrap();
-        let factors = structure_factors(
-            &structure,
-            &StructureFactorOptions {
-                radiation: RadiationSource::xray(wavelength).unwrap(),
-                two_theta_range: [5.0, 80.0],
-                min_amplitude: 0.0,
-            },
-        )
-        .unwrap();
+        let options = StructureFactorOptions {
+            radiation: RadiationSource::xray(wavelength).unwrap(),
+            two_theta_range: [5.0, 80.0],
+            min_amplitude: 0.0,
+        };
+        let factors = structure_factors(&structure, &options).unwrap();
+        let expanded = structure.as_p1().unwrap();
+        let expanded_factors = structure_factors(&expanded, &options).unwrap();
+        assert_eq!(expanded_factors.len(), factors.len(), "{file}: as_p1 count");
+        let expanded_by_hkl: BTreeMap<[i32; 3], &StructureFactor> = expanded_factors
+            .iter()
+            .map(|factor| (factor.hkl, factor))
+            .collect();
+        for factor in &factors {
+            let expanded_factor = expanded_by_hkl
+                .get(&factor.hkl)
+                .unwrap_or_else(|| panic!("{file}: as_p1 missing {:?}", factor.hkl));
+            let amplitude_error =
+                relative(expanded_factor.amplitude_squared, factor.amplitude_squared);
+            assert!(
+                amplitude_error <= 1e-9,
+                "{file} {:?}: as_p1 amplitude error {amplitude_error}",
+                factor.hkl
+            );
+        }
         let by_hkl: BTreeMap<[i32; 3], &StructureFactor> =
             factors.iter().map(|factor| (factor.hkl, factor)).collect();
         for expected in case["reflections"].as_array().unwrap() {
@@ -105,29 +123,51 @@ fn structure_factors_match_cctbx_and_the_hkl_export() {
             );
         }
         let exported = hkl_text(&factors);
-        for line in exported.lines() {
-            let columns = line.split_whitespace().collect::<Vec<_>>();
-            assert_eq!(columns.len(), 5, "{file}: HKL columns");
+        let mut lines = exported.lines();
+        let mut exported_count = 0usize;
+        for factor in &factors {
+            let line = lines.next().unwrap();
+            assert_eq!(line.len(), 28, "{file}: HKLF4 fixed-width record {line:?}");
             let hkl = [
-                columns[0].parse::<i32>().unwrap(),
-                columns[1].parse::<i32>().unwrap(),
-                columns[2].parse::<i32>().unwrap(),
+                line[0..4].trim().parse::<i32>().unwrap(),
+                line[4..8].trim().parse::<i32>().unwrap(),
+                line[8..12].trim().parse::<i32>().unwrap(),
             ];
-            let expected = case["reflections"].as_array().unwrap().iter().find(|item| {
-                item["hkl"][0].as_i64().unwrap() == i64::from(hkl[0])
-                    && item["hkl"][1].as_i64().unwrap() == i64::from(hkl[1])
-                    && item["hkl"][2].as_i64().unwrap() == i64::from(hkl[2])
-            });
-            if let Some(expected) = expected {
-                let exported_intensity = columns[3].parse::<f64>().unwrap();
-                let expected_intensity = expected["amplitude_squared"].as_f64().unwrap();
-                worst_export = worst_export.max(relative(exported_intensity, expected_intensity));
+            assert_eq!(hkl, factor.hkl, "{file}: HKL index order");
+            let expected = case["reflections"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|item| {
+                    item["hkl"][0].as_i64().unwrap() == i64::from(hkl[0])
+                        && item["hkl"][1].as_i64().unwrap() == i64::from(hkl[1])
+                        && item["hkl"][2].as_i64().unwrap() == i64::from(hkl[2])
+                })
+                .unwrap_or_else(|| panic!("{file}: no reference for {hkl:?}"));
+            let exported_intensity = line[12..20].trim().parse::<f64>().unwrap();
+            let expected_intensity = expected["amplitude_squared"].as_f64().unwrap();
+            let absolute_error = (exported_intensity - expected_intensity).abs();
+            worst_export_absolute = worst_export_absolute.max(absolute_error);
+            assert!(
+                absolute_error <= export_absolute_tolerance,
+                "{file} {hkl:?}: HKL intensity absolute error {absolute_error}"
+            );
+            if expected_intensity >= 50.0 {
+                let relative_error = relative(exported_intensity, expected_intensity);
+                worst_export_relative = worst_export_relative.max(relative_error);
+                assert!(
+                    relative_error <= intensity_tolerance,
+                    "{file} {hkl:?}: HKL intensity relative error {relative_error}"
+                );
             }
+            exported_count += 1;
         }
+        assert_eq!(exported_count, factors.len());
+        assert_eq!(lines.next(), Some("   0   0   0    0.00    0.00"));
     }
     let _ = record(Measurement::new(
         "structure_factors",
-        "five corpus materials",
+        "six catalogue materials",
         "L2",
         "cctbx 2025.11",
         "max_relative_amplitude_error",
@@ -136,7 +176,7 @@ fn structure_factors_match_cctbx_and_the_hkl_export() {
     ));
     let _ = record(Measurement::new(
         "structure_factors",
-        "five corpus materials",
+        "six catalogue materials",
         "L2",
         "cctbx 2025.11",
         "max_phase_error_deg",
@@ -145,15 +185,28 @@ fn structure_factors_match_cctbx_and_the_hkl_export() {
     ));
     let _ = record(Measurement::new(
         "structure_factors",
-        "five corpus materials",
+        "six catalogue materials",
         "L0",
-        "HKL export round trip",
+        "HKLF4 fixed-column export",
+        "max_absolute_intensity_error",
+        worst_export_absolute,
+        export_absolute_tolerance,
+    ));
+    let _ = record(Measurement::new(
+        "structure_factors",
+        "six catalogue materials, I >= 50",
+        "L0",
+        "HKLF4 fixed-column export",
         "max_relative_intensity_error",
-        worst_export,
+        worst_export_relative,
         intensity_tolerance,
     ));
     assert!(
-        worst_export <= intensity_tolerance,
-        "HKL export {worst_export}"
+        worst_export_absolute <= export_absolute_tolerance,
+        "HKL export absolute {worst_export_absolute}"
+    );
+    assert!(
+        worst_export_relative <= intensity_tolerance,
+        "HKL export relative {worst_export_relative}"
     );
 }
