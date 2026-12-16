@@ -29,6 +29,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 wasm-bindgen = { workspace = true }
 wasm-bindgen-futures = { workspace = true }
+wasm-bindgen-rayon = { workspace = true, optional = true }
 
 [target.'cfg(target_arch = "wasm32")'.dev-dependencies]
 serde = { workspace = true }
@@ -51,6 +52,11 @@ ml = ["core", "xtalforge/ml", "xtalforge/ml-onnx", "xtalforge/ml-parquet", "xtal
 analysis = ["core", "xtalforge/analysis"]
 build = ["core", "xtalforge/build"]
 sci-form = ["xtalforge/ff", "xtalforge/sci-form"]
+# Additive opt-in for `scripts/build-wasm-threaded.sh`: exposes
+# `initThreadPool` through `wasm-bindgen-rayon` in a package built with
+# `-C target-feature=+atomics,+bulk-memory` and `-Z build-std` for
+# cross-origin-isolated pages. The default packages stay single-threaded.
+threaded = ["dep:wasm-bindgen-rayon"]
 full = [
   "symmetry",
   "workflow",
