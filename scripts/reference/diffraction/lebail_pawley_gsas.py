@@ -261,13 +261,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     common.add_check_argument(parser)
     arguments = parser.parse_args()
-    _root, version, G2sc, G2main, G2lat, G2spc, G2math = load_gsas()
     with tempfile.TemporaryDirectory() as work:
         directory = Path(work)
-        cases = [
-            le_bail_case(G2sc, G2main, directory),
-            pawley_case(G2sc, G2lat, G2spc, G2math, directory),
-        ]
+        previous = os.getcwd()
+        os.chdir(directory)
+        try:
+            _root, version, G2sc, G2main, G2lat, G2spc, G2math = load_gsas()
+            cases = [
+                le_bail_case(G2sc, G2main, directory),
+                pawley_case(G2sc, G2lat, G2spc, G2math, directory),
+            ]
+        finally:
+            os.chdir(previous)
     document = common.envelope(
         generator="scripts/reference/diffraction/lebail_pawley_gsas.py",
         command=(
