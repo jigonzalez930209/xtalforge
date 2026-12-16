@@ -1,11 +1,12 @@
 //! Widom insertion, GCMC, energy grids and RASPA export.
 
 use serde::{Deserialize, Serialize};
+use xtalforge_analysis::RunControl;
 use xtalforge_core::{Error, Structure};
 
 use super::{KB_EV, force_field, guest_by_name, guest_energy};
 
-fn splitmix(seed: u64) -> impl FnMut() -> f64 {
+pub(super) fn splitmix(seed: u64) -> impl FnMut() -> f64 {
     let mut state = seed;
     move || {
         state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -143,6 +144,24 @@ pub fn widom_insertion(
     guest_name: &str,
     options: &WidomOptions,
 ) -> Result<WidomResult, Error> {
+    widom_insertion_with_control(structure, guest_name, options, &RunControl::default())
+}
+
+/// [`widom_insertion`] with cancellation and progress controls.
+///
+/// The control is checked every 64 insertions and reports
+/// `stage = "widom"` with the sample count and the running Henry estimate.
+///
+/// # Errors
+///
+/// Returns the errors of [`widom_insertion`] or a cancellation from `control`.
+pub fn widom_insertion_with_control(
+    structure: &Structure,
+    guest_name: &str,
+    options: &WidomOptions,
+    control: &RunControl,
+) -> Result<WidomResult, Error> {
+    control.check()?;
     if !options.temperature.is_finite() || options.temperature <= 0.0 {
         return Err(Error::InvalidInput(
             "temperature must be positive and finite".to_owned(),
@@ -162,7 +181,16 @@ pub fn widom_insertion(
     let mut minimum = f64::INFINITY;
     let mut factors = Vec::with_capacity(options.samples);
     let mut energies = Vec::with_capacity(options.samples);
-    for _ in 0..options.samples {
+    for index in 0..options.samples {
+        if index.is_multiple_of(64) {
+            control.check()?;
+            let estimate = if index == 0 {
+                None
+            } else {
+                Some(boltzmann / index as f64)
+            };
+            control.report("widom", index, estimate);
+        }
         let frac = [random(), random(), random()];
         let angles = [
             random() * std::f64::consts::TAU,
@@ -185,6 +213,8 @@ pub fn widom_insertion(
     };
     let henry_error = block_error(&factors).1;
     let mean_energy_error = weighted_block_error(&factors, &energies, mean_energy);
+    control.check()?;
+    control.report("widom", options.samples, Some(henry));
     Ok(WidomResult {
         guest: guest.name.clone(),
         temperature: options.temperature,
