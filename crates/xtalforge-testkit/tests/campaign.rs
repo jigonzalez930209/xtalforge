@@ -135,3 +135,29 @@ fn the_cod_campaign_summary_records_the_seeded_sample() {
     assert_eq!(summary["checks"]["spacegroup"]["differences"], 7);
     assert!(summary["tool_versions"]["xtalforge"].is_string());
 }
+
+#[test]
+fn the_core_mof_campaign_summary_records_the_full_archive() {
+    let path = repository_root().join("tests/reference/campaign/core_mof.json");
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|error| {
+        panic!("cannot read {}: {error}", path.display());
+    });
+    let summary: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(summary["dataset"], "core_mof");
+    assert_eq!(summary["files"], 19_081);
+    assert_eq!(summary["failures"], 0);
+    assert_eq!(summary["skipped"], 0);
+    assert_eq!(summary["regressions"].as_array().map(Vec::len), Some(0));
+    for check in [
+        "volume_gemmi",
+        "volume_pymatgen",
+        "volume_ase",
+        "density_pymatgen",
+    ] {
+        assert_eq!(summary["checks"][check]["differences"], 0);
+        assert_eq!(summary["checks"][check]["checked"], 19_081);
+    }
+    assert_eq!(summary["checks"]["spacegroup"]["checked"], 19_081);
+    assert_eq!(summary["checks"]["spacegroup"]["differences"], 590);
+    assert!(summary["tool_versions"]["xtalforge"].is_string());
+}
