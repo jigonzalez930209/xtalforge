@@ -10,7 +10,7 @@ use std::fmt::Write;
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure, elements::mass_of};
 
-use super::{HostGuestForceField, force_field, guest_by_name, lennard_jones};
+use super::{CUTOFF, HostGuestForceField, force_field, guest_by_name, lennard_jones};
 
 /// Critical constants for the TraPPE guests used by the fugacity model.
 const CRITICAL: &[(&str, f64, f64, f64)] = &[
@@ -279,7 +279,7 @@ pub fn raspa_input(
     let framework_cif = write_cif(structure, &host_types, &field)?;
     let pseudo_atoms = pseudo_atoms(structure, guest, &host_types, &field)?;
     let mut mixing = String::new();
-    let _ = writeln!(mixing, "# general rule for shifted vs truncated\nshifted");
+    let _ = writeln!(mixing, "# general rule for shifted vs truncated\ntruncated");
     let _ = writeln!(mixing, "# general rule tailcorrections\nno");
     let count = host_types.len() + guest.atoms.len();
     let _ = writeln!(mixing, "# number of defined interactions\n{count}");
@@ -344,9 +344,21 @@ pub fn raspa_input(
         force_field_text.push('\n');
     }
     force_field_text.push_str("# mixing rules to overwrite\n0\n");
-    let lengths = structure.lattice().lengths();
-    let shortest = lengths.iter().copied().fold(f64::INFINITY, f64::min);
-    let cells = (24.0 / shortest.max(1e-6)).ceil().max(1.0) as u32;
+    let lattice = structure.lattice();
+    let matrix = lattice.matrix();
+    let volume = lattice.volume().abs();
+    let cross = |first: [f64; 3], second: [f64; 3]| {
+        let x = first[1] * second[2] - first[2] * second[1];
+        let y = first[2] * second[0] - first[0] * second[2];
+        let z = first[0] * second[1] - first[1] * second[0];
+        (x * x + y * y + z * z).sqrt()
+    };
+    let heights = [
+        volume / cross(matrix[1], matrix[2]).max(1e-9),
+        volume / cross(matrix[0], matrix[2]).max(1e-9),
+        volume / cross(matrix[0], matrix[1]).max(1e-9),
+    ];
+    let cells = heights.map(|height| (2.0 * CUTOFF / height.max(1e-6)).ceil().max(1.0) as u32);
     let simulation_input = format!(
         "SimulationType                MonteCarlo\n\
 NumberOfCycles               1000\n\
@@ -356,9 +368,14 @@ Forcefield                  Local\n\
 Framework 0\n\
 FrameworkName               framework\n\
 RemoveAtomNumberCodeFromLabel no\n\
-UnitCells                   {cells} {cells} {cells}\n\
+UnitCells                   {cx} {cy} {cz}\n\
 ExternalTemperature         {temperature}\n\
 ExternalPressure            {pressure_pa}\n\
+RandomSeed                  20261210\n\
+ChargeMethod                CoulombTruncated\n\
+CutOffVDW                   {cutoff}\n\
+CutOffCoulomb               {cutoff}\n\
+ComputeFugacityCoefficient  no\n\
 Component 0 MoleculeName    {guest}\n\
            MoleculeDefinition Local\n\
            TranslationProbability 1.0\n\
@@ -366,6 +383,10 @@ Component 0 MoleculeName    {guest}\n\
            ReinsertionProbability 1.0\n\
            SwapProbability 1.0\n\
            CreateNumberOfMolecules 0\n",
+        cx = cells[0],
+        cy = cells[1],
+        cz = cells[2],
+        cutoff = CUTOFF,
         pressure_pa = pressure * 1.0e5,
         guest = guest.name
     );

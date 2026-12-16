@@ -11,13 +11,12 @@ use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure, elements::mass_of};
 
 use super::{
-    AVOGADRO, KB_EV, apply, force_field, guest_by_name, guest_energy, minimum_image, rotation,
+    AVOGADRO, CUTOFF, KB_EV, apply, for_each_image_distance, force_field, guest_by_name,
+    guest_energy, rotation,
 };
 
 /// Coulomb constant in eV * Angstrom / e^2.
 const COULOMB: f64 = 14.399_645_478_6;
-/// Maximum host-guest and guest-guest distance in Angstrom.
-const CUTOFF: f64 = 15.0;
 /// Translation trial displacement in Angstrom.
 const TRANSLATION: f64 = 0.15;
 /// Rotation trial angle in radians.
@@ -61,6 +60,9 @@ pub struct IsothermPoint {
     /// Mean host-guest energy of the adsorbed molecules in eV.
     #[serde(default)]
     pub mean_energy: f64,
+    /// Standard error of `mean_energy` from the block averages.
+    #[serde(default)]
+    pub mean_energy_error: f64,
     /// Heat of adsorption in eV (positive for exothermic).
     #[serde(default)]
     pub heat_of_adsorption: f64,
@@ -153,16 +155,21 @@ fn pair_energy(
                 frac_a[1] - frac_b[1],
                 frac_a[2] - frac_b[2],
             ];
-            let distance = minimum_image(delta, force_field.matrix);
-            if distance > CUTOFF {
-                continue;
-            }
             let sigma = 0.5 * (sigma_a + sigma_b);
             let epsilon = (epsilon_a * epsilon_b).sqrt();
-            let ratio = sigma / distance.max(1e-6);
-            let ratio6 = ratio.powi(6);
-            energy += 4.0 * epsilon * (ratio6 * ratio6 - ratio6) * KB_EV;
-            energy += COULOMB * charge_a * charge_b / distance.max(1e-6);
+            for_each_image_distance(
+                delta,
+                force_field.matrix,
+                force_field.inverse,
+                CUTOFF,
+                |distance| {
+                    let distance = distance.max(1e-6);
+                    let ratio = sigma / distance;
+                    let ratio6 = ratio.powi(6);
+                    energy += 4.0 * epsilon * (ratio6 * ratio6 - ratio6) * KB_EV;
+                    energy += COULOMB * charge_a * charge_b / distance;
+                },
+            );
         }
     }
     energy
@@ -372,13 +379,14 @@ pub fn gcmc_isotherm(
             }
         }
         let (loading, loading_error) = block_error(&samples);
-        let (mean_energy, _) = block_error(&energies);
+        let (mean_energy, mean_energy_error) = block_error(&energies);
         points.push(IsothermPoint {
             loading,
             loading_error,
             loading_mol_per_kg: loading / AVOGADRO / mass * 1000.0,
             loading_cm3_stp_per_g: loading * MOLAR_VOLUME_STP / AVOGADRO / mass,
             mean_energy,
+            mean_energy_error,
             heat_of_adsorption: -mean_energy,
             pressure,
             acceptance: accepted as f64 / attempted.max(1) as f64,
@@ -447,6 +455,7 @@ pub fn henry_screening(
             loading_mol_per_kg: 0.0,
             loading_cm3_stp_per_g: 0.0,
             mean_energy: 0.0,
+            mean_energy_error: 0.0,
             heat_of_adsorption: 0.0,
             pressure,
             acceptance: accepted as f64 / options.steps as f64,
