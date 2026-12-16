@@ -96,7 +96,7 @@ pub struct PawleyProfileResult {
 ///
 /// # Errors
 ///
-/// Returns the errors of [`pawley_refine`], invalid options, or a cancellation
+/// Returns the errors of [`super::pawley_refine`], invalid options, or a cancellation
 /// from the attached [`RunControl`].
 pub fn pawley_refine_profile(
     structure: &xtalforge_core::Structure,
