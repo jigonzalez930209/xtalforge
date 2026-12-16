@@ -44,23 +44,26 @@
 //! # Debye-Waller
 //!
 //! An isotropic `U_iso` uses `exp(-8 pi^2 U s^2)`. An anisotropic `U_ij`
-//! (`[U11, U22, U33, U12, U13, U23]`, Angstrom squared) uses
+//! (`[U11, U22, U33, U12, U13, U23]`, Angstrom squared) uses the CIF
+//! expression
 //!
 //! ```text
-//! exp(-2 pi^2 sum_ij h_i h_j G*_ij U_ij),
+//! exp(-2 pi^2 sum_ij h_i h_j a*_i a*_j U_ij),
 //! ```
 //!
-//! with `G*` the reciprocal metric tensor. Anisotropic parameters take
-//! precedence over `U_iso` when both are present; for `U11 = U22 = U33 = U`
-//! the anisotropic expression reduces exactly to the isotropic one.
+//! where `a*, b*, c*` are the reciprocal cell lengths. Each site tensor is
+//! projected onto its site symmetry and rotated (`R U* R^T`) to every P1
+//! image; anisotropic parameters take precedence over `U_iso` when both are
+//! present.
 
 use std::collections::BTreeMap;
 use std::f64::consts::{PI, TAU};
 use std::sync::OnceLock;
 
 use serde::Deserialize;
-use xtalforge_core::{Error, Lattice, P1Cell, Site, Structure, elements::element_by_symbol};
+use xtalforge_core::{Error, Lattice, P1Cell, Site, Structure, SymOp, elements::element_by_symbol};
 
+use crate::anisotropic;
 use crate::instrument::RadiationKind;
 
 /// The embedded IT92 coefficient table.
@@ -259,8 +262,8 @@ fn electron_value(z: f64, coefficients: Option<[f64; 9]>, fallback_b: f64, s2: f
 enum DebyeWaller {
     /// Isotropic exponent coefficient `B = 8 pi^2 U`.
     Isotropic { b: f64 },
-    /// Anisotropic parameters `U11 U22 U33 U12 U13 U23` in Angstrom squared.
-    Anisotropic { u: [f64; 6] },
+    /// Reciprocal-frame tensor `U*_ij = a*_i a*_j U_ij` of one image.
+    Anisotropic { u_star: anisotropic::Tensor },
 }
 
 /// A scattering atom in the P1 cell, with its amplitude model.
@@ -329,6 +332,14 @@ pub(crate) fn build(
 ) -> Result<Scattering, Error> {
     let table = it92_table();
     let metric = reciprocal_metric(structure.lattice())?;
+    let identity = [SymOp::identity()];
+    let operations = if structure.operations().is_empty() {
+        identity.as_slice()
+    } else {
+        structure.operations()
+    };
+    let lengths = anisotropic::reciprocal_lengths(structure.lattice())?;
+    let projected = anisotropic::projected_site_tensors(structure, operations, lengths);
     let mut scatterers = Vec::with_capacity(cell.atoms.len());
     let mut total = 0.0;
     for atom in &cell.atoms {
@@ -361,8 +372,15 @@ pub(crate) fn build(
             }
         };
         let site = structure.sites().get(atom.site_idx);
-        let debye = match site.and_then(Site::u_aniso) {
-            Some(u) => DebyeWaller::Anisotropic { u },
+        let debye = match projected.get(atom.site_idx).copied().flatten() {
+            Some(tensor) => {
+                let rotation = operations
+                    .get(atom.op_idx)
+                    .map_or([[1, 0, 0], [0, 1, 0], [0, 0, 1]], SymOp::rotation);
+                DebyeWaller::Anisotropic {
+                    u_star: anisotropic::rotate(tensor, rotation),
+                }
+            }
             None => DebyeWaller::Isotropic {
                 b: 8.0 * PI * PI * site.and_then(Site::u_iso).unwrap_or(0.0),
             },
@@ -412,16 +430,6 @@ fn debye_exponent(debye: &DebyeWaller, metric: &[[f64; 3]; 3], hkl: [i32; 3]) ->
             let s2 = 0.25 * reciprocal_squared(metric, hkl);
             b * s2
         }
-        DebyeWaller::Anisotropic { u } => {
-            let [h, k, l] = hkl.map(f64::from);
-            let [[g00, g01, g02], [_, g11, g12], [_, _, g22]] = *metric;
-            let sum = h * h * g00 * u[0]
-                + k * k * g11 * u[1]
-                + l * l * g22 * u[2]
-                + 2.0 * h * k * g01 * u[3]
-                + 2.0 * h * l * g02 * u[4]
-                + 2.0 * k * l * g12 * u[5];
-            2.0 * PI * PI * sum
-        }
+        DebyeWaller::Anisotropic { u_star } => anisotropic::exponent(&u_star, hkl),
     }
 }

@@ -17,11 +17,12 @@
 //!
 //! # HKL export
 //!
-//! [`hkl_text`] writes the SHELX `HKLF 4` columns `h k l F^2 sigma(F^2)`.
-//! A calculated pattern has no counting statistics, so the standard
-//! uncertainty is reported as `sqrt(F^2)` (the Poisson estimate of a line with
-//! that intensity). The `write_hkl` helper saves the same text to a file; it
-//! is not available on WebAssembly.
+//! [`hkl_text`] writes the SHELX `HKLF 4` fixed-column records
+//! `3I4,2F8.2` (`h k l F^2 sigma(F^2)`) followed by the `0 0 0 0.00 0.00`
+//! terminator. A calculated pattern has no counting statistics, so the
+//! standard uncertainty is reported as `sqrt(F^2)` (the Poisson estimate of a
+//! line with that intensity). The `write_hkl` helper saves the same text to a
+//! file; it is not available on WebAssembly.
 //!
 //! # Electron diffraction
 //!
@@ -227,25 +228,26 @@ pub fn structure_factors(
     Ok(factors)
 }
 
-/// SHELX `HKLF 4` text: `h k l F^2 sigma(F^2)`.
+/// SHELX `HKLF 4` text in fixed columns `3I4,2F8.2`.
 ///
-/// The rows follow the order of `reflections`; the trailing newline is
-/// included. The standard uncertainty is `sqrt(F^2)`, the Poisson estimate of
-/// a calculated line.
+/// Every reflection occupies one 28-character record `h k l F^2 sigma(F^2)`;
+/// the rows follow the order of `reflections` and the file ends with the
+/// standard `0 0 0 0.00 0.00` terminator record. Indices and intensities that
+/// do not fit their fixed fields are written in full rather than truncated.
+/// The standard uncertainty is `sqrt(F^2)`, the Poisson estimate of a
+/// calculated line.
 #[must_use]
 pub fn hkl_text(reflections: &[StructureFactor]) -> String {
-    let mut text = String::with_capacity(reflections.len() * 40);
+    let mut text = String::with_capacity(reflections.len() * 29 + 29);
     for reflection in reflections {
+        let [h, k, l] = reflection.hkl;
         let sigma = reflection.amplitude_squared.max(0.0).sqrt().max(1e-6);
         text.push_str(&format!(
-            "{:>4} {:>4} {:>4} {:>14.6} {:>14.6}\n",
-            reflection.hkl[0],
-            reflection.hkl[1],
-            reflection.hkl[2],
-            reflection.amplitude_squared,
-            sigma
+            "{h:>4}{k:>4}{l:>4}{:>8.2}{:>8.2}\n",
+            reflection.amplitude_squared, sigma
         ));
     }
+    text.push_str("   0   0   0    0.00    0.00\n");
     text
 }
 

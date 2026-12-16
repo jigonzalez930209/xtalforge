@@ -27,6 +27,7 @@
 //!   verdict struct is left to Phase 22 because it would add a public result
 //!   type that the frozen 1.x surface cannot deprecate first.
 
+mod anisotropic;
 pub mod automatic;
 pub mod bvs;
 pub mod cells;
