@@ -9,6 +9,10 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Widom insertion robustness (Task 24.9.2, partial):
+  the guest energy now sums every periodic image inside the cutoff and
+  `mean_energy_error` is the block error of the Boltzmann-weighted mean energy
+  instead of the raw overlap-dominated samples.
 - Campaign driver progress (Task 24.0.7):
   `scripts/reference/campaign/run.py` now accepts `--tier campaign`, uses a
   process pool and can compare through the Python binding as well as the CLI;
