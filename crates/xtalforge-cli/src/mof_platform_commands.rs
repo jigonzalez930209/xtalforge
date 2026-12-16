@@ -229,9 +229,11 @@ pub(crate) fn pores(
     } else {
         let pores = &report.descriptors;
         println!(
-            "PLD={:.3} LCD={:.3} ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} channels={}",
+            "PLD={:.3} LCD={:.3} Zeo++ D_f={:.3} D_if={:.3} ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} channels={}",
             pores.pld_voxel,
             pores.lcd,
+            pores.df,
+            pores.dif,
             pores.asa_m2_g,
             pores.asa_m2_cm3,
             pores.accessible_volume,

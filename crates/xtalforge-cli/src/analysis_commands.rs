@@ -148,6 +148,10 @@ fn porosity(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(), CliEr
                 "asa_per_mass": report.asa_per_mass,
                 "percolating_directions": report.percolating_directions,
                 "pore_limiting_diameter": report.pore_limiting_diameter,
+                "pore_limiting_diameter_voxel": report.pore_limiting_diameter_voxel,
+                "di": report.di,
+                "df": report.df,
+                "dif": report.dif,
             })
         );
     } else {
@@ -163,6 +167,10 @@ fn porosity(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(), CliEr
         println!(
             "accessible surface area {:.3} A^2 ({:.6} m^2/g), percolating {:?}",
             report.surface_area, report.asa_per_mass, report.percolating_directions
+        );
+        println!(
+            "Zeo++ D_i {:.3} D_f {:.3} D_if {:.3} A (voxel PLD {:.3} A)",
+            report.di, report.df, report.dif, report.pore_limiting_diameter_voxel
         );
     }
     Ok(())
