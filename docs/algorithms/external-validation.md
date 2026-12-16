@@ -47,7 +47,7 @@ the committed CI suite because the programs or archives are not redistributed.
 | Real DFTB+ 25.1 (`mio-1-1`) | DFTB+ open source | generated HSD/geometry, energy and forces | methane `-87.774977538 eV`, max force `0.015703 eV/A`, matching `detailed.out` |
 | Real phonopy 4.10 + UFF | BSD-3-Clause | periodic force constants and Gamma frequencies | diamond Si optical mode `749.212` vs `749.213 cm^-1` |
 | MOFid (GPL) | GPL | topology and MOFid/MOFkey on ABAVIJ | external tool `rtl`; xtalforge subset `unknown` (documented gap) |
-| RASPA2 2.0.50 | RASPA licence | Cu-BTC/CO2 isotherm | `11.21 mol/kg` at 323 K/10 bar; native GCMC `0.15` molecules/cell (screening only) |
+| RASPA2 2.0.50 | RASPA licence | exported CH4 isotherms on five MOFs and the 2026-11-17 Cu-BTC/CO2 isotherm | five unmodified exports exit 0 with zero warnings and match the in-tree isotherm within 2.34 sigma (loading) and 2.32 sigma (energy); the older Cu-BTC/CO2 campaign remains a screening report |
 
 The CoRE MOF, tmQM and QMOF subsets are the **production data sets** in the
 table: the files are unmodified structures from the public archives, with the
@@ -111,14 +111,14 @@ repository yet; the licence and the download size must be checked before it is.
   stays at 1e-12 relative. `mio` has no Si or Zn parameters, so it covers the
   four CHNO cases while xTB covers all five including the 8-atom Si cell and
   BDC linker fragment.
-- The native GCMC is now a detailed-balance Metropolis estimator, but it
-  still lacks Ewald electrostatics and Peng-Robinson fugacity: on HKUST-1 with
-  CO2 at 323 K and 10 bar the in-tree result is `14.3 mol/kg` while RASPA
-  2.0.50 gives `11.21 mol/kg` (28 % gap); HKUST-1/CH4 gives 2.3, 13.5 and 26
-  molecules per cell at 1, 10 and 100 bar. The RASPA export writes the
-  complete 2.x layout and runs MOF-5/CO2 at 298 K and 1 bar (RASPA `2.02`
-  mol/kg versus in-tree `21.0` mol/kg); the 3-sigma parity in Tasks
-  23.2.1-23.2.3 and 24.9.2-24.9.4 remains open.
+- The native GCMC is a detailed-balance Metropolis estimator with direct
+  truncated Coulomb and Lennard-Jones sums over every periodic image. The
+  RASPA export selects the same model and runs unmodified: five prepared MOFs
+  with CH4 at 298 K/1 bar match RASPA 2.0.50 within 2.34 sigma (loading) and
+  2.32 sigma (energy), with zero warnings (Task 24.9.4,
+  `tests/reference/mof/raspa.json`). Ewald electrostatics and
+  Peng-Robinson fugacity are still not implemented, so charged-guest isotherm
+  parity with RASPA's defaults in Tasks 24.9.2-24.9.3 remains open.
 - MOFid's external run on ABAVIJ gives `rtl` topology and a pyridine
   carboxylate linker; xtalforge's documented subset reports `unknown` and does
   not reproduce that decomposition (Task 23.2.5 / 24.8.4 open). The measured

@@ -21,8 +21,10 @@ epsilon_ij = sqrt(epsilon_i epsilon_j)
 
 The pair energy is `4 epsilon [(sigma/r)^12 - (sigma/r)^6]` plus the Coulomb
 term `14.399645 q_i q_j / r` in eV Angstrom. The host-guest energy sums every
-guest atom over every host atom with the periodic minimum image and a 15
-Angstrom cutoff; guest-guest interactions are not part of the infinite-
+guest atom over every periodic image of every host atom inside the 15
+Angstrom cutoff; a minimum-image lookup would miss the second and later
+copies when the cutoff is wider than the cell's inscribed sphere (as in the
+primitive MOF cells). Guest-guest interactions are not part of the infinite-
 dilution Widom calculation.
 
 ## Widom insertion and Henry coefficient
@@ -58,9 +60,9 @@ balance (Task 23.2.1). Each step chooses one move:
 direct Coulomb energy of the move. The first third of the steps equilibrates;
 the rest is sampled every `steps/200` and reduced with block averages. The
 result reports molecules per cell (`loading`), its standard error, mol/kg,
-cm^3 (STP)/g, the mean host-guest energy and the heat of adsorption
-(`-mean_energy`). The old pressure-insensitive estimator remains available as
-`henry_screening`.
+cm^3 (STP)/g, the mean host-guest energy with its block standard error and
+the heat of adsorption (`-mean_energy`). The old pressure-insensitive
+estimator remains available as `henry_screening`.
 
 The 2026-12-10 rework changes the measured curve. On HKUST-1 with the native
 UFF/EQeq + TraPPE force field, CH4 at 298 K gives 2.3, 13.5 and 26 molecules
@@ -105,12 +107,19 @@ so the EQeq charges survive; the charge sum is quantised to 1e-5 and the last
 value closes it to zero. `force_field.def` contains explicit
 Lorentz-Berthelot cross terms for host-host, host-guest and guest-guest pairs,
 so RASPA reports no missing interactions. `UnitCells` is chosen from the
-shortest cell vector and the 12 Å cutoff.
+perpendicular cell heights so every direction spans at least twice the 15
+Angstrom cutoff; this removes RASPA's inappropriate-unit-cell warning without
+changing the model.
 
-A real RASPA 2.0.50 run on MOF-5/CO2 at 298 K and 1 bar exits 0 with zero
-warnings and gives 2.02 mol/kg (`crates/xtalforge-mof/tests/raspa_export.rs` checks the layout; the
-run is recorded in Task 23.2.3). The
-in-tree GCMC gives 21.0 mol/kg for the same nominal conditions: the export is
-runnable, but the force-field/fugacity conventions still differ, so the 3σ
-parity of Task 24.9.4 is not claimed.
+The export states the same model as the in-tree estimator:
+`ChargeMethod CoulombTruncated`, `CutOffVDW`/`CutOffCoulomb` 15 Angstrom,
+truncated (unshifted) Lennard-Jones mixing rules, a fixed `RandomSeed`, and
+the ideal-gas pressure. `tests/reference/mof/raspa.json` records the
+unmodified RASPA 2.0.50 runs on HKUST-1, MOF-5, ZIF-8, MOF-74 and UiO-66 with
+CH4 at 298 K and 1 bar. All five exit 0 with zero warnings; the largest
+loading/energy differences are 2.34 and 2.32 combined standard errors, inside
+the 3-sigma acceptance. `validation_raspa.rs` checks the fixture and the
+exported settings. Charged guests still use the direct truncated-Coulomb
+screening model documented above; Ewald and Peng-Robinson parity remain in
+Tasks 23.2.1-23.2.2 and 24.9.2-24.9.3.
 
