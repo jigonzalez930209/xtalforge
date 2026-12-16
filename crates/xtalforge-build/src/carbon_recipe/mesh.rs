@@ -2,7 +2,7 @@
 //!
 //! Vertices are wrapped into the cell; every triangle corner carries the
 //! lattice image it uses, so an edge can cross a cell face and the sheet
-//! stays closed. The marching tetrahedra output is welded by fractional
+//! stays closed. The marching-tetrahedra output is welded by fractional
 //! position before this type sees it.
 
 #![allow(clippy::indexing_slicing)] // bounded mesh arrays
