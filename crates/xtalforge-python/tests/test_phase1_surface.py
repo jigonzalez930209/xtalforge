@@ -434,11 +434,10 @@ def test_force_field_surface() -> None:
     ir = xtalforge.ff_ir(text, fwhm=10.0)
     assert len(ir["peaks"]) == 21
     assert ir["peaks"][0]["frequency"] == pytest.approx(346.5950860700427, rel=1e-12)
-    salt = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "NaCl.cif").read_text(
-        encoding="utf-8"
-    )
-    charges = xtalforge.ff_charges(salt, "qeq")
-    assert abs(charges["total"]) < 1e-6
+    salt = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "NaCl.cif").read_text(encoding="utf-8")
+    for method in ("qeq", "eqeq", "eeq"):
+        charges = xtalforge.ff_charges(salt, method)
+        assert abs(charges["total"]) < 1e-6 and len(charges["per_atom"]) == 8
 
 
 def test_analysis_and_hydrogens_surface() -> None:
