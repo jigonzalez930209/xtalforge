@@ -15,17 +15,15 @@
 //!   ```
 //!
 //!   `Gamma_G` comes from the Caglioti law and
-//!   `Gamma_L = X tan(theta) + Y / cos(theta)`.
-//! * FCJ-style asymmetry: for `x` on the low-angle side of the centre the
-//!   shape is multiplied by `1 + a t` with `t = (x0 - x) / FWHM` clamped to
-//!   four widths and `a = clamp(fcj1 + fcj2 tan(theta), 0, 1)`.
-//!
-//! # Approximations
-//!
-//! * The FCJ correction is a multiplicative low-angle tail, not the published
-//!   convolution with the axial-divergence distribution; it has the correct
-//!   sign and angle growth but does not renormalise the integrated intensity.
-//!   The reference implementation documents the same simplification.
+//!   `Gamma_L = X tan(theta) + Y / cos(theta)`; the mixing uses
+//!   `r = Gamma_L / Gamma` where `Gamma` is the total TCH FWHM, as in
+//!   GSAS-II.
+//! * The exact GSAS-II-compatible pseudo-Voigt and Finger-Cox-Jephcoat
+//!   convolution evaluators live in `instrument/gsas.rs` and are exported as
+//!   [`super::pseudo_voigt_value`] and [`super::fcj_voigt_value`].
+//! * The [`InstrumentProfile`](super::InstrumentProfile) keeps the lightweight
+//!   multiplicative FCJ-style tail for compatibility; use the convolution
+//!   evaluator when pointwise GSAS-II agreement is required.
 //! * The Caglioti law is evaluated at the line centre; a full profile with a
 //!   width that varies inside the line is not modelled.
 
@@ -121,15 +119,6 @@ pub struct Tch {
 }
 
 impl Tch {
-    /// Thompson-Cox-Hastings `A` constant.
-    const A: f64 = 2.692_69;
-    /// `B` constant.
-    const B: f64 = 2.428_43;
-    /// `C` constant.
-    const C: f64 = 4.471_63;
-    /// `D` constant.
-    const D: f64 = 0.078_42;
-
     /// Effective FWHM and pseudo-Voigt mixing at a Bragg angle.
     ///
     /// Returns `(MIN_FWHM, 0)` for a non-finite angle.
@@ -143,16 +132,28 @@ impl Tch {
         let lorentzian = (self.x * theta.tan() + self.y / theta.cos())
             .abs()
             .max(MIN_FWHM);
-        let ratio = lorentzian / gaussian;
-        let polynomial = 1.0
-            + Self::A * ratio
-            + Self::B * ratio * ratio
-            + Self::C * ratio.powi(3)
-            + Self::D * ratio.powi(4)
-            + ratio.powi(5);
-        let fwhm = gaussian * polynomial.powf(0.2);
-        let eta = 1.366_03 * ratio - 0.477_19 * ratio * ratio + 0.111_16 * ratio.powi(3);
+        let (fwhm, fraction) = super::gsas::tch_widths(gaussian, lorentzian);
+        let eta =
+            1.366_03 * fraction - 0.477_19 * fraction * fraction + 0.111_16 * fraction.powi(3);
         (fwhm.max(MIN_FWHM), eta.clamp(0.0, 1.0))
+    }
+
+    /// GSAS-II compatible TCH pseudo-Voigt value per degree at `x`.
+    ///
+    /// The Gaussian standard deviation is the Caglioti FWHM divided by
+    /// `2 sqrt(2 ln 2)` and the Lorentzian width is
+    /// `X tan(theta) + Y / cos(theta)`, both in degrees. The result is
+    /// area-normalised by [`pseudo_voigt_value`](super::pseudo_voigt_value).
+    #[must_use]
+    pub fn value(&self, center: f64, x: f64) -> f64 {
+        if !center.is_finite() {
+            return 0.0;
+        }
+        let theta = 0.5 * center.to_radians();
+        let gaussian = self.gaussian.fwhm(center).max(MIN_FWHM);
+        let sigma = gaussian / super::gsas::STOFW;
+        let gamma = (self.x * theta.tan() + self.y / theta.cos()).abs();
+        super::pseudo_voigt_value(x - center, sigma, gamma)
     }
 
     /// Validates the model.
