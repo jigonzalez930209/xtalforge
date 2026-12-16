@@ -24,6 +24,15 @@ atoms, Lorentz-polarization and multiplicity, and samples a Gaussian profile.
 `Pattern { points, reflections }` carries the sampled curve and the peak list;
 `Reflection { hkl, d, two_theta, multiplicity, intensity }`.
 
+Validation: five corpus materials match pymatgen at 1e-3 degree positions
+and 2e-2 normalized intensities; the 35-member reference catalogue matches
+GSAS-II 5.11.2 over 210 material/radiation cases at 1e-4 degree, exact
+multiplicity and 1e-3 normalized intensity (`validation_pxrd_gsas.rs`), and
+the NIST SRM 640f/660c certified cells and 40 archived measured patterns are
+checked in `validation_pxrd_srm.rs`. The measured raw-pattern tolerance is
+0.025 degree because the archives include specimen-displacement and
+profile-asymmetry shifts; certified-cell line positions are exact.
+
 ## Pareto front
 
 `pareto_front(points)` returns the indices of the non-dominated `(energy,
