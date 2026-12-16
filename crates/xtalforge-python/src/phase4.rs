@@ -100,9 +100,15 @@ pub(crate) fn ff_charges<'py>(
     format_hint: Option<&str>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
-    let options = ChargeOptions {
-        total_charge,
-        ..ChargeOptions::default()
+    let options = match method.as_str() {
+        "eqeq" => ChargeOptions {
+            total_charge,
+            ..ChargeOptions::eqeq()
+        },
+        _ => ChargeOptions {
+            total_charge,
+            ..ChargeOptions::default()
+        },
     };
     let charges = match method.as_str() {
         "qeq" => qeq_charges(&structure, &options),
