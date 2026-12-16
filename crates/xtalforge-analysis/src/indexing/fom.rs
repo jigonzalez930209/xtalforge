@@ -121,46 +121,41 @@ pub(crate) fn index_limit(cell: &CellMetric, max_q: f64) -> i32 {
 #[must_use]
 pub fn predict_reflections(cell: &CellMetric, max_q: f64) -> Vec<(f64, [i32; 3])> {
     let limit = index_limit(cell, max_q);
+    let Some(terms) = cell.reciprocal_terms() else {
+        return Vec::new();
+    };
+    let cutoff = max_q * (1.0 + 1e-9);
+    let [t11, t22, t33, t12, t13, t23, scale] = terms;
     let mut lines = Vec::new();
-    for h in -limit..=limit {
-        for k in -limit..=limit {
-            for l in -limit..=limit {
-                if h < 0 || (h == 0 && k < 0) || (h == 0 && k == 0 && l <= 0) {
+    for h in 0..=limit {
+        let hf = f64::from(h);
+        let hh = hf * hf * t11;
+        let k_min = if h == 0 { 0 } else { -limit };
+        for k in k_min..=limit {
+            let kf = f64::from(k);
+            let kk = kf * kf * t22;
+            let hk = 2.0 * hf * kf * t12;
+            let l_min = if h == 0 && k == 0 { 1 } else { -limit };
+            for l in l_min..=limit {
+                if h == 0 && k == 0 && l == 0 {
                     continue;
                 }
-                let hkl = [h, k, l];
-                let Some(q) = cell.reciprocal_squared(hkl) else {
-                    continue;
-                };
-                if q <= max_q * (1.0 + 1e-9) {
-                    lines.push((q, hkl));
+                let lf = f64::from(l);
+                let q = (hh + kk + lf * lf * t33 + hk + 2.0 * hf * lf * t13 + 2.0 * kf * lf * t23)
+                    * scale;
+                if q > 0.0 && q.is_finite() && q <= cutoff {
+                    lines.push((q, [h, k, l]));
                 }
             }
         }
     }
-    lines.sort_by(|first, second| first.0.total_cmp(&second.0));
+    lines.sort_unstable_by(|first, second| {
+        first
+            .0
+            .partial_cmp(&second.0)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
     lines
-}
-
-fn nearest_line(lines: &[(f64, [i32; 3])], q: f64) -> Option<(f64, [i32; 3])> {
-    if lines.is_empty() {
-        return None;
-    }
-    let index = lines.partition_point(|line| line.0 < q);
-    let before = index.checked_sub(1).and_then(|slot| lines.get(slot));
-    let after = lines.get(index);
-    match (before, after) {
-        (Some(first), Some(second)) => {
-            if (first.0 - q).abs() <= (second.0 - q).abs() {
-                Some(*first)
-            } else {
-                Some(*second)
-            }
-        }
-        (Some(first), None) => Some(*first),
-        (None, Some(second)) => Some(*second),
-        (None, None) => None,
-    }
 }
 
 /// Matches every peak to the nearest predicted reflection within `tolerance`.
@@ -197,14 +192,15 @@ pub(crate) fn evaluate_cell(
         .iter()
         .map(|peak| peak_q(peak, wavelength))
         .collect::<Result<Vec<_>, _>>()?;
+    let windows: Vec<(f64, f64)> = peaks
+        .iter()
+        .map(|peak| peak_q_bounds(peak, wavelength, tolerance))
+        .collect();
     let last_q = observed.iter().copied().fold(0.0, f64::max);
     let last_two_theta = peaks
         .iter()
         .map(|peak| peak.two_theta)
         .fold(f64::MIN, f64::max);
-    // A reflection just outside the last observed Q can still match a line at
-    // the edge of the tolerance window; match against a padded window, then
-    // keep the figures-of-merit window at the last observed Q.
     let padded_q = peak_q(
         &Peak {
             two_theta: last_two_theta + tolerance,
@@ -213,13 +209,77 @@ pub(crate) fn evaluate_cell(
         },
         wavelength,
     )?;
-    let padded = predict_reflections(cell, padded_q);
-    let predicted: Vec<(f64, [i32; 3])> = padded
+    let limit = index_limit(cell, padded_q);
+    let terms = cell.reciprocal_terms().ok_or_else(|| {
+        Error::InvalidInput("the cell predicts no reflection inside the observed range".to_owned())
+    })?;
+    let mut order: Vec<(f64, usize)> = observed
         .iter()
-        .filter(|line| line.0 <= last_q * (1.0 + 1e-9))
         .copied()
+        .enumerate()
+        .map(|(index, q)| (q, index))
         .collect();
-    if padded.is_empty() || predicted.is_empty() {
+    order.sort_by(|first, second| first.0.total_cmp(&second.0));
+    let max_width = windows
+        .iter()
+        .map(|(low, high)| (high - low).abs())
+        .filter(|width| width.is_finite())
+        .fold(0.0_f64, f64::max)
+        .max(tolerance);
+    let mut best: Vec<Option<(f64, [i32; 3])>> = vec![None; peaks.len()];
+    let mut predicted_qs: Vec<f64> = Vec::new();
+    let cutoff = padded_q * (1.0 + 1e-9);
+    let [t11, t22, t33, t12, t13, t23, scale] = terms;
+    for h in 0..=limit {
+        let hf = f64::from(h);
+        let hh = hf * hf * t11;
+        let k_min = if h == 0 { 0 } else { -limit };
+        for k in k_min..=limit {
+            let kf = f64::from(k);
+            let kk = kf * kf * t22;
+            let hk = 2.0 * hf * kf * t12;
+            let l_min = if h == 0 && k == 0 { 1 } else { -limit };
+            for l in l_min..=limit {
+                if h == 0 && k == 0 && l == 0 {
+                    continue;
+                }
+                let lf = f64::from(l);
+                let q = (hh + kk + lf * lf * t33 + hk + 2.0 * hf * lf * t13 + 2.0 * kf * lf * t23)
+                    * scale;
+                if !(q > 0.0 && q.is_finite() && q <= cutoff) {
+                    continue;
+                }
+                if q <= last_q * (1.0 + 1e-9) {
+                    predicted_qs.push(q);
+                }
+                let start = order.partition_point(|entry| entry.0 < q - max_width);
+                let hkl = [h, k, l];
+                for (peak_q_value, peak_index) in order.iter().skip(start) {
+                    if *peak_q_value > q + max_width {
+                        break;
+                    }
+                    let (q_low, q_high) = windows.get(*peak_index).copied().unwrap_or((q, q));
+                    if q < q_low || q > q_high {
+                        continue;
+                    }
+                    let error = (q - *peak_q_value).abs();
+                    let replace = match best.get(*peak_index).copied().flatten() {
+                        Some((old_q, old_hkl)) => {
+                            let old_error = (old_q - *peak_q_value).abs();
+                            error < old_error
+                                || (error == old_error
+                                    && (q < old_q || (q == old_q && hkl < old_hkl)))
+                        }
+                        None => true,
+                    };
+                    if replace && let Some(slot) = best.get_mut(*peak_index) {
+                        *slot = Some((q, hkl));
+                    }
+                }
+            }
+        }
+    }
+    if predicted_qs.is_empty() {
         return Err(Error::InvalidInput(
             "the cell predicts no reflection inside the observed range".to_owned(),
         ));
@@ -227,9 +287,8 @@ pub(crate) fn evaluate_cell(
     let mut indexed = Vec::new();
     let mut matched: Vec<(f64, f64, f64)> = Vec::new();
     let mut error_sum = 0.0;
-    for (position, peak) in peaks.iter().enumerate() {
-        let q = observed.get(position).copied().unwrap_or(0.0);
-        let Some((line_q, hkl)) = nearest_line(&padded, q) else {
+    for (index, peak) in peaks.iter().enumerate() {
+        let Some(Some((line_q, hkl))) = best.get(index).copied() else {
             continue;
         };
         let calculated = two_theta_of_q(line_q, wavelength);
@@ -242,7 +301,11 @@ pub(crate) fn evaluate_cell(
             two_theta: peak.two_theta,
         });
         error_sum += difference;
-        matched.push((q, (line_q - q).abs(), difference));
+        matched.push((
+            observed.get(index).copied().unwrap_or(0.0),
+            (line_q - observed.get(index).copied().unwrap_or(0.0)).abs(),
+            difference,
+        ));
     }
     let completeness = indexed.len() as f64 / peaks.len() as f64;
     let mean_error = if indexed.is_empty() {
@@ -251,7 +314,7 @@ pub(crate) fn evaluate_cell(
         error_sum / indexed.len() as f64
     };
     matched.sort_by(|first, second| first.0.total_cmp(&second.0));
-    let figures = figures_from(&observed, &matched, &predicted)?;
+    let figures = figures_from_sorted(&observed, &matched, &predicted_qs)?;
     Ok(Evaluation {
         indexed,
         completeness,
@@ -260,25 +323,27 @@ pub(crate) fn evaluate_cell(
     })
 }
 
-/// Computes M20 and F_N of `cell` against `peaks`.
-///
-/// # Errors
-///
-/// Returns [`Error::InvalidInput`] for an empty peak list, a non-positive
-/// wavelength or a cell that predicts no reflection in range.
-pub fn figures_of_merit(
-    cell: &CellMetric,
-    peaks: &[Peak],
-    wavelength: f64,
-    tolerance: f64,
-) -> Result<FiguresOfMerit, Error> {
-    Ok(evaluate_cell(cell, peaks, wavelength, tolerance)?.figures)
+fn peak_q_bounds(peak: &Peak, wavelength: f64, tolerance: f64) -> (f64, f64) {
+    let lower = (peak.two_theta - tolerance).max(0.0);
+    let upper = (peak.two_theta + tolerance).min(180.0);
+    let sine = |angle: f64| (angle.to_radians() / 2.0).sin();
+    let q_low = if lower <= 0.0 {
+        0.0
+    } else {
+        (2.0 * sine(lower) / wavelength).powi(2)
+    };
+    let q_high = if upper >= 180.0 {
+        f64::INFINITY
+    } else {
+        (2.0 * sine(upper) / wavelength).powi(2)
+    };
+    (q_low, q_high)
 }
 
-fn figures_from(
+fn figures_from_sorted(
     observed: &[f64],
     matched: &[(f64, f64, f64)],
-    predicted: &[(f64, [i32; 3])],
+    predicted_qs: &[f64],
 ) -> Result<FiguresOfMerit, Error> {
     if matched.is_empty() {
         return Err(Error::InvalidInput(
@@ -290,7 +355,7 @@ fn figures_from(
         .get(window - 1)
         .map(|entry| entry.0)
         .unwrap_or_else(|| observed.last().copied().unwrap_or(0.0));
-    let n20 = predicted.iter().filter(|line| line.0 <= q20).count();
+    let n20 = predicted_qs.iter().filter(|q| **q <= q20).count();
     if n20 == 0 {
         return Err(Error::InvalidInput(
             "the cell predicts no reflection below Q20".to_owned(),
@@ -314,11 +379,26 @@ fn figures_from(
     let coverage = (window as f64 / n20 as f64).clamp(0.0, 1.0);
     Ok(FiguresOfMerit {
         m20: q20 / (2.0 * mean_delta_q * n20 as f64),
-        f_n: observed.len() as f64 / (mean_delta_two_theta * predicted.len() as f64),
+        f_n: observed.len() as f64 / (mean_delta_two_theta * predicted_qs.len() as f64),
         n20,
-        n_possible: predicted.len(),
+        n_possible: predicted_qs.len(),
         mean_delta_q,
         mean_delta_two_theta,
         coverage,
     })
+}
+
+/// Computes M20 and F_N of `cell` against `peaks`.
+///
+/// # Errors
+///
+/// Returns [`Error::InvalidInput`] for an empty peak list, a non-positive
+/// wavelength or a cell that predicts no reflection in range.
+pub fn figures_of_merit(
+    cell: &CellMetric,
+    peaks: &[Peak],
+    wavelength: f64,
+    tolerance: f64,
+) -> Result<FiguresOfMerit, Error> {
+    Ok(evaluate_cell(cell, peaks, wavelength, tolerance)?.figures)
 }

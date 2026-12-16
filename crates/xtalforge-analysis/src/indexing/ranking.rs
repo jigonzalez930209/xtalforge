@@ -135,6 +135,8 @@ pub(super) fn filter_and_rank(
             found.iter().any(|other| {
                 other.system == candidate.system
                     && other.cell.volume() < candidate.cell.volume() - 1e-6
+                    && other.completeness + 1e-9 >= candidate.completeness
+                    && other.mean_error <= candidate.mean_error + 1e-9
                     && is_integer_supercell(&candidate.cell, &other.cell)
             })
         })
