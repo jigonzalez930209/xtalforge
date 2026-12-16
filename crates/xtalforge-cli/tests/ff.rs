@@ -81,11 +81,19 @@ fn ff_engines_lists_uff() {
 #[test]
 fn ff_charges_are_neutral() {
     let path = corpus("simple/NaCl.cif");
-    let output = run(&["--json", "ff", "charges", &path, "--method", "qeq"]);
-    assert!(output.status.success());
-    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
-    assert!(value["total"].as_f64().expect("total").abs() < 1e-6);
-    assert!(value["per_atom"].as_array().expect("charges").len() >= 2);
+    for method in ["qeq", "eqeq", "eeq"] {
+        let output = run(&["--json", "ff", "charges", &path, "--method", method]);
+        assert!(output.status.success(), "{method}: {output:?}");
+        let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+        assert!(value["total"].as_f64().expect("total").abs() < 1e-6);
+        let charges = value["per_atom"].as_array().expect("charges");
+        assert!(charges.len() >= 2, "{method}");
+        assert!(
+            charges
+                .iter()
+                .all(|charge| charge.as_f64().is_some_and(f64::is_finite))
+        );
+    }
 }
 
 #[test]
