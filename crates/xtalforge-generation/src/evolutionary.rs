@@ -21,12 +21,13 @@
 //! ranking falls back to energy per atom and says so in the report.
 
 use serde::{Deserialize, Serialize};
+use xtalforge_analysis::RunControl;
 use xtalforge_core::{Error, Site, Structure, StructureBuilder};
 use xtalforge_ff::{CalculatorOptions, Minimizer, OptimizeOptions, UffCalculator, minimize};
 use xtalforge_symmetry::{MatcherOptions, match_structures};
 
 use crate::evolutionary_crossover::crossover;
-use crate::random::{RandomSearchOptions, SearchCalculator, SearchHit, random_search_with};
+use crate::random::{RandomSearchOptions, SearchCalculator, SearchHit};
 use crate::rng::SplitMix64;
 
 /// Options for [`evolutionary_search`].
@@ -158,13 +159,26 @@ impl EvolutionarySearch {
 ///
 /// Returns the generator, optimizer or deduplication errors.
 pub fn evolutionary_search(options: &EvolutionaryOptions) -> Result<EvolutionarySearch, Error> {
+    evolutionary_search_control(options, &RunControl::default())
+}
+
+/// [`evolutionary_search`] with cancellation and progress controls.
+///
+/// # Errors
+///
+/// Returns the errors of [`evolutionary_search`] or a cancellation.
+pub fn evolutionary_search_control(
+    options: &EvolutionaryOptions,
+    control: &RunControl,
+) -> Result<EvolutionarySearch, Error> {
     let calculator = UffCalculator::new(CalculatorOptions::default()).map_err(crate::ff_error)?;
-    evolutionary_search_with(
+    evolutionary_search_with_control(
         options,
         &SearchCalculator {
             calculator: &calculator,
             name: "uff".to_owned(),
         },
+        control,
     )
 }
 
@@ -178,6 +192,23 @@ pub fn evolutionary_search_with(
     options: &EvolutionaryOptions,
     calculator: &SearchCalculator<'_>,
 ) -> Result<EvolutionarySearch, Error> {
+    evolutionary_search_with_control(options, calculator, &RunControl::default())
+}
+
+/// [`evolutionary_search_with`] with cancellation and progress controls.
+///
+/// The control is checked before each generation and relaxation; completed
+/// generations report `stage = "evolutionary_search"` with their best energy.
+///
+/// # Errors
+///
+/// Returns the errors of [`evolutionary_search_with`] or a cancellation.
+pub fn evolutionary_search_with_control(
+    options: &EvolutionaryOptions,
+    calculator: &SearchCalculator<'_>,
+    control: &RunControl,
+) -> Result<EvolutionarySearch, Error> {
+    control.check()?;
     crate::evolutionary_check::validate(options)?;
     let random = RandomSearchOptions {
         composition: options.composition.clone(),
@@ -195,7 +226,7 @@ pub fn evolutionary_search_with(
         minimizer: options.minimizer,
     };
     let mut population = if options.initial_population.is_empty() {
-        random_search_with(&random, calculator)?.hits
+        crate::random::random_search_with_control(&random, calculator, control)?.hits
     } else {
         let mut seeded = Vec::new();
         for (index, structure) in options.initial_population.iter().enumerate() {
@@ -238,6 +269,7 @@ pub fn evolutionary_search_with(
         .first()
         .map_or(f64::INFINITY, |hit| hit.energy_per_atom);
     for generation in 1..=options.generations {
+        control.check()?;
         population.sort_by(|left, right| {
             left.energy_per_atom
                 .total_cmp(&right.energy_per_atom)
@@ -251,6 +283,7 @@ pub fn evolutionary_search_with(
         while children.len() < options.population - parents.len()
             && attempts < options.population * 8
         {
+            control.check()?;
             attempts += 1;
             let first = parents.get(rng.below(parents.len())).cloned();
             let second = parents.get(rng.below(parents.len())).cloned();
@@ -310,6 +343,7 @@ pub fn evolutionary_search_with(
             next.len().saturating_sub(target),
             duplicates,
         ));
+        control.report("evolutionary_search", generation, Some(generation_best));
         population = next;
         if stagnant >= options.convergence_generations {
             converged = true;
@@ -321,6 +355,7 @@ pub fn evolutionary_search_with(
             .total_cmp(&right.energy_per_atom)
             .then_with(|| left.candidate.cmp(&right.candidate))
     });
+    control.check()?;
     Ok(EvolutionarySearch {
         hits: population,
         generations,

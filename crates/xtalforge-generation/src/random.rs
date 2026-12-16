@@ -11,6 +11,7 @@
 //! calculators of Task 18.4 when the caller owns one.
 
 use serde::{Deserialize, Serialize};
+use xtalforge_analysis::RunControl;
 use xtalforge_analysis::dataset::{Dataset, DatasetRecord};
 use xtalforge_analysis::dedup::{DedupOptions, deduplicate};
 use xtalforge_core::{Error, Structure};
@@ -162,13 +163,26 @@ pub struct SearchCalculator<'a> {
 ///
 /// Returns the generator, optimizer or deduplication errors.
 pub fn random_search(options: &RandomSearchOptions) -> Result<RandomSearchReport, Error> {
+    random_search_control(options, &RunControl::default())
+}
+
+/// [`random_search`] with cancellation and progress controls.
+///
+/// # Errors
+///
+/// Returns the errors of [`random_search`] or a cancellation.
+pub fn random_search_control(
+    options: &RandomSearchOptions,
+    control: &RunControl,
+) -> Result<RandomSearchReport, Error> {
     let calculator = UffCalculator::new(CalculatorOptions::default()).map_err(crate::ff_error)?;
-    random_search_with(
+    random_search_with_control(
         options,
         &SearchCalculator {
             calculator: &calculator,
             name: "uff".to_owned(),
         },
+        control,
     )
 }
 
@@ -182,6 +196,23 @@ pub fn random_search_with(
     options: &RandomSearchOptions,
     calculator: &SearchCalculator<'_>,
 ) -> Result<RandomSearchReport, Error> {
+    random_search_with_control(options, calculator, &RunControl::default())
+}
+
+/// [`random_search_with`] with cancellation and progress controls.
+///
+/// The control is checked before each candidate and the report carries one
+/// `stage = "random_search"` event per candidate with its energy per atom.
+///
+/// # Errors
+///
+/// Returns the errors of [`random_search_with`] or a cancellation.
+pub fn random_search_with_control(
+    options: &RandomSearchOptions,
+    calculator: &SearchCalculator<'_>,
+    control: &RunControl,
+) -> Result<RandomSearchReport, Error> {
+    control.check()?;
     validate(options)?;
     let optimizer = OptimizeOptions {
         max_steps: options.max_steps,
@@ -195,6 +226,7 @@ pub fn random_search_with(
     let mut candidates = Vec::with_capacity(options.n_structures);
     let mut relaxed = 0usize;
     for index in 0..options.n_structures {
+        control.check()?;
         let group = options
             .space_groups
             .get(index % options.space_groups.len().max(1))
@@ -226,8 +258,10 @@ pub fn random_search_with(
                 .map_err(crate::ff_error)?;
             (crystal.structure, energy, false)
         };
+        let energy_per_atom = energy / atom_count(&structure)?.max(1) as f64;
+        control.report("random_search", index + 1, Some(energy_per_atom));
         candidates.push(SearchHit {
-            energy_per_atom: energy / atom_count(&structure)?.max(1) as f64,
+            energy_per_atom,
             structure,
             energy_ev: energy,
             space_group: group,
@@ -237,6 +271,7 @@ pub fn random_search_with(
             duplicate: false,
         });
     }
+    control.check()?;
     let mut duplicates_removed = 0usize;
     if options.deduplicate && candidates.len() > 1 {
         let mut dataset = Dataset::new("random-search");
