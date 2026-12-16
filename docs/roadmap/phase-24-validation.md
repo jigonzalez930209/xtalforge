@@ -878,11 +878,21 @@ Rules:
   synthetic intensity within 3 combined esd at Rwp below 0.05. The direct
   GSAS-II cross-check is moved to Task 24.5.14 because GSAS-II is not
   installed.
-- [ ] 24.5.14 GSAS-II Le Bail and Pawley cross-check
+- [x] 24.5.14 GSAS-II Le Bail and Pawley cross-check
   Description: run the same synthetic and measured patterns through GSAS-II
   with the same profile and starting cell and compare the refined cell, zero
   shift, Rwp and extracted intensities within the combined esd. The L1
   synthetic truth test already passes in `validation_lebail_pawley.rs`.
+  Result: `tests/reference/diffraction/lebail_pawley.json` (from
+  `scripts/reference/diffraction/lebail_pawley_gsas.py`, using the committed
+  synthetic CsCl patterns from `synthetic_cscl.py`) records GSAS-II v5.11.2
+  Le Bail and Pawley results. `validation_lebail_pawley_gsas.rs` matches Le
+  Bail Rwp within 0.075 percentage points and every intensity within 0.075
+  esd, and Pawley cell and zero shift within 0.023 combined esd, Rwp within
+  0.0005 percentage points and every intensity within 0.058 combined esd. The
+  SNIP background inversion was corrected so a constant baseline survives
+  Le Bail background subtraction. Measured patterns are not redistributed and
+  move to Task 24.5.15.
 
 - [x] 24.5.7 Rietveld and structural refinement
   Description: `refine_phase` against GSAS-II on the CPD PbSO4 round-robin
@@ -901,6 +911,8 @@ Rules:
   starting model, and compare cell, positions, ADP, scale and Rwp within the
   combined esd and the published ranges. The synthetic-truth test already
   passes in `validation_rietveld.rs`.
+  Note: the measured-pattern Le Bail/Pawley comparison moved here from Task
+  24.5.14 because measured patterns are not redistributed.
 
 - [x] 24.5.9 Powder demo page
   Description: a VitePress demo that walks a measured pattern through peak

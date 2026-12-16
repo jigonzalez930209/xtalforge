@@ -103,11 +103,16 @@ closing task and the measured size where one exists, rather than hiding it.
   cross-check (Task 24.5.12 closed: pseudo-Voigt, TCH and FCJ match GSAS-II
   v5.11.2 at 1e-6 relative via `tests/reference/diffraction/profiles.json`;
   FCJ uses the documented double-precision source mode because stock single
-  precision loses about 1e-4 at the endpoint). The GSAS-II Le Bail/Pawley,
-  Rietveld and magnetic-powder cross-checks stay open (Tasks 24.5.14, 24.5.15
-  and 24.10.3). Their pymatgen/L1/synthetic-truth comparisons pass against
-  the recorded fixtures (2.5e-15 electron, 7e-14 degree neutron positions,
-  1e-3 intensity targets as applicable).
+  precision loses about 1e-4 at the endpoint) and the Le Bail/Pawley
+  cross-check (Task 24.5.14 closed: GSAS-II v5.11.2 matches synthetic CsCl
+  extraction in `validation_lebail_pawley_gsas.rs`, worst Le Bail Rwp
+  0.075 pp, Pawley cell 0.017 combined esd and zero 0.023 combined esd; the
+  SNIP background inversion was corrected). The GSAS-II Rietveld/measured-data
+  and magnetic-powder cross-checks stay open (Tasks 24.5.15 and 24.10.3),
+  including the measured Le Bail/Pawley patterns that are not redistributed.
+  Their pymatgen/L1/synthetic-truth comparisons pass against the recorded
+  fixtures (2.5e-15 electron, 7e-14 degree neutron positions, 1e-3 intensity
+  targets as applicable).
 - NIST SRM measured patterns, NIST ISODB isotherms, IZA framework data,
   RRUFF/AMCSD data and MAGNDATA downloads beyond the committed 46 entries are
   not bundled (Task 24.1.5). The reference-molecule fixture covers 17
