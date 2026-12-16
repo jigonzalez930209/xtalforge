@@ -57,7 +57,10 @@ pub use memory::{MemoryWorkflowReport, run_workflow_memory};
 pub use model::{
     Problem, Step, StepKind, StepSummary, WORKFLOW_VERSION, Workflow, WorkflowSummary,
 };
-pub use runner::{ItemReport, ItemStatus, RunOptions, StepReport, WorkflowReport, run_workflow};
+pub use runner::{
+    ItemReport, ItemStatus, RunOptions, StepReport, WorkflowReport, run_workflow,
+    run_workflow_with_control,
+};
 pub use schema::{WORKFLOW_SCHEMA_ID, schema_json, schema_text, tool_schema};
 pub use template::{TemplateContext, render_template};
 
