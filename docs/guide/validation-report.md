@@ -6,7 +6,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 924
 - Matrix rows marked done: 924
-- Rows with at least one measurement: 102
+- Rows with at least one measurement: 106
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -176,7 +176,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:mof modify stack-layers` | cli | 24.14.1 | L0 | the stacking fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof mofid` | cli | 24.14.1 | L0 | the MOFid subset | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof open-metal-sites` | cli | 24.14.1 | L0 | the MOF-5 and CoRE ADATOQ open-metal fixtures | 0 | - | 1e-12 count | - | not measured |
-| `cli:mof pores` | cli | 24.14.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 angstrom | - | not measured |
+| `cli:mof pores` | cli | 24.14.1 | L0 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `cli:mof solvent-remove` | cli | 24.14.1 | L0 | the solvent-removal fixture | 0 | - | 1e-12 relative | - | not measured |
 | `cli:mof topologies` | cli | 24.14.1 | L0 | the topology catalogue | 0 | - | 1e-12 count | - | not measured |
 | `cli:molecule` | cli | 24.11.1 | L2 | RDKit 2026.9.3 ETKDG+MMFF | 1 | 4.921e-02 | 5.000e-02 | 0.98x | pass |
@@ -358,7 +358,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:mof_ml_features` | parity | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
 | `parity:mof_mofid` | parity | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `parity:mof_open_metal_sites` | parity | 24.8.3 | L0, L3 | CoRE MOF 2019 ASR_20241119 Has_OMS/Open_Metal_Sites columns | 1 | 0.000e+00 | 1.000e-02 | 0.00x | pass |
-| `parity:mof_pores` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
+| `parity:mof_pores` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `parity:mof_raspa` | parity | 24.9.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `parity:mof_read_database` | parity | 24.8.7 | L0 | the MOF database fixtures | 0 | - | 1e-12 count | - | not measured |
 | `parity:mof_screen` | parity | 24.8.7 | L0 | the MOF database fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -383,7 +383,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:phonon_dos_neutron` | parity | 24.10.5 | L2 | phonopy 4.14.0 | 1 | 4.239e-06 | 1.000e-04 | 0.04x | pass |
 | `parity:phonopy_adapter` | parity | 24.12.4 | L0 | phonopy 4.14.0 | 0 | - | 1e-09 angstrom | - | not measured |
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
-| `parity:porosity` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 D_i | 5 | 1.392e-05 | 5.000e-02 | 0.00x | pass |
+| `parity:porosity` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `parity:powder_index` | parity | 24.5.5 | L0, L2 | Smith-Snyder independent reference (GSAS-II has no F_N) | 8 | 1.131e-06 | 1.000e-03 | 0.00x | pass |
 | `parity:powder_lebail` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
@@ -601,7 +601,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:mof_ml_features` | python | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
 | `python:mof_mofid` | python | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `python:mof_open_metal_sites` | python | 24.8.3 | L0 | CoRE MOF 2019 ASR_20241119 Has_OMS/Open_Metal_Sites columns | 1 | 0.000e+00 | 1.000e-02 | 0.00x | pass |
-| `python:mof_pores` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
+| `python:mof_pores` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `python:mof_raspa` | python | 24.9.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `python:mof_read_database` | python | 24.8.7 | L0 | the MOF database fixtures | 0 | - | 1e-12 count | - | not measured |
 | `python:mof_screen` | python | 24.8.7 | L0 | the MOF database fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -625,7 +625,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:periodic_rmsd` | python | 24.4.1 | L0, L2 | pymatgen 2026.10.24, scipy 1.18.1, RDKit 2026.9.3 | 0 | - | 1e-06 angstrom | - | not measured |
 | `python:place_guest_structure` | python | 24.11.2 | L0 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `python:place_molecule` | python | 24.14.1 | L0 | the adsorption fixture | 0 | - | 1e-12 count | - | not measured |
-| `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 D_i | 5 | 1.392e-05 | 5.000e-02 | 0.00x | pass |
+| `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `python:powder_cells` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 code | - | not measured |
 | `python:powder_index` | python | 24.5.5 | L0, L1, L2 | Smith-Snyder independent reference (GSAS-II has no F_N) | 8 | 1.131e-06 | 1.000e-03 | 0.00x | pass |
@@ -838,7 +838,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:mof_ml_features_info` | wasm | 24.8.8 | L0, L2 | the MOF feature fixtures and pymatgen-derived element properties | 0 | - | 1e-09 relative | - | not measured |
 | `wasm:mof_mofid` | wasm | 24.8.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `wasm:mof_open_metal_sites` | wasm | 24.8.3 | L0 | CoRE MOF 2019 ASR_20241119 Has_OMS/Open_Metal_Sites columns | 1 | 0.000e+00 | 1.000e-02 | 0.00x | pass |
-| `wasm:mof_pores` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
+| `wasm:mof_pores` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `wasm:mof_raspa` | wasm | 24.9.4 | L0 | the MOF fixtures | 0 | - | 1e-12 code | - | not measured |
 | `wasm:mof_solvent_remove` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 0 | - | 1e-12 count | - | not measured |
 | `wasm:mof_stack_layers` | wasm | 24.8.6 | L0 | the MOF builder fixtures | 0 | - | 1e-12 count | - | not measured |
@@ -861,7 +861,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `wasm:place_molecule` | wasm | 24.14.1 | L0 | the adsorption fixture | 0 | - | 1e-12 count | - | not measured |
 | `wasm:pointgroup_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:polymer_info` | wasm | 24.14.1 | L2 | target density within 1 % | 0 | - | 0.01 relative | - | not measured |
-| `wasm:porosity` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 D_i | 5 | 1.392e-05 | 5.000e-02 | 0.00x | pass |
+| `wasm:porosity` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 Monte Carlo | 5 | 1.203e-02 | 2.000e-02 | 0.60x | pass |
 | `wasm:porosity_info` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `wasm:powder_automatic_info` | wasm | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `wasm:powder_cells_info` | wasm | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 code | - | not measured |
