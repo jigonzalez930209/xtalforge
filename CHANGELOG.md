@@ -15,7 +15,9 @@ essential release, then `0.x.y`).
   seeded COD sample records zero volume failures with its density,
   space-group and unsupported-input exceptions explicit. The full QMOF run is
   recorded at zero failures with 578 known space-group differences. The full
-  CoRE archive remains limited by the 8 GiB guard scope.
+  CoRE archive is recorded at 19,081 files with zero volume/density
+  differences, 590 space-group differences and zero regressions; all four
+  archive summaries are committed under `tests/reference/campaign/`.
 - Widom insertion robustness (Task 24.9.2, partial):
   the guest energy now sums every periodic image inside the cutoff and
   `mean_energy_error` is the block error of the Boltzmann-weighted mean energy
