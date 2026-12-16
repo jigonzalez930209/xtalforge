@@ -19,9 +19,15 @@ essential release, then `0.x.y`).
   existing `pld`/`pld_voxel` stay as the voxel compatibility value until 2.0.
   With the Zeo++ 0.3 radius table all 15 diameters on HKUST-1, MOF-5, ZIF-8,
   MOF-74 and UiO-66 match `network -res` within 1.4e-5 A (limit 0.05 A), and
-  `VoronoiCell` now carries its polyhedron `edges`. Monte-Carlo ASA/AV/POAV
-  and the 100-framework CoRE comparison remain open. Experimental benchmark
-  LCD values were refreshed from the exact network where the old grid search
+  `VoronoiCell` now carries its polyhedron `edges`. Monte-Carlo `-sa`,
+  `-vol` and `-volpo` estimates are now exposed by `monte_carlo_porosity`
+  (`MonteCarloPorosityOptions`, `MonteCarloPorosity`) and as `mc_*` fields on
+  `PorosityReport`, `PoreDescriptors` and the CLI/Python/WASM `porosity` and
+  `mof pores` outputs; against Zeo++ 0.3 on the same five MOFs the worst
+  relative errors are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit).
+  Pocket-excluded channel classification, the 100-framework CoRE comparison
+  and the 2.0 default-name change remain open. Experimental benchmark LCD
+  values were refreshed from the exact network where the old grid search
   differed (ZIF-8 11.70 A, MOF-74 11.57 A, MFI 6.40 A, LTA 10.56 A, FAU
   10.64 A, SOD 0.92 A).
 
@@ -896,6 +902,14 @@ essential release, then `0.x.y`).
   coordinates at 1e-10.
 
 ### Changed
+
+- `serde_json` enables the `float_roundtrip` feature so parsing a serialized
+  floating-point field preserves its last bit; this keeps exact equality and
+  `--check` comparisons meaningful for the new Monte-Carlo porosity fields.
+
+- The new `mc_*` fields on `PorosityReport` and `PoreDescriptors` are
+  additive on the CLI, Python and WASM JSON outputs; Rust struct literals
+  must include them (same convention as the earlier `di`/`df`/`dif` fields).
 
 - Validation matrix and rustdoc hygiene: the five `Structure` handle exports
   added with the playground object API (`ff_charges`, `mof_check_json`,
