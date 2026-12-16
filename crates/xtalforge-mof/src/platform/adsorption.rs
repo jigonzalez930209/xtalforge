@@ -127,7 +127,8 @@ pub fn find_guest(name: &str) -> Result<Guest, Error> {
         .ok_or_else(|| Error::InvalidInput(format!("unknown guest {name:?}")))
 }
 
-/// Builds the UFF host parameters and EQeq charges plus the TraPPE guests.
+/// Builds the UFF host parameters and EQeq charges plus the embedded guests
+/// (TraPPE CO2, N2, CH4, H2 and SPC/E water).
 ///
 /// # Errors
 ///
