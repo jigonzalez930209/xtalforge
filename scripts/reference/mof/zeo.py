@@ -1,13 +1,16 @@
 """Zeo++ pore reference (Task 24.9.1).
 
-Runs `network -res` from Zeo++ 0.3 on the prepared MOFs and records the
-D_i (LCD), D_f (PLD) and D_if values. Set ZEO_BIN to the `network` binary.
+Runs `network -res`, `-sa 1.2 1.2 10000`, `-vol 1.2 1.2 100000` and
+`-volpo 1.2 1.2 100000` from Zeo++ 0.3 on the prepared MOFs and records the
+D_i (LCD), D_f (PLD), D_if values and the Monte-Carlo ASA, AV and POAV.
+Set ZEO_BIN to the `network` binary.
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +24,9 @@ FILES = [
     common.ROOT / "tests" / "corpus" / "prepared" / name
     for name in ("HKUST-1.cif", "MOF-5.cif", "ZIF-8.cif", "MOF-74.cif", "UiO-66.cif")
 ]
+PROBE = "1.2"
+SURFACE_SAMPLES = "10000"
+VOLUME_SAMPLES = "100000"
 
 
 def binary() -> Path:
@@ -30,21 +36,31 @@ def binary() -> Path:
     return Path(candidate)
 
 
+def field(text: str, label: str) -> float:
+    match = re.search(rf"{re.escape(label)}:\s*([-+0-9.eE]+)", text)
+    if not match:
+        raise SystemExit(f"missing {label!r} in Zeo++ output:\n{text}")
+    return float(match.group(1))
+
+
 def run(path: Path) -> dict:
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         target = work / path.name
         target.write_bytes(path.read_bytes())
-        subprocess.run(
-            [str(binary()), "-res", target.name],
-            cwd=work,
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=300,
-        )
-        result = work / (path.stem + ".res")
-        values = result.read_text().split()
+
+        def command(arguments: list[str]) -> None:
+            subprocess.run(
+                [str(binary()), *arguments, target.name],
+                cwd=work,
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=600,
+            )
+
+        command(["-res"])
+        values = (work / (path.stem + ".res")).read_text().split()
         numbers = []
         for value in values:
             try:
@@ -54,7 +70,21 @@ def run(path: Path) -> dict:
         # The .res line is: file D_i D_f D_if
         if len(numbers) < 3:
             raise SystemExit(f"unexpected Zeo++ result for {path.name}: {values}")
-        return {"di": numbers[-3], "df": numbers[-2], "dif": numbers[-1]}
+        di, df, dif = numbers[-3:]
+        command(["-sa", PROBE, PROBE, SURFACE_SAMPLES])
+        asa = field((work / (path.stem + ".sa")).read_text(), "ASA_A^2")
+        command(["-vol", PROBE, PROBE, VOLUME_SAMPLES])
+        av = field((work / (path.stem + ".vol")).read_text(), "AV_A^3")
+        command(["-volpo", PROBE, PROBE, VOLUME_SAMPLES])
+        poav = field((work / (path.stem + ".volpo")).read_text(), "POAV_A^3")
+        return {
+            "di": di,
+            "df": df,
+            "dif": dif,
+            "asa_a2": asa,
+            "av_a3": av,
+            "poav_a3": poav,
+        }
 
 
 def main() -> int:
@@ -70,7 +100,12 @@ def main() -> int:
         command="ZEO_BIN=... python scripts/reference/mof/zeo.py",
         inputs=FILES,
         tool_versions={"zeo++": "0.3"},
-        tolerances={"di_A": 0.05, "df_A": 0.05, "dif_A": 0.05},
+        tolerances={
+            "di_A": 0.05,
+            "df_A": 0.05,
+            "dif_A": 0.05,
+            "mc_relative": 0.02,
+        },
         cases=cases,
     )
     return common.finish("mof", "zeo_pores", document, check=arguments.check)
