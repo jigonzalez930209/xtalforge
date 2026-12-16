@@ -162,5 +162,35 @@ volume. Accessible surface area counts the grid faces whose two sides straddle
 the probe threshold and multiplies by the face area; the area is reported per
 mass (`A / (m * 1.66054) * 1e4`) and per volume (`A / V * 1e4`). These remain
 voxelized estimates that converge from below as the spacing shrinks, exactly
-like the generic distance grid of Task 5.2; Zeo++-style Monte-Carlo
-ASA/AV/POAV is still open in Task 23.2.4.
+like the generic distance grid of Task 5.2.
+
+### Monte-Carlo ASA, AV and POAV
+
+`monte_carlo_porosity(structure, radii, &MonteCarloPorosityOptions)` follows
+Zeo++ 0.3 `-sa`, `-vol` and `-volpo` with the equal channel/probe radius form
+(`-sa r r`, `-vol r r`, `-volpo r r`). The default options are probe radius
+1.2 A, 1000 surface directions per atom, 100000 uniform volume samples and
+seed 1. Surface sampling uses a Fibonacci sphere rotated by a seeded random
+quaternion per atom; each probe-expanded atom sphere is tested against its
+expanded-sphere neighbours. Volume samples are classified by the exact
+periodic distance to each atom surface: points outside the expanded spheres
+are accessible, points inside the original atom spheres are ignored, and shell
+points between the two spheres are probe-occupiable when a periodic
+bounding-volume tree finds an accessible sample within that sample's clearance
+radius. Periodic distances complete the square in the Gram quadratic form and
+enumerate the admitted integer images, so skew cells are exact. Every random
+choice comes from a local SplitMix64 stream, with no thread or platform
+dependence.
+
+`PorosityReport` carries `mc_accessible_surface_area`, `mc_asa_per_mass`,
+`mc_accessible_volume`, `mc_probe_occupiable_volume` and `mc_pov_per_mass`
+beside the grid fields; `PoreDescriptors` carries `mc_asa_m2_g`,
+`mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
+`mc_probe_occupiable_volume` and `mc_pov_per_mass`, and the CLI, Python and
+WASM outputs expose the same JSON field names. Against Zeo++ 0.3 on HKUST-1,
+MOF-5, ZIF-8, MOF-74 and UiO-66 with the Zeo radius table (reference run with
+`-sa 1.2 1.2 10000`, `-vol`/`-volpo` with 100000 samples), the worst relative
+differences are 0.51 % for ASA, 1.21 % for AV and 0.59 % for POAV against the
+2 % tolerance (`zeo_pores.rs`, `tests/reference/mof/zeo_pores.json`).
+Pocket-excluded channel classification and the 100-framework CoRE campaign
+remain open in Task 24.9.1.

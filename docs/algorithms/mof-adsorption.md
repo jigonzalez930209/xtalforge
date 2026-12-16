@@ -104,10 +104,14 @@ component at the `D_f` threshold. `PoreOptions::zeo_radii` selects the Zeo++
 the crystal's own radii.
 
 The `pld`/`pld_voxel` field remains the voxel percolation threshold in 1.x
-(from 2.0 `pld` becomes `df`). The grid still supplies ASA, accessible
-volume, void fraction and channel dimension; Monte-Carlo ASA/AV/POAV with
-Zeo++ sphere-union semantics and a 100-framework CoRE MOF campaign remain
-open in Tasks 23.2.4 and 24.9.1.
+(from 2.0 `pld` becomes `df`). The grid supplies ASA, accessible volume, void
+fraction and channel dimension; `monte_carlo_porosity` adds Zeo++-compatible
+`-sa`/`-vol`/`-volpo` estimates beside them. On the same five frameworks the
+worst relative differences from the committed Zeo++ 0.3 Monte-Carlo fixture
+(`-sa 10000` per atom, `-vol`/`-volpo` 100000 cell samples) are 0.51 % ASA,
+1.21 % AV and 0.59 % POAV (2 % limit). The MC estimates currently count every
+probe-accessible region; pocket-excluded channel classification and the
+100-framework CoRE MOF campaign remain open in Tasks 23.2.4 and 24.9.1.
 
 ## Energy grids and RASPA export
 
