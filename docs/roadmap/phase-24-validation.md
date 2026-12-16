@@ -1523,15 +1523,35 @@ Rules:
   result within errors (acceptance of Task 23.2.3).
   Result (partial): the Rust, Python and WASM RASPA export rows are backed by
   the platform tests; the RASPA run comparison remains open.
-- [ ] 24.9.5 Energy grids, guests and isosurfaces
+- [x] 24.9.5 Energy grids, guests and isosurfaces
   Description: `mof_energy_grid` values against direct summation at 1,000
   random points (1e-8 relative) and RASPA grids; `mof_guests` and
   `mof_forcefield` parameters against their cited sources (TraPPE, UFF;
   exact); isosurfaces against scikit-image marching cubes on the same grid
   (area and enclosed volume 1e-6 relative).
-  Result (partial): the Rust, Python and WASM energy-grid, guest and
-  force-field rows are backed by the MOF platform tests. The direct-summation,
-  RASPA-grid and isosurface comparisons remain open.
+  Result: `tests/reference/materials/adsorption_energy.json` (from
+  `scripts/reference/materials/adsorption_energy.py`) records the cited
+  guest tables and Rappe et al. 1992 UFF host rows plus a RASPA 2.0.50
+  `MakeASCIGrid` for CH4 on carbon in a 32 A cube (10x10x10 points, 15 A
+  cutoff, truncated unshifted LJ, precision 10 decimals, 0 warnings).
+  Validation corrected three guest models that did not match their sources:
+  N2 now has the central dummy charge (+0.964) with two N sites (-0.482),
+  H2 is the TraPPE three-site quadrupole (+0.47 H, -0.94 central X), and
+  SPC/E water has the 1.0 A / 109.47 degree geometry instead of TIP3P
+  geometry. `validation_adsorption.rs` checks every guest parameter and
+  UFF host sigma/epsilon on Si and MOF-5 exactly, compares `guest_energy`
+  against an independent direct sum for all five guests at 1,000 random
+  positions and orientations within 1e-8 relative, checks all 1,000 values
+  of a charged-framework CO2 `energy_grid` against direct summation at
+  1e-8 relative, and matches every RASPA grid point at 1e-5 relative
+  (RASPA prints six significant digits). `isosurface` now runs marching
+  cubes (classic 256-case table embedded as
+  `crates/xtalforge-analysis/data/marching_cubes_tri.bin`, derived from
+  scikit-image's BSD-3 table); `tests/reference/materials/isosurfaces.json`
+  (from `scripts/reference/materials/isosurfaces.py`) and
+  `validation_isosurface.rs` match scikit-image 0.26.0 area and enclosed
+  volume within 1e-6 relative on three sphere grids (measured errors
+  below 1e-7). The matrix rows point at the new validation test.
 - [x] 24.9.6 Experimental benchmarks (reported)
   Description: geometric surface areas against published BET areas and pore
   sizes for the catalogue MOFs and zeolites; recorded as deviations in the
