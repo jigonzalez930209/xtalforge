@@ -93,16 +93,21 @@ convention difference recorded here.
 
 ## Ranking
 
-Before ranking, two quality filters run in each completeness class: cells
-whose mean position error is more than a tenth of the tolerance worse than
-the best cell in the class are removed (a low-symmetry supercell can match
-every line within tolerance without reproducing their positions), and cells
-whose `M20` is below one twentieth of the best cell in the class are removed
-(a supercell indexes the same lines with a much worse figure of merit).
-A diagonal integer subcell replaces a larger cell only when it indexes at
-least as many peaks with no worse mean error; a subcell that misses the
-odd-index reflections (for example the `c/2` ZnO subcell with three quarters
-completeness) no longer hides the true cell.
+Before ranking, three quality filters run: cells that explain less than 2 % of
+the reflections they predict below `Q20` are removed as dense overfits (a
+sparse false lattice can index a few strong lines closely while predicting
+hundreds of absent reflections), in each completeness class cells whose mean
+position error is more than a tenth of the tolerance worse than the best cell
+in the class are removed (a low-symmetry supercell can match every line within
+tolerance without reproducing their positions), and within each metric family
+cells whose `M20` is below one tenth of the best cell in the family are removed
+(a supercell or overfit cell indexes the observed lines with a much worse
+figure of merit). Comparing `M20` within one family keeps an exact match in
+another family, whose error floor inflates its figure, from discarding the
+real lattice. A diagonal integer subcell replaces a larger cell only when it
+indexes at least as many peaks with no worse mean error; a subcell that misses
+the odd-index reflections (for example the `c/2` ZnO subcell with three
+quarters completeness) no longer hides the true cell.
 
 The remaining candidates are ordered by:
 

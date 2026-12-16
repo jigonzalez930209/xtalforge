@@ -53,8 +53,10 @@ orders the table.
    a Gaussian plus linear background, and keep at most `max_peaks` (default 30)
    strongest;
 2. index the peak list and keep the leading cells, ranked by error class,
-   completeness class, metric family, coverage and `M20`; integer supercells
-   are dropped before the ranking;
+   completeness class, metric family, coverage and `M20`, with cells below
+   2 % prediction coverage and below one tenth of the best `M20` in their
+   metric family dropped before the ranking, and integer supercells dropped
+   as well;
 3. for each leading cell, enumerate the extinction classes;
 4. Le Bail every (cell, class), score by BIC;
 5. Pawley-fit every leading pair and rank by Rwp with the tie rule; the
