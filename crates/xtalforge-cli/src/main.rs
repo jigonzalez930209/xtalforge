@@ -45,6 +45,7 @@ mod module_commands;
 mod mof_adsorption_commands;
 mod mof_commands;
 mod mof_platform_commands;
+mod mof_pores_command;
 mod molecule_commands;
 mod output;
 mod phase19_commands;

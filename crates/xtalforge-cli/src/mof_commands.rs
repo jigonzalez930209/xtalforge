@@ -428,7 +428,7 @@ pub(crate) fn run(cli: &Cli, action: &MofAction) -> Result<(), CliError> {
             spacing,
             probe,
             zeo_radii,
-        } => crate::mof_platform_commands::pores(cli, path, *spacing, *probe, *zeo_radii),
+        } => crate::mof_pores_command::pores(cli, path, *spacing, *probe, *zeo_radii),
         MofAction::Adsorption { action } => crate::mof_adsorption_commands::run(cli, action),
         MofAction::Modify { action } => crate::mof_platform_commands::modify(cli, action),
         MofAction::Database { action } => crate::mof_platform_commands::database(cli, action),

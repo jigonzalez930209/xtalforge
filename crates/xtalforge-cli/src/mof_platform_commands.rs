@@ -7,7 +7,7 @@ use crate::feature_commands::{load, parse_numbers};
 use crate::mof_commands::{DatabaseAction, ModifyAction};
 use crate::{Cli, CliError, output};
 
-fn emit_json<T: serde::Serialize>(value: &T) -> Result<(), CliError> {
+pub(crate) fn emit_json<T: serde::Serialize>(value: &T) -> Result<(), CliError> {
     let text = serde_json::to_string(value)
         .map_err(|error| CliError::new("json_error", error.to_string()))?;
     println!("{text}");
@@ -203,43 +203,6 @@ pub(crate) fn descriptors(cli: &Cli, path: &str) -> Result<(), CliError> {
                 linker.formula, linker.connections, linker.span, linker.groups
             );
         }
-        Ok(())
-    }
-}
-
-pub(crate) fn pores(
-    cli: &Cli,
-    path: &str,
-    spacing: f64,
-    probe: f64,
-    zeo_radii: bool,
-) -> Result<(), CliError> {
-    let report = xtalforge::mof::pore_descriptors(
-        &load(path)?,
-        &xtalforge::mof::PoreOptions {
-            spacing,
-            probe_radius: probe,
-            channel_probe: probe,
-            zeo_radii,
-        },
-    )
-    .map_err(CliError::core)?;
-    if cli.json {
-        emit_json(&report)
-    } else {
-        let pores = &report.descriptors;
-        println!(
-            "PLD={:.3} LCD={:.3} Zeo++ D_f={:.3} D_if={:.3} ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} channels={}",
-            pores.pld_voxel,
-            pores.lcd,
-            pores.df,
-            pores.dif,
-            pores.asa_m2_g,
-            pores.asa_m2_cm3,
-            pores.accessible_volume,
-            pores.void_fraction,
-            pores.channel_dimension
-        );
         Ok(())
     }
 }
