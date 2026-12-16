@@ -3,7 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use xtalforge_analysis::{DistanceGrid, PoreSizeBin, default_radii, distance_grid};
+use xtalforge_analysis::{
+    DistanceGrid, PoreSizeBin, ZeoPoreGeometry, default_radii, distance_grid, zeo_pore_geometry,
+};
 use xtalforge_core::{Error, Structure};
 
 #[derive(Deserialize)]
@@ -72,12 +74,20 @@ pub struct PoreDescriptors {
     /// Pore-limiting diameter from the voxel percolation threshold.
     ///
     /// This is not Zeo++'s free-sphere diameter; `pld_voxel` is the explicit
-    /// name and `pld` is kept for 1.x compatibility.
+    /// name and `pld` is kept for 1.x compatibility. From 2.0 the Zeo++
+    /// free-sphere value [`PoreDescriptors::df`] becomes `pld`.
     pub pld: f64,
     /// Explicit name for the voxel percolation threshold in Angstrom.
     pub pld_voxel: f64,
-    /// Largest cavity diameter in Angstrom.
+    /// Largest cavity diameter in Angstrom (Zeo++ `-res` `D_i`).
     pub lcd: f64,
+    /// Zeo++ `-res` largest included sphere diameter `D_i`, in Angstrom.
+    pub di: f64,
+    /// Zeo++ `-res` largest free sphere diameter `D_f`, in Angstrom.
+    pub df: f64,
+    /// Zeo++ `-res` included sphere diameter along a free path `D_if`, in
+    /// Angstrom.
+    pub dif: f64,
     /// Accessible surface area in m2/g.
     pub asa_m2_g: f64,
     /// Accessible surface area in m2/cm3.
@@ -146,7 +156,18 @@ pub fn pore_descriptors(structure: &Structure, options: &PoreOptions) -> Result<
     };
     let asa_m2_cm3 = area / cell_volume * 1.0e4;
     let pld = 2.0 * percolation_radius(&grid, None);
-    let lcd = crate::platform::porosity_refine::refined_lcd(&snapshot, &radii, &grid)?;
+    let atom_count = snapshot.p1()?.atoms.len();
+    let zeo = if atom_count >= 2 {
+        zeo_pore_geometry(&snapshot, &radii)?
+    } else {
+        let included = crate::platform::porosity_refine::refined_lcd(&snapshot, &radii, &grid)?;
+        ZeoPoreGeometry {
+            di: included,
+            df: pld,
+            dif: included,
+        }
+    };
+    let lcd = zeo.di;
     let channel_dimension = percolating_axes(&grid, options.channel_probe);
     let distribution = grid.pore_diameter(options.spacing.max(0.1))?;
     Ok(PoreReport {
@@ -154,6 +175,9 @@ pub fn pore_descriptors(structure: &Structure, options: &PoreOptions) -> Result<
             pld,
             pld_voxel: pld,
             lcd,
+            di: zeo.di,
+            df: zeo.df,
+            dif: zeo.dif,
             asa_m2_g,
             asa_m2_cm3,
             accessible_volume,
