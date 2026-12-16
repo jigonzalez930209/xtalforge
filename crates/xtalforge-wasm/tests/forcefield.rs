@@ -55,8 +55,12 @@ fn force_field_exports() {
         .expect("Raman powder average");
     let raman: js_sys::Array = raman.unchecked_into();
     assert!(raman.get(0).as_f64().unwrap_or(0.0) > 0.0);
-    let charges = ff_charges_info(NACL_CIF, "qeq", 0.0).expect("charges");
-    assert!(property(&charges, "total").as_f64().unwrap_or(1.0).abs() < 1e-6);
+    for method in ["qeq", "eqeq", "eeq"] {
+        let charges = ff_charges_info(NACL_CIF, method, 0.0).expect("charges");
+        assert!(property(&charges, "total").as_f64().unwrap_or(1.0).abs() < 1e-6);
+        let atoms: js_sys::Array = property(&charges, "per_atom").unchecked_into();
+        assert!(atoms.length() >= 2, "{method}");
+    }
     assert!(ff_charges_info(NACL_CIF, "bad", 0.0).is_err());
     assert!(ff_energy("not a structure", None).is_err());
 }
