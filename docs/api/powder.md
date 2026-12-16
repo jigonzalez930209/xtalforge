@@ -111,11 +111,12 @@ hkl)` is the underlying reflection-condition test; see
 tetragonal, hexagonal, orthorhombic and monoclinic families, refines each
 candidate and ranks them by error class, completeness class, symmetry,
 coverage and M20, with F_N and the `coverage` fraction reported; overfit cells,
-same-class cells with poor `M20` and subcells that miss observed lines are
-filtered before the ranking. Monoclinic candidates are solved in a zero-
-cross-term stage, shortlisted by predicted reflection count and refined after
-ranking; the top 32 cells are refined on growing windows. `figures_of_merit`, `predict_reflections` and
-`match_peaks` expose the individual pieces. The definitions and the ranking
+poor-`M20` cells within their metric family and subcells that miss observed
+lines are filtered before the ranking. Monoclinic candidates are solved in a
+zero-cross-term stage, shortlisted by predicted reflection count and refined
+after ranking; the top 32 cells are refined on growing windows.
+`figures_of_merit`, `predict_reflections` and `match_peaks` expose the
+individual pieces. The definitions and the ranking
 rules are on the [indexing algorithm page](../algorithms/indexing.md).
 
 ## Surfaces
