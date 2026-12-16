@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Measured-data source manifest (Task 24.1.5):
+  `scripts/reference/materials/measured_sources.py` records seven measured
+  sources (NIST SRM 640f/660c/676a, CPD PbSO4, RRUFF, GSAS-II tutorials, NIST
+  ISODB, IZA and MAGNDATA) with their licences, citations, access URLs and
+  on-demand download policies in `tests/reference/materials/measured_sources.json`,
+  and the certified SRM cells in `tests/reference/materials/srm_certificates.json`.
+  The external-validation and validation pages now carry the licence rows;
+  `validation_pxrd_srm.rs` checks the manifest and reproduces the certified
+  Si, LaB6 and Al2O3 Bragg line positions within 1e-4 degree (worst recorded
+  measurement). No unredistributable measured file is copied into the tree.
 - Campaign archives (Task 24.0.7):
   the full tmQM release is streamed through xtalforge and ASE (108,541
   records, 7,217,465 atoms, zero count or stoichiometry differences), and the
