@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{CellMetric, IndexedCell, IndexingOptions};
+use super::{CellMetric, IndexedCell, IndexingOptions, LatticeSystem};
 
 /// Whether `larger` is a diagonal integer supercell of `smaller` with the
 /// same metric angles.
@@ -63,18 +63,18 @@ fn error_bucket(cell: &IndexedCell, tolerance: f64) -> i64 {
 
 /// Error class, completeness class, symmetry, coverage, M20, volume and F_N.
 ///
-/// The error class groups cells whose mean position error is within 20%, 40%
-/// or 60% of the tolerance, so a cell that only fits near the edge of the
-/// tolerance cannot outrank a much better fit just by matching extra doublet
-/// or impurity peaks. A lower-symmetry cell can always add metric parameters
-/// until it indexes every observed line, so completeness is capped at 95% to
-/// treat a few impurity lines as unindexed. Among cells with the same error
-/// and completeness classes the highest-symmetry description wins, as it does
-/// in the reference: a cubic cell that indexes the lines is not reported as
-/// one of its orthorhombic subgroups. Within one family, coverage separates a
-/// cell from its supercells: the true cell predicts few lines and observes
-/// most of them, while a multiple cell predicts the same strong lines plus
-/// many absences that are not there.
+/// The error class groups cells whose mean position error is within 20%,
+/// 40% or 60% of the tolerance, so a cell that only fits near the edge of
+/// the tolerance cannot outrank a much better fit just by matching extra
+/// doublet or impurity peaks. A lower-symmetry cell can always add metric
+/// parameters until it indexes every observed line, so completeness is
+/// capped at 95% to treat a few impurity lines as unindexed. Among cells
+/// with the same error and completeness classes the highest-symmetry
+/// description wins, as it does in the reference: a cubic cell that indexes
+/// the lines is not reported as one of its orthorhombic subgroups. Within
+/// one family, coverage separates a cell from its supercells: the true cell
+/// predicts few lines and observes most of them, while a multiple cell
+/// predicts the same strong lines plus many absences that are not there.
 pub(super) fn rank(
     first: &IndexedCell,
     second: &IndexedCell,
@@ -112,19 +112,27 @@ pub(super) fn filter_and_rank(
             .get(&completeness_bucket(cell))
             .is_none_or(|value| cell.mean_error <= value + 0.1 * options.tolerance)
     });
+    // A cell that explains less than 2 % of the lines it predicts below Q20
+    // is a dense overfit: a sparse false lattice can index a few strong lines
+    // closely while predicting hundreds of absent reflections. The true cell
+    // on a copper K alpha doublet pattern keeps about a quarter of its
+    // predicted lines even when it cannot index the K alpha 2 satellites.
+    found.retain(|cell| cell.coverage >= 0.02);
     // A supercell or an overfit lower-symmetry cell can index the same lines
-    // with a much worse figure of merit; keeping only the good cells of each
-    // coverage class lets the symmetry comparison below mean something.
-    let mut best_m20: BTreeMap<i64, f64> = BTreeMap::new();
+    // with a much worse figure of merit; within one metric family the best
+    // cell is the reference, so a cell whose M20 is below one tenth of
+    // that best predicts far too many absent reflections. Comparing only
+    // candidates in the same family keeps exact matches in another family
+    // (whose error floor inflates M20) from discarding the real lattice.
+    let mut best_m20: BTreeMap<LatticeSystem, f64> = BTreeMap::new();
     for cell in &found {
-        let bucket = completeness_bucket(cell);
-        let entry = best_m20.entry(bucket).or_insert(f64::MIN);
+        let entry = best_m20.entry(cell.system).or_insert(f64::MIN);
         *entry = entry.max(cell.m20);
     }
     found.retain(|cell| {
         best_m20
-            .get(&completeness_bucket(cell))
-            .is_none_or(|value| cell.m20 >= 0.05 * value)
+            .get(&cell.system)
+            .is_none_or(|value| cell.m20 >= 0.1 * value)
     });
     // Drop diagonal integer supercells when a smaller candidate in the same
     // crystal system is present: a supercell indexes the same lines with a
