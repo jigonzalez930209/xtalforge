@@ -252,6 +252,10 @@ pub(crate) enum MofAction {
     OpenMetalSites {
         /// Input structure.
         path: String,
+        /// Open-site criterion: `voronoi` (geometric unsaturation) or `core`
+        /// (CoRE MOF 2019 open_metal_detector definition).
+        #[arg(long, default_value = "voronoi")]
+        criterion: String,
     },
     /// Linker, node and framework descriptors.
     Descriptors {
@@ -415,8 +419,8 @@ pub(crate) fn run(cli: &Cli, action: &MofAction) -> Result<(), CliError> {
         }
         MofAction::Deconstruct { path } => crate::mof_platform_commands::deconstruct(cli, path),
         MofAction::Mofid { path } => crate::mof_platform_commands::mofid(cli, path),
-        MofAction::OpenMetalSites { path } => {
-            crate::mof_platform_commands::open_metal_sites(cli, path)
+        MofAction::OpenMetalSites { path, criterion } => {
+            crate::mof_platform_commands::open_metal_sites(cli, path, criterion)
         }
         MofAction::Descriptors { path } => crate::mof_platform_commands::descriptors(cli, path),
         MofAction::Pores {

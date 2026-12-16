@@ -146,10 +146,16 @@ pub(crate) fn mofid(cli: &Cli, path: &str) -> Result<(), CliError> {
     }
 }
 
-pub(crate) fn open_metal_sites(cli: &Cli, path: &str) -> Result<(), CliError> {
+pub(crate) fn open_metal_sites(cli: &Cli, path: &str, criterion: &str) -> Result<(), CliError> {
+    let criterion = criterion
+        .parse::<xtalforge::mof::OpenMetalCriterion>()
+        .map_err(|error| CliError::input(error.message()))?;
     let report = xtalforge::mof::open_metal_sites(
         &load(path)?,
-        &xtalforge::mof::OpenMetalOptions::default(),
+        &xtalforge::mof::OpenMetalOptions {
+            criterion,
+            ..xtalforge::mof::OpenMetalOptions::default()
+        },
     )
     .map_err(CliError::core)?;
     if cli.json {
