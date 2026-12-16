@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::Error;
 use crate::Lattice;
+use crate::Site;
 use crate::Structure;
 use crate::spatial::{FractionalGrid, perpendicular_widths};
 use crate::symop::SymOp;
@@ -179,10 +180,12 @@ impl Structure {
     ///
     /// A structure that is already P1 is cloned. Otherwise the cell is
     /// expanded with its operations, the operations are dropped and the
-    /// original site metadata (occupancy, displacement parameters, charge and
-    /// props) is kept. `Structure::supercell` uses this so a supercell of a
-    /// symmetric structure contains the whole cell, not only the asymmetric
-    /// unit.
+    /// original site metadata (occupancy, charge and props) is kept.
+    /// Anisotropic displacement tensors are projected onto the parent site
+    /// symmetry and rotated to each P1 image, so the P1 structure gives the
+    /// same scattering factors as the symmetric structure.
+    /// `Structure::supercell` uses this so a supercell of a symmetric
+    /// structure contains the whole cell, not only the asymmetric unit.
     ///
     /// # Errors
     ///
@@ -192,12 +195,28 @@ impl Structure {
             return Ok(self.clone());
         }
         let expanded = self.p1()?;
+        let identity = [SymOp::identity()];
+        let operations = if self.operations().is_empty() {
+            identity.as_slice()
+        } else {
+            self.operations()
+        };
+        let lengths = reciprocal_lengths(self.lattice())?;
+        let projected = projected_site_tensors(self, operations, lengths);
         let mut builder = crate::StructureBuilder::new(self.name(), *self.lattice()).hall("P 1");
         for atom in &expanded.atoms {
             let site = self.sites().get(atom.site_idx).ok_or_else(|| {
                 Error::InvalidInput("the P1 expansion references a missing site".to_owned())
             })?;
-            builder = builder.site(site.clone().with_frac(atom.frac)?);
+            let mut image = site.clone().with_frac(atom.frac)?;
+            if let Some(tensor) = projected.get(atom.site_idx).copied().flatten() {
+                let rotation = operations
+                    .get(atom.op_idx)
+                    .map_or([[1, 0, 0], [0, 1, 0], [0, 0, 1]], SymOp::rotation);
+                image =
+                    image.with_u_aniso(star_to_cif(rotate_tensor(tensor, rotation), lengths))?;
+            }
+            builder = builder.site(image);
         }
         for (key, value) in self.metadata() {
             builder = builder.metadata(key.clone(), value.clone());
@@ -215,4 +234,106 @@ impl Structure {
     pub fn p1(&self) -> Result<P1Cell, Error> {
         P1Cell::expand(self, 0.05)
     }
+}
+
+/// A symmetric tensor in the dimensionless reciprocal frame.
+type Tensor = [[f64; 3]; 3];
+
+/// Distance tolerance for site-symmetry operations, matching `Structure::p1`.
+const SITE_SYMMETRY_TOLERANCE: f64 = 0.05;
+
+fn reciprocal_lengths(lattice: &Lattice) -> Result<[f64; 3], Error> {
+    let rows = lattice.reciprocal(false)?.matrix();
+    Ok(rows.map(|[x, y, z]| (x * x + y * y + z * z).sqrt()))
+}
+
+fn cif_to_star(u: [f64; 6], lengths: [f64; 3]) -> Tensor {
+    let [u11, u22, u33, u12, u13, u23] = u;
+    let [a, b, c] = lengths;
+    [
+        [u11 * a * a, u12 * a * b, u13 * a * c],
+        [u12 * a * b, u22 * b * b, u23 * b * c],
+        [u13 * a * c, u23 * b * c, u33 * c * c],
+    ]
+}
+
+fn star_to_cif(tensor: Tensor, lengths: [f64; 3]) -> [f64; 6] {
+    let [[u00, u01, u02], [_, u11, u12], [_, _, u22]] = tensor;
+    let [a, b, c] = lengths;
+    [
+        u00 / (a * a),
+        u11 / (b * b),
+        u22 / (c * c),
+        u01 / (a * b),
+        u02 / (a * c),
+        u12 / (b * c),
+    ]
+}
+
+fn add_tensor(left: Tensor, right: Tensor) -> Tensor {
+    let [l0, l1, l2] = left;
+    let [r0, r1, r2] = right;
+    let add_row = |[a0, a1, a2]: [f64; 3], [b0, b1, b2]: [f64; 3]| [a0 + b0, a1 + b1, a2 + b2];
+    [add_row(l0, r0), add_row(l1, r1), add_row(l2, r2)]
+}
+
+fn rotate_tensor(tensor: Tensor, rotation: [[i32; 3]; 3]) -> Tensor {
+    let [[r00, r01, r02], [r10, r11, r12], [r20, r21, r22]] =
+        rotation.map(|row| row.map(f64::from));
+    let [[t00, t01, t02], [t10, t11, t12], [t20, t21, t22]] = tensor;
+    let m00 = r00 * t00 + r01 * t10 + r02 * t20;
+    let m01 = r00 * t01 + r01 * t11 + r02 * t21;
+    let m02 = r00 * t02 + r01 * t12 + r02 * t22;
+    let m10 = r10 * t00 + r11 * t10 + r12 * t20;
+    let m11 = r10 * t01 + r11 * t11 + r12 * t21;
+    let m12 = r10 * t02 + r11 * t12 + r12 * t22;
+    let m20 = r20 * t00 + r21 * t10 + r22 * t20;
+    let m21 = r20 * t01 + r21 * t11 + r22 * t21;
+    let m22 = r20 * t02 + r21 * t12 + r22 * t22;
+    [
+        [
+            m00 * r00 + m01 * r01 + m02 * r02,
+            m00 * r10 + m01 * r11 + m02 * r12,
+            m00 * r20 + m01 * r21 + m02 * r22,
+        ],
+        [
+            m10 * r00 + m11 * r01 + m12 * r02,
+            m10 * r10 + m11 * r11 + m12 * r12,
+            m10 * r20 + m11 * r21 + m12 * r22,
+        ],
+        [
+            m20 * r00 + m21 * r01 + m22 * r02,
+            m20 * r10 + m21 * r11 + m22 * r12,
+            m20 * r20 + m21 * r21 + m22 * r22,
+        ],
+    ]
+}
+
+fn projected_site_tensors(
+    structure: &Structure,
+    operations: &[SymOp],
+    lengths: [f64; 3],
+) -> Vec<Option<Tensor>> {
+    structure
+        .sites()
+        .iter()
+        .map(|site: &Site| {
+            let base = cif_to_star(site.u_aniso()?, lengths);
+            let mut sum = [[0.0; 3]; 3];
+            let mut count = 0usize;
+            for operation in operations {
+                let mapped = operation.apply(site.frac());
+                if structure.lattice().distance(site.frac(), mapped) <= SITE_SYMMETRY_TOLERANCE {
+                    sum = add_tensor(sum, rotate_tensor(base, operation.rotation()));
+                    count += 1;
+                }
+            }
+            let factor = if count == 0 { 0.0 } else { 1.0 / count as f64 };
+            Some(if count == 0 {
+                base
+            } else {
+                sum.map(|row| row.map(|value| value * factor))
+            })
+        })
+        .collect()
 }
