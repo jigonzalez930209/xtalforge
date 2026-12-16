@@ -168,6 +168,11 @@ columns (`3I4,2F8.2`) terminated by `0 0 0 0.00 0.00`. `electron_diffraction`
 returns an `ElectronPattern` with the same reflections and kinematic
 intensities.
 `RunControl`, `Cancellation` and `Progress` are shared by the profile and
-whole-range helpers.
+whole-range helpers. The base powder entries also have additive control
+variants (`le_bail_with_control`, `pawley_refine_with_control`,
+`refine_phase_with_control`, `run_automatic_with_control`); Python
+`powder_automatic`, `powder_lebail`, `powder_pawley` and `powder_refine`
+expose them through `progress=` and cancellation on `KeyboardInterrupt` (see
+[bindings](bindings.md)).
 
 Parity key: `diffraction_profiles`.

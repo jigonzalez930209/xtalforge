@@ -123,8 +123,9 @@ GFN1 are energy-only, so force-requiring operations return the typed
 `CellFreedom` holds selected lengths/angles or the volume while the shape
 relaxes; the previous `cell: bool` keeps its meaning. `CancelToken`,
 `ProgressEvent` and `RunControl` are accepted by `minimize_with`,
-`relaxed_scan_with` and `molecular_dynamics_with`; `TrajectoryOptions` and
-`Trajectory` stream every accepted step, and `TrajectoryFrame` carries the
+`relaxed_scan_with` and `molecular_dynamics_with` (`ff_optimize` in Python
+accepts `progress=` and cancels on `KeyboardInterrupt`); `TrajectoryOptions`
+and `Trajectory` stream every accepted step, and `TrajectoryFrame` carries the
 structure, energy, forces and optional cell.
 
 `ScanGeometry` and the extended `ScanCoordinate` cover cell parameters and
