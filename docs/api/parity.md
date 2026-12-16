@@ -67,7 +67,7 @@ compares this table with the symbols each surface actually exports.
 | `trajectory` | 3 | done | done | n/a | n/a | Multi-frame trajectories (Task 3.6); recorded exception: multi-frame file readers stay Rust/CLI, while Python passes frame strings to the widget and WASM works on one structure at a time |
 | `spacegroup` | 2 | done | done | done | done | Space-group catalogue browser with Wyckoff tables and reflection absences (Task 2.12/24.3.8); CLI `spacegroup`, Python `spacegroup`, WASM `spacegroup_info` |
 | `add_hydrogens` | 4 | done | done | done | done | Hydrogen placement (Task 4.6) |
-| `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions |
+| `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions; 23.2.4 adds radical-Voronoi `di`/`df`/`dif` (`zeo_pore_geometry`) beside the voxel values |
 | `net_invariants` | 5 | done | done | done | done | Quotient graphs and the full RCSR fingerprint identification (Task 5.6/5.7); Rust `quotient_graph` and `RcsrIndex` |
 | `zeo_parse` | 5 | done | done | done | done | Zeo++ output parser (Task 5.5); Rust `parse_zeo_channels` |
 | `build_graphene` | 6 | done | done | done | done | Carbon builders (Task 6.5); Rust `graphene`, WASM `build_graphene_info` |
@@ -100,8 +100,8 @@ compares this table with the symbols each surface actually exports.
 | `edit_structure` | 9 | done | done | done | done | Site edits and species maps (Task 9.2.3); Rust `replace_species` and the site helpers, Python `edit_structure` |
 | `interpolate` | 9 | done | done | done | done | Matched interpolation (Task 9.2.4); Python `interpolate_structures` |
 | `optimal_supercell` | 9 | done | done | done | done | Cube-like supercell (Task 9.2.5) |
-| `voronoi` | 9 | done | done | done | done | Periodic Voronoi cells (Task 9.3.1); Voro++ validation in 24.4.2 |
-| `radical_voronoi` | 9 | done | done | done | done | Radical (power) Voronoi cells (Task 24.4.2); CLI `features voronoi --radii` |
+| `voronoi` | 9 | done | done | done | done | Periodic Voronoi cells with polyhedron `edges` (Task 9.3.1/23.2.4); Voro++ validation in 24.4.2 |
+| `radical_voronoi` | 9 | done | done | done | done | Radical (power) Voronoi cells with polyhedron `edges` (Task 24.4.2/23.2.4); CLI `features voronoi --radii` |
 | `coordination` | 9 | done | done | done | done | Coordination shells and shape measures (Task 9.3.2) |
 | `bond_valence_sums` | 9 | done | done | done | done | Bond-valence sums (Task 9.3.3) |
 | `oxidation_states` | 9 | done | done | done | done | Oxidation-state estimation (Task 9.3.3) |
@@ -130,7 +130,7 @@ compares this table with the symbols each surface actually exports.
 | `mof_mofid` | 10 | done | done | done | done | MOFid and MOFkey (Task 10.2.3); CLI `mof mofid` |
 | `mof_open_metal_sites` | 10 | done | done | done | done | Open metal sites (Task 10.2.4); CLI `mof open-metal-sites --criterion`; CoRE MOF 2019 criterion validated on the full archive (Task 24.8.3) |
 | `mof_descriptors` | 10 | done | done | done | done | Linker/node/framework descriptors (Task 10.2.5); CLI `mof descriptors` |
-| `mof_pores` | 10 | done | done | done | done | Native PLD, LCD, ASA, AV and channel dimension (Task 10.3.1-10.3.3); CLI `mof pores` |
+| `mof_pores` | 10 | done | done | done | done | Zeo++-matching `di`/`df`/`dif` from radical Voronoi (Task 23.2.4), voxel PLD/ASA/AV and channel dimension (Task 10.3.1-10.3.3); CLI `mof pores` |
 | `mof_guests` | 10 | done | done | done | done | TraPPE guest table (Task 10.4.1); CLI `mof adsorption guests` |
 | `mof_forcefield` | 10 | done | done | done | done | Host UFF/EQeq and guest mixing (Task 10.4.1); CLI `mof adsorption force-field` |
 | `mof_widom` | 10 | done | done | done | done | Widom insertion and Henry coefficient (Task 10.4.2); CLI `mof adsorption widom` |
@@ -183,7 +183,7 @@ compares this table with the symbols each surface actually exports.
 | `dataset` | 16 | done | n/a | done | n/a | JSON Lines dataset and pandas/polars view (Task 16.3.1); CLI stays file-oriented |
 | `dataset_dedup` | 16 | done | n/a | n/a | n/a | Matcher + fingerprint prefilter (Task 16.3.2); Rust analysis API |
 | `ml_descriptors` | 16 | done | n/a | n/a | n/a | Composition, RDF, Coulomb and SOAP-like arrays (Task 16.3.3); Rust analysis API |
-| `porosity_report` | 17 | done | done | done | done | POV, ASA per mass, percolating directions and PLD from one grid (Task 17.1.2); CLI/Python/WASM extend the existing `porosity` output |
+| `porosity_report` | 17 | done | done | done | done | POV, ASA per mass, percolating directions and voxel PLD from one grid (Task 17.1.2); 23.2.4 adds Zeo++ `di`/`df`/`dif`; CLI/Python/WASM extend the existing `porosity` output |
 | `indexing_agreement` | 17 | done | done | done | done | Cubic/general engine verdict (Task 17.1.7); CLI `powder index --general`, Python `powder_index_agreement`, WASM `powder_index_agreement_info` |
 | `database_fetch` | 17 | done | done | done | done | On-demand CoRE MOF/QMOF download with cache, SHA-256 and offline mode (Task 17.1.4); WASM `fetch_data_bundle` leaves storage to the page |
 | `mof_data` | 17 | done | done | n/a | n/a | Full PORMAKE 0.2.3 bundle behind `mof-data` (Task 17.1.3); Python/WASM leave it off for package size |

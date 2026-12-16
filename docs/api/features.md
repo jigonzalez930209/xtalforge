@@ -95,9 +95,10 @@ orientation of a tied matrix is not part of the contract.
 ### `voronoi` and `radical_voronoi`
 
 Periodic Voronoi cells built exactly from bisector half-spaces, with the
-volume, face area and solid angle of every neighbor. `radical_voronoi` uses
-the power distance `|x - centre|^2 - radius^2` and takes one sphere radius per
-P1 atom; the CLI selects it with `features voronoi --radii R1,R2,...`.
+volume, face area, solid angle and ordered polyhedron `edges` (vertex-index
+pairs) of every cell. `radical_voronoi` uses the power distance
+`|x - centre|^2 - radius^2` and takes one sphere radius per P1 atom; the CLI
+selects it with `features voronoi --radii R1,R2,...`.
 
 ### `coordination`
 
