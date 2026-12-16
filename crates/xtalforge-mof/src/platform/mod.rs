@@ -3,6 +3,7 @@
 
 pub mod adsorption;
 pub mod checker;
+mod core_oms;
 pub mod database;
 pub mod deconstruct;
 pub mod descriptors;
@@ -40,7 +41,7 @@ pub use modify::{
     functionalize, interpenetrate, missing_defects, mixed_framework, stack_layers,
 };
 pub use mofid::{MofId, mofid, mofid_from_deconstruction, same_mofkey, unit_smiles};
-pub use open_metal::{OpenMetalOptions, OpenMetalSite, open_metal_sites};
+pub use open_metal::{OpenMetalCriterion, OpenMetalOptions, OpenMetalSite, open_metal_sites};
 pub use oxidation::{ChargeBalanceReport, MetalState, charge_balance};
 pub use porosity::{
     PoreDescriptors, PoreOptions, PoreReport, accessible_surface_area, percolation_radius,

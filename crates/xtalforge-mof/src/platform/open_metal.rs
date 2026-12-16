@@ -3,8 +3,35 @@
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure, element_info};
 
+/// Definition used to decide whether a metal site is open.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OpenMetalCriterion {
+    /// Geometric unsaturation below the element family's typical
+    /// coordination number, with a Voronoi free direction and probe clearance.
+    #[default]
+    Voronoi,
+    /// CoRE MOF 2019 plane-based criterion on Cordero covalent-radius first
+    /// coordination spheres (open_metal_detector, MIT).
+    Core,
+}
+
+impl std::str::FromStr for OpenMetalCriterion {
+    type Err = Error;
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        match text.trim().to_ascii_lowercase().as_str() {
+            "voronoi" | "geometric" => Ok(Self::Voronoi),
+            "core" | "core_mof" => Ok(Self::Core),
+            other => Err(Error::InvalidInput(format!(
+                "unknown open-metal criterion {other:?}; expected voronoi or core"
+            ))),
+        }
+    }
+}
+
 /// Options for [`open_metal_sites`].
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct OpenMetalOptions {
     /// Neighbor cutoff in Angstrom.
     pub cutoff: f64,
@@ -12,6 +39,9 @@ pub struct OpenMetalOptions {
     pub solid_angle: f64,
     /// Probe radius used for the accessibility test.
     pub probe_radius: f64,
+    /// Open-site definition; the CoRE criterion ignores the Voronoi
+    /// cutoff/solid angle and leaves probe clearance at zero.
+    pub criterion: OpenMetalCriterion,
 }
 
 impl Default for OpenMetalOptions {
@@ -20,6 +50,7 @@ impl Default for OpenMetalOptions {
             cutoff: 3.5,
             solid_angle: 0.05,
             probe_radius: 1.2,
+            criterion: OpenMetalCriterion::Voronoi,
         }
     }
 }
@@ -48,20 +79,46 @@ pub struct OpenMetalSite {
 
 /// Finds coordinatively unsaturated metals.
 ///
-/// A metal is open when its Voronoi coordination number is below the typical
-/// value for its element family and its coordination sphere leaves a free
-/// direction. Accessibility is the distance-grid clearance along that
-/// direction.
+/// With [`OpenMetalCriterion::Voronoi`] (the default), a metal is open when
+/// its Voronoi coordination number is below the typical value for its element
+/// family and its coordination sphere leaves a free direction. Accessibility
+/// is the distance-grid clearance along that direction.
+///
+/// With [`OpenMetalCriterion::Core`], the CoRE MOF 2019 criterion uses the
+/// Cordero covalent-radius first coordination sphere, prunes bonded pairs
+/// that cannot both belong to the shell, and tests whether a plane separates
+/// the metal from its linkers (or all other atoms lie on the plane). Sites
+/// with three or fewer linkers are open. Clearance is zero and `accessible`
+/// is true because the CoRE criterion has no probe-clearance step; `cutoff`
+/// and `solid_angle` are ignored.
 ///
 /// # Errors
 ///
 /// Returns the errors of the P1 expansion, coordination analysis or distance
-/// grid.
+/// grid, or an element without a covalent radius for the CoRE criterion.
 pub fn open_metal_sites(
     structure: &Structure,
     options: &OpenMetalOptions,
 ) -> Result<Vec<OpenMetalSite>, Error> {
     let p1 = structure.p1()?;
+    if options.criterion == OpenMetalCriterion::Core {
+        let found = super::core_oms::find_core_open_sites(&p1)?;
+        let mut results = Vec::with_capacity(found.len());
+        for site in found {
+            let expected = expected_coordination(&site.element);
+            results.push(OpenMetalSite {
+                atom: site.atom,
+                element: site.element,
+                coordination: site.coordination,
+                expected_coordination: expected,
+                missing: expected.saturating_sub(site.coordination),
+                direction: site.direction,
+                clearance: 0.0,
+                accessible: true,
+            });
+        }
+        return Ok(results);
+    }
     let p1_structure = crate::platform::util::p1_structure(&p1)?;
     let grid = xtalforge_analysis::distance_grid(
         &p1_structure,
