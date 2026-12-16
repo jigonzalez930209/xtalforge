@@ -385,7 +385,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | RDKit 2026.9.3 | 1e-06 relative | ci | done |
 | `parity:porosity` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
-| `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0.15 angstrom_or_degree | ci | done |
+| `parity:powder_index` | parity | 24.5.5 | L0, L2 | GSAS-II 5.11.2 M20, independent Smith-Snyder F_N and calculated Cu K-alpha patterns with drops/impurities | 0.001 relative | ci | done |
 | `parity:powder_lebail` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 3 esd | ci | done |
 | `parity:powder_pawley` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 3 esd | ci | done |
 | `parity:prepare` | parity | 24.7.7 | L0 | individual pipeline operations | 1e-12 fraction | ci | done |

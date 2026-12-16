@@ -6,7 +6,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 
 - Capabilities: 919
 - Matrix rows marked done: 919
-- Rows with at least one measurement: 92
+- Rows with at least one measurement: 95
 - Failing measurements: 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Cases | Worst measured | Tolerance | Margin | Status |
@@ -185,7 +185,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `cli:powder` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder automatic` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder cells` | cli | 24.14.1 | L0 | the space-group catalogue | 0 | - | 1e-12 code | - | not measured |
-| `cli:powder index` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 angstrom | - | not measured |
+| `cli:powder index` | cli | 24.14.1 | L0 | Smith-Snyder independent reference (GSAS-II has no F_N) | 8 | 1.131e-06 | 1.000e-03 | 0.00x | pass |
 | `cli:powder lebail` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 count | - | not measured |
 | `cli:powder pawley` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `cli:powder rietveld` | cli | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
@@ -385,7 +385,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `parity:place_guest_structure` | parity | 24.11.2 | L0, L3 | clearance invariant | 1 | 0.000e+00 | 1.000e-06 | 0.00x | pass |
 | `parity:porosity` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `parity:porosity_report` | parity | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
-| `parity:powder_index` | parity | 24.5.5 | L0 | the known catalogue cell | 0 | - | 0.15 angstrom_or_degree | - | not measured |
+| `parity:powder_index` | parity | 24.5.5 | L0, L2 | Smith-Snyder independent reference (GSAS-II has no F_N) | 8 | 1.131e-06 | 1.000e-03 | 0.00x | pass |
 | `parity:powder_lebail` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
 | `parity:powder_pawley` | parity | 24.5.6 | L1 | synthetic truth with seeded noise | 0 | - | 3 esd | - | not measured |
 | `parity:prepare` | parity | 24.7.7 | L0 | individual pipeline steps | 1 | 0.000e+00 | 1.000e-12 | 0.00x | pass |
@@ -628,7 +628,7 @@ hand; `scripts/validate.sh` refreshes it after every tier.
 | `python:porosity` | python | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 0 | - | 1e-06 relative | - | not measured |
 | `python:powder_automatic` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 relative | - | not measured |
 | `python:powder_cells` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 code | - | not measured |
-| `python:powder_index` | python | 24.5.5 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.05 angstrom | - | not measured |
+| `python:powder_index` | python | 24.5.5 | L0, L1, L2 | Smith-Snyder independent reference (GSAS-II has no F_N) | 8 | 1.131e-06 | 1.000e-03 | 0.00x | pass |
 | `python:powder_index_agreement` | python | 24.14.1 | L0 | the powder goldens | 0 | - | 1e-12 angstrom | - | not measured |
 | `python:powder_lebail` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24, cctbx 2025.11 | 0 | - | 0.15 relative | - | not measured |
 | `python:powder_pawley` | python | 24.5.6 | L0, L1, L2 | GSAS-II synthetic truth, pymatgen 2026.10.24 | 0 | - | 0.005 relative | - | not measured |
