@@ -6,6 +6,12 @@ corpus) and writes a summary under ``tests/reference/campaign/``.
 
     python scripts/reference/campaign/run.py --dataset corpus \
         --root tests/corpus --output tests/reference/campaign/corpus.json
+    python scripts/reference/campaign/run.py --tier campaign --domain qmof
+
+The ``--tier campaign`` form is the entry point used by ``scripts/validate.sh``;
+it writes the default summaries under ``tests/reference/campaign/``. Use
+``--engine python`` to compare through the Python binding (a process pool)
+instead of the CLI.
 
 The memory ceiling uses ``RLIMIT_AS`` when the platform supports it. Results
 are compared with ``--previous``; a larger difference count is recorded as a
@@ -49,15 +55,26 @@ def cli_json(arguments: list[str]) -> dict:
     raise ValueError(completed.stderr.strip() or "no JSON output")
 
 
-def compare(path: Path) -> dict:
+def python_json(text: str, format_hint: str) -> tuple[dict, dict]:
+    import xtalforge
+
+    info = xtalforge.read_structure(text, format_hint)
+    symmetry = xtalforge.detect_symmetry(text, format_hint)
+    return info, symmetry
+
+
+def compare(path: Path, engine: str = "cli") -> dict:
     import ase.io
     import gemmi
     import pymatgen.core
     import spglib
 
     name = path.name
-    info = cli_json(["info", "--json", str(path)])
-    symmetry = cli_json(["symmetry", "detect", "--json", str(path)])
+    if engine == "python":
+        info, symmetry = python_json(path.read_text(errors="replace"), path.suffix.lstrip("."))
+    else:
+        info = cli_json(["info", "--json", str(path)])
+        symmetry = cli_json(["symmetry", "detect", "--json", str(path)])
     try:
         label = path.relative_to(ROOT).as_posix()
     except ValueError:
@@ -154,30 +171,7 @@ def previous_summary(path: Path) -> dict | None:
         return None
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", required=True)
-    parser.add_argument("--root", required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
-    parser.add_argument("--memory-mb", type=int, default=4096)
-    parser.add_argument(
-        "--exclude",
-        action="append",
-        default=[],
-        help="skip files whose path contains this token (repeatable)",
-    )
-    arguments = parser.parse_args()
-    if arguments.memory_mb > 0:
-        limit = arguments.memory_mb * 1024 * 1024
-        try:
-            resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
-        except (ValueError, OSError):
-            pass
-    root = Path(arguments.root)
-    if not root.is_absolute():
-        root = ROOT / root
+def run_dataset(dataset: str, root: Path, output: Path, arguments) -> tuple[int, int]:
     files = [
         path
         for path in campaign_files(root)
@@ -187,10 +181,10 @@ def main() -> int:
         files = files[: arguments.limit]
     if not files:
         print(f"no CIF files under {root}", file=sys.stderr)
-        return 1
+        return 0, 0
     started = time.time()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=arguments.workers) as pool:
-        futures = {pool.submit(compare, path): path for path in files}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=arguments.workers) as pool:
+        futures = {pool.submit(compare, path, arguments.engine): path for path in files}
         cases = []
         for future in concurrent.futures.as_completed(futures):
             path = futures[future]
@@ -198,8 +192,7 @@ def main() -> int:
                 cases.append(future.result())
             except Exception as error:  # noqa: BLE001 - recorded, not hidden
                 cases.append({"file": str(path), "passed": False, "error": str(error)})
-    summary = summarize(sorted(cases, key=lambda case: case["file"]), arguments.dataset, str(root))
-    output = ROOT / arguments.output
+    summary = summarize(sorted(cases, key=lambda case: case["file"]), dataset, str(root))
     previous = previous_summary(output)
     if previous:
         for name, check in summary["checks"].items():
@@ -217,8 +210,87 @@ def main() -> int:
         f"{len(summary['regressions'])} regressions in {summary['seconds']}s"
     )
     print(f"wrote {output.relative_to(ROOT)}")
-    return 1 if summary["regressions"] or summary["failures"] else 0
+    return int(summary["failures"] > 0), len(summary["regressions"])
 
+
+CAMPAIGNS = {
+    "core_mof": (
+        "target/campaign/core_mof",
+        "tests/reference/campaign/core_mof.json",
+    ),
+    "qmof": (
+        "target/campaign/qmof/relaxed_structures",
+        "tests/reference/campaign/qmof.json",
+    ),
+    "cod": (
+        "target/campaign/cod",
+        "tests/reference/campaign/cod.json",
+    ),
+}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", default=None)
+    parser.add_argument("--root", default=None)
+    parser.add_argument("--output", default=None)
+    parser.add_argument("--tier", choices=["campaign"], default=None)
+    parser.add_argument("--domain", default=None, help="campaign dataset (for scripts/validate.sh)")
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    parser.add_argument("--memory-mb", type=int, default=4096)
+    parser.add_argument(
+        "--engine",
+        choices=("cli", "python"),
+        default="cli",
+        help="use the CLI binary (default) or the Python binding for the xtalforge side",
+    )
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        help="skip files whose path contains this token (repeatable)",
+    )
+    arguments = parser.parse_args()
+    if arguments.memory_mb > 0:
+        limit = arguments.memory_mb * 1024 * 1024
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+        except (ValueError, OSError):
+            pass
+    if arguments.tier == "campaign":
+        selected = [arguments.domain] if arguments.domain else list(CAMPAIGNS)
+        if any(name not in CAMPAIGNS for name in selected):
+            print(f"unknown campaign dataset: {selected}", file=sys.stderr)
+            return 2
+        if arguments.output and len(selected) != 1:
+            print("--output is only accepted with one campaign domain", file=sys.stderr)
+            return 2
+        failed = 0
+        regressions = 0
+        for name in selected:
+            default_root, default_output = CAMPAIGNS[name]
+            root = Path(arguments.root) if arguments.root else ROOT / default_root
+            output = Path(arguments.output) if arguments.output else ROOT / default_output
+            if not root.is_absolute():
+                root = ROOT / root
+            if not output.is_absolute():
+                output = ROOT / output
+            failures, regressed = run_dataset(name, root, output, arguments)
+            failed += failures
+            regressions += regressed
+        return 1 if failed or regressions else 0
+    if not arguments.dataset or not arguments.root or not arguments.output:
+        print("--dataset, --root and --output are required outside --tier campaign", file=sys.stderr)
+        return 2
+    root = Path(arguments.root)
+    if not root.is_absolute():
+        root = ROOT / root
+    output = Path(arguments.output)
+    if not output.is_absolute():
+        output = ROOT / output
+    failures, regressions = run_dataset(arguments.dataset, root, output, arguments)
+    return 1 if failures or regressions else 0
 
 def tool_versions() -> dict[str, str]:
     import importlib.metadata

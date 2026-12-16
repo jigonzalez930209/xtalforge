@@ -3,6 +3,10 @@
     python scripts/reference/campaign/download.py --list
     python scripts/reference/campaign/download.py --dataset core_mof --root target/campaign
     python scripts/reference/campaign/download.py --dataset cod --root target/campaign
+    python scripts/reference/campaign/download.py --dataset qmof --root target/campaign
+
+The QMOF download also extracts its nested relaxed-structure archive. Transient
+HTTP failures are retried; rerunning resumes the per-file COD sample.
 
 Only derived numbers are committed; the archives stay in ``target/`` (rule 9).
 """
@@ -16,6 +20,7 @@ import json
 import shutil
 import sys
 import tarfile
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -41,9 +46,16 @@ def fetch(url: str, destination: Path) -> None:
         return
     print(f"fetching {url}")
     partial = destination.with_suffix(destination.suffix + ".part")
-    with urllib.request.urlopen(url, timeout=120) as response, partial.open("wb") as handle:
-        shutil.copyfileobj(response, handle, length=1 << 20)
-    partial.replace(destination)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as response, partial.open("wb") as handle:
+                shutil.copyfileobj(response, handle, length=1 << 20)
+            partial.replace(destination)
+            return
+        except Exception:  # noqa: BLE001 - retried below
+            if attempt == 3:
+                raise
+            time.sleep(1.0 + attempt)
 
 
 def safe_extract(archive: Path, destination: Path, kind: str) -> None:
@@ -89,6 +101,10 @@ def download(source: dict, name: str, root: Path) -> None:
     if md5 != source["md5"]:
         raise SystemExit(f"checksum mismatch for {name}: {md5}")
     safe_extract(archive, directory, source["archive"])
+    if name == "qmof":
+        nested = directory / "qmof_database" / "relaxed_structures.zip"
+        if nested.is_file():
+            safe_extract(nested, directory / "relaxed_structures", "zip")
 
 
 def main() -> int:
