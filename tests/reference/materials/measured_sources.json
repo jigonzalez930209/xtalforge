@@ -1,0 +1,109 @@
+{
+  "generator": "scripts/reference/materials/measured_sources.py",
+  "tool_versions": {
+    "gsas-ii": "5.11.2",
+    "nist-isodb": "SRD-205",
+    "nist-srm": "640f, 660c, 676a",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/measured_sources.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "catalogue_completeness": 1.0
+  },
+  "cases": [
+    {
+      "id": "nist_srm_certificates",
+      "title": "NIST SRM 640f Si, 660c LaB6 and 676a Al2O3 certificate values",
+      "licence": "NIST Standard Reference Material certificates: US Government work; certificate PDFs are fetched on demand and not redistributed",
+      "url": "https://tsapps.nist.gov/srmext/certificates/",
+      "citation": "NIST SRM 640f (2019), SRM 660c (2015) and SRM 676a (2015) certificates; certified values are recorded in srm_certificates.json",
+      "download_urls": [
+        "https://tsapps.nist.gov/srmext/certificates/archives/640f.pdf",
+        "https://tsapps.nist.gov/srmext/certificates/660c.pdf",
+        "https://tsapps.nist.gov/srmext/certificates/676a.pdf"
+      ],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": false,
+      "notes": "Certified values at 22.5 C: Si a=5.431144(80) A; LaB6 a=4.156826(80) A; Al2O3 a=4.759355(80) A and c=12.99231(150) A."
+    },
+    {
+      "id": "cpd_pbso4_round_robin",
+      "title": "CPD PbSO4 Rietveld round-robin X-ray and neutron patterns",
+      "licence": "GSAS-II open-source licence for the distributed test inputs (UChicago Argonne); IUCr CPD round-robin research data are not redistributed",
+      "url": "https://github.com/AdvancedPhotonSource/GSAS-II/tree/master/tests/testinp",
+      "citation": "GSAS-II tests/testinp/PBSO4.XRA and PBSO4.CWN; IUCr CPD PbSO4 round robin",
+      "download_urls": [
+        "https://raw.githubusercontent.com/AdvancedPhotonSource/GSAS-II/master/tests/testinp/PBSO4.XRA",
+        "https://raw.githubusercontent.com/AdvancedPhotonSource/GSAS-II/master/tests/testinp/PBSO4.CWN"
+      ],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": false,
+      "notes": "Measured X-ray and neutron PbSO4 patterns for Task 24.5.15; download to target/measured/ for local refinements."
+    },
+    {
+      "id": "rruff_minerals",
+      "title": "RRUFF quartz, calcite and corundum measured references",
+      "licence": "RRUFF database: free for research and non-commercial use; redistribution requires permission; not bundled",
+      "url": "https://rruff.info/",
+      "citation": "RRUFF Project, University of Arizona; mineral-specific measured powder and Raman references",
+      "download_urls": [],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": false,
+      "notes": "Query quartz, calcite and corundum records and download measured patterns on demand; licence checked before redistribution."
+    },
+    {
+      "id": "gsas2_tutorial_data",
+      "title": "GSAS-II tutorial and example powder data",
+      "licence": "GSAS-II open-source licence (UChicago Argonne); tutorial data not redistributed",
+      "url": "https://github.com/AdvancedPhotonSource/GSAS-II-tutorials",
+      "citation": "GSAS-II tutorials, Advanced Photon Source, Argonne National Laboratory",
+      "download_urls": [],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": false,
+      "notes": "Download tutorial patterns on demand for measured-data cross-checks."
+    },
+    {
+      "id": "nist_isodb_isotherms",
+      "title": "NIST/ARPA-E ISODB isotherms for HKUST-1, MOF-5, ZIF-8 and UiO-66",
+      "licence": "NIST Standard Reference Database 205 (ISODB), public data; citation required; not redistributed",
+      "url": "https://adsorption.nist.gov/isodb/index.php#apis",
+      "citation": "NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials (NIST SRD-205), https://adsorption.nist.gov/isodb/",
+      "download_urls": [],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": false,
+      "notes": "Query the ISODB API for CO2, CH4 and N2 isotherms on HKUST-1, MOF-5, ZIF-8 and UiO-66; export only derived comparison summaries."
+    },
+    {
+      "id": "iza_framework_data",
+      "title": "IZA framework ring sizes, T-atom counts and topology codes",
+      "licence": "IZA Structure Commission database: free academic access with citation; not redistributed",
+      "url": "https://www.iza-structure.org/databases/",
+      "citation": "International Zeolite Association Structure Commission, Database of Zeolite Structures",
+      "download_urls": [],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": false,
+      "notes": "Download the IZA framework data on demand; the committed simplified LTA/FAU/SOD CIFs stay a small validation subset."
+    },
+    {
+      "id": "magndata",
+      "title": "MAGNDATA magnetic structures (Bilbao Crystallographic Server)",
+      "licence": "Bilbao Crystallographic Server, free academic access with citation; 46-entry validation subset committed, full catalogue on demand",
+      "url": "https://cryst.ehu.es/magndata/",
+      "citation": "Gallego et al., J. Appl. Cryst. 49 (2016) 1750-1776, https://doi.org/10.1107/S1600576716012863",
+      "download_urls": [],
+      "redistributable": false,
+      "on_demand": true,
+      "bundled": true,
+      "notes": "tests/external/magndata/ contains 46 entries with their original citations; additional entries are downloaded on demand."
+    }
+  ]
+}
