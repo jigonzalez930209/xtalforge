@@ -29,7 +29,7 @@ validates it.
 | `symmetry::subgroups` | [Symmetry](./symmetry) | subgroup enumeration and lowering |
 | `symmetry::brillouin`, `kpath` | [Symmetry](./symmetry) | Bravais/k-path golden |
 | `ff::uff` | [UFF and UFF4MOF](./uff) | sci-form and tmQM |
-| `ff::charges` | [Charges and electrostatics](./charges) | EQeq authors' MOF-5 |
+| `ff::charges` | [Charges and electrostatics](./charges) | Open Babel QEq, dftd4 EEQ and EQeq authors' 18 CoRE MOF frameworks |
 | `ff::optimize`, `scan`, `eos` | [Optimization, scans and EOS](./optimization) | analytic minima and scans |
 | `ff::vibrations` | [Vibrations and thermodynamics](./vibrations) | analytic Hessian |
 | `ff::prepare` | [Preparation](./prepare) | pipeline steps and reports |

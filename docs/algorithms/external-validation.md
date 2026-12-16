@@ -18,7 +18,8 @@ under which licence, and what it can and cannot prove.
 | RCSR 2019-06-01 (`data/rcsr/`, 2,931 nets) | RCSR terms, bundled with authorisation | net fingerprints and canonical keys | `crates/xtalforge-analysis/tests/rcsr.rs`; index build validates 2,909 keyed entries |
 | Crystal-Builder + rietx rutile pattern (`tests/golden/phase-7/rietveld`) | MIT / derived | PXRD, Pawley and Rietveld refinement | `rietveld_golden.rs` |
 | Crystal-Builder extinction classes (`tests/golden/phase-7/extinction`) | MIT / derived | class partition and the leading rutile class | `extinction.rs`, `automatic.rs` |
-| EQeq authors' program, MOF-5 (`tests/fixtures/eqeq`) | numbers only, GPL program not copied | 424 EQeq charges on the COD MOF-5 cell | `charges.rs`, maximum difference `1.6e-4 e` |
+| EQeq authors' program (`scripts/reference/materials/charges.py`) | numbers only, GPL program not copied | EQeq charges on all 18 committed CoRE MOF 2019 frameworks (worst `2.1e-4 e`) and the COD MOF-5 cell | `validation_charges.rs`, `charges.rs` |
+| Open Babel 3.1.1.23 QEq and dftd4 3.6.0 EEQ2019 (`tests/reference/materials/charges.json`) | reference outputs only; Open Babel GPL-2.0, dftd4 LGPL-3.0-or-later | QEq on five molecules within `1.2e-5 e` after normalising Open Babel's charge-transfer sign; periodic EEQ on the same five within `2.8e-8 e`; DDEC6 comparison reported (MAE 5.152 e QEq, 0.464 e EQeq) | `crates/xtalforge-ff/tests/validation_charges.rs` |
 | sci-form UFF (`sci-form`, MIT) | MIT | UFF total energy on methane and stretched water | `external_validation.rs`, within `1e-4` kcal/mol |
 | DFTB+ recorded Si SCC output (`tests/fixtures/dftb`) | MIT / recorded output | energy, forces, stress parser | `external.rs`, energy `-69.2989 eV` |
 | Real DFTB+ 25.1 (`mio-1-1`, CC BY-SA 4.0, not redistributed) and xTB 6.8.0 recorded runs (`crates/xtalforge-ff/tests/fixtures/engines/external/engine_runs/`) | engine outputs, derived data only | DFTB+ 25.1 on methane/water/benzene/BDC and xTB 6.8.0 GFN2 on those plus the 8-atom Si cell: engine-raw energies and forces at 1e-12 relative, ASE 3.29.0 `Dftb` at 1e-7 relative, in-process GFN0/GFN1/GFN2 on twenty molecules at 1e-6 Eh | `external_engines.json`, `validation_external_engines.rs` |
@@ -83,10 +84,14 @@ repository yet; the licence and the download size must be checked before it is.
   MOF and tmQM only the build, typing and finiteness are checked: no published
   UFF energy exists for those structures. The tmQM subset does cover one
   complex for each of 18 metals, Sc through Ir.
-- EQeq is compared on one framework and uses no external reference on tmQM
-  (the reference program has no ionisation data for several of those
-  environments); the parameter table's coverage beyond Zn/O/C/H is checked
-  only for neutrality and sign.
+- EQeq is compared with the authors' program on all 18 committed CoRE MOF
+  2019 frameworks (worst difference `2.1e-4 e`); tmQM's transition-metal
+  complexes are not compared with that program because its ionisation table
+  stops at Po. QEq matches Open Babel to `1.2e-5 e` on five molecules and EEQ
+  matches dftd4 periodic EEQ2019 to `2.8e-8 e`; the DDEC6 differences are
+  reported (mean absolute error `5.152 e` for QEq and `0.464 e` for EQeq),
+  not treated as a pass/fail oracle because DDEC6 and equilibration charges
+  are different models.
 - PXRD uses the reference's rutile pattern; a measured instrument profile
   (NIST or a laboratory scan) is not included.
 - Phonons use an analytic spring model and a phonopy golden file from Phase 4;

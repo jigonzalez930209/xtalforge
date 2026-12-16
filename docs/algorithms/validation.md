@@ -60,7 +60,7 @@ must record the reason in the algorithm page.
 | Space-group screen | exact | rutile P4_2/mnm among the candidates; 001 removes it | 7 |
 | Space-group screen | exact | diamond Fd-3m among the candidates; 200 removes it | 7 |
 | Extinction class | ranking | rutile P4_2/mnm is the first golden row | 7 |
-| EQeq charges | absolute | 1e-3 e against the authors' program on MOF-5 | 4 |
+| EQeq charges | absolute | 1e-3 e against the authors' program on all 18 CoRE MOF 2019 frameworks (worst 2.1e-4 e); DDEC6 MAE 0.464 e (reported) | 4 |
 | UFF energy | absolute | 1e-4 kcal/mol against sci-form on methane and water | 4 |
 | Charges | absolute | 1e-6 e | 4 |
 | Porosity | absolute | 0.01 Angstrom / 0.1 percent | 5 |
@@ -202,6 +202,7 @@ fails when an export has no row or a `done` row has no test.
 | Experimental BET and pore benchmarks | `tests/reference/materials/experimental_benchmarks.json` | published BET areas and pore sizes with DOIs for six MOFs and four zeolites | reported deviations, not pass/fail: geometric ASA +50 % to +197 % above BET for accessible frameworks, MOF LCD within 9.5 %, zeolite PLD 9-25 % below published apertures, SOD blocked by extra-framework Na/Cl | `crates/xtalforge-mof/tests/validation_experimental.rs` |
 | Adsorption sites | `tests/reference/materials/adsorption.json` | pymatgen 2026.10.24 AdsorbateSiteFinder | exact site kinds and counts, positions 1e-3 Angstrom on five slabs | `crates/xtalforge-analysis/tests/validation_adsorption.rs` |
 | Adsorption guests, force field and grids | `tests/reference/materials/adsorption_energy.json` | TraPPE/Sun/Siepmann and SPC/E parameter tables, Rappe et al. 1992 UFF Table 1, independent direct summation and RASPA 2.0.50 `MakeASCIGrid` | guest and host parameters exact (1e-12 relative); energy grid 1e-8 relative to direct summation and 1e-5 relative to RASPA (RASPA prints six significant digits) | `crates/xtalforge-mof/tests/validation_adsorption.rs` |
+| Charge models QEq, EQeq and EEQ | `tests/reference/materials/charges.json` | Open Babel 3.1.1.23 QEq (sign convention normalised), dftd4 3.6.0 periodic EEQ2019 and EQeq authors' program commit 64bcfdd9c23f | QEq 2e-5 e (worst 1.2e-5); EEQ 1e-6 e (worst 2.8e-8); EQeq 1e-3 e on 18 CoRE frameworks (worst 2.1e-4); DDEC6 MAE QEq 5.152 e, EQeq 0.464 e (reported) | `crates/xtalforge-ff/tests/validation_charges.rs` |
 | Schwarzite marching-cubes update | same fixture regenerated after switching `isosurface` to marching cubes | current deterministic builder output (Crystal-Builder distributions still tracked in Task 24.11.9) | 230-atom gyroid and 180-atom Schwarz P, both fully three-coordinate; 1e-6 RDF and 1e-9 A mean bond | `crates/xtalforge-build/tests/validation_schwarzites.rs`, `crates/xtalforge-cli/tests/validation_schwarzites.rs` |
 | Isosurfaces | `tests/reference/materials/isosurfaces.json` | scikit-image 0.26.0 marching cubes on three analytic distance grids | area and enclosed volume 1e-6 relative | `crates/xtalforge-analysis/tests/validation_isosurface.rs` |
 | Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | exact sets and d-spacings 1e-9 on 35 catalogue materials | `crates/xtalforge-analysis/tests/validation_miller.rs` |
