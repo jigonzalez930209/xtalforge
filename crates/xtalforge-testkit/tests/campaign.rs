@@ -62,3 +62,34 @@ fn a_summary_with_a_regression_fails_the_gate() {
     let regressions = summary["regressions"].as_array().unwrap();
     assert_ne!(regressions.len(), 0);
 }
+
+#[test]
+fn the_qmof_campaign_summary_records_the_known_spacegroup_differences() {
+    let path = repository_root().join("tests/reference/campaign/qmof.json");
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|error| {
+        panic!("cannot read {}: {error}", path.display());
+    });
+    let summary: serde_json::Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(summary["dataset"], "qmof");
+    assert_eq!(summary["files"], 20_372);
+    assert_eq!(summary["failures"], 578);
+    assert_eq!(summary["regressions"].as_array().map(Vec::len), Some(0));
+    for check in [
+        "volume_gemmi",
+        "volume_pymatgen",
+        "volume_ase",
+        "density_pymatgen",
+    ] {
+        assert_eq!(
+            summary["checks"][check]["differences"], 0,
+            "{check}: geometry must be exact"
+        );
+        assert!(summary["checks"][check]["checked"].as_u64().unwrap_or(0) > 20_000);
+    }
+    assert_eq!(summary["checks"]["spacegroup"]["differences"], 578);
+    assert_eq!(
+        summary["cases"].as_array().map(Vec::len),
+        Some(summary["files"].as_u64().unwrap() as usize)
+    );
+    assert!(summary["tool_versions"]["xtalforge"].is_string());
+}
