@@ -234,6 +234,10 @@ named in the acceptance line.
   CoRE MOF validation set: topology >= 95 %, node/linker SMILES >= 90 % after
   canonicalization, every disagreement listed in the algorithm page).
 - [ ] 23.2.6 Open-metal-site and checker agreement
+  Note: `mof_open_metal_sites` now carries the CoRE MOF 2019 criterion and
+  validates the full archive (Task 24.8.3); the mofchecker
+  local-order-parameter OMS definition and `mof_check` parity remain open for
+  Tasks 24.8.1-24.8.2.
   Description: align `mof_open_metal_sites` and `mof_check` with the
   mofchecker definitions (MIT) where they differ, with an option for the
   CoRE MOF 2019 OMS criterion.

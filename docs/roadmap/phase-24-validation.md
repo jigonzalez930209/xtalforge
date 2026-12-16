@@ -1499,12 +1499,30 @@ Rules:
   target identical outcomes, each definition difference documented.
   Result (partial): the Rust, Python and WASM `mof_check` rows are backed by
   the platform and MOF tests; the mofchecker comparison remains open.
-- [ ] 24.8.3 Open metal sites
+- [x] 24.8.3 Open metal sites
   Description: `mof_open_metal_sites` against mofchecker and the CoRE MOF
   2019 open-metal-site columns: per-framework agreement ≥ 99 % with every
   disagreement listed.
-  Result (partial): the Rust, Python and WASM open-metal-site rows are backed
-  by the MOF platform tests; the mofchecker/CoRE comparison remains open.
+  Result: `OpenMetalCriterion::Core` ports `open_metal_detector` 2018.12.3
+  (MIT) with its embedded Cordero covalent radii table and is exposed on Rust,
+  CLI (`--criterion core`), Python (`criterion="core"`) and WASM options JSON;
+  the Voronoi criterion remains the default. `tests/reference/mof/open_metal_sites.json`
+  (from `scripts/reference/mof/open_metal_sites.py`) records the CoRE MOF 2019
+  `Has_OMS` / `Open_Metal_Sites` columns for the 18 committed CoRE frameworks
+  and mofchecker 0.9.6 outputs; `validation_open_metal_sites.rs` verifies the
+  Core criterion matches all 18 exactly and checks all three mofchecker/CoRE
+  definition differences (FALZOI Al open, OFERUN Zn open, HUCBAJ Li+In versus
+  CoRE Li). A 30-file mofchecker sample also differs on 8 of 29 parseable
+  frameworks, confirming that mofchecker's VESTA-graph/local-order-parameter
+  definition is not the CoRE criterion. The full 19,081-file campaign summary
+  `tests/reference/campaign/core_mof_oms.json` records zero read/parse errors,
+  presence agreement 19,077/19,081 (0.999790; TP 10,447, TN 8,630, FP 1, FN 3)
+  and exact element-set agreement 19,075/19,081 (0.999686). All six
+  disagreements are listed: two GOJFAN coordinate-image tie-break differences
+  (reference open_metal_detector matches the CoRE U row), two `c6cc00589f...`
+  rows where the reference detector itself disagrees with the CoRE table, and
+  two `c6cc...` rows whose CIF metal (Zn/Cu) disagrees with the table row.
+  The algorithm and deviations are documented in `docs/algorithms/mof-platform.md`.
 - [ ] 24.8.4 Deconstruction, MOFid and topology
   Description: `mof_deconstruct` and `mof_mofid` against recorded MOFid
   outputs (GPL tool run in the container; only results committed) and

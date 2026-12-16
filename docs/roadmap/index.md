@@ -188,12 +188,16 @@ closing task and the measured size where one exists, rather than hiding it.
 - MOFid is a deterministic subset: on the one ABAVIJ reference framework the
   external tool returns `rtl` topology with a pyridine-carboxylate linker
   while xtalforge returns `unknown` and a different linker (Task 23.2.5,
-  24.8.4 open). `mof_check`, `mof_open_metal_sites`, MOFid/CrystalNets and
-  PORMAKE/mofchecker rebuild comparisons remain open (Tasks 24.8.1-24.8.4,
-  24.8.6-24.8.8); the mofchecker open-metal-site criterion for the CoRE MOF
-  2019 subset is not implemented. All 2,909 keyed RCSR CGD entries now
-  self-identify, and the 2019-06-01 snapshot lacks the RCSR weaving subset
-  (`pcu-c`, `dia-c`, `srs-c`) and MFI (Task 24.8.5).
+  24.8.4 open). `mof_open_metal_sites` now implements the CoRE MOF 2019
+  plane criterion (`criterion="core"`): 19,077/19,081 presence agreement and
+  19,075/19,081 exact element sets on the full archive, with all six
+  disagreements listed (Task 24.8.3); mofchecker's local-order-parameter
+  definition differs on 3/18 subset frameworks and 8/29 sampled frameworks and
+  remains a documented definition difference under Task 23.2.6. `mof_check`,
+  MOFid/CrystalNets and PORMAKE/mofchecker rebuild comparisons remain open
+  (Tasks 24.8.1-24.8.2, 24.8.4, 24.8.6-24.8.8). All 2,909 keyed RCSR CGD
+  entries now self-identify, and the 2019-06-01 snapshot lacks the RCSR
+  weaving subset (`pcu-c`, `dia-c`, `srs-c`) and MFI (Task 24.8.5).
 - Experimental BET and pore benchmarks are reported as deviations rather
   than pass/fail (Task 24.9.6): six MOFs and four simplified zeolites are
   compared in the validation report; geometric ASA is +50 % to +197 % above
