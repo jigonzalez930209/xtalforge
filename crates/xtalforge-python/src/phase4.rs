@@ -4,9 +4,9 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
 use xtalforge::ff::{
-    Calculator, CalculatorOptions, ChargeOptions, HessianOptions, IrOptions, Minimizer,
-    OptimizeOptions, ThermoOptions, UffModel, eqeq_charges, hessian, ir_spectrum, minimize,
-    qeq_charges, thermochemistry, vibrational_modes,
+    Calculator, CalculatorOptions, CancelToken, ChargeOptions, HessianOptions, IrOptions,
+    Minimizer, OptimizeOptions, ProgressEvent, RunControl, ThermoOptions, UffModel, eqeq_charges,
+    hessian, ir_spectrum, minimize_with, qeq_charges, thermochemistry, vibrational_modes,
 };
 
 use crate::structures::{load_structure, structure_payload};
@@ -49,8 +49,12 @@ pub(crate) fn ff_energy(text: &str, format_hint: Option<&str>, engine: &str) -> 
 }
 
 /// Relaxes a structure and returns its payload plus the run summary.
+///
+/// ``progress`` may be a callable receiving event dictionaries, a ``tqdm``
+/// bar or object with ``update(n)``, or ``True`` to create a ``tqdm`` bar.
+/// ``KeyboardInterrupt`` cancels the optimizer and is re-raised.
 #[pyfunction]
-#[pyo3(signature = (text, minimizer = "fire".to_string(), max_steps = 500, force_tolerance = 0.05, cell = false, format_hint = None, engine = "uff"))]
+#[pyo3(signature = (text, minimizer = "fire".to_string(), max_steps = 500, force_tolerance = 0.05, cell = false, format_hint = None, engine = "uff", progress = None))]
 #[allow(clippy::too_many_arguments)] // one Python argument per option
 pub(crate) fn ff_optimize<'py>(
     py: Python<'py>,
@@ -61,6 +65,7 @@ pub(crate) fn ff_optimize<'py>(
     cell: bool,
     format_hint: Option<&str>,
     engine: &str,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let minimizer = match minimizer.as_str() {
@@ -79,13 +84,27 @@ pub(crate) fn ff_optimize<'py>(
         ..OptimizeOptions::default()
     };
     let calculus = calculator(engine)?;
-    let result =
-        minimize(&*calculus, &structure, &options, minimizer).map_err(crate::map_ff_error)?;
+    let sink = crate::progress::progress_sink(py, progress, "ff_optimize")?;
+    let token = CancelToken::new();
+    let callback_token = token.clone();
+    let callback_sink = sink.clone();
+    let result = py.detach(move || {
+        let mut callback = |event: &ProgressEvent| {
+            callback_sink.emit_ff(event, &callback_token);
+        };
+        let mut control = RunControl::new()
+            .with_token(&token)
+            .with_progress(&mut callback);
+        minimize_with(&*calculus, &structure, &options, minimizer, &mut control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    let result = result.map_err(crate::map_ff_error)?;
     let dict = structure_payload(py, &result.structure)?;
     dict.set_item("energy", result.energy)?;
     dict.set_item("max_force", result.max_force)?;
     dict.set_item("steps", result.steps)?;
     dict.set_item("converged", result.converged)?;
+    dict.set_item("cancelled", result.cancelled)?;
     Ok(dict)
 }
 

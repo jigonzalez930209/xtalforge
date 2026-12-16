@@ -7,10 +7,10 @@ use pyo3::prelude::*;
 use xtalforge::generation::{
     CrystalOptions, EvolutionaryOptions, LayerCrystalOptions, MofDatasetOptions,
     MolecularCrystalOptions, PrototypeOptions, RandomSearchOptions, RodCrystalOptions, SearchKind,
-    SubstitutionOptions, build_prototype, evolutionary_search, functionalization_sweep,
+    SubstitutionOptions, build_prototype, evolutionary_search_control, functionalization_sweep,
     generate_crystal, generate_crystal_range, generate_layer_crystal, generate_mof_dataset,
     generate_molecular_crystal, generate_rod_crystal, identify_prototype, prototype_library,
-    random_search, search_workflow_document, substitution_report,
+    random_search_control, search_workflow_document, substitution_report,
 };
 
 fn json_value(py: Python<'_>, value: &impl serde::Serialize) -> PyResult<Py<PyAny>> {
@@ -267,7 +267,7 @@ pub(crate) fn generation_substitute(
 #[allow(clippy::too_many_arguments)] // one Python keyword per option
 /// Runs an AIRSS-style random search.
 #[pyfunction(name = "random_search")]
-#[pyo3(signature = (composition, space_groups, structures = 8, seed = 0, relax = true, cell = false, steps = 200))]
+#[pyo3(signature = (composition, space_groups, structures = 8, seed = 0, relax = true, cell = false, steps = 200, progress = None))]
 pub(crate) fn generation_search(
     py: Python<'_>,
     composition: BTreeMap<String, u32>,
@@ -277,6 +277,7 @@ pub(crate) fn generation_search(
     relax: bool,
     cell: bool,
     steps: usize,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Py<PyAny>> {
     let options = RandomSearchOptions {
         composition: composition_map(&composition),
@@ -293,14 +294,18 @@ pub(crate) fn generation_search(
         matcher: Default::default(),
         minimizer: Default::default(),
     };
-    let report = random_search(&options).map_err(crate::map_error)?;
+    let sink = crate::progress::progress_sink(py, progress, "random_search")?;
+    let control = crate::progress::analysis_control(&sink);
+    let report = py.detach(move || random_search_control(&options, &control));
+    crate::progress::take_error(&sink, py)?;
+    let report = report.map_err(crate::map_error)?;
     json_value(py, &report)
 }
 
 #[allow(clippy::too_many_arguments)] // one Python keyword per option
 /// Runs an evolutionary search.
 #[pyfunction(name = "evolutionary_search")]
-#[pyo3(signature = (composition, space_groups, population = 8, generations = 5, seed = 0, cell = false, steps = 150))]
+#[pyo3(signature = (composition, space_groups, population = 8, generations = 5, seed = 0, cell = false, steps = 150, progress = None))]
 pub(crate) fn generation_evolve(
     py: Python<'_>,
     composition: BTreeMap<String, u32>,
@@ -310,6 +315,7 @@ pub(crate) fn generation_evolve(
     seed: u64,
     cell: bool,
     steps: usize,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Py<PyAny>> {
     let options = EvolutionaryOptions {
         population,
@@ -322,7 +328,11 @@ pub(crate) fn generation_evolve(
             seed,
         )
     };
-    let report = evolutionary_search(&options).map_err(crate::map_error)?;
+    let sink = crate::progress::progress_sink(py, progress, "evolutionary_search")?;
+    let control = crate::progress::analysis_control(&sink);
+    let report = py.detach(move || evolutionary_search_control(&options, &control));
+    crate::progress::take_error(&sink, py)?;
+    let report = report.map_err(crate::map_error)?;
     json_value(py, &report)
 }
 

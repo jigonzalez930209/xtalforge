@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 use pyo3::prelude::*;
 
-use xtalforge::agent::workflow::{RunOptions, Workflow, run_workflow, schema_text};
+use xtalforge::agent::workflow::{RunOptions, Workflow, run_workflow_with_control, schema_text};
 
 /// Returns the published workflow JSON Schema.
 #[pyfunction]
@@ -25,12 +25,14 @@ pub(crate) fn workflow_validate(text: &str) -> PyResult<String> {
 
 /// Runs a workflow over filesystem inputs and returns the report as JSON.
 #[pyfunction]
-#[pyo3(signature = (text, inputs, jobs = 1, checkpoint = None))]
+#[pyo3(signature = (text, inputs, jobs = 1, checkpoint = None, progress = None))]
 pub(crate) fn workflow_run(
+    py: Python<'_>,
     text: &str,
     inputs: Vec<String>,
     jobs: usize,
     checkpoint: Option<String>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<String> {
     let workflow =
         Workflow::from_text(text).map_err(|error| crate::invalid_input(error.to_string()))?;
@@ -40,8 +42,11 @@ pub(crate) fn workflow_run(
         checkpoint: checkpoint.map(PathBuf::from),
         resume: true,
     };
-    let report = run_workflow(&workflow, &options)
-        .map_err(|error| crate::invalid_input(error.to_string()))?;
+    let sink = crate::progress::progress_sink(py, progress, "workflow_run")?;
+    let control = crate::progress::analysis_control(&sink);
+    let report = py.detach(move || run_workflow_with_control(&workflow, &options, &control));
+    crate::progress::take_error(&sink, py)?;
+    let report = report.map_err(|error| crate::invalid_input(error.to_string()))?;
     serde_json::to_string(&report).map_err(|error| crate::invalid_input(error.to_string()))
 }
 

@@ -32,6 +32,7 @@ mod phase9;
 mod phase9_analysis;
 mod phase9_local;
 mod plugins;
+mod progress;
 mod structure;
 mod structures;
 mod symmetry;

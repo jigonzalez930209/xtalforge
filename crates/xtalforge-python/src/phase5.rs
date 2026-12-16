@@ -4,25 +4,36 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
 use xtalforge::analysis::{
-    RcsrIndex, ZeoOptions, default_radii, distance_grid, overlay_net, parse_zeo_channels,
-    quotient_graph,
+    RcsrIndex, ZeoOptions, default_radii, overlay_net, parse_zeo_channels, quotient_graph,
 };
 
 use crate::structures::load_structure;
 
 /// Returns the porosity numbers of a structure.
+///
+/// ``progress`` accepts a callback receiving event dictionaries, a ``tqdm``
+/// bar/updater, or ``True`` to create one; ``KeyboardInterrupt`` cancels the
+/// grid sampling.
 #[pyfunction]
-#[pyo3(signature = (text, spacing = 0.35, probe = 1.2, format_hint = None))]
+#[pyo3(signature = (text, spacing = 0.35, probe = 1.2, format_hint = None, progress = None))]
 pub(crate) fn porosity<'py>(
     py: Python<'py>,
     text: &str,
     spacing: f64,
     probe: f64,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let radii = default_radii(&structure).map_err(crate::map_error)?;
-    let grid = distance_grid(&structure, &radii, spacing).map_err(crate::map_error)?;
+    let sink = crate::progress::progress_sink(py, progress, "porosity")?;
+    let control = crate::progress::analysis_control(&sink);
+    let sampled = structure.clone();
+    let grid_result = py.detach(move || {
+        xtalforge::analysis::distance_grid_with_control(&sampled, &radii, spacing, &control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    let grid = grid_result.map_err(crate::map_error)?;
     let report = xtalforge::analysis::PorosityOptions {
         probe_radius: probe,
         spacing,

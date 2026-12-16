@@ -151,35 +151,40 @@ pub(crate) fn mof_forcefield(text: &str, format_hint: Option<&str>) -> PyResult<
 
 /// Widom insertion and Henry coefficient.
 #[pyfunction]
-#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, samples = 1000, seed = 0, format_hint = None))]
+#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, samples = 1000, seed = 0, format_hint = None, progress = None))]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn mof_widom(
+    py: Python<'_>,
     text: &str,
     guest: &str,
     temperature: f64,
     samples: usize,
     seed: u64,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Py<PyAny>> {
-    json_value(
-        &xtalforge::mof::widom_insertion(
-            &load(text, format_hint)?,
-            guest,
-            &xtalforge::mof::WidomOptions {
-                temperature,
-                samples,
-                seed,
-            },
-        )
-        .map_err(crate::map_error)?,
-    )
+    let structure = load(text, format_hint)?;
+    let guest = guest.to_owned();
+    let options = xtalforge::mof::WidomOptions {
+        temperature,
+        samples,
+        seed,
+    };
+    let sink = crate::progress::progress_sink(py, progress, "mof_widom")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result = py.detach(move || {
+        xtalforge::mof::widom_insertion_with_control(&structure, &guest, &options, &control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    json_value(&result.map_err(crate::map_error)?)
 }
 
 /// Henry/Langmuir GCMC screening estimate (not calibrated against RASPA).
 #[pyfunction]
-#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressures = vec![1.0, 5.0], steps = 1000, seed = 0, format_hint = None))]
+#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressures = vec![1.0, 5.0], steps = 1000, seed = 0, format_hint = None, progress = None))]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn mof_gcmc(
+    py: Python<'_>,
     text: &str,
     guest: &str,
     temperature: f64,
@@ -187,20 +192,23 @@ pub(crate) fn mof_gcmc(
     steps: usize,
     seed: u64,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Py<PyAny>> {
-    json_value(
-        &xtalforge::mof::gcmc_isotherm(
-            &load(text, format_hint)?,
-            guest,
-            &xtalforge::mof::GcmcOptions {
-                temperature,
-                pressures,
-                steps,
-                seed,
-            },
-        )
-        .map_err(crate::map_error)?,
-    )
+    let structure = load(text, format_hint)?;
+    let guest = guest.to_owned();
+    let options = xtalforge::mof::GcmcOptions {
+        temperature,
+        pressures,
+        steps,
+        seed,
+    };
+    let sink = crate::progress::progress_sink(py, progress, "mof_gcmc")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result = py.detach(move || {
+        xtalforge::mof::gcmc_isotherm_with_control(&structure, &guest, &options, &control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    json_value(&result.map_err(crate::map_error)?)
 }
 
 /// Guest energy grid summary.
