@@ -33,7 +33,18 @@ tio2 = open("tests/corpus/simple/TiO2.cif").read()
 rutile = open("tests/golden/phase-7/rietveld/rutile.xy").read()
 extra = {}
 porosity = x.porosity(open("docs/public/samples/MFI.cif").read(), 0.5, 1.2)
-extra["porosity"] = [porosity[k] for k in ("accessible_volume", "pore_volume", "surface_area", "largest_included_diameter")]
+extra["porosity"] = [
+    porosity[k]
+    for k in (
+        "accessible_volume",
+        "pore_volume",
+        "surface_area",
+        "largest_included_diameter",
+        "mc_accessible_surface_area",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+    )
+]
 mof = x.build_mof("pcu", "Zn4O", "benzene")
 extra["mof"] = [mof["n_sites"], round(mof["volume"], 3), len(mof["warnings"])]
 lebail = x.powder_lebail(tio2, rutile)

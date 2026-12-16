@@ -24,7 +24,15 @@ const rutile = fs.readFileSync(root + 'tests/golden/phase-7/rietveld/rutile.xy',
 const plain = (value) => JSON.parse(JSON.stringify(value, (k, v) => (v instanceof Map ? Object.fromEntries(v) : v)));
 const extra = {};
 const porosity = plain(m.porosity_info(fs.readFileSync(root + 'docs/public/samples/MFI.cif', 'utf8'), 0.5, 1.2));
-extra.porosity = ['accessible_volume', 'pore_volume', 'surface_area', 'largest_included_diameter'].map((k) => porosity[k]);
+extra.porosity = [
+  'accessible_volume',
+  'pore_volume',
+  'surface_area',
+  'largest_included_diameter',
+  'mc_accessible_surface_area',
+  'mc_accessible_volume',
+  'mc_probe_occupiable_volume',
+].map((k) => porosity[k]);
 const mof = plain(m.build_mof_info('pcu', 'Zn4O', 'benzene'));
 extra.mof = [mof.n_sites, Math.round(mof.volume * 1000) / 1000, (mof.warnings || []).length];
 const lebail = plain(m.powder_lebail_info(tio2, rutile));
