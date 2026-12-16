@@ -8,8 +8,15 @@
 )]
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use xtalforge_analysis::{Cancellation, RunControl};
 use xtalforge_io::read_structure;
-use xtalforge_mof::{GcmcOptions, gcmc_isotherm, henry_screening};
+use xtalforge_mof::{
+    GcmcOptions, WidomOptions, gcmc_isotherm, gcmc_isotherm_with_control, henry_screening,
+    widom_insertion, widom_insertion_with_control,
+};
 
 fn hkust() -> xtalforge_core::Structure {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -81,6 +88,43 @@ fn the_screening_estimator_stays_available_under_its_own_name() {
             .iter()
             .all(|point| point.loading.is_finite())
     );
+}
+
+#[test]
+fn widom_and_gcmc_honour_progress_and_cancellation() {
+    let structure = hkust();
+    let widom = WidomOptions {
+        samples: 64,
+        ..WidomOptions::default()
+    };
+    let gcmc = GcmcOptions {
+        pressures: vec![1.0],
+        steps: 64,
+        ..options(64)
+    };
+    let token = Cancellation::new();
+    token.cancel();
+    let cancelled = RunControl::new().with_cancellation(token);
+    assert!(widom_insertion_with_control(&structure, "CH4", &widom, &cancelled).is_err());
+    assert!(gcmc_isotherm_with_control(&structure, "CH4", &gcmc, &cancelled).is_err());
+
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert!(progress.done <= 64);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    let widom_result = widom_insertion_with_control(&structure, "CH4", &widom, &control).unwrap();
+    assert_eq!(
+        widom_result,
+        widom_insertion(&structure, "CH4", &widom).unwrap()
+    );
+    let gcmc_result = gcmc_isotherm_with_control(&structure, "CH4", &gcmc, &control).unwrap();
+    assert_eq!(
+        gcmc_result,
+        gcmc_isotherm(&structure, "CH4", &gcmc).unwrap()
+    );
+    assert!(events.load(Ordering::SeqCst) >= 2);
 }
 
 #[test]
