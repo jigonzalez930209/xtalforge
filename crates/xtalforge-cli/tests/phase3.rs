@@ -256,6 +256,16 @@ fn analysis_porosity_and_nets() {
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
     assert!(value["cell_volume"].as_f64().expect("volume") > 0.0);
     assert!(value["surface_area"].as_f64().expect("area") >= 0.0);
+    assert_eq!(
+        value["pore_limiting_diameter"],
+        value["pore_limiting_diameter_voxel"]
+    );
+    for field in ["di", "df", "dif"] {
+        assert!(
+            value[field].as_f64().is_some_and(f64::is_finite),
+            "missing {field}"
+        );
+    }
 }
 
 #[test]

@@ -66,7 +66,14 @@ fn mof_pores_returns_native_descriptors() {
         "1.5",
     ]));
     assert!(value["descriptors"]["pld"].is_number());
+    assert_eq!(
+        value["descriptors"]["pld"],
+        value["descriptors"]["pld_voxel"]
+    );
     assert!(value["descriptors"]["lcd"].is_number());
+    for field in ["di", "df", "dif"] {
+        assert!(value["descriptors"][field].is_number(), "missing {field}");
+    }
     assert!(value["descriptors"]["channel_dimension"].is_number());
 }
 
