@@ -120,9 +120,15 @@ pub fn ff_optimize_text(
 #[wasm_bindgen]
 pub fn ff_charges_info(text: &str, method: &str, total_charge: f64) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
-    let options = xtalforge::ff::ChargeOptions {
-        total_charge,
-        ..Default::default()
+    let options = match method {
+        "eqeq" => xtalforge::ff::ChargeOptions {
+            total_charge,
+            ..xtalforge::ff::ChargeOptions::eqeq()
+        },
+        _ => xtalforge::ff::ChargeOptions {
+            total_charge,
+            ..Default::default()
+        },
     };
     let charges = match method {
         "qeq" => xtalforge::ff::qeq_charges(&structure, &options),
