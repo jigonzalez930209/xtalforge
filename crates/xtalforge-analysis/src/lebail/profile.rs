@@ -90,7 +90,7 @@ pub struct LebailProfileResult {
 ///
 /// # Errors
 ///
-/// Returns the errors of [`le_bail`], invalid options, or a cancellation from
+/// Returns the errors of [`super::le_bail`], invalid options, or a cancellation from
 /// the attached [`RunControl`].
 pub fn le_bail_profile(
     structure: &Structure,
