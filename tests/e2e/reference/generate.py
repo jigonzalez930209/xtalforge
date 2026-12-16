@@ -34,6 +34,8 @@ from ase.build import nanotube
 from ase.geometry import cellpar_to_cell
 from ase.neighborlist import neighbor_list
 
+from features import phase9_reference
+
 ROOT = Path(__file__).resolve().parents[3]
 SAMPLES = ["Si", "NaCl", "diamond", "graphene", "TiO2", "MFI", "MOF-5", "Fe"]
 CORPUS = {
@@ -105,8 +107,10 @@ def cell_contents(structure: gemmi.SmallStructure) -> dict[str, int]:
 
 
 def density(structure: gemmi.SmallStructure) -> float:
+    from mendeleev import element
+
     mass = sum(
-        gemmi.Element(site.type_symbol).weight * site.occ
+        float(element(gemmi.Element(site.type_symbol).name).atomic_weight) * site.occ
         for site in expanded_sites(structure)
     )
     return mass * 1.660_539_066_60 / structure.cell.volume
@@ -407,6 +411,7 @@ def main() -> None:
             for name in SAMPLES
         },
         "builders": builder_reference(),
+        "phase9": phase9_reference(),
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
