@@ -145,6 +145,12 @@ constant `fwhm`, an optional `Caglioti { u, v, w }`, an optional `Tch`, an
 `eta`, an optional `FcjAsymmetry` and a `Monochromator`. `PxrdProfileOptions`
 adds the range and step; `calculate_pxrd_profile` samples that model.
 `PxrdProfileOptions::from_pxrd` keeps the historical fields.
+`pseudo_voigt_value(delta, sigma, gamma)`, `fcj_voigt_value(center, x, sigma,
+gamma, shl)` and `Tch::value(center, x)` are the GSAS-II-compatible
+double-precision evaluators (degrees and per-degree values, `sigma` is the
+Gaussian standard deviation); `Tch::width` returns the GSAS-II total FWHM and
+mixing. `InstrumentProfile::value` keeps the lightweight multiplicative FCJ
+tail documented in the diffraction model page.
 
 `neutron_scattering_length` reads the bundled `data/neutron.json`;
 `electron_wavelength`, `xray_form_factor` and `electron_scattering_factor`
