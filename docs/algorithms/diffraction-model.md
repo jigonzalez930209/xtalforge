@@ -21,15 +21,31 @@ pV(x) = eta L(x) + (1 - eta) G(x),      0 <= eta <= 1
 ```
 
 with `x = 2 theta - 2 theta_Bragg`. TCH splits the Lorentzian into a size term
-(`1 / cos theta`) and a strain term (`tan theta`). Every profile is normalised
-to unit area; the default remains the Gaussian used in `1.6.0`.
+(`1 / cos theta`) and a strain term (`tan theta`). Its total width is
+`Gamma = (Gamma_G^5 + 2.69269 Gamma_G^4 Gamma_L + ... + Gamma_L^5)^(1/5)`
+and its mixing uses `r = Gamma_L / Gamma` in
+`eta = 1.36603 r - 0.47719 r^2 + 0.11116 r^3`, matching GSAS-II's `PSVOIGT`.
+Every profile is normalised to unit area; the default remains the Gaussian
+used in `1.6.0`.
+
+The GSAS-II-compatible evaluators are `pseudo_voigt_value(delta, sigma,
+gamma)`, `fcj_voigt_value(center, x, sigma, gamma, shl)` and
+`Tch::value(center, x)`, all with `sigma` as the Gaussian standard deviation
+in degrees, `gamma` as the Lorentzian FWHM in degrees and values per degree.
+`Tch::width` returns the GSAS-II total FWHM and mixing, and `Tch::value`
+samples the corresponding TCH pseudo-Voigt. These functions implement
+GSAS-II's `PSVOIGT`/`PSVFCJO` equations and its Gauss-Legendre FCJ
+convolution in double precision.
 
 ## Asymmetry and polarisation
 
 The Finger-Cox-Jephcoat correction models axial divergence with the sample
-height, detector height and diffractometer radius. It is applied as a
-multiplicative correction on each side of the peak and is only active for
-`BraggBrentano` geometry. The monochromator polarisation enters the
+height, detector height and diffractometer radius. `fcj_voigt_value` evaluates
+the exact GSAS-II convolution with `shl = S/L + H/L` (`S/L = H/L = shl/2`)
+point by point. `InstrumentProfile` keeps its lightweight multiplicative
+tail (`FcjAsymmetry::factor`) for compatibility with the existing sampled
+pattern API; that approximation has the right sign and angle growth but is
+not the published convolution. The monochromator polarisation enters the
 Lorentz-polarisation factor:
 
 ```text
@@ -82,3 +98,10 @@ the old option structs remain valid and keep the `1.6.0` defaults.
 - HKL round trips keep the reflection list and phases.
 - Neutron and electron patterns are checked against the bundled constants and
   the analytic two-atom interference.
+- GSAS-II v5.11.2 profile functions: pseudo-Voigt values within 5.1e-7
+  relative, TCH FWHM/mixing within 2.1e-8 and TCH profile values within 3.9e-7
+  relative, and FCJ convolution values match the double-precision GSAS-II
+  source implementation at the 1e-6 target (`validation_profiles_gsas.rs`).
+  The stock GSAS-II Fortran path is single precision and differs by about
+  1e-4 near the FCJ quadrature endpoint, so the FCJ fixture uses the
+  documented `CP = DP` build of the same GSAS-II source.

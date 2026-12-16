@@ -45,7 +45,7 @@ validates it.
 | `analysis::lebail`, `pawley` | [Le Bail](./lebail), [Pawley](./pawley) | golden fits and esds |
 | `analysis::rietveld`, `refine` | [Rietveld](./rietveld) | rutile golden |
 | `analysis::extinction`, `automatic` | [Extinction](./extinction), [Powder pipeline](./powder) | class partition and ranking |
-| `analysis::cells`, `instrument` | [Powder pipeline](./powder) | free parameters, Caglioti |
+| `analysis::cells`, `instrument` | [Powder pipeline](./powder) | free parameters, Caglioti and GSAS-II profiles |
 | `build::smiles`, `embed`, `fragments`, `substitute` | [Builders](./builder) | SMILES, fragments, substitution |
 | `build::hydrogens` | [Builders](./builder) | valence and periodic placement |
 | `build::polymer` | [Builders](./builder) | density and determinism |
