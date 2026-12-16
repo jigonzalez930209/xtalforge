@@ -119,10 +119,14 @@ closing task and the measured size where one exists, rather than hiding it.
   as applicable).
 - NIST SRM measured patterns, NIST ISODB isotherms, IZA framework data,
   RRUFF/AMCSD data and MAGNDATA downloads beyond the committed 46 entries are
-  not bundled (Task 24.1.5). The reference-molecule fixture covers 17
-  molecules: 12 NIST CCCBDB Release 22 experimental geometries with citations,
-  RDKit BDC/BTC/porphine, analytic ferrocene and ideal C60; linear CO2/HCN are
-  classified as `D*h`/`C*v` (Task 24.1.4 closed).
+  not bundled; their licences, citations and on-demand access are recorded in
+  `tests/reference/materials/measured_sources.json`, and the NIST SRM
+  640f/660c/676a certified values are in `srm_certificates.json` (Task 24.1.5
+  closed; certificate line positions checked at 1e-4 degree). The
+  reference-molecule fixture covers 17 molecules: 12 NIST CCCBDB Release 22
+  experimental geometries with citations, RDKit BDC/BTC/porphine, analytic
+  ferrocene and ideal C60; linear CO2/HCN are classified as `D*h`/`C*v`
+  (Task 24.1.4 closed).
 - Real DFTB+ 25.1 and xTB 6.8.0 binaries are not redistributed; the committed
   fixture records 29 external-engine cases (DFTB+ methane/water/benzene/BDC
   and xTB GFN2 plus 20 GFN0/1/2 molecules, Task 24.7.8). `mio` lacks Si and

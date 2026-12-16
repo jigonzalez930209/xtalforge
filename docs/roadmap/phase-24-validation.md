@@ -312,7 +312,7 @@ Rules:
   requests for them, and measures non-collinearity by perpendicular distance
   instead of raw cross-product norm so experimental water at 0.3 A is not
   mistaken for linear. CLI, Python and WASM tests cover the linear cases.
-- [ ] 24.1.5 Measured data sets (licence check first)
+- [x] 24.1.5 Measured data sets (licence check first)
   Description: NIST SRM 640 (Si), 660 (LaB6) and 676 (Al2O3) certificate
   values; measured powder patterns (the CPD Rietveld round-robin PbSO4 data,
   RRUFF quartz/calcite/corundum, GSAS-II tutorial data) downloaded on demand
@@ -320,6 +320,20 @@ Rules:
   and UiO-66 (CO2, CH4, N2); IZA framework data (ring sizes, T-atom counts,
   topology codes); MAGNDATA magnetic structures via download. Each source
   gets a row in `docs/algorithms/external-validation.md` with its licence.
+  Result: `scripts/reference/materials/measured_sources.py` records the
+  licence, citation, access URL, download policy and on-demand download URLs
+  in `tests/reference/materials/measured_sources.json` (seven sources) and
+  the certified NIST SRM 640f, 660c and 676a cells, uncertainties, certificate
+  URLs and Cu K-alpha1 wavelengths in
+  `tests/reference/materials/srm_certificates.json`. The rows are in
+  `docs/algorithms/external-validation.md`; no unredistributable pattern or
+  isotherm file is copied into the repository. `validation_pxrd_srm.rs`
+  verifies the manifest fields and checks that the certified Si, LaB6 and
+  Al2O3 cells reproduce their Bragg line positions to 1e-4 degree, recording
+  the worst error as an L3 measurement. `measured_sources.py --list` prints
+  the catalogue and `--download <id>` fetches direct files into
+  `target/measured/<id>/` (interactive landing-page sources print their URL
+  and licence instead).
 
 ## Task 24.2 — Core model, elements, I/O and geometry
 
