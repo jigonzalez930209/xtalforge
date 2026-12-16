@@ -141,8 +141,8 @@ pub use indexing::{
 pub use instrument::{
     Caglioti, FcjAsymmetry, Geometry, INSTRUMENT_PRESET_COUNT, INSTRUMENT_PRESET_NAMES, Instrument,
     InstrumentPreset, InstrumentProfile, LineShape, Monochromator, RadiationKind, RadiationSource,
-    Tch, doublet, doublet_checked, electron_wavelength, instrument_presets, preset_by_name,
-    tch_preset_by_name,
+    Tch, doublet, doublet_checked, electron_wavelength, fcj_voigt_value, instrument_presets,
+    preset_by_name, pseudo_voigt_value, tch_preset_by_name,
 };
 pub use interfaces::{
     Heterostructure, InterfaceMatch, InterfaceOptions, lattice_matches, stack_slabs,
