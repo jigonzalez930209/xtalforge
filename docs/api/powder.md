@@ -158,9 +158,12 @@ cover the other radiations. `instrument_presets`, `preset_by_name` and
 `tch_preset_by_name` provide named laboratory and TCH presets.
 
 `structure_factors(structure, &StructureFactorOptions)` returns
-`StructureFactor { h, k, l, d, magnitude, real, imag, phase }`; `hkl_text` and
-`write_hkl` export the list. `electron_diffraction` returns an
-`ElectronPattern` with the same reflections and kinematic intensities.
+`StructureFactor { hkl, d, two_theta, real, imaginary, amplitude_squared }`;
+anisotropic CIF tensors are projected onto site symmetry and rotated to every
+P1 image. `hkl_text` and `write_hkl` export the list as SHELX HKLF 4 fixed
+columns (`3I4,2F8.2`) terminated by `0 0 0 0.00 0.00`. `electron_diffraction`
+returns an `ElectronPattern` with the same reflections and kinematic
+intensities.
 `RunControl`, `Cancellation` and `Progress` are shared by the profile and
 whole-range helpers.
 

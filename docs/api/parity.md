@@ -173,7 +173,7 @@ compares this table with the symbols each surface actually exports.
 | `cod_fetch` | 13 | done | done | n/a | done | COD CIF fetch (Task 13.3.2); CLI `fetch cod`, WASM `fetch_cod`; validated in 24.12.5 |
 | `materials_project_fetch` | 13 | done | done | n/a | n/a | Materials Project fetch (Task 13.3.2); API-key handling is host-side; validated in 24.12.5 |
 | `python_plugins` | 13 | n/a | n/a | done | n/a | `xtalforge.plugins` entry points (Task 13.4.1); Rust registries cover the CLI and agent |
-| `diffraction_profiles` | 14 | done | done | n/a | n/a | Caglioti/pseudo-Voigt/FCJ profiles and single-crystal factors (Task 14.1); native option structs and file writers; GSAS-II-compatible `pseudo_voigt_value`, `fcj_voigt_value` and `Tch::value` are Rust validation helpers (Task 24.5.12) |
+| `diffraction_profiles` | 14 | done | done | n/a | n/a | Caglioti/pseudo-Voigt/FCJ profiles and single-crystal factors (Task 14.1); native option structs and file writers; anisotropic CIF `U_ij` tensors are site-symmetry projected and rotated (Task 24.5.2); HKLF4 fixed columns `3I4,2F8.2` with terminator; GSAS-II-compatible `pseudo_voigt_value`, `fcj_voigt_value` and `Tch::value` are Rust validation helpers (Task 24.5.12) |
 | `md` | 14 | done | n/a | n/a | n/a | NVE/Langevin/Nose-Hoover/NPT molecular dynamics (Task 14.2.5); host-side trajectory and seed control |
 | `net_contraction` | 14 | done | n/a | n/a | n/a | Structure-to-net contraction, vertex symbols and RCSR search (Task 14.4.2); native graph API |
 | `mesh_export` | 14 | done | done | done | done | OBJ and glTF/GLB with normals (Task 14.4.4) |
