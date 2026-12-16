@@ -5,8 +5,8 @@ exports (CLI `--help`, Python stubs, WASM exports and
 `docs/api/parity.md`). Do not edit by hand; `scripts/check-validation-matrix.sh`
 fails when this page, the JSON matrix and the exports disagree.
 
-- Capabilities: 919
-- Validated (`done`): 919
+- Capabilities: 924
+- Validated (`done`): 924
 - Pending (`todo`): 0
 
 | Capability | Surface | Subtask | Oracle | Reference | Tolerance | Tier | Status |
@@ -764,6 +764,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:fetch_cod` | wasm | 24.14.1 | L0, L3 | recorded COD 1000041 response | 1e-06 relative | ci | done |
 | `wasm:fetch_data_bundle` | wasm | 24.14.1 | L0 | gzip bundle fixture | 1e-12 relative | ci | done |
 | `wasm:fetch_optimade` | wasm | 24.14.1 | L0, L3 | recorded OPTIMADE mp-149 response | 1e-06 relative | ci | done |
+| `wasm:ff_charges` | wasm | 24.14.1 | L0 | native UFF QEq charges | 1e-09 elementary charge | ci | done |
 | `wasm:ff_charges_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 elementary charge | ci | done |
 | `wasm:ff_energy` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
 | `wasm:ff_ir_info` | wasm | 24.14.1 | L0 | UFF and analytic references | 1e-09 relative | ci | done |
@@ -821,6 +822,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:mof_blocks_info` | wasm | 24.14.1 | L0 | the MOF catalogues | 1e-12 count | ci | done |
 | `wasm:mof_charge_balance` | wasm | 24.8.1 | L0 | the MOF platform fixtures | 1e-12 relative | ci | done |
 | `wasm:mof_check` | wasm | 24.8.2 | L0 | the MOF checker fixture | 1e-12 relative | ci | done |
+| `wasm:mof_check_json` | wasm | 24.14.1 | L0 | the MOF checker fixture | 1e-12 code | ci | done |
 | `wasm:mof_dataset_info` | wasm | 24.8.6 | L0 | the MOF dataset fixture | 1e-12 count | ci | done |
 | `wasm:mof_deconstruct` | wasm | 24.8.4 | L0 | the MOF fixtures | 1e-12 count | ci | done |
 | `wasm:mof_defects` | wasm | 24.8.6 | L0 | the MOF builder fixtures | 1e-12 count | ci | done |
@@ -859,6 +861,7 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:place_molecule` | wasm | 24.14.1 | L0 | the adsorption fixture | 1e-12 count | ci | done |
 | `wasm:pointgroup_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 relative | ci | done |
 | `wasm:polymer_info` | wasm | 24.14.1 | L2 | target density within 1 % | 0.01 relative | ci | done |
+| `wasm:porosity` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `wasm:porosity_info` | wasm | 24.9.1 | L0, L2 | Zeo++ 0.3 reference tables and the core grid fixtures | 1e-06 relative | ci | done |
 | `wasm:powder_automatic_info` | wasm | 24.14.1 | L0 | the powder goldens | 1e-12 relative | ci | done |
 | `wasm:powder_cells_info` | wasm | 24.14.1 | L0 | the space-group catalogue | 1e-12 code | ci | done |
@@ -924,9 +927,11 @@ fails when this page, the JSON matrix and the exports disagree.
 | `wasm:vacancies` | wasm | 24.6.3 | L0 | the defect fixtures | 1e-12 count | ci | done |
 | `wasm:version` | wasm | 24.2.1 | L0, L2 | Cargo package version | 1e-12 version | ci | done |
 | `wasm:voronoi` | wasm | 24.4.2 | L1, L2 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
+| `wasm:voronoi_json` | wasm | 24.14.1 | L0, L1 | analytic BCC volume | 1e-09 angstrom^3 | ci | done |
 | `wasm:workspace_archive` | wasm | 24.2.9 | L0 | writer bytes | 0.5 byte difference | ci | done |
 | `wasm:workspace_read_archive` | wasm | 24.14.1 | L0 | the workspace archive contract | 1e-12 count | ci | done |
 | `wasm:wulff` | wasm | 24.6.2 | L0, L2 | pymatgen 2026.10.24 Wulff and the core slab fixtures | 1e-09 relative | ci | done |
+| `wasm:wyckoff_assignments` | wasm | 24.3.3 | L0, L2 | spglib 2.8.0, cctbx 2025.11 | 0.5 difference | ci | done |
 | `wasm:wyckoff_info` | wasm | 24.14.1 | L0 | moyo 0.22 and the symmetry fixtures | 1e-12 count | ci | done |
 | `wasm:zeo_parse_info` | wasm | 24.9.1 | L0 | the Zeo channels fixture | 1e-12 angstrom^3 | ci | done |
 | `wasm:ztc_info` | wasm | 24.14.1 | L0, L1 | analytic carbon builders | 1e-06 relative | ci | done |

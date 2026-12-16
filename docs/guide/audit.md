@@ -380,9 +380,13 @@ the exported CH4 isotherms on five MOFs against unmodified RASPA 2.0.50 runs;
 the charged-guest and MOFid comparisons remain open and are recorded in the
 algorithm pages.
 
-The native porosity check is not a pass/fail parity test: `pore_limiting_diameter`
-is a voxel percolation threshold, not Zeo++'s free-sphere diameter. The
-analysis page records the measured values and the distinction.
+The native porosity fields now separate the two definitions: `pld`/`pld_voxel`
+remains a voxel percolation threshold, while `di`, `df` and `dif` come from the
+periodic radical Voronoi network and match Zeo++ 0.3 `-res` `D_i`, `D_f` and
+`D_if` within 1.4e-5 A on the five committed frameworks (0.05 A tolerance).
+Accessible surface area and volume are still voxel counts; the analysis page
+records the remaining Monte-Carlo ASA/AV/POAV work and the 100-framework CoRE
+campaign.
 
 ## Run it
 
