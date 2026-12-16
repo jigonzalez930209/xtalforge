@@ -93,6 +93,9 @@ with UFF, which is classical.
   not panic.
 - `crates/xtalforge-core/tests/limits_audit.rs` exercises every budget at and
   beyond its soft and hard limits and the warn-only profile.
-- The WASM build is single-threaded by default. A threaded build needs
-  cross-origin isolation and is not part of the default package; the
-  `parallel` feature changes execution strategy only, never results.
+- The default WASM build is single-threaded. The opt-in
+  `xtalforge-wasm-threaded` build from `scripts/build-wasm-threaded.sh` uses
+  `wasm-bindgen-rayon` and cross-origin isolation; the determinism test checks
+  identical structure, PXRD, supercell and UFF results after starting two
+  threads. The `parallel` feature changes execution strategy only, never
+  results.
