@@ -9,6 +9,17 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- GSAS-II profile-function validation (Task 24.5.12):
+  `tests/reference/diffraction/profiles.json` (from
+  `scripts/reference/diffraction/profiles.py`) records GSAS-II v5.11.2
+  pseudo-Voigt, TCH and FCJ profile values. `validation_profiles_gsas.rs`
+  matches pseudo-Voigt within 5.1e-7 relative, TCH FWHM/mixing within 2.1e-8
+  and TCH profiles within 3.9e-7, and matches the FCJ convolution from the
+  GSAS-II source built in its documented `CP = DP` double-precision mode
+  (stock single precision loses about 1e-4 near the axial endpoint). Added
+  `pseudo_voigt_value`, `fcj_voigt_value` and `Tch::value` GSAS-II-compatible
+  evaluators in degrees; `Tch::width` now uses `Gamma_L / Gamma` for the TCH
+  mixing as `PSVOIGT` does.
 - Charge-model validation (Task 24.7.9):
   `tests/reference/materials/charges.json` (from
   `scripts/reference/materials/charges.py`) records Open Babel 3.1.1.23 QEq,
