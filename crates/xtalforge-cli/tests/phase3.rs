@@ -266,6 +266,22 @@ fn analysis_porosity_and_nets() {
             "missing {field}"
         );
     }
+    for field in [
+        "mc_accessible_surface_area",
+        "mc_asa_per_mass",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+        "mc_pov_per_mass",
+    ] {
+        assert!(
+            value[field].as_f64().is_some_and(f64::is_finite),
+            "missing {field}"
+        );
+    }
+    assert!(
+        value["mc_probe_occupiable_volume"].as_f64().expect("POAV")
+            >= value["mc_accessible_volume"].as_f64().expect("AV")
+    );
 }
 
 #[test]

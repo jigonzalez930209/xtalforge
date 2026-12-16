@@ -74,6 +74,21 @@ fn mof_pores_returns_native_descriptors() {
     for field in ["di", "df", "dif"] {
         assert!(value["descriptors"][field].is_number(), "missing {field}");
     }
+    for field in [
+        "mc_asa_m2_g",
+        "mc_asa_m2_cm3",
+        "mc_accessible_volume",
+        "mc_void_fraction",
+        "mc_probe_occupiable_volume",
+        "mc_pov_per_mass",
+    ] {
+        assert!(
+            value["descriptors"][field]
+                .as_f64()
+                .is_some_and(f64::is_finite),
+            "missing {field}"
+        );
+    }
     assert!(value["descriptors"]["channel_dimension"].is_number());
 }
 
