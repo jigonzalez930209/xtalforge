@@ -223,8 +223,21 @@ named in the acceptance line.
   Against the real Zeo++ 0.3 fixture on HKUST-1, MOF-5, ZIF-8, MOF-74 and
   UiO-66 with `zeo_radii`, the worst errors are 1.4e-5 A for D_i, 3.9e-6 A
   for D_f and 1.4e-5 A for D_if (limit 0.05 A); `zeo_pores.rs` asserts all
-  three. The Monte-Carlo ASA/AV/POAV implementation, the 100-framework CoRE
-  campaign and the 2.0 default-name change remain open for Task 24.9.1.
+  three. `monte_carlo_porosity` adds Zeo++ `-sa`, `-vol` and `-volpo`
+  estimates with default options (1000 rotated Fibonacci directions per atom,
+  100000 uniform cell samples, seed 1), an exact periodic Gram-metric
+  distance for skew cells and a periodic bounding-volume tree for shell
+  promotion. `PorosityReport` carries `mc_accessible_surface_area`,
+  `mc_asa_per_mass`, `mc_accessible_volume`, `mc_probe_occupiable_volume` and
+  `mc_pov_per_mass`; `PoreDescriptors` and the CLI/Python/WASM outputs carry
+  `mc_asa_m2_g`, `mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
+  `mc_probe_occupiable_volume` and `mc_pov_per_mass`. Against Zeo++ 0.3 on
+  the five MOFs (`-sa` 10000, `-vol`/`-volpo` 100000) the worst relative
+  errors are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit);
+  `zeo_pores.rs` records all 15 comparisons and `porosity_mc.rs` covers the
+  API, analytic limits, determinism and error paths. Pocket-excluded channel
+  classification in the MC sampler, the 100-framework CoRE campaign and the
+  2.0 default-name change remain open for Task 24.9.1.
 - [ ] 23.2.5 MOFid and MOFkey parity
   Description: port the MOFid decomposition (SingleNode and AllNode
   simplifications, linker/node SMILES via the in-tree SMILES writer,
