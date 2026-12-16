@@ -77,6 +77,14 @@ pub fn porosity_info(text: &str, spacing: f64, probe: f64) -> Result<JsValue, Js
         "pore_limiting_diameter",
         JsValue::from_f64(report.pore_limiting_diameter),
     );
+    set(
+        &object,
+        "pore_limiting_diameter_voxel",
+        JsValue::from_f64(report.pore_limiting_diameter_voxel),
+    );
+    set(&object, "di", JsValue::from_f64(report.di));
+    set(&object, "df", JsValue::from_f64(report.df));
+    set(&object, "dif", JsValue::from_f64(report.dif));
     Ok(object.into())
 }
 
