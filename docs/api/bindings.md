@@ -65,10 +65,18 @@ with `--json` and exits with the code in the table.
 ## WASM builds
 
 `wasm-pack` builds the package for `web`, `nodejs` and `bundler`. The default
-package has no threads. A threaded build is reserved for a later task and will
-use `wasm-bindgen-rayon`; it requires cross-origin isolation and must stay
-opt-in. `console_error_panic_hook` is installed only in debug builds, so the
-release `.wasm` does not carry the hook.
+`xtalforge-wasm` package has no threads and remains the published npm
+artifact. `scripts/build-wasm-threaded.sh` builds a second package,
+`xtalforge-wasm-threaded`, in `crates/xtalforge-wasm/pkg/threaded/` with
+`wasm-bindgen-rayon`; it imports shared linear memory, exports TLS symbols and
+exposes `initThreadPool(n)`. The host page must be cross-origin isolated
+(`COOP: same-origin`, `COEP: require-corp`) and await `init()` followed by
+`await initThreadPool(n)`; it is opt-in because cross-origin isolation is a
+page-wide policy. The threaded package uses the `web` target and the
+`no-bundler` worker helper, and produces the same deterministic results as the
+single-threaded package (`crates/xtalforge-wasm/tests/threaded.py`).
+`console_error_panic_hook` is installed only in debug builds, so the release
+`.wasm` does not carry the hook.
 
 ## Versioning
 

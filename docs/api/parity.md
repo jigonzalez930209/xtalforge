@@ -234,7 +234,7 @@ compares this table with the symbols each surface actually exports.
 | Reading and writing paths, atomic writes | WASM | No filesystem in the browser | String and `Uint8Array` APIs |
 | On-disk workspace of runs | WASM | No filesystem | In-memory workspace exported as a zip |
 | External engines (DFTB+, xtb, Zeo++) and process probes | WASM | No subprocesses in the browser | Native engines (UFF, QEq, EQeq, grid porosity) |
-| Multi-threading | WASM | Threads need cross-origin isolation | Optional threaded build |
+| Multi-threading | WASM | Threads need cross-origin isolation and are opt-in | `scripts/build-wasm-threaded.sh` `xtalforge-wasm-threaded` package with `initThreadPool` |
 | Process execution and scheduler probes | WASM, Python | No subprocesses in the browser, and the Python package does not drive a scheduler; script writing and parsing stay available | CLI `engines script`; WASM/Python script text |
 | Python progress callbacks | Python | The profile refinement entry points that accept `RunControl` are not bound as separate Python functions yet; the Python surface exposes the results and cancellation is available in Rust | Rust `RunControl`/`Cancellation`; Python `Structure` context manager |
 | MCP server over stdio | Python, WASM | It is a process, served by the CLI | `xtalforge mcp` |
