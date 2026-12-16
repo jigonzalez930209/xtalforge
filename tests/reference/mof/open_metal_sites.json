@@ -1,0 +1,332 @@
+{
+  "generator": "scripts/reference/mof/open_metal_sites.py",
+  "tool_versions": {
+    "mofchecker": "0.9.6",
+    "open-metal-detector": "2018.12.3",
+    "pymatgen": "2026.10.24",
+    "structuregraph-helpers": "0.0.9",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/mof/open_metal_sites.py",
+  "inputs": [
+    {
+      "path": "tests/external/core_mof/ABAVIJ_clean_pacman.cif",
+      "sha256": "18624d329a52de13893390db61bf4e51dfac0ae09676be7f4d1ddf1b415df254"
+    },
+    {
+      "path": "tests/external/core_mof/ABEXEM_clean_pacman.cif",
+      "sha256": "590d11bd2d46d2c73653fdd0e9dd6e9dfb9790320c3413d65e582812dbf45e70"
+    },
+    {
+      "path": "tests/external/core_mof/ACOGAB_clean_pacman.cif",
+      "sha256": "113040280cfffd98c0165c051e97ba953f3edfc766f57af20417618619402562"
+    },
+    {
+      "path": "tests/external/core_mof/ADATOQ_clean_pacman.cif",
+      "sha256": "6b42981486e04d18765c0aa343aee1d9e465adf98548f0425eb4917c0708ce3d"
+    },
+    {
+      "path": "tests/external/core_mof/AGUWUV_clean_pacman.cif",
+      "sha256": "90a9c631fbca1957c5ee26b98c1104497c784d2bd48ecb7348db901d601b204b"
+    },
+    {
+      "path": "tests/external/core_mof/AHOKAJ_clean_pacman.cif",
+      "sha256": "13fdee150617ba1b6a7cb17f740c9ed45872d82d3a5b6d20839df767a55f5ddc"
+    },
+    {
+      "path": "tests/external/core_mof/ALIPEQ_clean_pacman.cif",
+      "sha256": "fb017b78e24a9404fc0b32a9baf5a6145d1519e34ae479d1d5fc21bbaedd6130"
+    },
+    {
+      "path": "tests/external/core_mof/AVIPAX_clean_pacman.cif",
+      "sha256": "a13f768e8e3d02d2e92b9e61547f1d761203295924588cadf7573110cd4a2c89"
+    },
+    {
+      "path": "tests/external/core_mof/BEKYOG_clean_pacman.cif",
+      "sha256": "67036b2cf59fb0c8eff3c4374d4ff00eacefc5c712be9e9e4efa3e3ef9a71c99"
+    },
+    {
+      "path": "tests/external/core_mof/CELZEA_clean_pacman.cif",
+      "sha256": "3e1bac6a320af44063eb42470c6736d3c884ef45915ff73c1d8378a408b3b636"
+    },
+    {
+      "path": "tests/external/core_mof/ELOFIU_charged_pacman.cif",
+      "sha256": "15decf564b30b801c9de15f5911c2dc5ba3ccf95d84a7222c33d13f8f0e9a73b"
+    },
+    {
+      "path": "tests/external/core_mof/FALZOI_clean_pacman.cif",
+      "sha256": "bbbe1c2f55ca040235d92cd415dbc7fb5d4db06647c7e82d0ac39171e0dc3a22"
+    },
+    {
+      "path": "tests/external/core_mof/FIQCEN_clean_pacman.cif",
+      "sha256": "48ef3923b9f49fd93489645849df4fe64b15aa874f88754c7cf5bd8de022f9ec"
+    },
+    {
+      "path": "tests/external/core_mof/HAPBEI_clean_pacman.cif",
+      "sha256": "de78d12d8ad02cab247efb44e77033f9b6f7fc4a333319b8dc6be43e9adcd844"
+    },
+    {
+      "path": "tests/external/core_mof/HUCBAJ_charged_pacman.cif",
+      "sha256": "76885453bb5c237a5d8fd0370bccb4bcd3d013550a8e37a370849f7d30830b45"
+    },
+    {
+      "path": "tests/external/core_mof/IRISAD01_charged_pacman.cif",
+      "sha256": "891059099729dcc0aad740c3c29d9016359b8cb8dfe7dd8e8e72cdbee9b048d3"
+    },
+    {
+      "path": "tests/external/core_mof/OFERUN_clean_pacman.cif",
+      "sha256": "dad1d23b0f6157c61bf49fb14deed8d81fb9a5b7ee34ccf09bfec7135908e951"
+    },
+    {
+      "path": "tests/external/core_mof/RUBTAK03_auto_pacman.cif",
+      "sha256": "f666131ca5495600247b9aa35701ce47e46ccef56984169e7ba8c44e0344c67a"
+    },
+    {
+      "path": "tests/reference/mof/core_mof_oms_subset.csv",
+      "sha256": "1916474393ca8f2810fd9df091111a81960d29dbff04d437f65ddcfbc6f66e3f"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "disagreement_fraction": 0.01
+  },
+  "cases": [
+    {
+      "file": "tests/external/core_mof/ABAVIJ_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    },
+    {
+      "file": "tests/external/core_mof/ABEXEM_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "La"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "La"
+      ],
+      "mofchecker_open_site_count": 4
+    },
+    {
+      "file": "tests/external/core_mof/ACOGAB_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    },
+    {
+      "file": "tests/external/core_mof/ADATOQ_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Ag"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Ag"
+      ],
+      "mofchecker_open_site_count": 6
+    },
+    {
+      "file": "tests/external/core_mof/AGUWUV_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Ni"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Ni"
+      ],
+      "mofchecker_open_site_count": 2
+    },
+    {
+      "file": "tests/external/core_mof/AHOKAJ_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    },
+    {
+      "file": "tests/external/core_mof/ALIPEQ_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    },
+    {
+      "file": "tests/external/core_mof/AVIPAX_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Mg"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Mg"
+      ],
+      "mofchecker_open_site_count": 4
+    },
+    {
+      "file": "tests/external/core_mof/BEKYOG_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Ag"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Ag"
+      ],
+      "mofchecker_open_site_count": 2
+    },
+    {
+      "file": "tests/external/core_mof/CELZEA_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Mo"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Mo"
+      ],
+      "mofchecker_open_site_count": 4
+    },
+    {
+      "file": "tests/external/core_mof/ELOFIU_charged_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    },
+    {
+      "file": "tests/external/core_mof/FALZOI_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Al"
+      ],
+      "mofchecker_open_site_count": 3
+    },
+    {
+      "file": "tests/external/core_mof/FIQCEN_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Cu"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Cu"
+      ],
+      "mofchecker_open_site_count": 12
+    },
+    {
+      "file": "tests/external/core_mof/HAPBEI_clean_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Cu",
+        "Ti"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Cu",
+        "Ti"
+      ],
+      "mofchecker_open_site_count": 16
+    },
+    {
+      "file": "tests/external/core_mof/HUCBAJ_charged_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Li"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "In",
+        "Li"
+      ],
+      "mofchecker_open_site_count": 8
+    },
+    {
+      "file": "tests/external/core_mof/IRISAD01_charged_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    },
+    {
+      "file": "tests/external/core_mof/OFERUN_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Zn"
+      ],
+      "mofchecker_open_site_count": 6
+    },
+    {
+      "file": "tests/external/core_mof/RUBTAK03_auto_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": false,
+      "mofchecker_open_metal_sites": [],
+      "mofchecker_open_site_count": 0
+    }
+  ],
+  "core_mof_tables": {
+    "dataset": "CoRE MOF 2019 public v2 (Zenodo 14184621, CC BY 4.0)",
+    "table": "ASR_20241119.csv",
+    "columns": [
+      "Has_OMS",
+      "Open_Metal_Sites"
+    ],
+    "extract": "tests/reference/mof/core_mof_oms_subset.csv",
+    "citation": "Chung et al., J. Chem. Eng. Data 2019, 64, 5985-5998, https://doi.org/10.1021/acs.jced.9b00835"
+  },
+  "mofchecker_definition": "mofchecker 0.9.6 checks a symmetry-reduced primitive cell with a VESTA-cutoff graph; CN<=3 is open, CN4-8 use pymatgen LocalStructOrderParams with the OP_DEF weights and 0.5 threshold, and CN>8 is unresolved. The CoRE columns use the open_metal_detector Cordero-radius plane criterion on the P1 cell.",
+  "mofchecker_disagreements": [
+    {
+      "file": "FALZOI_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Al"
+      ],
+      "presence_differs": true,
+      "elements_differ": true
+    },
+    {
+      "file": "HUCBAJ_charged_pacman.cif",
+      "core_has_oms": true,
+      "core_open_metal_sites": [
+        "Li"
+      ],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "In",
+        "Li"
+      ],
+      "presence_differs": false,
+      "elements_differ": true
+    },
+    {
+      "file": "OFERUN_clean_pacman.cif",
+      "core_has_oms": false,
+      "core_open_metal_sites": [],
+      "mofchecker_has_oms": true,
+      "mofchecker_open_metal_sites": [
+        "Zn"
+      ],
+      "presence_differs": true,
+      "elements_differ": true
+    }
+  ]
+}
