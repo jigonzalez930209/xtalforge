@@ -68,13 +68,38 @@ pub fn mof_mofid(text: &str, format_hint: &str) -> Result<String, JsValue> {
     json(&xtalforge::mof::mofid(&load(text, format_hint)?).map_err(to_js_error)?)
 }
 
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+struct OpenMetalSiteOptions {
+    criterion: String,
+}
+
 /// Open metal sites as JSON.
+///
+/// The optional options JSON accepts `{"criterion":"voronoi"}` (default) or
+/// `{"criterion":"core"}` for the CoRE MOF 2019 criterion.
 #[wasm_bindgen]
-pub fn mof_open_metal_sites(text: &str, format_hint: &str) -> Result<String, JsValue> {
+pub fn mof_open_metal_sites(
+    text: &str,
+    format_hint: &str,
+    options_json: &str,
+) -> Result<String, JsValue> {
+    let options: OpenMetalSiteOptions = options(options_json)?;
+    let criterion = if options.criterion.trim().is_empty() {
+        xtalforge::mof::OpenMetalCriterion::default()
+    } else {
+        options
+            .criterion
+            .parse::<xtalforge::mof::OpenMetalCriterion>()
+            .map_err(to_js_error)?
+    };
     json(
         &xtalforge::mof::open_metal_sites(
             &load(text, format_hint)?,
-            &xtalforge::mof::OpenMetalOptions::default(),
+            &xtalforge::mof::OpenMetalOptions {
+                criterion,
+                ..xtalforge::mof::OpenMetalOptions::default()
+            },
         )
         .map_err(to_js_error)?,
     )
