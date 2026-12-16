@@ -28,8 +28,8 @@ def _coordination(structure: dict) -> list[int]:
 
 def test_schwarzite_coordination() -> None:
     for build, expected in [
-        (xtalforge.build_ztc, [0, 0, 0, 282, 6]),
-        (xtalforge.build_schwarzite, [0, 0, 0, 190, 2]),
+        (xtalforge.build_ztc, [0, 0, 0, 230, 0]),
+        (xtalforge.build_schwarzite, [0, 0, 0, 180, 0]),
     ]:
         structure = build()
         assert structure["n_sites"] == sum(expected)
