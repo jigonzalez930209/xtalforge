@@ -39,8 +39,10 @@ H = < exp(-E / kT) >
 
 over the samples. The mean energy is the Boltzmann-weighted average, the heat
 of adsorption is its negative, and the minimum energy over the samples is
-reported as the best binding site. `henry_error` and `mean_energy_error` are
-the block-average standard errors over the sample series. The result is
+reported as the best binding site. `henry_error` is the block-average standard
+error of the Boltzmann factors and `mean_energy_error` is the block error of
+the Boltzmann-weighted mean energy (not of the raw, overlap-dominated sample
+energies). The result is
 deterministic for a seed and independent of thread count because insertion
 order is fixed.
 
