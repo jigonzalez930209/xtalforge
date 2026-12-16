@@ -12099,6 +12099,74 @@
       "material_set": "built WASM package and recorded remote responses",
       "metric": "WasmDocument constructor summary and CIF output",
       "tier": "ci"
+    },
+    "wasm:ff_charges": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-09,
+      "unit": "elementary charge",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "native UFF QEq charges",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle QEq charges return an object",
+      "tier": "ci"
+    },
+    "wasm:mof_check_json": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF checker fixture",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle MOF check report has findings",
+      "tier": "ci"
+    },
+    "wasm:porosity": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-06,
+      "unit": "relative",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle porosity report",
+      "tier": "ci"
+    },
+    "wasm:voronoi_json": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic BCC volume",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle Voronoi cells JSON",
+      "tier": "ci"
+    },
+    "wasm:wyckoff_assignments": {
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "tolerance": 0.5,
+      "unit": "difference",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle Wyckoff assignments",
+      "tier": "ci"
     }
   }
 }

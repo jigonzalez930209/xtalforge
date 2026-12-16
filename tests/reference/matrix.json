@@ -13074,6 +13074,23 @@
       "tier": "ci"
     },
     {
+      "capability": "wasm:ff_charges",
+      "surface": "wasm",
+      "symbol": "ff_charges",
+      "subtask": "24.14.1",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "native UFF QEq charges",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle QEq charges return an object",
+      "tolerance": 1e-09,
+      "unit": "elementary charge",
+      "tier": "ci"
+    },
+    {
       "capability": "wasm:ff_charges_info",
       "surface": "wasm",
       "symbol": "ff_charges_info",
@@ -14061,6 +14078,23 @@
       "tier": "ci"
     },
     {
+      "capability": "wasm:mof_check_json",
+      "surface": "wasm",
+      "symbol": "mof_check_json",
+      "subtask": "24.14.1",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "oracle": [
+        "L0"
+      ],
+      "reference": "the MOF checker fixture",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle MOF check report has findings",
+      "tolerance": 1e-12,
+      "unit": "code",
+      "tier": "ci"
+    },
+    {
       "capability": "wasm:mof_dataset_info",
       "surface": "wasm",
       "symbol": "mof_dataset_info",
@@ -14710,6 +14744,24 @@
       "material_set": "CC, ten monomers",
       "metric": "density, composition and build steps through the WASM info export",
       "tolerance": 0.01,
+      "unit": "relative",
+      "tier": "ci"
+    },
+    {
+      "capability": "wasm:porosity",
+      "surface": "wasm",
+      "symbol": "porosity",
+      "subtask": "24.9.1",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "Zeo++ 0.3 reference tables and the core grid fixtures",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle porosity report",
+      "tolerance": 1e-06,
       "unit": "relative",
       "tier": "ci"
     },
@@ -15859,6 +15911,24 @@
       "tier": "ci"
     },
     {
+      "capability": "wasm:voronoi_json",
+      "surface": "wasm",
+      "symbol": "voronoi_json",
+      "subtask": "24.14.1",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "oracle": [
+        "L0",
+        "L1"
+      ],
+      "reference": "analytic BCC volume",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle Voronoi cells JSON",
+      "tolerance": 1e-09,
+      "unit": "angstrom^3",
+      "tier": "ci"
+    },
+    {
       "capability": "wasm:workspace_archive",
       "surface": "wasm",
       "symbol": "workspace_archive",
@@ -15908,6 +15978,24 @@
       "metric": "facets, vertices and volume",
       "tolerance": 1e-09,
       "unit": "relative",
+      "tier": "ci"
+    },
+    {
+      "capability": "wasm:wyckoff_assignments",
+      "surface": "wasm",
+      "symbol": "wyckoff_assignments",
+      "subtask": "24.3.3",
+      "status": "done",
+      "test": "crates/xtalforge-wasm/tests/phase11.rs",
+      "oracle": [
+        "L0",
+        "L2"
+      ],
+      "reference": "spglib 2.8.0, cctbx 2025.11",
+      "material_set": "Si corpus fixture",
+      "metric": "object handle Wyckoff assignments",
+      "tolerance": 0.5,
+      "unit": "difference",
       "tier": "ci"
     },
     {
