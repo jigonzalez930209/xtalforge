@@ -1,9 +1,10 @@
 """Published MOF and zeolite BET/pore benchmarks (Task 24.9.6).
 
 The published values are hard-coded from the cited papers. Geometric surface
-areas and pore sizes are computed by xtalforge with a 1.82 A nitrogen probe
-and a 1.5 A grid; the deviations are recorded for the validation report and
-are not pass/fail criteria.
+areas are computed by xtalforge with a 1.82 A nitrogen probe and a 1.5 A
+grid; LCD uses the radical Voronoi network and PLD the voxel percolation
+value. The deviations are recorded for the validation report and are not
+pass/fail criteria.
 """
 
 from __future__ import annotations
