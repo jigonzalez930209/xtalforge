@@ -153,7 +153,7 @@ fails when an export has no row or a `done` row has no test.
 | Raman powder | synthetic tensors | analytic powder average | closed-form activity and broadening | `crates/xtalforge-ff/tests/raman.rs` |
 | Spectra CLI | water | water spectrum | three physical modes | `crates/xtalforge-cli/tests/validation_spectra.rs` |
 | Carbon builders WASM | analytic and recorded | L0/L1 | summary and CIF round-trips for twist, ribbon, ZTC, schwarzite, C20, C60, graphene, nanotube and carbon | `crates/xtalforge-wasm/tests/phase6_extra.rs`, `crates/xtalforge-wasm/tests/web.rs` |
-| NIST SRM certified cells | `tests/reference/materials/srm_certificates.json` | NIST SRM 640f/660c/676a | certified Si, LaB6 and Al2O3 cells; Bragg line positions at 1e-4 degree | `crates/xtalforge-analysis/tests/validation_pxrd_srm.rs` |
+| NIST SRM certified cells and measured patterns | `tests/reference/materials/srm_certificates.json`, `srm_patterns.json` | NIST SRM 640f/660c/676a | certified Si, LaB6 and Al2O3 cells; Bragg line positions at 1e-4 degree; 40 archived patterns after a fitted zero shift within 0.025 degree (worst 0.0211 degree, raw-pattern precision) | `crates/xtalforge-analysis/tests/validation_pxrd_srm.rs` |
 | ZTC | `tests/reference/materials/schwarzites.json` | recorded gyroid golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Schwarzite | `tests/reference/materials/schwarzites.json` | recorded Schwarz P golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
 | Disordered carbon | `tests/golden/phase-6/carbon/dia.json` | Crystal-Builder | 0.03 g/cm3 density, edge chemistry and ring census | `crates/xtalforge-build/tests/carbon_golden.rs` |
@@ -215,6 +215,7 @@ fails when an export has no row or a `done` row has no test.
 | Instrument | `validation_instrument.rs` | analytic Caglioti, Lorentz-polarization and the documented preset table | 1e-12 relative | `crates/xtalforge-analysis/tests/validation_instrument.rs` |
 | Profile functions | `tests/reference/diffraction/profiles.json` | GSAS-II v5.11.2 `PSVOIGT`/`getFWHM` and double-precision `psvfcj.f90` source mode | 1e-6 relative (measured pseudo-Voigt 5.1e-7, TCH FWHM 2.1e-8, TCH profile 3.9e-7, FCJ below print precision) | `crates/xtalforge-analysis/tests/validation_profiles_gsas.rs` |
 | PXRD | `tests/reference/diffraction/pxrd_cuka.json`, `pxrd_radiations.json` | pymatgen 2026.10.24; cctbx 2025.11 multiplicities | 1e-3 deg position (Cu Kα) and 1e-4 deg (multi-radiation); multiplicities exact against cctbx; intensities 2e-2 | `crates/xtalforge-analysis/tests/validation_pxrd.rs`, `validation_pxrd_radiations.rs` |
+| PXRD GSAS-II catalogue | `tests/reference/diffraction/pxrd_gsas.json` | GSAS-II v5.11.2 on 35 catalogue materials at six radiations (210 cases), IT92 form factors injected and anomalous dispersion zeroed | 1e-4 deg position, exact multiplicity, 1e-3 normalized intensity (0-100 scale): worst position 5.0e-9 deg (fixture rounding) and normalized intensity 0.033 on the 0-100 scale (0.1 tolerance) | `crates/xtalforge-analysis/tests/validation_pxrd_gsas.rs` |
 | Campaign | `tests/reference/campaign/corpus-simple.json` | gemmi, spglib, pymatgen, ASE on 17 corpus CIF | 1e-6 volume, 1e-3 density, exact space group | `crates/xtalforge-testkit/tests/campaign.rs` |
 | Elements | `tests/reference/core/elements.json`, `element_tables.json` | mendeleev 1.3.0 (CIAAW weights, Cordero, Pyykko, Bondi), cctbx 2025.11 (IT92 and News 1992), scipy (CODATA 2018) | masses 1e-6 u; Pyykko exact to 1e-6 A; form factors 1e-4 relative; neutron lengths 1e-9 fm; constants 1e-12 relative | `crates/xtalforge-core/tests/validation_elements.rs`, `crates/xtalforge-analysis/tests/validation_element_tables.rs`, `crates/xtalforge-ff/tests/validation_constants.rs` |
 | EOS and hull | `tests/reference/core/eos_hull.json` | pymatgen 2026.10.24 and ASE 3.29.0; pymatgen `PhaseDiagram` | 1e-5 relative for the fitted parameters; 1e-9 eV/atom for hull distances and decompositions | `crates/xtalforge-core/tests/validation_eos_hull.rs` |
@@ -416,10 +417,17 @@ checked against the ring set and RDKit, and the zeolite fixtures are asserted
 for the IZA channel size (MFI 10, LTA 8, FAU 12, SOD 6). CHA is absent from
 the corpus. These are explicit deviations, not hidden tolerances.
 
-The PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of Task
-24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
-Waasmaier-Kirfel; the measured worst deviation is 1.6e-2 on corundum. Task
-24.2.1 adds the WK table and the tolerance can then tighten.
+The pymatgen PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of
+Task 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
+Waasmaier-Kirfel; the measured worst deviation is 1.6e-2 on corundum. The
+same-model GSAS-II catalogue comparison satisfies the 1e-3 target (worst
+0.033 on the 0-100 normalized scale, tolerance 0.1) with positions within
+5.0e-9 degree after fixture rounding. NIST SRM measured raw patterns carry
+specimen displacement, axial-divergence asymmetry and measurement-temperature
+cells; after one zero shift per pattern their extracted K-alpha1 positions
+match the certified-cell Bragg positions within 0.0211 degree (tolerance
+0.025 degree), while the certified cells themselves reproduce Bragg's law at
+2.8e-14 degree (1e-4 degree tolerance).
 
 The element table now keeps the full CIAAW digits for Z <= 103 (mendeleev's
 atomic weights); the pre-2026 values rounded Bi, Th, Pa, U and several rare

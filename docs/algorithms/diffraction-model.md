@@ -120,3 +120,20 @@ the old option structs remain valid and keep the `1.6.0` defaults.
   The stock GSAS-II Fortran path is single precision and differs by about
   1e-4 near the FCJ quadrature endpoint, so the FCJ fixture uses the
   documented `CP = DP` build of the same GSAS-II source.
+- Calculated PXRD matches GSAS-II 5.11.2 on all 35 materials of the reference
+  catalogue at six radiations (210 cases, IT92 form factors and zero
+  anomalous dispersion, including CIF isotropic and anisotropic ADPs):
+  positions within 5.0e-9 degree after fixture rounding (1e-4 degree
+  tolerance), multiplicities exact and normalized intensities within 0.033
+  on the 0-100 scale (1e-3 relative tolerance, 0.1 absolute)
+  (`validation_pxrd_gsas.rs`). Reflections below 1e-3 of the strongest peak
+  are excluded; rounded special-position coordinates leave symmetry-forbidden
+  tails below 1e-4 normalized.
+- NIST SRM 640f Si (20 archived K-alpha1 patterns) and 660c LaB6 (20 archived
+  K-alpha1/K-alpha2 patterns) reproduce certified-cell Bragg positions after
+  one fitted zero shift per pattern within 0.0056 and 0.0211 degree at the
+  0.025 degree raw-pattern tolerance; the certified cells match Bragg's law
+  at 2.8e-14 degree (`validation_pxrd_srm.rs`). The raw patterns include
+  specimen displacement, axial-divergence asymmetry and measurement-temperature
+  cells, so the certified lattice uncertainty is verified on the cells rather
+  than on raw peak centroids.

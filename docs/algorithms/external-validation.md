@@ -32,6 +32,8 @@ under which licence, and what it can and cannot prove.
 | GSAS-II v5.11.2 profile engine (`scripts/reference/diffraction/profiles.py`) | GSAS-II open-source licence (UChicago Argonne); only derived profile values are committed | pseudo-Voigt, TCH and FCJ values on point grids at 1e-6 relative; FCJ uses the documented `CP = DP` build of the GSAS-II source because the stock single-precision routine loses about 1e-4 near the axial endpoint | `crates/xtalforge-analysis/tests/validation_profiles_gsas.rs`, worst pseudo-Voigt 5.1e-7, TCH FWHM 2.1e-8, TCH profile 3.9e-7, FCJ at fixture precision |
 | GSAS-II v5.11.2 Le Bail/Pawley (`scripts/reference/diffraction/lebail_pawley_gsas.py`) | GSAS-II open-source licence (UChicago Argonne); only derived numbers and generated synthetic CsCl patterns are committed | Le Bail Rwp/intensities and Pawley cell, zero shift, Rwp and intensities on committed synthetic CsCl patterns (FWHM 1.0 degree); measured patterns are not redistributed | `crates/xtalforge-analysis/tests/validation_lebail_pawley_gsas.rs`, worst Le Bail Rwp 0.075 pp and intensities 0.075 esd; Pawley cell 0.017 combined esd, zero 0.023, Rwp 0.0005 pp and intensities 0.058 |
 | GSAS-II v5.11.2 magnetic simulation (`scripts/reference/materials/magnetic_powder_gsas.py`) | GSAS-II open-source licence (UChicago Argonne); only derived reflection values and generated explicit P1 magnetic cells are committed, starting from COD CC0 structures | magnetic neutron peaks (2theta, d, multiplicity, normalized intensity) for explicit P1 MnO (type-II AFM `k = 1/2 1/2 1/2`), NiO (same) and alpha-Fe2O3 (`k = 0` model) cells at 1.54 A | `crates/xtalforge-analysis/tests/validation_magnetic_powder_gsas.rs`, positions <3.6e-14 deg, d <8.9e-16 A, multiplicities exact and intensities <1.9e-4 relative |
+| GSAS-II v5.11.2 calculated PXRD (`scripts/reference/diffraction/pxrd_gsas.py`) | GSAS-II open-source licence (UChicago Argonne); only derived reflection tables are committed | 35 materials from `tests/materials/materials.json` at Cu K-alpha (weighted K-alpha1/K-alpha2 average), Cu K-alpha1, Mo K-alpha, Co K-alpha, Cr K-alpha and 0.5 A: 210 cases, with isotropic and anisotropic CIF ADPs. IT92 form factors are injected and anomalous dispersion zeroed to compare the same model; the GSAS-II 0.01 A^2 default for missing ADPs is zeroed and label-only CIF atom types resolved. Positions within 5.0e-9 deg (fixture rounding; 1e-4 deg tolerance), multiplicities exact, normalized intensities (0-100) within 0.033 (0.1 tolerance) | `crates/xtalforge-analysis/tests/validation_pxrd_gsas.rs` |
+| NIST SRM 640f/660c measured powder patterns (`scripts/reference/materials/srm_patterns.py`) | NIST SRM certificates and data archives: US Government work; raw archives are downloaded on demand and not redistributed, only derived peak positions are committed | 20 archived patterns each for Si (Ge 111 monochromator, K-alpha1) and LaB6 (graphite monochromator, K-alpha1/K-alpha2), Table 1 reflections fitted with split pseudo-Voigt profiles. A single fitted zero shift per pattern brings extracted positions to calculated certified-cell Bragg positions within 0.0056 deg (Si) and 0.0211 deg (LaB6) at the 0.025 deg raw-pattern tolerance; certified-cell positions themselves match Bragg's law at 2.8e-14 deg (1e-4 deg tolerance). NIST raw patterns carry specimen displacement, axial-divergence asymmetry and measurement-temperature cells, so the certified lattice uncertainty is checked on the certified cells, not on raw peak centroids | `crates/xtalforge-analysis/tests/validation_pxrd_srm.rs` |
 
 ## Validation campaign (2026-11-17)
 
@@ -73,7 +75,7 @@ repository yet; the licence and the download size must be checked before it is.
 | tmQM (full release) | transition-metal geometries | MIT repository licence; 108,541 complexes / 7.2 M atoms validated on 2026-11-17, not redistributed |
 | QMOF (full archive) | quantum MOF geometries and properties | CC BY 4.0; 20,372 CIFs validated on 2026-11-17, not redistributed |
 | Materials Project | structures, phonons, elastic constants | terms page returned 403 and an API key is required; licence not verified, not bundled |
-| NIST SRM 640f/660c/676a | PXRD line positions and instrument profiles | NIST Standard Reference Material certificates: US Government work; certified cells and values are recorded in `tests/reference/materials/srm_certificates.json`, certificate PDFs are fetched on demand and not redistributed |
+| NIST SRM 640f/660c/676a | PXRD line positions and instrument profiles | NIST Standard Reference Material certificates: US Government work; certified cells and values are recorded in `tests/reference/materials/srm_certificates.json`, and derived peak positions from the 640f/660c archives in `tests/reference/materials/srm_patterns.json`; certificate PDFs and raw archive CIFs are fetched on demand and not redistributed |
 | CPD PbSO4 round robin | measured X-ray and neutron Rietveld patterns | GSAS-II open-source licence for the distributed test inputs (UChicago Argonne); IUCr CPD round-robin research data are not redistributed; on-demand URLs in `measured_sources.json` |
 | RRUFF quartz, calcite and corundum | measured XRD/Raman references | free for research and non-commercial use; redistribution requires permission; not bundled |
 | GSAS-II tutorial data | measured powder patterns | GSAS-II open-source licence (UChicago Argonne); not redistributed; `measured_sources.json` records the tutorial URL |
@@ -107,10 +109,16 @@ derived facts and checked by `validation_pxrd_srm.rs`.
   reported (mean absolute error `5.152 e` for QEq and `0.464 e` for EQeq),
   not treated as a pass/fail oracle because DDEC6 and equilibration charges
   are different models.
-- PXRD uses the reference's rutile pattern; a measured instrument profile
-  (NIST or a laboratory scan) is not included. Le Bail and Pawley are
+- PXRD is checked against GSAS-II on the 35-member catalogue at six
+  radiations and against pymatgen/cctbx on five materials (Task 24.5.1).
+  The NIST SRM 640f/660c measured archives are validated through derived
+  peak positions at the 0.025 degree raw-pattern precision after one zero
+  shift per pattern; the archived patterns carry specimen displacement,
+  axial-divergence asymmetry and measurement-temperature cells that are not
+  part of the certified lattice parameter, so their residuals are not gated
+  at the 1e-4 degree certified-cell tolerance. Le Bail and Pawley are
   cross-checked against GSAS-II on committed synthetic CsCl patterns; measured
-  patterns are not redistributed and remain with Task 24.5.15.
+  patterns for refinement remain with Task 24.5.15.
 - Phonons use an analytic spring model and a phonopy golden file from Phase 4;
   the 2026-11-17 run used xtalforge UFF forces with phonopy, not an external
   force-constant reference.
