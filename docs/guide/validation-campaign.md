@@ -140,7 +140,9 @@ order exactly**.
    the external writer test and a real DFTB+ 25.1 run.
 5. **PXRD audit reference.** The browser reference omitted Debye-Waller
    factors, so TiO2 (anisotropic `U_ij`) differed by 2.1 percentage points. The
-   reference now applies the CIF `U_ij` in the crystal basis.
+   reference now applies the CIF `U_ij` with the reciprocal cell lengths and
+   site-symmetry projection/rotation of the P1 images (the cctbx convention,
+   made exact in Tasks 24.5.2/24.5.11).
 6. **Indexing test.** The monoclinic assertion rejected the equivalent
    `beta -> 180 - beta` setting; it now accepts both.
 7. **Python stubs and clippy.** The engine override annotation uses

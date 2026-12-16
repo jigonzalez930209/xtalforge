@@ -358,8 +358,10 @@ The campaign found two real defects, both fixed in this change:
 
 It also corrected an **audit reference defect**: the PXRD reference omitted
 Debye-Waller factors, so TiO2 (which has anisotropic `U_ij`) differed by 2.1
-percentage points. The reference now applies the CIF `U_ij` in the crystal
-basis, and the TiO2 intensity matches the WASM output.
+percentage points. The reference now applies the CIF `U_ij` with the
+reciprocal cell lengths and site-symmetry projection/rotation of the P1
+images (the cctbx convention, made exact in Tasks 24.5.2/24.5.11), and the
+TiO2 intensity matches the WASM output.
 
 The real-engine work found a third defect: the DFTB+ writer produced an
 invalid inline `GenFormat` block (missing species line, origin and cell
