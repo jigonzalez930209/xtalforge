@@ -43,7 +43,8 @@ the committed CI suite because the programs or archives are not redistributed.
 |---|---|---|---|
 | Full CoRE MOF 2019 v2 | CC BY 4.0 | 19,081 CIF: parsing, formula, cell, density, space group | 0 parse/geometry/density differences; 9/18,848 space-group tolerance-boundary cases |
 | Full QMOF v18 | CC BY 4.0 | 20,372 DFT-relaxed CIF: parsing, formula, cell, density, space group | 0 geometry/density differences; 97.8 % space-group agreement with spglib; the campaign driver records 578 space-group differences and zero regressions |
-| Full tmQM X1-X3 | MIT | 108,541 XYZ, 7.2 M atoms: parsing and stoichiometry | 0 parse errors, 0 formula mismatches |
+| Full tmQM X1-X3 | MIT | 108,541 XYZ, 7.2 M atoms: parsing and stoichiometry | 0 parse errors, 0 formula mismatches; the campaign driver streams all three files through xtalforge and ASE |
+| Seeded COD sample | CC0 | 2,000 CIF from `scripts/reference/campaign/cod_sample.json` | 1,815 fully compared; zero volume differences; 10 density and 7 space-group differences; 756 unsupported/disordered inputs skipped |
 | Real DFTB+ 25.1 (`mio-1-1`) | DFTB+ open source | generated HSD/geometry, energy and forces | methane `-87.774977538 eV`, max force `0.015703 eV/A`, matching `detailed.out` |
 | Real phonopy 4.10 + UFF | BSD-3-Clause | periodic force constants and Gamma frequencies | diamond Si optical mode `749.212` vs `749.213 cm^-1` |
 | MOFid (GPL) | GPL | topology and MOFid/MOFkey on ABAVIJ | external tool `rtl`; xtalforge subset `unknown` (documented gap) |
