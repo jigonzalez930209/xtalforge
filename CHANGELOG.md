@@ -9,6 +9,19 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Playground on the object API, Phase 9 panels and parse-once benchmark
+  (Task 23.3.5, closing Tasks 9.7.2 and 12.4.1): the playground parses each
+  loaded structure once into the WebAssembly `Structure` handle and all
+  panels use handle methods; six new `Features` panels cover compare, deform,
+  Voronoi, Wulff, RDF and elastic, with pymatgen/ASE references in
+  `tests/e2e/reference/features.py`/`reference.json` and six Playwright
+  checks in `tests/e2e/test_features_ui.py`. The `Structure` handle gains the
+  inspection, symmetry, scene, transform, feature, force-field and MOF
+  methods (plus camelCase aliases), the tutorial and object/API pages
+  document them, and `benches/compare` adds `parse_once` vs
+  `parse_once_text` (twenty MOF-5 summary/bond calls: 197.5 ms vs 382.1 ms
+  median, 1.94×; baseline updated).
+
 - Python progress callbacks and interruption (Task 23.3.1):
   `powder_automatic`, `powder_lebail`, `powder_pawley`, `powder_refine`,
   `ff_optimize`, `porosity`, `mof_widom`, `mof_gcmc`, `random_search`,
