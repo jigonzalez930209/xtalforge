@@ -29,6 +29,13 @@ fn mof_check_and_pores_return_json() {
     let pores = mof_pores(SI_CIF, "cif", "{\"spacing\":1.5}").expect("pores");
     let pores: Value = serde_json::from_str(&pores).expect("json");
     assert!(pores["descriptors"]["lcd"].is_number());
+    assert_eq!(
+        pores["descriptors"]["pld"],
+        pores["descriptors"]["pld_voxel"]
+    );
+    for field in ["di", "df", "dif"] {
+        assert!(pores["descriptors"][field].is_number(), "missing {field}");
+    }
 }
 
 #[wasm_bindgen_test]

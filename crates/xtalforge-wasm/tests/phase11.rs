@@ -81,6 +81,11 @@ fn structure_handle_and_typed_buffers() {
     assert_eq!(handle.cell().length(), 9);
     let supercell = handle.supercell(2, 1, 1).expect("supercell");
     assert_eq!(supercell.n_atoms().unwrap_or(0), 16);
+    assert!(!handle.ff_charges("eqeq", 0.0).expect("charges").is_undefined());
+    assert!(!handle.porosity(1.0, 1.2).expect("porosity").is_undefined());
+    assert!(handle.voronoi_json(4.0).expect("voronoi").contains("\"cells\""));
+    assert!(handle.mof_check_json().expect("mof check").contains("\"findings\""));
+    assert!(handle.wyckoff_assignments(1e-3).expect("wyckoff").length() >= 1);
     let buffers = scene_buffers(SI_CIF, "cif").expect("scene buffers");
     assert!(!buffers.is_undefined());
     let pattern = pxrd_buffers(SI_CIF, "cif").expect("pattern buffers");

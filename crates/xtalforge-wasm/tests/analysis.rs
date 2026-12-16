@@ -22,6 +22,16 @@ fn property(value: &JsValue, name: &str) -> JsValue {
 fn analysis_exports() {
     let metrics = porosity_info(SI_CIF, 0.5, 1.2).expect("porosity");
     assert!(property(&metrics, "cell_volume").as_f64().unwrap_or(0.0) > 0.0);
+    assert_eq!(
+        property(&metrics, "pore_limiting_diameter").as_f64(),
+        property(&metrics, "pore_limiting_diameter_voxel").as_f64()
+    );
+    for field in ["di", "df", "dif"] {
+        assert!(
+            property(&metrics, field).as_f64().is_some(),
+            "missing {field}"
+        );
+    }
     let cgd =
         "CRYSTAL\nNAME pcu\nGROUP P1\nNODE A 6 0 0 0\nNODE B 6 0.5 0 0\nEDGE 0 0 0 0.5 0 0\nEND\n";
     let nets = net_invariants_info(cgd, 0.01).expect("nets");
