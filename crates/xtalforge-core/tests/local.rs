@@ -44,6 +44,27 @@ fn radical_voronoi_volumes_sum_to_the_cell() {
 }
 
 #[test]
+fn voronoi_cells_report_polyhedron_edges() {
+    for report in [
+        voronoi(&bcc(), 4.0).unwrap(),
+        radical_voronoi(&bcc(), 4.0, &[0.8, 0.4]).unwrap(),
+    ] {
+        for cell in &report.cells {
+            assert!(!cell.edges.is_empty());
+            let mut used = vec![false; cell.vertices.len()];
+            for edge in &cell.edges {
+                assert!(edge[0] < cell.vertices.len());
+                assert!(edge[1] < cell.vertices.len());
+                assert_ne!(edge[0], edge[1]);
+                used[edge[0]] = true;
+                used[edge[1]] = true;
+            }
+            assert!(used.into_iter().all(|value| value));
+        }
+    }
+}
+
+#[test]
 fn zero_radii_reproduce_the_ordinary_voronoi() {
     let ordinary = voronoi(&bcc(), 4.0).unwrap();
     let radical = radical_voronoi(&bcc(), 4.0, &[0.0, 0.0]).unwrap();
