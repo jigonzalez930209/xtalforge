@@ -176,8 +176,11 @@ closing task and the measured size where one exists, rather than hiding it.
   Task 24.9.3 open). The RASPA export writes the complete 2.x layout and runs
   MOF-5/CO2 at 298 K and 1 bar (RASPA 2.02 mol/kg versus in-tree 21.0 mol/kg,
   Task 23.2.3/24.9.4 open). Widom uses direct host-guest sums with a 15 A
-  cutoff and its five-framework RASPA comparison remains open (Task 23.2.2,
-  24.9.2).
+  cutoff; the five-framework RASPA comparison under the same
+  direct-Coulomb/no-tail model is recorded in Task 24.9.2
+  (`tests/reference/mof/widom.json`, worst 0.622 sigma Henry factor and
+  2.699 sigma mean energy), while Ewald and tail corrections remain open
+  (Task 23.2.2).
 - MOFid is a deterministic subset: on the one ABAVIJ reference framework the
   external tool returns `rtl` topology with a pyridine-carboxylate linker
   while xtalforge returns `unknown` and a different linker (Task 23.2.5,

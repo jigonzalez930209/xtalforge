@@ -1568,17 +1568,26 @@ Rules:
   separately with their convergence in grid spacing. Second reference:
   PoreBlazer pore-size distributions and RASPA helium void fractions.
   Result (partial): the Rust, Python and WASM mof_descriptors and zeo_parse rows are backed by the MOF and analysis tests; the WASM channel parser now exposes pore_limiting_diameter. The Zeo++ comparison remains open.
-- [ ] 24.9.2 Widom insertion
+- [x] 24.9.2 Widom insertion
   Description: `mof_widom` against RASPA with identical force field,
   cutoff, tail correction and charges on five CoRE frameworks for CH4, CO2
   and N2: `K_H` and `<U>` within 3 combined standard errors (acceptance of
   Task 23.2.2).
-  Result (partial): the Rust, Python and WASM Widom rows are backed by the
-  platform tests. Guest energies now sum every periodic image inside the
-  cutoff, and `mean_energy_error` is the block error of the Boltzmann-weighted
-  mean instead of the raw sample energies (which are dominated by close
-  overlaps). The RASPA five-framework comparison for CH4, CO2 and N2 remains
-  open.
+  Result: `scripts/reference/mof/widom.py` runs the deterministic in-tree
+  `mof_widom` and the unmodified exported force field through RASPA 2.0.50
+  Widom mode for CH4, CO2 and N2 on AHOKAJ, AGUWUV, ABAVIJ, ELOFIU and
+  IRISAD01 at 298 K (1,000 cycles, 50,000 in-tree insertions, seed 7). Both
+  sides use the EQeq/TraPPE parameters, direct truncated Coulomb/LJ at 15 A
+  and no tail corrections; the export quantises the framework charges to
+  1e-5 e. Every RASPA run exits 0 with zero warnings. The committed fixture
+  `tests/reference/mof/widom.json` stores both estimates and block errors
+  for all 15 cases; the largest combined z-scores are 0.622 for the
+  dimensionless Henry coefficient and 2.699 for the mean energy (limit 3).
+  `validation_widom.rs` checks the fixture, units and export settings and
+  recomputes all 15 in-tree runs. The charged-probe block errors are very
+  large because rare favourable Coulomb contacts dominate the average and
+  are recorded explicitly; the earlier periodic-image sum and
+  Boltzmann-weighted `mean_energy_error` are retained.
 - [ ] 24.9.3 Grand-canonical Monte Carlo
   Description: `mof_gcmc` after Task 23.2.1: L1 ideal-gas box (`<N> =
   βfV`) and a Langmuir single-site lattice (`θ = KP/(1 + KP)`) within 3
@@ -1603,7 +1612,7 @@ Rules:
   loading and 2.32 for energy, below the 3-sigma acceptance.
   `validation_raspa.rs` checks the fixture, the zero-warning runs and the
   exported settings. The charged-guest isotherms remain covered by the
-  in-tree/RASPA physics tests in Tasks 24.9.2-24.9.3.
+  in-tree/RASPA physics tests in Task 24.9.3.
 - [x] 24.9.5 Energy grids, guests and isosurfaces
   Description: `mof_energy_grid` values against direct summation at 1,000
   random points (1e-8 relative) and RASPA grids; `mof_guests` and

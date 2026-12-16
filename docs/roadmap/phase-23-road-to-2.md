@@ -176,8 +176,11 @@ named in the acceptance line.
   HKUST-1/CO2, IRMOF-1/CH4 and ZIF-8/CH4 within 3 combined standard errors).
 - [ ] 23.2.2 Widom insertion and Henry coefficient parity
   Note: block-average `henry_error` and the Boltzmann-weighted
-  `mean_energy_error` shipped on 2026-12-10; the RASPA five-framework
-  comparison of 24.9.2 is still open.
+  `mean_energy_error` shipped on 2026-12-10. The RASPA five-framework
+  comparison under the shared direct truncated-Coulomb/LJ, no-tail model is
+  recorded in Task 24.9.2 (`tests/reference/mof/widom.json`, worst 0.622
+  sigma Henry factor and 2.699 sigma mean energy); Ewald and tail-correction
+  options remain open.
   Description: Ewald for charged probes, tail corrections, blocking-based
   error bars, the same cutoff/shift conventions as RASPA (configurable).
   Acceptance: Phase 24.9.2 (`K_H` and `<U>` within 3 standard errors of
