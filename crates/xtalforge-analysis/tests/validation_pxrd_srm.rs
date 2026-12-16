@@ -159,3 +159,101 @@ fn srm_certified_cells_reproduce_the_certificate_line_positions() {
         tolerance,
     ));
 }
+
+fn median(mut values: Vec<f64>) -> f64 {
+    values.sort_by(f64::total_cmp);
+    assert!(!values.is_empty(), "median of no values");
+    let middle = values.len() / 2;
+    if values.len().is_multiple_of(2) {
+        0.5 * (values[middle - 1] + values[middle])
+    } else {
+        values[middle]
+    }
+}
+
+#[test]
+fn srm_measured_patterns_match_certified_cells_after_zero_shift() {
+    let repository = root();
+    let reference =
+        ReferenceFile::load(repository.join("tests/reference/materials/srm_patterns.json"))
+            .unwrap();
+    reference.verify_inputs(&repository).unwrap();
+    let position_tolerance = reference.tolerance("measured_position_deg").unwrap();
+    let zero_bound = reference.tolerance("zero_shift_bound_deg").unwrap();
+    assert_eq!(reference.cases.len(), 2);
+    for case in &reference.cases {
+        let id = non_empty(case, "id");
+        let archive = non_empty(case, "archive");
+        assert!(
+            archive.starts_with("https://data.nist.gov/"),
+            "{id}: archive URL"
+        );
+        assert_eq!(non_empty(case, "archive_sha256").len(), 64);
+        let cell = case["cell"].as_array().unwrap();
+        let value = |index: usize| cell[index].as_f64().unwrap();
+        let lattice =
+            Lattice::from_parameters(value(0), value(1), value(2), value(3), value(4), value(5))
+                .unwrap();
+        let structure = StructureBuilder::new(id.clone(), lattice)
+            .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).unwrap())
+            .build()
+            .unwrap();
+        let wavelength = case["wavelength_A"].as_f64().unwrap();
+        let pattern = calculate_pxrd(
+            &structure,
+            &PxrdOptions {
+                radiation: Radiation::Custom(wavelength),
+                two_theta_range: [5.0, 160.0],
+                step: 10.0,
+                fwhm: 0.1,
+            },
+        )
+        .unwrap();
+        let patterns = case["patterns"].as_array().unwrap();
+        assert_eq!(patterns.len(), 20, "{id}: 20 measured patterns");
+        let mut worst = 0.0_f64;
+        for measured in patterns {
+            let file = measured["file"].as_str().unwrap();
+            let peaks = measured["peaks"].as_array().unwrap();
+            assert!(peaks.len() >= 11, "{file}: too few extracted peaks");
+            let mut differences = Vec::with_capacity(peaks.len());
+            for peak in peaks {
+                let hkl = peak["hkl"].as_array().unwrap();
+                let hkl = [
+                    hkl[0].as_i64().unwrap() as i32,
+                    hkl[1].as_i64().unwrap() as i32,
+                    hkl[2].as_i64().unwrap() as i32,
+                ];
+                let calculated = pattern
+                    .reflections
+                    .iter()
+                    .find(|reflection| reflection.hkl == hkl)
+                    .unwrap_or_else(|| panic!("{id} {file}: no reflection {hkl:?}"))
+                    .two_theta;
+                let observed = peak["observed_two_theta"].as_f64().unwrap();
+                differences.push(observed - calculated);
+            }
+            let zero_shift = median(differences.clone());
+            assert!(
+                zero_shift.abs() <= zero_bound,
+                "{id} {file}: zero shift {zero_shift:.4} exceeds {zero_bound}"
+            );
+            for difference in differences {
+                worst = worst.max((difference - zero_shift).abs());
+            }
+        }
+        assert!(
+            worst <= position_tolerance,
+            "{id}: measured line residual {worst:.4} > {position_tolerance}"
+        );
+        let _ = record(Measurement::new(
+            "pxrd",
+            format!("{id} 20 measured patterns, zero shift removed"),
+            "L3",
+            "NIST SRM archived measured patterns and certified cell",
+            "max_position_error_deg",
+            worst,
+            position_tolerance,
+        ));
+    }
+}
