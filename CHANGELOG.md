@@ -20,6 +20,17 @@ essential release, then `0.x.y`).
   `pseudo_voigt_value`, `fcj_voigt_value` and `Tch::value` GSAS-II-compatible
   evaluators in degrees; `Tch::width` now uses `Gamma_L / Gamma` for the TCH
   mixing as `PSVOIGT` does.
+- GSAS-II magnetic powder validation (Task 24.10.3):
+  `scripts/reference/materials/magnetic_structures.py` generates explicit P1
+  magnetic cells from the committed MnO, NiO and α-Fe2O3 structures (2x2x2
+  type-II AFM `k = (1/2, 1/2, 1/2)` for MnO/NiO and a `k = 0` collinear AFM
+  model for hematite); `scripts/reference/materials/magnetic_powder_gsas.py`
+  records GSAS-II v5.11.2 magnetic-phase peaks in
+  `tests/reference/materials/magnetic_powder_gsas.json`.
+  `validation_magnetic_powder_gsas.rs` uses the fixed-domain
+  `domain_average = false` projection and matches every peak to 3.6e-14
+  degree, 8.9e-16 Angstrom d-spacing, exact multiplicity and 1.9e-4 relative
+  normalized intensity (tolerance 1e-3).
 - GSAS-II Le Bail/Pawley validation (Task 24.5.14):
   `tests/reference/diffraction/lebail_pawley.json` (from
   `scripts/reference/diffraction/lebail_pawley_gsas.py`, with the committed
