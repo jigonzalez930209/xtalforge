@@ -3075,6 +3075,7 @@ dependencies = [
 name = "xtalforge-ff"
 version = "1.14.2"
 dependencies = [
+ "libm",
  "proptest",
  "rayon",
  "sci-form",

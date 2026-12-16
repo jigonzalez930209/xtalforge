@@ -9,6 +9,20 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Charge-model validation (Task 24.7.9):
+  `tests/reference/materials/charges.json` (from
+  `scripts/reference/materials/charges.py`) records Open Babel 3.1.1.23 QEq,
+  dftd4 3.6.0 periodic EEQ2019 and the EQeq authors' program (commit
+  64bcfdd9c23f) on five molecules and all 18 committed CoRE MOF 2019
+  frameworks. `validation_charges.rs` matches QEq within 1.2e-5 e (after
+  documenting Open Babel's opposite charge-transfer sign; RASPA 2.0.50 has no
+  QEq), EEQ within 2.8e-8 e and EQeq within 2.1e-4 e. QEq now uses the
+  Gaussian-screened kernel and screening radii from the Rappé-Goddard table
+  (`data/qeq.json`); EQeq uses the reference NIST ionisation table and charge
+  centres (`data/eqeq.json`), dielectric 1.2 and `k = 14.4` consistently in
+  `ff charges` on CLI, Python and WASM; EEQ and its Ewald helper use `libm`
+  erf/erfc. The report-only DDEC6 mean absolute errors are 5.152 e (QEq) and
+  0.464 e (EQeq).
 - Energy grids, guests and isosurface validation (Task 24.9.5):
   `tests/reference/materials/adsorption_energy.json` (from
   `scripts/reference/materials/adsorption_energy.py`) records the cited TraPPE,
