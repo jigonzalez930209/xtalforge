@@ -9,6 +9,16 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- RASPA export parity (Task 24.9.4):
+  `scripts/reference/mof/raspa.py` runs the unmodified export for HKUST-1,
+  MOF-5, ZIF-8, MOF-74 and UiO-66 with CH4 at 298 K and 1 bar in RASPA
+  2.0.50. Every run exits 0 with zero warnings, and the host-adsorbate
+  loading and energy agree within 2.34 and 2.32 combined standard errors
+  (`tests/reference/mof/raspa.json`, `validation_raspa.rs`). The export now
+  selects the same truncated direct-Coulomb/LJ model as the in-tree GCMC,
+  fixes `RandomSeed`, and chooses enough unit cells from the perpendicular
+  cell heights. `IsothermPoint` gained the block `mean_energy_error`.
+
 - GSAS-II profile-function validation (Task 24.5.12):
   `tests/reference/diffraction/profiles.json` (from
   `scripts/reference/diffraction/profiles.py`) records GSAS-II v5.11.2
