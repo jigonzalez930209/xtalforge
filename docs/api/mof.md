@@ -107,9 +107,13 @@ The crate also exposes documented geometric helpers:
   topology and interpenetration; `mofkey` is the SHA-256 of that string.
   Returns `unknown` where the reference decomposition would name a topology.
   Rust `mofid`, CLI `mof mofid`.
-- `mof_open_metal_sites(text)`: metals below their typical coordination with
-  a free direction and a probe clearance. Rust `open_metal_sites`, CLI
-  `mof open-metal-sites`.
+- `mof_open_metal_sites(text, criterion="voronoi")`: coordinatively
+  unsaturated metals. `criterion="voronoi"` (default) reports metals below
+  their typical coordination with a free direction and probe clearance;
+  `criterion="core"` selects the CoRE MOF 2019 Cordero-radius plane criterion
+  (`Has_OMS` / `Open_Metal_Sites`, Task 24.8.3), with `clearance=0` and
+  `accessible=True`. Rust `open_metal_sites` (`OpenMetalOptions::criterion`),
+  CLI `mof open-metal-sites --criterion`.
 - `mof_descriptors(text)`: formula, density, metals, node nuclearity and
   connectivity, linker span and functional groups. Rust
   `framework_descriptors`, CLI `mof descriptors`.

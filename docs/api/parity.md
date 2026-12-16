@@ -128,7 +128,7 @@ compares this table with the symbols each surface actually exports.
 | `mof_charge_balance` | 10 | done | done | done | done | Metal states and charge balance (Task 10.1.4); CLI `mof charge-balance` |
 | `mof_deconstruct` | 10 | done | done | done | done | Building-unit deconstruction and contracted net (Task 10.2.1-10.2.2); CLI `mof deconstruct` |
 | `mof_mofid` | 10 | done | done | done | done | MOFid and MOFkey (Task 10.2.3); CLI `mof mofid` |
-| `mof_open_metal_sites` | 10 | done | done | done | done | Open metal sites (Task 10.2.4); CLI `mof open-metal-sites` |
+| `mof_open_metal_sites` | 10 | done | done | done | done | Open metal sites (Task 10.2.4); CLI `mof open-metal-sites --criterion`; CoRE MOF 2019 criterion validated on the full archive (Task 24.8.3) |
 | `mof_descriptors` | 10 | done | done | done | done | Linker/node/framework descriptors (Task 10.2.5); CLI `mof descriptors` |
 | `mof_pores` | 10 | done | done | done | done | Native PLD, LCD, ASA, AV and channel dimension (Task 10.3.1-10.3.3); CLI `mof pores` |
 | `mof_guests` | 10 | done | done | done | done | TraPPE guest table (Task 10.4.1); CLI `mof adsorption guests` |
