@@ -793,7 +793,7 @@ Rules:
 
 ## Task 24.5 — X-ray diffraction and powder refinement
 
-- [ ] 24.5.1 Calculated PXRD
+- [x] 24.5.1 Calculated PXRD
   Description: `pxrd` against pymatgen `XRDCalculator` and GSAS-II on the
   whole catalogue for Cu Kα1, the Kα1/Kα2 doublet, Mo, Co, Cr and a
   synchrotron wavelength: peak positions 1e-4° 2θ, multiplicities exact,
@@ -806,10 +806,35 @@ Rules:
   Cu Kα, Cu Kα1, Mo Kα, Co Kα, Cr Kα and a 0.5 Å synchrotron wavelength, with
   positions at 1e-4°, exact cctbx multiplicities and normalized intensities
   at 2e-2 (pymatgen uses a different scattering table; the same-model IT92
-  intensity is covered by the cctbx element fixture). GSAS-II and the NIST
-  SRM measured patterns remain open. The multiplicity oracle is cctbx:
-  pymatgen's four-index conversion doubles the R-centred families (Al2O3
-  `(1,0,-2)` is 6, not 12), recorded under Task 24.5.10.
+  intensity is covered by the cctbx element fixture and the GSAS-II catalogue
+  result below). The multiplicity oracle is cctbx: pymatgen's four-index
+  conversion doubles the R-centred families (Al2O3 `(1,0,-2)` is 6, not 12),
+  recorded under Task 24.5.10.
+  Result: `scripts/reference/diffraction/pxrd_gsas.py` records GSAS-II v5.11.2
+  reflection tables for all 35 materials in `tests/materials/materials.json`
+  at six radiations (Cu Kα doublet-weighted average, Cu Kα1, Mo, Co, Cr and a
+  0.5 Å synchrotron wavelength; 210 cases), using the committed IT92 form
+  factors, zero anomalous dispersion, zero default ADP for CIFs without ADP
+  columns and label-derived element types where needed, with isotropic and
+  anisotropic CIF ADPs. `validation_pxrd_gsas.rs` matches every recorded peak
+  above 1e-3 of the maximum: positions within 5.0e-9° after fixture rounding
+  (tolerance 1e-4°), multiplicities exact, and normalized intensities (0-100)
+  within 0.033 (tolerance 0.1 = 1e-3 relative). The only excluded peaks are
+  reflections below the 1e-3 threshold, including forbidden tails below 1e-4
+  from rounded CIF special positions.
+  `scripts/reference/materials/srm_patterns.py` downloads the NIST SRM 640f
+  and 660c published powder archives on demand and extracts the Table 1 Kα1
+  peak positions from all 20 patterns per SRM with split pseudo-Voigt fits
+  (Kα1/Kα2 separation constrained for 660c). `validation_pxrd_srm.rs` checks
+  the certified Si and LaB6 cells against Bragg's law at 2.8e-14° (tolerance
+  1e-4°) and checks each measured pattern after one fitted zero shift within
+  0.0211° worst (0.0056° Si, 0.0211° LaB6; tolerance 0.025° raw-pattern
+  precision). Deviation recorded in the validation and diffraction pages: the
+  archived raw patterns carry specimen displacement, axial-divergence
+  asymmetry and measurement-temperature cells, so the certified lattice
+  uncertainty is verified on the certified cells; raw measured peak centroids
+  are compared at the measured-pattern precision rather than the 1e-4°
+  certified-cell tolerance.
 - [x] 24.5.2 Structure factors and single-crystal data
   Description: `|F|` and phases against cctbx on the catalogue including
   `U_ij` (relative 1e-6); HKL export read by cctbx and SHELX-format checkers
