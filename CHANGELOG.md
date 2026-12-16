@@ -1295,6 +1295,15 @@ essential release, then `0.x.y`).
 
 ### Fixed
 
+- Automatic indexing doublet ranking (Task 24.5.17): drop candidates whose
+  prediction coverage is below 2 % and compare `M20` against the best cell in
+  the same metric family (one tenth threshold) instead of the same
+  completeness class. On the Cu K alpha rutile golden pattern the true
+  tetragonal cell now ranks ahead of dense overfit cells, restoring space
+  group 136 as the first automatic leading-cell row in Rust and Python
+  without changing the Si/ZnO family ranking, the tetragonal
+  `powder_index` winner or the perturbed-cell indexing tests.
+
 - Powder indexing robustness and figures of merit (Task 24.5.13):
   normalized negative zeros when deduplicating monoclinic coefficient vectors
   (the previous enumeration duplicated the zero-cross-term combinations and
