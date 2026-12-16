@@ -32,9 +32,10 @@ use xtalforge_io::xy::PatternPoint;
 
 use crate::extinction::{ExtinctionClass, SpaceGroupMatch, extinction_classes};
 use crate::indexing::{IndexedCell, IndexingOptions, index_pattern};
-use crate::lebail::{LebailOptions, LebailResult, le_bail};
-use crate::pawley::{PawleyOptions, PawleyResult, pawley_refine};
+use crate::lebail::{LebailOptions, LebailResult};
+use crate::pawley::{PawleyOptions, PawleyResult};
 use crate::peaks::{Peak, PeakOptions, find_peaks};
+use crate::progress::RunControl;
 use crate::pxrd::Radiation;
 use crate::rietveld::{RietveldOptions, RietveldPhase, fit_phase};
 
@@ -186,6 +187,25 @@ pub fn run_automatic(
     observed: &[PatternPoint],
     options: &AutomaticOptions,
 ) -> Result<AutomaticResult, Error> {
+    run_automatic_with_control(structure, observed, options, &RunControl::default())
+}
+
+/// [`run_automatic`] with cancellation and progress controls.
+///
+/// The control is checked at every pipeline step and inside the nested Le Bail
+/// and Pawley fits; completed steps report `stage = "automatic"` with the
+/// step count and the current Rwp when one exists.
+///
+/// # Errors
+///
+/// Returns the errors of [`run_automatic`] or a cancellation from `control`.
+pub fn run_automatic_with_control(
+    structure: &Structure,
+    observed: &[PatternPoint],
+    options: &AutomaticOptions,
+    control: &RunControl,
+) -> Result<AutomaticResult, Error> {
+    control.check()?;
     validate_observed(observed)?;
     if options.max_peaks < 2 {
         return Err(Error::InvalidInput(
@@ -245,6 +265,8 @@ pub fn run_automatic(
     )?;
     let index = indexing.best().cloned();
     steps.push("index".to_owned());
+    control.check()?;
+    control.report("automatic", steps.len(), None);
     let mut leading_cells = Vec::new();
     let mut pawley_fits: Vec<(usize, usize, PawleyResult)> = Vec::new();
     let mut pawley_error = None;
@@ -255,6 +277,7 @@ pub fn run_automatic(
         .take(options.leading_cells)
         .enumerate()
     {
+        control.check()?;
         let cell = Lattice::from_parameters(
             candidate.cell.a,
             candidate.cell.b,
@@ -270,32 +293,39 @@ pub fn run_automatic(
             .find(|class| class.absences == 0)
             .and_then(|class| class_structure(cell, class, "reference").ok())
             .and_then(|structure| {
-                le_bail(
+                crate::lebail::le_bail_with_control(
                     &structure,
                     observed,
                     &LebailOptions {
                         fwhm,
                         ..LebailOptions::default()
                     },
+                    control,
                 )
                 .ok()
             })
             .map(|result| profile_bic(&result, observed.len()))
             .unwrap_or(0.0);
+        control.check()?;
         let mut alive = Vec::new();
         for class in classes.into_iter().filter(|class| !class.refuted) {
             let Ok(structure) = class_structure(cell, &class, "class") else {
                 continue;
             };
-            let Ok(fit) = le_bail(
+            let fit = match crate::lebail::le_bail_with_control(
                 &structure,
                 observed,
                 &LebailOptions {
                     fwhm,
                     ..LebailOptions::default()
                 },
-            ) else {
-                continue;
+                control,
+            ) {
+                Ok(fit) => fit,
+                Err(_) => {
+                    control.check()?;
+                    continue;
+                }
             };
             let delta_bic = profile_bic(&fit, observed.len()) - reference;
             alive.push((delta_bic, class));
@@ -306,7 +336,8 @@ pub fn run_automatic(
             let Ok(structure) = class_structure(cell, &class, "pawley") else {
                 continue;
             };
-            match pawley_refine(
+            control.check()?;
+            match crate::pawley::pawley_refine_with_control(
                 &structure,
                 observed,
                 &PawleyOptions {
@@ -314,6 +345,7 @@ pub fn run_automatic(
                     background_order: 2,
                     ..PawleyOptions::default()
                 },
+                control,
             ) {
                 Ok(fit) => {
                     pawley_fits.push((cell_rank + 1, class_rank + 1, fit.clone()));
@@ -329,6 +361,7 @@ pub fn run_automatic(
                     });
                 }
                 Err(error) => {
+                    control.check()?;
                     if pawley_error.is_none() {
                         pawley_error = Some(error.message());
                     }
@@ -347,6 +380,7 @@ pub fn run_automatic(
         }
     }
     leading_cells = ranked_rows(leading_cells);
+    control.check()?;
     let pawley = leading_cells
         .iter()
         .find(|row| row.pawley_rwp.is_some())
@@ -359,8 +393,15 @@ pub fn run_automatic(
                 .map(|(_, _, fit)| fit.clone())
         });
     steps.push("leading_cells".to_owned());
-    let lebail = le_bail(structure, observed, &LebailOptions::default())?;
+    control.report("automatic", steps.len(), pawley.as_ref().map(|fit| fit.rwp));
+    let lebail = crate::lebail::le_bail_with_control(
+        structure,
+        observed,
+        &LebailOptions::default(),
+        control,
+    )?;
     steps.push("le_bail".to_owned());
+    control.report("automatic", steps.len(), Some(lebail.r_factor));
     if pawley.is_some() {
         steps.push("pawley".to_owned());
     } else if let Some(message) = pawley_error {
@@ -370,6 +411,7 @@ pub fn run_automatic(
     }
     let first = observed.first().map_or(5.0, |point| point.two_theta);
     let last = observed.last().map_or(80.0, |point| point.two_theta);
+    control.check()?;
     let phase = fit_phase(
         structure,
         observed,
@@ -379,7 +421,9 @@ pub fn run_automatic(
             ..RietveldOptions::default()
         },
     )?;
+    control.check()?;
     steps.push("rietveld".to_owned());
+    control.report("automatic", steps.len(), Some(phase.rwp));
     Ok(AutomaticResult {
         peaks,
         index,

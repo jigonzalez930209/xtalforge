@@ -85,7 +85,9 @@ pub mod topology;
 pub mod vertex_symbols;
 pub mod zeo;
 
-pub use automatic::{AutomaticOptions, AutomaticResult, LeadingCell, run_automatic};
+pub use automatic::{
+    AutomaticOptions, AutomaticResult, LeadingCell, run_automatic, run_automatic_with_control,
+};
 pub use bvs::{BondValenceReport, BondValenceSite, BvsOptions, bond_valence_sums};
 pub use cells::{
     CELL_PARAMETER_NAMES, TrigonalSetting, extinction_symbol, free_cell_parameters,
@@ -131,7 +133,7 @@ pub use extinction::{
 pub use fit::{FitOptions, FitResult, least_squares};
 pub use grid::{
     DistanceGrid, Percolation, PoreSizeBin, PorosityOptions, PorosityReport, default_radii,
-    distance_grid, porosity_report,
+    distance_grid, distance_grid_with_control, porosity_report,
 };
 pub use indexing::{
     CellMetric, CubicIndex, FiguresOfMerit, IndexedCell, IndexedPeak, IndexingAgreement,
@@ -156,7 +158,7 @@ pub use interpenetration::{
 pub use isosurface::{TriangleMesh, isosurface};
 pub use lebail::{
     LebailOptions, LebailProfileOptions, LebailProfileResult, LebailResult, le_bail,
-    le_bail_profile, pawley,
+    le_bail_profile, le_bail_with_control, pawley,
 };
 pub use magnetic_diffraction::{
     MagneticOptions, MagneticPattern, MagneticReflection, MagneticSite, magnetic_form_factor,
@@ -181,7 +183,7 @@ pub use parameters::{PARAMETER_SET_VERSION, ParameterSet};
 pub use pareto::{ParetoSample, ParetoSweep, knee_index, pareto_front, pareto_sweep};
 pub use pawley::{
     PawleyOptions, PawleyProfileOptions, PawleyProfileResult, PawleyReflection, PawleyResult,
-    pawley_refine, pawley_refine_profile,
+    pawley_refine, pawley_refine_profile, pawley_refine_with_control,
 };
 pub use peaks::{
     Peak, PeakOptions, WholeRangeFit, WholeRangeOptions, background_envelope, find_peaks,
@@ -192,7 +194,10 @@ pub use profiles::{Background, Profile, ProfileKind};
 pub use progress::{Cancellation, Progress, ProgressCallback, RunControl};
 pub use pxrd::{Pattern, PatternPoint, PxrdOptions, Radiation, Reflection, calculate_pxrd};
 pub use rcsr::{RCSR_LICENSE_NOTE, RcsrEntry, RcsrIndex};
-pub use refine::{RefineOptions, RefinedPhase, combined_objective, free_directions, refine_phase};
+pub use refine::{
+    RefineOptions, RefinedPhase, combined_objective, free_directions, refine_phase,
+    refine_phase_with_control,
+};
 pub use rietveld::{
     RietveldOptions, RietveldPhase, RietveldProfileOptions, RietveldProfileResult, fit_phase,
     fit_phase_profile,
