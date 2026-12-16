@@ -11,6 +11,7 @@ import xtalforge
 ROOT = Path(__file__).resolve().parents[3]
 
 MOF5 = (ROOT / "tests" / "corpus" / "prepared" / "MOF-5.cif").read_text()
+ADATOQ = (ROOT / "tests" / "external" / "core_mof" / "ADATOQ_clean_pacman.cif").read_text()
 CIF = """data_Si
 _cell_length_a 5.430941
 _cell_length_b 5.430941
@@ -88,6 +89,10 @@ def test_mof_cleaning_disorder_and_charge_balance() -> None:
 def test_mof_open_metal_sites_and_descriptors() -> None:
     sites = xtalforge.mof_open_metal_sites(MOF5)
     assert isinstance(sites, list)
+    core = xtalforge.mof_open_metal_sites(ADATOQ, criterion="core")
+    assert any(site["element"] == "Ag" for site in core)
+    with pytest.raises(xtalforge.InputError):
+        xtalforge.mof_open_metal_sites(ADATOQ, criterion="unknown")
     descriptors = xtalforge.mof_descriptors(MOF5)
     assert descriptors["metals"] == ["Zn"]
     assert descriptors["n_atoms"] == 106
