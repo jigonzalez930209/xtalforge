@@ -99,6 +99,17 @@ fn porosity_and_open_metal_sites_run() {
     .unwrap();
     assert!(pores.descriptors.lcd > 0.0);
     assert!(pores.descriptors.accessible_volume > 0.0);
+    assert!(pores.descriptors.mc_accessible_volume > 0.0);
+    assert!(pores.descriptors.mc_probe_occupiable_volume >= pores.descriptors.mc_accessible_volume);
+    assert!(pores.descriptors.mc_asa_m2_g > 0.0);
+    assert!(pores.descriptors.mc_asa_m2_cm3 > 0.0);
+    assert!((0.0..=1.0).contains(&pores.descriptors.mc_void_fraction));
+    assert!(pores.descriptors.mc_pov_per_mass > 0.0);
+    assert!(
+        (pores.descriptors.mc_void_fraction - pores.descriptors.mc_accessible_volume / 8000.0)
+            .abs()
+            < 1.0e-12
+    );
     assert!(pores.descriptors.channel_dimension <= 3);
     let sites = open_metal_sites(&framework(), &OpenMetalOptions::default()).unwrap();
     assert!(

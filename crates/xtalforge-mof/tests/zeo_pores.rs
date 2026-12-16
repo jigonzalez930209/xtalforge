@@ -8,6 +8,7 @@
 )]
 
 use std::path::{Path, PathBuf};
+use xtalforge_analysis::{MonteCarloPorosityOptions, monte_carlo_porosity};
 use xtalforge_io::read_structure;
 use xtalforge_mof::{PoreOptions, pore_descriptors, zeo_radii};
 use xtalforge_testkit::{Measurement, ReferenceFile, record};
@@ -112,4 +113,55 @@ fn radical_voronoi_diameters_match_zeo_plus_plus() {
     }
     assert_eq!(reference.cases.len(), 5);
     let _ = (worst_di, worst_df, worst_dif);
+}
+
+#[test]
+fn monte_carlo_porosity_matches_zeo_plus_plus() {
+    let repository = root();
+    let reference =
+        ReferenceFile::load(repository.join("tests/reference/mof/zeo_pores.json")).unwrap();
+    reference.verify_inputs(&repository).unwrap();
+    let tolerance = reference.tolerance("mc_relative").unwrap();
+    assert_eq!(tolerance, 0.02);
+    let options = MonteCarloPorosityOptions::default();
+    assert_eq!(options.probe_radius, 1.2);
+    assert_eq!(options.surface_samples_per_atom, 1000);
+    assert_eq!(options.volume_samples, 100_000);
+    let mut worst = [0.0_f64; 3];
+    let mut failures = Vec::new();
+    for case in &reference.cases {
+        let file = case["file"].as_str().unwrap();
+        let text = std::fs::read_to_string(repository.join(file)).unwrap();
+        let structure = read_structure(&text, "cif").unwrap();
+        let radii = zeo_radii(&structure).unwrap();
+        let mc = monte_carlo_porosity(&structure, &radii, &options).unwrap();
+        let expected = [
+            ("asa_a2", mc.accessible_surface_area, "asa_relative"),
+            ("av_a3", mc.accessible_volume, "av_relative"),
+            ("poav_a3", mc.probe_occupiable_volume, "poav_relative"),
+        ];
+        for (index, (key, actual, label)) in expected.into_iter().enumerate() {
+            let recorded = case[key].as_f64().unwrap();
+            let error = (actual - recorded).abs() / recorded.abs().max(1.0);
+            println!("{file}: {key} {actual:.6} vs {recorded:.6} ({error:.5})");
+            if error > tolerance {
+                failures.push(format!("{file}: {label} {error:.5} exceeds {tolerance}"));
+            }
+            worst[index] = worst[index].max(error);
+            for capability in ["porosity", "mof_pores"] {
+                let _ = record(Measurement::new(
+                    capability,
+                    file,
+                    "L2",
+                    "Zeo++ 0.3 Monte Carlo",
+                    label,
+                    error,
+                    tolerance,
+                ));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("; "));
+    assert_eq!(reference.cases.len(), 5);
+    let _ = worst;
 }
