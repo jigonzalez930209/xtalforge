@@ -61,6 +61,7 @@ def random_search(
     relax: bool = True,
     cell: bool = False,
     steps: int = 200,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def evolutionary_search(
     composition: dict[str, int],
@@ -70,6 +71,7 @@ def evolutionary_search(
     seed: int = 0,
     cell: bool = False,
     steps: int = 150,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def search_workflow(
     kind: str,

@@ -31,9 +31,10 @@ class Workflow:
         *,
         jobs: int = 1,
         checkpoint: str | None = None,
+        progress: object = None,
     ) -> dict[str, object]:
         """Runs the workflow over files and returns the JSON report."""
-        return json.loads(_run(self.text, list(inputs), jobs, checkpoint))
+        return json.loads(_run(self.text, list(inputs), jobs, checkpoint, progress))
 
 
 __all__ = ["Workflow"]

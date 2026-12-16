@@ -371,6 +371,7 @@ def ff_optimize(
     cell: bool = False,
     format_hint: str | None = None,
     engine: str = "uff",
+    progress: object | None = None,
 ) -> StructureDict: ...
 def ff_charges(
     text: str,
@@ -396,6 +397,7 @@ def porosity(
     spacing: float = 0.35,
     probe: float = 1.2,
     format_hint: str | None = None,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def zeo_parse(text: str) -> dict[str, object]: ...
 def zeo_run(
@@ -437,6 +439,7 @@ def powder_automatic(
     text: str,
     pattern_text: str,
     format_hint: str | None = None,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def powder_index(
     pattern_text: str,
@@ -464,8 +467,14 @@ def powder_pawley(
     refine_size: bool = False,
     refine_strain: bool = False,
     profile: str = "pseudo_voigt",
+    progress: object | None = None,
 ) -> dict[str, object]: ...
-def powder_lebail(text: str, pattern_text: str, format_hint: str | None = None) -> dict[str, object]: ...
+def powder_lebail(
+    text: str,
+    pattern_text: str,
+    format_hint: str | None = None,
+    progress: object | None = None,
+) -> dict[str, object]: ...
 def powder_refine(
     text: str,
     pattern_text: str,
@@ -479,6 +488,7 @@ def powder_refine(
     texture_axis: tuple[float, float, float] = (0.0, 0.0, 1.0),
     doublet: bool = False,
     format_hint: str | None = None,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def powder_cells(number: int) -> dict[str, object]: ...
 def powder_supported_groups() -> list[int]: ...
