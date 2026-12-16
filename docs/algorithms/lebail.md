@@ -6,8 +6,12 @@
 
 
 Le Bail extraction partitions the observed counts among the allowed reflections
-without a structural model. Starting from the PXRD reflection intensities
-`I_k^0`, each pass rebuilds the calculated pattern
+without a structural model. Before partitioning it subtracts a SNIP background
+envelope (window `ceil(10 * fwhm / step)` points): intensities map through
+`t = ln(ln(sqrt(I + 1) + 1) + 1)`, each shrinking pass clips every point
+against the average of its neighbours, and the inverse transform restores the
+baseline. Starting from the PXRD reflection intensities `I_k^0`, each pass
+rebuilds the calculated pattern
 
 ```text
 y_calc(x) = sum_k I_k P(x; 2theta_k, w)
@@ -56,6 +60,17 @@ with a deterministic Poisson-like noise, runs Le Bail with the matching
 Gaussian profile, and requires at least 90% of the recovered intensities to be
 within four esds of the generating values. The other tests check the R-factors,
 the esd length and positivity, and the input validation.
+
+`validation_lebail_pawley_gsas.rs` compares against GSAS-II v5.11.2 on the
+committed synthetic CsCl pattern `cscl_lebail.xye` (constant background 2,
+Gaussian FWHM 1.0 degree, seeded relative noise), with the fixture generated
+by `scripts/reference/diffraction/lebail_pawley_gsas.py`. Rwp matches within
+0.075 percentage points (tolerance 0.5) and every integrated intensity within
+0.075 xtalforge esds (tolerance 3); the Le Bail intensities are multiplied by
+`fwhm * sqrt(pi / (4 ln 2))` to convert unit-height amplitudes to areas.
+GSAS-II's Le Bail run fixes cell and zero because `le_bail` has no cell/zero
+parameters, and it reports no Le Bail intensity esd; measured patterns are not
+redistributed and remain with Task 24.5.15.
 
 ## Limits
 

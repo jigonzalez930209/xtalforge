@@ -30,6 +30,7 @@ under which licence, and what it can and cannot prove.
 | NIST CCCBDB Release 22 (`tests/materials/molecules/cccbdb/`, 12 XYZ) | NIST SRD 101; per-molecule reference, DOI and URL in `molecules.json` | experimental molecular geometries (including linear CO2 and HCN) and Schoenflies symbols | `crates/xtalforge-symmetry/tests/validation_molecules.rs`, 12/12 exact vs pymatgen |
 | GSAS-II 5.7.3 neutron simulation (`scripts/reference/materials/neutron_powder_gsas.py`) | GSAS-II open-source licence (UChicago Argonne); only derived reflection values are committed | neutron powder positions, d-spacing, multiplicities and normalized intensities for NaCl, Si, CaF2 and LiH, using the shared NIST scattering-length table | `crates/xtalforge-analysis/tests/validation_neutron_gsas.rs`, positions <1e-12 deg and intensities <1e-10 relative |
 | GSAS-II v5.11.2 profile engine (`scripts/reference/diffraction/profiles.py`) | GSAS-II open-source licence (UChicago Argonne); only derived profile values are committed | pseudo-Voigt, TCH and FCJ values on point grids at 1e-6 relative; FCJ uses the documented `CP = DP` build of the GSAS-II source because the stock single-precision routine loses about 1e-4 near the axial endpoint | `crates/xtalforge-analysis/tests/validation_profiles_gsas.rs`, worst pseudo-Voigt 5.1e-7, TCH FWHM 2.1e-8, TCH profile 3.9e-7, FCJ at fixture precision |
+| GSAS-II v5.11.2 Le Bail/Pawley (`scripts/reference/diffraction/lebail_pawley_gsas.py`) | GSAS-II open-source licence (UChicago Argonne); only derived numbers and generated synthetic CsCl patterns are committed | Le Bail Rwp/intensities and Pawley cell, zero shift, Rwp and intensities on committed synthetic CsCl patterns (FWHM 1.0 degree); measured patterns are not redistributed | `crates/xtalforge-analysis/tests/validation_lebail_pawley_gsas.rs`, worst Le Bail Rwp 0.075 pp and intensities 0.075 esd; Pawley cell 0.017 combined esd, zero 0.023, Rwp 0.0005 pp and intensities 0.058 |
 
 ## Validation campaign (2026-11-17)
 
@@ -94,7 +95,9 @@ repository yet; the licence and the download size must be checked before it is.
   not treated as a pass/fail oracle because DDEC6 and equilibration charges
   are different models.
 - PXRD uses the reference's rutile pattern; a measured instrument profile
-  (NIST or a laboratory scan) is not included.
+  (NIST or a laboratory scan) is not included. Le Bail and Pawley are
+  cross-checked against GSAS-II on committed synthetic CsCl patterns; measured
+  patterns are not redistributed and remain with Task 24.5.15.
 - Phonons use an analytic spring model and a phonopy golden file from Phase 4;
   the 2026-11-17 run used xtalforge UFF forces with phonopy, not an external
   force-constant reference.

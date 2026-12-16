@@ -42,7 +42,7 @@ validates it.
 | `analysis::nets`, `rcsr`, `merge`, `overlay`, `pareto` | [Nets and RCSR](./nets) | full RCSR index build |
 | `analysis::zeo` | [Analysis](./analysis) | recorded Zeo++ output |
 | `analysis::indexing` | [Powder indexing](./indexing) | golden M20/F_N |
-| `analysis::lebail`, `pawley` | [Le Bail](./lebail), [Pawley](./pawley) | golden fits and esds |
+| `analysis::lebail`, `pawley` | [Le Bail](./lebail), [Pawley](./pawley) | golden fits, esds and GSAS-II Le Bail/Pawley cross-check |
 | `analysis::rietveld`, `refine` | [Rietveld](./rietveld) | rutile golden |
 | `analysis::extinction`, `automatic` | [Extinction](./extinction), [Powder pipeline](./powder) | class partition and ranking |
 | `analysis::cells`, `instrument` | [Powder pipeline](./powder) | free parameters, Caglioti and GSAS-II profiles |

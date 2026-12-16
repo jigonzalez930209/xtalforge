@@ -51,7 +51,10 @@ optional smoothing, SNIP background subtraction and a per-line fit; the defaults
 data should use `PeakOptions::noise_limited` (background subtracted, lines above
 1 % of the strongest and five times the noise); `fit_peaks` refines position,
 height, width and a background term. The peak list is the input to indexing.
-The algorithms are deterministic and do not use a random initialisation.
+The SNIP envelope maps `I` through
+`t = ln(ln(sqrt(I + 1) + 1) + 1)`, clips with a shrinking window and inverts
+the transform, so a constant baseline is preserved. The algorithms are
+deterministic and do not use a random initialisation.
 
 ## Distance grid
 

@@ -100,3 +100,13 @@ a `0.02` degree zero shift. The Rust fit must recover the cell to `2e-3`
 Angstrom, the zero shift to `5e-3` degree, every one of the 80 intensities
 within three esds, `Rwp < 0.02` and `chi^2 < 0.02`. The unit tests add a width
 model with known size and strain, the input validation and the esd positivity.
+
+`validation_lebail_pawley_gsas.rs` adds a GSAS-II v5.11.2 cross-check on the
+committed synthetic CsCl pattern `cscl_pawley.xye` (true cell 4.006 Angstrom,
+zero shift 0.03 degree, linear background, Gaussian FWHM 1.0 degree and seeded
+Poisson-like noise), starting from the 4.0 Angstrom CIF cell and zero 0. With
+the same Chebyshev background order, Gaussian profile and `1 / sigma^2` XYE
+weights, the refined cell and zero shift agree within 0.023 combined esd
+(tolerance 3), Rwp within 0.0005 percentage points (tolerance 0.5), and every
+intensity within 0.058 combined esd (tolerance 3). Measured patterns are not
+redistributed and remain with Task 24.5.15.
