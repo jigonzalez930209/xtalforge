@@ -17,6 +17,10 @@ const MOF5: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/corpus/prepared/MOF-5.cif"
 );
+const ADATOQ: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/external/core_mof/ADATOQ_clean_pacman.cif"
+);
 
 fn run(args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_xtalforge"))
@@ -118,6 +122,27 @@ fn mof_identity_descriptors_and_edits_run() {
     );
     let open = json(run(&["--json", "mof", "open-metal-sites", MOF5]));
     assert!(open.as_array().is_some());
+    let core = json(run(&[
+        "--json",
+        "mof",
+        "open-metal-sites",
+        ADATOQ,
+        "--criterion",
+        "core",
+    ]));
+    assert!(
+        core.as_array()
+            .is_some_and(|sites| sites.iter().any(|site| site["element"] == "Ag"))
+    );
+    let invalid = run(&[
+        "--json",
+        "mof",
+        "open-metal-sites",
+        ADATOQ,
+        "--criterion",
+        "unknown",
+    ]);
+    assert!(!invalid.status.success());
     let cleaned = first_json(run(&["--json", "mof", "solvent-remove", SILICON]));
     assert!(cleaned["structure"]["sites"].is_array());
 }
