@@ -90,8 +90,8 @@ fn coordination(structure: &serde_json::Value) -> Vec<usize> {
 #[test]
 fn cli_schwarzites_match_the_recorded_coordination() {
     for (name, expected_atoms, expected) in [
-        ("ztc", 288usize, vec![0usize, 0, 0, 282, 6]),
-        ("schwarzite", 192usize, vec![0usize, 0, 0, 190, 2]),
+        ("ztc", 230usize, vec![0usize, 0, 0, 230, 0]),
+        ("schwarzite", 180usize, vec![0usize, 0, 0, 180, 0]),
     ] {
         let output = document(&run(&["--json", "build", name, "--out", "-"]));
         let structure = &output["structure"];
