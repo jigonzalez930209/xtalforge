@@ -88,15 +88,9 @@ fn params(element: &str) -> Result<Params, Error> {
     })
 }
 
-/// Abramowitz-Stegun 7.1.26 error function (the reference's accuracy class).
+/// Error function evaluated to double precision with `libm`.
 fn erf(x: f64) -> f64 {
-    let (sign, x) = if x >= 0.0 { (1.0, x) } else { (-1.0, -x) };
-    let t = 1.0 / (1.0 + 0.327_591_1 * x);
-    let poly = t
-        * (0.254_829_592
-            + t * (-0.284_496_736
-                + t * (1.421_413_741 + t * (-1.453_152_027 + t * 1.061_405_429))));
-    sign * (1.0 - poly * (-x * x).exp())
+    libm::erf(x)
 }
 
 /// Calls `visit(i, j, r_bohr)` for every pair and image within `cutoff_bohr`.

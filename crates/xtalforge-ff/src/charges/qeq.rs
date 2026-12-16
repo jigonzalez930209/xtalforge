@@ -1,6 +1,7 @@
 //! QEq charge equilibration (Task 4.3.1).
 //!
-//! Ported from Crystal-Builder `xtal/ff/uff/qeq.py`.  The energy is
+//! Adapted from Crystal-Builder `xtal/ff/uff/qeq.py`; the kernel matches
+//! Open Babel 3.1.1's Gaussian-screened QEq.  The energy is
 //!
 //! ```text
 //! E(Q) = sum_i (chi_i Q_i + 1/2 J_i Q_i^2)
@@ -8,10 +9,11 @@
 //! ```
 //!
 //! and the solution is the set of charges that makes every `dE/dQ_i` equal
-//! while the total charge is fixed.  `J_ij` is the Ohno-Klopman shielded
-//! form, not the published QEq Slater integral: it tends to the combined
-//! hardness as two atoms merge and to `1/r` when they separate, which are the
-//! two limits the charges depend on.
+//! while the total charge is fixed.  `J_ij(r)` uses the Gaussian-screened
+//! Coulomb integral of Open Babel's QEq implementation,
+//! `14.399645 erf(r / sqrt(rad_i^2 + rad_j^2)) / r`, with the screening radii
+//! of the Rappé-Goddard table.  Open Babel reports charge transfer with the
+//! opposite sign to the partial charges returned here.
 
 use xtalforge_core::{Lattice, Structure, element_info};
 
@@ -37,6 +39,7 @@ pub(crate) fn solve(structure: &Structure, options: &ChargeOptions) -> Result<Ch
     let mut indices = Vec::new();
     let mut chi = Vec::new();
     let mut hardness = Vec::new();
+    let mut radii = Vec::new();
     let mut positions = Vec::new();
     for (index, atom) in cell.atoms.iter().enumerate() {
         if element_info(&atom.element)?.is_dummy() {
@@ -46,6 +49,7 @@ pub(crate) fn solve(structure: &Structure, options: &ChargeOptions) -> Result<Ch
         indices.push(index);
         chi.push(params.chi);
         hardness.push(params.hardness);
+        radii.push(params.radius);
         positions.push(cell.lattice.to_cart(atom.frac));
     }
 
@@ -58,7 +62,8 @@ pub(crate) fn solve(structure: &Structure, options: &ChargeOptions) -> Result<Ch
         });
     }
 
-    let interaction = interaction_matrix(&cell.lattice, &positions, &hardness, options.cutoff);
+    let interaction =
+        interaction_matrix(&cell.lattice, &positions, &hardness, &radii, options.cutoff);
     let solution = solve_constrained(&chi, &interaction, options.total_charge)?;
     for (slot, index) in indices.into_iter().enumerate() {
         if let (Some(value), Some(target)) = (solution.get(slot), per_atom.get_mut(index)) {
@@ -75,13 +80,15 @@ pub(crate) fn solve(structure: &Structure, options: &ChargeOptions) -> Result<Ch
 
 /// The QEq interaction matrix, in eV per unit charge product.
 ///
-/// The diagonal is each atom's hardness.  Off it, the shielded Coulomb term
-/// is summed over every image inside `cutoff`, because a small cell sees
-/// several copies of the same neighbour and each is a real interaction.
+/// The diagonal is each atom's hardness.  Off it, the Gaussian-screened
+/// Coulomb term `14.399645 erf(r / sqrt(rad_i^2 + rad_j^2)) / r` is summed
+/// over every image inside `cutoff`, because a small cell sees several
+/// copies of the same neighbour and each is a real interaction.
 fn interaction_matrix(
     lattice: &Lattice,
     positions: &[[f64; 3]],
     hardness: &[f64],
+    radii: &[f64],
     cutoff: f64,
 ) -> Vec<Vec<f64>> {
     let n = positions.len();
@@ -113,13 +120,11 @@ fn interaction_matrix(
                         if distance <= 1e-9 || distance > cutoff {
                             continue;
                         }
-                        let (Some(hi), Some(hj)) = (hardness.get(i), hardness.get(j)) else {
+                        let (Some(ri), Some(rj)) = (radii.get(i), radii.get(j)) else {
                             continue;
                         };
-                        let combined = (hi * hj).sqrt().max(1e-6);
-                        let screening = COULOMB_EV_ANGSTROM / combined;
-                        let value = COULOMB_EV_ANGSTROM
-                            / (distance * distance + screening * screening).sqrt();
+                        let width = (ri * ri + rj * rj).sqrt().max(1e-6);
+                        let value = COULOMB_EV_ANGSTROM * libm::erf(distance / width) / distance;
                         if let Some(row) = matrix.get_mut(i)
                             && let Some(slot) = row.get_mut(j)
                         {
