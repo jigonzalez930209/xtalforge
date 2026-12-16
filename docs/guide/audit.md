@@ -283,7 +283,7 @@ the table as a historical record, not as a rerunnable gate.
 | Real DFTB+ 25.1 | methane with `mio-1-1` | 1 molecule | generated input runs; energy `-87.774977538 eV`, max force `0.015703 eV/A`, matching `detailed.out` |
 | Real phonopy 4.10 | diamond Si, 3x3x3 UFF supercell | 1 material | Gamma optical mode `749.212 cm^-1` (phonopy) vs `749.213 cm^-1` (`ff vibrations`) |
 | MOFid external | GPL tool, ABAVIJ | 1 framework | tool runs and returns `rtl` topology; xtalforge's subset returns `unknown` and a different linker (documented gap) |
-| RASPA 2.0.50 | Cu-BTC CO2, native example | 1 framework | RASPA `11.21 mol/kg` at 323 K / 10 bar; native GCMC `0.15` molecules/cell (about `0.062 mmol/g`) and nearly pressure-independent (screening heuristic, not parity) |
+| RASPA 2.0.50 | five prepared MOFs with CH4 at 298 K/1 bar; Cu-BTC/CO2 campaign | 5 + 1 frameworks | five unmodified exports exit 0 with zero warnings and match the in-tree isotherm within 2.34 sigma (loading) and 2.32 sigma (energy); the older Cu-BTC/CO2 campaign is retained as a screening report |
 | cargo-deny | advisories, bans, licences, sources | workspace | `advisories ok, bans ok, licenses ok, sources ok` after documenting the unmaintained `chrono` transitive advisory |
 
 The CoRE MOF run used the complete public v2 archive (CC BY 4.0, Zenodo
@@ -370,13 +370,13 @@ vectors) and never requested forces. The writer now emits a standalone
 `Analysis { PrintForces = Yes }`. A real DFTB+ 25.1 methane run parses to
 `-87.774977538 eV` and `0.015703 eV/A`, matching its own `detailed.out`.
 
-The campaign also measured two gaps that are **not** fixed in this change:
-the native GCMC is a pressure-insensitive screening heuristic (`0.15`
-molecules/cell, about `0.062 mmol/g`, on HKUST-1 vs RASPA's `11.21 mol/kg`
-at 323 K/10 bar), and the
-MOFid subset does not reproduce the external `rtl`/pyridine-carboxylate
-decomposition on ABAVIJ. Both are recorded in the algorithm pages rather than
-presented as parity.
+The campaign also recorded two gaps that are **not** presented as parity:
+the native GCMC still lacks Ewald electrostatics and Peng-Robinson fugacity,
+and the MOFid subset does not reproduce the external
+`rtl`/pyridine-carboxylate decomposition on ABAVIJ. Task 24.9.4 now validates
+the exported CH4 isotherms on five MOFs against unmodified RASPA 2.0.50 runs;
+the charged-guest and MOFid comparisons remain open and are recorded in the
+algorithm pages.
 
 The native porosity check is not a pass/fail parity test: `pore_limiting_diameter`
 is a voxel percolation threshold, not Zeo++'s free-sphere diameter. The
