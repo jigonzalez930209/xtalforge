@@ -99,12 +99,15 @@ closing task and the measured size where one exists, rather than hiding it.
   bundled with the repository.
 - GSAS-II is available for the neutron cross-check (Task 24.10.7 closed:
   GSAS-II 5.7.3 matches NaCl, Si, CaF2 and LiH positions and normalized
-  intensities in `validation_neutron_gsas.rs`); the GSAS-II profile,
-  Le Bail/Pawley, Rietveld and magnetic-powder cross-checks stay open
-  (Tasks 24.5.12, 24.5.14, 24.5.15 and 24.10.3). Their pymatgen/L1/
-  synthetic-truth comparisons pass against the recorded fixtures (2.5e-15
-  electron, 7e-14 degree neutron positions, 1e-3 intensity targets as
-  applicable).
+  intensities in `validation_neutron_gsas.rs`) and the profile-function
+  cross-check (Task 24.5.12 closed: pseudo-Voigt, TCH and FCJ match GSAS-II
+  v5.11.2 at 1e-6 relative via `tests/reference/diffraction/profiles.json`;
+  FCJ uses the documented double-precision source mode because stock single
+  precision loses about 1e-4 at the endpoint). The GSAS-II Le Bail/Pawley,
+  Rietveld and magnetic-powder cross-checks stay open (Tasks 24.5.14, 24.5.15
+  and 24.10.3). Their pymatgen/L1/synthetic-truth comparisons pass against
+  the recorded fixtures (2.5e-15 electron, 7e-14 degree neutron positions,
+  1e-3 intensity targets as applicable).
 - NIST SRM measured patterns, NIST ISODB isotherms, IZA framework data,
   RRUFF/AMCSD data and MAGNDATA downloads beyond the committed 46 entries are
   not bundled (Task 24.1.5). The reference-molecule fixture covers 17

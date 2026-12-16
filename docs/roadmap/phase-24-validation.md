@@ -819,11 +819,23 @@ Rules:
   `lab-cu-ka` Caglioti coefficients, the 0.5 A synchrotron wavelength, eta
   0.7 and polarization 0.95). The GSAS-II point-by-point pseudo-Voigt/TCH/FCJ
   comparison is moved to Task 24.5.12 because GSAS-II is not installed.
-- [ ] 24.5.12 GSAS-II profile functions
+- [x] 24.5.12 GSAS-II profile functions
   Description: install GSAS-II and compare the pseudo-Voigt, TCH and FCJ
   asymmetry functions point by point against its profile engine at 1e-6
   relative. The L1 Caglioti, Lorentz-polarization and preset checks already
   pass in `validation_instrument.rs`.
+  Result: `tests/reference/diffraction/profiles.json` (from
+  `scripts/reference/diffraction/profiles.py`) records GSAS-II v5.11.2
+  pseudo-Voigt values, TCH FWHM/mixing/profiles and FCJ convolution values.
+  `validation_profiles_gsas.rs` matches pseudo-Voigt values to 5.1e-7
+  relative, TCH FWHM/mixing to 2.1e-8 and TCH profiles to 3.9e-7, and matches
+  the FCJ values from the GSAS-II source's documented `CP = DP`
+  double-precision mode at the 1e-6 target. The stock single-precision
+  GSAS-II path differs by about 1e-4 near the axial quadrature endpoint, so
+  the double build is used for the FCJ fixture. The Rust evaluators
+  (`pseudo_voigt_value`, `fcj_voigt_value` and `Tch::value`) implement the
+  GSAS-II equations in degree units; `Tch::width` now derives eta from
+  `Gamma_L / Gamma` as in `PSVOIGT`.
 
 - [x] 24.5.4 Systematic absences and space-group screen
   Description: the extinction classes and the space-group screen against
