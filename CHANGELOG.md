@@ -9,6 +9,14 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Python progress callbacks and interruption (Task 23.3.1):
+  `powder_automatic`, `powder_lebail`, `powder_pawley`, `powder_refine`,
+  `ff_optimize`, `porosity`, `mof_widom`, `mof_gcmc`, `random_search`,
+  `evolutionary_search` and `Workflow.run` accept `progress=` (callable event
+  dictionaries, `tqdm` bar/updater, or `True` for a `tqdm` bar) and release
+  the GIL while running; callbacks check Python signals and
+  `KeyboardInterrupt` cancels via the Rust `RunControl` before being
+  re-raised. Additive Rust control variants cover every base entry point.
 - Optional threaded WebAssembly package (Tasks 23.3.4 and 12.3.5):
   `xtalforge-wasm` gains the additive `threaded` feature and
   `scripts/build-wasm-threaded.sh` builds `xtalforge-wasm-threaded` into
