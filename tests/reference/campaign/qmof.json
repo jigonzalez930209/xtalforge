@@ -346943,7 +346943,7 @@
       "passed": true
     }
   ],
-  "seconds": 229.44,
+  "seconds": 265.39,
   "tool_versions": {
     "gemmi": "0.7.5",
     "spglib": "2.8.0",
