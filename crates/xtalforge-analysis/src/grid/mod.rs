@@ -44,9 +44,11 @@ use xtalforge_io::grid::Grid3;
 use crate::progress::RunControl;
 
 mod percolation;
+mod pore_network;
 mod porosity;
 
 pub use percolation::Percolation;
+pub use pore_network::{ZeoPoreGeometry, zeo_pore_geometry};
 pub use porosity::{PorosityOptions, PorosityReport, porosity_report};
 
 /// Grid samples above which a distance grid is refused.
