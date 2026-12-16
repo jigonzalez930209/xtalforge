@@ -10407,41 +10407,42 @@
     "parity:mof_guests": {
       "status": "done",
       "tolerance": 1e-12,
-      "unit": "count",
+      "unit": "relative",
       "oracle": [
         "L0"
       ],
-      "reference": "the TraPPE guest table",
-      "material_set": "the MOF platform fixtures",
+      "reference": "TraPPE/Sun/Siepmann and SPC/E parameter tables",
+      "material_set": "CO2, N2, CH4, H2, H2O and UFF Si/MOF-5 hosts",
       "tier": "ci",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
-      "metric": "TraPPE guests contain CO2 and at least five species"
+      "test": "crates/xtalforge-mof/tests/validation_adsorption.rs",
+      "metric": "exact guest parameters and host UFF sigma/epsilon"
     },
     "parity:mof_forcefield": {
       "status": "done",
       "tolerance": 1e-12,
-      "unit": "count",
+      "unit": "relative",
       "oracle": [
         "L0"
       ],
-      "reference": "the MOF platform fixtures",
-      "material_set": "the MOF platform fixtures",
+      "reference": "Rappe et al. 1992 UFF Table 1 and guest table",
+      "material_set": "Si and MOF-5 host atoms",
       "tier": "ci",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
-      "metric": "host atoms and CO2 guest parameters are present"
+      "test": "crates/xtalforge-mof/tests/validation_adsorption.rs",
+      "metric": "max relative host sigma/epsilon error"
     },
     "parity:mof_energy_grid": {
       "status": "done",
-      "tolerance": 1e-12,
-      "unit": "eV",
+      "tolerance": 1e-05,
+      "unit": "relative",
       "oracle": [
-        "L0"
+        "L1",
+        "L2"
       ],
-      "reference": "the MOF platform fixtures",
-      "material_set": "the MOF platform fixtures",
+      "reference": "direct summation and RASPA 2.0.50 MakeASCIGrid",
+      "material_set": "charged 32 A CO2 grid and carbon/CH4 32 A grid",
       "tier": "ci",
-      "test": "crates/xtalforge-mof/tests/platform.rs",
-      "metric": "grid maximum >= minimum"
+      "test": "crates/xtalforge-mof/tests/validation_adsorption.rs",
+      "metric": "max relative energy error (direct 1e-8, RASPA 1e-5)"
     },
     "python:mof_guests": {
       "status": "done",
