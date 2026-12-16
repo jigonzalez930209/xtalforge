@@ -85,6 +85,31 @@ pub fn porosity_info(text: &str, spacing: f64, probe: f64) -> Result<JsValue, Js
     set(&object, "di", JsValue::from_f64(report.di));
     set(&object, "df", JsValue::from_f64(report.df));
     set(&object, "dif", JsValue::from_f64(report.dif));
+    set(
+        &object,
+        "mc_accessible_surface_area",
+        JsValue::from_f64(report.mc_accessible_surface_area),
+    );
+    set(
+        &object,
+        "mc_asa_per_mass",
+        JsValue::from_f64(report.mc_asa_per_mass),
+    );
+    set(
+        &object,
+        "mc_accessible_volume",
+        JsValue::from_f64(report.mc_accessible_volume),
+    );
+    set(
+        &object,
+        "mc_probe_occupiable_volume",
+        JsValue::from_f64(report.mc_probe_occupiable_volume),
+    );
+    set(
+        &object,
+        "mc_pov_per_mass",
+        JsValue::from_f64(report.mc_pov_per_mass),
+    );
     Ok(object.into())
 }
 
