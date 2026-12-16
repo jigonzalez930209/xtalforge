@@ -31,38 +31,54 @@
   "tolerances": {
     "df_A": 0.05,
     "di_A": 0.05,
-    "dif_A": 0.05
+    "dif_A": 0.05,
+    "mc_relative": 0.02
   },
   "cases": [
     {
       "file": "tests/corpus/prepared/HKUST-1.cif",
       "di": 13.28663,
       "df": 6.79615,
-      "dif": 13.28663
+      "dif": 13.28663,
+      "asa_a2": 1107.63,
+      "av_a3": 1846.52,
+      "poav_a3": 3159.97
     },
     {
       "file": "tests/corpus/prepared/MOF-5.cif",
       "di": 15.06192,
       "df": 8.18352,
-      "dif": 15.06192
+      "dif": 15.06192,
+      "asa_a2": 961.078,
+      "av_a3": 2367.93,
+      "poav_a3": 3409.83
     },
     {
       "file": "tests/corpus/prepared/ZIF-8.cif",
       "di": 11.92105,
       "df": 3.39217,
-      "dif": 11.92105
+      "dif": 11.92105,
+      "asa_a2": 463.955,
+      "av_a3": 621.238,
+      "poav_a3": 1246.32
     },
     {
       "file": "tests/corpus/prepared/MOF-74.cif",
       "di": 11.56946,
       "df": 10.84217,
-      "dif": 11.56946
+      "dif": 11.56946,
+      "asa_a2": 241.507,
+      "av_a3": 504.542,
+      "poav_a3": 822.507
     },
     {
       "file": "tests/corpus/prepared/UiO-66.cif",
       "di": 8.70307,
       "df": 3.82175,
-      "dif": 8.70307
+      "dif": 8.70307,
+      "asa_a2": 583.031,
+      "av_a3": 464.387,
+      "poav_a3": 1214.1
     }
   ]
 }
