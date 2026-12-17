@@ -30,6 +30,7 @@ def test_porosity_exposes_monte_carlo_fields() -> None:
     assert report["mc_accessible_surface_area"] > 0.0
     assert report["mc_accessible_volume"] > 0.0
     assert report["mc_probe_occupiable_volume"] >= report["mc_accessible_volume"]
+    assert 0 <= report["zeo_channel_dimension"] <= 3
     repeated = xtalforge.porosity(MFI, spacing=0.5, probe=1.2)
     assert repeated == report
 
@@ -52,3 +53,4 @@ def test_mof_pores_exposes_monte_carlo_fields() -> None:
         descriptors["mc_probe_occupiable_volume"]
         >= descriptors["mc_accessible_volume"]
     )
+    assert 0 <= descriptors["zeo_channel_dimension"] <= 3
