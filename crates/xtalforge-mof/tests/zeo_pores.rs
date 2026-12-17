@@ -8,7 +8,7 @@
 )]
 
 use std::path::{Path, PathBuf};
-use xtalforge_analysis::{MonteCarloPorosityOptions, monte_carlo_porosity};
+use xtalforge_analysis::{MonteCarloPorosityOptions, monte_carlo_porosity, zeo_channel_dimension};
 use xtalforge_io::read_structure;
 use xtalforge_mof::{PoreOptions, pore_descriptors, zeo_radii};
 use xtalforge_testkit::{Measurement, ReferenceFile, record};
@@ -67,6 +67,17 @@ fn radical_voronoi_diameters_match_zeo_plus_plus() {
         );
         assert_eq!(descriptors.lcd, descriptors.di);
         assert_eq!(descriptors.pld, descriptors.pld_voxel);
+        let expected_dimension = case["channel_dimension"].as_u64().unwrap() as usize;
+        assert_eq!(
+            descriptors.zeo_channel_dimension, expected_dimension,
+            "{file}: Zeo++ channel dimensionality"
+        );
+        let structure_radii = zeo_radii(&structure).unwrap();
+        assert_eq!(
+            zeo_channel_dimension(&structure, &structure_radii, 1.2).unwrap(),
+            expected_dimension,
+            "{file}: standalone Zeo++ channel dimensionality"
+        );
         assert!(descriptors.pld_voxel.is_finite() && descriptors.pld_voxel >= 0.0);
         assert!(
             di_error <= tolerance,
@@ -111,7 +122,7 @@ fn radical_voronoi_diameters_match_zeo_plus_plus() {
             tolerance,
         ));
     }
-    assert_eq!(reference.cases.len(), 5);
+    assert_eq!(reference.cases.len(), 6);
     let _ = (worst_di, worst_df, worst_dif);
 }
 
@@ -135,6 +146,11 @@ fn monte_carlo_porosity_matches_zeo_plus_plus() {
         let structure = read_structure(&text, "cif").unwrap();
         let radii = zeo_radii(&structure).unwrap();
         let mc = monte_carlo_porosity(&structure, &radii, &options).unwrap();
+        assert_eq!(
+            mc.channel_dimension,
+            case["channel_dimension"].as_u64().unwrap() as usize,
+            "{file}: Zeo++ channel dimensionality"
+        );
         let expected = [
             ("asa_a2", mc.accessible_surface_area, "asa_relative"),
             ("av_a3", mc.accessible_volume, "av_relative"),
@@ -162,6 +178,6 @@ fn monte_carlo_porosity_matches_zeo_plus_plus() {
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("; "));
-    assert_eq!(reference.cases.len(), 5);
+    assert_eq!(reference.cases.len(), 6);
     let _ = worst;
 }

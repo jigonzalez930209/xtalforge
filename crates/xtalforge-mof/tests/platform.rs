@@ -105,6 +105,7 @@ fn porosity_and_open_metal_sites_run() {
     assert!(pores.descriptors.mc_asa_m2_cm3 > 0.0);
     assert!((0.0..=1.0).contains(&pores.descriptors.mc_void_fraction));
     assert!(pores.descriptors.mc_pov_per_mass > 0.0);
+    assert_eq!(pores.descriptors.zeo_channel_dimension, 0);
     assert!(
         (pores.descriptors.mc_void_fraction - pores.descriptors.mc_accessible_volume / 8000.0)
             .abs()
