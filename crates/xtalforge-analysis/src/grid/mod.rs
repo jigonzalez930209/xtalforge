@@ -46,10 +46,7 @@ use crate::progress::RunControl;
 mod monte_carlo;
 mod percolation;
 mod pore_channels;
-mod pore_directions;
-mod pore_high_accuracy;
 mod pore_network;
-mod pore_traversal;
 mod porosity;
 
 pub use monte_carlo::{MonteCarloPorosity, MonteCarloPorosityOptions, monte_carlo_porosity};

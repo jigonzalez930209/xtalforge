@@ -46,10 +46,12 @@ fn closed_tessellation(
     }
 }
 
+type EdgeKey = (usize, usize, [i32; 3]);
+
 #[derive(Debug, Clone, Default)]
 pub(super) struct EdgeMap {
-    entries: Vec<((usize, usize, [i32; 3]), f64)>,
-    index: HashMap<(usize, usize, [i32; 3]), usize>,
+    entries: Vec<(EdgeKey, f64)>,
+    index: HashMap<EdgeKey, usize>,
 }
 
 impl EdgeMap {
@@ -57,7 +59,7 @@ impl EdgeMap {
         Self::default()
     }
 
-    fn insert_min(&mut self, key: (usize, usize, [i32; 3]), radius: f64) {
+    fn insert_min(&mut self, key: EdgeKey, radius: f64) {
         if let Some(&position) = self.index.get(&key) {
             if let Some(entry) = self.entries.get_mut(position) {
                 entry.1 = entry.1.min(radius);
@@ -68,7 +70,7 @@ impl EdgeMap {
         }
     }
 
-    pub(super) fn iter(&self) -> impl Iterator<Item = &((usize, usize, [i32; 3]), f64)> {
+    pub(super) fn iter(&self) -> impl Iterator<Item = &(EdgeKey, f64)> {
         self.entries.iter()
     }
 
@@ -189,13 +191,9 @@ fn find_or_insert_node(
                     let delta = sub(frac, node.frac);
                     let rounded = delta.map(f64::round);
                     let cartesian = p1.lattice.to_cart(sub(delta, rounded));
-                    let within = cartesian
-                        .iter()
-                        .all(|value| value.abs() < MERGE_TOLERANCE);
+                    let within = cartesian.iter().all(|value| value.abs() < MERGE_TOLERANCE);
                     let distance = norm(cartesian);
-                    if within
-                        && nearest.is_none_or(|(best, _)| distance < best)
-                    {
+                    if within && nearest.is_none_or(|(best, _)| distance < best) {
                         nearest = Some((distance, candidate));
                     }
                 }
@@ -274,23 +272,6 @@ pub(super) fn build_network(
                 edges.insert_min((from, to, shift), clearance);
             }
         }
-    }
-    if let Ok(path) = std::env::var("HA_NET_DUMP") {
-        let mut text = String::new();
-        for (index, node) in nodes.iter().enumerate() {
-            let cart = p1.lattice.to_cart(node.frac);
-            text.push_str(&format!(
-                "N {index} {:.12} {:.12} {:.12} {:.12}\n",
-                cart[0], cart[1], cart[2], node.radius
-            ));
-        }
-        for ((from, to, shift), radius) in edges.iter() {
-            text.push_str(&format!(
-                "E {from} {to} {} {} {} {:.12}\n",
-                shift[0], shift[1], shift[2], radius
-            ));
-        }
-        let _ = std::fs::write(path, text);
     }
     Ok(BuiltNetwork {
         nodes,
