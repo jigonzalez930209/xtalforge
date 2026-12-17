@@ -9,6 +9,11 @@ essential release, then `0.x.y`).
 
 ### Added
 
+- Voronoi cell construction (Task 24.9.1, partial): cells are clipped only by
+  the planes that cut them, in order of increasing distance, and the radical
+  pore network grows its neighbour cutoff until the cell vertices certify that
+  no farther atom can cut them. Zeo++ 0.3 parity is unchanged on the six
+  fixture cases.
 - Radical Voronoi pore diameters (Task 23.2.4, partial): `zeo_pore_geometry`
   builds the periodic power diagram over atom spheres, merges Voronoi vertices
   within 0.02 A, measures node/edge clearance from the generating atom centres
