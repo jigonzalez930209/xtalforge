@@ -1,9 +1,9 @@
 """Zeo++ pore reference (Task 24.9.1).
 
-Runs `network -res`, `-sa 1.2 1.2 10000`, `-vol 1.2 1.2 100000` and
-`-volpo 1.2 1.2 100000` from Zeo++ 0.3 on the prepared MOFs and records the
-D_i (LCD), D_f (PLD), D_if values and the Monte-Carlo ASA, AV and POAV.
-Set ZEO_BIN to the `network` binary.
+Runs `network -res`, `-sa 1.2 1.2 10000`, `-vol 1.2 1.2 100000`,
+`-volpo 1.2 1.2 100000` and `-chan 1.2` from Zeo++ 0.3 on the prepared MOFs
+and records D_i (LCD), D_f (PLD), D_if, Monte-Carlo ASA, AV and POAV and the
+maximum channel dimensionality. Set ZEO_BIN to the `network` binary.
 """
 
 from __future__ import annotations
@@ -22,7 +22,14 @@ import common  # noqa: E402
 
 FILES = [
     common.ROOT / "tests" / "corpus" / "prepared" / name
-    for name in ("HKUST-1.cif", "MOF-5.cif", "ZIF-8.cif", "MOF-74.cif", "UiO-66.cif")
+    for name in (
+        "HKUST-1.cif",
+        "MOF-5.cif",
+        "ZIF-8.cif",
+        "MOF-74.cif",
+        "UiO-66.cif",
+        "pocket-shell.cif",
+    )
 ]
 PROBE = "1.2"
 SURFACE_SAMPLES = "10000"
@@ -77,6 +84,10 @@ def run(path: Path) -> dict:
         av = field((work / (path.stem + ".vol")).read_text(), "AV_A^3")
         command(["-volpo", PROBE, PROBE, VOLUME_SAMPLES])
         poav = field((work / (path.stem + ".volpo")).read_text(), "POAV_A^3")
+        command(["-chan", PROBE])
+        chan_text = (work / (path.stem + ".chan")).read_text()
+        dimensions = [int(value) for value in re.findall(r"dimensionality\s+(\d+)", chan_text)]
+        channel_dimension = max(dimensions) if dimensions else 0
         return {
             "di": di,
             "df": df,
@@ -84,6 +95,7 @@ def run(path: Path) -> dict:
             "asa_a2": asa,
             "av_a3": av,
             "poav_a3": poav,
+            "channel_dimension": channel_dimension,
         }
 
 
