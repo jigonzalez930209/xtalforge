@@ -95,7 +95,8 @@ pub fn voronoi_exact(structure: &Structure, cutoff: f64) -> Result<VoronoiReport
 /// atoms is the radical plane, where the power distances
 /// `|x - centre|^2 - radius^2` are equal. Radii in the input order of the
 /// expanded P1 cell are accepted, so the caller must pass one non-negative
-/// finite value per P1 atom.
+/// finite value per P1 atom. A weighted site whose power cell is empty keeps
+/// its position in the report as a zero-volume cell with no faces or vertices.
 ///
 /// # Errors
 ///
@@ -178,7 +179,25 @@ fn tessellate(
                 "atom {index} has no neighbor within {cutoff} Angstrom"
             )));
         }
-        let (mut cell, mut cell_closed) = build_cell(&matrix, &cart, index, entries, radii, exact)?;
+        let built = build_cell(&matrix, &cart, index, entries, radii, exact)?;
+        let (mut cell, mut cell_closed) = match built {
+            Some(cell) => cell,
+            None if radii.is_some() => {
+                cells.push(VoronoiCell {
+                    index,
+                    volume: 0.0,
+                    neighbors: Vec::new(),
+                    vertices: Vec::new(),
+                    edges: Vec::new(),
+                });
+                continue;
+            }
+            None => {
+                return Err(Error::InvalidInput(
+                    "the half-spaces have an empty intersection".to_owned(),
+                ));
+            }
+        };
         if exact && !cell_closed {
             let mut current = cutoff;
             for _ in 0..4 {
@@ -192,8 +211,12 @@ fn tessellate(
                         "atom {index} has no neighbor within {current} Angstrom"
                     )));
                 }
-                let (grown, grown_closed) =
-                    build_cell(&matrix, &cart, index, &grown_entries, radii, exact)?;
+                let built = build_cell(&matrix, &cart, index, &grown_entries, radii, exact)?;
+                let Some((grown, grown_closed)) = built else {
+                    return Err(Error::InvalidInput(
+                        "the half-spaces have an empty intersection".to_owned(),
+                    ));
+                };
                 cell = grown;
                 cell_closed = grown_closed;
                 if cell_closed {
@@ -242,7 +265,7 @@ fn build_cell(
     entries: &[(usize, [i32; 3], f64)],
     radii: Option<&[f64]>,
     exact: bool,
-) -> Result<(VoronoiCell, bool), Error> {
+) -> Result<Option<(VoronoiCell, bool)>, Error> {
     let Some(&centre) = cart.get(index) else {
         return Err(Error::InvalidInput(format!("no atom {index}")));
     };
@@ -289,7 +312,9 @@ fn build_cell(
             distance,
         ));
     }
-    let polyhedron = Polyhedron::from_half_spaces(&planes)?;
+    let Some(polyhedron) = Polyhedron::from_half_spaces_optional(&planes)? else {
+        return Ok(None);
+    };
     let mut faces = Vec::new();
     for (face, _) in polyhedron.faces.iter().enumerate() {
         let Some(normal) = polyhedron.face_normal(face) else {
@@ -363,7 +388,7 @@ fn build_cell(
     }
     let covered: f64 = faces.iter().map(|face| face.solid_angle).sum();
     let closed = !exact || (covered - 4.0 * std::f64::consts::PI).abs() <= 1e-3;
-    Ok((
+    Ok(Some((
         VoronoiCell {
             index,
             volume,
@@ -372,7 +397,7 @@ fn build_cell(
             edges: edge_set.into_iter().collect(),
         },
         closed,
-    ))
+    )))
 }
 
 fn p1_to_structure(p1: &crate::P1Cell) -> Result<Structure, Error> {
