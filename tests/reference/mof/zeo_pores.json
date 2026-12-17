@@ -24,6 +24,10 @@
     {
       "path": "tests/corpus/prepared/ZIF-8.cif",
       "sha256": "d25ca945c31394f348d7f6ab08bf4d2f99615d3a59caa298a57aba5d19657a32"
+    },
+    {
+      "path": "tests/corpus/prepared/pocket-shell.cif",
+      "sha256": "363ce7f07fa62554635ce07c025ab4c26c626a56ea040cf18f97b083f1c9ae59"
     }
   ],
   "created": "2026-12-10",
@@ -42,7 +46,8 @@
       "dif": 13.28663,
       "asa_a2": 1107.63,
       "av_a3": 1846.52,
-      "poav_a3": 3159.97
+      "poav_a3": 3159.97,
+      "channel_dimension": 3
     },
     {
       "file": "tests/corpus/prepared/MOF-5.cif",
@@ -51,7 +56,8 @@
       "dif": 15.06192,
       "asa_a2": 961.078,
       "av_a3": 2367.93,
-      "poav_a3": 3409.83
+      "poav_a3": 3409.83,
+      "channel_dimension": 3
     },
     {
       "file": "tests/corpus/prepared/ZIF-8.cif",
@@ -60,7 +66,8 @@
       "dif": 11.92105,
       "asa_a2": 463.955,
       "av_a3": 621.238,
-      "poav_a3": 1246.32
+      "poav_a3": 1246.32,
+      "channel_dimension": 3
     },
     {
       "file": "tests/corpus/prepared/MOF-74.cif",
@@ -69,7 +76,8 @@
       "dif": 11.56946,
       "asa_a2": 241.507,
       "av_a3": 504.542,
-      "poav_a3": 822.507
+      "poav_a3": 822.507,
+      "channel_dimension": 1
     },
     {
       "file": "tests/corpus/prepared/UiO-66.cif",
@@ -78,7 +86,18 @@
       "dif": 8.70307,
       "asa_a2": 583.031,
       "av_a3": 464.387,
-      "poav_a3": 1214.1
+      "poav_a3": 1214.1,
+      "channel_dimension": 3
+    },
+    {
+      "file": "tests/corpus/prepared/pocket-shell.cif",
+      "di": 12.18846,
+      "df": 9.32792,
+      "dif": 12.18846,
+      "asa_a2": 1495.25,
+      "av_a3": 3816.16,
+      "poav_a3": 5359.44,
+      "channel_dimension": 3
     }
   ]
 }
