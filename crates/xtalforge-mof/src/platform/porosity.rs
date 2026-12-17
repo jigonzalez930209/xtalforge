@@ -113,6 +113,9 @@ pub struct PoreDescriptors {
     pub mc_probe_occupiable_volume: f64,
     /// Monte-Carlo probe-occupiable volume per cell mass in cm3/g.
     pub mc_pov_per_mass: f64,
+    /// Largest Zeo++ `-chan` channel dimensionality (0 to 3) at the probe
+    /// radius.
+    pub zeo_channel_dimension: usize,
     /// Number of percolating directions at `channel_probe` (0 to 3).
     pub channel_dimension: usize,
     /// Density in g/cm3.
@@ -216,6 +219,7 @@ pub fn pore_descriptors(structure: &Structure, options: &PoreOptions) -> Result<
             mc_void_fraction: mc.accessible_volume / cell_volume,
             mc_probe_occupiable_volume: mc.probe_occupiable_volume,
             mc_pov_per_mass: mc.probe_occupiable_volume * 1.0e-24 * mc_scale,
+            zeo_channel_dimension: mc.channel_dimension,
             channel_dimension,
             density,
             probe_radius: options.probe_radius,

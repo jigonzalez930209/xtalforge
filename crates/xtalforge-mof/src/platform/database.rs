@@ -312,6 +312,7 @@ fn empty_pores() -> crate::platform::porosity::PoreDescriptors {
         mc_void_fraction: 0.0,
         mc_probe_occupiable_volume: 0.0,
         mc_pov_per_mass: 0.0,
+        zeo_channel_dimension: 0,
         channel_dimension: 0,
         density: 0.0,
         probe_radius: 1.2,
