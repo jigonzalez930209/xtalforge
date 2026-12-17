@@ -12,6 +12,7 @@ use std::collections::BTreeSet;
 use serde::{Deserialize, Serialize};
 
 use crate::polyhedron::{HalfSpace, Polyhedron};
+use crate::polyhedron_helpers::norm;
 use crate::{Error, Structure, neighbors};
 
 /// Largest cutoff used when growing an open exact Voronoi cell.
@@ -269,9 +270,18 @@ fn build_cell(
     let Some(&centre) = cart.get(index) else {
         return Err(Error::InvalidInput(format!("no atom {index}")));
     };
-    let mut planes = Vec::with_capacity(entries.len());
-    let mut vectors = Vec::with_capacity(entries.len());
-    for &(other, image, distance) in entries {
+    let equal_radii = match radii {
+        None => true,
+        Some(values) => values.iter().all(|value| Some(value) == values.first()),
+    };
+    let mut ordered: Vec<(usize, [i32; 3], f64)> = entries.to_vec();
+    ordered.sort_by(|first, second| {
+        first.2.total_cmp(&second.2).then_with(|| {
+            (first.0, first.1).cmp(&(second.0, second.1))
+        })
+    });
+    let mut candidates = Vec::with_capacity(ordered.len());
+    for (other, image, distance) in ordered {
         let Some(&target) = cart.get(other) else {
             continue;
         };
@@ -299,22 +309,56 @@ fn build_cell(
                 0.5 * (values[index] * values[index] - values[other] * values[other])
             });
         let plane = HalfSpace::new(normal, offset)?;
-        planes.push(plane);
-        vectors.push((
-            [
-                normal[0] / distance,
-                normal[1] / distance,
-                normal[2] / distance,
-            ],
-            offset / distance,
-            other,
-            image,
-            distance,
+        candidates.push((
+            plane,
+            (
+                [
+                    normal[0] / distance,
+                    normal[1] / distance,
+                    normal[2] / distance,
+                ],
+                offset / distance,
+                other,
+                image,
+                distance,
+            ),
         ));
     }
-    let Some(polyhedron) = Polyhedron::from_half_spaces_optional(&planes)? else {
+    let extent = candidates
+        .iter()
+        .map(|(plane, _)| plane.offset.abs())
+        .fold(1.0_f64, f64::max)
+        * 4.0
+        + 10.0;
+    let epsilon = 1e-10 * extent;
+    let mut polyhedron = Polyhedron::cube(extent);
+    let mut max_norm = 3.0_f64.sqrt() * extent.abs().max(1e-3);
+    let mut vectors = Vec::new();
+    for (plane, vector) in &candidates {
+        if equal_radii && plane.offset > max_norm {
+            break;
+        }
+        let cuts = polyhedron
+            .vertices
+            .iter()
+            .any(|vertex| plane.signed_distance(*vertex) < -epsilon);
+        if !cuts {
+            continue;
+        }
+        polyhedron = polyhedron.clip(plane, epsilon);
+        if polyhedron.faces.is_empty() {
+            return Ok(None);
+        }
+        max_norm = polyhedron
+            .vertices
+            .iter()
+            .map(|vertex| norm(*vertex))
+            .fold(0.0_f64, f64::max);
+        vectors.push(*vector);
+    }
+    if polyhedron.faces.is_empty() {
         return Ok(None);
-    };
+    }
     let mut faces = Vec::new();
     for (face, _) in polyhedron.faces.iter().enumerate() {
         let Some(normal) = polyhedron.face_normal(face) else {
