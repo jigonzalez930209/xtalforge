@@ -80,6 +80,70 @@ impl Metric {
         multiply_row(cart, self.inverse)
     }
 
+    /// Fractional nearest-image vector (as Cartesian) and distance.
+    pub(super) fn nearest_vector(&self, delta: [f64; 3]) -> ([f64; 3], f64) {
+        let [dx, dy, dz] = delta;
+        let (x0, y0, z0) = (dx - dx.round(), dy - dy.round(), dz - dz.round());
+        if self.diagonal {
+            let squared = self.g00 * x0 * x0 + self.g11 * y0 * y0 + self.g22 * z0 * z0;
+            return (self.to_cart([x0, y0, z0]), squared.max(0.0).sqrt());
+        }
+        if !(self.a > 1.0e-12 && self.c > 1.0e-12 && self.g22 > 1.0e-12) {
+            let (fractional, distance) = self.lattice.minimum_image(delta);
+            return (self.to_cart(fractional), distance);
+        }
+        let mut best = self.quadratic(x0, y0, z0).max(0.0);
+        let mut best_vector = [x0, y0, z0];
+        if best <= 1.0e-30 {
+            return ([0.0; 3], 0.0);
+        }
+        let radius_x = (best / self.c).sqrt();
+        if !radius_x.is_finite() || radius_x > 128.0 {
+            let (fractional, distance) = self.lattice.minimum_image(delta);
+            return (self.to_cart(fractional), distance);
+        }
+        let kx_min = (x0 - radius_x).ceil() as i64;
+        let kx_max = (x0 + radius_x).floor() as i64;
+        for kx in kx_min..=kx_max {
+            let x = x0 - kx as f64;
+            let remaining = best - self.c * x * x;
+            if remaining < -1.0e-18 {
+                continue;
+            }
+            let remaining = remaining.max(0.0);
+            let radius_y = (remaining / self.a).sqrt();
+            if !radius_y.is_finite() || radius_y > 1.0e6 {
+                let (fractional, distance) = self.lattice.minimum_image(delta);
+                return (self.to_cart(fractional), distance);
+            }
+            let center_y = y0 + self.b * x;
+            let ky_min = (center_y - radius_y).ceil() as i64;
+            let ky_max = (center_y + radius_y).floor() as i64;
+            for ky in ky_min..=ky_max {
+                let y = y0 - ky as f64;
+                let residual_y = y + self.b * x;
+                let remaining_y = remaining - self.a * residual_y * residual_y;
+                if remaining_y < -1.0e-18 {
+                    continue;
+                }
+                let coupling_z = (self.g02 * x + self.g12 * y) / self.g22;
+                let kz = (z0 + coupling_z).round();
+                let residual_z = (z0 - kz) + coupling_z;
+                let value = self.g22 * residual_z * residual_z
+                    + self.a * residual_y * residual_y
+                    + self.c * x * x;
+                if value < best {
+                    best = value;
+                    best_vector = [x, y, z0 - kz];
+                    if best <= 1.0e-30 {
+                        return ([0.0; 3], 0.0);
+                    }
+                }
+            }
+        }
+        (self.to_cart(best_vector), best.max(0.0).sqrt())
+    }
+
     pub(super) fn distance(&self, delta: [f64; 3]) -> f64 {
         let [dx, dy, dz] = delta;
         let (x0, y0, z0) = (dx - dx.round(), dy - dy.round(), dz - dz.round());
