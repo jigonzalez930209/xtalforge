@@ -121,6 +121,7 @@ export interface PorosityData {
   mc_accessible_volume: number;
   mc_probe_occupiable_volume: number;
   mc_pov_per_mass: number;
+  zeo_channel_dimension: number;
 }
 
 export interface PxrdPatternData {
