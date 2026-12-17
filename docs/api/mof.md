@@ -123,10 +123,14 @@ The crate also exposes documented geometric helpers:
 - `mof_pores(text, spacing=0.8, probe=1.2, zeo_radii=False)`: the radical
   Voronoi network computes `di`, `df` and `dif` (`D_i`, `D_f`, `D_if`) exactly
   as Zeo++ 0.3 `-res` does when the P1 cell has at least two atoms; `lcd`
-  equals `di`. The `pld`/`pld_voxel` pair and the accessible surface area in
-  m2/g and m2/cm3, accessible volume, void fraction, channel dimensionality
-  and geometric pore-size distribution remain grid screening estimates, with
-  Monte-Carlo ASA/AV/POAV still open. `zeo_radii=True` (CLI `--zeo-radii`)
+  equals `di`. The `pld`/`pld_voxel` pair and the voxel accessible surface
+  area in m2/g and m2/cm3, accessible volume, void fraction, channel
+  dimensionality and geometric pore-size distribution remain grid screening
+  estimates. Monte-Carlo ASA/AV/POAV are reported as `mc_asa_m2_g`,
+  `mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
+  `mc_probe_occupiable_volume` and `mc_pov_per_mass`, with isolated pockets
+  excluded; `zeo_channel_dimension` is the Zeo++ `-chan` channel
+  dimensionality at the probe radius. `zeo_radii=True` (CLI `--zeo-radii`)
   selects the Zeo++ 0.3 radius table. `pld` keeps the voxel value in 1.x and
   becomes the Zeo++ `df` value in 2.0. Rust `pore_descriptors`, CLI
   `mof pores`.
