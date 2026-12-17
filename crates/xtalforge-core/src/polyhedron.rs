@@ -81,6 +81,17 @@ impl Polyhedron {
     /// Returns [`Error::InvalidInput`] for an empty plane list or a
     /// degenerate intersection.
     pub fn from_half_spaces(planes: &[HalfSpace]) -> Result<Self, Error> {
+        match Self::from_half_spaces_optional(planes)? {
+            Some(polyhedron) => Ok(polyhedron),
+            None => Err(Error::InvalidInput(
+                "the half-spaces have an empty intersection".to_owned(),
+            )),
+        }
+    }
+
+    /// Like [`Polyhedron::from_half_spaces`], but returns `None` for an empty
+    /// intersection so weighted Voronoi sites with no power cell can be kept.
+    pub(crate) fn from_half_spaces_optional(planes: &[HalfSpace]) -> Result<Option<Self>, Error> {
         if planes.is_empty() {
             return Err(Error::InvalidInput(
                 "a polyhedron needs at least one half-space".to_owned(),
@@ -96,12 +107,10 @@ impl Polyhedron {
         for plane in planes {
             polyhedron = polyhedron.clip(plane, 1e-10 * extent);
             if polyhedron.faces.is_empty() {
-                return Err(Error::InvalidInput(
-                    "the half-spaces have an empty intersection".to_owned(),
-                ));
+                return Ok(None);
             }
         }
-        Ok(polyhedron)
+        Ok(Some(polyhedron))
     }
 
     /// Axis-aligned cube centred at the origin.
