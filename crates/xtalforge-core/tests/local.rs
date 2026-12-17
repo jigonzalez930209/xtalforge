@@ -44,6 +44,24 @@ fn radical_voronoi_volumes_sum_to_the_cell() {
 }
 
 #[test]
+fn radical_site_with_empty_power_cell_is_zero_volume() {
+    let structure = StructureBuilder::new("weighted", Lattice::cubic(4.0).unwrap())
+        .site(Site::new("Fe1", "Fe", [0.0, 0.0, 0.0]).unwrap())
+        .site(Site::new("H1", "H", [0.5, 0.5, 0.5]).unwrap())
+        .build()
+        .unwrap();
+    let report = radical_voronoi(&structure, 4.0, &[4.0, 0.1]).unwrap();
+    assert_eq!(report.cells.len(), 2);
+    assert!((report.cells[0].volume - 64.0).abs() < 1e-9);
+    assert_eq!(report.cells[1].index, 1);
+    assert_eq!(report.cells[1].volume, 0.0);
+    assert!(report.cells[1].neighbors.is_empty());
+    assert!(report.cells[1].vertices.is_empty());
+    assert!(report.cells[1].edges.is_empty());
+    assert!((report.total_volume - 64.0).abs() < 1e-9);
+}
+
+#[test]
 fn voronoi_cells_report_polyhedron_edges() {
     for report in [
         voronoi(&bcc(), 4.0).unwrap(),
