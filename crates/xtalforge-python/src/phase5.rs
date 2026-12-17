@@ -79,6 +79,7 @@ pub(crate) fn porosity<'py>(
         report.mc_probe_occupiable_volume,
     )?;
     dict.set_item("mc_pov_per_mass", report.mc_pov_per_mass)?;
+    dict.set_item("zeo_channel_dimension", report.zeo_channel_dimension)?;
     Ok(dict)
 }
 
