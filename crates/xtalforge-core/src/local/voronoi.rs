@@ -276,9 +276,10 @@ fn build_cell(
     };
     let mut ordered: Vec<(usize, [i32; 3], f64)> = entries.to_vec();
     ordered.sort_by(|first, second| {
-        first.2.total_cmp(&second.2).then_with(|| {
-            (first.0, first.1).cmp(&(second.0, second.1))
-        })
+        first
+            .2
+            .total_cmp(&second.2)
+            .then_with(|| (first.0, first.1).cmp(&(second.0, second.1)))
     });
     let mut candidates = Vec::with_capacity(ordered.len());
     for (other, image, distance) in ordered {
