@@ -172,11 +172,13 @@ closing task and the measured size where one exists, rather than hiding it.
   MOFs with the Zeo radii all three diameters are within 1.4e-5 A (worst
   error; 0.05 A limit). The old `pld`/`pld_voxel` value remains the voxel
   percolation threshold in 1.x (`pld` becomes `df` in 2.0). `mc_*` fields add
-  Zeo++-style Monte-Carlo ASA/AV/POAV beside the voxel counts; on the five
-  prepared MOFs the worst relative differences from the Zeo++ 0.3 fixture are
-  0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit). Pocket-excluded channel
-  classification, the 100-framework CoRE comparison and the 2.0 default-name
-  change stay open (Tasks 23.2.4 and 24.9.1).
+  Zeo++-style Monte-Carlo ASA/AV/POAV and pocket-excluded
+  `zeo_channel_dimension` beside the voxel counts; on the six fixture cases
+  (five prepared MOFs and pocket-shell) the worst relative differences from
+  the Zeo++ 0.3 fixture are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit)
+  and every channel dimensionality matches `-chan`. The 100-framework CoRE
+  comparison and the 2.0 default-name change stay open (Tasks 23.2.4 and
+  24.9.1).
 - GCMC is now a detailed-balance Metropolis estimator, but lacks Ewald
   electrostatics and Peng-Robinson fugacity: HKUST-1 CO2 at 323 K and 10 bar
   gives 14.3 mol/kg against RASPA 2.0.50's 11.21 mol/kg (28 % gap), and

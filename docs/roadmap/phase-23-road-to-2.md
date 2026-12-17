@@ -232,12 +232,24 @@ named in the acceptance line.
   `mc_pov_per_mass`; `PoreDescriptors` and the CLI/Python/WASM outputs carry
   `mc_asa_m2_g`, `mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
   `mc_probe_occupiable_volume` and `mc_pov_per_mass`. Against Zeo++ 0.3 on
-  the five MOFs (`-sa` 10000, `-vol`/`-volpo` 100000) the worst relative
+  the six fixture cases (`-sa` 10000, `-vol`/`-volpo` 100000) the worst relative
   errors are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit);
-  `zeo_pores.rs` records all 15 comparisons and `porosity_mc.rs` covers the
+  `zeo_pores.rs` records all 18 comparisons and `porosity_mc.rs` covers the
   API, analytic limits, determinism and error paths. Pocket-excluded channel
-  classification in the MC sampler, the 100-framework CoRE campaign and the
-  2.0 default-name change remain open for Task 24.9.1.
+  classification builds the probe-inflated radical Voronoi network, prunes
+  nodes/edges at clearance zero and marks components with linearly independent
+  periodic cycles as percolating channels; pocket nodes and samples are
+  excluded from MC ASA/AV/POAV. `PorosityReport` and
+  `PoreDescriptors` expose `zeo_channel_dimension`, the standalone
+  `zeo_channel_dimension` helper implements Zeo++ `-chan`, and both match
+  Zeo++ 0.3 on the six fixture cases (HKUST-1, MOF-5, ZIF-8, MOF-74, UiO-66
+  and the committed `tests/corpus/prepared/pocket-shell.cif`, a 98-atom shell
+  with an isolated cavity; dimensionalities 3, 3, 3, 1, 3 and 3). The fixture
+  now has six cases with worst errors 0.51 % ASA, 1.21 % AV and 0.59 % POAV,
+  and `radical_voronoi` keeps weighted sites with empty power cells as
+  zero-volume placeholder cells so inflated networks always cover every atom.
+  The 100-framework CoRE campaign and the 2.0 default-name change remain open
+  for Task 24.9.1.
 - [ ] 23.2.5 MOFid and MOFkey parity
   Description: port the MOFid decomposition (SingleNode and AllNode
   simplifications, linker/node SMILES via the in-tree SMILES writer,
