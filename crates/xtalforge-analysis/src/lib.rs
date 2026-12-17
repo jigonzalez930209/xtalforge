@@ -134,7 +134,8 @@ pub use fit::{FitOptions, FitResult, least_squares};
 pub use grid::{
     DistanceGrid, MonteCarloPorosity, MonteCarloPorosityOptions, Percolation, PoreSizeBin,
     PorosityOptions, PorosityReport, ZeoPoreGeometry, default_radii, distance_grid,
-    distance_grid_with_control, monte_carlo_porosity, porosity_report, zeo_pore_geometry,
+    distance_grid_with_control, monte_carlo_porosity, porosity_report, zeo_channel_dimension,
+    zeo_pore_geometry,
 };
 pub use indexing::{
     CellMetric, CubicIndex, FiguresOfMerit, IndexedCell, IndexedPeak, IndexingAgreement,
