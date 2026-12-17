@@ -38,13 +38,14 @@ pub(crate) fn pores(
             pores.channel_dimension
         );
         println!(
-            "Zeo++ MC ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} POAV={:.3} ({:.4} cm3/g)",
+            "Zeo++ MC ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} POAV={:.3} ({:.4} cm3/g) channels={}",
             pores.mc_asa_m2_g,
             pores.mc_asa_m2_cm3,
             pores.mc_accessible_volume,
             pores.mc_void_fraction,
             pores.mc_probe_occupiable_volume,
-            pores.mc_pov_per_mass
+            pores.mc_pov_per_mass,
+            pores.zeo_channel_dimension
         );
         Ok(())
     }

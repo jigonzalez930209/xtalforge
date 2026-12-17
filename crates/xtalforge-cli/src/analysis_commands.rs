@@ -157,6 +157,7 @@ fn porosity(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(), CliEr
                 "mc_accessible_volume": report.mc_accessible_volume,
                 "mc_probe_occupiable_volume": report.mc_probe_occupiable_volume,
                 "mc_pov_per_mass": report.mc_pov_per_mass,
+                "zeo_channel_dimension": report.zeo_channel_dimension,
             })
         );
     } else {
@@ -178,12 +179,13 @@ fn porosity(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(), CliEr
             report.di, report.df, report.dif, report.pore_limiting_diameter_voxel
         );
         println!(
-            "Zeo++ MC ASA {:.3} A^2 ({:.6} m^2/g), AV {:.3} A^3, POAV {:.3} A^3 ({:.6} cm^3/g)",
+            "Zeo++ MC ASA {:.3} A^2 ({:.6} m^2/g), AV {:.3} A^3, POAV {:.3} A^3 ({:.6} cm^3/g), channels {}",
             report.mc_accessible_surface_area,
             report.mc_asa_per_mass,
             report.mc_accessible_volume,
             report.mc_probe_occupiable_volume,
-            report.mc_pov_per_mass
+            report.mc_pov_per_mass,
+            report.zeo_channel_dimension
         );
     }
     Ok(())
