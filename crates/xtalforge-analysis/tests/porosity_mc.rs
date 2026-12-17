@@ -129,6 +129,7 @@ fn report_fields_match_the_standalone_function_and_mass_units() {
         report.mc_probe_occupiable_volume,
         standalone.probe_occupiable_volume
     );
+    assert_eq!(report.zeo_channel_dimension, standalone.channel_dimension);
     let mass = structure.cell_mass().unwrap();
     let grams = mass * GRAMS_PER_AMU;
     let expected_asa = standalone.accessible_surface_area * 1.0e-20 / grams;
@@ -136,6 +137,54 @@ fn report_fields_match_the_standalone_function_and_mass_units() {
     assert!((report.mc_asa_per_mass - expected_asa).abs() < 1.0e-12 * expected_asa);
     assert!((report.mc_pov_per_mass - expected_pov).abs() < 1.0e-12 * expected_pov);
     assert!(report.mc_probe_occupiable_volume >= report.mc_accessible_volume);
+}
+
+fn pocket_shell() -> Structure {
+    let lateral = 5.5_f64;
+    let values: Vec<f64> = (0..=4)
+        .map(|index| -lateral + 2.0 * lateral * index as f64 / 4.0)
+        .collect();
+    let mut builder = StructureBuilder::new("pocket-shell", Lattice::cubic(20.0).unwrap());
+    let mut count = 0usize;
+    for &x in &values {
+        for &y in &values {
+            for &z in &values {
+                if x.abs() < lateral && y.abs() < lateral && z.abs() < lateral {
+                    continue;
+                }
+                let frac = [0.5 + x / 20.0, 0.5 + y / 20.0, 0.5 + z / 20.0];
+                builder = builder.site(Site::new(format!("C{count}"), "C", frac).unwrap());
+                count += 1;
+            }
+        }
+    }
+    builder.build().unwrap()
+}
+
+#[test]
+fn pocket_shell_excludes_isolated_cavity_and_reports_channels() {
+    let structure = pocket_shell();
+    assert_eq!(structure.sites().len(), 98);
+    let options = MonteCarloPorosityOptions::default();
+    let result = monte_carlo_porosity(&structure, &radii(&[("C", 1.7)]), &options).unwrap();
+    println!(
+        "pocket shell: ASA {:.3} AV {:.3} POAV {:.3} channels {}",
+        result.accessible_surface_area,
+        result.accessible_volume,
+        result.probe_occupiable_volume,
+        result.channel_dimension
+    );
+    assert_eq!(result.channel_dimension, 3);
+    assert!(
+        result.accessible_volume < 0.49 * 8000.0,
+        "the isolated cavity must not count as accessible volume: {}",
+        result.accessible_volume
+    );
+    assert!(
+        result.probe_occupiable_volume < 0.70 * 8000.0,
+        "the isolated cavity must not count as probe-occupiable volume: {}",
+        result.probe_occupiable_volume
+    );
 }
 
 #[test]

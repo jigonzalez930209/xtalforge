@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 
 use xtalforge_analysis::grid::{
     PorosityOptions, PorosityReport, default_radii, distance_grid, porosity_report,
-    zeo_pore_geometry,
+    zeo_channel_dimension, zeo_pore_geometry,
 };
 use xtalforge_core::elements::element_by_symbol;
 use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
@@ -170,6 +170,17 @@ fn zeo_pore_geometry_rejects_invalid_inputs_and_handles_a_single_atom() {
     let error = zeo_pore_geometry(&structure, &negative).unwrap_err();
     assert_eq!(error.code(), "invalid_input");
     let error = zeo_pore_geometry(&one_atom(), &radii("Na", 1.0)).unwrap_err();
+    assert_eq!(error.code(), "invalid_input");
+
+    let channels = zeo_channel_dimension(&structure, &radii("C", 0.9), 0.5).unwrap();
+    assert_eq!(channels, 2, "the wall leaves a two-dimensional channel");
+    for probe in [-0.1, f64::NAN, f64::INFINITY] {
+        let error = zeo_channel_dimension(&structure, &radii("C", 0.9), probe).unwrap_err();
+        assert_eq!(error.code(), "invalid_input");
+    }
+    let error = zeo_channel_dimension(&structure, &negative, 0.5).unwrap_err();
+    assert_eq!(error.code(), "invalid_input");
+    let error = zeo_channel_dimension(&one_atom(), &radii("Na", 1.0), 0.5).unwrap_err();
     assert_eq!(error.code(), "invalid_input");
 
     let single = porosity_report(&one_atom(), &radii("Na", 1.0), 0.5, 0.5).unwrap();
