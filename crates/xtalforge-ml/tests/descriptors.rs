@@ -286,6 +286,7 @@ fn mof_racs_and_pore_vector() {
         mc_void_fraction: 0.0,
         mc_probe_occupiable_volume: 0.0,
         mc_pov_per_mass: 0.0,
+        zeo_channel_dimension: 3,
         channel_dimension: 3,
         density: 0.7,
         probe_radius: 1.2,
