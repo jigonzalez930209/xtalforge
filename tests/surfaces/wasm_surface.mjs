@@ -32,6 +32,7 @@ extra.porosity = [
   'mc_accessible_surface_area',
   'mc_accessible_volume',
   'mc_probe_occupiable_volume',
+  'zeo_channel_dimension',
 ].map((k) => porosity[k]);
 const mof = plain(m.build_mof_info('pcu', 'Zn4O', 'benzene'));
 extra.mof = [mof.n_sites, Math.round(mof.volume * 1000) / 1000, (mof.warnings || []).length];

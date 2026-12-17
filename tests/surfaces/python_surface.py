@@ -43,6 +43,7 @@ extra["porosity"] = [
         "mc_accessible_surface_area",
         "mc_accessible_volume",
         "mc_probe_occupiable_volume",
+        "zeo_channel_dimension",
     )
 ]
 mof = x.build_mof("pcu", "Zn4O", "benzene")
