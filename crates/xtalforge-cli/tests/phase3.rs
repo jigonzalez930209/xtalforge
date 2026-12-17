@@ -279,6 +279,13 @@ fn analysis_porosity_and_nets() {
         );
     }
     assert!(
+        (0..=3).contains(
+            &value["zeo_channel_dimension"]
+                .as_u64()
+                .expect("channel dimension")
+        )
+    );
+    assert!(
         value["mc_probe_occupiable_volume"].as_f64().expect("POAV")
             >= value["mc_accessible_volume"].as_f64().expect("AV")
     );

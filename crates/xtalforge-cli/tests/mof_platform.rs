@@ -89,6 +89,13 @@ fn mof_pores_returns_native_descriptors() {
             "missing {field}"
         );
     }
+    assert!(
+        (0..=3).contains(
+            &value["descriptors"]["zeo_channel_dimension"]
+                .as_u64()
+                .expect("zeo channel dimension")
+        )
+    );
     assert!(value["descriptors"]["channel_dimension"].is_number());
 }
 
