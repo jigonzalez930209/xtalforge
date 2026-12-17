@@ -106,12 +106,16 @@ the crystal's own radii.
 The `pld`/`pld_voxel` field remains the voxel percolation threshold in 1.x
 (from 2.0 `pld` becomes `df`). The grid supplies ASA, accessible volume, void
 fraction and channel dimension; `monte_carlo_porosity` adds Zeo++-compatible
-`-sa`/`-vol`/`-volpo` estimates beside them. On the same five frameworks the
-worst relative differences from the committed Zeo++ 0.3 Monte-Carlo fixture
-(`-sa 10000` per atom, `-vol`/`-volpo` 100000 cell samples) are 0.51 % ASA,
-1.21 % AV and 0.59 % POAV (2 % limit). The MC estimates currently count every
-probe-accessible region; pocket-excluded channel classification and the
-100-framework CoRE MOF campaign remain open in Tasks 23.2.4 and 24.9.1.
+`-sa`/`-vol`/`-volpo` estimates beside them. On the same five frameworks plus
+the pocket-shell fixture, the worst relative differences from the committed
+Zeo++ 0.3 Monte-Carlo fixture (`-sa 10000` per atom, `-vol`/`-volpo` 100000
+cell samples) are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit). The
+probe-inflated radical Voronoi network classifies percolating channels and
+isolated pockets, so Monte-Carlo ASA/AV/POAV exclude pocket samples, and its
+channel dimensionality matches Zeo++ `-chan 1.2` on all six cases (3 for
+HKUST-1, MOF-5, ZIF-8, UiO-66 and pocket-shell; 1 for MOF-74); the standalone
+`zeo_channel_dimension` helper matches the same values. The 100-framework
+CoRE MOF campaign remains open in Tasks 23.2.4 and 24.9.1.
 
 ## Energy grids and RASPA export
 

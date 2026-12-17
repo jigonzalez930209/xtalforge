@@ -164,13 +164,14 @@ mass (`A / (m * 1.66054) * 1e4`) and per volume (`A / V * 1e4`). These remain
 voxelized estimates that converge from below as the spacing shrinks, exactly
 like the generic distance grid of Task 5.2.
 
-### Monte-Carlo ASA, AV and POAV
+### Monte-Carlo ASA, AV, POAV and channels
 
 `monte_carlo_porosity(structure, radii, &MonteCarloPorosityOptions)` follows
 Zeo++ 0.3 `-sa`, `-vol` and `-volpo` with the equal channel/probe radius form
-(`-sa r r`, `-vol r r`, `-volpo r r`). The default options are probe radius
-1.2 A, 1000 surface directions per atom, 100000 uniform volume samples and
-seed 1. Surface sampling uses a Fibonacci sphere rotated by a seeded random
+(`-sa r r`, `-vol r r`, `-volpo r r`) and reports the `-chan` dimensionality
+of the probe-inflated accessibility network. The default options are probe
+radius 1.2 A, 1000 surface directions per atom, 100000 uniform volume samples
+and seed 1. Surface sampling uses a Fibonacci sphere rotated by a seeded random
 quaternion per atom; each probe-expanded atom sphere is tested against its
 expanded-sphere neighbours. Volume samples are classified by the exact
 periodic distance to each atom surface: points outside the expanded spheres
@@ -182,15 +183,35 @@ enumerate the admitted integer images, so skew cells are exact. Every random
 choice comes from a local SplitMix64 stream, with no thread or platform
 dependence.
 
+Channel classification builds a second radical Voronoi network with atom
+radii increased by the probe radius. Nodes and edges whose clearance is at
+most zero are pruned; each connected component whose directed periodic edges
+carry linearly independent integer lattice cycles has dimension 1 to 3 and is
+a percolating channel, while a component with no non-zero cycle is an
+isolated pocket. Surface and volume samples are mapped to their power-cell
+owner atom and nearest-image sample ray; a sample is channel-accessible only
+when a surviving node of that cell lies outside the sampling sphere, forms a
+viable ray to the sample, and belongs to a percolating component. Isolated
+cavities are therefore excluded from Monte-Carlo ASA, AV and POAV. Weighted
+sites with an empty power cell stay in the tessellation as zero-volume
+placeholders so atom indices remain aligned.
+
 `PorosityReport` carries `mc_accessible_surface_area`, `mc_asa_per_mass`,
-`mc_accessible_volume`, `mc_probe_occupiable_volume` and `mc_pov_per_mass`
-beside the grid fields; `PoreDescriptors` carries `mc_asa_m2_g`,
-`mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
-`mc_probe_occupiable_volume` and `mc_pov_per_mass`, and the CLI, Python and
-WASM outputs expose the same JSON field names. Against Zeo++ 0.3 on HKUST-1,
-MOF-5, ZIF-8, MOF-74 and UiO-66 with the Zeo radius table (reference run with
-`-sa 1.2 1.2 10000`, `-vol`/`-volpo` with 100000 samples), the worst relative
-differences are 0.51 % for ASA, 1.21 % for AV and 0.59 % for POAV against the
-2 % tolerance (`zeo_pores.rs`, `tests/reference/mof/zeo_pores.json`).
-Pocket-excluded channel classification and the 100-framework CoRE campaign
-remain open in Task 24.9.1.
+`mc_accessible_volume`, `mc_probe_occupiable_volume`, `mc_pov_per_mass` and
+`zeo_channel_dimension` beside the grid fields; `PoreDescriptors` carries
+`mc_asa_m2_g`, `mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
+`mc_probe_occupiable_volume`, `mc_pov_per_mass` and `zeo_channel_dimension`,
+and the CLI, Python and WASM outputs expose the same JSON field names.
+`zeo_channel_dimension(structure, radii, probe_radius)` returns the same
+Zeo++ `-chan` dimensionality (0 to 3) from the probe-thresholded radical
+Voronoi graph. Against Zeo++ 0.3 on HKUST-1, MOF-5, ZIF-8, MOF-74, UiO-66 and
+the pocket-shell fixture with the Zeo radius table (reference run with
+`-sa 1.2 1.2 10000`, `-vol`/`-volpo` with 100000 samples and `-chan 1.2`),
+the worst relative differences are 0.51 % for ASA, 1.21 % for AV and 0.59 %
+for POAV against the 2 % tolerance, and every channel dimensionality matches
+(3 for HKUST-1, MOF-5, ZIF-8, UiO-66 and pocket-shell; 1 for MOF-74). The
+pocket-shell structure surrounds an isolated cavity: its Monte-Carlo AV and
+POAV exclude that pocket and match Zeo++ within 0.30 %. Both the MC
+classification and `zeo_channel_dimension` are asserted in `zeo_pores.rs`
+against `tests/reference/mof/zeo_pores.json`. The 100-framework CoRE campaign
+remains open in Task 24.9.1.

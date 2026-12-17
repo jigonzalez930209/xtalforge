@@ -21,7 +21,9 @@ atom. The radical (power) variant replaces the bisector by
 
 so `|x - r_i|^2 - R_i^2 <= |x - r_j|^2 - R_j^2` for spheres of radius `R`.
 `radical_voronoi` takes one non-negative radius per P1 atom; zero radii
-reproduce the ordinary tessellation. The half-spaces are clipped from a large cube face by face
+reproduce the ordinary tessellation, and a weighted site whose power cell is
+empty keeps a zero-volume placeholder cell so atom indices stay aligned. The
+half-spaces are clipped from a large cube face by face
 (`xtalforge_core::polyhedron`); every new cap face is ordered around the plane
 normal. The volume follows from the signed tetrahedra of the outward faces,
 and the solid angle of a face is `area * cos(theta) / d^2`. Face planes are

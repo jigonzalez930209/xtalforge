@@ -100,11 +100,16 @@ That table describes the voxel grid at 0.35 A. The `PorosityReport` and
 `PoreDescriptors` now also carry `di`, `df` and `dif` from
 `zeo_pore_geometry` (radical Voronoi network): on the five prepared MOFs with
 the Zeo++ 0.3 radii those fields match `network -res` within 1.4e-5 A for all
-three diameters. The grid's `pore_limiting_diameter` remains the voxel
-threshold in 1.x (explicitly `pore_limiting_diameter_voxel`), and its
-accessible volume/area remain voxel counts rather than Zeo++'s union of probe
-spheres; use `run_zeo`/`parse_zeo_channels` for external Zeo++ runs, or the
-new `di`/`df`/`dif` fields for native radical-Voronoi diameters.
+three diameters. `monte_carlo_porosity` adds Zeo++-style `-sa`/`-vol`/`-volpo`
+Monte-Carlo ASA, AV and POAV and a probe-inflated channel classification;
+`PorosityReport.zeo_channel_dimension`, `PoreDescriptors.zeo_channel_dimension`
+and `zeo_channel_dimension` report the Zeo++ `-chan` dimensionality while
+isolated pockets are excluded from the Monte-Carlo samples. The grid's
+`pore_limiting_diameter` remains the voxel threshold in 1.x (explicitly
+`pore_limiting_diameter_voxel`), and its accessible volume/area remain voxel
+counts rather than Zeo++'s union of probe spheres; use
+`run_zeo`/`parse_zeo_channels` for external Zeo++ runs, or the
+`di`/`df`/`dif` and `mc_*` fields for native results.
 
 Cost is `prod(round(L_i / spacing)) * N_atoms`: every sample is compared with
 every atom, which is exact but meant for small and medium cells. The grid
