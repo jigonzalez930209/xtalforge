@@ -46,6 +46,13 @@ fn mof_check_and_pores_return_json() {
     ] {
         assert!(pores["descriptors"][field].is_number(), "missing {field}");
     }
+    assert!(
+        (0..=3).contains(
+            &pores["descriptors"]["zeo_channel_dimension"]
+                .as_u64()
+                .expect("zeo channel dimension")
+        )
+    );
 }
 
 #[wasm_bindgen_test]

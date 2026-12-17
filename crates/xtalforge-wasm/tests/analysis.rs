@@ -44,6 +44,11 @@ fn analysis_exports() {
             "missing {field}"
         );
     }
+    assert!(
+        property(&metrics, "zeo_channel_dimension")
+            .as_f64()
+            .is_some_and(|value| (0.0..=3.0).contains(&value))
+    );
     let cgd =
         "CRYSTAL\nNAME pcu\nGROUP P1\nNODE A 6 0 0 0\nNODE B 6 0.5 0 0\nEDGE 0 0 0 0.5 0 0\nEND\n";
     let nets = net_invariants_info(cgd, 0.01).expect("nets");

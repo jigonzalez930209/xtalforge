@@ -95,6 +95,7 @@ fn structure_handle_and_typed_buffers() {
         "mc_accessible_volume",
         "mc_probe_occupiable_volume",
         "mc_pov_per_mass",
+        "zeo_channel_dimension",
     ] {
         let value = js_sys::Reflect::get(&porosity, &wasm_bindgen::JsValue::from_str(field))
             .expect("porosity field");
