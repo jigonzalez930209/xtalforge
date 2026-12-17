@@ -248,6 +248,11 @@ impl Structure {
             "mc_pov_per_mass",
             JsValue::from_f64(report.mc_pov_per_mass),
         );
+        set(
+            &object,
+            "zeo_channel_dimension",
+            JsValue::from_f64(report.zeo_channel_dimension as f64),
+        );
         Ok(object.into())
     }
 
