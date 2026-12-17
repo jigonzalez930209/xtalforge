@@ -45,12 +45,13 @@ use crate::progress::RunControl;
 
 mod monte_carlo;
 mod percolation;
+mod pore_channels;
 mod pore_network;
 mod porosity;
 
 pub use monte_carlo::{MonteCarloPorosity, MonteCarloPorosityOptions, monte_carlo_porosity};
 pub use percolation::Percolation;
-pub use pore_network::{ZeoPoreGeometry, zeo_pore_geometry};
+pub use pore_network::{ZeoPoreGeometry, zeo_channel_dimension, zeo_pore_geometry};
 pub use porosity::{PorosityOptions, PorosityReport, porosity_report};
 
 /// Grid samples above which a distance grid is refused.

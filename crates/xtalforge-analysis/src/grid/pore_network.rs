@@ -5,18 +5,20 @@
 //! clearance from the generating atom centres. The largest free sphere is the
 //! maximum bottleneck of a non-zero lattice cycle in that graph.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
-use xtalforge_core::{Error, P1Cell, Structure, radical_voronoi};
+use xtalforge_core::{Error, Structure};
+
+use super::pore_channels::{build_network, channel_info};
 
 /// Spheres within this Cartesian distance are one Voronoi network node,
 /// matching Zeo++ 0.3 `VOR_NODE_MERGE_THRESHOLD`.
-const MERGE_TOLERANCE: f64 = 0.02;
+pub(super) const MERGE_TOLERANCE: f64 = 0.02;
 /// Smallest search cutoff tried when building the periodic tessellation.
-const MIN_CUTOFF: f64 = 3.0;
+pub(super) const MIN_CUTOFF: f64 = 3.0;
 /// Largest search cutoff tried before declaring the cell unbounded.
-const MAX_CUTOFF: f64 = 128.0;
+pub(super) const MAX_CUTOFF: f64 = 128.0;
 
 /// Zeo++ `-res` pore diameters (Angstrom).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -65,10 +67,11 @@ pub fn zeo_pore_geometry(
         }
         atom_radii.push(radius);
     }
-    let (nodes, raw_edges) = build_network(structure, &p1, &atom_radii)?;
-    let node_radii: Vec<f64> = nodes.iter().map(|node| node.radius).collect();
-    let mut edges = Vec::with_capacity(raw_edges.len());
-    for ((from, to, shift), radius) in raw_edges {
+    let network = build_network(structure, &p1, &atom_radii)?;
+    let edges_map = network.edges;
+    let node_radii: Vec<f64> = network.nodes.iter().map(|node| node.radius).collect();
+    let mut edges = Vec::with_capacity(edges_map.len());
+    for ((from, to, shift), radius) in edges_map {
         let Some(&from_radius) = node_radii.get(from) else {
             continue;
         };
@@ -101,217 +104,6 @@ pub fn zeo_pore_geometry(
     })
 }
 
-fn closed_tessellation(
-    structure: &Structure,
-    p1: &P1Cell,
-    radii: &[f64],
-) -> Result<xtalforge_core::VoronoiReport, Error> {
-    let volume = p1.lattice.volume().abs();
-    let matrix = p1.lattice.matrix();
-    let longest = matrix.iter().map(|row| norm(*row)).fold(0.0_f64, f64::max);
-    let mut cutoff = (0.5 * longest).max(MIN_CUTOFF);
-    loop {
-        let report = radical_voronoi(structure, cutoff, radii)?;
-        if (report.total_volume - volume).abs() <= 1e-6 * volume.max(1.0) {
-            return Ok(report);
-        }
-        cutoff *= 1.2;
-        if cutoff > MAX_CUTOFF {
-            return Err(Error::InvalidInput(format!(
-                "the radical Voronoi cell did not close within {MAX_CUTOFF} Angstrom"
-            )));
-        }
-    }
-}
-
-type EdgeMap = BTreeMap<(usize, usize, [i32; 3]), f64>;
-
-#[derive(Debug, Clone, Copy)]
-struct NetworkNode {
-    frac: [f64; 3],
-    radius: f64,
-}
-
-#[derive(Debug, Clone, Copy)]
-struct Occurrence {
-    node: usize,
-    image: [i32; 3],
-    local: [f64; 3],
-}
-
-fn add(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
-    let [ax, ay, az] = a;
-    let [bx, by, bz] = b;
-    [ax + bx, ay + by, az + bz]
-}
-
-fn sub(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
-    let [ax, ay, az] = a;
-    let [bx, by, bz] = b;
-    [ax - bx, ay - by, az - bz]
-}
-
-fn norm(value: [f64; 3]) -> f64 {
-    let [x, y, z] = value;
-    (x * x + y * y + z * z).sqrt()
-}
-
-fn distance_to_segment(point: [f64; 3], start: [f64; 3], end: [f64; 3]) -> f64 {
-    let direction = sub(end, start);
-    let length_squared = norm(direction).powi(2);
-    if length_squared <= 1e-30 {
-        return norm(sub(point, start));
-    }
-    let [rx, ry, rz] = sub(point, start);
-    let [dx, dy, dz] = direction;
-    let parameter = ((rx * dx + ry * dy + rz * dz) / length_squared).clamp(0.0, 1.0);
-    norm(sub(
-        point,
-        add(start, [dx * parameter, dy * parameter, dz * parameter]),
-    ))
-}
-
-fn wrapped_frac(frac: [f64; 3]) -> [f64; 3] {
-    frac.map(|value| value.rem_euclid(1.0))
-}
-
-fn quantization_bins(p1: &P1Cell, tolerance: f64) -> [i64; 3] {
-    p1.lattice.inverse().map(|row| {
-        let length = norm(row);
-        if length <= 0.0 {
-            1
-        } else {
-            ((1.0 / (length * tolerance)).floor() as i64).clamp(1, 1_000_000)
-        }
-    })
-}
-
-fn bin_key(frac: [f64; 3], bins: [i64; 3]) -> [i64; 3] {
-    let [x, y, z] = frac;
-    let [bx, by, bz] = bins;
-    [
-        ((x * bx as f64).floor() as i64).rem_euclid(bx),
-        ((y * by as f64).floor() as i64).rem_euclid(by),
-        ((z * bz as f64).floor() as i64).rem_euclid(bz),
-    ]
-}
-
-fn find_or_insert_node(
-    nodes: &mut Vec<NetworkNode>,
-    bins: &mut HashMap<[i64; 3], Vec<usize>>,
-    p1: &P1Cell,
-    frac: [f64; 3],
-    radius: f64,
-    quantization: [i64; 3],
-) -> usize {
-    let key = bin_key(frac, quantization);
-    let [k0, k1, k2] = key;
-    let [b0, b1, b2] = quantization;
-    let mut nearest: Option<(f64, usize)> = None;
-    for dz in -1..=1 {
-        for dy in -1..=1 {
-            for dx in -1..=1 {
-                let probe = [
-                    (k0 + dx).rem_euclid(b0),
-                    (k1 + dy).rem_euclid(b1),
-                    (k2 + dz).rem_euclid(b2),
-                ];
-                let Some(candidates) = bins.get(&probe) else {
-                    continue;
-                };
-                for &candidate in candidates {
-                    let Some(node) = nodes.get(candidate) else {
-                        continue;
-                    };
-                    let delta = sub(frac, node.frac);
-                    let rounded = delta.map(f64::round);
-                    let distance = norm(p1.lattice.to_cart(sub(delta, rounded)));
-                    if distance <= MERGE_TOLERANCE
-                        && nearest.is_none_or(|(best, _)| distance < best)
-                    {
-                        nearest = Some((distance, candidate));
-                    }
-                }
-            }
-        }
-    }
-    if let Some((_, candidate)) = nearest {
-        if let Some(node) = nodes.get_mut(candidate) {
-            node.radius = node.radius.min(radius);
-        }
-        return candidate;
-    }
-    let candidate = nodes.len();
-    nodes.push(NetworkNode { frac, radius });
-    bins.entry(key).or_default().push(candidate);
-    candidate
-}
-
-fn build_network(
-    structure: &Structure,
-    p1: &P1Cell,
-    atom_radii: &[f64],
-) -> Result<(Vec<NetworkNode>, EdgeMap), Error> {
-    let report = closed_tessellation(structure, p1, atom_radii)?;
-    let quantization = quantization_bins(p1, MERGE_TOLERANCE);
-    let mut nodes = Vec::new();
-    let mut bins: HashMap<[i64; 3], Vec<usize>> = HashMap::new();
-    let mut edges: EdgeMap = BTreeMap::new();
-    for cell in &report.cells {
-        let Some(atom) = p1.atoms.get(cell.index) else {
-            continue;
-        };
-        let Some(&atom_radius) = atom_radii.get(cell.index) else {
-            continue;
-        };
-        let mut occurrences = Vec::with_capacity(cell.vertices.len());
-        for vertex in &cell.vertices {
-            let unwrapped = add(atom.frac, p1.lattice.to_frac(*vertex));
-            let frac = wrapped_frac(unwrapped);
-            let clearance = (norm(*vertex) - atom_radius).max(0.0);
-            let node =
-                find_or_insert_node(&mut nodes, &mut bins, p1, frac, clearance, quantization);
-            let Some(node_value) = nodes.get(node) else {
-                continue;
-            };
-            let image = sub(unwrapped, node_value.frac).map(|value| value.round() as i32);
-            occurrences.push(Some(Occurrence {
-                node,
-                image,
-                local: *vertex,
-            }));
-        }
-        for edge in &cell.edges {
-            let [first, second] = *edge;
-            let first_occ = occurrences.get(first).copied().flatten();
-            let second_occ = occurrences.get(second).copied().flatten();
-            let (Some(first_occ), Some(second_occ)) = (first_occ, second_occ) else {
-                continue;
-            };
-            let clearance = (distance_to_segment([0.0; 3], first_occ.local, second_occ.local)
-                - atom_radius)
-                .max(0.0);
-            let forward = [
-                second_occ.image[0] - first_occ.image[0],
-                second_occ.image[1] - first_occ.image[1],
-                second_occ.image[2] - first_occ.image[2],
-            ];
-            let backward = [-forward[0], -forward[1], -forward[2]];
-            for (from, to, shift) in [
-                (first_occ.node, second_occ.node, forward),
-                (second_occ.node, first_occ.node, backward),
-            ] {
-                edges
-                    .entry((from, to, shift))
-                    .and_modify(|radius: &mut f64| *radius = radius.min(clearance))
-                    .or_insert(clearance);
-            }
-        }
-    }
-    Ok((nodes, edges))
-}
-
-#[derive(Debug, Clone, Copy)]
 struct GraphEdge {
     from: usize,
     to: usize,
@@ -409,6 +201,55 @@ impl PotentialUnion {
         }
         false
     }
+}
+
+/// Computes the Zeo++ `-chan` channel dimensionality (0 to 3) from the
+/// radical Voronoi network at `probe_radius`.
+///
+/// # Errors
+///
+/// Returns [`Error::InvalidInput`] for an invalid or missing radius, a
+/// non-finite or negative probe radius, fewer than two P1 atoms, or an
+/// unclosed tessellation.
+pub fn zeo_channel_dimension(
+    structure: &Structure,
+    radii: &BTreeMap<String, f64>,
+    probe_radius: f64,
+) -> Result<usize, Error> {
+    if !probe_radius.is_finite() || probe_radius < 0.0 {
+        return Err(Error::InvalidInput(format!(
+            "probe radius must be non-negative and finite, got {probe_radius}"
+        )));
+    }
+    let p1 = structure.p1()?;
+    if p1.atoms.len() < 2 {
+        return Err(Error::InvalidInput(
+            "Zeo++ channel geometry needs at least two P1 atoms".to_owned(),
+        ));
+    }
+    let atom_radii = atom_radii(&p1, radii)?;
+    let network = build_network(structure, &p1, &atom_radii)?;
+    Ok(channel_info(&network, probe_radius).channel_dimension)
+}
+
+fn atom_radii(
+    p1: &xtalforge_core::P1Cell,
+    radii: &BTreeMap<String, f64>,
+) -> Result<Vec<f64>, Error> {
+    let mut atom_radii = Vec::with_capacity(p1.atoms.len());
+    for atom in &p1.atoms {
+        let radius = radii.get(&atom.element).copied().ok_or_else(|| {
+            Error::InvalidInput(format!("no radius supplied for element {:?}", atom.element))
+        })?;
+        if !radius.is_finite() || radius < 0.0 {
+            return Err(Error::InvalidInput(format!(
+                "radius for element {:?} must be finite and non-negative, got {radius}",
+                atom.element
+            )));
+        }
+        atom_radii.push(radius);
+    }
+    Ok(atom_radii)
 }
 
 fn maximum_free_radius(edges: &[GraphEdge], node_count: usize) -> f64 {

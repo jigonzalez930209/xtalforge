@@ -142,6 +142,7 @@ impl PorosityOptions {
             mc_accessible_volume: mc.accessible_volume,
             mc_probe_occupiable_volume: mc.probe_occupiable_volume,
             mc_pov_per_mass: mc.probe_occupiable_volume * CM3_PER_A3 / grams,
+            zeo_channel_dimension: mc.channel_dimension,
         })
     }
 }
@@ -198,6 +199,9 @@ pub struct PorosityReport {
     pub mc_probe_occupiable_volume: f64,
     /// Monte-Carlo POAV per cell mass, in cubic centimetres per gram.
     pub mc_pov_per_mass: f64,
+    /// Largest Zeo++ `-chan` channel dimensionality (0 to 3) at the probe
+    /// radius.
+    pub zeo_channel_dimension: usize,
 }
 
 /// Builds a distance grid and returns its Zeo++-style porosity quantities.

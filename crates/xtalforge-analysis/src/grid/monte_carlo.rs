@@ -14,9 +14,11 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure};
 
+mod access;
 mod bvh;
 mod metric;
 
+use access::AccessNetwork;
 use bvh::PeriodicBvh;
 use metric::{Metric, add, scale, sub};
 
@@ -58,6 +60,8 @@ pub struct MonteCarloPorosity {
     pub accessible_volume: f64,
     /// Probe-occupiable volume in cubic Angstrom per cell.
     pub probe_occupiable_volume: f64,
+    /// Largest Zeo++ channel dimensionality (0 to 3) at the probe radius.
+    pub channel_dimension: usize,
 }
 
 /// Computes Monte-Carlo ASA, AV and POAV with Zeo++ sphere-union semantics.
@@ -97,20 +101,35 @@ pub fn monte_carlo_porosity(
     let metric = Metric::new(p1.lattice);
     let cell_volume = p1.lattice.volume().abs();
     let probe = options.probe_radius;
+    let has_zero_occupancy = p1.atoms.iter().any(|atom| atom.occupancy <= 0.0);
+    let access = if p1.atoms.len() >= 2 && !has_zero_occupancy {
+        Some(AccessNetwork::build(structure, &p1, radii, probe)?)
+    } else {
+        None
+    };
     let mut rng = SplitMix64::new(options.seed);
     let accessible_surface_area = sample_surface(
         &atoms,
         &metric,
         probe,
         options.surface_samples_per_atom,
+        access.as_ref(),
         &mut rng,
     );
-    let (accessible_fraction, poav_fraction) =
-        sample_volume(&atoms, &metric, probe, options.volume_samples, &mut rng);
+    let (accessible_fraction, poav_fraction) = sample_volume(
+        &atoms,
+        &metric,
+        probe,
+        options.volume_samples,
+        access.as_ref(),
+        &mut rng,
+    );
+    let channel_dimension = access.as_ref().map_or(0, AccessNetwork::channel_dimension);
     Ok(MonteCarloPorosity {
         accessible_surface_area,
         accessible_volume: accessible_fraction * cell_volume,
         probe_occupiable_volume: poav_fraction * cell_volume,
+        channel_dimension,
     })
 }
 
@@ -156,6 +175,7 @@ fn sample_surface(
     metric: &Metric,
     probe: f64,
     samples_per_atom: u32,
+    access: Option<&AccessNetwork>,
     rng: &mut SplitMix64,
 ) -> f64 {
     let mut area = 0.0_f64;
@@ -175,7 +195,8 @@ fn sample_surface(
         let mut accessible = 0u32;
         for index in 0..samples_per_atom {
             let direction = rotate(rotation, fibonacci_direction(index, samples_per_atom));
-            let sample = add(atom.frac, metric.to_frac(scale(direction, first_radius)));
+            let frac_disp = metric.to_frac(scale(direction, first_radius));
+            let sample = add(atom.frac, frac_disp);
             let mut free = true;
             for &j in &neighbours {
                 let Some(other) = atoms.get(j) else {
@@ -185,6 +206,12 @@ fn sample_surface(
                 if clearance < probe - OVERLAP_TOLERANCE {
                     free = false;
                     break;
+                }
+            }
+            if free && let Some(network) = access {
+                let (delta_cart, sampling_radius) = metric.nearest_vector(frac_disp);
+                if !network.accessible(i, delta_cart, sampling_radius) {
+                    free = false;
                 }
             }
             if free {
@@ -202,6 +229,7 @@ fn sample_volume(
     metric: &Metric,
     probe: f64,
     samples: u32,
+    access: Option<&AccessNetwork>,
     rng: &mut SplitMix64,
 ) -> (f64, f64) {
     let mut accessible_points: Vec<([f64; 3], f64)> = Vec::new();
@@ -209,15 +237,44 @@ fn sample_volume(
     for _ in 0..samples {
         let point = [rng.uniform(), rng.uniform(), rng.uniform()];
         let mut clearance = f64::INFINITY;
-        for atom in atoms {
+        let mut power_best = f64::INFINITY;
+        let mut owner = 0usize;
+        for (index, atom) in atoms.iter().enumerate() {
             let delta = sub(point, atom.frac);
-            if metric.lower_bound(delta) - atom.radius >= clearance {
+            let lower = metric.lower_bound(delta);
+            let need_clearance = lower - atom.radius < clearance;
+            let inflated_sq = access.map_or(0.0, |network| network.inflated_radius_sq(index));
+            let need_power = access.is_some() && lower * lower - inflated_sq < power_best;
+            if !need_clearance && !need_power {
                 continue;
             }
-            clearance = clearance.min(metric.distance(delta) - atom.radius);
+            let distance = metric.distance(delta);
+            if need_clearance {
+                clearance = clearance.min(distance - atom.radius);
+            }
+            if need_power {
+                let power = distance * distance - inflated_sq;
+                if power < power_best {
+                    power_best = power;
+                    owner = index;
+                }
+            }
         }
         if clearance >= probe - OVERLAP_TOLERANCE {
-            accessible_points.push((point, clearance));
+            let channel_accessible = match access {
+                Some(network) => match atoms.get(owner) {
+                    Some(atom) => {
+                        let (delta_cart, sampling_radius) =
+                            metric.nearest_vector(sub(point, atom.frac));
+                        network.accessible(owner, delta_cart, sampling_radius)
+                    }
+                    None => true,
+                },
+                None => true,
+            };
+            if channel_accessible {
+                accessible_points.push((point, clearance));
+            }
         } else if clearance > 0.0 {
             shell_points.push(point);
         }
