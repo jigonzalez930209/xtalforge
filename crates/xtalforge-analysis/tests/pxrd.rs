@@ -133,7 +133,8 @@ fn silicon_111_matches_the_hand_calculation() {
 
 #[test]
 fn diamond_systematic_absences_are_absent() {
-    let pattern = calculate_pxrd(&silicon(), &PxrdOptions::default()).unwrap();
+    let options = PxrdOptions::default().with_radiation(Radiation::CuKa1);
+    let pattern = calculate_pxrd(&silicon(), &options).unwrap();
     for absent in [[2, 0, 0], [0, 2, 0], [0, 0, 2], [2, 2, 2]] {
         assert!(
             reflection(&pattern, absent).is_none(),
