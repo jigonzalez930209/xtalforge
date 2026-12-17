@@ -23,10 +23,16 @@ essential release, then `0.x.y`).
   `-vol` and `-volpo` estimates are now exposed by `monte_carlo_porosity`
   (`MonteCarloPorosityOptions`, `MonteCarloPorosity`) and as `mc_*` fields on
   `PorosityReport`, `PoreDescriptors` and the CLI/Python/WASM `porosity` and
-  `mof pores` outputs; against Zeo++ 0.3 on the same five MOFs the worst
-  relative errors are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit).
-  Pocket-excluded channel classification, the 100-framework CoRE comparison
-  and the 2.0 default-name change remain open. Experimental benchmark LCD
+  `mof pores` outputs; against Zeo++ 0.3 on the five MOFs and the pocket-shell
+  fixture the worst relative errors are 0.51 % ASA, 1.21 % AV and 0.59 % POAV
+  (2 % limit). Probe-inflated radical Voronoi channel classification excludes
+  isolated pockets from the Monte-Carlo samples and exposes exact Zeo++
+  `-chan` dimensionality as `zeo_channel_dimension` on `PorosityReport`,
+  `PoreDescriptors` and every surface, plus the Rust
+  `zeo_channel_dimension` helper; the fixture matches Zeo++ on all six cases.
+  `radical_voronoi` keeps weighted sites with empty power cells as
+  zero-volume placeholder cells. The 100-framework CoRE comparison and the
+  2.0 default-name change remain open. Experimental benchmark LCD
   values were refreshed from the exact network where the old grid search
   differed (ZIF-8 11.70 A, MOF-74 11.57 A, MFI 6.40 A, LTA 10.56 A, FAU
   10.64 A, SOD 0.92 A).
