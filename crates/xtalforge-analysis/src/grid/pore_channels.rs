@@ -1,7 +1,7 @@
 //! Radical Voronoi network construction and Zeo++ channel classification
 //! (Tasks 23.2.4 and 24.9.1).
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 
 use xtalforge_core::{Error, P1Cell, Structure, radical_voronoi};
 
@@ -15,13 +15,29 @@ fn closed_tessellation(
     let volume = p1.lattice.volume().abs();
     let matrix = p1.lattice.matrix();
     let longest = matrix.iter().map(|row| norm(*row)).fold(0.0_f64, f64::max);
+    let max_radius = radii.iter().copied().fold(0.0_f64, f64::max);
     let mut cutoff = (0.5 * longest).max(MIN_CUTOFF);
     loop {
         let report = radical_voronoi(structure, cutoff, radii)?;
-        if (report.total_volume - volume).abs() <= 1e-6 * volume.max(1.0) {
+        let max_vertex = report
+            .cells
+            .iter()
+            .flat_map(|cell| cell.vertices.iter())
+            .map(|vertex| norm(*vertex))
+            .fold(0.0_f64, f64::max);
+        let needed = max_vertex + (max_vertex * max_vertex + max_radius * max_radius).sqrt();
+        let volume_ok = (report.total_volume - volume).abs() <= 1e-6 * volume.max(1.0);
+        if volume_ok && cutoff + 1e-9 >= needed {
             return Ok(report);
         }
-        cutoff *= 1.2;
+        let mut next = cutoff * 1.2;
+        if next < needed && needed.is_finite() {
+            next = needed * 1.001;
+        }
+        if next <= cutoff {
+            next = cutoff * 1.2;
+        }
+        cutoff = next;
         if cutoff > MAX_CUTOFF {
             return Err(Error::InvalidInput(format!(
                 "the radical Voronoi cell did not close within {MAX_CUTOFF} Angstrom"
@@ -30,7 +46,36 @@ fn closed_tessellation(
     }
 }
 
-pub(super) type EdgeMap = BTreeMap<(usize, usize, [i32; 3]), f64>;
+#[derive(Debug, Clone, Default)]
+pub(super) struct EdgeMap {
+    entries: Vec<((usize, usize, [i32; 3]), f64)>,
+    index: HashMap<(usize, usize, [i32; 3]), usize>,
+}
+
+impl EdgeMap {
+    fn new() -> Self {
+        Self::default()
+    }
+
+    fn insert_min(&mut self, key: (usize, usize, [i32; 3]), radius: f64) {
+        if let Some(&position) = self.index.get(&key) {
+            if let Some(entry) = self.entries.get_mut(position) {
+                entry.1 = entry.1.min(radius);
+            }
+        } else {
+            self.index.insert(key, self.entries.len());
+            self.entries.push((key, radius));
+        }
+    }
+
+    pub(super) fn iter(&self) -> impl Iterator<Item = &((usize, usize, [i32; 3]), f64)> {
+        self.entries.iter()
+    }
+
+    pub(super) fn len(&self) -> usize {
+        self.entries.len()
+    }
+}
 
 #[derive(Debug, Clone, Copy)]
 pub(super) struct NetworkNode {
@@ -89,14 +134,19 @@ fn wrapped_frac(frac: [f64; 3]) -> [f64; 3] {
 }
 
 fn quantization_bins(p1: &P1Cell, tolerance: f64) -> [i64; 3] {
-    p1.lattice.inverse().map(|row| {
-        let length = norm(row);
-        if length <= 0.0 {
-            1
-        } else {
-            ((1.0 / (length * tolerance)).floor() as i64).clamp(1, 1_000_000)
+    let inverse = p1.lattice.inverse();
+    let mut bins = [1_i64; 3];
+    for (axis, slot) in bins.iter_mut().enumerate() {
+        let mut bound = 0.0_f64;
+        for row in &inverse {
+            bound += row.get(axis).copied().unwrap_or(0.0).abs();
         }
-    })
+        if bound > 0.0 {
+            *slot = (1.0 / (bound * tolerance)).floor() as i64;
+            *slot = (*slot).clamp(1, 1_000_000);
+        }
+    }
+    bins
 }
 
 fn bin_key(frac: [f64; 3], bins: [i64; 3]) -> [i64; 3] {
@@ -138,8 +188,12 @@ fn find_or_insert_node(
                     };
                     let delta = sub(frac, node.frac);
                     let rounded = delta.map(f64::round);
-                    let distance = norm(p1.lattice.to_cart(sub(delta, rounded)));
-                    if distance <= MERGE_TOLERANCE
+                    let cartesian = p1.lattice.to_cart(sub(delta, rounded));
+                    let within = cartesian
+                        .iter()
+                        .all(|value| value.abs() < MERGE_TOLERANCE);
+                    let distance = norm(cartesian);
+                    if within
                         && nearest.is_none_or(|(best, _)| distance < best)
                     {
                         nearest = Some((distance, candidate));
@@ -169,7 +223,7 @@ pub(super) fn build_network(
     let quantization = quantization_bins(p1, MERGE_TOLERANCE);
     let mut nodes = Vec::new();
     let mut bins: HashMap<[i64; 3], Vec<usize>> = HashMap::new();
-    let mut edges: EdgeMap = BTreeMap::new();
+    let mut edges = EdgeMap::new();
     let mut cell_nodes: Vec<Vec<(usize, [f64; 3])>> = vec![Vec::new(); p1.atoms.len()];
     for cell in &report.cells {
         let Some(atom) = p1.atoms.get(cell.index) else {
@@ -217,12 +271,26 @@ pub(super) fn build_network(
                 (first_occ.node, second_occ.node, forward),
                 (second_occ.node, first_occ.node, backward),
             ] {
-                edges
-                    .entry((from, to, shift))
-                    .and_modify(|radius: &mut f64| *radius = radius.min(clearance))
-                    .or_insert(clearance);
+                edges.insert_min((from, to, shift), clearance);
             }
         }
+    }
+    if let Ok(path) = std::env::var("HA_NET_DUMP") {
+        let mut text = String::new();
+        for (index, node) in nodes.iter().enumerate() {
+            let cart = p1.lattice.to_cart(node.frac);
+            text.push_str(&format!(
+                "N {index} {:.12} {:.12} {:.12} {:.12}\n",
+                cart[0], cart[1], cart[2], node.radius
+            ));
+        }
+        for ((from, to, shift), radius) in edges.iter() {
+            text.push_str(&format!(
+                "E {from} {to} {} {} {} {:.12}\n",
+                shift[0], shift[1], shift[2], radius
+            ));
+        }
+        let _ = std::fs::write(path, text);
     }
     Ok(BuiltNetwork {
         nodes,
@@ -249,15 +317,15 @@ pub(super) fn channel_info(network: &BuiltNetwork, threshold: f64) -> ChannelInf
         .map(|node| node.radius > threshold)
         .collect();
     let mut adjacency: Vec<Vec<(usize, [i32; 3])>> = vec![Vec::new(); count];
-    for (&(from, to, shift), &clearance) in &network.edges {
-        let from_active = active.get(from).copied().unwrap_or(false);
-        let to_active = active.get(to).copied().unwrap_or(false);
-        if clearance > threshold
+    for ((from, to, shift), clearance) in network.edges.iter() {
+        let from_active = active.get(*from).copied().unwrap_or(false);
+        let to_active = active.get(*to).copied().unwrap_or(false);
+        if *clearance > threshold
             && from_active
             && to_active
-            && let Some(list) = adjacency.get_mut(from)
+            && let Some(list) = adjacency.get_mut(*from)
         {
-            list.push((to, shift));
+            list.push((*to, *shift));
         }
     }
     let mut potentials: Vec<Option<[i32; 3]>> = vec![None; count];
