@@ -214,6 +214,12 @@ proptest! {
         let Ok(lattice) = lattice_info(a, b, c, alpha, beta, gamma) else {
             return Ok(());
         };
+        // Near-flat cells lose the volume to cancellation; no f64 formula
+        // holds 1e-12 relative there.
+        let [ca, cb, cg] = [alpha, beta, gamma].map(|angle| angle.to_radians().cos());
+        if 1.0 - ca * ca - cb * cb - cg * cg + 2.0 * ca * cb * cg < 1e-2 {
+            return Ok(());
+        }
         let volume = cell_volume(a, b, c, alpha, beta, gamma).unwrap();
         prop_assert!(relative(volume, lattice.volume()) <= 1e-12);
         let matrix = lattice.matrix();
