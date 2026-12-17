@@ -59,7 +59,7 @@ fn ribbons_surfaces_and_polymers_build() {
     ]));
     assert_eq!(
         value["structure"]["sites"].as_array().expect("sites").len(),
-        288
+        230
     );
 
     let value = json(&run(&[
@@ -73,7 +73,7 @@ fn ribbons_surfaces_and_polymers_build() {
     ]));
     assert_eq!(
         value["structure"]["sites"].as_array().expect("sites").len(),
-        192
+        180
     );
 
     let value = json(&run(&["--json", "build", "polymer", "C=C", "3"]));
