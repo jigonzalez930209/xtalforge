@@ -158,8 +158,8 @@ impl<R: BufRead> XyzStream<R> {
         let info = parse_info(&comment);
         let lattice = info.get("Lattice").and_then(|value| parse_lattice(value));
         let spec = parse_properties(&comment)?;
-        let mut elements = Vec::with_capacity(count);
-        let mut frac = Vec::with_capacity(count);
+        let mut elements = Vec::with_capacity(count.min(1024));
+        let mut frac = Vec::with_capacity(count.min(1024));
         let mut columns: Columns = BTreeMap::new();
         for _ in 0..count {
             let line = self.read_line()?.ok_or_else(|| {

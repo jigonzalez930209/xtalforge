@@ -1,0 +1,1441 @@
+{
+  "generator": "scripts/reference/symmetry/tolerance.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "numpy": "2.5.5",
+    "spglib": "2.8.0"
+  },
+  "command": "python scripts/reference/symmetry/tolerance.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/simple/Al2O3.cif",
+      "sha256": "8f539f0811f51cc1f4fe6e539c5cf0e5d9c4fe9bf4770372424be8ee499e1b2f"
+    },
+    {
+      "path": "tests/corpus/simple/CaF2.cif",
+      "sha256": "ed4fc6d25246923cf64ea4346cefd9f57073d05f00feba581fc5b378666e89a1"
+    },
+    {
+      "path": "tests/corpus/simple/CsCl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/corpus/simple/Cu.cif",
+      "sha256": "65447378bdb758281b86778ccc7af29d1eae8a72890df9ed25f854b304c23aaf"
+    },
+    {
+      "path": "tests/corpus/simple/FAU.cif",
+      "sha256": "3fe25021edebeeb0bc6eed47cf28d41eadd2b52adbf03dabab526655b3dfc858"
+    },
+    {
+      "path": "tests/corpus/simple/Fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/corpus/simple/LTA.cif",
+      "sha256": "bd475f4d336686f31b9369bb8042582e8e57b7e8437eddd85f89b59b8af782fb"
+    },
+    {
+      "path": "tests/corpus/simple/MFI.cif",
+      "sha256": "095009e9c0a35a3e40807269e68b2b0d77ec7dc3dbf3d5d27e97fe806b1e3446"
+    },
+    {
+      "path": "tests/corpus/simple/NaCl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/corpus/simple/SOD.cif",
+      "sha256": "358a483dfc8247a415e38499640e34ee7fa880b38d7b79169d92dee7e9740bc8"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/corpus/simple/SrTiO3.cif",
+      "sha256": "2be22c654ab10ea9958c92d97fd1af9107101f5cbbbaa0337e4dec0766253106"
+    },
+    {
+      "path": "tests/corpus/simple/TiO2.cif",
+      "sha256": "cc2a7010508f50f6cf6f29e82ecdb4ec392f229643a034f88fd69633ced0aae4"
+    },
+    {
+      "path": "tests/corpus/simple/ZnO.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    },
+    {
+      "path": "tests/corpus/simple/diamond.cif",
+      "sha256": "d02f4cba93360019a744fc0d10c9d6375cdf4e17d0558b18459f02f7315c404c"
+    },
+    {
+      "path": "tests/corpus/simple/graphene.cif",
+      "sha256": "fa1b5d317bf3e6c5a32c16e7a37ba64151da600a68a8b81ff293d4466d4c526f"
+    },
+    {
+      "path": "tests/corpus/simple/graphite.cif",
+      "sha256": "35d1661c3131acc9b1c33dad65358d094b93105d6aae711465ac4352ae809748"
+    },
+    {
+      "path": "tests/corpus/simple/quartz.cif",
+      "sha256": "1f25a1829bb47405a6b991ab83c771d3867e77e3d076e93dd326467e4ebd2cc0"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "displacement_A": 1e-06,
+    "symprec_A": 1e-05
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/simple/Al2O3.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.0001,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.0005,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.001,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.005,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.01,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.05,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.1,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.2,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        },
+        {
+          "symprec": 0.5,
+          "number": 167,
+          "hall_number": 460,
+          "international": "R-3c",
+          "max_displacement_A": 1.0478851159751282e-14
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0005,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.001,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.005,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.01,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.05,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.1,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.2,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.5,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/CsCl.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0005,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.001,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.005,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.01,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.05,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.1,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.2,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.5,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Cu.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.0001,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.0005,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.001,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.005,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.01,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.05,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.1,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.2,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        },
+        {
+          "symprec": 0.5,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 5.675884238141847e-16
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/FAU.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.0001,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.0005,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.001,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.005,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.01,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.05,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.1,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.2,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.103630816068576e-14
+        },
+        {
+          "symprec": 0.5,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 2.3634693205988363e-14
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Fe.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0005,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.001,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.005,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.01,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.05,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.1,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.2,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.5,
+          "number": 229,
+          "hall_number": 529,
+          "international": "Im-3m",
+          "max_displacement_A": 0.0
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/LTA.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.0001,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.0005,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.001,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.005,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.01,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.05,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.1,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.2,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        },
+        {
+          "symprec": 0.5,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 3.723317256522704e-15
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/MFI.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.0001,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.0005,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.001,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.005,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.01,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.05,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.1,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.2,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        },
+        {
+          "symprec": 0.5,
+          "number": 62,
+          "hall_number": 292,
+          "international": "Pnma",
+          "max_displacement_A": 1.0321922014794248e-14
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0005,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.001,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.005,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.01,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.05,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.1,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.2,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.5,
+          "number": 225,
+          "hall_number": 523,
+          "international": "Fm-3m",
+          "max_displacement_A": 0.0
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/SOD.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.0001,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.0005,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.001,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.005,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.01,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.05,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.1,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.2,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        },
+        {
+          "symprec": 0.5,
+          "number": 218,
+          "hall_number": 514,
+          "international": "P-43n",
+          "max_displacement_A": 2.7869141141637008e-15
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0005,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.001,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.005,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.01,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.05,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.1,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.2,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.5,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 0.0
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/SrTiO3.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0005,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.001,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.005,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.01,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.05,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.1,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.2,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.5,
+          "number": 221,
+          "hall_number": 517,
+          "international": "Pm-3m",
+          "max_displacement_A": 0.0
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/TiO2.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.0001,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.0005,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.001,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.005,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.01,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.05,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.1,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.2,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        },
+        {
+          "symprec": 0.5,
+          "number": 136,
+          "hall_number": 419,
+          "international": "P4_2/mnm",
+          "max_displacement_A": 1.4425067454911314e-15
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/ZnO.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 36,
+          "hall_number": 176,
+          "international": "Cmc2_1",
+          "max_displacement_A": 7.198019957854739e-16
+        },
+        {
+          "symprec": 0.0001,
+          "number": 36,
+          "hall_number": 176,
+          "international": "Cmc2_1",
+          "max_displacement_A": 7.198019957854739e-16
+        },
+        {
+          "symprec": 0.0005,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.001,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.005,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.01,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.05,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.1,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.2,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        },
+        {
+          "symprec": 0.5,
+          "number": 186,
+          "hall_number": 480,
+          "international": "P6_3mc",
+          "max_displacement_A": 0.0003241699999999643
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/diamond.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.0001,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.0005,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.001,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.005,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.01,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.05,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.1,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.2,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        },
+        {
+          "symprec": 0.5,
+          "number": 227,
+          "hall_number": 525,
+          "international": "Fd-3m",
+          "max_displacement_A": 1.1880449957146766e-15
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/graphene.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 65,
+          "hall_number": 310,
+          "international": "Cmmm",
+          "max_displacement_A": 0.0
+        },
+        {
+          "symprec": 0.0001,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.0005,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.001,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.005,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.01,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.05,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.1,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.2,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        },
+        {
+          "symprec": 0.5,
+          "number": 191,
+          "hall_number": 485,
+          "international": "P6/mmm",
+          "max_displacement_A": 4.9200000000322316e-05
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/graphite.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 40,
+          "hall_number": 197,
+          "international": "Ama2",
+          "max_displacement_A": 1.4901413436518852e-15
+        },
+        {
+          "symprec": 0.0001,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.0005,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.001,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.005,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.01,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.05,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.1,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.2,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        },
+        {
+          "symprec": 0.5,
+          "number": 194,
+          "hall_number": 488,
+          "international": "P6_3/mmc",
+          "max_displacement_A": 2.4640000000161425e-05
+        }
+      ]
+    },
+    {
+      "file": "tests/corpus/simple/quartz.cif",
+      "samples": [
+        {
+          "symprec": 1e-05,
+          "number": 145,
+          "hall_number": 432,
+          "international": "P3_2",
+          "max_displacement_A": 1.3180267128195769e-15
+        },
+        {
+          "symprec": 0.0001,
+          "number": 145,
+          "hall_number": 432,
+          "international": "P3_2",
+          "max_displacement_A": 1.3180267128195769e-15
+        },
+        {
+          "symprec": 0.0005,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.001,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.005,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.01,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.05,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.1,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.2,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        },
+        {
+          "symprec": 0.5,
+          "number": 154,
+          "hall_number": 443,
+          "international": "P3_221",
+          "max_displacement_A": 0.000360256666666627
+        }
+      ]
+    }
+  ]
+}

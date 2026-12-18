@@ -1,0 +1,112 @@
+{
+  "generator": "scripts/reference/materials/engine_jobs.py",
+  "tool_versions": {
+    "shellcheck": "0.11.0",
+    "shellcheck-py": "0.11.0.1",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/engine_jobs.py",
+  "inputs": [
+    {
+      "path": "crates/xtalforge-engines/tests/fixtures/engines/failures/missing_pseudopotential.out",
+      "sha256": "4328dcd05505d0318acd1772876f331a71f900b47587a097a519d045869f9893"
+    },
+    {
+      "path": "crates/xtalforge-engines/tests/fixtures/engines/failures/normal.out",
+      "sha256": "09d194c327adcc3722796ea6f6137dd8aab7417317e65498f667649b76182507"
+    },
+    {
+      "path": "crates/xtalforge-engines/tests/fixtures/engines/failures/out_of_memory.out",
+      "sha256": "155badc1759f675bd5b68fce6492adbfb2b32a659758bb2839060a021d7e222c"
+    },
+    {
+      "path": "crates/xtalforge-engines/tests/fixtures/engines/failures/scf_not_converged.out",
+      "sha256": "295922a234ea40a2a634eebed7c27dba2ecbf8512fc07894868a10815629bc63"
+    },
+    {
+      "path": "crates/xtalforge-engines/tests/fixtures/engines/failures/walltime_exceeded.out",
+      "sha256": "ac29cbabcc602619f3b6ae06b985c1e1ed310789ca04f0803253e810b3144f27"
+    },
+    {
+      "path": "crates/xtalforge-engines/tests/fixtures/engines/failures/zbrent.out",
+      "sha256": "1ea9a8a10ce37b5daa7809f8b2a81a287eb03c0b36afdc07187a0ddce1359518"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "exit_code": 0.0
+  },
+  "cases": [
+    {
+      "kind": "script",
+      "name": "slurm-vasp-band",
+      "scheduler": "slurm",
+      "command": "cd work/mof5-band && mpirun -np 4 vasp_std",
+      "queue": "gpu",
+      "nodes": 2,
+      "walltime": "02:30:00",
+      "script": "#!/bin/bash\n#SBATCH --job-name=xtalforge\n#SBATCH --partition=gpu\n#SBATCH --nodes=2\n#SBATCH --time=02:30:00\n#SBATCH --output=job.out\n#SBATCH --error=job.err\nset -euo pipefail\ncd \"${SLURM_SUBMIT_DIR:-$PWD}\"\ncd work/mof5-band && mpirun -np 4 vasp_std\n",
+      "shellcheck_version": "0.11.0",
+      "shellcheck_exit": 0,
+      "shellcheck_output": "",
+      "bash_syntax_exit": 0
+    },
+    {
+      "kind": "script",
+      "name": "pbs-vasp-relax",
+      "scheduler": "pbs",
+      "command": "cd work/mof5-relax && mpirun -np 8 vasp_std",
+      "queue": "workq",
+      "nodes": 1,
+      "walltime": "24:00:00",
+      "script": "#!/bin/bash\n#PBS -N xtalforge\n#PBS -q workq\n#PBS -l nodes=1\n#PBS -l walltime=24:00:00\n#PBS -o job.out\n#PBS -e job.err\nset -euo pipefail\ncd \"${PBS_O_WORKDIR:-$PWD}\"\ncd work/mof5-relax && mpirun -np 8 vasp_std\n",
+      "shellcheck_version": "0.11.0",
+      "shellcheck_exit": 0,
+      "shellcheck_output": "",
+      "bash_syntax_exit": 0
+    },
+    {
+      "kind": "failure",
+      "name": "scf_not_converged",
+      "input": "crates/xtalforge-engines/tests/fixtures/engines/failures/scf_not_converged.out",
+      "text": "DAV:  60    -0.123456   -0.120000   1234   0.100   0.000\nError: SCF not converged after 60 iterations\n",
+      "expected_code": "scf_not_converged"
+    },
+    {
+      "kind": "failure",
+      "name": "zbrent",
+      "input": "crates/xtalforge-engines/tests/fixtures/engines/failures/zbrent.out",
+      "text": "ZBRENT: fatal error in bracketing\nplease rerun with smaller EDIFF, or check your POTIM settings\n",
+      "expected_code": "zbrent"
+    },
+    {
+      "kind": "failure",
+      "name": "walltime_exceeded",
+      "input": "crates/xtalforge-engines/tests/fixtures/engines/failures/walltime_exceeded.out",
+      "text": "slurmstepd: error: *** JOB 42 ON node01 CANCELLED AT 2026-12-10T12:00:00 DUE TO TIME LIMIT ***\n",
+      "expected_code": "walltime_exceeded"
+    },
+    {
+      "kind": "failure",
+      "name": "out_of_memory",
+      "input": "crates/xtalforge-engines/tests/fixtures/engines/failures/out_of_memory.out",
+      "text": "slurmstepd: Detected 1 oom-kill event(s) in StepId=42.batch. Some of your processes may have been killed by the cgroup out-of-memory handler.\n",
+      "expected_code": "out_of_memory"
+    },
+    {
+      "kind": "failure",
+      "name": "missing_pseudopotential",
+      "input": "crates/xtalforge-engines/tests/fixtures/engines/failures/missing_pseudopotential.out",
+      "text": "ERROR: the following species are missing in the POTCAR: Hf\n",
+      "expected_code": "missing_pseudopotential"
+    },
+    {
+      "kind": "failure",
+      "name": "normal",
+      "input": "crates/xtalforge-engines/tests/fixtures/engines/failures/normal.out",
+      "text": "reached required accuracy - stopping structural energy minimisation\nGeneral timing and accounting informations for this job:\n",
+      "expected_code": null
+    }
+  ]
+}

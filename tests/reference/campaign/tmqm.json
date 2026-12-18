@@ -1,0 +1,36 @@
+{
+  "dataset": "tmqm",
+  "scope": "/home/alukard/github/xtalforge/target/campaign/tmqm",
+  "generated": "2026-12-16",
+  "files": 3,
+  "records": 108541,
+  "atoms": 7217465,
+  "failures": 0,
+  "failure_files": [],
+  "failure_cases": [],
+  "checks": {
+    "atom_count": {
+      "checked": 108541,
+      "differences": 0
+    },
+    "stoichiometry": {
+      "checked": 108541,
+      "differences": 0
+    },
+    "ase_composition": {
+      "checked": 108541,
+      "differences": 0
+    },
+    "pymatgen_sample": {
+      "checked": 1000,
+      "differences": 0
+    }
+  },
+  "regressions": [],
+  "seconds": 76.9,
+  "tool_versions": {
+    "ase": "3.29.0",
+    "pymatgen": "2026.10.24",
+    "xtalforge": "1.14.2"
+  }
+}

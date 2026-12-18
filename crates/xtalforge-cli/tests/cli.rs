@@ -237,7 +237,7 @@ fn info_human_and_json() {
         serde_json::from_slice(&output.stdout).expect("stdout must be JSON");
     assert_eq!(value["name"], "NaCl");
     assert_eq!(value["formula"], "Na Cl");
-    assert!((value["density"].as_f64().unwrap() - 0.540_931_879_932_264_1).abs() < 1e-9);
+    assert!((value["density"].as_f64().unwrap() - 0.540_904_106_007_264_7).abs() < 1e-9);
 }
 
 #[test]
@@ -304,4 +304,18 @@ fn fetch_help_lists_the_remote_providers() {
     for provider in ["optimade", "cod", "mp"] {
         assert!(text.contains(provider), "missing {provider} in fetch help");
     }
+}
+
+#[test]
+fn capabilities_reports_the_installation() {
+    let output = run(&["--json", "capabilities"]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(!value["version"].as_str().unwrap_or_default().is_empty());
+    assert!(value["features"].is_object());
+    assert!(
+        value["engines"]
+            .as_array()
+            .is_some_and(|items| !items.is_empty())
+    );
 }

@@ -39,9 +39,11 @@ over a list of groups and reports failures in place.
 
 `layer_groups` returns the 80 layer groups and their Wyckoff tables.
 `generate_layer_crystal` (CLI `generate layer`) uses a slab-shaped cell with a
-20 Å vacuum gap; `generate_rod_crystal` (CLI `generate rod`) uses the
-fourteen-group rod catalogue (identity, inversion, two-, three-, four- and
-six-fold axes and their mirrors) in a wide cell.
+20 Å vacuum gap, places the slab at `z = 1/2` and draws free `z` inside
+`±LAYER_Z_SPAN` (0.15, 6 Å for the default cell). `generate_rod_crystal`
+(CLI `generate rod`) uses the complete 75-rod-group catalogue in
+`crates/xtalforge-generation/data/rod_groups.json` (derived from PyXtal
+1.1.5, MIT) with its Wyckoff affine maps in a wide cell.
 
 ## Molecular crystals
 
@@ -61,23 +63,28 @@ and WASM `random_search_info` use the native UFF calculator.
 
 `evolutionary_search` (CLI `generate evolve`) keeps a population, ranks it by
 energy per atom, and builds children with cut-and-splice crossover in the P1
-cell, a random displacement mutation and a lattice strain. Children are
-relaxed, deduplicated against the population and the best half survives. The
-search stops after `convergence_generations` without a better best energy.
+cell, a random displacement mutation and a lattice strain. Both parents are
+recentred to the cell centre before the cut, and children are rejected when
+they duplicate a parent or an accepted sibling. Children are relaxed and the
+best half survives. The search stops after `convergence_generations` without
+a better best energy.
 
 `search_workflow` (CLI `generate workflow`) emits a valid Phase 16 workflow
 whose `compute` step calls the agent `search` verb. `SearchCheckpoint` plus
 `run_checkpointed` resume a search from a JSON checkpoint; the checkpoint
 stores the options, the completed seed or generation count and the hits.
+Each chunk replays the original seed prefix, so a resumed run ends in exactly
+the same ranked hits as an uninterrupted run.
 
 ## Prototypes
 
 `prototype_library` returns the curated Strukturbericht/AFLOW-label subset in
 `crates/xtalforge-generation/data/prototypes.json` (A1, A2, A3, A4, A15, B1,
-B2, B3, B4, B8, C1, C2, C14, C16, D03, E1, L10, L12, L21) with their lattice
-ratios, Wyckoff letters and ideal free parameters. `build_prototype(label,
-scale)` builds one; CLI `generate prototypes` lists them and `generate
-prototype B1` builds one.
+B2, B3, B4, B8_1, C1, C2, C14, C16, D0_3, E2_1, L1_0, L1_2, L2_1) with their
+lattice ratios, Wyckoff letters and ideal free parameters. The labels use the
+AFLOW spelling; `build_prototype(label, scale)` builds one and still accepts
+the former short aliases (B8, D03, E1, L10, L12, L21). CLI `generate
+prototypes` lists them and `generate prototype B1` builds one.
 
 `identify_prototype(structure)` detects the space group, the sorted
 `(multiplicity, letter)` signature and the stoichiometry, filters the library
@@ -86,8 +93,8 @@ reports the label, the common name, the signature and the RMS.
 
 `substitution_candidates` (CLI `generate substitute`) estimates oxidation
 states with the bond-valence machinery and proposes ions from the embedded
-Shannon radius table with the same charge and a radius within
-`radius_tolerance`.
+Shannon radius table with the same charge and a symmetric relative radius
+difference `|r_to - r_from| / max(r_from, r_to)` within `radius_tolerance`.
 
 ## Hypothetical MOFs
 
@@ -110,6 +117,7 @@ points to slot directions is tried and the smallest RMSD wins.
 |---|---|---|
 | `crates/xtalforge-generation/data/prototypes.json` | 19 prototype entries | Published crystallographic facts and Strukturbericht/AFLOW labels; no AFLOW record copied |
 | `crates/xtalforge-generation/data/ionic_radii.json` | 48 Shannon radii (CN VI) | Shannon (1976), factual values |
+| `crates/xtalforge-generation/data/rod_groups.json` | 75 rod groups with full operation sets and Wyckoff affine maps | Derived from PyXtal 1.1.5 rod-group tables (MIT) |
 
 ## Errors
 
@@ -122,8 +130,7 @@ attempts reports the last rejection reason.
 
 - The generator caps a conventional cell at 400 atoms and a molecular
   asymmetric unit at 400 atoms per copy.
-- The rod catalogue is a documented subset of the 75 rod groups; it is not a
-  complete table.
+- The rod catalogue contains all 75 rod groups from the PyXtal-derived table.
 - The prototype library is a curated subset, not the full AFLOW encyclopedia.
 - The evolutionary crossover is P1 cut-and-splice; it does not enforce a space
   group on the child.

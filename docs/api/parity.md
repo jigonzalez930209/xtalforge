@@ -44,7 +44,7 @@ compares this table with the symbols each surface actually exports.
 | `detect_magnetic_symmetry` | 2 | done | done | done | done | Magnetic groups (Task 2.8.2, experimental); WASM `magnetic_group_info` |
 | `change_setting` | 2 | done | done | done | done | Setting change (Task 2.3.5); WASM `change_setting_info` |
 | `band_path` | 2 | done | done | done | done | Bravais/k-path (Task 2.10.2-2.10.4); WASM `kpath_info` |
-| `molecular_point_group` | 2 | done | done | done | done | Point groups (Task 2.8.3); WASM `pointgroup_info` |
+| `molecular_point_group` | 2 | done | done | done | done | Point groups including linear `C*v`/`D*h` (Tasks 2.8.3 and 24.1.4); WASM `pointgroup_info` |
 | `scene_summary` | 3 | done | done | done | done | View data (Task 3.14.4); CLI `mesh` |
 | `scene_data` | 3 | done | done | done | done | Full scene geometry for a viewer (Task 3.14.4); CLI `mesh --scene` |
 | `mesh_stl` | 3 | done | done | done | done | ASCII STL (Task 3.15.1); CLI `mesh` |
@@ -53,8 +53,21 @@ compares this table with the symbols each surface actually exports.
 | `project_pack` | 3 | done | done | done | done | Project archives (Task 3.7); Rust `write_project`, CLI `project` |
 | `workspace_archive` | 3 | done | n/a | done | done | In-memory workspace (Task 3.12.3); the CLI reads `run.json` directly |
 | `prepare` | 4 | done | done | done | done | Preparation pipeline (Task 4.7); Python `ff_prepare`, WASM `ff_prepare_info` |
+| `ff_energy` | 4 | done | done | done | done | UFF/UFF4MOF or in-process GFN energy (Tasks 4.2, 23.3.3); CLI `ff energy --engine`, Python/WASM `engine` selection; WASM `ff_energy` |
+| `ff_optimize` | 4 | done | done | done | done | FIRE/L-BFGS/minimize (Task 4.5); calculator selection (`uff` or `gfn2` forces) on every surface; WASM `ff_optimize_info` |
+| `ff_charges` | 4 | done | done | done | done | QEq/EQeq charges (Task 4.4); CLI `ff charges`, WASM `ff_charges_info` |
+| `ff_vibrations` | 4 | done | done | done | done | Hessian modes (Task 4.8); calculator selection on every surface; WASM `ff_vibrations_info` |
+| `ff_thermo` | 4 | done | done | done | done | Ideal-gas thermochemistry (Task 4.8); calculator selection on every surface; WASM `ff_thermo_info` |
+| `ff_types` | 4 | done | done | done | done | UFF/UFF4MOF atom types (Task 4.2); CLI `ff types`, WASM `ff_types_info` |
+| `ff_ir` | 4 | done | done | done | done | IR spectrum from charges (Task 19.4); calculator selection on every surface; WASM `ff_ir_info` |
+| `ff_selection_rules` | 4 | done | done | done | done | IR/Raman selection rules from the point group (Task 24.10.9); CLI `ff selection`, WASM `ff_selection_rules_info` |
+| `ff_ir_born` | 4 | done | done | n/a | n/a | Born-charge IR (Task 19.4); recorded exception: Born tensors are external-engine input and Python/WASM expose the QEq `ff_ir` path, while Rust `ir_spectrum_with_born` and CLI `ff ir --born` provide the Born path |
+| `render` | 8 | done | done | n/a | n/a | SVG/PNG renderer (Task 8.2); recorded exception: file rendering stays CLI/Rust (`render`, `render_svg`), Python uses the widget and WASM returns scene buffers |
+| `script` | 3 | done | done | n/a | n/a | JSON command lists (Task 3.9); recorded exception: command replay stays Rust `Document::apply` and CLI `script`, while Python/WASM expose typed object and agent verbs |
+| `trajectory` | 3 | done | done | n/a | n/a | Multi-frame trajectories (Task 3.6); recorded exception: multi-frame file readers stay Rust/CLI, while Python passes frame strings to the widget and WASM works on one structure at a time |
+| `spacegroup` | 2 | done | done | done | done | Space-group catalogue browser with Wyckoff tables and reflection absences (Task 2.12/24.3.8); CLI `spacegroup`, Python `spacegroup`, WASM `spacegroup_info` |
 | `add_hydrogens` | 4 | done | done | done | done | Hydrogen placement (Task 4.6) |
-| `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions |
+| `porosity` | 5 | done | done | done | done | Distance grid (Task 5.2/5.3); Rust `distance_grid`; 17.1.2 adds POV, ASA per mass and percolating directions; 23.2.4 adds radical-Voronoi `di`/`df`/`dif` (`zeo_pore_geometry`), Monte-Carlo `mc_*` ASA/AV/POAV (`monte_carlo_porosity`, `MonteCarloPorosityOptions`) and pocket-excluded `zeo_channel_dimension` (`zeo_channel_dimension`) beside the voxel values |
 | `net_invariants` | 5 | done | done | done | done | Quotient graphs and the full RCSR fingerprint identification (Task 5.6/5.7); Rust `quotient_graph` and `RcsrIndex` |
 | `zeo_parse` | 5 | done | done | done | done | Zeo++ output parser (Task 5.5); Rust `parse_zeo_channels` |
 | `build_graphene` | 6 | done | done | done | done | Carbon builders (Task 6.5); Rust `graphene`, WASM `build_graphene_info` |
@@ -87,7 +100,8 @@ compares this table with the symbols each surface actually exports.
 | `edit_structure` | 9 | done | done | done | done | Site edits and species maps (Task 9.2.3); Rust `replace_species` and the site helpers, Python `edit_structure` |
 | `interpolate` | 9 | done | done | done | done | Matched interpolation (Task 9.2.4); Python `interpolate_structures` |
 | `optimal_supercell` | 9 | done | done | done | done | Cube-like supercell (Task 9.2.5) |
-| `voronoi` | 9 | done | done | done | done | Periodic Voronoi cells (Task 9.3.1) |
+| `voronoi` | 9 | done | done | done | done | Periodic Voronoi cells with polyhedron `edges` (Task 9.3.1/23.2.4); Voro++ validation in 24.4.2 |
+| `radical_voronoi` | 9 | done | done | done | done | Radical (power) Voronoi cells with polyhedron `edges` and zero-volume placeholders for empty power cells (Tasks 24.4.2/23.2.4); CLI `features voronoi --radii` |
 | `coordination` | 9 | done | done | done | done | Coordination shells and shape measures (Task 9.3.2) |
 | `bond_valence_sums` | 9 | done | done | done | done | Bond-valence sums (Task 9.3.3) |
 | `oxidation_states` | 9 | done | done | done | done | Oxidation-state estimation (Task 9.3.3) |
@@ -96,15 +110,16 @@ compares this table with the symbols each surface actually exports.
 | `unique_miller_indices` | 9 | done | done | done | done | Symmetry-unique Miller indices (Task 9.4.1) |
 | `slab_terminations` | 9 | done | done | done | done | All slab terminations (Task 9.4.2); 17.3.2 adds intra-layer cuts and lower-layer adsorption sites |
 | `wulff` | 9 | done | done | done | done | Wulff construction (Task 9.4.3) |
-| `adsorption_sites` | 9 | done | done | done | done | Top, bridge and hollow sites (Task 9.4.4) |
+| `adsorption_sites` | 9 | done | done | done | done | Top, bridge and hollow sites (Task 9.4.4); pymatgen Delaunay network (Task 24.6.10) |
 | `vacancies` | 9 | done | done | done | done | Symmetry-unique vacancies (Task 9.5.1) |
 | `substitutions` | 9 | done | done | done | done | Symmetry-unique substitutions (Task 9.5.1) |
 | `interstitials` | 9 | done | done | done | done | Interstitial candidates (Task 9.5.1) |
-| `orderings` | 9 | done | done | done | done | Ordered decorations ranked by Ewald energy (Task 9.5.2) |
+| `orderings` | 9 | done | done | done | done | Occupancy-rounded ordered decorations ranked by Ewald energy; pymatgen ranking validated (Tasks 9.5.2/24.6.4) |
 | `special_quasirandom` | 9 | done | done | done | done | SQS generation with pair and triplet correlations (Task 9.5.3) |
-| `lattice_matches` | 9 | done | done | done | done | Zur-McGill 2D lattice matching (Task 9.5.4) |
-| `stack_slabs` | 9 | done | done | done | done | Heterostructure stacking (Task 9.5.4) |
-| `elastic_tensor` | 9 | done | done | done | done | Stress finite differences, Voigt-Reuss-Hill moduli (Task 9.6.1) |
+| `multicomponent_sqs` | 23 | done | done | done | done | Multi-species, multi-sublattice SQS with pair, triplet and quadruplet shells (Tasks 19.2.3/23.2.9) |
+| `lattice_matches` | 9 | done | done | done | done | Zur-McGill 2D lattice matching, pymatgen ZSLGenerator parity (Task 9.5.4/24.6.6) |
+| `stack_slabs` | 9 | done | done | done | done | Heterostructure stacking with exact gap, strain and registry (Task 9.5.4/24.6.6) |
+| `elastic_tensor` | 9 | done | done | done | done | Symmetry-reduced and relaxed-ion stress finite differences, Voigt-Reuss-Hill moduli, Born stability and universal anisotropy (Tasks 9.6.1/23.2.7) |
 | `eos_fit` | 9 | done | done | done | done | Birch-Murnaghan, Vinet and Murnaghan fits (Task 9.6.2); Rust `fit_eos`, CLI `features eos` |
 | `convex_hull` | 9 | done | done | done | done | Formation energies and hull distances (Task 9.6.3) |
 | `mof_check` | 10 | done | done | done | done | MOF quality checker (Task 10.1.1); CLI `mof check` |
@@ -113,9 +128,9 @@ compares this table with the symbols each surface actually exports.
 | `mof_charge_balance` | 10 | done | done | done | done | Metal states and charge balance (Task 10.1.4); CLI `mof charge-balance` |
 | `mof_deconstruct` | 10 | done | done | done | done | Building-unit deconstruction and contracted net (Task 10.2.1-10.2.2); CLI `mof deconstruct` |
 | `mof_mofid` | 10 | done | done | done | done | MOFid and MOFkey (Task 10.2.3); CLI `mof mofid` |
-| `mof_open_metal_sites` | 10 | done | done | done | done | Open metal sites (Task 10.2.4); CLI `mof open-metal-sites` |
+| `mof_open_metal_sites` | 10 | done | done | done | done | Open metal sites (Task 10.2.4); CLI `mof open-metal-sites --criterion`; CoRE MOF 2019 criterion validated on the full archive (Task 24.8.3) |
 | `mof_descriptors` | 10 | done | done | done | done | Linker/node/framework descriptors (Task 10.2.5); CLI `mof descriptors` |
-| `mof_pores` | 10 | done | done | done | done | Native PLD, LCD, ASA, AV and channel dimension (Task 10.3.1-10.3.3); CLI `mof pores` |
+| `mof_pores` | 10 | done | done | done | done | Zeo++-matching `di`/`df`/`dif` from radical Voronoi (Task 23.2.4), voxel PLD/ASA/AV, `mc_*` ASA/AV/POAV with pocket exclusion and exact `zeo_channel_dimension` (Tasks 10.3.1-10.3.3/24.9.1); CLI `mof pores` |
 | `mof_guests` | 10 | done | done | done | done | TraPPE guest table (Task 10.4.1); CLI `mof adsorption guests` |
 | `mof_forcefield` | 10 | done | done | done | done | Host UFF/EQeq and guest mixing (Task 10.4.1); CLI `mof adsorption force-field` |
 | `mof_widom` | 10 | done | done | done | done | Widom insertion and Henry coefficient (Task 10.4.2); CLI `mof adsorption widom` |
@@ -145,7 +160,7 @@ compares this table with the symbols each surface actually exports.
 | `structure_from_arrays` | 12 | n/a | n/a | done | done | NumPy/typed-array input (Task 12.2.2); WASM `setPositions` |
 | `typed_results` | 12 | n/a | n/a | done | done | Typed result classes/interfaces (Task 12.1.2/12.3.2); legacy text API keeps loose types |
 | `typed_arrays` | 12 | n/a | n/a | done | done | Positions, cell, scene, PXRD and mesh buffers (Task 12.2.1/12.3.3); Python lists/NumPy |
-| `batch_api` | 12 | n/a | n/a | done | n/a | Python batch helpers (Task 12.2.3); the browser has no filesystem |
+| `batch_api` | 12 | n/a | n/a | done | n/a | Python batch helpers with GIL release and parallel `threads=` (Tasks 12.2.3/23.3.2); the browser has no filesystem |
 | `wasm_worker` | 12 | n/a | n/a | n/a | done | Optional Web Worker wrapper (Task 12.3.4) |
 | `node_entry` | 12 | n/a | n/a | n/a | done | Node file helpers (Task 12.3.4) |
 | `ase_adapter` | 13 | n/a | n/a | done | n/a | ASE Atoms round trip and UFF calculator (Task 13.1.1); Python-only optional package |
@@ -154,11 +169,11 @@ compares this table with the symbols each surface actually exports.
 | `rdkit_adapter` | 13 | n/a | n/a | done | n/a | RDKit molecule exchange (Task 13.1.4); Python-only optional package |
 | `get_symmetry_dataset` | 13 | n/a | n/a | done | n/a | spglib-shaped symmetry dict (Task 13.1.3); Python-only adapter |
 | `interop_formats` | 13 | done | done | done | done | QE, CASTEP, FHI-aims, CP2K, ABINIT, CRYSTAL, mmCIF/PDBx, PDB, OUTCAR, vasprun.xml, MOL2, SDF/MOL and extxyz (Task 13.2) |
-| `optimade_fetch` | 13 | done | done | n/a | done | OPTIMADE query, parse and export (Tasks 13.3.1/13.3.3); CLI `fetch optimade`, WASM `fetch_optimade` |
-| `cod_fetch` | 13 | done | done | n/a | done | COD CIF fetch (Task 13.3.2); CLI `fetch cod`, WASM `fetch_cod` |
-| `materials_project_fetch` | 13 | done | done | n/a | n/a | Materials Project fetch (Task 13.3.2); API-key handling is host-side |
+| `optimade_fetch` | 13 | done | done | n/a | done | OPTIMADE query, parse and export (Tasks 13.3.1/13.3.3); CLI `fetch optimade`, WASM `fetch_optimade`; validated in 24.12.5 |
+| `cod_fetch` | 13 | done | done | n/a | done | COD CIF fetch (Task 13.3.2); CLI `fetch cod`, WASM `fetch_cod`; validated in 24.12.5 |
+| `materials_project_fetch` | 13 | done | done | n/a | n/a | Materials Project fetch (Task 13.3.2); API-key handling is host-side; validated in 24.12.5 |
 | `python_plugins` | 13 | n/a | n/a | done | n/a | `xtalforge.plugins` entry points (Task 13.4.1); Rust registries cover the CLI and agent |
-| `diffraction_profiles` | 14 | done | done | n/a | n/a | Caglioti/pseudo-Voigt/FCJ profiles and single-crystal factors (Task 14.1); native option structs and file writers |
+| `diffraction_profiles` | 14 | done | done | n/a | n/a | Caglioti/pseudo-Voigt/FCJ profiles and single-crystal factors (Task 14.1); native option structs and file writers; anisotropic CIF `U_ij` tensors are site-symmetry projected and rotated (Task 24.5.2); HKLF4 fixed columns `3I4,2F8.2` with terminator; GSAS-II-compatible `pseudo_voigt_value`, `fcj_voigt_value` and `Tch::value` are Rust validation helpers (Task 24.5.12) |
 | `md` | 14 | done | n/a | n/a | n/a | NVE/Langevin/Nose-Hoover/NPT molecular dynamics (Task 14.2.5); host-side trajectory and seed control |
 | `net_contraction` | 14 | done | n/a | n/a | n/a | Structure-to-net contraction, vertex symbols and RCSR search (Task 14.4.2); native graph API |
 | `mesh_export` | 14 | done | done | done | done | OBJ and glTF/GLB with normals (Task 14.4.4) |
@@ -168,7 +183,7 @@ compares this table with the symbols each surface actually exports.
 | `dataset` | 16 | done | n/a | done | n/a | JSON Lines dataset and pandas/polars view (Task 16.3.1); CLI stays file-oriented |
 | `dataset_dedup` | 16 | done | n/a | n/a | n/a | Matcher + fingerprint prefilter (Task 16.3.2); Rust analysis API |
 | `ml_descriptors` | 16 | done | n/a | n/a | n/a | Composition, RDF, Coulomb and SOAP-like arrays (Task 16.3.3); Rust analysis API |
-| `porosity_report` | 17 | done | done | done | done | POV, ASA per mass, percolating directions and PLD from one grid (Task 17.1.2); CLI/Python/WASM extend the existing `porosity` output |
+| `porosity_report` | 17 | done | done | done | done | POV, ASA per mass, percolating directions and voxel PLD from one grid (Task 17.1.2); 23.2.4 adds Zeo++ `di`/`df`/`dif`, Monte-Carlo `mc_*` fields and `zeo_channel_dimension`; CLI/Python/WASM extend the existing `porosity` output |
 | `indexing_agreement` | 17 | done | done | done | done | Cubic/general engine verdict (Task 17.1.7); CLI `powder index --general`, Python `powder_index_agreement`, WASM `powder_index_agreement_info` |
 | `database_fetch` | 17 | done | done | done | done | On-demand CoRE MOF/QMOF download with cache, SHA-256 and offline mode (Task 17.1.4); WASM `fetch_data_bundle` leaves storage to the page |
 | `mof_data` | 17 | done | done | n/a | n/a | Full PORMAKE 0.2.3 bundle behind `mof-data` (Task 17.1.3); Python/WASM leave it off for package size |
@@ -178,9 +193,9 @@ compares this table with the symbols each surface actually exports.
 | `engine_jobs` | 18 | done | done | done | done | Scheduler scripts and failure patterns (Task 18.4); process execution is a host-side exception |
 | `magnetic_moments` | 19 | done | done | done | done | Collinear and vector moments on sites, preserved by P1/supercell/slab (Task 19.1.1); mCIF and the JSON schema |
 | `mcif` | 19 | done | done | done | done | magCIF reader/writer with magnetic operations and moments (Task 19.1.3) |
-| `magnetic_orderings` | 19 | done | done | done | done | Ferro/antiferro/ferri enumeration ranked by magnetic symmetry (Task 19.1.4) |
-| `disorder` | 19 | done | done | done | done | Partial-occupancy groups, composition, density and scattering weights (Task 19.2.1) |
-| `derivative_structures` | 19 | done | done | done | done | HNF supercells and symmetry-distinct decorations (Task 19.2.2) |
+| `magnetic_orderings` | 19 | done | done | done | done | Ferro/antiferro/ferri enumeration ranked by magnetic symmetry; pymatgen enumerator validated (Tasks 19.1.4/24.10.6) |
+| `disorder` | 19 | done | done | done | done | Partial-occupancy groups, composition, density and scattering weights; pymatgen/enumlib parents validated (Tasks 19.2.1/24.6.4) |
+| `derivative_structures` | 19 | done | done | done | done | HNF supercells and symmetry-distinct decorations in occupancy/full/part modes; enumlib and Hart-Forcade counts validated (Tasks 19.2.2/24.6.4) |
 | `neutron_powder` | 19 | done | done | done | done | Nuclear neutron pattern, constant wavelength and TOF (Task 19.3.1) |
 | `magnetic_powder` | 19 | done | done | done | done | Magnetic neutron structure factors from site moments (Task 19.3.2) |
 | `electron_diffraction` | 19 | done | done | done | done | Kinematic SAED with an image buffer (Task 19.3.3) |
@@ -190,7 +205,7 @@ compares this table with the symbols each surface actually exports.
 | `generate_molecule_crystal` | 20 | done | done | done | done | Rigid molecules on Wyckoff positions (Task 20.1.2) |
 | `layer_groups` | 20 | done | done | done | done | The 80 layer groups and their Wyckoff positions (Tasks 2.8.1 and 20.1.3) |
 | `generate_layer_crystal` | 20 | done | done | done | done | Layer generator (Task 20.1.3) |
-| `generate_rod_crystal` | 20 | done | done | done | done | The fourteen-rod-group subset (Task 20.1.3) |
+| `generate_rod_crystal` | 20 | done | done | done | done | Complete 75-rod-group catalogue (Task 20.1.3, validated in 24.11.5) |
 | `random_search` | 20 | done | done | done | done | AIRSS-style relaxation, deduplication and ranking (Task 20.2.1); WASM callers run it in a worker |
 | `evolutionary_search` | 20 | done | done | done | done | Cut-and-splice, mutation and diversity (Task 20.2.2) |
 | `search_workflow` | 20 | done | done | done | done | Checkpointed workflow document and resumable chunks (Task 20.2.3); WASM emits the document, checkpoints stay host-side |
@@ -219,10 +234,8 @@ compares this table with the symbols each surface actually exports.
 | Reading and writing paths, atomic writes | WASM | No filesystem in the browser | String and `Uint8Array` APIs |
 | On-disk workspace of runs | WASM | No filesystem | In-memory workspace exported as a zip |
 | External engines (DFTB+, xtb, Zeo++) and process probes | WASM | No subprocesses in the browser | Native engines (UFF, QEq, EQeq, grid porosity) |
-| In-process GFN0/GFN1/GFN2 (`sci-form` feature) | CLI, Python, WASM | Optional build-time feature whose methods are molecular only; the Rust `Calculator` and the registry listing are the supported surface, and no binding negotiation for the feature exists yet | Rust `quantum::adapter`; CLI `ff engines` lists the registry entries |
-| Multi-threading | WASM | Threads need cross-origin isolation | Optional threaded build |
+| Multi-threading | WASM | Threads need cross-origin isolation and are opt-in | `scripts/build-wasm-threaded.sh` `xtalforge-wasm-threaded` package with `initThreadPool` |
 | Process execution and scheduler probes | WASM, Python | No subprocesses in the browser, and the Python package does not drive a scheduler; script writing and parsing stay available | CLI `engines script`; WASM/Python script text |
-| Python progress callbacks | Python | The profile refinement entry points that accept `RunControl` are not bound as separate Python functions yet; the Python surface exposes the results and cancellation is available in Rust | Rust `RunControl`/`Cancellation`; Python `Structure` context manager |
 | MCP server over stdio | Python, WASM | It is a process, served by the CLI | `xtalforge mcp` |
 | Machine-learning potentials (`MlCalculator`, `ml_backends`) | Rust, CLI, WASM | The Task 4.11 decision is the Python/ASE bridge; torch is not a WASM target and the Rust `ml` feature is a declared no-op | Python `MlCalculator`; the CLI `models` command manages weights |
 | Plugins (`Plugins`, runtime registries) | CLI, WASM | Python callables and Rust registries are host-side extension points; a browser has no dynamic library or Python runtime | Rust `FormatRegistry`, `ScalarRegistry`, `StyleRegistry`, `CalculatorRegistry`, `ModuleRegistry`; Python `Plugins` |
@@ -237,6 +250,10 @@ compares this table with the symbols each surface actually exports.
 | Workflow runner | WASM | Workflows read filesystem inputs and write checkpoint/output files; the browser has no filesystem | `workflow_schema`/`workflow_validate` style metadata can be added later |
 | Provenance embedding | WASM | CIF/extxyz/project files are written by the host | The text/JSON provenance record is available in Rust and Python |
 | Dataset files | CLI, WASM | Dataset files are a host filesystem container; CLI analysis commands stay per-structure | Rust `Dataset` and the Python pandas/polars view |
+| Born-charge IR (`ff_ir_born`) | Python, WASM | Born tensors are external-engine text/JSON input; the bindings expose the scalar-charge `ff_ir` spectrum and keep the Born path native | Rust `ir_spectrum_with_born` and CLI `ff ir --born` |
+| Static renderer (`render`) | Python, WASM | File-oriented SVG/PNG rendering needs host rasterization; Python uses the notebook widget and WASM returns scene buffers | CLI `render`; Rust `render_svg`/`render_png`; WASM `scene_buffers` |
+| Command-list replay (`script`) | Python, WASM | JSON command replay is a document-editing surface; the bindings expose typed object methods and agent verbs instead | Rust `Document::apply`; CLI `script`; Python/WASM agent verbs |
+| Multi-frame trajectory files (`trajectory`) | Python, WASM | Multi-frame format detection is a filesystem reader; Python feeds frame strings to the widget and WASM operates on one structure at a time | CLI `trajectory`; Rust `read_trajectory` |
 
 ## Open gaps: Rust-only capabilities
 

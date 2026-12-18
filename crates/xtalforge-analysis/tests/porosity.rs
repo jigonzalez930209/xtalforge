@@ -9,8 +9,11 @@
 
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
-use xtalforge_analysis::grid::{default_radii, distance_grid};
+use xtalforge_analysis::grid::{default_radii, distance_grid, distance_grid_with_control};
+use xtalforge_analysis::{Cancellation, RunControl};
 use xtalforge_core::elements::element_by_symbol;
 use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
 
@@ -155,4 +158,31 @@ fn distance_grid_is_deterministic_and_samples_by_length() {
     assert_eq!(first, second);
     assert_eq!(first.grid.shape, [10, 5, 5]);
     assert_eq!(first.grid.data.len(), 250);
+}
+
+#[test]
+fn distance_grid_honours_progress_and_cancellation() {
+    let structure = one_atom([0.5, 0.5, 0.5]);
+    let table = radii("Na", 1.0);
+    let token = Cancellation::new();
+    token.cancel();
+    assert!(
+        distance_grid_with_control(
+            &structure,
+            &table,
+            0.5,
+            &RunControl::new().with_cancellation(token)
+        )
+        .is_err()
+    );
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert_eq!(progress.stage, "porosity_grid");
+        assert!(progress.done > 0);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    let grid = distance_grid_with_control(&structure, &table, 0.5, &control).unwrap();
+    assert_eq!(grid.grid.shape, [10, 10, 10]);
+    assert!(events.load(Ordering::SeqCst) > 0);
 }

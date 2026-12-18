@@ -52,6 +52,7 @@ use self::model::{ModelContext, ParameterKind, build_parameters, initial_value, 
 use self::stage::run_stage;
 use crate::peaks::{PeakOptions, find_peaks};
 use crate::profiles::Background;
+use crate::progress::RunControl;
 use crate::rietveld::RietveldOptions;
 
 /// Options for [`refine_phase`].
@@ -167,6 +168,27 @@ pub fn refine_phase(
     options: &RietveldOptions,
     refine: &RefineOptions,
 ) -> Result<RefinedPhase, Error> {
+    refine_phase_with_control(structure, observed, options, refine, &RunControl::default())
+}
+
+/// [`refine_phase`] with cancellation and progress controls.
+///
+/// The control is checked before the starting-cell fit and every stage; the
+/// simplex evaluates the objective with cancellation checks and reports
+/// `stage = "refine_<name>"` with the evaluation count and current Rwp. A
+/// cancelled run returns [`Error::InvalidInput`].
+///
+/// # Errors
+///
+/// Returns the errors of [`refine_phase`] or a cancellation from `control`.
+pub fn refine_phase_with_control(
+    structure: &Structure,
+    observed: &[PatternPoint],
+    options: &RietveldOptions,
+    refine: &RefineOptions,
+    control: &RunControl,
+) -> Result<RefinedPhase, Error> {
+    control.check()?;
     validate_observed(observed)?;
     if !refine.tolerance.is_finite() || refine.tolerance <= 0.0 {
         return Err(Error::InvalidInput(
@@ -272,12 +294,23 @@ pub fn refine_phase(
         if indices.is_empty() {
             continue;
         }
-        let result = run_stage(&context, &mut values, terms, &indices, refine)?;
+        control.check()?;
+        let result = run_stage(
+            &context,
+            &mut values,
+            terms,
+            &indices,
+            refine,
+            &format!("refine_{name}"),
+            control,
+        )?;
         current = result.model;
         iterations += result.iterations;
         converged &= result.converged;
         stages.push(name.to_owned());
+        control.report(&format!("refine_{name}"), iterations, Some(current.rwp));
     }
+    control.check()?;
 
     let mut reported = vec![("scale".to_owned(), current.scale)];
     for (index, coefficient) in current.background.iter().enumerate() {
@@ -287,6 +320,8 @@ pub fn refine_phase(
         reported.push((parameter.name.clone(), *value));
     }
     let parameter_esds = parameter_errors(&context, &values, terms, &parameters)?;
+    control.check()?;
+    control.report("refine", iterations, Some(current.rwp));
     if let Some(weight) = refine.combined_energy {
         let merit = combined_objective(0.0, current.rwp / current.rwp.max(1e-12), weight);
         reported.push(("combined_objective".to_owned(), merit));
@@ -320,7 +355,10 @@ fn parameter_errors(
     let chi_squared: f64 = residual.iter().map(|value| value * value).sum();
     let free = parameters.len() + terms + 1;
     let degrees = context.observed.len().saturating_sub(free).max(1) as f64;
-    let variance = chi_squared / degrees;
+    // The covariance is scaled by the reduced chi-squared. A perfect
+    // synthetic pattern can drive that below one; flooring at one keeps the
+    // Poisson variance from collapsing to zero and reporting false precision.
+    let variance = (chi_squared / degrees).max(1.0);
     let covariance = invert(&normal).unwrap_or_default();
     Ok(parameters
         .iter()

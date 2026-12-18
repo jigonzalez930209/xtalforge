@@ -28,6 +28,7 @@ use crate::cluster_expansion::{
 };
 use crate::disorder::disorder_groups;
 
+mod generalized;
 mod support;
 
 use support::{SplitMix64, allocate_counts, host_without_position};
@@ -126,38 +127,43 @@ impl Default for MulticomponentSqsOptions {
 
 /// Builds a multicomponent special quasirandom structure.
 ///
-/// The structure must contain exactly one disorder group with one fractional
-/// position and at least two species with positive occupancy. The group is
-/// expanded with the diagonal `supercell`; the exact species counts follow the
+/// The structure may contain any number of disorder groups (sublattices) and
+/// split positions, each with its own species and positive occupancies. A
+/// single-position single-group input uses the legacy single-sublattice path;
+/// multi-group inputs use site-specific centred occupation variables while
+/// keeping the pair, triplet and quadruplet shells. Each group is expanded with
+/// the diagonal `supercell`; the exact species counts per group follow the
 /// largest-remainder rule.
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] for bad options, a structure without exactly
-/// one single-position disorder group, fewer than two species, a supercell too
-/// small for every species, a target vector whose length does not match its
-/// shell count, or the errors of the supercell construction and cluster model.
+/// Returns [`Error::InvalidInput`] for bad options, a structure without any
+/// disorder group or species, a supercell too small for every SQS species, a
+/// target vector whose length does not match its shell count, or the errors of
+/// the supercell construction and cluster model.
 pub fn multicomponent_sqs(
     structure: &Structure,
     options: &MulticomponentSqsOptions,
 ) -> Result<MulticomponentSqsResult, Error> {
     validate_options(options)?;
     let groups = disorder_groups(structure)?;
-    if groups.len() != 1 {
+    if groups.is_empty() {
         return Err(Error::InvalidInput(
-            "multicomponent SQS needs exactly one disorder group".to_owned(),
+            "the structure has no disorder group".to_owned(),
         ));
+    }
+    if groups.len() != 1
+        || groups
+            .first()
+            .is_none_or(|group| group.positions.len() != 1)
+    {
+        return generalized::multicomponent_sqs_groups(structure, options, &groups);
     }
     let Some(group) = groups.first() else {
         return Err(Error::InvalidInput(
             "the structure has no disorder group".to_owned(),
         ));
     };
-    if group.positions.len() != 1 {
-        return Err(Error::InvalidInput(
-            "multicomponent SQS needs one position per disorder group".to_owned(),
-        ));
-    }
     let occupants: Vec<_> = group
         .aggregate_occupants()
         .into_iter()
@@ -360,7 +366,7 @@ fn validate_options(options: &MulticomponentSqsOptions) -> Result<(), Error> {
     Ok(())
 }
 
-fn targets(values: &[f64], count: usize, name: &str) -> Result<Vec<f64>, Error> {
+pub(super) fn targets(values: &[f64], count: usize, name: &str) -> Result<Vec<f64>, Error> {
     if values.is_empty() {
         return Ok(vec![0.0; count]);
     }
@@ -378,7 +384,7 @@ fn targets(values: &[f64], count: usize, name: &str) -> Result<Vec<f64>, Error> 
     Ok(values.to_vec())
 }
 
-fn evaluate(
+pub(super) fn evaluate(
     correlations: &ClusterCorrelations,
     pair_targets: &[f64],
     triplet_targets: &[f64],
@@ -402,7 +408,7 @@ fn squared_deviation(values: &[f64], targets: &[f64]) -> f64 {
         .sum()
 }
 
-fn report_shells(
+pub(super) fn report_shells(
     shells: &[ClusterShellData],
     correlations: &[f64],
     targets: &[f64],

@@ -27,6 +27,7 @@ pub mod parallel;
 pub mod param_presets;
 pub mod params;
 pub mod polyhedron;
+mod polyhedron_helpers;
 pub mod provenance;
 pub mod rings;
 pub mod scalars;
@@ -66,7 +67,7 @@ pub use local::{
     AngleDistribution, CoordinationNeighbor, CoordinationShell, CoordinationStrategy,
     RadialDistribution, RdfOptions, ShapeMeasure, StructureFingerprint, VoronoiCell,
     VoronoiNeighbor, VoronoiReport, bond_angle_distribution, coordination, fingerprint,
-    radial_distribution, shape_measures, voronoi,
+    radial_distribution, radical_voronoi, shape_measures, voronoi, voronoi_exact,
 };
 pub use measure::{angle, centroid, distance, interplanar_angle, torsion};
 pub use neighbors::{Neighbor, neighbors, neighbors_of};

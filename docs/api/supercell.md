@@ -13,8 +13,9 @@ let shifted = structure.origin_shift([0.5, 0.0, 0.0])?;
 ```
 
 `Structure::as_p1` returns the explicit P1 cell (the operations are dropped and
-the site metadata is kept); `supercell` uses it internally when the input is
-not P1.
+the site metadata is kept; anisotropic tensors are site-symmetry projected and
+rotated to each image); `supercell` uses it internally when the input is not
+P1.
 
 ## Algorithm
 

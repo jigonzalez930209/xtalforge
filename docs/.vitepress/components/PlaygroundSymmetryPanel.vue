@@ -3,8 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { Inspection } from '../playground/wasm'
 
 const props = defineProps<{
-  wasm: any
-  text: string
+  structure: any
   inspection: Inspection | null
   zone: any | null
   brillouin: boolean
@@ -53,19 +52,19 @@ function run(action: () => unknown) {
 
 function showKpath() {
   run(() => {
-    kpath.value = props.wasm.kpath_info(props.text)
+    kpath.value = props.structure.kpath()
   })
 }
 
 function showLadder() {
   run(() => {
-    ladder.value = props.wasm.tolerance_ladder_info(props.text)
+    ladder.value = props.structure.toleranceLadder()
   })
 }
 
 function diagnose() {
   run(() => {
-    diagnostics.value = props.wasm.diagnose_info(props.text, symbol.value)
+    diagnostics.value = props.structure.diagnose(symbol.value)
   })
 }
 </script>

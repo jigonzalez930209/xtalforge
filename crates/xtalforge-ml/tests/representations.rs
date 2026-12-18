@@ -74,6 +74,99 @@ fn graph_knn_truncates_per_node() {
 }
 
 #[test]
+fn graph_knn_keeps_the_shortest_edges_and_breaks_ties_by_image() {
+    let lattice = Lattice::cubic(4.0).expect("cell");
+    let structure = StructureBuilder::new("C", lattice)
+        .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).expect("C"))
+        .build()
+        .expect("structure");
+    let full = crystal_graph(
+        &structure,
+        &GraphOptions {
+            cutoff: 4.1,
+            max_neighbors: None,
+        },
+    )
+    .expect("full graph");
+    assert_eq!(full.num_edges(), 6);
+    let graph = crystal_graph(
+        &structure,
+        &GraphOptions {
+            cutoff: 4.1,
+            max_neighbors: Some(3),
+        },
+    )
+    .expect("truncated graph");
+    assert!(graph.truncated);
+    assert_eq!(graph.num_edges(), 3);
+    assert!(
+        graph
+            .distances
+            .iter()
+            .all(|distance| (*distance - 4.0).abs() < 1e-12)
+    );
+    assert_eq!(graph.edge_image, vec![[-1, 0, 0], [0, -1, 0], [0, 0, -1]]);
+
+    let truncated_nacl = crystal_graph(
+        &nacl(),
+        &GraphOptions {
+            cutoff: 6.0,
+            max_neighbors: Some(2),
+        },
+    )
+    .expect("NaCl knn");
+    let full_nacl = crystal_graph(
+        &nacl(),
+        &GraphOptions {
+            cutoff: 6.0,
+            max_neighbors: None,
+        },
+    )
+    .expect("NaCl full");
+    for source in 0..full_nacl.num_nodes() {
+        let mut expected = full_nacl
+            .edge_from
+            .iter()
+            .enumerate()
+            .filter(|(_, from)| **from == source)
+            .map(|(index, _)| {
+                (
+                    full_nacl.distances[index],
+                    full_nacl.edge_to[index],
+                    full_nacl.edge_image[index],
+                )
+            })
+            .collect::<Vec<_>>();
+        expected.sort_by(|left, right| {
+            left.0
+                .total_cmp(&right.0)
+                .then_with(|| left.1.cmp(&right.1))
+                .then_with(|| left.2.cmp(&right.2))
+        });
+        let mut actual = truncated_nacl
+            .edge_from
+            .iter()
+            .enumerate()
+            .filter(|(_, from)| **from == source)
+            .map(|(index, _)| {
+                (
+                    truncated_nacl.distances[index],
+                    truncated_nacl.edge_to[index],
+                    truncated_nacl.edge_image[index],
+                )
+            })
+            .collect::<Vec<_>>();
+        actual.sort_by(|left, right| {
+            left.0
+                .total_cmp(&right.0)
+                .then_with(|| left.1.cmp(&right.1))
+                .then_with(|| left.2.cmp(&right.2))
+        });
+        assert_eq!(actual, expected[..2]);
+    }
+}
+
+#[test]
 fn graph_rejects_bad_options() {
     assert!(
         crystal_graph(
@@ -186,6 +279,41 @@ fn json_and_optimade_imports_work() {
     .expect("optimade");
     assert_eq!(report.n_records, 1);
     assert_eq!(report.dataset.len(), 1);
+}
+
+#[test]
+fn optimade_partial_occupancy_expands_species() {
+    let optimade = serde_json::json!({
+        "data": [{
+            "id": "disordered",
+            "attributes": {
+                "lattice_vectors": [[5.0,0.0,0.0],[0.0,5.0,0.0],[0.0,0.0,5.0]],
+                "cartesian_site_positions": [[0.0,0.0,0.0],[2.5,2.5,2.5]],
+                "species": [
+                    {"name": "FeMn", "chemical_symbols": ["Fe", "Mn"], "concentration": [0.5, 0.5]},
+                    {"name": "O", "chemical_symbols": ["O"], "concentration": [1.0]}
+                ],
+                "species_at_sites": ["FeMn", "O"]
+            }
+        }]
+    });
+    let report = import_dataset(
+        &optimade.to_string(),
+        &ImportOptions::new(ImportFormat::Optimade, "optimade"),
+    )
+    .expect("optimade");
+    let record = report.dataset.iter().next().expect("record");
+    let sites = record.structure.sites();
+    assert_eq!(sites.len(), 3);
+    assert_eq!(sites[0].element(), "Fe");
+    assert_eq!(sites[0].occupancy(), 0.5);
+    assert_eq!(sites[0].disorder_group(), Some(1));
+    assert_eq!(sites[1].element(), "Mn");
+    assert_eq!(sites[1].occupancy(), 0.5);
+    assert_eq!(sites[1].disorder_group(), Some(1));
+    assert_eq!(sites[2].element(), "O");
+    assert_eq!(sites[2].occupancy(), 1.0);
+    assert_eq!(sites[2].disorder_group(), None);
 }
 
 #[test]

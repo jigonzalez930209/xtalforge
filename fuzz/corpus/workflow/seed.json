@@ -1,0 +1,1 @@
+{"workflow_version": 1, "name": "inspect", "steps": [{"kind": "read", "path": "{{input}}"}, {"kind": "analyse", "verb": "info"}, {"kind": "write", "path": "out/{{stem}}.cif"}]}

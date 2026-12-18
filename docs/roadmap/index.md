@@ -38,126 +38,247 @@ are in `AGENTS.md` at the repository root.
 | 20 | [Structure generation and search](./phase-20-generation.md) | Wyckoff-constrained random crystals, AIRSS and evolutionary search, prototypes, hypothetical MOFs | v1.13.0 |
 | 21 | [ML-ready data and inference](./phase-21-ml.md) | Crystal graphs, exact SOAP/ACSF/MBTR, Parquet datasets and splits, ONNX inference, active learning, Jupyter widget | v1.14.0 |
 | 22 | [2.0 redesign and freeze](./phase-22-v2.md) | Remove deprecations, unified options and errors, schema v2, migration guide | **v2.0.0** |
+| 23 | [Road to 2.0](./phase-23-road-to-2.md) | 2026-12-10 review, roadmap hygiene, honest GCMC/Widom/RASPA/Zeo++/MOFid results, elastic/CrystalNN/SQS/defect/magnetic debts, binding debts, the 1.x deprecation release | v1.14.3 … v1.17.0 |
+| 24 | [Strict validation](./phase-24-validation.md) | Every capability against standard libraries (spglib, gemmi, pymatgen, ASE, cctbx, phonopy, GSAS-II, Zeo++, RASPA, LAMMPS, DScribe, RDKit …) and measured data on a catalogue of well-studied materials; fuzzing, properties, coverage and mutation floors | v1.15.0 … v1.17.0, gate for v2.0.0 |
 
-## Current status (2026-11-13)
+## Execution order after 1.14.2 (decided 2026-12-10)
 
-- Phases 0-19 are complete; the Rust API, CLI, Python and WASM surfaces build
-  and pass their checks. `v0.0.1`, `v0.0.2`, `v0.0.3`, `v1.0.0-rc.1`, the
-  stable `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.4.0`, `v1.5.0`, `v1.5.1`,
-  `v1.6.0`, `v1.7.0`, `v1.8.0`, `v1.9.0`, `v1.10.0`, `v1.11.0` and `v1.12.0`
-  are published on crates.io, PyPI (`xtalforge`), npm (`xtalforge-wasm`), the
-  GitHub release and GitHub Pages.
-  `v1.0.0` (2026-11-10) ships 13 crates, 7 wheels plus an sdist, the npm
-  package and the hosted CLI assets; `v1.1.0` (2026-11-11) adds the 3D
-  playground and the end-to-end audit battery; `v1.2.0` (2026-11-11) releases
-  Phase 9, the core features of a standard crystal library; `v1.3.0`
-  (2026-11-12) releases the MOF platform; `v1.4.0` closes the usability
-  audit; `v1.5.0` (2026-11-13) releases the object API, NumPy and typed
-  arrays, typed result classes, batch helpers and the typed JavaScript
-  interface with the same 13-crate, 7-wheel plus sdist and npm payload;
-  `v1.5.1` (2026-11-13) is the icon and package-metadata patch; `v1.6.0`
-  (2026-11-13) releases Phase 13, the ecosystem adapters, formats and remote
-  data; `v1.7.0` (2026-11-13) releases Phase 14, the diffraction, force-field,
-  structure-operation, mesh and report work; `v1.8.0` releases Phase 15, the
-  benchmark contract, scale paths, split WASM and lazy data; `v1.9.0` releases
-  Phase 16, the workflow, provenance and dataset work; `v1.10.0` releases the
-  Phase 17 consolidation; `v1.11.0` releases the Phase 18 engine bridge;
-  `v1.12.0` releases Phase 19, magnetism, disorder and spectroscopy.
+Phases 23 and 24 run **before** Phase 22, although they are numbered after
+it (numbers are never reused). Order: 23.1 → 24.0 → 23.3/23.4/24.1-24.5 in
+parallel → 23.2, each scientific fix accepted only against its Phase 24
+oracle → 24.6-24.15 → Phase 22. The [project review](./phase-23-road-to-2.md#project-review-2026-12-10)
+at the top of Phase 23 records the evidence; Task 23.1.3 rewrites the
+status section below.
+
+## Current status (2026-12-10)
+
+- Phases 0-21 are complete and published up to `v1.14.2` on crates.io, PyPI
+  (`xtalforge`), npm (`xtalforge-wasm`), the GitHub release and GitHub Pages.
+  `v1.14.2` (2026-11-18) is the validation and correctness patch: the full
+  CoRE/QMOF/tmQM archives, real DFTB+/phonopy/MOFid/RASPA runs, the
+  standardized/Niggli basis correction, the standalone DFTB+ geometry, the
+  PXRD Debye-Waller reference and the split WASM package check. `v1.14.1`
+  closed the Phase 21 validation and packaging gaps; `v1.14.0` released
+  Phase 21.
 - Phase 8 is complete: `xtalforge-agent` (verbs, session, diagnostics, MCP,
   skill), plugins, the Python ML bridge, distribution, benchmarks, robustness,
-  tutorials and the API freeze. Phase 9 is complete: comparison, edits, local
-  environments, surfaces, defects and disorder, interfaces, elasticity, EOS
-  fits and convex hulls on all four surfaces, with five algorithm pages.
-  Phase 10 is complete: MOF checking and cleaning, deconstruction, MOFid,
-  descriptors, native PLD/LCD/ASA, host-guest force fields, Widom, GCMC,
-  RASPA export, PSM, defects, variants, databases and screening. Phase 11 is
-  complete: the usability audit fixes, naming and deprecation docs, recipes
-  and the newly exposed molecule/sketch/fragment/guest operations. Phase 12
-  is shipped: the Python `Structure` object API, typed result classes,
-  no-`Any` stubs, NumPy input/output, batch helpers, the WASM `Structure`
-  handle, typed scene/PXRD/mesh buffers, the typed TS interface and the
-  worker/Node helpers. Phase 13 is complete: the ASE, pymatgen,
-  phonopy/spglib and RDKit adapters, the extended format registry, OPTIMADE,
-  COD and Materials Project fetchers, Python entry-point plugins, the
-  migration guides and the interoperability API page. Phase 14 is complete:
-  profiles, anisotropic ADP, single-crystal factors, cell freedom, MD, slab
-  bond carrying, undoable commands, OBJ/glTF and HTML/JSON reports. Phase 15
-  is complete: comparative benchmarks and the regression gate, SoA/lazy/
-  streaming/parallel paths, split WASM packages, lazy data and cold-start
-  measurement. Phase 16 is complete: workflows and the runner, provenance,
-  JSON Lines datasets, deduplication and descriptors. Tasks 9.7.2, 10.5.7,
-  10.6.4, 10.7.3-10.7.5, 11.4.5, 12.1.4, 12.3.5, 12.4.1, 14.1.5 and 14.2.6
-  remain open. The stable API follows the
-  SemVer policy and the known subsets below are the only documented reference
-  gaps.
+  tutorials and the API freeze. Phases 9-21 are complete: comparison, edits,
+  local environments, surfaces, defects and disorder, interfaces, elasticity,
+  EOS and hulls; the MOF platform; the usability fixes; the Python/WASM
+  object API; the ecosystem adapters; diffraction, force fields, mesh and
+  reports; scale; workflows and provenance; the local gate; the engine
+  bridge; magnetism, disorder and spectroscopy; generation and search; and
+  ML-ready data and inference.
+- Phases 23 (Road to 2.0) and 24 (Strict validation) are in progress and run
+  before Phase 22 (2.0 redesign and freeze), which stays 0 of 10. The
+  2026-12-10 review at the top of Phase 23 is the evidence: stale checkboxes
+  reconciled by Task 23.1, wrong-by-design GCMC/RASPA/MOFid/PLD results,
+  non-reproducible campaign drivers, weak scientific assertions, the missing
+  material diversity, the absence of any `#[deprecated]` item, the radians
+  angle tolerance and the incomplete parity matrix.
 - The release workflow is the only GitHub Actions workflow; the CI, rules and
   manual docs workflows were removed by maintainer decision (2026-11-08) to
-  avoid runner cost. The release runs on a version tag: three CLI packages,
-  PyPI/npm/crates.io from `ubuntu-24.04`, then the docs deployment. The
-  `github-pages` environment allows `main` and the `v*` tag pattern.
+  avoid runner cost. `scripts/gate.sh` is the local gate run on the exact
+  commit before each tag.
 
 ### Known subsets
 
 The checkboxes record that the documented local subset is implemented, tested
 and exposed on the surfaces. The following reference behaviours are still
-subsets or simplified ports; they are listed here rather than hidden:
+subsets, simplified ports or unavailable external comparisons; each names its
+closing task and the measured size where one exists, rather than hiding it.
 
-- 4.9: the DFTB+ parser is validated against a recorded output and the xTB
-  GFN0/GFN1/GFN2 methods are available through `sci-form`; the external
-  launchers still need a real binary, so a complete run is not in CI. ORCA
-  remains input-only by design.
-- 7.x: the powder demo and indexing-engine agreement are complete. Whole-range
-  refinement, TCH/Caglioti/FCJ profiles, persistent parameter sets, Pareto
-  sweep/knee, named presets and cancellation are complete too.
-- 9.3: the Voronoi cutoff must contain every face; shape measures cover the
-  common polyhedra up to 12 vertices. CrystalNN now uses distance,
-  solid-angle and electronegativity weights, but remains an approximation of
-  pymatgen's bond-order model rather than a bit-identical port.
-- 9.5: point defects use Voronoi vertices as interstitial candidates; the
-  ordering search caps decorations (`max_orderings`) and ranks them with the
-  in-process Ewald sum; SQS is binary and reports pair/triplet correlations,
-  not a full cluster expansion.
-- 9.6: the elastic tensor uses stress finite differences of the native UFF
-  calculator; EOS/hull fits are point estimates with parameter errors, without
-  a global optimizer audit.
-- 10.2: deconstruction uses the all-node rule with metal-adjacent non-carbon
-  atoms in the node; MOFid is a deterministic subset of the published syntax
-  (unit graphs, topology, interpenetration) and MOFkey is its SHA-256.
-- 10.3: PLD/channel dimension are voxelized union-find results from the
-  distance grid; they converge with the spacing and are not bit-identical to
-  Zeo++. POV equals the accessible voxel volume, not Zeo++'s sphere union.
-- 10.4: GCMC is single-component with rigid host/guest and an ideal-gas
-  chemical potential; guest-guest interactions and Peng-Robinson fugacity are
-  left to the RASPA export. Widom uses direct host-guest sums with a 15 A
-  cutoff.
-- 10.x: the full PORMAKE bundle is available behind `mof-data` (2,129 nets and
-  867 blocks plus the curated subset). The conversion drops self-loop edges
-  and repeated index pairs the quotient builder cannot express; database
-  readers work on an extracted directory and `fetch_core_mof`/`fetch_qmof`
-  cache the archive.
-- 11.1: `--threads` and the Python `threads=`/`set_threads` pool change only
-  execution; fixed reductions keep results deterministic. WASM threads need
-  cross-origin isolation and stay a recorded exception.
-- 11.2-11.3: the facade `write` and Python file helpers need a filesystem;
-  WASM offers text/JSON. SMILES embedding keeps the heavy-atom default and
-  adds hydrogens only with `hydrogens`/`infer_hydrogens`.
-- 16.3.1: the dataset container is JSON Lines; Parquet/Arrow remains a future
-  option. 16.3.3: the SOAP-like descriptor is an angular/radial approximation,
-  not exact SOAP.
-- 17.x: Python progress callbacks for the profile refinements and fresh
-  external Zeo++/MOFid/RASPA e2e snapshots remain documented follow-ups; the
-  split npm tier upload needs the maintainer's token. The scripts and native
-  coverage are in the repository.
-- 19.x: spglib's magnetic test files are not redistributed, but the numeric
-  reference for three collinear groups is recorded (`tests/golden/phase-19/`)
-  and the UNI, operation and time-reversal counts match under the axial
-  convention; mCIF operation loops are stored and round-tripped but a
-  higher-symmetry magnetic asymmetric unit is not expanded. The magnetic form
-  factor is the normalized X-ray shape (spin-only), and Raman needs
-  engine-provided polarizability tensors rather than a native model.
-- 8.x: every library error exits the CLI with code 3 and Python raises
-  `XtalforgeError` (`InputError` for invalid input); the `code` string is the
-  discriminator.
+**External data and tools**
+
+- Full CoRE MOF 2019 (19,081 CIF), QMOF v18 (20,372 CIF) and tmQM X1-X3
+  (108,541 XYZ, 7.2 M atoms) were compared in the 2026-11-17 campaign; the
+  committed CI subsets are 18 CoRE CIF, 14 QMOF CIF and 18 tmQM XYZ, and the
+  campaign drivers now write the 17-CIF corpus summary under
+  `scripts/reference/campaign/` (Task 24.0.7 still needs the full-archive
+  rerun). The 72-CIF Crystal-Builder corpus and its 21-CIF COD subset are
+  bundled with the repository.
+- GSAS-II is available for the neutron cross-check (Task 24.10.7 closed:
+  GSAS-II 5.7.3 matches NaCl, Si, CaF2 and LiH positions and normalized
+  intensities in `validation_neutron_gsas.rs`) and the profile-function
+  cross-check (Task 24.5.12 closed: pseudo-Voigt, TCH and FCJ match GSAS-II
+  v5.11.2 at 1e-6 relative via `tests/reference/diffraction/profiles.json`;
+  FCJ uses the documented double-precision source mode because stock single
+  precision loses about 1e-4 at the endpoint) and the Le Bail/Pawley
+  cross-check (Task 24.5.14 closed: GSAS-II v5.11.2 matches synthetic CsCl
+  extraction in `validation_lebail_pawley_gsas.rs`, worst Le Bail Rwp
+  0.075 pp, Pawley cell 0.017 combined esd and zero 0.023 combined esd; the
+  SNIP background inversion was corrected) and the magnetic-powder
+  cross-check (Task 24.10.3 closed: GSAS-II v5.11.2 magnetic simulations on
+  explicit P1 MnO, NiO and α-Fe2O3 cells match every peak in
+  `validation_magnetic_powder_gsas.rs`, positions < 3.6e-14 degree and
+  normalized intensities < 1.9e-4 relative). The GSAS-II
+  Rietveld/measured-data cross-check stays open (Task 24.5.15), including the
+  measured Le Bail/Pawley patterns that are not redistributed. Their
+  pymatgen/L1/synthetic-truth comparisons pass against the recorded fixtures
+  (2.5e-15 electron, 7e-14 degree neutron positions, 1e-3 intensity targets
+  as applicable).
+- NIST SRM measured patterns, NIST ISODB isotherms, IZA framework data,
+  RRUFF/AMCSD data and MAGNDATA downloads beyond the committed 46 entries are
+  not bundled; their licences, citations and on-demand access are recorded in
+  `tests/reference/materials/measured_sources.json`, and the NIST SRM
+  640f/660c/676a certified values are in `srm_certificates.json` (Task 24.1.5
+  closed; certificate line positions checked at 1e-4 degree). The
+  reference-molecule fixture covers 17 molecules: 12 NIST CCCBDB Release 22
+  experimental geometries with citations, RDKit BDC/BTC/porphine, analytic
+  ferrocene and ideal C60; linear CO2/HCN are classified as `D*h`/`C*v`
+  (Task 24.1.4 closed).
+- Real DFTB+ 25.1 and xTB 6.8.0 binaries are not redistributed; the committed
+  fixture records 29 external-engine cases (DFTB+ methane/water/benzene/BDC
+  and xTB GFN2 plus 20 GFN0/1/2 molecules, Task 24.7.8). `mio` lacks Si and
+  Zn, and ASE uses older CODATA constants (~8e-9 relative, tolerance 1e-7
+  relative); ORCA stays input-only by design. The external-engine launchers
+  run in CI with scripted engines and a live binary rerun stays an optional
+  host check.
+- UFF is compared numerically with sci-form on two small molecules and the
+  tmQM subset covers one complex for each of 18 metals (Sc-Ir); no published
+  UFF energy exists for the 18 CoRE MOF subset and UFF energy/forces/stress on
+  larger periodic cells are not cross-validated by LAMMPS (Tasks 24.7.1 and
+  24.7.10). Charge models are validated (Task 24.7.9 closed): QEq matches Open
+  Babel on five molecules within 1.2e-5 e (RASPA has no QEq), EEQ matches
+  dftd4 periodic EEQ2019 within 2.8e-8 e, and EQeq matches the authors'
+  program on all 18 CoRE frameworks within 2.1e-4 e; the DDEC6 mean absolute
+  errors (5.152 e QEq, 0.464 e EQeq) are reported rather than gated. LAMMPS
+  lacks the UFF pair style, so the UFF silicon/two-MOF LAMMPS elastic
+  cross-check and measured elastic L3 report remain open (Task 24.7.10); the
+  LJ fcc analytic constants and pymatgen moduli already pass.
+- `cctbx` is available for element tables, space groups and subgroup data;
+  `cctbx`'s full maximal-subgroup list, R.I.N.G.S. primitive rings, the Khronos
+  glTF validator and a SHELX checker are absent. The accepted measured
+  deviations are: 2,229 oriented coordinate-template positions and one
+  non-standard Hall placeholder (all 530 Hall settings match symbols,
+  operations, multiplicities and absence signatures); 3 of 80 layer groups
+  (52/62/64) differ by origin/setting alias; 2 MAGNDATA entries (0.1026 and
+  0.1043) excluded from the 50-case fixture; 4 of 14 Brillouin-zone cells
+  (aP/mC/mP/tI) use fixed ASE tables; 9 tmQM bond differences are extra
+  metal-ligand pairs from the Cordero radius rule; CHA is absent from the
+  corpus. See `docs/algorithms/validation.md` for each row.
+
+**Models and screening outputs**
+
+- PXRD uses the IT92 scattering table only (no Waasmaier-Kirfel option) and
+  its pymatgen intensity tolerance is 2e-2, with the measured worst deviation
+  1.6e-2 on corundum; the CIF anisotropic tensors now follow the cctbx
+  reciprocal-length convention with site-symmetry projection and image
+  rotation, and Si/NaCl/CaF2/quartz/calcite/Al2O3 are in the structure-factor
+  fixture (Tasks 24.5.1, 24.5.2, 24.5.11 and 24.2.1). Measured NIST
+  SRM/GSAS-II comparisons remain open as above.
+- The native pore descriptors now carry `di`, `df` and `dif` from a periodic
+  radical Voronoi network matching Zeo++ 0.3 `-res`: on the five prepared
+  MOFs with the Zeo radii all three diameters are within 1.4e-5 A (worst
+  error; 0.05 A limit). The old `pld`/`pld_voxel` value remains the voxel
+  percolation threshold in 1.x (`pld` becomes `df` in 2.0). `mc_*` fields add
+  Zeo++-style Monte-Carlo ASA/AV/POAV and pocket-excluded
+  `zeo_channel_dimension` beside the voxel counts; on the six fixture cases
+  (five prepared MOFs and pocket-shell) the worst relative differences from
+  the Zeo++ 0.3 fixture are 0.51 % ASA, 1.21 % AV and 0.59 % POAV (2 % limit)
+  and every channel dimensionality matches `-chan`. The 100-framework CoRE
+  comparison and the 2.0 default-name change stay open (Tasks 23.2.4 and
+  24.9.1).
+- GCMC is now a detailed-balance Metropolis estimator, but lacks Ewald
+  electrostatics and Peng-Robinson fugacity: HKUST-1 CO2 at 323 K and 10 bar
+  gives 14.3 mol/kg against RASPA 2.0.50's 11.21 mol/kg (28 % gap), and
+  HKUST-1 CH4 gives 2.3/13.5/26 molecules/cell at 1/10/100 bar (Task 23.2.1,
+  Task 24.9.3 open). The RASPA export writes the complete 2.x layout; the five
+  unmodified CH4 exports at 298 K/1 bar run in RASPA 2.0.50 with exit 0 and
+  zero warnings and match the in-tree isotherm within 3 combined standard
+  errors (largest loading z 2.34, energy z 2.32; Tasks 23.2.3 and 24.9.4
+  closed). Charged-guest isotherms stay open with the Ewald/Peng-Robinson
+  work in Tasks 23.2.1-23.2.2 and 24.9.3. Widom uses direct host-guest sums with a 15 A
+  cutoff; the five-framework RASPA comparison under the same
+  direct-Coulomb/no-tail model is recorded in Task 24.9.2
+  (`tests/reference/mof/widom.json`, worst 0.622 sigma Henry factor and
+  2.699 sigma mean energy), while Ewald and tail corrections remain open
+  (Task 23.2.2).
+- MOFid is a deterministic subset: on the one ABAVIJ reference framework the
+  external tool returns `rtl` topology with a pyridine-carboxylate linker
+  while xtalforge returns `unknown` and a different linker (Task 23.2.5,
+  24.8.4 open). `mof_open_metal_sites` now implements the CoRE MOF 2019
+  plane criterion (`criterion="core"`): 19,077/19,081 presence agreement and
+  19,075/19,081 exact element sets on the full archive, with all six
+  disagreements listed (Task 24.8.3); mofchecker's local-order-parameter
+  definition differs on 3/18 subset frameworks and 8/29 sampled frameworks and
+  remains a documented definition difference under Task 23.2.6. `mof_check`,
+  MOFid/CrystalNets and PORMAKE/mofchecker rebuild comparisons remain open
+  (Tasks 24.8.1-24.8.2, 24.8.4, 24.8.6-24.8.8). All 2,909 keyed RCSR CGD
+  entries now self-identify, and the 2019-06-01 snapshot lacks the RCSR
+  weaving subset (`pcu-c`, `dia-c`, `srs-c`) and MFI (Task 24.8.5).
+- Experimental BET and pore benchmarks are reported as deviations rather
+  than pass/fail (Task 24.9.6): six MOFs and four simplified zeolites are
+  compared in the validation report; geometric ASA is +50 % to +197 % above
+  BET for the nine accessible frameworks (the simplified SOD CIF is blocked
+  by extra-framework Na/Cl, -100 %), MOF LCDs are within 9.5 %, and zeolite
+  PLDs are 9-25 % below published apertures.
+- The MOF builder ships the full PORMAKE 0.2.3 bundle behind `mof-data`
+  (2,129 topologies and 867 blocks) plus the curated default six-topology /
+  eight-block subset; the conversion drops self-loop edges the quotient
+  builder cannot express, and the RCSR index has 22 unkeyed entries of 2,931
+  (2,909 keyed) (Tasks 23.2.5 and 24.8.5-24.8.6).
+- Crystal-Builder ZTC/schwarzite reference distributions are unavailable;
+  the recorded goldens cover the gyroid and Schwarz P cells (Task 24.11.9
+  open). Prototype library: 19 curated Strukturbericht/AFLOW entries; ionic
+  radii: 48 Shannon CN-VI entries; rod groups: all 75 groups; layer groups:
+  all 80 groups (Tasks 20.3.1, 24.11.7; WASM keeps checkpoints host-side).
+- The ETKDG+MMFF molecule-geometry campaign embedded 643 of the 1,000 ChemBL
+  molecules (343 skipped above 200 atoms, 5 ETKDG failures, 9 other
+  failures); no molecule meets the 0.05 A/5 degree bound (median bond error
+  0.202 A, angle 35.5 degrees). On 11 small molecules the CLI matches RDKit
+  at 0.049 A/4.03 degrees, with carboxylates, benzoic acid, propyne and CO2
+  outside the bound (Task 24.11.1, 24.11.16 open). The fragment library has
+  49 entries with 1.016 A minimum distance (bound 0.4 A); the SMILES campaign
+  passes 1,000/1,000 parse, graph and isomeric matches and OpenSMILES 39
+  valid / 7 invalid cases.
+- The YAML workflow reader supports 31 official yaml-test-suite cases with
+  375 remaining cases listed as skipped in
+  `tests/reference/workflow/yaml_test_suite.json` (Task 24.13.5). The ML
+  streaming campaign covered 90 CIFs (72 corpus + 18 CoRE) and matched
+  DScribe on 68 SOAP, 67 ACSF and 54 compact MBTR structures; one malformed
+  CIF, 11 structures above 1,000 atoms and 10 disordered structures are
+  skipped, and MBTR periodic weighting remains a documented limitation.
+  Descriptor fast-path SOAP remains an approximation (Tasks 24.13.2/24.13.4;
+  see `docs/algorithms/ml.md`).
+- `ff_ir` fixed-charge dipole derivatives and Raman tensors are documented
+  approximations requiring engine-provided tensors; the Born-charge path and
+  the phonopy-spectroscopy values match at 1e-12 relative (Tasks 24.7.5,
+  24.10.5 and 24.10.10).
+- The combined magnetic ordering fixture covers 3 fixed primitive two-magnetic
+  site cells; the larger sign-pattern API remains limited by
+  `max_candidates`/`max_orderings` (Task 24.10.6). The MAGNDATA/magnetic
+  fixture covers 50 cases (46 MAGNDATA + 4 synthetic) within 1e-4 μB.
+- The Ewald comparison in `validation_ewald_pymatgen.rs` remains at 1e-7
+  relative because of the self-energy convention; the analysis Ewald used by
+  orderings now matches pymatgen to about 1e-9 eV on the ordering fixture
+  (Tasks 24.7.2/24.6.4). The LAMMPS elastic cross-check and measured Si,
+  diamond, NaCl and MgO L3 report remain open (Task 24.7.10).
+
+**Surfaces, packaging and process**
+
+- WASM has no filesystem or subprocesses; optional threaded WASM needs
+  cross-origin isolation and is built by `scripts/build-wasm-threaded.sh`
+  (Tasks 23.3.4/12.3.5). The Python/WASM parity exceptions `ff_ir_born`,
+  `render`, `script` and `trajectory` are recorded in `docs/api/parity.md`;
+  Python progress callbacks/KeyboardInterrupt were closed by Task 23.3.1,
+  the playground object-API migration, Phase 9 panels and parse-once
+  benchmark were closed by Task 23.3.5, and the split npm tier upload
+  (Task 23.3.6, maintainer token) remains open.
+- The 919-row validation matrix records the surface existence tests (L0) for
+  every export; rows whose scientific oracle is still open remain L0 or cite
+  the committed fixture and are listed above. The test-strength baseline is
+  empty (Task 24.15.2 weak-assertion part closed); coverage floors and mutation
+  survivors are not recorded yet (Task 24.0.8), the 10-minute per-target
+  fuzzing sessions were not run in this change (Task 24.0.10), and the full
+  archives are outside CI (Task 24.0.7). The `campaign`/`full` validation
+  gates and the 2.0 freeze remain Task 24.15.4.
+- The 1.x error contract is still one CLI exit code (3) for every library
+  error and `XtalforgeError` in Python; unified category exit codes,
+  Python exception subclasses and the error-code catalogue are Phase 22
+  (Tasks 22.2.1-22.2.3). The 6 deprecated names in
+  `docs/api/deprecations.json` are the only 1.15 deprecations so far (Task
+  23.4.1 full inventory open).
 
 ## Release milestones
 

@@ -1,0 +1,10 @@
+{
+  "tests": {
+    "crates/xtalforge-io/tests/validation_read_p1.rs::p1_expansion_matches_gemmi_and_pymatgen": "The strong comparison is the periodic nearest-atom match in the loop; the final assertion aggregates the failure list.",
+    "crates/xtalforge-io/tests/validation_supercells.rs::diagonal_and_non_diagonal_supercells_match_pymatgen_and_ase": "The strong comparison is testkit::compare_structures per case and tool; the final assertion aggregates the failure list.",
+    "crates/xtalforge-symmetry/tests/validation_standardize.rs::primitive_cells_match_spglib_volume_and_atoms": "The strong comparison is the volume and atom-count equality per case; the final assertion aggregates the failure list.",
+    "crates/xtalforge-symmetry/tests/validation_variants.rs::every_variant_keeps_its_recorded_invariants": "The strong comparison is the volume/atom/Hall equality per case; the final assertion aggregates the failure list.",
+    "crates/xtalforge-analysis/tests/validation_miller.rs::miller_indices_match_pymatgen_up_to_three": "The strong comparison is the sorted d-spacing match per material; the final assertion aggregates the failure list.",
+    "crates/xtalforge-io/tests/validation_roundtrip.rs::cif_and_poscar_round_trip_the_corpus": "The strong comparison is testkit::compare_structures per format; the final assertion aggregates the failure list."
+  }
+}

@@ -100,20 +100,38 @@ pub(crate) fn slab<'py>(
     Ok(dict)
 }
 
-pub(crate) fn load_structure(text: &str, format_hint: Option<&str>) -> PyResult<Structure> {
+pub(crate) fn parse_structure(
+    text: &str,
+    format_hint: Option<&str>,
+) -> Result<Structure, xtalforge::core::Error> {
     let text = strip_bom(text);
-    if text.trim_start().starts_with('{') {
-        let structure = if text.contains("\"schema_version\"") {
-            xtalforge::core::StructureDocument::from_json(text).map(|document| document.structure)
-        } else {
-            serde_json::from_str(text).map_err(|error| {
-                xtalforge::core::Error::InvalidInput(format!("invalid structure JSON: {error}"))
-            })
-        };
-        return structure.map_err(crate::map_error);
+    let hint = format_hint.map(str::trim).unwrap_or("");
+    let json_hint = matches!(
+        hint.to_ascii_lowercase().as_str(),
+        "" | "json" | ".json" | "pmg-json" | ".pmg-json"
+    );
+    if text.trim_start().starts_with('{') && json_hint {
+        if text.contains("\"schema_version\"") {
+            return xtalforge::core::StructureDocument::from_json(text)
+                .map(|document| document.structure);
+        }
+        if text.contains("\"@module\"") || text.contains("\"@class\"") {
+            return xtalforge::io::read_structure(text, "pmg-json");
+        }
+        return serde_json::from_str(text).map_err(|error| {
+            xtalforge::core::Error::InvalidInput(format!("invalid structure JSON: {error}"))
+        });
     }
-    let hint = format_hint.unwrap_or_else(|| detect_format(text));
-    xtalforge::io::read_structure(text, hint).map_err(crate::map_error)
+    let hint = if hint.is_empty() {
+        detect_format(text)
+    } else {
+        hint
+    };
+    xtalforge::io::read_structure(text, hint)
+}
+
+pub(crate) fn load_structure(text: &str, format_hint: Option<&str>) -> PyResult<Structure> {
+    parse_structure(text, format_hint).map_err(crate::map_error)
 }
 
 fn strip_bom(text: &str) -> &str {

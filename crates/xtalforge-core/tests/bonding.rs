@@ -68,7 +68,10 @@ fn far_atoms_are_not_bonded() {
         .site(Site::new("C2", "C", [0.5, 0.0, 0.0]).unwrap())
         .build()
         .unwrap();
-    assert!(structure.bond_graph().unwrap().bonds.is_empty());
+    let graph = structure.bond_graph().unwrap();
+    assert_eq!(graph.bonds.len(), 0);
+    assert_eq!(graph.degree(0), 0);
+    assert_eq!(graph.degree(1), 0);
 }
 
 #[test]
@@ -79,7 +82,10 @@ fn dummy_species_never_bonds() {
         .site(Site::new("X1", "X", [0.56, 0.5, 0.5]).unwrap())
         .build()
         .unwrap();
-    assert!(structure.bond_graph().unwrap().bonds.is_empty());
+    let graph = structure.bond_graph().unwrap();
+    assert_eq!(graph.bonds.len(), 0);
+    assert_eq!(graph.degree(0), 0);
+    assert_eq!(graph.degree(1), 0);
 }
 
 #[test]
@@ -118,7 +124,10 @@ fn metal_metal_pairs_are_not_bonds() {
         .site(Site::new("Cu2", "Cu", [0.2, 0.0, 0.0]).unwrap())
         .build()
         .unwrap();
-    assert!(structure.bond_graph().unwrap().bonds.is_empty());
+    let graph = structure.bond_graph().unwrap();
+    assert_eq!(graph.bonds.len(), 0);
+    assert_eq!(graph.degree(0), 0);
+    assert_eq!(graph.degree(1), 0);
 }
 
 #[test]

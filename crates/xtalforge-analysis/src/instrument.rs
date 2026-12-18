@@ -37,8 +37,10 @@
 pub mod presets;
 pub mod profile;
 
+mod gsas;
 mod width;
 
+pub use gsas::{fcj_voigt_value, pseudo_voigt_value};
 pub use presets::{
     INSTRUMENT_PRESET_COUNT, INSTRUMENT_PRESET_NAMES, InstrumentPreset, instrument_presets,
     preset_by_name, tch_preset_by_name,

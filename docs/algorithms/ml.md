@@ -7,14 +7,24 @@ validation evidence.
 
 The graph uses the P1 cell in canonical order: atomic number, then fractional
 `x`, `y`, `z`, then label. The neighbour list is the exact linked-cell search
-of Task 1.10. Every pair contributes two directed edges; each edge stores the
-lattice image of the target, the Cartesian vector and the distance. With
-`max_neighbors = k` the shortest `k` outgoing edges per node survive and
-`truncated` is set. `edge_index` is `[source, target]` in the same order as
+of Task 1.10. Every distinct pair contributes two directed edges; a periodic
+self-image is listed once per sign, without a reverse duplicate, matching
+pymatgen. Each edge stores the lattice image of the target, the Cartesian
+vector and the distance. With `max_neighbors = k` the shortest `k` outgoing
+edges per node survive and `truncated` is set; distance ties at the cutoff
+`k` are broken by `(target, image)` lexicographic order, so the result is
+deterministic. `edge_index` is `[source, target]` in the same order as
 `edge_vectors` and `distances`.
 
 Python converts the arrays with `crystal_graph_numpy`; WASM returns JSON
-arrays for typed-array construction in JavaScript.
+arrays for typed-array construction in JavaScript. The detailed fixture
+compares Si, NaCl, rutile, ZnO and quartz against pymatgen
+`get_all_neighbors` with exact edge sets and images and 1e-9 Angstrom
+distances. The campaign fixture covers all 90 corpus and CoRE CIFs at a 4.5 Å
+cutoff and matches both pymatgen and ASE `neighbor_list` on the 89 readable
+structures; xtalforge and ASE keep zero-length edges between coincident
+disordered split sites that pymatgen omits, and the campaign states that
+convention.
 
 ## SOAP
 
@@ -36,6 +46,12 @@ The power spectrum follows the DScribe/`SOAPGTO` structure:
 Feature order is `l`, `k`, `k'` with `k <= k'`. `average = true` averages the
 power spectrum over centres.
 
+The neighbour search extends `r_cut` by `sigma sqrt(-2 ln 1e-3)`, the radius
+at which DScribe's Gaussian density has decayed to the `1e-3` threshold; the
+radial basis itself still uses `r_cut`. Periodic images of the centre carry
+half weight, which is DScribe's convention for the two equivalent copies of a
+self-image.
+
 ### Validation
 
 `crates/xtalforge-ml/data/soap_dscribe.json` records a DScribe 2.x run
@@ -45,7 +61,9 @@ cell. The Rust test compares every feature with the recorded DScribe row; the
 tolerance is `5e-4 * max(1, |reference|)`, which covers the last-bit
 differences of the independently implemented `pow`/`erf` kernels. The centre
 atom is included in the density exactly as DScribe does; that self term is
-the `l = 0` constant.
+the `l = 0` constant. A one-atom cubic cell pins the padded neighbour radius
+and the half-weighted self-images, and the catalogue campaign covers 68
+periodic structures from the test corpus and the CoRE subset.
 
 The fast approximation in `xtalforge_analysis::soap_like_descriptor` remains
 available for large screens, but the ML descriptor is the exact one.
@@ -64,9 +82,15 @@ G4_i  = 2 sum_{j<k} (0.5 (1 + lambda cos theta_jik))^zeta
 ```
 
 The feature layout is one `(G1, G2*, G3*)` block per element followed by one
-`G4*` block per unordered element pair, exactly like DScribe. The recorded
-fixture covers a three-carbon triangle with `g2 = [[0.5, 0]]` and
-`g4 = [[0.5, 1, 1]]`; the test matches every feature within `5e-6`.
+`G4*` block per element pair. G4 blocks follow DScribe's row-major
+upper-triangular order: for sorted element indices `low <= high`, the block is
+`high (high + 1) / 2 + low` (DScribe `acsf.cpp`). Periodicity uses the actual
+image-shifted neighbour position for each pair, including pairs of two images
+of the same atom; the pair list is every unordered pair of neighbour entries,
+as in DScribe's cell list. The recorded fixture covers a three-carbon triangle
+with `g2 = [[0.5, 0]]` and `g4 = [[0.5, 1, 1]]`; the tests also cover a
+one-atom cubic cell and the two-element block order. Every feature matches
+within `5e-6`.
 
 ## MBTR
 
@@ -79,7 +103,9 @@ element-triple order. Separate grids are allowed for `k=2` and `k=3`.
 
 The recorded fixtures compare the `k=2` distance block and the `k=3` angle
 block against DScribe 2.x on a three-carbon triangle; every feature matches
-within `5e-6`.
+within `5e-6`. The catalogue campaign compares multi-element clusters as well;
+DScribe orders element blocks by atomic number, so the campaign maps its
+reference columns to the alphabetical `elements` order returned by the API.
 
 ## MOF features
 
@@ -116,16 +142,21 @@ Python bridge.
 `select_batch` supports uncertainty, farthest-point and diversity. The loop
 runs predict, select, compute and append, renaming appended records so the
 identifier stays unique. `active_learning_workflow` emits the same pipeline as
-a Phase 16 workflow.
+a Phase 16 workflow; its random-search step carries seed zero so the document
+is reproducible. ONNX inference is checked against onnxruntime at 1e-6 and
+the three selection criteria against a NumPy reference.
 
 ## Tests
 
 | Check | Test |
 |---|---|
-| SOAP layout and feature count vs the DScribe fixture | `tests/soap.rs` |
+| SOAP layout, periodic self-images and DScribe fixture | `tests/soap.rs` |
 | Graph symmetry, images and kNN truncation | `tests/representations.rs` |
 | Split determinism and group integrity | `tests/representations.rs` |
 | extxyz, JSON and OPTIMADE imports | `tests/representations.rs` |
+| ACSF periodic images, block order and DScribe fixture | `tests/descriptors.rs` |
 | ACSF/MBTR shape and MOF features | `tests/descriptors.rs` |
+| Catalogue and CoRE DScribe campaign | `crates/xtalforge-python/tests/test_descriptor_campaign.py` |
 | Linear, ensemble, selection and active loop | `tests/inference.rs` |
+| ONNX vs onnxruntime and selection vs NumPy | `crates/xtalforge-python/tests/test_ml_validation.py` |
 | Parquet round trip and ONNX error paths | `tests/optional_features.rs` |

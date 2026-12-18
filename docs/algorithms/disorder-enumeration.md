@@ -19,29 +19,88 @@ enumeration bounded; the caller can request a smaller set.
 
 ## Decorations
 
-`derivative_structures` enumerates the ways to place the requested species on
-the supercell sites subject to the concentration window. It:
+`derivative_structures` enumerates derivative superstructures with the
+enumlib algorithm (Hart and Forcade, Phys. Rev. B 77, 224115 (2008); hcp
+multilattices, Phys. Rev. B 80, 014120 (2009)):
 
-1. expands the parent cell to the HNF supercell;
-2. enumerates the combinations deterministically (lexicographic by site
-   index, not by random sampling);
-3. rejects a combination outside every concentration interval;
-4. removes symmetry-equivalent decorations with the standardized matcher;
-5. stops at `max_structures`.
+1. pick one HNF supercell per orbit under the parent lattice point group;
+2. expand the parent lattice points (ordered host sites and disorder
+   positions) into the supercell;
+3. compute the symmetry operations of the undecorated point set from the
+   parent operations that preserve the supercell lattice and all parent-lattice
+   translation cosets of the supercell;
+4. enumerate the decorations deterministically and keep the canonical
+   representative of each orbit under the supercell stabilizer;
+5. skip decorations invariant under a nontrivial parent-lattice translation
+   (superperiodic cells), which enumlib also excludes from fixed-cell counts.
+
+The labeling mode selects the composition rule:
+
+- `Occupancy` fixes the global species composition from the summed occupancies
+  of all disorder positions, rounded with the largest-remainder rule (the
+  pymatgen `EnumerateStructureTransformation` behaviour). A supercell too small
+  for every species is skipped.
+- `Full` enumerates all assignments of the allowed species, keeps pure cells,
+  and treats species as distinct. At index one the pure cells are the only
+  superperiodic-free assignments; at larger indices superperiodic repeats are
+  removed.
+- `Part` requires every species present and canonicalizes each assignment to
+  a restricted-growth string, which identifies permutations of species labels
+  without enumerating them. It requires one common species set across all
+  disorder groups and reproduces the published Hart-Forcade counts.
 
 The result stores the supercell matrix, the decoration (site index -> species)
-and the number of symmetry operations that leave it invariant. A duplicate
-removal that removes a structure lowers `symmetry_count`; the list reports the
-survivors, not a post-hoc symmetry count.
+and `symmetry_count`, the stabilizer size in the ordered cell. A supercell
+that loses all symmetry would not have a candidate; every ordered cell keeps
+at least the identity operation.
+
+## Validation
+
+`tests/reference/materials/derivatives_enumlib.json` (from
+`scripts/reference/materials/derivatives_enumlib.py`) records enumlib 2.0.6
+`part` counts for fcc and bcc binary/ternary parents through index 8 and hcp
+binary/ternary parents through index 4 (8 atoms per cell). The fcc/bcc binary
+and ternary counts equal the published Hart-Forcade tables (Phys. Rev. B 77,
+224115, Tables V and VII) and the hcp binary counts equal Table II of Phys.
+Rev. B 80, 014120. The fixture also records pymatgen
+`EnumerateStructureTransformation` fixed-occupancy counts at the feasible
+cell sizes (even binary cells, ternary multiples of three), pymatgen
+composition, density and site occupancy data for `disorder`, and six ranked
+`OrderDisorderedStructureTransformation` Ewald energies for a Na/Ca/Cl cell
+whose explicit site charges are read from the CIF. `validation_derivatives.rs`
+checks every count exactly, disorder occupancies and composition at 1e-6,
+density at 1e-4 relative (atomic-mass table difference), and the ranked Ewald
+energies in the same order at 1e-8 eV absolute. The analysis Ewald sum uses
+`libm::erfc`, the CODATA Coulomb constant and an accuracy-driven splitting
+parameter (`accuracy = 1e-10` by default), so its energies agree with
+pymatgen to about 1e-9 eV on the ordering fixture.
 
 ## SQS
 
 The binary SQS search keeps its pair/triplet correlation objective.
 Multicomponent SQS adds a target for each pair, triplet and quadruplet shell
-and an explicit seed. The greedy search proposes swaps, keeps the swap that
-reduces the summed squared deviation and never accepts a worse target; the
-reported correlations are the achieved values, so a caller can see the
-residual. Determinism comes from the seed and the fixed site order.
+and an explicit seed. It accepts any number of disorder groups (sublattices)
+and split positions: each group is expanded and shuffled independently with
+its own species counts, swaps stay inside one group, and the shell
+correlation is the cluster average product of each site's centred occupation
+variable of its active species. The greedy search proposes swaps, keeps the
+swap that reduces the summed squared deviation and never accepts a worse
+target; the reported correlations are the achieved values, so a caller can
+see the residual. Determinism comes from the seed and the fixed site order.
+
+## Validation
+
+`tests/reference/materials/sqs_icet.json` (regenerated by
+`scripts/reference/materials/sqs_icet.py`) records icet 4.0 `ClusterSpace`
+cluster vectors on xtalforge SQS structures and the objective of icet's
+exhaustive SQS for the same size and cutoffs. The fcc Na/K binary case checks
+the Ising pair shells and nearest-neighbour triplet against icet's binary
+cluster vector at 1e-10 and shows the xtalforge objective no worse than the
+icet SQS objective; the two-sublattice C/N + H/Li case does the same for the
+multicomponent multi-sublattice path. `validation_sqs_icet.rs` runs both
+cases. The binary Ising convention is identical to icet's binary cluster
+functions; the multicomponent generalized path uses the active-species
+centred occupation variables described above.
 
 ## Cluster expansion
 
@@ -57,5 +116,7 @@ here.
 
 - HNF index <= 128 and cluster order <= 4.
 - The SQS search is greedy, not a guaranteed global optimum.
-- Duplicate removal uses the matcher tolerance, so a very loose tolerance can
-  collapse genuinely different decorations.
+- `Part` requires every disorder group to share the same species set;
+  heterogeneous site restrictions use `Occupancy` or `Full`.
+- `max_candidates` counts valid candidate assignments visited in
+  lexicographic order, so a small budget truncates the deterministic prefix.

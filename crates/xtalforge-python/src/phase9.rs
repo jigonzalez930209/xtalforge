@@ -257,6 +257,17 @@ pub(crate) fn interpolate_structures<'py>(
     images: u32,
     format_hint: Option<&str>,
 ) -> PyResult<Bound<'py, PyList>> {
+    crate::phase11::deprecation_warning(py, "interpolate_structures", "interpolate")?;
+    interpolate_impl(py, first, second, images, format_hint)
+}
+
+fn interpolate_impl<'py>(
+    py: Python<'py>,
+    first: &str,
+    second: &str,
+    images: u32,
+    format_hint: Option<&str>,
+) -> PyResult<Bound<'py, PyList>> {
     let options = xtalforge::symmetry::MatcherOptions {
         allow_supercell: false,
         ..xtalforge::symmetry::MatcherOptions::default()
@@ -285,7 +296,7 @@ pub(crate) fn interpolate<'py>(
     images: u32,
     format_hint: Option<&str>,
 ) -> PyResult<Bound<'py, PyList>> {
-    interpolate_structures(py, first, second, images, format_hint)
+    interpolate_impl(py, first, second, images, format_hint)
 }
 
 /// Supercell closest to a cube for a target cell count.

@@ -83,7 +83,7 @@ pub fn bond_force_constant(a: &str, b: &str, r0: f64) -> Result<f64, Error> {
             "zero equilibrium bond length for {a}-{b}"
         )));
     }
-    Ok(FORCE_CONSTANT * first.z1 * second.z1 / r0.powi(3))
+    Ok(FORCE_CONSTANT * first.effective_charge * second.effective_charge / r0.powi(3))
 }
 
 /// `(x_ij, D_ij)` for the Lennard-Jones 12-6 term: geometric means of the
@@ -95,7 +95,10 @@ pub fn bond_force_constant(a: &str, b: &str, r0: f64) -> Result<f64, Error> {
 pub fn vdw_pair(a: &str, b: &str) -> Result<(f64, f64), Error> {
     let first = get(a)?;
     let second = get(b)?;
-    Ok(((first.x1 * second.x1).sqrt(), (first.d1 * second.d1).sqrt()))
+    Ok((
+        (4.0 * first.vdw_radius * second.vdw_radius).sqrt(),
+        (first.vdw_energy * second.vdw_energy).sqrt(),
+    ))
 }
 
 /// UFF angle force constant, eq 13, in kcal/mol/radian^2.
@@ -121,8 +124,8 @@ pub fn angle_force_constant(
             "degenerate angle {a}-{b}-{c} at {theta0} degrees"
         )));
     }
-    let za = get(a)?.z1;
-    let zc = get(c)?.z1;
+    let za = get(a)?.effective_charge;
+    let zc = get(c)?.effective_charge;
     Ok(FORCE_CONSTANT * za * zc / r_ac.powi(5)
         * (3.0 * r_ab * r_bc * (1.0 - cos0.powi(2)) - r_ac2 * cos0))
 }

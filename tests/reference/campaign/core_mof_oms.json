@@ -1,0 +1,116 @@
+{
+  "dataset": "core_mof_oms",
+  "scope": "target/campaign/core_mof/CoREMOF2019_public_v2_20241118",
+  "generated": "2026-12-10",
+  "machine": "reference-container",
+  "criterion": "core",
+  "files": 19081,
+  "compared": 19081,
+  "errors": 0,
+  "error_cases": [],
+  "presence": {
+    "true_positive": 10447,
+    "true_negative": 8630,
+    "false_positive": 1,
+    "false_negative": 3,
+    "agreement": 0.9997903673811646
+  },
+  "elements": {
+    "exact_matches": 19075,
+    "exact_agreement": 0.9996855510717467
+  },
+  "disagreement_count": 6,
+  "disagreements": [
+    {
+      "file": "CR/ASR/GOJFAN_charged_pacman.cif",
+      "table": "ASR_20241119.csv",
+      "expected_has_oms": true,
+      "expected_open_metal_sites": [
+        "U"
+      ],
+      "actual_has_oms": false,
+      "actual_open_metal_sites": [],
+      "presence_differs": true,
+      "elements_differ": true
+    },
+    {
+      "file": "CR/ASR/c6cc00589f_c6cc00589f3_clean_pacman.cif",
+      "table": "ASR_20241119.csv",
+      "expected_has_oms": false,
+      "expected_open_metal_sites": [],
+      "actual_has_oms": true,
+      "actual_open_metal_sites": [
+        "Zn"
+      ],
+      "presence_differs": true,
+      "elements_differ": true
+    },
+    {
+      "file": "NCR/ASR/both/c6cc00589f_c6cc00589f2_clean_pacman.cif",
+      "table": "ASR_20241119.csv",
+      "expected_has_oms": true,
+      "expected_open_metal_sites": [
+        "Zn"
+      ],
+      "actual_has_oms": false,
+      "actual_open_metal_sites": [],
+      "presence_differs": true,
+      "elements_differ": true
+    },
+    {
+      "file": "NCR/ASR/both/c6cc01597b_c6cc01597b2_clean_pacman.cif",
+      "table": "ASR_20241119.csv",
+      "expected_has_oms": true,
+      "expected_open_metal_sites": [
+        "Cu"
+      ],
+      "actual_has_oms": true,
+      "actual_open_metal_sites": [
+        "Zn"
+      ],
+      "presence_differs": false,
+      "elements_differ": true
+    },
+    {
+      "file": "NCR/ASR/Chen_Manz/c6cc00862c_c6cc00862c2_clean_pacman.cif",
+      "table": "ASR_20241119.csv",
+      "expected_has_oms": true,
+      "expected_open_metal_sites": [
+        "Zn"
+      ],
+      "actual_has_oms": true,
+      "actual_open_metal_sites": [
+        "Cu"
+      ],
+      "presence_differs": false,
+      "elements_differ": true
+    },
+    {
+      "file": "CR/FSR/GOJFAN_charged_pacman.cif",
+      "table": "FSR_20241119.csv",
+      "expected_has_oms": true,
+      "expected_open_metal_sites": [
+        "U"
+      ],
+      "actual_has_oms": false,
+      "actual_open_metal_sites": [],
+      "presence_differs": true,
+      "elements_differ": true
+    }
+  ],
+  "tolerance": 0.01,
+  "tool_versions": {
+    "mofchecker": "0.9.6",
+    "xtalforge": "1.14.2",
+    "open-metal-detector": "2018.12.3"
+  },
+  "tables": {
+    "ASR_20241119.csv": "96313c412ff018990a23c5e54ed1f0850025f70f2ea8c896c3edc7377719c58d",
+    "FSR_20241119.csv": "a9347c749e90a1d3a895d8eb8d6cbb1a468a43a121aba558948b83545a7927b9"
+  },
+  "archive": {
+    "dataset": "CoRE MOF 2019 public v2 (Zenodo 14184621)",
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.14184621"
+  }
+}

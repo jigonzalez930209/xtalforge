@@ -57,7 +57,7 @@ fn structure_properties() {
     assert_eq!(structure.formula(), "Na Cl");
     assert!(structure.is_p1());
     let mass = structure.cell_mass().unwrap();
-    assert!((mass - 58.442_769_77).abs() < 1e-6);
+    assert!((mass - 58.439_769_28).abs() < 1e-6);
     let density = structure.density().unwrap();
     assert!((density - 0.541).abs() < 0.001);
     assert_eq!(structure.z(), 1);
@@ -138,7 +138,7 @@ fn shared_structure_vector_summary() {
     assert_eq!(summary.formula, "Na Cl");
     assert_eq!(summary.n_sites, 2);
     assert!((summary.volume - 179.406_143_999_999_95).abs() < 1e-9);
-    assert!((summary.density - 0.540_931_879_932_264_1).abs() < 1e-9);
+    assert!((summary.density - 0.5409041060072646).abs() < 1e-9);
     assert!(summary.is_p1);
 }
 

@@ -11,7 +11,7 @@ use crate::common::to_js_error;
 /// `js/structure-registry.js` registers it with `FinalizationRegistry`.
 #[wasm_bindgen]
 pub struct Structure {
-    inner: xtalforge::core::Structure,
+    pub(crate) inner: xtalforge::core::Structure,
 }
 
 #[wasm_bindgen]
@@ -150,6 +150,55 @@ impl Structure {
         })
     }
 
+    /// Versioned structure JSON (object API name).
+    #[wasm_bindgen(js_name = toJson)]
+    pub fn to_json_object(&self) -> Result<String, JsValue> {
+        self.to_json()
+    }
+
+    /// CIF text (object API name).
+    #[wasm_bindgen(js_name = toCif)]
+    pub fn to_cif_object(&self) -> Result<String, JsValue> {
+        self.to_cif()
+    }
+
+    /// POSCAR text (object API name).
+    #[wasm_bindgen(js_name = toPoscar)]
+    pub fn to_poscar_object(&self) -> Result<String, JsValue> {
+        self.to_poscar()
+    }
+
+    /// Symmetry dataset as JSON (object API name).
+    #[cfg(feature = "symmetry")]
+    #[wasm_bindgen(js_name = detectSymmetry)]
+    pub fn detect_symmetry_object(
+        &self,
+        symprec: f64,
+        angle_tolerance: Option<f64>,
+    ) -> Result<String, JsValue> {
+        self.detect_symmetry(symprec, angle_tolerance)
+    }
+
+    /// Adds missing hydrogens (object API name).
+    #[cfg(feature = "build")]
+    #[wasm_bindgen(js_name = addHydrogens)]
+    pub fn add_hydrogens_object(&self, distance: f64) -> Result<Structure, JsValue> {
+        self.add_hydrogens(distance)
+    }
+
+    /// Replaces P1 fractional positions (object API name).
+    #[wasm_bindgen(js_name = setPositions)]
+    pub fn set_positions_object(&self, positions: Vec<f64>) -> Result<Structure, JsValue> {
+        self.set_positions(positions)
+    }
+
+    /// Returns the energy in eV (object API name).
+    #[cfg(feature = "full")]
+    #[wasm_bindgen(js_name = ffEnergy)]
+    pub fn ff_energy_object(&self, engine: Option<String>) -> Result<f64, JsValue> {
+        self.ff_energy(engine)
+    }
+
     /// Cuts a slab.
     ///
     /// # Errors
@@ -230,11 +279,16 @@ impl Structure {
     /// # Errors
     ///
     /// Returns a JavaScript `Error` for an invalid tolerance.
-    pub fn detect_symmetry(&self, symprec: f64) -> Result<String, JsValue> {
+    pub fn detect_symmetry(
+        &self,
+        symprec: f64,
+        angle_tolerance: Option<f64>,
+    ) -> Result<String, JsValue> {
         let dataset = xtalforge::symmetry::detect_symmetry(
             &self.inner,
             xtalforge::symmetry::SymmetryOptions {
                 symprec,
+                angle_tolerance_degrees: angle_tolerance,
                 ..xtalforge::symmetry::SymmetryOptions::default()
             },
         )
@@ -283,16 +337,22 @@ impl Structure {
 #[cfg(feature = "full")]
 #[wasm_bindgen]
 impl Structure {
-    /// UFF energy in eV.
+    /// Returns the energy in eV from a registered calculator.
     ///
     /// # Errors
     ///
-    /// Returns a JavaScript `Error` when UFF cannot type the atoms.
-    pub fn ff_energy(&self) -> Result<f64, JsValue> {
-        let calculator =
-            xtalforge::ff::UffCalculator::new(xtalforge::ff::CalculatorOptions::default())
-                .map_err(|error| JsValue::from_str(&error.to_string()))?;
-        xtalforge::ff::Calculator::energy(&calculator, &self.inner)
+    /// Returns a JavaScript `Error` when the calculator cannot type the atoms
+    /// or the engine is unknown or unavailable.
+    pub fn ff_energy(&self, engine: Option<String>) -> Result<f64, JsValue> {
+        let registry = xtalforge::ff::CalculatorRegistry::builtin();
+        let name = engine
+            .unwrap_or_else(|| "uff".to_owned())
+            .trim()
+            .to_ascii_lowercase();
+        let calculator = registry
+            .build(&name, &xtalforge::ff::CalculatorOptions::default())
+            .map_err(|error| JsValue::from_str(&error.to_string()))?;
+        xtalforge::ff::Calculator::energy(&*calculator, &self.inner)
             .map_err(|error| JsValue::from_str(&error.to_string()))
     }
 }

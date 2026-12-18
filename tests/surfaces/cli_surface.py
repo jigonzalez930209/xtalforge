@@ -2,10 +2,13 @@
 
 Usage: python tests/surfaces/cli_surface.py OUT.json (from the repository root).
 """
-import json,subprocess,sys
+import json,os,subprocess,sys
 X='./target/release/xtalforge'
+THREADS=os.environ.get("XTALFORGE_SURFACE_THREADS")
 def run(*a):
-    r=subprocess.run([X,'--json',*a],capture_output=True,text=True)
+    command=[X]
+    if THREADS: command += ["--threads", THREADS]
+    r=subprocess.run([*command,'--json',*a],capture_output=True,text=True)
     if r.returncode: return 'ERR '+r.stderr.strip()[:80]
     return json.loads(r.stdout)
 out={}
@@ -23,14 +26,26 @@ for s in ['Si','NaCl','diamond','graphene','TiO2','MFI','MOF-5','Fe']:
         for m in ['qeq','eqeq','eeq']:
             c=run('ff','charges','--method',m,f); r[m]=c['per_atom'] if isinstance(c,dict) else c
     out[s]=r
-json.dump(out,open(sys.argv[1],'w'))
+json.dump(out,open(sys.argv[1],'w'),sort_keys=True)
 
 # Porosity, MOF assembly and powder refinement on fixed inputs.
 TIO2 = "tests/corpus/simple/TiO2.cif"
 RUTILE = "tests/golden/phase-7/rietveld/rutile.xy"
 extra = {}
 porosity = run("analysis", "porosity", "--spacing", "0.5", "--probe", "1.2", "docs/public/samples/MFI.cif")
-extra["porosity"] = [porosity[k] for k in ("accessible_volume", "pore_volume", "surface_area", "largest_included_diameter")]
+extra["porosity"] = [
+    porosity[k]
+    for k in (
+        "accessible_volume",
+        "pore_volume",
+        "surface_area",
+        "largest_included_diameter",
+        "mc_accessible_surface_area",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+        "zeo_channel_dimension",
+    )
+]
 mof = run("mof", "build", "pcu", "Zn4O", "benzene")
 lattice = mof["structure"]["lattice"]
 volume = abs(
@@ -47,5 +62,7 @@ refined = run("powder", "rietveld", "--refine", TIO2, RUTILE)
 extra["rietveld"] = [refined["rwp"], refined["stages"], dict(refined["parameters"])["cell.0"]]
 automatic = run("powder", "automatic", TIO2, RUTILE)
 extra["automatic"] = [automatic["rwp"], automatic["pawley_rwp"], automatic["best_cell"]]
+mof5 = run("ff", "energy", "tests/corpus/cod/MOF-5.cif")
+extra["uff_parallel"] = [mof5["energy"]]
 out["extra"] = extra
-json.dump(out, open(sys.argv[1], "w"))
+json.dump(out, open(sys.argv[1], "w"), sort_keys=True)

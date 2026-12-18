@@ -12,48 +12,47 @@ use crate::{Cli, CliError};
 ///
 /// Returns [`CliError`] when the symbol or number is unknown.
 pub(crate) fn show(cli: &Cli, text: &str) -> Result<(), CliError> {
-    let group = SpaceGroup::parse(text).map_err(CliError::core)?;
+    let report = xtalforge::analysis::spacegroup_report(text).map_err(CliError::core)?;
     if cli.json {
         println!(
             "{}",
-            serde_json::json!({
-                "number": group.number,
-                "hall_number": group.hall_number,
-                "hm_short": group.hm_short,
-                "hm_full": group.hm_full,
-                "hall_symbol": group.hall_symbol,
-                "setting": group.setting,
-                "centering": group.centering.to_string(),
-                "crystal_system": group.crystal_system,
-                "lattice_system": group.lattice_system,
-                "point_group": group.point_group,
-                "schoenflies": group.schoenflies,
-                "bravais": group.bravais,
-                "laue_class": group.laue_class,
-                "centrosymmetric": group.is_centrosymmetric(),
-                "chiral": group.is_chiral(),
-                "operations": group.operations.iter().map(|operation| operation.triplet()).collect::<Vec<_>>(),
-            })
+            serde_json::to_string(&report).map_err(|error| {
+                CliError::new(
+                    "json_error",
+                    format!("could not serialize the space group: {error}"),
+                )
+            })?
         );
     } else {
         println!(
             "{} (No. {}, Hall {}, setting {})",
-            group.hm_short, group.number, group.hall_number, group.setting
+            report.hm_short, report.number, report.hall_number, report.setting
         );
         println!(
             "point group {} / {} / {} ({})",
-            group.point_group, group.schoenflies, group.bravais, group.laue_class
+            report.point_group, report.schoenflies, report.bravais, report.laue_class
         );
         println!(
             "system {} / {} centering {} operations {}",
-            group.crystal_system,
-            group.lattice_system,
-            group.centering,
-            group.operations.len()
+            report.crystal_system,
+            report.lattice_system,
+            report.centering,
+            report.operations.len()
         );
-        for operation in &group.operations {
-            println!("  {}", operation.triplet());
+        for operation in &report.operations {
+            println!("  {operation}");
         }
+        for wyckoff in &report.wyckoffs {
+            println!(
+                "  {} {} {} {}",
+                wyckoff.letter, wyckoff.multiplicity, wyckoff.site_symmetry, wyckoff.coordinates
+            );
+        }
+        println!(
+            "systematic absences on {}: {}",
+            report.reflection_conditions.probe,
+            report.reflection_conditions.absent.len()
+        );
     }
     Ok(())
 }

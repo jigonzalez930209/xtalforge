@@ -13,6 +13,9 @@ use std::f64::consts::PI;
 use serde::{Deserialize, Serialize};
 
 use crate::Error;
+use crate::polyhedron_helpers::{
+    add, cap_face, cross, dot, norm, normalize, push_vertex, subtract,
+};
 
 /// One half-space `normal . x <= offset`.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -321,6 +324,64 @@ impl Polyhedron {
         }
     }
 
+    /// Exact solid angle of a planar face as seen from `origin`.
+    ///
+    /// Orders the face vertices around a Newell normal and sums the
+    /// van Oosterom--Strackee triangle solid angles, so the result does not
+    /// depend on the stored vertex order or a possibly collinear first edge.
+    #[must_use]
+    pub fn face_solid_angle_exact(&self, face: usize, origin: [f64; 3]) -> f64 {
+        let Some(indices) = self.faces.get(face) else {
+            return 0.0;
+        };
+        if indices.len() < 3 {
+            return 0.0;
+        }
+        let mut points: Vec<[f64; 3]> = indices
+            .iter()
+            .filter_map(|index| self.vertices.get(*index).copied())
+            .collect();
+        if points.len() < 3 {
+            return 0.0;
+        }
+        let count = points.len() as f64;
+        let centroid = points.iter().fold([0.0; 3], |sum, point| add(sum, *point));
+        let centroid = [
+            centroid[0] / count,
+            centroid[1] / count,
+            centroid[2] / count,
+        ];
+        let mut normal = [0.0; 3];
+        for position in 0..points.len() {
+            let first = subtract(points[position], centroid);
+            let second = subtract(points[(position + 1) % points.len()], centroid);
+            normal = add(normal, cross(first, second));
+        }
+        if norm(normal) < 1e-12 {
+            return 0.0;
+        }
+        let normal = normalize(normal);
+        let u = normalize(subtract(points[0], centroid));
+        let v = cross(normal, u);
+        points.sort_by(|left, right| {
+            let angle = |point: &[f64; 3]| {
+                let delta = subtract(*point, centroid);
+                dot(delta, v).atan2(dot(delta, u))
+            };
+            angle(left).total_cmp(&angle(right))
+        });
+        let mut total = 0.0;
+        for position in 1..points.len() - 1 {
+            let a = normalize(subtract(points[0], origin));
+            let b = normalize(subtract(points[position], origin));
+            let c = normalize(subtract(points[position + 1], origin));
+            let numerator = dot(a, cross(b, c)).abs();
+            let denominator = 1.0 + dot(a, b) + dot(b, c) + dot(c, a);
+            total += 2.0 * numerator.atan2(denominator);
+        }
+        total.abs()
+    }
+
     /// Triangles of the surface with outward normals.
     #[must_use]
     pub fn triangles(&self) -> Vec<([f64; 3], [[f64; 3]; 3])> {
@@ -352,128 +413,3 @@ impl Polyhedron {
 
 /// Spherical area of a full sphere in steradians.
 pub const FULL_SPHERE: f64 = 4.0 * PI;
-
-fn cap_face(vertices: &[[f64; 3]], points: &[[f64; 3]], normal: [f64; 3]) -> Option<Vec<usize>> {
-    if points.len() < 3 {
-        return None;
-    }
-    let mut total = [0.0; 3];
-    for point in points {
-        total = add(total, *point);
-    }
-    let count = points.len() as f64;
-    let centre = [total[0] / count, total[1] / count, total[2] / count];
-    let (u, v) = plane_basis(normal);
-    let mut ordered: Vec<(f64, [f64; 3])> = points
-        .iter()
-        .map(|point| {
-            let delta = subtract(*point, centre);
-            (dot(delta, v).atan2(dot(delta, u)), *point)
-        })
-        .collect();
-    ordered.sort_by(|first, second| {
-        first
-            .0
-            .partial_cmp(&second.0)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-    let mut face = Vec::with_capacity(ordered.len());
-    for (_, point) in ordered {
-        let mut index = None;
-        for (candidate, vertex) in vertices.iter().enumerate() {
-            if norm(subtract(*vertex, point)) < 1e-8 {
-                index = Some(candidate);
-                break;
-            }
-        }
-        if let Some(index) = index {
-            face.push(index);
-        }
-    }
-    if face.len() < 3 {
-        return None;
-    }
-    let area_normal = polygon_normal(vertices, &face);
-    if dot(area_normal, normal) < 0.0 {
-        face.reverse();
-    }
-    Some(face)
-}
-
-fn polygon_normal(vertices: &[[f64; 3]], face: &[usize]) -> [f64; 3] {
-    let mut normal = [0.0; 3];
-    for (position, &index) in face.iter().enumerate() {
-        let next = face[(position + 1) % face.len()];
-        let (Some(a), Some(b)) = (vertices.get(index), vertices.get(next)) else {
-            continue;
-        };
-        normal[0] += (a[1] - b[1]) * (a[2] + b[2]);
-        normal[1] += (a[2] - b[2]) * (a[0] + b[0]);
-        normal[2] += (a[0] - b[0]) * (a[1] + b[1]);
-    }
-    normal
-}
-
-fn plane_basis(normal: [f64; 3]) -> ([f64; 3], [f64; 3]) {
-    let reference = if normal[0].abs() < 0.9 {
-        [1.0, 0.0, 0.0]
-    } else {
-        [0.0, 1.0, 0.0]
-    };
-    let u = normalize(cross(normal, reference));
-    let v = normalize(cross(normal, u));
-    (u, v)
-}
-
-fn push_vertex(vertices: &mut Vec<[f64; 3]>, polygon: &mut Vec<usize>, point: [f64; 3]) {
-    for (index, vertex) in vertices.iter().enumerate() {
-        if norm(subtract(*vertex, point)) < 1e-9 {
-            polygon.push(index);
-            return;
-        }
-    }
-    let index = vertices.len();
-    vertices.push(point);
-    polygon.push(index);
-}
-
-fn add(first: [f64; 3], second: [f64; 3]) -> [f64; 3] {
-    [
-        first[0] + second[0],
-        first[1] + second[1],
-        first[2] + second[2],
-    ]
-}
-
-fn subtract(first: [f64; 3], second: [f64; 3]) -> [f64; 3] {
-    [
-        first[0] - second[0],
-        first[1] - second[1],
-        first[2] - second[2],
-    ]
-}
-
-fn cross(first: [f64; 3], second: [f64; 3]) -> [f64; 3] {
-    [
-        first[1] * second[2] - first[2] * second[1],
-        first[2] * second[0] - first[0] * second[2],
-        first[0] * second[1] - first[1] * second[0],
-    ]
-}
-
-fn dot(first: [f64; 3], second: [f64; 3]) -> f64 {
-    first[0] * second[0] + first[1] * second[1] + first[2] * second[2]
-}
-
-fn norm(vector: [f64; 3]) -> f64 {
-    dot(vector, vector).sqrt()
-}
-
-fn normalize(vector: [f64; 3]) -> [f64; 3] {
-    let length = norm(vector);
-    if length < 1e-12 {
-        [0.0; 3]
-    } else {
-        [vector[0] / length, vector[1] / length, vector[2] / length]
-    }
-}

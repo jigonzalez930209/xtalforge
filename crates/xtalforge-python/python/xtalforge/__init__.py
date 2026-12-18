@@ -62,6 +62,7 @@ from ._xtalforge import (
     ff_ir,
     ff_optimize,
     ff_prepare,
+    ff_selection_rules,
     ff_thermo,
     ff_types,
     ff_vibrations,
@@ -78,6 +79,7 @@ from ._xtalforge import (
     mof_blocks,
     mof_topologies,
     molecular_point_group,
+    spacegroup,
     net_invariants,
     net_overlay,
     neighbors,
@@ -189,11 +191,13 @@ from ._xtalforge import (
     rattle,
     slab_terminations,
     special_quasirandom,
+    multicomponent_sqs,
+    stack_slabs,
     structure_fingerprint,
     substitutions,
     unique_miller_indices,
     vacancies,
-    voronoi,
+    radical_voronoi, voronoi,
     wulff,
     zeo_run,
 )
@@ -202,7 +206,6 @@ def _text_input(value):
     """Returns structure JSON for a Structure, otherwise the value unchanged."""
     return value.to_json() if isinstance(value, Structure) else value
 
-
 def _accepts_structure(function):
     def wrapped(first, *args, **kwargs):
         return function(_text_input(first), *args, **kwargs)
@@ -210,7 +213,6 @@ def _accepts_structure(function):
     wrapped.__name__ = getattr(function, "__name__", "wrapped")
     wrapped.__doc__ = getattr(function, "__doc__", None)
     return wrapped
-
 
 class _TypedResult(dict):
     """Read-only mapping with the legacy dict shape."""
@@ -347,6 +349,7 @@ __all__ = [
     "ff_ir",
     "ff_optimize",
     "ff_prepare",
+    "ff_selection_rules",
     "ff_thermo",
     "ff_types",
     "ff_vibrations",
@@ -364,6 +367,7 @@ __all__ = [
     "mof_blocks",
     "mof_topologies",
     "molecular_point_group",
+    "spacegroup",
     "net_invariants",
     "net_overlay",
     "neighbors",
@@ -447,10 +451,8 @@ __all__ = [
     "mof_stack_layers",
     "mof_mixed",
     "mof_fetch_database",
-    "mof_read_database",
-    "mof_screen",
-    "mof_deduplicate",
-    "adsorption_sites",
+    "mof_read_database", "mof_screen",
+    "mof_deduplicate", "adsorption_sites",
     "bond_valence_sums",
     "convex_hull",
     "coordination",
@@ -461,8 +463,7 @@ __all__ = [
     "fingerprint_similarity",
     "group_structures",
     "interstitials",
-    "interpolate",
-    "interpolate_structures",
+    "interpolate", "interpolate_structures",
     "kabsch_alignment",
     "lattice_matches",
     "match_structures",
@@ -473,13 +474,13 @@ __all__ = [
     "place_molecule",
     "radial_distribution",
     "rattle",
-    "slab_terminations",
-    "special_quasirandom",
+    "slab_terminations", "special_quasirandom", "multicomponent_sqs",
+    "stack_slabs",
     "structure_fingerprint",
     "substitutions",
     "unique_miller_indices",
     "vacancies",
-    "voronoi",
+    "radical_voronoi", "voronoi",
     "wulff",
     "zeo_run",
 ]

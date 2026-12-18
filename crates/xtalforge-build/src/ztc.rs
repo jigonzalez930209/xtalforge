@@ -79,7 +79,7 @@ pub fn schwarzite_surface_mesh(options: &ZtcOptions) -> Result<TriangleMesh, Err
 ///
 /// Mesh vertices are retained as carbon sites when they are at least
 /// [`MIN_CARBON_DISTANCE`] Angstrom from every site already kept, which thins
-/// the densely duplicated marching-tetrahedra vertices into a usable starting
+/// the densely duplicated marching-cubes vertices into a usable starting
 /// model.
 ///
 /// # Errors
@@ -129,7 +129,7 @@ fn sample(options: &ZtcOptions, field: fn(f64, f64, f64) -> f64) -> Result<Grid3
             "the schwarzite isovalue must be finite".to_owned(),
         ));
     }
-    // One extra sample closes the period: the marching tetrahedra stop one
+    // One extra sample closes the period: the marching cubes stop one
     // sample before the end of each axis, so without the plane at `cell` the
     // surface would have an open seam on the cell faces.
     let points = options

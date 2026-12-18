@@ -26,20 +26,22 @@
 //!
 //! # Magnetic form factor
 //!
-//! No third-party magnetic coefficient table is bundled. The module uses the
-//! documented approximation
+//! The International Tables for Crystallography Vol. C section 4.4.5
+//! coefficients are embedded in `data/magnetic_form_factors.json` for the
+//! magnetic ions (labels such as `Fe2`, `Fe3`, `Mn2`, `Gd3`):
 //!
 //! ```text
-//! f_m(s) = f_x(s) / f_x(0),
+//! <j0>(s) = A exp(-a s^2) + B exp(-b s^2) + C exp(-c s^2) + D,
+//! <j2>(s) = s^2 [A exp(-a s^2) + B exp(-b s^2) + C exp(-c s^2) + D].
 //! ```
 //!
-//! the normalized free-atom X-ray form factor of the embedded International
-//! Tables Vol. C data. It is the spin-only `<j0>` shape under the assumption
-//! that the spin density follows the total electron density; the orbital
-//! `<j2>` term, the anisotropic tensor and the exact 3d radial density are
-//! not modelled. It reproduces `f_m(0) = 1` and decays monotonically, which is
-//! enough to compare peak positions and relative intensities, but it is not a
-//! quantitative replacement for measured ion form factors.
+//! `magnetic_form_factor` accepts an ion label and uses `<j0>`;
+//! `magnetic_form_factor_j2` returns the orbital term. A site whose integer
+//! stored charge selects an ion label uses that label in the powder loop.
+//! For an element without an ion entry the module falls back to the
+//! normalized free-atom X-ray form factor `f_x(s) / f_x(0)`, which reproduces
+//! `f_m(0) = 1` and decays monotonically but is not a quantitative
+//! replacement for the ion table.
 //!
 //! # Moments
 //!
@@ -76,7 +78,7 @@
 use std::f64::consts::TAU;
 
 use serde::{Deserialize, Serialize};
-use xtalforge_core::{Error, Lattice, MagneticMoment, Site, Structure};
+use xtalforge_core::{Error, Site, Structure};
 
 use crate::instrument::{InstrumentProfile, RadiationKind, RadiationSource};
 use crate::neutron::{
@@ -90,54 +92,12 @@ const MAGNETIC_PREFACTOR: f64 = 2.695e-5;
 /// Relative squared-amplitude threshold below which a line is absent.
 const ABSENCE_TOLERANCE: f64 = 1e-12;
 
-/// Converts a magnetic moment to Cartesian components in Bohr magnetons.
-///
-/// [`MagneticMoment::components`] are projections onto the unit vectors along
-/// the direct lattice vectors `a`, `b` and `c`; this function multiplies them
-/// by those unit vectors.
-#[must_use]
-pub fn magnetic_moment_cartesian(lattice: &Lattice, moment: &MagneticMoment) -> [f64; 3] {
-    let [ma, mb, mc] = moment.components();
-    let [a, b, c] = lattice.matrix();
-    let [length_a, length_b, length_c] = lattice.lengths();
-    let [ax, ay, az] = a;
-    let [bx, by, bz] = b;
-    let [cx, cy, cz] = c;
-    [
-        ma * ax / length_a + mb * bx / length_b + mc * cx / length_c,
-        ma * ay / length_a + mb * by / length_b + mc * cy / length_c,
-        ma * az / length_a + mb * bz / length_b + mc * cz / length_c,
-    ]
-}
+mod form_factors;
 
-/// Returns the moment of a site, when present.
-///
-/// This is a thin re-export of [`Site::magnetic_moment`] that keeps the
-/// diffraction entry points independent of the `Site` construction API.
-#[must_use]
-pub fn site_moment(site: &Site) -> Option<MagneticMoment> {
-    site.magnetic_moment()
-}
-
-/// Magnetic form factor at `s = sin(theta) / lambda` in inverse Angstrom.
-///
-/// The approximation is the normalized free-atom X-ray form factor,
-/// `f_x(s) / f_x(0)`, clipped to `[0, 1]`; see the module documentation.
-///
-/// # Errors
-///
-/// Returns [`Error::InvalidInput`] for an unknown element, a non-finite or
-/// negative `s`, or a form factor that cannot be normalized.
-pub fn magnetic_form_factor(symbol: &str, s: f64) -> Result<f64, Error> {
-    let zero = crate::scattering::xray_form_factor(symbol, 0.0)?;
-    let value = crate::scattering::xray_form_factor(symbol, s)?;
-    if !zero.is_finite() || zero <= 0.0 || !value.is_finite() {
-        return Err(Error::InvalidInput(format!(
-            "the magnetic form factor of {symbol} is not finite"
-        )));
-    }
-    Ok((value / zero).clamp(0.0, 1.0))
-}
+pub use form_factors::{
+    magnetic_form_factor, magnetic_form_factor_coefficients, magnetic_form_factor_ion,
+    magnetic_form_factor_j2, magnetic_moment_cartesian, site_moment,
+};
 
 /// Options for [`magnetic_powder`].
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -396,7 +356,16 @@ pub fn magnetic_powder(
             if norm(moment) <= 0.0 {
                 continue;
             }
-            let form = magnetic_form_factor(&atom.element, 0.5 / reflection.d)?;
+            let charge = structure
+                .sites()
+                .get(atom.site_idx)
+                .and_then(Site::charge)
+                .filter(|value| value.is_finite() && (*value - value.round()).abs() < 1e-6);
+            let label = charge.map_or_else(
+                || atom.element.clone(),
+                |value| format!("{}{}", atom.element, value.round() as i32),
+            );
+            let form = magnetic_form_factor(&label, 0.5 / reflection.d)?;
             let attenuation = scatterer.attenuation(&metric, hkl);
             let phase = TAU * (h * atom.frac[0] + k * atom.frac[1] + l * atom.frac[2]);
             let value = MAGNETIC_PREFACTOR * form * atom.occupancy * attenuation;

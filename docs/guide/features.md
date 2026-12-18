@@ -8,8 +8,8 @@ downstream crate can be built directly with or without them.
 | Feature | Default | Domains | Effect |
 |---|---|---|---|
 | `full` | yes | facade | Keeps the previous default surface: analysis, build, ff, MOF, engines, generation, ML (including ONNX and Parquet), modules and agent. Disable it for the base tier. |
-| `parallel` | yes | core, io, symmetry, ff | Reserves Rayon for the parallel algorithms. The current algorithms are single-threaded and deterministic; the feature exists so builds can already opt out with `--no-default-features`. |
-| `sci-form` | no | force fields | Links the published MIT crate `sci-form` 2.0.0 for in-process GFN0/GFN1/GFN2 (Task 4.10). The methods are molecular only; GFN2 returns forces and the registry lists `gfn0`, `gfn1` and `gfn2`. |
+| `parallel` | yes | core, io, symmetry, ff | Enables Rayon for the parallel paths (UFF term blocks and the thread-pool helpers). Reductions keep a fixed order, so results are deterministic and independent of the thread count; opt out with `--no-default-features`. |
+| `sci-form` | no | force fields | Links the published MIT crate `sci-form` 2.0.0 for in-process GFN0/GFN1/GFN2 (Task 4.10). The methods are molecular only; GFN2 returns forces and the registry lists `gfn0`, `gfn1` and `gfn2`. The CLI, Python wheel and full WASM package enable this feature, and the force-field operations accept an `engine` selector (`--engine` on the CLI). |
 | `generation` | yes | facade | Re-exports `xtalforge-generation`: random, molecular and low-dimensional crystals, global search, prototypes and hypothetical MOFs; implies `mof`. |
 | `ml` | yes | facade | Re-exports `xtalforge-ml`: crystal graphs, SOAP/ACSF/MBTR, MOF features, splits, imports, inference and active learning; implies `analysis`. |
 | `ml-onnx` | yes | ML | Adds tract ONNX inference and the descriptor-based calculator. Included in `full`. |
@@ -54,12 +54,28 @@ cargo build -p xtalforge --all-features
 
 ## Threaded WebAssembly
 
-The default `xtalforge-wasm` package is single-threaded. A threaded build
-needs a shared `WebAssembly.Memory`, `SharedArrayBuffer` and cross-origin
-isolation headers from the host page; without them the module cannot start.
-The Rust `parallel` feature is not enabled in the published WASM build, and
-enabling it never changes a result: every parallel reduction uses a fixed
-order, so the single-threaded and threaded paths agree.
+The default `xtalforge-wasm` package is single-threaded. The optional
+`xtalforge-wasm-threaded` package is built by
+`scripts/build-wasm-threaded.sh` with the `threaded` feature enabled; that
+feature adds `wasm-bindgen-rayon`, shared imported linear memory, Rust
+atomics, `bulk-memory` and the TLS exports needed by worker threads. The
+package is built with nightly Rust (`-Z build-std=panic_abort,std`; the script
+defaults to `nightly-2026-05-24`), uses the `web` target and exposes
+`initThreadPool(n)`. A host page must send `Cross-Origin-Opener-Policy:
+same-origin` and `Cross-Origin-Embedder-Policy: require-corp` (or credentialless)
+so `SharedArrayBuffer` is available, and must await `init()` then
+`await initThreadPool(n)` before invoking parallel operations. Without cross-origin
+isolation the module cannot start; use the default single-threaded package.
+
+The `wasm-bindgen-rayon` worker helper is built with its `no-bundler` feature
+so the package loads directly from an ES module without a bundler. The Rust
+`parallel` feature is enabled in both packages and every parallel reduction
+keeps a fixed order, so the single-threaded and threaded paths return
+identical results. `crates/xtalforge-wasm/tests/threaded.py` checks structure
+parsing, PXRD, supercell text and UFF energies in a cross-origin-isolated
+Chromium page and asserts two Web Workers start without changing a result.
+The threaded build skips binaryen `wasm-opt` by default because its graph is
+large (`XTALFORGE_WASM_OPT=1` opts in when binaryen is installed).
 
 
 ## Split packages and cold start

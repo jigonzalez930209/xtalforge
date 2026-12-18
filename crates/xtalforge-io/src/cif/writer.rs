@@ -64,6 +64,16 @@ pub fn write_cif_stream<W: Write>(writer: &mut W, structure: &Structure) -> Resu
         writer,
         &format!("_space_group_name_Hall '{}'\n", structure.hall()),
     )?;
+    if let Ok(group) = xtalforge_symmetry::SpaceGroup::parse(structure.hall()) {
+        emit(
+            writer,
+            &format!("_symmetry_space_group_name_H-M '{}'\n", group.hm_short),
+        )?;
+        emit(
+            writer,
+            &format!("_symmetry_Int_Tables_number {}\n", group.number),
+        )?;
+    }
     if !structure.operations().is_empty() {
         emit(writer, "loop_\n_symmetry_equiv_pos_as_xyz\n")?;
         for operation in structure.operations() {

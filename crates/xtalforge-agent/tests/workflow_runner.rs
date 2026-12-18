@@ -8,13 +8,18 @@
 )]
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use xtalforge_agent::workflow::{
     ItemStatus, RunOptions, Workflow, WorkflowCheckpoint, expand_inputs, run_workflow,
+    run_workflow_with_control,
 };
+use xtalforge_analysis::{Cancellation, RunControl};
 
 const NACL: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 const SI: &str = include_str!("../../../tests/corpus/simple/Si.cif");
+const CSCL: &str = include_str!("../../../tests/corpus/simple/CsCl.cif");
 const FIXTURE: &str = include_str!("fixtures/workflow.json");
 
 fn setup(tag: &str) -> PathBuf {
@@ -65,6 +70,33 @@ fn every_input_runs_in_deterministic_order() {
     }
     assert!(directory.join("out/NaCl.cif").is_file());
     assert!(directory.join("out/Si.cif").is_file());
+    let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
+fn workflow_run_honours_progress_and_cancellation() {
+    let directory = setup("control");
+    let token = Cancellation::new();
+    token.cancel();
+    assert!(
+        run_workflow_with_control(
+            &workflow(),
+            &options(&directory, 1),
+            &RunControl::new().with_cancellation(token)
+        )
+        .is_err()
+    );
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert_eq!(progress.stage, "workflow");
+        assert!(progress.done <= 2);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    let report =
+        run_workflow_with_control(&workflow(), &options(&directory, 2), &control).expect("run");
+    assert_eq!(report.succeeded, 2);
+    assert!(events.load(Ordering::SeqCst) >= 2);
     let _ = std::fs::remove_dir_all(&directory);
 }
 
@@ -158,6 +190,36 @@ fn a_checkpoint_resumes_only_the_failed_items() {
     assert_eq!(report.succeeded, 3);
     assert!(directory.join("out/NaCl.cif").is_file());
     let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
+fn resumed_outputs_match_an_uninterrupted_run() {
+    let reference = setup("reference");
+    let interrupted = setup("interrupted");
+    std::fs::write(reference.join("CsCl.cif"), CSCL).expect("reference input");
+    let report = run_workflow(&workflow(), &options(&reference, 2)).expect("reference run");
+    assert_eq!(report.succeeded, 3);
+
+    std::fs::write(interrupted.join("CsCl.cif"), "this is not a structure").expect("broken");
+    let checkpoint = interrupted.join("run.checkpoint.json");
+    let mut interrupted_options = options(&interrupted, 2);
+    interrupted_options.checkpoint = Some(checkpoint);
+    let report = run_workflow(&workflow(), &interrupted_options).expect("interrupted run");
+    assert_eq!(report.succeeded, 2);
+    assert_eq!(report.failed, 1);
+
+    std::fs::write(interrupted.join("CsCl.cif"), CSCL).expect("fix input");
+    let report = run_workflow(&workflow(), &interrupted_options).expect("resumed run");
+    assert_eq!(report.succeeded, 3);
+    assert_eq!(report.resumed, 2);
+
+    for name in ["NaCl.cif", "Si.cif", "CsCl.cif"] {
+        let expected = std::fs::read(reference.join("out").join(name)).expect("reference output");
+        let actual = std::fs::read(interrupted.join("out").join(name)).expect("resumed output");
+        assert_eq!(expected, actual, "{name} differs after resume");
+    }
+    let _ = std::fs::remove_dir_all(&reference);
+    let _ = std::fs::remove_dir_all(&interrupted);
 }
 
 #[test]

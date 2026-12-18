@@ -57,4 +57,9 @@ operation_count, magmom }`. `magnetic_orderings` uses a cubic repeat;
 for `MAGMOM`. The enumeration is deterministic and refuses a non-collinear
 input rather than silently dropping components.
 
+The pymatgen `MagneticStructureEnumerator` comparison for fixed primitive
+two-magnetic-site cells is in `validation_magnetic_orderings.rs`
+(Task 24.10.6): hcp Fe, rutile MnO2 and a P1 two-iron cell match their
+enumerator count and moment configurations at 1e-9.
+
 Parity keys: `magnetic_moments`, `mcif`, `magnetic_symmetry`, `magnetic_orderings`.

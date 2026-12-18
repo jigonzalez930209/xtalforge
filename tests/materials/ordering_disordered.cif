@@ -1,0 +1,29 @@
+data_order_test
+_cell_length_a 5.3
+_cell_length_b 5.9
+_cell_length_c 6.4
+_cell_angle_alpha 78
+_cell_angle_beta 73
+_cell_angle_gamma 67
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_charge
+Na1 Na 0.113 0.071 0.187 0.5 1
+Ca1 Ca 0.113 0.071 0.187 0.5 2
+Na2 Na 0.547 0.132 0.443 0.5 1
+Ca2 Ca 0.547 0.132 0.443 0.5 2
+Na3 Na 0.291 0.618 0.079 0.5 1
+Ca3 Ca 0.291 0.618 0.079 0.5 2
+Na4 Na 0.812 0.734 0.562 0.5 1
+Ca4 Ca 0.812 0.734 0.562 0.5 2
+Cl1 Cl 0.372 0.283 0.371 1 -1
+Cl2 Cl 0.879 0.392 0.724 1 -1
+Cl3 Cl 0.061 0.831 0.256 1 -1
+Cl4 Cl 0.428 0.947 0.683 1 -1
+Cl5 Cl 0.663 0.180 0.812 1 -1
+Cl6 Cl 0.235 0.465 0.917 1 -1

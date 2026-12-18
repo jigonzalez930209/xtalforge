@@ -43,10 +43,9 @@ earlier phase started and recorded as open.
 - [x] 17.1.6 Python context managers, progress and optional WASM threads
   Description: finishes Tasks 12.1.4 and 12.3.5.
   Result: `Structure` is a Python context manager; the Rust `RunControl`
-  carries progress and cancellation for the profile entry points, and WASM
-  threads stay a documented exception (cross-origin isolation). Python
-  callback negotiation for every long operation remains a follow-up in the
-  parity exceptions; no silent gap is recorded.
+  carries progress and cancellation and Task 23.3.1 wired the Python
+  `progress=`/interruption paths for the long operations. WASM threads are
+  the opt-in package of Task 23.3.4.
 - [x] 17.1.7 Remaining powder items
   Description: finishes Task 14.1.5 (indexing-engine agreement and the
   powder demo) and Task 14.2.6 (real DFTB+/xTB runs recorded as fixtures).

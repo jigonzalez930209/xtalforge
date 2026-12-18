@@ -205,7 +205,11 @@ impl XtbCalculator {
         self
     }
 
-    /// Runs xTB and parses its standard output.
+    /// Runs xTB and parses its standard output and `gradient` file.
+    ///
+    /// `--grad` is always passed so a real xTB binary writes the gradient
+    /// block; the energy comes from standard output and the forces from the
+    /// gradient file when present.
     ///
     /// # Errors
     ///
@@ -215,8 +219,9 @@ impl XtbCalculator {
         let input = write_xtb_input(structure, &self.options)?;
         let mut args = vec!["coord.xyz".to_owned()];
         args.extend(method_args(&self.options.method)?);
+        args.push("--grad".to_owned());
         args.push("--chrg".to_owned());
-        args.push(format!("{:.6}", self.options.charge));
+        args.push(format!("{:.0}", self.options.charge.round()));
         args.push("--uhf".to_owned());
         args.push(self.options.uhf.to_string());
         let mut inputs = BTreeMap::new();
@@ -224,9 +229,12 @@ impl XtbCalculator {
         let mut spec = RunSpec::new(self.program.clone(), args);
         spec.input_files = inputs;
         spec.timeout = self.timeout;
-        spec.keep_scratch = self.keep_scratch;
+        spec.keep_scratch = true;
         let outcome = run_in_scratch(&spec, &self.cancel)?;
         if outcome.status != RunStatus::Success {
+            if !self.keep_scratch {
+                let _ = std::fs::remove_dir_all(&outcome.scratch);
+            }
             return Err(Error::InvalidInput(format!(
                 "xTB ended as {:?} (exit {:?}): {}",
                 outcome.status,
@@ -234,7 +242,14 @@ impl XtbCalculator {
                 outcome.stderr.trim()
             )));
         }
-        parse_xtb_output(&outcome.stdout)
+        let gradient = std::fs::read_to_string(outcome.scratch.join("gradient")).ok();
+        if !self.keep_scratch {
+            let _ = std::fs::remove_dir_all(&outcome.scratch);
+        }
+        match gradient {
+            Some(gradient) => parse_xtb_output(&format!("{}\n{gradient}", outcome.stdout)),
+            None => parse_xtb_output(&outcome.stdout),
+        }
     }
 }
 

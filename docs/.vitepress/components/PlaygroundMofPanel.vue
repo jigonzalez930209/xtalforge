@@ -2,8 +2,7 @@
 import { computed, ref, watch } from 'vue'
 
 const props = defineProps<{
-  wasm: any
-  text: string
+  structure: any
   busy: boolean
 }>()
 
@@ -41,39 +40,32 @@ function parse(text: string) {
 
 function runCheck() {
   run(() => {
-    check.value = parse(props.wasm.mof_check(props.text, ''))
+    check.value = parse(props.structure.mofCheckJson())
   })
 }
 
 function runPores() {
   run(() => {
     pores.value = parse(
-      props.wasm.mof_pores(
-        props.text,
-        '',
-        JSON.stringify({
-          spacing: Number(spacing.value),
-          probe_radius: Number(probe.value),
-        }),
-      ),
+      props.structure.mofPoresJson(Number(spacing.value), Number(probe.value)),
     )
   })
 }
 
 function runIdentity() {
   run(() => {
-    identity.value = parse(props.wasm.mof_mofid(props.text, ''))
+    identity.value = parse(props.structure.mofMofidJson())
   })
 }
 
 function runDeconstruction() {
   run(() => {
-    deconstruction.value = parse(props.wasm.mof_deconstruct(props.text, ''))
+    deconstruction.value = parse(props.structure.mofDeconstructJson())
   })
 }
 
 watch(
-  () => props.text,
+  () => props.structure,
   () => {
     check.value = null
     pores.value = null

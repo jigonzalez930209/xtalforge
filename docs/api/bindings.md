@@ -62,13 +62,40 @@ with `--json` and exits with the code in the table.
 - CLI: one process, one document; the file is read at the start and written at
   the end, with a temporary file and an atomic rename.
 
+## Progress and cancellation
+
+The long-running Python calls accept a `progress=` keyword (`powder_automatic`,
+`powder_lebail`, `powder_pawley`, `powder_refine`, `ff_optimize`, `porosity`,
+`mof_widom`, `mof_gcmc`, `random_search`, `evolutionary_search` and
+`Workflow.run`). The value may be a callable receiving an event dictionary
+(`stage`, `done`, `value` and the force-field fields such as `kind`, `step`,
+`energy` and `max_force`), a `tqdm` bar or any object with an `update(n)`
+method, or `True` to create a `tqdm` bar when `tqdm` is installed. The Rust
+calculation releases the GIL while it runs; each callback invocation checks
+Python signals, and a callback error or `KeyboardInterrupt` cancels the
+underlying Rust `RunControl` and is re-raised after the run stops. The new
+Rust control variants (`le_bail_with_control`, `pawley_refine_with_control`,
+`refine_phase_with_control`, `run_automatic_with_control`,
+`distance_grid_with_control`, `widom_insertion_with_control`,
+`gcmc_isotherm_with_control`, `random_search_control`,
+`evolutionary_search_control` and `run_workflow_with_control`) keep the old
+entry points unchanged.
+
 ## WASM builds
 
 `wasm-pack` builds the package for `web`, `nodejs` and `bundler`. The default
-package has no threads. A threaded build is reserved for a later task and will
-use `wasm-bindgen-rayon`; it requires cross-origin isolation and must stay
-opt-in. `console_error_panic_hook` is installed only in debug builds, so the
-release `.wasm` does not carry the hook.
+`xtalforge-wasm` package has no threads and remains the published npm
+artifact. `scripts/build-wasm-threaded.sh` builds a second package,
+`xtalforge-wasm-threaded`, in `crates/xtalforge-wasm/pkg/threaded/` with
+`wasm-bindgen-rayon`; it imports shared linear memory, exports TLS symbols and
+exposes `initThreadPool(n)`. The host page must be cross-origin isolated
+(`COOP: same-origin`, `COEP: require-corp`) and await `init()` followed by
+`await initThreadPool(n)`; it is opt-in because cross-origin isolation is a
+page-wide policy. The threaded package uses the `web` target and the
+`no-bundler` worker helper, and produces the same deterministic results as the
+single-threaded package (`crates/xtalforge-wasm/tests/threaded.py`).
+`console_error_panic_hook` is installed only in debug builds, so the release
+`.wasm` does not carry the hook.
 
 ## Versioning
 

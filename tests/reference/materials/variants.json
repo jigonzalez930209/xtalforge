@@ -1,0 +1,6045 @@
+{
+  "generator": "scripts/reference/materials/variants.py",
+  "tool_versions": {
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "pymatgen": "2026.10.24",
+    "spglib": "2.8.0"
+  },
+  "command": "python scripts/reference/materials/variants.py",
+  "inputs": [
+    {
+      "path": "tests/materials/al2o3.cif",
+      "sha256": "05decfce59dcc8d8d2cc0cd37d1362ee3920195fe8903ed46294cd8e060b923c"
+    },
+    {
+      "path": "tests/materials/anatase.cif",
+      "sha256": "8d3b11eb083e86f3369fe016fe16fcfb16ae212a774979e5d6437a148f097c71"
+    },
+    {
+      "path": "tests/materials/batio3.cif",
+      "sha256": "efa4c8b3468987ec3aa7505039a4a4dff1e1992d3932553e1ddd73f674b660ad"
+    },
+    {
+      "path": "tests/materials/benzene.cif",
+      "sha256": "30c912fb9238e0cde45486e383169a642fba8b638e1923c309016aa91d16cd32"
+    },
+    {
+      "path": "tests/materials/brookite.cif",
+      "sha256": "1ee3a063ef0e5596be57d4aaa7c4627e23396227128fae3804fe7aa99179bc5d"
+    },
+    {
+      "path": "tests/materials/caf2.cif",
+      "sha256": "728fc6eeed04bd9f81515d4a6dd5de3af2c3265de76e14b86f5bdf0836e30e6f"
+    },
+    {
+      "path": "tests/materials/calcite.cif",
+      "sha256": "42f8be79e2ad1b664090948598ce4fea4860cd70bc8467fd0bb9e23f481f288c"
+    },
+    {
+      "path": "tests/materials/catio3.cif",
+      "sha256": "304cfc14e23010c5c2aea28cef4032ecc76da83c90eef6f5dedbd326a0a77fb7"
+    },
+    {
+      "path": "tests/materials/cr2o3.cif",
+      "sha256": "6baa40da121252a248b8333514017c71965b779785330c6959dfbca83de17e63"
+    },
+    {
+      "path": "tests/materials/cscl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/materials/cu.cif",
+      "sha256": "65447378bdb758281b86778ccc7af29d1eae8a72890df9ed25f854b304c23aaf"
+    },
+    {
+      "path": "tests/materials/diamond.cif",
+      "sha256": "5a47f911cad2139404772103b9beabbc4330083512a475105c7033f0b9b33361"
+    },
+    {
+      "path": "tests/materials/fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/materials/fe2o3.cif",
+      "sha256": "334a0478c965b8b865afb62d2d91723825e460c8496fe7d59ef0753020448834"
+    },
+    {
+      "path": "tests/materials/fe3o4.cif",
+      "sha256": "48c63bddb9996893562841f752d1ae1a63169d0eb9790e2fc1b8ed053cb59e85"
+    },
+    {
+      "path": "tests/materials/glycine.cif",
+      "sha256": "93a4e86602a05991bc698b67f4977c9eaf09301359dd832a7124bf723ea734aa"
+    },
+    {
+      "path": "tests/materials/graphite.cif",
+      "sha256": "cf9afdba99fd21906062bcab45188a0c8da22f116e490e987c538766e07892b9"
+    },
+    {
+      "path": "tests/materials/gypsum.cif",
+      "sha256": "214910ce5873be22c65aeab22e68f3cf39fdd48aaea7805a2facac741d72ec2c"
+    },
+    {
+      "path": "tests/materials/licoo2.cif",
+      "sha256": "8522eb852805d0790d692a2ac0db9c32cd399cc0b4c66035ae061afb1646b0fe"
+    },
+    {
+      "path": "tests/materials/lifepo4.cif",
+      "sha256": "d2668ba8b1119e3867acb5aee5b6daf5f112039d4ae41248fe0a7573a8e9bf87"
+    },
+    {
+      "path": "tests/materials/materials.json",
+      "sha256": "7edcfa21962bcb5bdf254a535dc200032b4664306807a9c699457b559eaf1d47"
+    },
+    {
+      "path": "tests/materials/mg.cif",
+      "sha256": "4dda83765c57bed4db19c8c703964f57f4e519748a25e106df0fb7a20ab9b36f"
+    },
+    {
+      "path": "tests/materials/mgal2o4.cif",
+      "sha256": "aa77fbf2a4a0ddbc474daad90c9c227e5ecdf7c51506f0db6c247ef443a77c1a"
+    },
+    {
+      "path": "tests/materials/mgo.cif",
+      "sha256": "6b8a6c0f29d71af8b08258855b1f391bd90ee1289ccf4c41a159a9a48acf8429"
+    },
+    {
+      "path": "tests/materials/mno.cif",
+      "sha256": "79a293ae413343c79bfa97fc1788caa750d387af3b5d3e267cdbb22aef864976"
+    },
+    {
+      "path": "tests/materials/mos2.cif",
+      "sha256": "f1e9030b1e9feb6817fd2572074f224abd001d22c56557996e38c23cef52df00"
+    },
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/materials/nio.cif",
+      "sha256": "21b83835ee5860f0aca645ef908fe66a5665b50527ab55fbeeb2524998502338"
+    },
+    {
+      "path": "tests/materials/paracetamol.cif",
+      "sha256": "ab0bbf3fbd8820b5568899a316599bfe6f08b938cf61b39d1bb11b106c59e02d"
+    },
+    {
+      "path": "tests/materials/quartz.cif",
+      "sha256": "a4b8e3e732e7067c6edc0e47e3ceda318defff59c62eb740cbef13efe5ce4da2"
+    },
+    {
+      "path": "tests/materials/rutile.cif",
+      "sha256": "2fba49cbe59f5e371b8ccf50dcdf08673603285d7a48df405caa3bc32a59929b"
+    },
+    {
+      "path": "tests/materials/si.cif",
+      "sha256": "7e77ca17bd07dd2f6f4797dc026adc0029071737e4cac6e86f291f6a320d3891"
+    },
+    {
+      "path": "tests/materials/srtio3.cif",
+      "sha256": "b1fa09adce5cce6ea642ae12c760a646bc2498ee0976556706f8aa600ebb7e71"
+    },
+    {
+      "path": "tests/materials/w.cif",
+      "sha256": "2036d8222cb802f6edc373bfb317c219da1b0d0d61bebfaf0964a6b9ea0bbfde"
+    },
+    {
+      "path": "tests/materials/zno.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    },
+    {
+      "path": "tests/materials/zns.cif",
+      "sha256": "5bd2697c4be04a8aa458f82d85e0a2dc81474c724c80a8d6f159d3a7197efb51"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "atom_count_exact": 0.5,
+    "symprec_A": 1e-05,
+    "volume_relative": 1e-07
+  },
+  "cases": [
+    {
+      "slug": "al2o3",
+      "kind": "source",
+      "file": "tests/materials/variants/al2o3/source.cif",
+      "n_atoms": 30,
+      "formula": "Al2O3",
+      "volume": 255.0577469909103,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "primitive",
+      "file": "tests/materials/variants/al2o3/primitive.cif",
+      "n_atoms": 10,
+      "formula": "Al2O3",
+      "volume": 85.01924899697003,
+      "volume_ratio": 0.3333333333333331,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "conventional",
+      "file": "tests/materials/variants/al2o3/conventional.cif",
+      "n_atoms": 30,
+      "formula": "Al2O3",
+      "volume": 255.0577469909102,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/al2o3/origin_shift.cif",
+      "n_atoms": 30,
+      "formula": "Al2O3",
+      "volume": 255.0577469909103,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/al2o3/rotated_frame.cif",
+      "n_atoms": 30,
+      "formula": "Al2O3",
+      "volume": 255.0577469909103,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/al2o3/supercell_2_1_3.cif",
+      "n_atoms": 180,
+      "formula": "Al2O3",
+      "volume": 1530.3464819454616,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 72
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/al2o3/rattled_1e-4.cif",
+      "n_atoms": 30,
+      "formula": "Al2O3",
+      "volume": 255.0577469909103,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "al2o3",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/al2o3/rattled_1e-2.cif",
+      "n_atoms": 30,
+      "formula": "Al2O3",
+      "volume": 255.0577469909103,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "source",
+      "file": "tests/materials/variants/anatase/source.cif",
+      "n_atoms": 12,
+      "formula": "TiO2",
+      "volume": 136.93259543568,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 141,
+        "hall_number": 426,
+        "international": "I4_1/amd",
+        "n_operations": 32
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "primitive",
+      "file": "tests/materials/variants/anatase/primitive.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 68.46629771784,
+      "volume_ratio": 0.5,
+      "expected": {
+        "number": 141,
+        "hall_number": 426,
+        "international": "I4_1/amd",
+        "n_operations": 16
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "conventional",
+      "file": "tests/materials/variants/anatase/conventional.cif",
+      "n_atoms": 12,
+      "formula": "TiO2",
+      "volume": 136.93259543568,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 141,
+        "hall_number": 426,
+        "international": "I4_1/amd",
+        "n_operations": 32
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/anatase/origin_shift.cif",
+      "n_atoms": 12,
+      "formula": "TiO2",
+      "volume": 136.93259543568,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 141,
+        "hall_number": 426,
+        "international": "I4_1/amd",
+        "n_operations": 32
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/anatase/rotated_frame.cif",
+      "n_atoms": 12,
+      "formula": "TiO2",
+      "volume": 136.93259543568,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 141,
+        "hall_number": 426,
+        "international": "I4_1/amd",
+        "n_operations": 32
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/anatase/supercell_2_1_3.cif",
+      "n_atoms": 72,
+      "formula": "TiO2",
+      "volume": 821.5955726140802,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 141,
+        "hall_number": 426,
+        "international": "I4_1/amd",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/anatase/rattled_1e-4.cif",
+      "n_atoms": 12,
+      "formula": "TiO2",
+      "volume": 136.93259543568,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "anatase",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/anatase/rattled_1e-2.cif",
+      "n_atoms": 12,
+      "formula": "TiO2",
+      "volume": 136.93259543568,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "source",
+      "file": "tests/materials/variants/batio3/source.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 99,
+        "hall_number": 376,
+        "international": "P4mm",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "primitive",
+      "file": "tests/materials/variants/batio3/primitive.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 99,
+        "hall_number": 376,
+        "international": "P4mm",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "conventional",
+      "file": "tests/materials/variants/batio3/conventional.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 99,
+        "hall_number": 376,
+        "international": "P4mm",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/batio3/origin_shift.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 99,
+        "hall_number": 376,
+        "international": "P4mm",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/batio3/rotated_frame.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 99,
+        "hall_number": 376,
+        "international": "P4mm",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/batio3/supercell_2_1_3.cif",
+      "n_atoms": 30,
+      "formula": "BaTiO3",
+      "volume": 385.61271864102,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 99,
+        "hall_number": 376,
+        "international": "P4mm",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/batio3/rattled_1e-4.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "batio3",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/batio3/rattled_1e-2.cif",
+      "n_atoms": 5,
+      "formula": "BaTiO3",
+      "volume": 64.26878644017,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "source",
+      "file": "tests/materials/variants/benzene/source.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "primitive",
+      "file": "tests/materials/variants/benzene/primitive.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "conventional",
+      "file": "tests/materials/variants/benzene/conventional.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/benzene/axis_permutation_1.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/benzene/axis_permutation_2.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/benzene/origin_shift.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/benzene/rotated_frame.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.57282148000013,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/benzene/supercell_2_1_3.cif",
+      "n_atoms": 288,
+      "formula": "HC",
+      "volume": 2733.4369288800003,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/benzene/rattled_1e-4.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "benzene",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/benzene/rattled_1e-2.cif",
+      "n_atoms": 48,
+      "formula": "HC",
+      "volume": 455.5728214800001,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "source",
+      "file": "tests/materials/variants/brookite/source.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.40792577499997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "primitive",
+      "file": "tests/materials/variants/brookite/primitive.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.407925775,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "conventional",
+      "file": "tests/materials/variants/brookite/conventional.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.407925775,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/brookite/axis_permutation_1.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.40792577499997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/brookite/axis_permutation_2.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.407925775,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/brookite/origin_shift.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.40792577499997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/brookite/rotated_frame.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.40792577499997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/brookite/supercell_2_1_3.cif",
+      "n_atoms": 144,
+      "formula": "TiO2",
+      "volume": 1544.44755465,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 61,
+        "hall_number": 290,
+        "international": "Pbca",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/brookite/rattled_1e-4.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.40792577499997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "brookite",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/brookite/rattled_1e-2.cif",
+      "n_atoms": 24,
+      "formula": "TiO2",
+      "volume": 257.40792577499997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "source",
+      "file": "tests/materials/variants/caf2/source.cif",
+      "n_atoms": 12,
+      "formula": "CaF2",
+      "volume": 162.95027112799997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "primitive",
+      "file": "tests/materials/variants/caf2/primitive.cif",
+      "n_atoms": 3,
+      "formula": "CaF2",
+      "volume": 40.73756778199999,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "conventional",
+      "file": "tests/materials/variants/caf2/conventional.cif",
+      "n_atoms": 12,
+      "formula": "CaF2",
+      "volume": 162.95027112799997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/caf2/origin_shift.cif",
+      "n_atoms": 12,
+      "formula": "CaF2",
+      "volume": 162.95027112799997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/caf2/rotated_frame.cif",
+      "n_atoms": 12,
+      "formula": "CaF2",
+      "volume": 162.95027112799997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/caf2/supercell_2_1_3.cif",
+      "n_atoms": 72,
+      "formula": "CaF2",
+      "volume": 977.7016267679999,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/caf2/rattled_1e-4.cif",
+      "n_atoms": 12,
+      "formula": "CaF2",
+      "volume": 162.95027112799997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "caf2",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/caf2/rattled_1e-2.cif",
+      "n_atoms": 12,
+      "formula": "CaF2",
+      "volume": 162.95027112799997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "source",
+      "file": "tests/materials/variants/calcite/source.cif",
+      "n_atoms": 30,
+      "formula": "CaCO3",
+      "volume": 370.21343389656937,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "primitive",
+      "file": "tests/materials/variants/calcite/primitive.cif",
+      "n_atoms": 10,
+      "formula": "CaCO3",
+      "volume": 123.40447796552309,
+      "volume_ratio": 0.3333333333333332,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "conventional",
+      "file": "tests/materials/variants/calcite/conventional.cif",
+      "n_atoms": 30,
+      "formula": "CaCO3",
+      "volume": 370.2134338965693,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/calcite/origin_shift.cif",
+      "n_atoms": 30,
+      "formula": "CaCO3",
+      "volume": 370.21343389656937,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/calcite/rotated_frame.cif",
+      "n_atoms": 30,
+      "formula": "CaCO3",
+      "volume": 370.2134338965693,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/calcite/supercell_2_1_3.cif",
+      "n_atoms": 180,
+      "formula": "CaCO3",
+      "volume": 2221.280603379416,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 72
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/calcite/rattled_1e-4.cif",
+      "n_atoms": 30,
+      "formula": "CaCO3",
+      "volume": 370.21343389656937,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "calcite",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/calcite/rattled_1e-2.cif",
+      "n_atoms": 30,
+      "formula": "CaCO3",
+      "volume": 370.21343389656937,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "source",
+      "file": "tests/materials/variants/catio3/source.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "primitive",
+      "file": "tests/materials/variants/catio3/primitive.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "conventional",
+      "file": "tests/materials/variants/catio3/conventional.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/catio3/axis_permutation_1.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/catio3/axis_permutation_2.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.5721408,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/catio3/origin_shift.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/catio3/rotated_frame.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000006,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/catio3/supercell_2_1_3.cif",
+      "n_atoms": 120,
+      "formula": "CaTiO3",
+      "volume": 1341.4328448,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/catio3/rattled_1e-4.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "catio3",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/catio3/rattled_1e-2.cif",
+      "n_atoms": 20,
+      "formula": "CaTiO3",
+      "volume": 223.57214080000003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "source",
+      "file": "tests/materials/variants/cr2o3/source.cif",
+      "n_atoms": 10,
+      "formula": "Cr2O3",
+      "volume": 95.68283277783648,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "primitive",
+      "file": "tests/materials/variants/cr2o3/primitive.cif",
+      "n_atoms": 10,
+      "formula": "Cr2O3",
+      "volume": 95.68283277783641,
+      "volume_ratio": 0.9999999999999992,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "conventional",
+      "file": "tests/materials/variants/cr2o3/conventional.cif",
+      "n_atoms": 30,
+      "formula": "Cr2O3",
+      "volume": 287.0484983335093,
+      "volume_ratio": 2.9999999999999987,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/cr2o3/origin_shift.cif",
+      "n_atoms": 10,
+      "formula": "Cr2O3",
+      "volume": 95.68283277783648,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/cr2o3/rotated_frame.cif",
+      "n_atoms": 10,
+      "formula": "Cr2O3",
+      "volume": 95.6828327778365,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/cr2o3/supercell_2_1_3.cif",
+      "n_atoms": 60,
+      "formula": "Cr2O3",
+      "volume": 574.0969966670187,
+      "volume_ratio": 5.999999999999998,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/cr2o3/rattled_1e-4.cif",
+      "n_atoms": 10,
+      "formula": "Cr2O3",
+      "volume": 95.68283277783648,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "cr2o3",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/cr2o3/rattled_1e-2.cif",
+      "n_atoms": 10,
+      "formula": "Cr2O3",
+      "volume": 95.68283277783648,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "source",
+      "file": "tests/materials/variants/cscl/source.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "primitive",
+      "file": "tests/materials/variants/cscl/primitive.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "conventional",
+      "file": "tests/materials/variants/cscl/conventional.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/cscl/origin_shift.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/cscl/rotated_frame.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700001,
+      "volume_ratio": 0.9999999999999998,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/cscl/supercell_2_1_3.cif",
+      "n_atoms": 12,
+      "formula": "CsCl",
+      "volume": 420.5244532020001,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/cscl/rattled_1e-4.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "cscl",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/cscl/rattled_1e-2.cif",
+      "n_atoms": 2,
+      "formula": "CsCl",
+      "volume": 70.08740886700002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "source",
+      "file": "tests/materials/variants/cu/source.cif",
+      "n_atoms": 4,
+      "formula": "Cu",
+      "volume": 47.241633375000006,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "primitive",
+      "file": "tests/materials/variants/cu/primitive.cif",
+      "n_atoms": 1,
+      "formula": "Cu",
+      "volume": 11.810408343750007,
+      "volume_ratio": 0.2500000000000001,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "conventional",
+      "file": "tests/materials/variants/cu/conventional.cif",
+      "n_atoms": 4,
+      "formula": "Cu",
+      "volume": 47.24163337500003,
+      "volume_ratio": 1.0000000000000004,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/cu/origin_shift.cif",
+      "n_atoms": 4,
+      "formula": "Cu",
+      "volume": 47.241633375000006,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/cu/rotated_frame.cif",
+      "n_atoms": 4,
+      "formula": "Cu",
+      "volume": 47.241633375000006,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/cu/supercell_2_1_3.cif",
+      "n_atoms": 24,
+      "formula": "Cu",
+      "volume": 283.44980025000007,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/cu/rattled_1e-4.cif",
+      "n_atoms": 4,
+      "formula": "Cu",
+      "volume": 47.241633375000006,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "cu",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/cu/rattled_1e-2.cif",
+      "n_atoms": 4,
+      "formula": "Cu",
+      "volume": 47.241633375000006,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "source",
+      "file": "tests/materials/variants/diamond/source.cif",
+      "n_atoms": 32,
+      "formula": "C",
+      "volume": 44.361864000000004,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "primitive",
+      "file": "tests/materials/variants/diamond/primitive.cif",
+      "n_atoms": 8,
+      "formula": "C",
+      "volume": 11.090466000000005,
+      "volume_ratio": 0.25000000000000006,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "conventional",
+      "file": "tests/materials/variants/diamond/conventional.cif",
+      "n_atoms": 32,
+      "formula": "C",
+      "volume": 44.36186400000002,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/diamond/origin_shift.cif",
+      "n_atoms": 32,
+      "formula": "C",
+      "volume": 44.361864000000004,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/diamond/rotated_frame.cif",
+      "n_atoms": 32,
+      "formula": "C",
+      "volume": 44.361864000000004,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/diamond/supercell_2_1_3.cif",
+      "n_atoms": 192,
+      "formula": "C",
+      "volume": 266.17118400000004,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/diamond/rattled_1e-4.cif",
+      "n_atoms": 32,
+      "formula": "C",
+      "volume": 44.361864000000004,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "diamond",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/diamond/rattled_1e-2.cif",
+      "n_atoms": 32,
+      "formula": "C",
+      "volume": 44.361864000000004,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "source",
+      "file": "tests/materials/variants/fe/source.cif",
+      "n_atoms": 2,
+      "formula": "Fe",
+      "volume": 23.526415870264003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "primitive",
+      "file": "tests/materials/variants/fe/primitive.cif",
+      "n_atoms": 1,
+      "formula": "Fe",
+      "volume": 11.763207935131996,
+      "volume_ratio": 0.4999999999999998,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "conventional",
+      "file": "tests/materials/variants/fe/conventional.cif",
+      "n_atoms": 2,
+      "formula": "Fe",
+      "volume": 23.526415870263993,
+      "volume_ratio": 0.9999999999999996,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/fe/origin_shift.cif",
+      "n_atoms": 2,
+      "formula": "Fe",
+      "volume": 23.526415870264003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/fe/rotated_frame.cif",
+      "n_atoms": 2,
+      "formula": "Fe",
+      "volume": 23.526415870264003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/fe/supercell_2_1_3.cif",
+      "n_atoms": 12,
+      "formula": "Fe",
+      "volume": 141.158495221584,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/fe/rattled_1e-4.cif",
+      "n_atoms": 2,
+      "formula": "Fe",
+      "volume": 23.526415870264003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 2,
+        "hall_number": 2,
+        "international": "P-1",
+        "n_operations": 2
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "fe",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/fe/rattled_1e-2.cif",
+      "n_atoms": 2,
+      "formula": "Fe",
+      "volume": 23.526415870264003,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 2,
+        "hall_number": 2,
+        "international": "P-1",
+        "n_operations": 2
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "source",
+      "file": "tests/materials/variants/fe2o3/source.cif",
+      "n_atoms": 30,
+      "formula": "Fe2O3",
+      "volume": 296.3941122526256,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "primitive",
+      "file": "tests/materials/variants/fe2o3/primitive.cif",
+      "n_atoms": 10,
+      "formula": "Fe2O3",
+      "volume": 98.79803741754182,
+      "volume_ratio": 0.3333333333333332,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "conventional",
+      "file": "tests/materials/variants/fe2o3/conventional.cif",
+      "n_atoms": 30,
+      "formula": "Fe2O3",
+      "volume": 296.3941122526255,
+      "volume_ratio": 0.9999999999999998,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/fe2o3/origin_shift.cif",
+      "n_atoms": 30,
+      "formula": "Fe2O3",
+      "volume": 296.3941122526256,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/fe2o3/rotated_frame.cif",
+      "n_atoms": 30,
+      "formula": "Fe2O3",
+      "volume": 296.3941122526256,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/fe2o3/supercell_2_1_3.cif",
+      "n_atoms": 180,
+      "formula": "Fe2O3",
+      "volume": 1778.3646735157536,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 167,
+        "hall_number": 460,
+        "international": "R-3c",
+        "n_operations": 72
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/fe2o3/rattled_1e-4.cif",
+      "n_atoms": 30,
+      "formula": "Fe2O3",
+      "volume": 296.3941122526256,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "fe2o3",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/fe2o3/rattled_1e-2.cif",
+      "n_atoms": 30,
+      "formula": "Fe2O3",
+      "volume": 296.3941122526256,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "source",
+      "file": "tests/materials/variants/fe3o4/source.cif",
+      "n_atoms": 56,
+      "formula": "Fe3O4",
+      "volume": 575.930368,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "primitive",
+      "file": "tests/materials/variants/fe3o4/primitive.cif",
+      "n_atoms": 14,
+      "formula": "Fe3O4",
+      "volume": 143.982592,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "conventional",
+      "file": "tests/materials/variants/fe3o4/conventional.cif",
+      "n_atoms": 56,
+      "formula": "Fe3O4",
+      "volume": 575.930368,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/fe3o4/origin_shift.cif",
+      "n_atoms": 56,
+      "formula": "Fe3O4",
+      "volume": 575.930368,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/fe3o4/rotated_frame.cif",
+      "n_atoms": 56,
+      "formula": "Fe3O4",
+      "volume": 575.930368,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/fe3o4/supercell_2_1_3.cif",
+      "n_atoms": 336,
+      "formula": "Fe3O4",
+      "volume": 3455.5822080000003,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/fe3o4/rattled_1e-4.cif",
+      "n_atoms": 56,
+      "formula": "Fe3O4",
+      "volume": 575.930368,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "fe3o4",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/fe3o4/rattled_1e-2.cif",
+      "n_atoms": 56,
+      "formula": "Fe3O4",
+      "volume": 575.930368,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "source",
+      "file": "tests/materials/variants/glycine/source.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.2061471004289,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "primitive",
+      "file": "tests/materials/variants/glycine/primitive.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.20614710042895,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "conventional",
+      "file": "tests/materials/variants/glycine/conventional.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.20614710042895,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/glycine/axis_permutation_1.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.20614710042895,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/glycine/axis_permutation_2.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.20614710042895,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/glycine/origin_shift.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.2061471004289,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/glycine/rotated_frame.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.2061471004289,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/glycine/supercell_2_1_3.cif",
+      "n_atoms": 240,
+      "formula": "H5C2NO2",
+      "volume": 1819.2368826025734,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/glycine/rattled_1e-4.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.2061471004289,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "glycine",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/glycine/rattled_1e-2.cif",
+      "n_atoms": 40,
+      "formula": "H5C2NO2",
+      "volume": 303.2061471004289,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "source",
+      "file": "tests/materials/variants/graphite/source.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "primitive",
+      "file": "tests/materials/variants/graphite/primitive.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "conventional",
+      "file": "tests/materials/variants/graphite/conventional.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/graphite/origin_shift.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/graphite/rotated_frame.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/graphite/supercell_2_1_3.cif",
+      "n_atoms": 24,
+      "formula": "C",
+      "volume": 211.71446328338598,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/graphite/rattled_1e-4.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "graphite",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/graphite/rattled_1e-2.cif",
+      "n_atoms": 4,
+      "formula": "C",
+      "volume": 35.285743880564326,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "source",
+      "file": "tests/materials/variants/gypsum/source.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "primitive",
+      "file": "tests/materials/variants/gypsum/primitive.cif",
+      "n_atoms": 16,
+      "formula": "CaSO6",
+      "volume": 247.18606002084923,
+      "volume_ratio": 0.5000000000000001,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "conventional",
+      "file": "tests/materials/variants/gypsum/conventional.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.37212004169845,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/gypsum/axis_permutation_1.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/gypsum/axis_permutation_2.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/gypsum/origin_shift.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/gypsum/rotated_frame.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/gypsum/supercell_2_1_3.cif",
+      "n_atoms": 192,
+      "formula": "CaSO6",
+      "volume": 2966.23272025019,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 15,
+        "hall_number": 90,
+        "international": "C2/c",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/gypsum/rattled_1e-4.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "gypsum",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/gypsum/rattled_1e-2.cif",
+      "n_atoms": 32,
+      "formula": "CaSO6",
+      "volume": 494.3721200416984,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "source",
+      "file": "tests/materials/variants/licoo2/source.cif",
+      "n_atoms": 12,
+      "formula": "LiCoO2",
+      "volume": 96.77199027051901,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 166,
+        "hall_number": 458,
+        "international": "R-3m",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "primitive",
+      "file": "tests/materials/variants/licoo2/primitive.cif",
+      "n_atoms": 4,
+      "formula": "LiCoO2",
+      "volume": 32.25733009017298,
+      "volume_ratio": 0.33333333333333304,
+      "expected": {
+        "number": 166,
+        "hall_number": 458,
+        "international": "R-3m",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "conventional",
+      "file": "tests/materials/variants/licoo2/conventional.cif",
+      "n_atoms": 12,
+      "formula": "LiCoO2",
+      "volume": 96.77199027051896,
+      "volume_ratio": 0.9999999999999994,
+      "expected": {
+        "number": 166,
+        "hall_number": 458,
+        "international": "R-3m",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/licoo2/origin_shift.cif",
+      "n_atoms": 12,
+      "formula": "LiCoO2",
+      "volume": 96.77199027051901,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 166,
+        "hall_number": 458,
+        "international": "R-3m",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/licoo2/rotated_frame.cif",
+      "n_atoms": 12,
+      "formula": "LiCoO2",
+      "volume": 96.771990270519,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 166,
+        "hall_number": 458,
+        "international": "R-3m",
+        "n_operations": 36
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/licoo2/supercell_2_1_3.cif",
+      "n_atoms": 72,
+      "formula": "LiCoO2",
+      "volume": 580.631941623114,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 166,
+        "hall_number": 458,
+        "international": "R-3m",
+        "n_operations": 72
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/licoo2/rattled_1e-4.cif",
+      "n_atoms": 12,
+      "formula": "LiCoO2",
+      "volume": 96.77199027051901,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "licoo2",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/licoo2/rattled_1e-2.cif",
+      "n_atoms": 12,
+      "formula": "LiCoO2",
+      "volume": 96.77199027051901,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "source",
+      "file": "tests/materials/variants/lifepo4/source.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "primitive",
+      "file": "tests/materials/variants/lifepo4/primitive.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "conventional",
+      "file": "tests/materials/variants/lifepo4/conventional.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/lifepo4/axis_permutation_1.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/lifepo4/axis_permutation_2.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/lifepo4/origin_shift.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/lifepo4/rotated_frame.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 8
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/lifepo4/supercell_2_1_3.cif",
+      "n_atoms": 168,
+      "formula": "LiFePO4",
+      "volume": 1720.4694563880003,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 62,
+        "hall_number": 292,
+        "international": "Pnma",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/lifepo4/rattled_1e-4.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "lifepo4",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/lifepo4/rattled_1e-2.cif",
+      "n_atoms": 28,
+      "formula": "LiFePO4",
+      "volume": 286.744909398,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "source",
+      "file": "tests/materials/variants/mg/source.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.25833991120602,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "primitive",
+      "file": "tests/materials/variants/mg/primitive.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.258339911206015,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "conventional",
+      "file": "tests/materials/variants/mg/conventional.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.258339911206015,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/mg/origin_shift.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.25833991120602,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/mg/rotated_frame.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.25833991120602,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/mg/supercell_2_1_3.cif",
+      "n_atoms": 12,
+      "formula": "Mg",
+      "volume": 277.55003946723616,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/mg/rattled_1e-4.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.25833991120602,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 2,
+        "hall_number": 2,
+        "international": "P-1",
+        "n_operations": 2
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mg",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/mg/rattled_1e-2.cif",
+      "n_atoms": 2,
+      "formula": "Mg",
+      "volume": 46.25833991120602,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 2,
+        "hall_number": 2,
+        "international": "P-1",
+        "n_operations": 2
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "source",
+      "file": "tests/materials/variants/mgal2o4/source.cif",
+      "n_atoms": 56,
+      "formula": "MgAl2O4",
+      "volume": 552.680219624625,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "primitive",
+      "file": "tests/materials/variants/mgal2o4/primitive.cif",
+      "n_atoms": 14,
+      "formula": "MgAl2O4",
+      "volume": 138.17005490615625,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "conventional",
+      "file": "tests/materials/variants/mgal2o4/conventional.cif",
+      "n_atoms": 56,
+      "formula": "MgAl2O4",
+      "volume": 552.680219624625,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/mgal2o4/origin_shift.cif",
+      "n_atoms": 56,
+      "formula": "MgAl2O4",
+      "volume": 552.680219624625,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/mgal2o4/rotated_frame.cif",
+      "n_atoms": 56,
+      "formula": "MgAl2O4",
+      "volume": 552.680219624625,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/mgal2o4/supercell_2_1_3.cif",
+      "n_atoms": 336,
+      "formula": "MgAl2O4",
+      "volume": 3316.0813177477503,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/mgal2o4/rattled_1e-4.cif",
+      "n_atoms": 56,
+      "formula": "MgAl2O4",
+      "volume": 552.680219624625,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mgal2o4",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/mgal2o4/rattled_1e-2.cif",
+      "n_atoms": 56,
+      "formula": "MgAl2O4",
+      "volume": 552.680219624625,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "source",
+      "file": "tests/materials/variants/mgo/source.cif",
+      "n_atoms": 8,
+      "formula": "MgO",
+      "volume": 74.99128631299997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "primitive",
+      "file": "tests/materials/variants/mgo/primitive.cif",
+      "n_atoms": 2,
+      "formula": "MgO",
+      "volume": 18.747821578249994,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "conventional",
+      "file": "tests/materials/variants/mgo/conventional.cif",
+      "n_atoms": 8,
+      "formula": "MgO",
+      "volume": 74.99128631299997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/mgo/origin_shift.cif",
+      "n_atoms": 8,
+      "formula": "MgO",
+      "volume": 74.99128631299997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/mgo/rotated_frame.cif",
+      "n_atoms": 8,
+      "formula": "MgO",
+      "volume": 74.99128631299997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/mgo/supercell_2_1_3.cif",
+      "n_atoms": 48,
+      "formula": "MgO",
+      "volume": 449.94771787799993,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/mgo/rattled_1e-4.cif",
+      "n_atoms": 8,
+      "formula": "MgO",
+      "volume": 74.99128631299997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mgo",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/mgo/rattled_1e-2.cif",
+      "n_atoms": 8,
+      "formula": "MgO",
+      "volume": 74.99128631299997,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "source",
+      "file": "tests/materials/variants/mno/source.cif",
+      "n_atoms": 8,
+      "formula": "MnO",
+      "volume": 85.64948531200002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "primitive",
+      "file": "tests/materials/variants/mno/primitive.cif",
+      "n_atoms": 2,
+      "formula": "MnO",
+      "volume": 21.412371328000006,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "conventional",
+      "file": "tests/materials/variants/mno/conventional.cif",
+      "n_atoms": 8,
+      "formula": "MnO",
+      "volume": 85.64948531200002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/mno/origin_shift.cif",
+      "n_atoms": 8,
+      "formula": "MnO",
+      "volume": 85.64948531200002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/mno/rotated_frame.cif",
+      "n_atoms": 8,
+      "formula": "MnO",
+      "volume": 85.64948531200002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/mno/supercell_2_1_3.cif",
+      "n_atoms": 48,
+      "formula": "MnO",
+      "volume": 513.8969118720001,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/mno/rattled_1e-4.cif",
+      "n_atoms": 8,
+      "formula": "MnO",
+      "volume": 85.64948531200002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mno",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/mno/rattled_1e-2.cif",
+      "n_atoms": 8,
+      "formula": "MnO",
+      "volume": 85.64948531200002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "source",
+      "file": "tests/materials/variants/mos2/source.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932845,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "primitive",
+      "file": "tests/materials/variants/mos2/primitive.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932845,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "conventional",
+      "file": "tests/materials/variants/mos2/conventional.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932845,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/mos2/origin_shift.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932845,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/mos2/rotated_frame.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932846,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/mos2/supercell_2_1_3.cif",
+      "n_atoms": 36,
+      "formula": "MoS2",
+      "volume": 634.1735156959708,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 194,
+        "hall_number": 488,
+        "international": "P6_3/mmc",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/mos2/rattled_1e-4.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932845,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "mos2",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/mos2/rattled_1e-2.cif",
+      "n_atoms": 6,
+      "formula": "MoS2",
+      "volume": 105.69558594932845,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "source",
+      "file": "tests/materials/variants/nacl/source.cif",
+      "n_atoms": 8,
+      "formula": "NaCl",
+      "volume": 177.50432800000002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "primitive",
+      "file": "tests/materials/variants/nacl/primitive.cif",
+      "n_atoms": 2,
+      "formula": "NaCl",
+      "volume": 44.376082000000004,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "conventional",
+      "file": "tests/materials/variants/nacl/conventional.cif",
+      "n_atoms": 8,
+      "formula": "NaCl",
+      "volume": 177.50432800000002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/nacl/origin_shift.cif",
+      "n_atoms": 8,
+      "formula": "NaCl",
+      "volume": 177.50432800000002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/nacl/rotated_frame.cif",
+      "n_atoms": 8,
+      "formula": "NaCl",
+      "volume": 177.50432800000004,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/nacl/supercell_2_1_3.cif",
+      "n_atoms": 48,
+      "formula": "NaCl",
+      "volume": 1065.0259680000001,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/nacl/rattled_1e-4.cif",
+      "n_atoms": 8,
+      "formula": "NaCl",
+      "volume": 177.50432800000002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "nacl",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/nacl/rattled_1e-2.cif",
+      "n_atoms": 8,
+      "formula": "NaCl",
+      "volume": 177.50432800000002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "source",
+      "file": "tests/materials/variants/nio/source.cif",
+      "n_atoms": 8,
+      "formula": "NiO",
+      "volume": 72.42827830150401,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "primitive",
+      "file": "tests/materials/variants/nio/primitive.cif",
+      "n_atoms": 2,
+      "formula": "NiO",
+      "volume": 18.107069575376002,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "conventional",
+      "file": "tests/materials/variants/nio/conventional.cif",
+      "n_atoms": 8,
+      "formula": "NiO",
+      "volume": 72.42827830150401,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/nio/origin_shift.cif",
+      "n_atoms": 8,
+      "formula": "NiO",
+      "volume": 72.42827830150401,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/nio/rotated_frame.cif",
+      "n_atoms": 8,
+      "formula": "NiO",
+      "volume": 72.42827830150401,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/nio/supercell_2_1_3.cif",
+      "n_atoms": 48,
+      "formula": "NiO",
+      "volume": 434.56966980902405,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 225,
+        "hall_number": 523,
+        "international": "Fm-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/nio/rattled_1e-4.cif",
+      "n_atoms": 8,
+      "formula": "NiO",
+      "volume": 72.42827830150401,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "nio",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/nio/rattled_1e-2.cif",
+      "n_atoms": 8,
+      "formula": "NiO",
+      "volume": 72.42827830150401,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "source",
+      "file": "tests/materials/variants/paracetamol/source.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.386855554226,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "primitive",
+      "file": "tests/materials/variants/paracetamol/primitive.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.3868555542258,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "conventional",
+      "file": "tests/materials/variants/paracetamol/conventional.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.3868555542258,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "axis_permutation_1",
+      "file": "tests/materials/variants/paracetamol/axis_permutation_1.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.386855554226,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "axis_permutation_2",
+      "file": "tests/materials/variants/paracetamol/axis_permutation_2.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.386855554226,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/paracetamol/origin_shift.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.386855554226,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/paracetamol/rotated_frame.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.3868555542261,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 4
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/paracetamol/supercell_2_1_3.cif",
+      "n_atoms": 480,
+      "formula": "H9C8NO2",
+      "volume": 4502.321133325357,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 14,
+        "hall_number": 81,
+        "international": "P2_1/c",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/paracetamol/rattled_1e-4.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.386855554226,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "paracetamol",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/paracetamol/rattled_1e-2.cif",
+      "n_atoms": 80,
+      "formula": "H9C8NO2",
+      "volume": 750.386855554226,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "source",
+      "file": "tests/materials/variants/quartz/source.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.21052096743841,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 154,
+        "hall_number": 443,
+        "international": "P3_221",
+        "n_operations": 6
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "primitive",
+      "file": "tests/materials/variants/quartz/primitive.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.2105209674384,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 154,
+        "hall_number": 443,
+        "international": "P3_221",
+        "n_operations": 6
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "conventional",
+      "file": "tests/materials/variants/quartz/conventional.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.2105209674384,
+      "volume_ratio": 0.9999999999999999,
+      "expected": {
+        "number": 154,
+        "hall_number": 443,
+        "international": "P3_221",
+        "n_operations": 6
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/quartz/origin_shift.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.21052096743841,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 154,
+        "hall_number": 443,
+        "international": "P3_221",
+        "n_operations": 6
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/quartz/rotated_frame.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.21052096743841,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 154,
+        "hall_number": 443,
+        "international": "P3_221",
+        "n_operations": 6
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/quartz/supercell_2_1_3.cif",
+      "n_atoms": 54,
+      "formula": "SiO2",
+      "volume": 679.2631258046305,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 154,
+        "hall_number": 443,
+        "international": "P3_221",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/quartz/rattled_1e-4.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.21052096743841,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "quartz",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/quartz/rattled_1e-2.cif",
+      "n_atoms": 9,
+      "formula": "SiO2",
+      "volume": 113.21052096743841,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "source",
+      "file": "tests/materials/variants/rutile/source.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 136,
+        "hall_number": 419,
+        "international": "P4_2/mnm",
+        "n_operations": 16
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "primitive",
+      "file": "tests/materials/variants/rutile/primitive.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 136,
+        "hall_number": 419,
+        "international": "P4_2/mnm",
+        "n_operations": 16
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "conventional",
+      "file": "tests/materials/variants/rutile/conventional.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 136,
+        "hall_number": 419,
+        "international": "P4_2/mnm",
+        "n_operations": 16
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/rutile/origin_shift.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 136,
+        "hall_number": 419,
+        "international": "P4_2/mnm",
+        "n_operations": 16
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/rutile/rotated_frame.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 136,
+        "hall_number": 419,
+        "international": "P4_2/mnm",
+        "n_operations": 16
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/rutile/supercell_2_1_3.cif",
+      "n_atoms": 36,
+      "formula": "TiO2",
+      "volume": 382.65718632296404,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 136,
+        "hall_number": 419,
+        "international": "P4_2/mnm",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/rutile/rattled_1e-4.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "rutile",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/rutile/rattled_1e-2.cif",
+      "n_atoms": 6,
+      "formula": "TiO2",
+      "volume": 63.776197720494,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "source",
+      "file": "tests/materials/variants/si/source.cif",
+      "n_atoms": 8,
+      "formula": "Si",
+      "volume": 155.80772134100002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "primitive",
+      "file": "tests/materials/variants/si/primitive.cif",
+      "n_atoms": 2,
+      "formula": "Si",
+      "volume": 38.951930335250005,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "conventional",
+      "file": "tests/materials/variants/si/conventional.cif",
+      "n_atoms": 8,
+      "formula": "Si",
+      "volume": 155.80772134100002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/si/origin_shift.cif",
+      "n_atoms": 8,
+      "formula": "Si",
+      "volume": 155.80772134100002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/si/rotated_frame.cif",
+      "n_atoms": 8,
+      "formula": "Si",
+      "volume": 155.807721341,
+      "volume_ratio": 0.9999999999999998,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/si/supercell_2_1_3.cif",
+      "n_atoms": 48,
+      "formula": "Si",
+      "volume": 934.8463280460002,
+      "volume_ratio": 6.0,
+      "expected": {
+        "number": 227,
+        "hall_number": 525,
+        "international": "Fd-3m",
+        "n_operations": 192
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/si/rattled_1e-4.cif",
+      "n_atoms": 8,
+      "formula": "Si",
+      "volume": 155.80772134100002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "si",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/si/rattled_1e-2.cif",
+      "n_atoms": 8,
+      "formula": "Si",
+      "volume": 155.80772134100002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "source",
+      "file": "tests/materials/variants/srtio3/source.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.273381699000005,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "primitive",
+      "file": "tests/materials/variants/srtio3/primitive.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.273381698999984,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "conventional",
+      "file": "tests/materials/variants/srtio3/conventional.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.273381698999984,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/srtio3/origin_shift.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.273381699000005,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/srtio3/rotated_frame.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.27338169900001,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/srtio3/supercell_2_1_3.cif",
+      "n_atoms": 30,
+      "formula": "SrTiO3",
+      "volume": 355.640290194,
+      "volume_ratio": 5.999999999999999,
+      "expected": {
+        "number": 221,
+        "hall_number": 517,
+        "international": "Pm-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/srtio3/rattled_1e-4.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.273381699000005,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "srtio3",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/srtio3/rattled_1e-2.cif",
+      "n_atoms": 5,
+      "formula": "SrTiO3",
+      "volume": 59.273381699000005,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "source",
+      "file": "tests/materials/variants/w/source.cif",
+      "n_atoms": 2,
+      "formula": "W",
+      "volume": 31.698507169792002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "primitive",
+      "file": "tests/materials/variants/w/primitive.cif",
+      "n_atoms": 1,
+      "formula": "W",
+      "volume": 15.849253584895992,
+      "volume_ratio": 0.4999999999999997,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 48
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "conventional",
+      "file": "tests/materials/variants/w/conventional.cif",
+      "n_atoms": 2,
+      "formula": "W",
+      "volume": 31.698507169791984,
+      "volume_ratio": 0.9999999999999994,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/w/origin_shift.cif",
+      "n_atoms": 2,
+      "formula": "W",
+      "volume": 31.698507169792002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/w/rotated_frame.cif",
+      "n_atoms": 2,
+      "formula": "W",
+      "volume": 31.698507169792002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/w/supercell_2_1_3.cif",
+      "n_atoms": 12,
+      "formula": "W",
+      "volume": 190.19104301875203,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 229,
+        "hall_number": 529,
+        "international": "Im-3m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/w/rattled_1e-4.cif",
+      "n_atoms": 2,
+      "formula": "W",
+      "volume": 31.698507169792002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 2,
+        "hall_number": 2,
+        "international": "P-1",
+        "n_operations": 2
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "w",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/w/rattled_1e-2.cif",
+      "n_atoms": 2,
+      "formula": "W",
+      "volume": 31.698507169792002,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 2,
+        "hall_number": 2,
+        "international": "P-1",
+        "n_operations": 2
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "source",
+      "file": "tests/materials/variants/zno/source.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.210951707254836,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 186,
+        "hall_number": 480,
+        "international": "P6_3mc",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "primitive",
+      "file": "tests/materials/variants/zno/primitive.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.21095170725482,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 186,
+        "hall_number": 480,
+        "international": "P6_3mc",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "conventional",
+      "file": "tests/materials/variants/zno/conventional.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.21095170725482,
+      "volume_ratio": 0.9999999999999997,
+      "expected": {
+        "number": 186,
+        "hall_number": 480,
+        "international": "P6_3mc",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/zno/origin_shift.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.210951707254836,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 186,
+        "hall_number": 480,
+        "international": "P6_3mc",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/zno/rotated_frame.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.210951707254836,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 186,
+        "hall_number": 480,
+        "international": "P6_3mc",
+        "n_operations": 12
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/zno/supercell_2_1_3.cif",
+      "n_atoms": 24,
+      "formula": "ZnO",
+      "volume": 283.26571024352904,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 186,
+        "hall_number": 480,
+        "international": "P6_3mc",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/zno/rattled_1e-4.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.210951707254836,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "zno",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/zno/rattled_1e-2.cif",
+      "n_atoms": 4,
+      "formula": "ZnO",
+      "volume": 47.210951707254836,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "source",
+      "file": "tests/materials/variants/zns/source.cif",
+      "n_atoms": 8,
+      "formula": "ZnS",
+      "volume": 158.73586909862502,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 216,
+        "hall_number": 512,
+        "international": "F-43m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "primitive",
+      "file": "tests/materials/variants/zns/primitive.cif",
+      "n_atoms": 2,
+      "formula": "ZnS",
+      "volume": 39.683967274656254,
+      "volume_ratio": 0.25,
+      "expected": {
+        "number": 216,
+        "hall_number": 512,
+        "international": "F-43m",
+        "n_operations": 24
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "conventional",
+      "file": "tests/materials/variants/zns/conventional.cif",
+      "n_atoms": 8,
+      "formula": "ZnS",
+      "volume": 158.73586909862502,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 216,
+        "hall_number": 512,
+        "international": "F-43m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "space_group",
+        "volume_ratio"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "origin_shift",
+      "file": "tests/materials/variants/zns/origin_shift.cif",
+      "n_atoms": 8,
+      "formula": "ZnS",
+      "volume": 158.73586909862502,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 216,
+        "hall_number": 512,
+        "international": "F-43m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "rotated_frame",
+      "file": "tests/materials/variants/zns/rotated_frame.cif",
+      "n_atoms": 8,
+      "formula": "ZnS",
+      "volume": 158.73586909862505,
+      "volume_ratio": 1.0000000000000002,
+      "expected": {
+        "number": 216,
+        "hall_number": 512,
+        "international": "F-43m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "supercell_2_1_3",
+      "file": "tests/materials/variants/zns/supercell_2_1_3.cif",
+      "n_atoms": 48,
+      "formula": "ZnS",
+      "volume": 952.4152145917502,
+      "volume_ratio": 6.000000000000001,
+      "expected": {
+        "number": 216,
+        "hall_number": 512,
+        "international": "F-43m",
+        "n_operations": 96
+      },
+      "invariants": [
+        "formula",
+        "volume_ratio",
+        "space_group"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "rattled_1e-4",
+      "file": "tests/materials/variants/zns/rattled_1e-4.cif",
+      "n_atoms": 8,
+      "formula": "ZnS",
+      "volume": 158.73586909862502,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    },
+    {
+      "slug": "zns",
+      "kind": "rattled_1e-2",
+      "file": "tests/materials/variants/zns/rattled_1e-2.cif",
+      "n_atoms": 8,
+      "formula": "ZnS",
+      "volume": 158.73586909862502,
+      "volume_ratio": 1.0,
+      "expected": {
+        "number": 1,
+        "hall_number": 1,
+        "international": "P1",
+        "n_operations": 1
+      },
+      "invariants": [
+        "formula",
+        "volume",
+        "space_group_at_or_below_parent"
+      ]
+    }
+  ]
+}

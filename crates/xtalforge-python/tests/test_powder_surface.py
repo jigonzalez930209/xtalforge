@@ -24,6 +24,45 @@ def test_powder_index_surface() -> None:
     assert best["m20"] > 0.0
 
 
+def test_powder_lebail_surface() -> None:
+    cif = """data_CsCl
+_cell_length_a 4.0
+_cell_length_b 4.0
+_cell_length_c 4.0
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Cs1 Cs 0 0 0 1
+Cl1 Cl 0.5 0.5 0.5 1
+"""
+    pattern = xtalforge.pxrd(cif, max_two_theta=70.0, step=0.02)
+    lines = []
+    fwhm = 0.1
+    for step in range(3001):
+        two_theta = 10.0 + step * 0.02
+        intensity = 4.0 + 0.05 * (two_theta - 10.0)
+        for reflection in pattern["reflections"]:
+            delta = (two_theta - reflection["two_theta"]) / fwhm
+            gaussian = math.exp(-4.0 * math.log(2.0) * delta * delta)
+            lorentzian = 1.0 / (1.0 + 4.0 * delta * delta)
+            intensity += reflection["intensity"] * (
+                0.5 * gaussian + 0.5 * lorentzian
+            )
+        lines.append(f"{two_theta:.6f} {intensity:.8f}")
+    result = xtalforge.powder_lebail(cif, "\n".join(lines))
+    assert result["rwp"] < 0.15
+    assert result["intensities"]
+    assert all(value >= 0.0 for value in result["intensities"])
+    assert len(result["intensity_esds"]) == len(result["intensities"])
+
+
 def test_powder_pawley_surface() -> None:
     import json
     from pathlib import Path
@@ -133,3 +172,32 @@ def test_powder_automatic_leading_cell_table() -> None:
     assert first["symbol"]
     assert first["centering"] in "PABCIRF"
     assert first["order"] > 0
+
+
+def test_powder_cells_and_agreement() -> None:
+    cells = xtalforge.powder_cells(227)
+    assert cells == {"free_parameters": ["a"], "extinction": "F"}
+    groups = xtalforge.powder_supported_groups()
+    assert 1 in groups
+    assert 227 not in groups
+
+    centers = [19.32, 27.46, 30.21, 36.11, 39.22, 41.27, 44.08, 54.37, 56.68]
+    lines = []
+    for step in range(3000):
+        two_theta = 15.0 + step * 0.02
+        intensity = sum(
+            math.exp(-(((two_theta - center) / 0.12) ** 2)) / (1.0 + index)
+            for index, center in enumerate(centers)
+        )
+        lines.append(f"{two_theta:.3f} {intensity:.6f}")
+    agreement = xtalforge.powder_index_agreement("\n".join(lines))
+    assert agreement["agree"] is False
+    assert agreement["n_peaks"] == 9
+    assert abs(agreement["cubic_a"] - 4.589540480172907) < 1e-12
+
+
+def test_rietx_inventory() -> None:
+    inventory = xtalforge.rietx()
+    assert inventory["name"] == "rietx"
+    assert "rietveld" in inventory["capabilities"]
+    assert inventory["license"] == "MIT"

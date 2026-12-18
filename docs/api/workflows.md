@@ -22,7 +22,10 @@ scalars, comments, `null`/booleans/numbers and an optional leading `---`.
 Anchors, aliases, tags, merge keys, block scalars, multiline plain scalars and
 multi-document files are rejected with a line and column. `.yaml`/`.yml`
 paths select YAML; other paths try JSON first and fall back to YAML. The JSON
-Schema marks YAML as accepted.
+Schema marks YAML as accepted. The supported subset is measured against
+yaml-test-suite commit `da267a5c`: 31 official cases match their JSON
+expectations, and the 375 skipped cases are listed with a reason in
+`tests/reference/workflow/yaml_test_suite.json`.
 
 ## In-memory execution
 

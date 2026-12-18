@@ -9,8 +9,7 @@ interface Measure {
 }
 
 const props = defineProps<{
-  wasm: any
-  text: string
+  structure: any
   inspection: Inspection | null
   selection: number[]
   measure: Measure | null
@@ -44,20 +43,19 @@ function run(action: () => void) {
 
 function findNeighbors() {
   run(() => {
-    neighbors.value = props.wasm.neighbors(props.text, Number(cutoff.value))
+    neighbors.value = props.structure.neighbors(Number(cutoff.value))
   })
 }
 
 function findGroups() {
   run(() => {
-    groups.value = props.wasm.groups(props.text)
+    groups.value = props.structure.groups()
   })
 }
 
 function runPorosity() {
   run(() => {
-    porosity.value = props.wasm.porosity_info(
-      props.text,
+    porosity.value = props.structure.porosity(
       Number(spacing.value),
       Number(probe.value),
     )
@@ -66,8 +64,8 @@ function runPorosity() {
 
 function addHydrogens() {
   run(() => {
-    const filled = props.wasm.hydrogens_text(props.text, Number(hydrogenDistance.value))
-    hydrogenSummary.value = props.wasm.read_cif(filled)
+    const filled = props.structure.add_hydrogens(Number(hydrogenDistance.value))
+    hydrogenSummary.value = filled.toSummary()
     emit('apply', filled, 'with hydrogens')
   })
 }

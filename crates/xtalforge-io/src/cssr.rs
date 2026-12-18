@@ -5,6 +5,10 @@ use xtalforge_core::{Error, Lattice, Site, Structure, StructureBuilder};
 
 /// Reads CSSR text.
 ///
+/// Accepts the standard CSSR header and the Open Babel variant with
+/// `REFERENCE STRUCTURE`/`ALPHA,BETA,GAMMA` labels, blank lines and combined
+/// index-label atom tokens.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for a short header, bad cell parameters or
@@ -22,53 +26,75 @@ pub fn read_cssr(text: &str) -> Result<Structure, Error> {
         .split_whitespace()
         .filter_map(|value| value.parse().ok())
         .collect();
+    if cell.len() < 3 {
+        return Err(Error::InvalidInput(
+            "the first CSSR line needs a b c".to_owned(),
+        ));
+    }
+    let start = cell.len() - 3;
     let angles: Vec<f64> = lines
         .get(1)
         .unwrap_or(&"")
         .split_whitespace()
         .filter_map(|value| value.parse().ok())
         .collect();
-    if cell.len() < 3 || angles.len() < 3 {
+    if angles.len() < 3 {
         return Err(Error::InvalidInput(
-            "the first two CSSR lines are a b c and alpha beta gamma".to_owned(),
+            "the second CSSR line needs alpha beta gamma".to_owned(),
         ));
     }
-    let lattice =
-        Lattice::from_parameters(cell[0], cell[1], cell[2], angles[0], angles[1], angles[2])?;
+    let lattice = Lattice::from_parameters(
+        cell[start],
+        cell[start + 1],
+        cell[start + 2],
+        angles[0],
+        angles[1],
+        angles[2],
+    )?;
     let counted: Vec<&str> = lines.get(2).unwrap_or(&"").split_whitespace().collect();
     let cartesian = counted.get(1).is_some_and(|flag| *flag == "1");
     let count: usize = counted
         .first()
         .and_then(|value| value.parse().ok())
-        .or_else(|| {
-            lines
-                .iter()
-                .skip(4)
-                .filter(|line| line.split_whitespace().count() >= 5)
-                .count()
-                .checked_sub(0)
-        })
         .unwrap_or(0);
+    let atom_lines: Vec<&str> = lines
+        .iter()
+        .skip(4)
+        .map(|line| line.trim())
+        .filter(|line| !line.is_empty())
+        .collect();
     let mut builder = StructureBuilder::new("cssr", lattice);
     for index in 0..count {
-        let line = lines
-            .get(4 + index)
+        let line = atom_lines
+            .get(index)
             .ok_or_else(|| Error::InvalidInput("CSSR ended before all atoms".to_owned()))?;
         let parts: Vec<&str> = line.split_whitespace().collect();
-        if parts.len() < 5 {
-            return Err(Error::InvalidInput(
-                "a CSSR atom line needs index, element and three coordinates".to_owned(),
-            ));
-        }
-        let element = parts[1];
+        let (element, coordinates) = if parts
+            .first()
+            .is_some_and(|part| part.parse::<usize>().is_ok())
+        {
+            if parts.len() < 5 {
+                return Err(Error::InvalidInput(
+                    "a CSSR atom line needs index, element and three coordinates".to_owned(),
+                ));
+            }
+            (element_from_token(parts[1]), [parts[2], parts[3], parts[4]])
+        } else {
+            if parts.len() < 4 {
+                return Err(Error::InvalidInput(
+                    "an Open Babel CSSR atom line needs a label and three coordinates".to_owned(),
+                ));
+            }
+            (element_from_token(parts[0]), [parts[1], parts[2], parts[3]])
+        };
         let coordinates = [
-            parts[2]
+            coordinates[0]
                 .parse::<f64>()
                 .map_err(|_| Error::InvalidInput("bad CSSR x".to_owned()))?,
-            parts[3]
+            coordinates[1]
                 .parse::<f64>()
                 .map_err(|_| Error::InvalidInput("bad CSSR y".to_owned()))?,
-            parts[4]
+            coordinates[2]
                 .parse::<f64>()
                 .map_err(|_| Error::InvalidInput("bad CSSR z".to_owned()))?,
         ];
@@ -77,9 +103,22 @@ pub fn read_cssr(text: &str) -> Result<Structure, Error> {
         } else {
             coordinates
         };
-        builder = builder.site(Site::new(format!("{element}{}", index + 1), element, frac)?);
+        builder = builder.site(Site::new(
+            format!("{element}{}", index + 1),
+            &element,
+            frac,
+        )?);
     }
     builder.build()
+}
+
+/// Extracts the leading alphabetic element symbol from a CSSR atom token.
+fn element_from_token(token: &str) -> String {
+    let stripped = token.trim_start_matches(|character: char| character.is_ascii_digit());
+    stripped
+        .chars()
+        .take_while(char::is_ascii_alphabetic)
+        .collect()
 }
 
 /// Writes a P1 CSSR for Zeo++.

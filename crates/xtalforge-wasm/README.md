@@ -55,6 +55,16 @@ Every tier keeps the exports of `core`. The JavaScript and TypeScript files
 carry the tier suffix (`xtalforge_wasm_core.js`); the `Structure` handle only
 has the methods of its tier.
 
+## Optional threaded build (Task 23.3.4)
+
+`scripts/build-wasm-threaded.sh` builds a second full package with
+`wasm-bindgen-rayon` into `pkg/threaded/` as `xtalforge-wasm-threaded`. It
+requires cross-origin isolation (`COOP: same-origin`, `COEP: require-corp`)
+and a nightly toolchain with `rust-src`; the host calls `await init()` then
+`await initThreadPool(n)`. Results are identical to the single-threaded
+package, checked by `crates/xtalforge-wasm/tests/threaded.py` in Chromium.
+The default packages remain single-threaded.
+
 ## Data bundles (Task 15.3.2)
 
 The large tables are gzip bundles that are decompressed, checksum-verified and
@@ -63,7 +73,7 @@ parsed on first use: `uff.json.gz` (force field), `rcsr_facts.tsv.gz`,
 (symmetry). The remaining tables stay embedded uncompressed because each is
 under 10 KiB: `elements.json.gz` (already gzip), `eeq2019.json`,
 `bvparam_1991.json`, `it92.json`, `neutron.json`, `blocks.json`,
-`topologies.json`, `guests.json`, `solvents.json`, `c60.json`,
+`topologies.json`, `guests.json`, `solvents.json`,
 `fragments.json` and `polymer_protocol.json`. A host that wants to supply a
 bundle at runtime can use `xtalforge_core::data::load_external_gzip`; wiring
 that into an automatic first-use download is still open.

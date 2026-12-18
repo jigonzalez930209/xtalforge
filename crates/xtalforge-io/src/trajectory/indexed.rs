@@ -64,7 +64,8 @@ impl<'a> XyzIndex<'a> {
             if lattice.is_none() {
                 lattice = frame_lattice;
             }
-            let mut frame_elements = Vec::with_capacity(count);
+            let remaining = offsets.len().saturating_sub(index);
+            let mut frame_elements = Vec::with_capacity(count.min(remaining));
             for _ in 0..count {
                 let line = offsets.get(index).ok_or_else(|| {
                     Error::InvalidInput("trajectory ended before all atoms".to_owned())
@@ -185,7 +186,89 @@ impl<'a> XyzIndex<'a> {
 /// negative scale or a frame with too few coordinates.
 pub fn read_xdatcar(text: &str) -> Result<Trajectory, Error> {
     let lines: Vec<&str> = text.lines().collect();
-    let mut index = 0;
+    let (matrix, elements, mut index) = parse_xdatcar_header(&lines, 0)?;
+    let lattice = Lattice::new(matrix)?;
+    let mut frames = Vec::new();
+    while index < lines.len() {
+        let line = lines[index].trim();
+        if line.is_empty() {
+            index += 1;
+            continue;
+        }
+        let (cartesian, marker) = if line.starts_with("Direct configuration") {
+            (false, true)
+        } else if line.starts_with("Cartesian configuration") {
+            (true, true)
+        } else if is_coordinate_line(line) {
+            (false, false)
+        } else {
+            let (next_matrix, next_elements, next_index) = parse_xdatcar_header(&lines, index)?;
+            if next_elements != elements
+                || next_matrix
+                    .iter()
+                    .flatten()
+                    .zip(matrix.iter().flatten())
+                    .any(|(left, right)| (left - right).abs() > 1e-6)
+            {
+                return Err(Error::InvalidInput(
+                    "XDATCAR cell or species changed between frames".to_owned(),
+                ));
+            }
+            index = next_index;
+            continue;
+        };
+        if marker {
+            index += 1;
+        }
+        let mut frac = Vec::with_capacity(elements.len());
+        for _ in 0..elements.len() {
+            let line = lines.get(index).ok_or_else(|| {
+                Error::InvalidInput("XDATCAR ended before all coordinates".to_owned())
+            })?;
+            index += 1;
+            let values: Vec<f64> = line
+                .split_whitespace()
+                .take(3)
+                .map(|value| value.parse::<f64>())
+                .collect::<Result<_, _>>()
+                .map_err(|_| Error::InvalidInput("XDATCAR has a bad coordinate".to_owned()))?;
+            if values.len() < 3 {
+                return Err(Error::InvalidInput(
+                    "XDATCAR coordinate needs three values".to_owned(),
+                ));
+            }
+            let point = [values[0], values[1], values[2]];
+            frac.push(if cartesian {
+                lattice.to_frac(point)
+            } else {
+                point
+            });
+        }
+        frames.push(Frame {
+            frac,
+            lattice: None,
+            energy: None,
+            step: None,
+            info: BTreeMap::new(),
+            forces: None,
+            stress: None,
+        });
+    }
+    Ok(Trajectory {
+        elements,
+        lattice: Some(matrix),
+        frames,
+    })
+}
+
+fn is_coordinate_line(line: &str) -> bool {
+    let values: Vec<&str> = line.split_whitespace().take(3).collect();
+    values.len() == 3 && values.iter().all(|value| value.parse::<f64>().is_ok())
+}
+
+type XdatcarHeader = ([[f64; 3]; 3], Vec<String>, usize);
+
+fn parse_xdatcar_header(lines: &[&str], mut index: usize) -> Result<XdatcarHeader, Error> {
     while index < lines.len() && lines[index].trim().is_empty() {
         index += 1;
     }
@@ -233,68 +316,24 @@ pub fn read_xdatcar(text: &str) -> Result<Trajectory, Error> {
             "XDATCAR species and counts disagree".to_owned(),
         ));
     }
-    let mut elements = Vec::new();
+    let mut total = 0usize;
+    for count in &counts {
+        total = total
+            .checked_add(*count)
+            .ok_or_else(|| Error::InvalidInput("XDATCAR species counts overflow".to_owned()))?;
+    }
+    if total > lines.len().saturating_sub(index) {
+        return Err(Error::InvalidInput(
+            "XDATCAR species counts exceed the coordinate lines".to_owned(),
+        ));
+    }
+    let mut elements = Vec::with_capacity(total);
     for (element, count) in species.iter().zip(counts.iter()) {
         for _ in 0..*count {
             elements.push((*element).to_owned());
         }
     }
-    let lattice = Lattice::new(matrix)?;
-    let mut frames = Vec::new();
-    while index < lines.len() {
-        let line = lines[index].trim();
-        if line.is_empty() {
-            index += 1;
-            continue;
-        }
-        let cartesian = if line.starts_with("Direct configuration")
-            || line.starts_with("Cartesian configuration")
-        {
-            let cartesian = line.starts_with("Cartesian");
-            index += 1;
-            cartesian
-        } else {
-            false
-        };
-        let mut frac = Vec::with_capacity(elements.len());
-        for _ in 0..elements.len() {
-            let line = lines.get(index).ok_or_else(|| {
-                Error::InvalidInput("XDATCAR ended before all coordinates".to_owned())
-            })?;
-            index += 1;
-            let values: Vec<f64> = line
-                .split_whitespace()
-                .take(3)
-                .map(|value| value.parse::<f64>())
-                .collect::<Result<_, _>>()
-                .map_err(|_| Error::InvalidInput("XDATCAR has a bad coordinate".to_owned()))?;
-            if values.len() < 3 {
-                return Err(Error::InvalidInput(
-                    "XDATCAR coordinate needs three values".to_owned(),
-                ));
-            }
-            let point = [values[0], values[1], values[2]];
-            frac.push(if cartesian {
-                lattice.to_frac(point)
-            } else {
-                point
-            });
-        }
-        frames.push(Frame {
-            frac,
-            lattice: None,
-            energy: None,
-            step: None,
-            info: BTreeMap::new(),
-            forces: None,
-            stress: None,
-        });
-    }
-    Ok(Trajectory {
-        elements,
-        lattice: Some(matrix),
-        frames,
-    })
+    Ok((matrix, elements, index))
 }
 
 /// Detects LAMMPS dump, VASP `OUTCAR`/`vasprun.xml`, extended XYZ, DFTB+

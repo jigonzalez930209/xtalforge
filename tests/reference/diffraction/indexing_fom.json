@@ -1,0 +1,62 @@
+{
+  "generator": "scripts/reference/diffraction/indexing_gsas.py",
+  "tool_versions": {
+    "gsas2pkg": "v5.11.2",
+    "numpy": "2.2.6"
+  },
+  "command": "GSAS2_ROOT=<gsas2-install> <python-with-gsas2> scripts/reference/diffraction/indexing_gsas.py",
+  "inputs": [
+    {
+      "path": "tests/golden/phase-7/indexing/cells.json",
+      "sha256": "cdbea3722c9ba5d207844001c84fbfd7a9da7d583387055c1a8c0cea6c159234"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "f_n_relative": 0.001,
+    "m20_relative": 0.001
+  },
+  "cases": [
+    {
+      "name": "Si",
+      "indexed": true,
+      "n_peaks": 25,
+      "n_hkl": 309,
+      "m20": 1023.7289223789971,
+      "x20": 0
+    },
+    {
+      "name": "TiO2",
+      "indexed": true,
+      "n_peaks": 32,
+      "n_hkl": 128,
+      "m20": 883.2753038126029,
+      "x20": 0
+    },
+    {
+      "name": "ZnO",
+      "indexed": true,
+      "n_peaks": 21,
+      "n_hkl": 92,
+      "m20": 1187.4588809825582,
+      "x20": 0
+    },
+    {
+      "name": "MFI",
+      "indexed": true,
+      "n_peaks": 60,
+      "n_hkl": 170,
+      "m20": 150.1062420763971,
+      "x20": 0
+    },
+    {
+      "name": "monoclinic",
+      "indexed": true,
+      "n_peaks": 60,
+      "n_hkl": 163,
+      "m20": 443.8437737780139,
+      "x20": 0
+    }
+  ]
+}

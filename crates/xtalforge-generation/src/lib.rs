@@ -21,6 +21,7 @@
 
 pub mod evolutionary;
 mod evolutionary_check;
+mod evolutionary_crossover;
 pub mod functionalize;
 pub mod geometry;
 pub mod lowdim;
@@ -41,12 +42,12 @@ pub(crate) fn ff_error(error: xtalforge_ff::Error) -> xtalforge_core::Error {
 
 pub use evolutionary::{
     EvolutionaryOptions, EvolutionarySearch, GenerationReport, evolutionary_search,
-    evolutionary_search_with,
+    evolutionary_search_control, evolutionary_search_with, evolutionary_search_with_control,
 };
 pub use functionalize::{FunctionalizationRecord, FunctionalizationSweep, functionalization_sweep};
 pub use lowdim::{
-    LAYER_VACUUM, LayerCrystalOptions, LowDimCrystal, LowDimOptions, generate_layer_crystal,
-    layer_groups, layer_groups_catalogue,
+    LAYER_VACUUM, LAYER_Z_SPAN, LayerCrystalOptions, LowDimCrystal, LowDimOptions,
+    generate_layer_crystal, layer_groups, layer_groups_catalogue,
 };
 pub use mofgen::{
     MofDatasetOptions, MofDatasetReport, MofGenerationRecord, OrientationFit, generate_mof_dataset,
@@ -59,7 +60,7 @@ pub use prototype::{
 };
 pub use random::{
     RandomSearchOptions, RandomSearchReport, SearchCalculator, SearchHit, SearchMinimizer,
-    random_search, random_search_with,
+    random_search, random_search_control, random_search_with, random_search_with_control,
 };
 pub use rod::{RodCrystalOptions, RodGroup, generate_rod_crystal, rod_groups};
 pub use substitution::{

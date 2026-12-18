@@ -43,8 +43,11 @@ pub fn write_pdb(structure: &Structure) -> Result<String, Error> {
 
     let mut out = String::new();
     let [a, b, c, alpha, beta, gamma] = structure.lattice().parameters();
+    let space_group = "P 1";
+    let z = 1;
     out.push_str(&format!(
-        "CRYST1{a:9.3}{b:10.3}{c:10.3}{alpha:10.2}{beta:10.2}{gamma:10.2} P 1     1\n"
+        "CRYST1{a:9.3}{b:9.3}{c:9.3}{alpha:7.2}{beta:7.2}{gamma:7.2} \
+         {space_group:<11}{z:4}\n"
     ));
     for (index, atom) in p1.atoms.iter().enumerate() {
         let [x, y, z] = structure.lattice().to_cart(atom.frac);

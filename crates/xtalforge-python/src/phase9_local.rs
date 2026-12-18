@@ -16,6 +16,20 @@ pub(crate) fn voronoi(text: &str, cutoff: f64, format_hint: Option<&str>) -> PyR
     json_value(&report)
 }
 
+/// Periodic radical (power) Voronoi cells.
+#[pyfunction]
+#[pyo3(signature = (text, radii, cutoff = 6.0, format_hint = None))]
+pub(crate) fn radical_voronoi(
+    text: &str,
+    radii: Vec<f64>,
+    cutoff: f64,
+    format_hint: Option<&str>,
+) -> PyResult<Py<PyAny>> {
+    let report = xtalforge::core::radical_voronoi(&load(text, format_hint)?, cutoff, &radii)
+        .map_err(crate::map_error)?;
+    json_value(&report)
+}
+
 /// Coordination shell and shape measures.
 #[pyfunction]
 #[pyo3(signature = (text, index, strategy = "voronoi", cutoff = 5.0, solid_angle = 0.1, format_hint = None))]
@@ -34,7 +48,12 @@ pub(crate) fn coordination(
             cutoff,
             solid_angle_min: solid_angle,
         },
+        "voronoi_exact" | "voronoi-exact" => CoordinationStrategy::VoronoiExact {
+            cutoff,
+            solid_angle_min: solid_angle,
+        },
         "crystalnn" | "crystal_nn" => CoordinationStrategy::CrystalNn { cutoff },
+        "crystalnn_exact" | "crystal_nn_exact" => CoordinationStrategy::CrystalNnExact { cutoff },
         other => {
             return Err(crate::invalid_input(format!(
                 "unknown coordination strategy '{other}'"

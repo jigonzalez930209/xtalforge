@@ -19,7 +19,7 @@ use xtalforge_ff::OrcaOptions;
 use xtalforge_ff::external::write_orca_input;
 
 const RASPA_SIMULATION: &str = include_str!("fixtures/input-sets/raspa-simulation.input");
-const RASPA_FRAMEWORK: &str = include_str!("fixtures/input-sets/raspa-framework.cif");
+const RASPA_FRAMEWORK: &str = include_str!("fixtures/input-sets/raspa-framework-export.cif");
 const RASPA_FORCE_FIELD: &str = include_str!("fixtures/input-sets/raspa-force-field");
 const RASPA_MIXING: &str = include_str!("fixtures/input-sets/raspa-mixing-rules");
 

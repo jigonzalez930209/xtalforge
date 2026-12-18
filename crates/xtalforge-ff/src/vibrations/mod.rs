@@ -29,6 +29,7 @@
 //! approximation, the module comment says which one.
 
 mod constants;
+mod folding;
 mod hessian;
 mod ir;
 mod ir_born;
@@ -39,6 +40,7 @@ mod qha;
 mod qmesh;
 mod raman;
 mod rigid;
+mod selection;
 mod spectrum;
 mod tensors;
 mod thermo;
@@ -59,6 +61,7 @@ pub use raman::{
     DEFAULT_RAMAN_FWHM, DEFAULT_RAMAN_STEP, MAX_RAMAN_POINTS, RamanOptions, RamanPeak,
     RamanSpectrum, RamanTensorSet, powder_average, raman_spectrum,
 };
+pub use selection::{ModeActivity, SelectionRules, selection_rules};
 pub use spectrum::Broadening;
 pub use tensors::{TensorFile, parse_tensor_file};
 pub use thermo::{

@@ -32,6 +32,102 @@
     ]
   },
   "generated_by": "tests/e2e/reference/generate.py (gemmi, spglib, ASE, NumPy)",
+  "phase9": {
+    "coordination": {
+      "NaCl": {
+        "coordination": 6.0,
+        "cutoff": 3.0
+      },
+      "Si": {
+        "coordination": 4.0,
+        "cutoff": 2.6
+      }
+    },
+    "elastic": {
+      "cubic_silicon": {
+        "bulk_hill": 97.83333333333333,
+        "poisson": 0.2227961773992132,
+        "shear_hill": 66.53547290798332,
+        "stiffness": [
+          [
+            165.7,
+            63.9,
+            63.9,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            63.9,
+            165.7,
+            63.9,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            63.9,
+            63.9,
+            165.7,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            79.6,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            79.6,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            79.6
+          ]
+        ],
+        "young": 162.71864386666184
+      }
+    },
+    "matching": {
+      "matched": true,
+      "n_atoms": 2,
+      "rms": 1.6505824562351328e-16
+    },
+    "rdf": {
+      "Si": {
+        "bins": 60,
+        "density": 0.04994186227296883,
+        "first_peak": 2.35,
+        "first_peak_coordination": 4.0
+      }
+    },
+    "voronoi": {
+      "max_volume": 20.023282162252343,
+      "mean_volume": 20.023282162252336,
+      "min_volume": 20.02328216225233,
+      "n_cells": 8,
+      "total_volume": 160.1862572980187
+    },
+    "wulff": {
+      "cube": {
+        "surface_area": 24.0,
+        "volume": 8.0
+      }
+    }
+  },
   "samples": {
     "Fe": {
       "atom_positions": [
@@ -1890,7 +1986,7 @@
         90.0,
         90.0
       ],
-      "density": 1.7978224177416613,
+      "density": 1.7977835195745349,
       "formula": {
         "O": 192,
         "Si": 96
@@ -13628,7 +13724,7 @@
         60.0,
         60.0
       ],
-      "density": 0.5938099001866287,
+      "density": 0.5938119981706116,
       "formula": {
         "C": 48,
         "H": 24,
@@ -13659,9 +13755,9 @@
             -1,
             -1
           ],
-          "intensity": 1765001.4972394013,
+          "intensity": 1744554.2299491952,
           "multiplicity": 8,
-          "relative_intensity": 0.002521129451218394,
+          "relative_intensity": 0.0025068269511726777,
           "two_theta": 5.927628729533942
         },
         {
@@ -13671,7 +13767,7 @@
             -1,
             0
           ],
-          "intensity": 700083645.6003573,
+          "intensity": 695921283.7300571,
           "multiplicity": 6,
           "relative_intensity": 1.0,
           "two_theta": 6.845655085605231
@@ -13683,9 +13779,9 @@
             -1,
             -1
           ],
-          "intensity": 141379276.38268593,
+          "intensity": 141920322.5877807,
           "multiplicity": 12,
-          "relative_intensity": 0.2019462635231909,
+          "relative_intensity": 0.20393157373647822,
           "two_theta": 9.686994219340225
         },
         {
@@ -13695,9 +13791,9 @@
             -2,
             -1
           ],
-          "intensity": 5404680.136962279,
+          "intensity": 5198732.291329066,
           "multiplicity": 24,
-          "relative_intensity": 0.007720049126883247,
+          "relative_intensity": 0.00747028782258888,
           "two_theta": 11.364101633071286
         },
         {
@@ -13707,9 +13803,9 @@
             -2,
             -2
           ],
-          "intensity": 191.24351274873283,
+          "intensity": 51402.08316964803,
           "multiplicity": 8,
-          "relative_intensity": 2.731723758305078e-07,
+          "relative_intensity": 7.386192141464455e-05,
           "two_theta": 11.87119343501062
         },
         {
@@ -13719,9 +13815,9 @@
             -2,
             0
           ],
-          "intensity": 78638555.4385189,
+          "intensity": 75618806.31112307,
           "multiplicity": 6,
-          "relative_intensity": 0.11232737106875613,
+          "relative_intensity": 0.10865999945541982,
           "two_theta": 13.71589488228039
         },
         {
@@ -13731,9 +13827,9 @@
             -2,
             -2
           ],
-          "intensity": 9489497.85093178,
+          "intensity": 9158793.020389307,
           "multiplicity": 24,
-          "relative_intensity": 0.013554805787234258,
+          "relative_intensity": 0.013160673821181674,
           "two_theta": 14.95328837519918
         },
         {
@@ -13743,9 +13839,9 @@
             -2,
             -1
           ],
-          "intensity": 42982196.80919413,
+          "intensity": 41609542.164920926,
           "multiplicity": 24,
-          "relative_intensity": 0.06139580188640847,
+          "relative_intensity": 0.05979058715074587,
           "two_theta": 15.34405841917787
         },
         {
@@ -13755,9 +13851,9 @@
             -3,
             -2
           ],
-          "intensity": 886683.5994879697,
+          "intensity": 516092.6322932381,
           "multiplicity": 24,
-          "relative_intensity": 0.0012665395129000526,
+          "relative_intensity": 0.0007415962758417757,
           "two_theta": 16.818708748114545
         },
         {
@@ -13767,9 +13863,9 @@
             -3,
             -3
           ],
-          "intensity": 16491947.165952297,
+          "intensity": 17185531.02727474,
           "multiplicity": 32,
-          "relative_intensity": 0.02355710959625348,
+          "relative_intensity": 0.0246946478417247,
           "two_theta": 17.84701987456399
         },
         {
@@ -13779,9 +13875,9 @@
             -2,
             -2
           ],
-          "intensity": 4795170.334127381,
+          "intensity": 4294818.125594183,
           "multiplicity": 12,
-          "relative_intensity": 0.006849424871245606,
+          "relative_intensity": 0.006171413672785602,
           "two_theta": 19.444092862169207
         },
         {
@@ -13791,9 +13887,9 @@
             -3,
             -2
           ],
-          "intensity": 16504146.292754974,
+          "intensity": 15129674.546122495,
           "multiplicity": 48,
-          "relative_intensity": 0.023574534838050432,
+          "relative_intensity": 0.021740496949639476,
           "two_theta": 20.344385329830413
         },
         {
@@ -13803,9 +13899,9 @@
             -3,
             -3
           ],
-          "intensity": 2002345.9945152397,
+          "intensity": 1804857.300524069,
           "multiplicity": 30,
-          "relative_intensity": 0.0028601525076308934,
+          "relative_intensity": 0.0025934790941444467,
           "two_theta": 20.636110324291906
         },
         {
@@ -13815,9 +13911,9 @@
             -3,
             -1
           ],
-          "intensity": 784273.2875692073,
+          "intensity": 880512.1944375728,
           "multiplicity": 24,
-          "relative_intensity": 0.001120256547196804,
+          "relative_intensity": 0.0012652468246381688,
           "two_theta": 21.765627451882942
         },
         {
@@ -13827,9 +13923,9 @@
             -4,
             -3
           ],
-          "intensity": 13155141.370973375,
+          "intensity": 13487241.309280077,
           "multiplicity": 24,
-          "relative_intensity": 0.018790813717255418,
+          "relative_intensity": 0.01938041215953338,
           "two_theta": 22.577421815701094
         },
         {
@@ -13839,9 +13935,9 @@
             -4,
             -2
           ],
-          "intensity": 2900890.99852056,
+          "intensity": 2070417.073499176,
           "multiplicity": 24,
-          "relative_intensity": 0.004143634859564386,
+          "relative_intensity": 0.0029750736497121933,
           "two_theta": 22.841933095856323
         },
         {
@@ -13851,9 +13947,9 @@
             -4,
             -4
           ],
-          "intensity": 498625.6332527431,
+          "intensity": 513981.7096659436,
           "multiplicity": 8,
-          "relative_intensity": 0.0007122372253463318,
+          "relative_intensity": 0.0007385629979745143,
           "two_theta": 23.872240293404655
         },
         {
@@ -13863,9 +13959,9 @@
             -3,
             -3
           ],
-          "intensity": 17560568.704020813,
+          "intensity": 15423387.221891232,
           "multiplicity": 48,
-          "relative_intensity": 0.025083529395922018,
+          "relative_intensity": 0.022162545653473437,
           "two_theta": 24.618276974879336
         },
         {
@@ -13875,9 +13971,9 @@
             -3,
             -2
           ],
-          "intensity": 713512.1160838016,
+          "intensity": 674796.4045980243,
           "multiplicity": 24,
-          "relative_intensity": 0.0010191812372247729,
+          "relative_intensity": 0.0009696447290434833,
           "two_theta": 24.862282519002214
         },
         {
@@ -13887,9 +13983,9 @@
             -4,
             -3
           ],
-          "intensity": 2304518.925356005,
+          "intensity": 1747007.701234553,
           "multiplicity": 48,
-          "relative_intensity": 0.0032917765467578705,
+          "relative_intensity": 0.0025103524523216116,
           "two_theta": 25.816706356608325
         },
         {
@@ -13899,9 +13995,9 @@
             -4,
             -4
           ],
-          "intensity": 44525947.72570139,
+          "intensity": 44007689.12968498,
           "multiplicity": 72,
-          "relative_intensity": 0.06360089684357378,
+          "relative_intensity": 0.06323659034224227,
           "two_theta": 26.51147744075209
         },
         {
@@ -13911,9 +14007,9 @@
             -4,
             0
           ],
-          "intensity": 11579.078694540809,
+          "intensity": 33664.00123251703,
           "multiplicity": 6,
-          "relative_intensity": 1.653956461818382e-05,
+          "relative_intensity": 4.837328878933247e-05,
           "two_theta": 27.63337988045816
         },
         {
@@ -13923,9 +14019,9 @@
             -5,
             -3
           ],
-          "intensity": 5362122.592168849,
+          "intensity": 5940779.283740283,
           "multiplicity": 24,
-          "relative_intensity": 0.007659259898251953,
+          "relative_intensity": 0.008536567888681889,
           "two_theta": 28.28678800792206
         },
         {
@@ -13935,9 +14031,9 @@
             -5,
             -4
           ],
-          "intensity": 854399.4850169353,
+          "intensity": 695749.5998726307,
           "multiplicity": 48,
-          "relative_intensity": 0.0012204248597812112,
+          "relative_intensity": 0.000999753299889743,
           "two_theta": 28.501530948264648
         },
         {
@@ -13947,9 +14043,9 @@
             -3,
             -3
           ],
-          "intensity": 2895568.2669923166,
+          "intensity": 2898097.389305517,
           "multiplicity": 36,
-          "relative_intensity": 0.004136031865891139,
+          "relative_intensity": 0.004164404016747486,
           "two_theta": 29.3461031757925
         },
         {
@@ -13959,9 +14055,9 @@
             -4,
             -3
           ],
-          "intensity": 9305056.46117012,
+          "intensity": 7727468.4958884735,
           "multiplicity": 56,
-          "relative_intensity": 0.013291349568936954,
+          "relative_intensity": 0.011103940454975226,
           "two_theta": 29.965267701486212
         },
         {
@@ -13971,9 +14067,9 @@
             -4,
             -4
           ],
-          "intensity": 6391.883444264988,
+          "intensity": 28946.34930779805,
           "multiplicity": 24,
-          "relative_intensity": 9.130171065178394e-06,
+          "relative_intensity": 4.159428657311497e-05,
           "two_theta": 30.169089277987457
         },
         {
@@ -13983,9 +14079,9 @@
             -4,
             -2
           ],
-          "intensity": 135.046514545774,
+          "intensity": 7009.032097653737,
           "multiplicity": 24,
-          "relative_intensity": 1.9290054180592198e-07,
+          "relative_intensity": 1.0071587493467854e-05,
           "two_theta": 30.972222250748317
         },
         {
@@ -13995,9 +14091,9 @@
             -5,
             -4
           ],
-          "intensity": 18375410.605209745,
+          "intensity": 19643267.290121276,
           "multiplicity": 72,
-          "relative_intensity": 0.026247450173545902,
+          "relative_intensity": 0.028226277525003472,
           "two_theta": 31.562463747696484
         },
         {
@@ -14007,9 +14103,9 @@
             -5,
             -3
           ],
-          "intensity": 894491.7025744994,
+          "intensity": 1051464.895534115,
           "multiplicity": 48,
-          "relative_intensity": 0.0012776926131554285,
+          "relative_intensity": 0.00151089630410265,
           "two_theta": 31.757020403421258
         },
         {
@@ -14019,9 +14115,9 @@
             -5,
             -5
           ],
-          "intensity": 35299.52855833222,
+          "intensity": 53147.32914799982,
           "multiplicity": 24,
-          "relative_intensity": 5.042187284358154e-05,
+          "relative_intensity": 7.63697423696202e-05,
           "two_theta": 32.52482283005869
         },
         {
@@ -14031,9 +14127,9 @@
             -5,
             -2
           ],
-          "intensity": 2266879.7549475115,
+          "intensity": 1775540.7486070618,
           "multiplicity": 48,
-          "relative_intensity": 0.00323801272775562,
+          "relative_intensity": 0.002551352847107032,
           "two_theta": 33.090240961444614
         },
         {
@@ -14043,9 +14139,9 @@
             -6,
             -4
           ],
-          "intensity": 91310.05544143404,
+          "intensity": 116600.70262886262,
           "multiplicity": 24,
-          "relative_intensity": 0.00013042735109621226,
+          "relative_intensity": 0.00016754869459358453,
           "two_theta": 34.014064994321224
         },
         {
@@ -14055,9 +14151,9 @@
             -4,
             -4
           ],
-          "intensity": 6043590.595259742,
+          "intensity": 4980804.588596785,
           "multiplicity": 72,
-          "relative_intensity": 0.00863266930064772,
+          "relative_intensity": 0.007157137890510048,
           "two_theta": 34.55789780579985
         },
         {
@@ -14067,9 +14163,9 @@
             -4,
             -3
           ],
-          "intensity": 2313653.660835873,
+          "intensity": 2076061.93324202,
           "multiplicity": 30,
-          "relative_intensity": 0.0033048246097104545,
+          "relative_intensity": 0.002983184997755162,
           "two_theta": 34.73751517156235
         },
         {
@@ -14079,9 +14175,9 @@
             -5,
             -4
           ],
-          "intensity": 835913.3260192666,
+          "intensity": 728594.2206607847,
           "multiplicity": 72,
-          "relative_intensity": 0.0011940192165215179,
+          "relative_intensity": 0.0010469491847635475,
           "two_theta": 35.4480242943952
         },
         {
@@ -14091,9 +14187,9 @@
             -5,
             -5
           ],
-          "intensity": 7280762.1359552005,
+          "intensity": 9105746.545369275,
           "multiplicity": 72,
-          "relative_intensity": 0.010399846049412534,
+          "relative_intensity": 0.013084449000558702,
           "two_theta": 35.97288215118425
         },
         {
@@ -14103,9 +14199,9 @@
             -6,
             -6
           ],
-          "intensity": 446260.977496594,
+          "intensity": 458973.92629741045,
           "multiplicity": 32,
-          "relative_intensity": 0.00063743951212273,
+          "relative_intensity": 0.0006595198868431838,
           "two_theta": 36.14636670677751
         },
         {
@@ -14115,9 +14211,9 @@
             -6,
             -4
           ],
-          "intensity": 4686373.573438388,
+          "intensity": 4557089.621673704,
           "multiplicity": 48,
-          "relative_intensity": 0.006694019497369611,
+          "relative_intensity": 0.006548283158187423,
           "two_theta": 37.341269333584115
         },
         {
@@ -14127,9 +14223,9 @@
             -6,
             -5
           ],
-          "intensity": 490644.57883427106,
+          "intensity": 416887.77395522053,
           "multiplicity": 72,
-          "relative_intensity": 0.0007008370812797925,
+          "relative_intensity": 0.000599044437498377,
           "two_theta": 37.509301637733195
         },
         {
@@ -14139,9 +14235,9 @@
             -6,
             -3
           ],
-          "intensity": 1428359.4483278529,
+          "intensity": 1650224.4982553523,
           "multiplicity": 48,
-          "relative_intensity": 0.002040269698205794,
+          "relative_intensity": 0.002371280397418428,
           "two_theta": 38.17512089381998
         },
         {
@@ -14151,9 +14247,9 @@
             -6,
             -6
           ],
-          "intensity": 4590756.745948321,
+          "intensity": 5786427.978915032,
           "multiplicity": 48,
-          "relative_intensity": 0.006557440349876355,
+          "relative_intensity": 0.008314773688053412,
           "two_theta": 38.66809239144853
         },
         {
@@ -14163,9 +14259,9 @@
             -4,
             -4
           ],
-          "intensity": 1236775.47315962,
+          "intensity": 1225815.330406629,
           "multiplicity": 12,
-          "relative_intensity": 0.0017666110056020839,
+          "relative_intensity": 0.0017614281371542504,
           "two_theta": 39.478155677382894
         },
         {
@@ -14175,9 +14271,9 @@
             -5,
             -4
           ],
-          "intensity": 4090643.7103702007,
+          "intensity": 2891646.4803910013,
           "multiplicity": 120,
-          "relative_intensity": 0.005843078517942332,
+          "relative_intensity": 0.00415513442108296,
           "two_theta": 39.957576766591984
         },
         {
@@ -14187,9 +14283,9 @@
             -5,
             -5
           ],
-          "intensity": 1233387.6975328014,
+          "intensity": 1324492.0473664557,
           "multiplicity": 48,
-          "relative_intensity": 0.0017617719043773817,
+          "relative_intensity": 0.001903221065847178,
           "two_theta": 40.11632167062282
         },
         {
@@ -14199,9 +14295,9 @@
             -5,
             -3
           ],
-          "intensity": 1705492.9634317413,
+          "intensity": 1445558.0627480145,
           "multiplicity": 48,
-          "relative_intensity": 0.0024361274172733953,
+          "relative_intensity": 0.0020771861653662775,
           "two_theta": 40.74616051024472
         },
         {
@@ -14211,9 +14307,9 @@
             -6,
             -5
           ],
-          "intensity": 3199755.4128967174,
+          "intensity": 3596419.3735424425,
           "multiplicity": 72,
-          "relative_intensity": 0.0045705330113129045,
+          "relative_intensity": 0.005167853689236307,
           "two_theta": 41.21331121317971
         },
         {
@@ -14223,9 +14319,9 @@
             -6,
             -4
           ],
-          "intensity": 455941.97576657345,
+          "intensity": 318705.9922093625,
           "multiplicity": 48,
-          "relative_intensity": 0.0006512678572509433,
+          "relative_intensity": 0.00045796270305333307,
           "two_theta": 41.36806317719556
         },
         {
@@ -14235,9 +14331,9 @@
             -6,
             -6
           ],
-          "intensity": 226040.8851822685,
+          "intensity": 245683.14870441664,
           "multiplicity": 30,
-          "relative_intensity": 0.0003228769684919964,
+          "relative_intensity": 0.0003530329571005266,
           "two_theta": 41.98239294286123
         },
         {
@@ -14247,9 +14343,9 @@
             -6,
             -3
           ],
-          "intensity": 521293.56178041635,
+          "intensity": 265416.99083041586,
           "multiplicity": 56,
-          "relative_intensity": 0.0007446161113124998,
+          "relative_intensity": 0.0003813893856038023,
           "two_theta": 42.4383749010877
         },
         {
@@ -14259,9 +14355,9 @@
             -6,
             -1
           ],
-          "intensity": 8095324.5135208955,
+          "intensity": 7105041.515052348,
           "multiplicity": 24,
-          "relative_intensity": 0.011563367555285116,
+          "relative_intensity": 0.01020954766172713,
           "two_theta": 42.58948805636089
         },
         {
@@ -14271,9 +14367,9 @@
             -7,
             -5
           ],
-          "intensity": 435912.35896093026,
+          "intensity": 306421.40494064626,
           "multiplicity": 72,
-          "relative_intensity": 0.0006226575377105307,
+          "relative_intensity": 0.00044031043755159084,
           "two_theta": 43.18966410653087
         },
         {
@@ -14283,9 +14379,9 @@
             -7,
             -6
           ],
-          "intensity": 3909836.188038048,
+          "intensity": 4289663.68423635,
           "multiplicity": 96,
-          "relative_intensity": 0.005584812918583699,
+          "relative_intensity": 0.006164007028559683,
           "two_theta": 43.63543369742141
         },
         {
@@ -14295,9 +14391,9 @@
             -6,
             -2
           ],
-          "intensity": 1932275.1365694788,
+          "intensity": 1498106.8450866516,
           "multiplicity": 24,
-          "relative_intensity": 0.00276006324203225,
+          "relative_intensity": 0.0021526958294147483,
           "two_theta": 44.370420332632634
         },
         {
@@ -14307,9 +14403,9 @@
             -5,
             -5
           ],
-          "intensity": 435430.5092560152,
+          "intensity": 275997.3933295068,
           "multiplicity": 24,
-          "relative_intensity": 0.0006219692632336974,
+          "relative_intensity": 0.0003965928328132068,
           "two_theta": 44.80681429411565
         },
         {
@@ -14319,9 +14415,9 @@
             -5,
             -4
           ],
-          "intensity": 8560554.09526876,
+          "intensity": 8639809.52431725,
           "multiplicity": 96,
-          "relative_intensity": 0.01222790183582656,
+          "relative_intensity": 0.012414923535617241,
           "two_theta": 44.95153597253571
         },
         {
@@ -14331,9 +14427,9 @@
             -6,
             -5
           ],
-          "intensity": 1421791.026368092,
+          "intensity": 1555979.7278315069,
           "multiplicity": 48,
-          "relative_intensity": 0.0020308873593937963,
+          "relative_intensity": 0.002235855928261939,
           "two_theta": 45.526806573173666
         },
         {
@@ -14343,9 +14439,9 @@
             -6,
             -6
           ],
-          "intensity": 3198569.1393644256,
+          "intensity": 2986310.2310529267,
           "multiplicity": 120,
-          "relative_intensity": 0.004568838537317195,
+          "relative_intensity": 0.004291160941430978,
           "two_theta": 45.954562108717504
         },
         {
@@ -14355,9 +14451,9 @@
             -8,
             -6
           ],
-          "intensity": 143435.53628639615,
+          "intensity": 101743.66433719808,
           "multiplicity": 24,
-          "relative_intensity": 0.00020488342669880953,
+          "relative_intensity": 0.00014619996070800402,
           "two_theta": 46.09646134898609
         },
         {
@@ -14367,9 +14463,9 @@
             -8,
             -4
           ],
-          "intensity": 335598.1847778326,
+          "intensity": 268052.8128643805,
           "multiplicity": 24,
-          "relative_intensity": 0.00047936869670772,
+          "relative_intensity": 0.000385176914589605,
           "two_theta": 46.66071634790815
         },
         {
@@ -14379,9 +14475,9 @@
             -7,
             -5
           ],
-          "intensity": 489335.45035657514,
+          "intensity": 472967.2949645087,
           "multiplicity": 120,
-          "relative_intensity": 0.0006989671211887047,
+          "relative_intensity": 0.0006796275757359496,
           "two_theta": 47.08048709835077
         },
         {
@@ -14391,9 +14487,9 @@
             -7,
             -6
           ],
-          "intensity": 605567.7085637574,
+          "intensity": 655700.722395637,
           "multiplicity": 72,
-          "relative_intensity": 0.0008649933652491658,
+          "relative_intensity": 0.0009422053006931436,
           "two_theta": 47.219775499517205
         },
         {
@@ -14403,9 +14499,9 @@
             -7,
             -4
           ],
-          "intensity": 41672.583571202806,
+          "intensity": 34132.01284119504,
           "multiplicity": 48,
-          "relative_intensity": 5.9525149363354215e-05,
+          "relative_intensity": 4.904579532077453e-05,
           "two_theta": 47.77383155874229
         },
         {
@@ -14415,9 +14511,9 @@
             -7,
             -7
           ],
-          "intensity": 1193927.6311373475,
+          "intensity": 1029250.2758084529,
           "multiplicity": 48,
-          "relative_intensity": 0.0017054071161932286,
+          "relative_intensity": 0.0014789751368025292,
           "two_theta": 48.18620043398512
         },
         {
@@ -14427,9 +14523,9 @@
             -8,
             -8
           ],
-          "intensity": 29336.39695954732,
+          "intensity": 24486.40570510819,
           "multiplicity": 8,
-          "relative_intensity": 4.1904131233332656e-05,
+          "relative_intensity": 3.5185596816157004e-05,
           "two_theta": 48.86765457553608
         },
         {
@@ -14439,9 +14535,9 @@
             -8,
             -6
           ],
-          "intensity": 178745.97329770288,
+          "intensity": 154774.1631920664,
           "multiplicity": 96,
-          "relative_intensity": 0.000255320881184732,
+          "relative_intensity": 0.00022240182447430675,
           "two_theta": 49.2731441690362
         },
         {
@@ -14451,9 +14547,9 @@
             -8,
             -5
           ],
-          "intensity": 28809.756995558335,
+          "intensity": 24987.635902686594,
           "multiplicity": 54,
-          "relative_intensity": 4.115187831712952e-05,
+          "relative_intensity": 3.5905836603754625e-05,
           "two_theta": 49.40775843810262
         },
         {
@@ -14463,9 +14559,9 @@
             -5,
             -5
           ],
-          "intensity": 10518920.491917504,
+          "intensity": 10214280.787469102,
           "multiplicity": 84,
-          "relative_intensity": 0.015025233853159068,
+          "relative_intensity": 0.014677350766916834,
           "two_theta": 49.943534351277556
         },
         {
@@ -14475,9 +14571,9 @@
             -6,
             -5
           ],
-          "intensity": 412301.81539450126,
+          "intensity": 187600.59737329188,
           "multiplicity": 96,
-          "relative_intensity": 0.0005889322197220184,
+          "relative_intensity": 0.0002695715762101347,
           "two_theta": 50.342615471536924
         },
         {
@@ -14487,9 +14583,9 @@
             -6,
             -6
           ],
-          "intensity": 2395315.4848185605,
+          "intensity": 2509402.834967971,
           "multiplicity": 48,
-          "relative_intensity": 0.003421470419815986,
+          "relative_intensity": 0.003605871660538766,
           "two_theta": 50.475130479185836
         },
         {
@@ -14499,9 +14595,9 @@
             -6,
             -4
           ],
-          "intensity": 1040391.1048360629,
+          "intensity": 1138214.2382172414,
           "multiplicity": 24,
-          "relative_intensity": 0.0014860954278454463,
+          "relative_intensity": 0.0016355502624040257,
           "two_theta": 51.00268787089414
         },
         {
@@ -14511,9 +14607,9 @@
             -7,
             -6
           ],
-          "intensity": 338804.2756204374,
+          "intensity": 231789.01571781922,
           "multiplicity": 72,
-          "relative_intensity": 0.0004839482792515393,
+          "relative_intensity": 0.00033306786433582984,
           "two_theta": 51.39578659006234
         },
         {
@@ -14523,9 +14619,9 @@
             -7,
             -5
           ],
-          "intensity": 1055441.457141646,
+          "intensity": 1336767.6565156707,
           "multiplicity": 72,
-          "relative_intensity": 0.0015075933622710916,
+          "relative_intensity": 0.001920860430292851,
           "two_theta": 51.526340941787105
         },
         {
@@ -14535,9 +14631,9 @@
             -7,
             -7
           ],
-          "intensity": 1285469.60295798,
+          "intensity": 1288867.8961513706,
           "multiplicity": 96,
-          "relative_intensity": 0.0018361657368179548,
+          "relative_intensity": 0.001852031151056609,
           "two_theta": 52.046217914207254
         },
         {
@@ -14547,9 +14643,9 @@
             -7,
             -4
           ],
-          "intensity": 36471.70109800277,
+          "intensity": 70424.3511727176,
           "multiplicity": 96,
-          "relative_intensity": 5.2096204970945196e-05,
+          "relative_intensity": 0.0001011958576625955,
           "two_theta": 52.4337214372156
         },
         {
@@ -14559,9 +14655,9 @@
             -8,
             -6
           ],
-          "intensity": 135547.49711604894,
+          "intensity": 190680.26558067647,
           "multiplicity": 48,
-          "relative_intensity": 0.0001936161456818636,
+          "relative_intensity": 0.0002739968873471615,
           "two_theta": 53.075127879096605
         },
         {
@@ -14571,9 +14667,9 @@
             -8,
             -7
           ],
-          "intensity": 409706.0551336604,
+          "intensity": 218528.37935149472,
           "multiplicity": 120,
-          "relative_intensity": 0.0005852244338350693,
+          "relative_intensity": 0.0003140130708177339,
           "two_theta": 53.457389466039416
         },
         {
@@ -14583,9 +14679,9 @@
             -9,
             -8
           ],
-          "intensity": 251347.39786601302,
+          "intensity": 237581.19837127608,
           "multiplicity": 48,
-          "relative_intensity": 0.0003590248100289071,
+          "relative_intensity": 0.00034139090716965646,
           "two_theta": 53.58438982592059
         },
         {
@@ -14595,9 +14691,9 @@
             -7,
             -3
           ],
-          "intensity": 152425.32180696056,
+          "intensity": 129498.27190902126,
           "multiplicity": 24,
-          "relative_intensity": 0.0002177244430217308,
+          "relative_intensity": 0.00018608178099529531,
           "two_theta": 54.090334238884594
         },
         {
@@ -14607,9 +14703,9 @@
             -8,
             -2
           ],
-          "intensity": 116717.52960365513,
+          "intensity": 125429.58869553945,
           "multiplicity": 48,
-          "relative_intensity": 0.00016671940608406003,
+          "relative_intensity": 0.0001802353105558885,
           "two_theta": 54.46767736101036
         },
         {
@@ -14619,9 +14715,9 @@
             -8,
             -8
           ],
-          "intensity": 3556.339302944234,
+          "intensity": 2683.858522542085,
           "multiplicity": 72,
-          "relative_intensity": 5.079877705034078e-06,
+          "relative_intensity": 3.856554735841554e-06,
           "two_theta": 54.59306382311479
         },
         {
@@ -14631,9 +14727,9 @@
             -6,
             -6
           ],
-          "intensity": 166657.8310637273,
+          "intensity": 64371.13128566414,
           "multiplicity": 104,
-          "relative_intensity": 0.00023805416982824922,
+          "relative_intensity": 9.24977189095904e-05,
           "two_theta": 55.46539895056458
         },
         {
@@ -14643,9 +14739,9 @@
             -6,
             -5
           ],
-          "intensity": 6628317.850578604,
+          "intensity": 6236117.331193259,
           "multiplicity": 72,
-          "relative_intensity": 0.009467894146983657,
+          "relative_intensity": 0.008960952160808182,
           "two_theta": 55.58926855586138
         },
         {
@@ -14655,9 +14751,9 @@
             -7,
             -6
           ],
-          "intensity": 3666503.825737004,
+          "intensity": 3804140.5303056873,
           "multiplicity": 96,
-          "relative_intensity": 0.005237236791316259,
+          "relative_intensity": 0.005466337385050126,
           "two_theta": 56.08292907076902
         },
         {
@@ -14667,9 +14763,9 @@
             -7,
             -7
           ],
-          "intensity": 278844.57406877837,
+          "intensity": 130529.0826626979,
           "multiplicity": 168,
-          "relative_intensity": 0.00039830179696549685,
+          "relative_intensity": 0.00018756299845160246,
           "two_theta": 56.4513036615464
         },
         {
@@ -14679,9 +14775,9 @@
             -8,
             0
           ],
-          "intensity": 104568.91719924129,
+          "intensity": 46601.731095806485,
           "multiplicity": 6,
-          "relative_intensity": 0.00014936631909115392,
+          "relative_intensity": 6.696408370502283e-05,
           "two_theta": 57.061803136177666
         },
         {
@@ -14691,9 +14787,9 @@
             -8,
             -6
           ],
-          "intensity": 139456.87150497542,
+          "intensity": 133803.69586741368,
           "multiplicity": 96,
-          "relative_intensity": 0.00019920029896625292,
+          "relative_intensity": 0.00019226843465720928,
           "two_theta": 57.426083769983535
         },
         {
@@ -14703,9 +14799,9 @@
             -8,
             -7
           ],
-          "intensity": 831097.8033347809,
+          "intensity": 832887.7664208983,
           "multiplicity": 96,
-          "relative_intensity": 0.0011871407203378852,
+          "relative_intensity": 0.001196813182601223,
           "two_theta": 57.5471815445243
         },
         {
@@ -14715,9 +14811,9 @@
             -8,
             -5
           ],
-          "intensity": 654591.7799088858,
+          "intensity": 862712.7290323868,
           "multiplicity": 96,
-          "relative_intensity": 0.0009350193852158054,
+          "relative_intensity": 0.0012396699873990732,
           "two_theta": 58.02995906354885
         },
         {
@@ -14727,9 +14823,9 @@
             -8,
             -8
           ],
-          "intensity": 60711.12878781752,
+          "intensity": 18237.342662151805,
           "multiplicity": 48,
-          "relative_intensity": 8.671982150897789e-05,
+          "relative_intensity": 2.6206042390889054e-05,
           "two_theta": 58.39038065180646
         },
         {
@@ -14739,9 +14835,9 @@
             -10,
             -6
           ],
-          "intensity": 47631.06076222189,
+          "intensity": 31332.85923379591,
           "multiplicity": 24,
-          "relative_intensity": 6.803624261408911e-05,
+          "relative_intensity": 4.502356799012588e-05,
           "two_theta": 58.51021080042782
         },
         {
@@ -14751,9 +14847,9 @@
             -10,
             -8
           ],
-          "intensity": 282142.24868224515,
+          "intensity": 247099.96950492982,
           "multiplicity": 48,
-          "relative_intensity": 0.00040301219783572264,
+          "relative_intensity": 0.0003550688494257608,
           "two_theta": 58.98800921317877
         },
         {
@@ -14763,9 +14859,9 @@
             -9,
             -7
           ],
-          "intensity": 416981.6772272971,
+          "intensity": 373114.32782533084,
           "multiplicity": 120,
-          "relative_intensity": 0.0005956169378442117,
+          "relative_intensity": 0.0005361444412584731,
           "two_theta": 59.34479019769288
         },
         {
@@ -14775,9 +14871,9 @@
             -9,
             -6
           ],
-          "intensity": 184453.8386573057,
+          "intensity": 248823.60909085363,
           "multiplicity": 96,
-          "relative_intensity": 0.00026347400030910184,
+          "relative_intensity": 0.0003575456232020783,
           "two_theta": 59.46342425010859
         },
         {
@@ -14787,9 +14883,9 @@
             -9,
             -8
           ],
-          "intensity": 3097.481492394199,
+          "intensity": 2236.4014271797746,
           "multiplicity": 48,
-          "relative_intensity": 4.424444867210048e-06,
+          "relative_intensity": 3.2135838915472207e-06,
           "two_theta": 59.93652348023096
         }
       ],
@@ -14887,7 +14983,7 @@
         90.0,
         90.0
       ],
-      "density": 2.1869101185029916,
+      "density": 2.1867978325019894,
       "formula": {
         "Cl": 4,
         "Na": 4
@@ -15135,7 +15231,7 @@
         90.0,
         90.0
       ],
-      "density": 2.3291421245071384,
+      "density": 2.3291006593004573,
       "formula": {
         "Si": 8
       },
@@ -15356,7 +15452,7 @@
         90.0,
         90.0
       ],
-      "density": 4.24828602524461,
+      "density": 4.248243470999612,
       "formula": {
         "O": 4,
         "Ti": 2
@@ -15385,9 +15481,9 @@
             0,
             0
           ],
-          "intensity": 8.59431267013909e-28,
+          "intensity": 3.276581705490528e-27,
           "multiplicity": 4,
-          "relative_intensity": 4.625634085956474e-33,
+          "relative_intensity": 1.742830163684396e-32,
           "two_theta": 19.322319990044033
         },
         {
@@ -15397,7 +15493,7 @@
             -1,
             0
           ],
-          "intensity": 185797.5038758818,
+          "intensity": 188003.4999258754,
           "multiplicity": 4,
           "relative_intensity": 1.0,
           "two_theta": 27.458599284067496
@@ -15411,7 +15507,7 @@
           ],
           "intensity": 6.8708069916537015e-28,
           "multiplicity": 2,
-          "relative_intensity": 3.6980082338692784e-33,
+          "relative_intensity": 3.654616533395746e-33,
           "two_theta": 30.206631548943253
         },
         {
@@ -15421,9 +15517,9 @@
             0,
             -1
           ],
-          "intensity": 85485.39012958492,
+          "intensity": 86063.07658106775,
           "multiplicity": 8,
-          "relative_intensity": 0.46009977715681083,
+          "relative_intensity": 0.45777380003563795,
           "two_theta": 36.10983825435777
         },
         {
@@ -15433,9 +15529,9 @@
             0,
             0
           ],
-          "intensity": 12010.57297004066,
+          "intensity": 12338.535152244689,
           "multiplicity": 4,
-          "relative_intensity": 0.06464334945029226,
+          "relative_intensity": 0.06562928433305462,
           "two_theta": 39.22320031402683
         },
         {
@@ -15445,9 +15541,9 @@
             -1,
             -1
           ],
-          "intensity": 35634.88885951645,
+          "intensity": 37250.53320864616,
           "multiplicity": 8,
-          "relative_intensity": 0.1917942282115997,
+          "relative_intensity": 0.19813744543762757,
           "two_theta": 41.274236996297276
         },
         {
@@ -15457,9 +15553,9 @@
             -1,
             0
           ],
-          "intensity": 12380.059369712713,
+          "intensity": 10884.906382436737,
           "multiplicity": 8,
-          "relative_intensity": 0.0666320004922292,
+          "relative_intensity": 0.05789736035088898,
           "two_theta": 44.08070377716901
         },
         {
@@ -15469,9 +15565,9 @@
             0,
             -1
           ],
-          "intensity": 3.5343921707015e-28,
+          "intensity": 7.884413303872578e-28,
           "multiplicity": 8,
-          "relative_intensity": 1.9022818374689134e-33,
+          "relative_intensity": 4.1937587901188995e-33,
           "two_theta": 50.28977769471118
         },
         {
@@ -15481,9 +15577,9 @@
             -1,
             -1
           ],
-          "intensity": 105053.61007731424,
+          "intensity": 105921.8728339314,
           "multiplicity": 16,
-          "relative_intensity": 0.5654199216125806,
+          "relative_intensity": 0.5634037285247002,
           "two_theta": 54.367985665821756
         },
         {
@@ -15493,9 +15589,9 @@
             -2,
             0
           ],
-          "intensity": 31738.29721611523,
+          "intensity": 32265.413832577557,
           "multiplicity": 4,
-          "relative_intensity": 0.17082197851978326,
+          "relative_intensity": 0.17162134665205128,
           "two_theta": 56.6757165711497
         }
       ],
@@ -15586,7 +15682,7 @@
         90.0,
         90.0
       ],
-      "density": 3.5156302244067805,
+      "density": 3.5157180368629506,
       "formula": {
         "C": 8
       },
@@ -15714,7 +15810,7 @@
         90.0,
         120.0
       ],
-      "density": 0.3805542451867864,
+      "density": 0.38056375056728503,
       "formula": {
         "C": 2
       },

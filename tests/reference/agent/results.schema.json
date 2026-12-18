@@ -1,0 +1,1755 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jigonzalez930209/xtalforge/tests/reference/agent/results.schema.json",
+  "title": "xtalforge agent verb result schemas",
+  "description": "JSON Schema for every Answer variant returned by the agent verbs and MCP tools.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/AnswerCapabilities"
+    },
+    {
+      "$ref": "#/$defs/AnswerDocuments"
+    },
+    {
+      "$ref": "#/$defs/AnswerLoaded"
+    },
+    {
+      "$ref": "#/$defs/AnswerSaved"
+    },
+    {
+      "$ref": "#/$defs/AnswerInfo"
+    },
+    {
+      "$ref": "#/$defs/AnswerDiagnostics"
+    },
+    {
+      "$ref": "#/$defs/AnswerStructure"
+    },
+    {
+      "$ref": "#/$defs/AnswerSymmetry"
+    },
+    {
+      "$ref": "#/$defs/AnswerBonds"
+    },
+    {
+      "$ref": "#/$defs/AnswerRings"
+    },
+    {
+      "$ref": "#/$defs/AnswerPxrd"
+    },
+    {
+      "$ref": "#/$defs/AnswerPorosity"
+    },
+    {
+      "$ref": "#/$defs/AnswerEnergy"
+    },
+    {
+      "$ref": "#/$defs/AnswerOptimization"
+    },
+    {
+      "$ref": "#/$defs/AnswerPicture"
+    },
+    {
+      "$ref": "#/$defs/AnswerHistory"
+    },
+    {
+      "$ref": "#/$defs/AnswerChanges"
+    },
+    {
+      "$ref": "#/$defs/AnswerWorkflowSchema"
+    },
+    {
+      "$ref": "#/$defs/AnswerWorkflowValidated"
+    },
+    {
+      "$ref": "#/$defs/AnswerWorkflowRun"
+    },
+    {
+      "$ref": "#/$defs/AnswerSearch"
+    },
+    {
+      "$ref": "#/$defs/AnswerMlPrediction"
+    },
+    {
+      "$ref": "#/$defs/AnswerMlSelection"
+    },
+    {
+      "$ref": "#/$defs/AnswerMlAppend"
+    }
+  ],
+  "$defs": {
+    "Image3": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Vector3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Matrix3": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "DocumentSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "title",
+        "formula",
+        "n_sites",
+        "volume",
+        "density",
+        "source",
+        "dirty"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "n_sites": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "volume": {
+          "type": "number"
+        },
+        "density": {
+          "type": "number"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dirty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "StructureSummaryView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "formula",
+        "hall",
+        "n_sites",
+        "volume",
+        "density",
+        "total_charge",
+        "is_p1"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "hall": {
+          "type": "string"
+        },
+        "n_sites": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "volume": {
+          "type": "number"
+        },
+        "density": {
+          "type": "number"
+        },
+        "total_charge": {
+          "type": "number"
+        },
+        "is_p1": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CellSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lengths",
+        "angles",
+        "volume"
+      ],
+      "properties": {
+        "lengths": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "angles": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "volume": {
+          "type": "number"
+        }
+      }
+    },
+    "ElementCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element",
+        "count",
+        "mass_fraction"
+      ],
+      "properties": {
+        "element": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        },
+        "mass_fraction": {
+          "type": "number"
+        }
+      }
+    },
+    "SiteRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "label",
+        "element",
+        "frac",
+        "occupancy",
+        "charge",
+        "bonds"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "label": {
+          "type": "string"
+        },
+        "element": {
+          "type": "string"
+        },
+        "frac": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "occupancy": {
+          "type": "number"
+        },
+        "charge": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bonds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "cell",
+        "n_p1_atoms",
+        "n_bonds",
+        "composition",
+        "sites"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/StructureSummaryView"
+        },
+        "cell": {
+          "$ref": "#/$defs/CellSummary"
+        },
+        "n_p1_atoms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_bonds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "composition": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ElementCount"
+          }
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SiteRow"
+          }
+        }
+      }
+    },
+    "Diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "atoms",
+        "suggestion"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "atoms": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "suggestion": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "DiagnosticReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_atoms",
+        "diagnostics",
+        "counts"
+      ],
+      "properties": {
+        "n_atoms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "SymmetrySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "hm_symbol",
+        "pearson_symbol",
+        "n_operations",
+        "n_atoms",
+        "wyckoffs",
+        "site_symmetries"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hm_symbol": {
+          "type": "string"
+        },
+        "pearson_symbol": {
+          "type": "string"
+        },
+        "n_operations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_atoms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wyckoffs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "site_symmetries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "BondSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "i",
+        "j",
+        "image",
+        "distance",
+        "order",
+        "explicit"
+      ],
+      "properties": {
+        "i": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "j": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "image": {
+          "$ref": "#/$defs/Image3"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "order": {
+          "type": "number"
+        },
+        "explicit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RingCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "count"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "PatternSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "two_theta",
+        "intensity"
+      ],
+      "properties": {
+        "two_theta": {
+          "type": "number"
+        },
+        "intensity": {
+          "type": "number"
+        }
+      }
+    },
+    "PorositySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spacing",
+        "probe_radius",
+        "cell_volume",
+        "accessible_volume",
+        "accessible_fraction",
+        "surface_area",
+        "largest_included_diameter"
+      ],
+      "properties": {
+        "spacing": {
+          "type": "number"
+        },
+        "probe_radius": {
+          "type": "number"
+        },
+        "cell_volume": {
+          "type": "number"
+        },
+        "accessible_volume": {
+          "type": "number"
+        },
+        "accessible_fraction": {
+          "type": "number"
+        },
+        "surface_area": {
+          "type": "number"
+        },
+        "largest_included_diameter": {
+          "type": "number"
+        }
+      }
+    },
+    "OptimizationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energy_ev",
+        "converged",
+        "steps",
+        "max_force_ev_per_angstrom"
+      ],
+      "properties": {
+        "energy_ev": {
+          "type": "number"
+        },
+        "converged": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_force_ev_per_angstrom": {
+          "type": "number"
+        }
+      }
+    },
+    "HistoryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "origin"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        }
+      }
+    },
+    "ChangeBurst": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "len",
+        "descriptions",
+        "undo_steps"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "len": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "descriptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "undo_steps": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "EngineAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "available",
+        "detail"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "BundleAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "available",
+        "detail"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "FormatAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "extensions",
+        "readable",
+        "writable"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "readable": {
+          "type": "boolean"
+        },
+        "writable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "features",
+        "engines",
+        "bundles",
+        "verbs",
+        "formats",
+        "workflow_version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "engines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EngineAvailability"
+          }
+        },
+        "bundles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BundleAvailability"
+          }
+        },
+        "verbs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FormatAvailability"
+          }
+        },
+        "workflow_version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "StepSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "verb",
+        "path",
+        "format"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "read",
+            "transform",
+            "analyse",
+            "compute",
+            "write"
+          ]
+        },
+        "verb": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "WorkflowSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_version",
+        "name",
+        "description",
+        "steps"
+      ],
+      "properties": {
+        "workflow_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StepSummary"
+          }
+        }
+      }
+    },
+    "Problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "path",
+        "step"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "path": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "StepReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "kind",
+        "answer"
+      ],
+      "properties": {
+        "step": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "read",
+            "transform",
+            "analyse",
+            "compute",
+            "write"
+          ]
+        },
+        "answer": {}
+      }
+    },
+    "ItemReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "status",
+        "resumed",
+        "steps",
+        "error"
+      ],
+      "properties": {
+        "input": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "failed"
+          ]
+        },
+        "resumed": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StepReport"
+          }
+        },
+        "error": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Problem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "WorkflowReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_version",
+        "name",
+        "fingerprint",
+        "jobs",
+        "inputs",
+        "succeeded",
+        "failed",
+        "resumed",
+        "items"
+      ],
+      "properties": {
+        "workflow_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "jobs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inputs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resumed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemReport"
+          }
+        }
+      }
+    },
+    "SearchHit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structure",
+        "energy_ev",
+        "energy_per_atom",
+        "space_group",
+        "candidate",
+        "seed",
+        "converged",
+        "duplicate"
+      ],
+      "properties": {
+        "structure": {
+          "type": "object"
+        },
+        "energy_ev": {
+          "type": "number"
+        },
+        "energy_per_atom": {
+          "type": "number"
+        },
+        "space_group": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "converged": {
+          "type": "boolean"
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SearchCheckpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint_version",
+        "kind",
+        "options",
+        "completed",
+        "total",
+        "hits"
+      ],
+      "properties": {
+        "checkpoint_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "random",
+            "evolutionary"
+          ]
+        },
+        "options": {},
+        "completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SearchHit"
+          }
+        }
+      }
+    },
+    "SearchChunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint",
+        "hits",
+        "calculator",
+        "complete"
+      ],
+      "properties": {
+        "checkpoint": {
+          "$ref": "#/$defs/SearchCheckpoint"
+        },
+        "hits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SearchHit"
+          }
+        },
+        "calculator": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AnswerCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "capabilities"
+      ],
+      "properties": {
+        "kind": {
+          "const": "capabilities"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/Capabilities"
+        }
+      }
+    },
+    "AnswerDocuments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "documents",
+        "active"
+      ],
+      "properties": {
+        "kind": {
+          "const": "documents"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DocumentSummary"
+          }
+        },
+        "active": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AnswerLoaded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document"
+      ],
+      "properties": {
+        "kind": {
+          "const": "loaded"
+        },
+        "document": {
+          "$ref": "#/$defs/DocumentSummary"
+        }
+      }
+    },
+    "AnswerSaved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "path",
+        "format",
+        "bytes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "saved"
+        },
+        "document": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "AnswerInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "inspection",
+        "diagnostics"
+      ],
+      "properties": {
+        "kind": {
+          "const": "info"
+        },
+        "document": {
+          "type": "string"
+        },
+        "inspection": {
+          "$ref": "#/$defs/Inspection"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/DiagnosticReport"
+        }
+      }
+    },
+    "AnswerDiagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "report"
+      ],
+      "properties": {
+        "kind": {
+          "const": "diagnostics"
+        },
+        "document": {
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/DiagnosticReport"
+        }
+      }
+    },
+    "AnswerStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "summary",
+        "description"
+      ],
+      "properties": {
+        "kind": {
+          "const": "structure"
+        },
+        "document": {
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/$defs/DocumentSummary"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "AnswerSymmetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "symmetry"
+      ],
+      "properties": {
+        "kind": {
+          "const": "symmetry"
+        },
+        "document": {
+          "type": "string"
+        },
+        "symmetry": {
+          "$ref": "#/$defs/SymmetrySummary"
+        }
+      }
+    },
+    "AnswerBonds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "n_atoms",
+        "bonds"
+      ],
+      "properties": {
+        "kind": {
+          "const": "bonds"
+        },
+        "document": {
+          "type": "string"
+        },
+        "n_atoms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bonds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BondSummary"
+          }
+        }
+      }
+    },
+    "AnswerRings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "max_size",
+        "counts",
+        "total"
+      ],
+      "properties": {
+        "kind": {
+          "const": "rings"
+        },
+        "document": {
+          "type": "string"
+        },
+        "max_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RingCount"
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "AnswerPxrd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "radiation",
+        "n_reflections",
+        "reflections",
+        "points"
+      ],
+      "properties": {
+        "kind": {
+          "const": "pxrd"
+        },
+        "document": {
+          "type": "string"
+        },
+        "radiation": {
+          "type": "string"
+        },
+        "n_reflections": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reflections": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PatternSample"
+          }
+        }
+      }
+    },
+    "AnswerPorosity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "porosity"
+      ],
+      "properties": {
+        "kind": {
+          "const": "porosity"
+        },
+        "document": {
+          "type": "string"
+        },
+        "porosity": {
+          "$ref": "#/$defs/PorositySummary"
+        }
+      }
+    },
+    "AnswerEnergy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "energy_ev",
+        "n_atoms",
+        "max_force_ev_per_angstrom",
+        "stress_gpa"
+      ],
+      "properties": {
+        "kind": {
+          "const": "energy"
+        },
+        "document": {
+          "type": "string"
+        },
+        "energy_ev": {
+          "type": "number"
+        },
+        "n_atoms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_force_ev_per_angstrom": {
+          "type": "number"
+        },
+        "stress_gpa": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Matrix3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AnswerOptimization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "optimization",
+        "summary"
+      ],
+      "properties": {
+        "kind": {
+          "const": "optimization"
+        },
+        "document": {
+          "type": "string"
+        },
+        "optimization": {
+          "$ref": "#/$defs/OptimizationSummary"
+        },
+        "summary": {
+          "$ref": "#/$defs/StructureSummaryView"
+        }
+      }
+    },
+    "AnswerPicture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "format",
+        "width",
+        "height",
+        "path",
+        "bytes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "picture"
+        },
+        "document": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "path": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bytes": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AnswerHistory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "applied",
+        "entries",
+        "can_undo",
+        "can_redo"
+      ],
+      "properties": {
+        "kind": {
+          "const": "history"
+        },
+        "document": {
+          "type": "string"
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HistoryEntry"
+          }
+        },
+        "can_undo": {
+          "type": "boolean"
+        },
+        "can_redo": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AnswerChanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "bursts"
+      ],
+      "properties": {
+        "kind": {
+          "const": "changes"
+        },
+        "document": {
+          "type": "string"
+        },
+        "bursts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChangeBurst"
+          }
+        }
+      }
+    },
+    "AnswerWorkflowSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "workflow_version",
+        "schema"
+      ],
+      "properties": {
+        "kind": {
+          "const": "workflow_schema"
+        },
+        "workflow_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    "AnswerWorkflowValidated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "valid",
+        "summary",
+        "problem"
+      ],
+      "properties": {
+        "kind": {
+          "const": "workflow_validation"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "summary": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/WorkflowSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "problem": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Problem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AnswerWorkflowRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "report"
+      ],
+      "properties": {
+        "kind": {
+          "const": "workflow_run"
+        },
+        "report": {
+          "$ref": "#/$defs/WorkflowReport"
+        }
+      }
+    },
+    "AnswerSearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "chunk"
+      ],
+      "properties": {
+        "kind": {
+          "const": "search"
+        },
+        "chunk": {
+          "$ref": "#/$defs/SearchChunk"
+        }
+      }
+    },
+    "AnswerMlPrediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "model",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ml_prediction"
+        },
+        "document": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "AnswerMlSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "selected"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ml_selection"
+        },
+        "selected": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "AnswerMlAppend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "document",
+        "key",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ml_append"
+        },
+        "document": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

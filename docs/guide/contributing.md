@@ -25,6 +25,14 @@ roadmap subtask into a reviewed change.
 10. Zero warnings. Compiler, clippy and rustdoc warnings are errors; do not
     silence them with `#[allow(dead_code)]`, `#[allow(unused_*)]`,
     `#[allow(warnings)]` or similar attributes. The rule checker rejects them.
+11. Every local build, test, bench and run goes through
+    `scripts/resource-guard.sh`: 8 GiB RAM, no swap, all CPUs, no incremental
+    compilation and the safety check first. Hosted CI and non-Linux hosts are
+    the only exceptions. See [Resource guard](./resource-guard.md).
+12. No unsafe code outside the documented pyo3 `allow(unsafe_code)` and no
+    explicit leak APIs (`mem::forget`, `Box::leak`, `into_raw`, ...).
+    `scripts/check-safety.sh` enforces both and runs before each guarded
+    command.
 
 ## Test layout
 
@@ -49,24 +57,33 @@ directory of their own crate.
 ## Run every check locally
 
 ```bash
-scripts/check-rules.sh                 # 500-line limit and no warning suppressions
-scripts/tests/run-rules-selftest.sh    # the rule checker itself
-scripts/sync-version.sh --check
-scripts/tests/run-version-selftest.sh
-scripts/check-agent-version.sh
-cargo fmt --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
-cargo check -p xtalforge-wasm --target wasm32-unknown-unknown
-cargo deny check
-maturin build --release --manifest-path crates/xtalforge-python/Cargo.toml
-python -m mypy --strict crates/xtalforge-python/python/xtalforge
-scripts/check-wasm-size.sh
-(cd crates/xtalforge-wasm && wasm-pack test --node && wasm-pack test --headless --chrome)
-scripts/check-parity.sh
-scripts/check-api-docs.sh
-cd docs && npm install && npm run docs:build
+guard=scripts/resource-guard.sh
+$guard -- scripts/check-rules.sh                 # 500-line limit, safety and no warning suppressions
+$guard -- scripts/tests/run-rules-selftest.sh    # the rule checker itself
+$guard -- scripts/tests/run-guard-selftest.sh    # the guard wrappers and limits
+$guard -- scripts/sync-version.sh --check
+$guard -- scripts/tests/run-version-selftest.sh
+$guard -- scripts/check-agent-version.sh
+$guard -- cargo fmt --check
+$guard -- cargo clippy --workspace --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" $guard -- cargo doc --workspace --no-deps
+$guard -- cargo check -p xtalforge-wasm --target wasm32-unknown-unknown
+$guard -- cargo deny check
+$guard -- maturin build --release --manifest-path crates/xtalforge-python/Cargo.toml
+$guard -- python -m mypy --strict crates/xtalforge-python/python/xtalforge
+$guard -- scripts/check-wasm-size.sh
+$guard -- bash -c 'cd crates/xtalforge-wasm && wasm-pack test --node && wasm-pack test --headless --chrome'
+$guard -- scripts/check-parity.sh
+$guard -- scripts/check-api-docs.sh
+$guard -- bash -c 'cd docs && npm install && npm run docs:build'
 ```
+
+`scripts/gate.sh` runs every step through the same guard. The guard is
+Linux-only; CI sets `CI` and the release jobs on hosted runners are the
+documented exception. On macOS and Windows, run the underlying commands
+directly and rely on the platform's resource limits. See
+[Resource guard](./resource-guard.md) for the cgroup prerequisites and
+troubleshooting.
 
 There is no CI workflow: the maintainer removed the push/pull-request jobs to
 avoid the runner cost. Run the checks above locally before committing, and run
@@ -83,11 +100,11 @@ scripts/install-hooks.sh
 
 The pre-commit hook runs the rule check, `cargo fmt --check`, rejects commits
 whose staged files span more than one directory, and runs clippy on the crates
-touched by the commit. The commit-msg hook enforces the `feat`/`ref` subject
-and the task list in the body. Both are optional (`git commit --no-verify`
-skips them) and never replace CI; agents must not bypass them unless the
-maintainer explicitly asks. The installer never overwrites a hook it does not
-manage.
+touched by the commit through `scripts/resource-guard.sh`. The commit-msg hook
+enforces the `feat`/`ref` subject and the task list in the body. Both are
+optional (`git commit --no-verify` skips them) and never replace CI; agents
+must not bypass them unless the maintainer explicitly asks. The installer never
+overwrites a hook it does not manage.
 
 ## Adding a file format
 

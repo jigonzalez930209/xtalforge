@@ -27,8 +27,16 @@ become sites and edges become topology bonds, kept separate from chemistry.
 ## SMILES, embedding and sketches
 
 `parse_smiles` returns a `SmilesMolecule` with `SmilesAtom` and `SmilesBond`
-entries: atoms, aromatic atoms, branches, ring closures, bond orders, charges
-and `.`-separated components.
+entries: atoms, aromatic atoms, branches, ring closures (including `%nn`),
+bond orders, charges, explicit bracket hydrogens and `.`-separated components.
+Isotope prefixes such as `[2H]` and `[13C]` are retained as an isotope mass
+number, `@`/`@@` tetrahedral markers are converted from the source SMILES
+neighbour order (previous atom, optional implicit hydrogen, then following
+tokens including ring closures) to canonical parity with the implicit
+hydrogen first and sorted neighbour indices, and `/`/`\` single-bond
+directions are retained. Bracket charges follow the OpenSMILES `+n`/`-n`
+form, unclosed brackets are rejected and consecutive bond symbols are an
+error.
 `embed_smiles(&SmilesMolecule, &EmbedOptions)` produces deterministic 3D
 coordinates with ideal bond lengths and a spring relaxation; rings close
 within the documented tolerance and no stereochemistry is claimed.
@@ -38,7 +46,11 @@ square-planar or trigonal-bipyramidal shape, returning a warning when the graph
 degree differs.
 
 `Sketch` is a 2D editable graph (`SketchAtom`, `SketchBond`, `add_atom`,
-`add_bond`, `remove_atom`); `to_smiles` writes a deterministic SMILES and
+`add_bond`, `remove_atom`); `SketchAtom` keeps the explicit hydrogen count, and
+`to_smiles` writes `[nH]`, charged bracket atoms and `%nn` ring labels above
+nine simultaneous closures, emits `@`/`@@` by comparing the canonical
+tetrahedral order with the actual depth-first neighbour order (including
+branches and ring closures), and preserves `/`/`\` single-bond directions.
 `from_smiles` builds a sketch from a parsed molecule.
 `RDKIT_BEHAVIOUR_INVENTORY` records the reference behaviours (aromaticity,
 sanitization, conformers, stereo, fragments) and what this crate implements.
@@ -54,7 +66,10 @@ molecule when every atom keeps the requested periodic clearance from the host.
 
 `add_hydrogens(structure, &HydrogenOptions)` fills the missing valences from
 the perceived bond graph with deterministic geometry (C 4, N 3, O 2, B/P/S 3
-or 2). The CLI exposes it as `xtalforge hydrogens`.
+or 2). Explicit bond orders are honoured; perceived bonds infer common C/N/O
+double, triple and aromatic orders from their lengths before counting valence,
+so a P1 CIF without bond orders keeps aromatic C-H single and carboxylate O
+hydrogen-free. The CLI exposes it as `xtalforge hydrogens`.
 
 ## Twists, ribbons, spirals and ZTC
 

@@ -26,11 +26,13 @@ use crate::charges::data::eqeq_params;
 use crate::charges::ewald::pair_matrix;
 use crate::charges::periodic::image_range;
 use crate::charges::qeq::solve_constrained;
-use crate::charges::{COULOMB_EV_ANGSTROM, ChargeOptions, Charges, MAX_CHARGE_ATOMS};
+use crate::charges::{ChargeOptions, Charges, MAX_CHARGE_ATOMS};
 use crate::math::{add, norm, sub, vec_mat};
 
 /// Overlap term is summed until `exp(-(a r)^2)` falls below this.
 const OVERLAP_TOLERANCE: f64 = 1e-12;
+/// Coulomb prefactor used by the EQeq reference program, in eV Angstrom.
+const EQEQ_COULOMB: f64 = 14.4;
 
 /// Solves EQeq for one structure.
 pub(crate) fn solve(structure: &Structure, options: &ChargeOptions) -> Result<Charges, Error> {
@@ -72,7 +74,7 @@ pub(crate) fn solve(structure: &Structure, options: &ChargeOptions) -> Result<Ch
 
     let coulomb = pair_matrix(&cell.lattice, &positions, options.cutoff, options.accuracy)?;
     let overlap = overlap_matrix(&cell.lattice, &positions, &hardness);
-    let scale = options.dielectric * COULOMB_EV_ANGSTROM / 2.0;
+    let scale = options.dielectric * EQEQ_COULOMB / 2.0;
     let mut interaction = vec![vec![0.0; positions.len()]; positions.len()];
     for i in 0..positions.len() {
         for j in 0..positions.len() {
@@ -123,7 +125,7 @@ fn overlap_matrix(lattice: &Lattice, positions: &[[f64; 3]], hardness: &[f64]) -
     let mut result = vec![vec![0.0; n]; n];
     let mut smallest = f64::INFINITY;
     for value in hardness {
-        let a = value.sqrt() / COULOMB_EV_ANGSTROM;
+        let a = value.sqrt() / EQEQ_COULOMB;
         if a > 0.0 {
             smallest = smallest.min(a);
         }
@@ -164,7 +166,7 @@ fn overlap_matrix(lattice: &Lattice, positions: &[[f64; 3]], hardness: &[f64]) -
                         let (Some(ji), Some(jj)) = (hardness.get(i), hardness.get(j)) else {
                             continue;
                         };
-                        let a = (ji * jj).sqrt() / COULOMB_EV_ANGSTROM;
+                        let a = (ji * jj).sqrt() / EQEQ_COULOMB;
                         let value = (-(a * distance).powi(2)).exp()
                             * (2.0 * a - a * a * distance - 1.0 / distance);
                         if let Some(row) = result.get_mut(i)

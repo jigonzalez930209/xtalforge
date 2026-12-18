@@ -1,0 +1,94 @@
+{
+  "generator": "scripts/reference/materials/isosurfaces.py",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "scikit-image": "0.26.0"
+  },
+  "command": "python scripts/reference/materials/isosurfaces.py",
+  "inputs": [
+    {
+      "path": "crates/xtalforge-analysis/data/marching_cubes_tri.bin",
+      "sha256": "19bf7699e214903d72c94c296546f2e31337d637a1e4b118c3108a0f428e809b"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "area_relative": 1e-06,
+    "volume_relative": 1e-06
+  },
+  "cases": [
+    {
+      "name": "sphere",
+      "shape": [
+        20,
+        20,
+        20
+      ],
+      "step": 0.1,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "isovalue": 0.47,
+      "vertices": 414,
+      "triangles": 824,
+      "area": 2.736478654924037,
+      "enclosed_volume": 0.42337235140949286
+    },
+    {
+      "name": "shifted_sphere",
+      "shape": [
+        24,
+        20,
+        22
+      ],
+      "step": 0.1,
+      "origin": [
+        0.05,
+        0.1,
+        0.15
+      ],
+      "center": [
+        1.05,
+        0.9,
+        1.05
+      ],
+      "isovalue": 0.41,
+      "vertices": 294,
+      "triangles": 584,
+      "area": 2.0726066765189577,
+      "enclosed_volume": 0.2785299766048494
+    },
+    {
+      "name": "coarse_sphere",
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "step": 0.1,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.75,
+        0.8,
+        0.75
+      ],
+      "isovalue": 0.37,
+      "vertices": 264,
+      "triangles": 524,
+      "area": 1.6805403590563266,
+      "enclosed_volume": 0.20300021353839157
+    }
+  ]
+}

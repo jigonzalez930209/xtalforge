@@ -48,11 +48,17 @@ pub fn derivative_structures_info(
     text: &str,
     max_index: u32,
     max_structures: usize,
+    mode: Option<String>,
 ) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
+    let mode = match mode {
+        Some(text) => xtalforge::analysis::DerivativeMode::parse(&text).map_err(to_js_error)?,
+        None => xtalforge::analysis::DerivativeMode::default(),
+    };
     let options = xtalforge::analysis::DerivativeOptions {
         max_index,
         max_structures,
+        mode,
         ..xtalforge::analysis::DerivativeOptions::default()
     };
     let result =

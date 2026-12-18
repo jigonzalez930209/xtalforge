@@ -24,7 +24,7 @@ clap_complete = { workspace = true }
 clap_mangen = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-xtalforge = { workspace = true, default-features = true, features = ["net"] }
+xtalforge = { workspace = true, default-features = true, features = ["net", "sci-form"] }
 
 [lints]
 workspace = true
@@ -57,3 +57,6 @@ assets = [
 
 [package.metadata.docs.rs]
 all-features = true
+
+[dev-dependencies]
+xtalforge-testkit = { workspace = true }

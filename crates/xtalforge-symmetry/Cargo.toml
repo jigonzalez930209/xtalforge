@@ -23,8 +23,11 @@ nalgebra = { workspace = true }
 rayon = { workspace = true, optional = true }
 
 [dev-dependencies]
+proptest = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+xtalforge-io = { workspace = true }
+xtalforge-testkit = { workspace = true }
 
 [features]
 parallel = ["dep:rayon"]

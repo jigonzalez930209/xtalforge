@@ -39,3 +39,13 @@ def test_input_set_and_parser():
     assert bands["gap"]["energy"] >= 0.0
     script = xtalforge.engine_script("slurm", "xtalforge info a.cif")
     assert "#SBATCH" in script
+
+
+def test_engine_dos():
+    dos = xtalforge.engine_dos(
+        (ROOT / "crates/xtalforge-engines/tests/fixtures/engines/vasp/DOSCAR").read_text(),
+        "vasp-doscar",
+    )
+    assert len(dos["smeared"]) > 0
+    assert dos["fermi"] == 0.0
+    assert len(dos["energies"]) > 0

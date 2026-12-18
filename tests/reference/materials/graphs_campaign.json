@@ -1,0 +1,1807 @@
+{
+  "generator": "scripts/reference/materials/graph_campaign.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "pymatgen": "2026.10.24",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/graph_campaign.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/CFA1.cif",
+      "sha256": "a1f54e2e6d5f641a622331c685ba612361f913b650a42bba28579c9fc8929226"
+    },
+    {
+      "path": "tests/corpus/MIL53.cif",
+      "sha256": "6dde5273f299c46e55b9a662d52829f255ca6e97712565509d52aa22d45b653e"
+    },
+    {
+      "path": "tests/corpus/NiHITP.cif",
+      "sha256": "3071541f30aa9e7c507a0ff1ad1765aabbd0d76ac1eb6064f2d02d671954b86f"
+    },
+    {
+      "path": "tests/corpus/cod/Al-soc-MOF-1.cif",
+      "sha256": "be42f784850068b6df10f0ffc4e74b074c65453410fd78f56fc72f79d8813d84"
+    },
+    {
+      "path": "tests/corpus/cod/Co-BDP.cif",
+      "sha256": "d92d2a391fe40f7466528bbaa237a21acf4b772635ba7d7af0fdfe2b185046c6"
+    },
+    {
+      "path": "tests/corpus/cod/HKUST-1.cif",
+      "sha256": "d7fe158f02b0ec5c57592d9d17883daf5ea3b9e01297b4acede596a61796e372"
+    },
+    {
+      "path": "tests/corpus/cod/MIL-100.cif",
+      "sha256": "5ffa66d1320ef84ca60ad8067c0d48df7aa06e444f954afa232eb4be4f4af48e"
+    },
+    {
+      "path": "tests/corpus/cod/MIL-101.cif",
+      "sha256": "b926ee1c98edef5eb9c9f01df99336a4fc78c9e92f8f2fb672db81421ed71686"
+    },
+    {
+      "path": "tests/corpus/cod/MIL-53.cif",
+      "sha256": "8e5685a39057efa9f98d37449d4affdf7207d3ad8e213297490fcb82ef31f440"
+    },
+    {
+      "path": "tests/corpus/cod/MIL-88B.cif",
+      "sha256": "d47084a2b573e3aee00c55b26f282bd1b0748800aba78f6335496994d7227b14"
+    },
+    {
+      "path": "tests/corpus/cod/MOF-5.cif",
+      "sha256": "c7b6b89f1f9071ec4cd07aecbc674ed4d37269dbc3248a791a79ae7dc4ffa0ac"
+    },
+    {
+      "path": "tests/corpus/cod/MOF-74.cif",
+      "sha256": "07f85a818a8ba5bb23d84845971634c6cb2aa3a7cf46cb7eb809281795a6c1a2"
+    },
+    {
+      "path": "tests/corpus/cod/MOF-808.cif",
+      "sha256": "02b1a79c750d1a970799d7deb586852cd34d19ffccf7904b3fa7c30a721db6a5"
+    },
+    {
+      "path": "tests/corpus/cod/Mn-BTT.cif",
+      "sha256": "89b345278f69573bac11f3887cf6a6681b22887848b4ff607857f501c97e8a18"
+    },
+    {
+      "path": "tests/corpus/cod/NU-1000.cif",
+      "sha256": "c78c2db8745dcc403c7a33a229546f8c1b3f5e53d03264e6a4fe1661335ea0a6"
+    },
+    {
+      "path": "tests/corpus/cod/PCN-222.cif",
+      "sha256": "9a2b86f98457c45a4bb14b1c93cffbdfe2e6845c5bd2484ffc79489dca8e99d8"
+    },
+    {
+      "path": "tests/corpus/cod/PCN-224.cif",
+      "sha256": "1d863c19279a622f63b731e6a667864d468e16b2f393f28214699b3800b50bd0"
+    },
+    {
+      "path": "tests/corpus/cod/SIFSIX-1-Cu.cif",
+      "sha256": "bfbf50a5745f70f74ba00459c542631be9ad55a1c535eb6228aec3701261c8a6"
+    },
+    {
+      "path": "tests/corpus/cod/SIFSIX-3-Ni.cif",
+      "sha256": "9e19012a4c5a6a4fb44beee34e4f983216fcfb1ffc2591e63a033adf59da5d7e"
+    },
+    {
+      "path": "tests/corpus/cod/UiO-66.cif",
+      "sha256": "f57e478bb8e8a23cc8cc199ce0a817dc44f728708b5f61f7fdb756c20b53ff9a"
+    },
+    {
+      "path": "tests/corpus/cod/UiO-67.cif",
+      "sha256": "00b0e1cf9c56114e1524fbaf9c5d16630048d80a63312bef7708c7863058c9cc"
+    },
+    {
+      "path": "tests/corpus/cod/ZIF-8.cif",
+      "sha256": "39450ee34adc08ddbc76423ba151bdf63155b2515e9c9a18bd7a525f65a8db02"
+    },
+    {
+      "path": "tests/corpus/cod/cubic-EuHOTP.cif",
+      "sha256": "3113e5e5f687e0267bbda99e0d2c2a86b243a52f9c1a2bc500223c351437f41b"
+    },
+    {
+      "path": "tests/corpus/cod/pbz-MOF-1.cif",
+      "sha256": "6ce15423ee580a20bfb35a65142fbd49eb03ec481c8246f9b2297732f0e4205a"
+    },
+    {
+      "path": "tests/corpus/edge/disorder.cif",
+      "sha256": "861aa34b1a81c7bc77edf9b5049086d7c0e20a078ca7c583ee4904c48448154d"
+    },
+    {
+      "path": "tests/corpus/edge/hexagonal.cif",
+      "sha256": "cf4e7a992457cf7522d7e5b473d1cee357037adac762ca576bc8ec841bb9091f"
+    },
+    {
+      "path": "tests/corpus/edge/malformed.cif",
+      "sha256": "65ed08a71e7c3eb4f818e6ade4fc69990c3bdf3afaef6ef4efb4789647d40a1a"
+    },
+    {
+      "path": "tests/corpus/edge/partial_occupancy.cif",
+      "sha256": "401a7ccbd582c0c7e777745a2246fe1b186a404d39965775422debb8c956b80f"
+    },
+    {
+      "path": "tests/corpus/edge/special_position.cif",
+      "sha256": "b0b7f4f913d5cf9e9cf9fef20ae5645bcd185fbb503fec522846f1c361f89be1"
+    },
+    {
+      "path": "tests/corpus/edge/triclinic.cif",
+      "sha256": "bb19be0d31e8f5debcc3f415e1630e18d02f05dae1b270cee500ef9e161c312e"
+    },
+    {
+      "path": "tests/corpus/polymer/cellulose-Ibeta.cif",
+      "sha256": "84b19589c26acaf0131ba7e4afc9cdc810b76ed1d6377e771b72d67bdb33bf5f"
+    },
+    {
+      "path": "tests/corpus/polymer/isotactic-polypropylene.cif",
+      "sha256": "e453cea32618c865d4fa4628f5918405e7de3506d06cdbf029bf48d2688d0e53"
+    },
+    {
+      "path": "tests/corpus/polymer/polyethylene.cif",
+      "sha256": "6ca4ee2cfb36c82d37061a57add60fb507212fb1da5f1415aaee428956d91d74"
+    },
+    {
+      "path": "tests/corpus/prepared/Al-soc-MOF-1.cif",
+      "sha256": "ff3efb5ce8a3bb03dac82cc6a1db05b1a380dfcb333929b55080b40d13fced54"
+    },
+    {
+      "path": "tests/corpus/prepared/Co-BDP.cif",
+      "sha256": "db1f4da4dbc4ab86f0526b17fd4d88760a2595ba9ca6484432bfdafcffe158ed"
+    },
+    {
+      "path": "tests/corpus/prepared/HKUST-1.cif",
+      "sha256": "db0852ac2eadb0b0fd9cad47772989e5ea49578da8c025b9376458980b475aa5"
+    },
+    {
+      "path": "tests/corpus/prepared/MIL-100.cif",
+      "sha256": "04ca9d1ab90d18c5c334c5cafd143d0fdd50c5dcd91aa0a72a221f47d0380e9f"
+    },
+    {
+      "path": "tests/corpus/prepared/MIL-101.cif",
+      "sha256": "5c852006b77d795816203b9eed3cc6ec2ad690ec524a21380bea327602299a0d"
+    },
+    {
+      "path": "tests/corpus/prepared/MIL-53.cif",
+      "sha256": "2c79519ca253789f914b3f340825fba0d16789ad33823a6c865bbbacc184441c"
+    },
+    {
+      "path": "tests/corpus/prepared/MIL-88B.cif",
+      "sha256": "c6b9211e55e8468b016347917ee8ca3542e5043cd56319de75b325681dd0728c"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-5.cif",
+      "sha256": "cb7808e5d340129680c9c4cd41fe42e90dd37ebb7bfbec3cc1aedd77edfb937e"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-74.cif",
+      "sha256": "f8c833c16df091aeb92c42fbacdc048dd7510604fb1cf7c022e23de3000512e6"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-808.cif",
+      "sha256": "b7620ed53c07051dc1c5341d1284a46b56ce00e5e298a5ee34a10c8a39f3ee92"
+    },
+    {
+      "path": "tests/corpus/prepared/Mn-BTT.cif",
+      "sha256": "45aed61e2dd59589b49ecbe261d7f3b90f2b65eb6fff203fafdc225659b7373c"
+    },
+    {
+      "path": "tests/corpus/prepared/NU-1000.cif",
+      "sha256": "bf3f06e6b3828a4b854554371a152b7fcfe560ee54f64afba68662edefabcaf0"
+    },
+    {
+      "path": "tests/corpus/prepared/PCN-222.cif",
+      "sha256": "cae3246a97674404487569c366a445530d5ad2f8f49393a73353af77be167ee7"
+    },
+    {
+      "path": "tests/corpus/prepared/PCN-224.cif",
+      "sha256": "e3ccad3b6aea6debbef909a6f1d08771fa9528d2aab96dc0e9549032a6ac5e8b"
+    },
+    {
+      "path": "tests/corpus/prepared/SIFSIX-1-Cu.cif",
+      "sha256": "fe847dedf5b789c8ce2071457a74e34e2906fb6064fc11be14c5ee7aa249c591"
+    },
+    {
+      "path": "tests/corpus/prepared/SIFSIX-3-Ni.cif",
+      "sha256": "69e479d839508ec0a064114be8c62e5106fd5f7860f32a10527696f2ef30e07a"
+    },
+    {
+      "path": "tests/corpus/prepared/UiO-66.cif",
+      "sha256": "2a926e0c4d83a5b07525b271fb6c14fe7d435ce3c9f7adc2abc88dadff93c1e5"
+    },
+    {
+      "path": "tests/corpus/prepared/UiO-67.cif",
+      "sha256": "3d431920fe5c2bfcd8da59c82acc309abe67d09039dd2376dd43001d75af685e"
+    },
+    {
+      "path": "tests/corpus/prepared/ZIF-8.cif",
+      "sha256": "d25ca945c31394f348d7f6ab08bf4d2f99615d3a59caa298a57aba5d19657a32"
+    },
+    {
+      "path": "tests/corpus/prepared/cubic-EuHOTP.cif",
+      "sha256": "d7dd994f57aa0922f24d8a73ca718c4cd2e7dec33ae0676e5f17a59408fce7aa"
+    },
+    {
+      "path": "tests/corpus/prepared/pbz-MOF-1.cif",
+      "sha256": "ed9735103776b94fc9de4e40aa7168b94833a8f923a47451eef200893337f522"
+    },
+    {
+      "path": "tests/corpus/simple/Al2O3.cif",
+      "sha256": "8f539f0811f51cc1f4fe6e539c5cf0e5d9c4fe9bf4770372424be8ee499e1b2f"
+    },
+    {
+      "path": "tests/corpus/simple/CaF2.cif",
+      "sha256": "ed4fc6d25246923cf64ea4346cefd9f57073d05f00feba581fc5b378666e89a1"
+    },
+    {
+      "path": "tests/corpus/simple/CsCl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/corpus/simple/Cu.cif",
+      "sha256": "65447378bdb758281b86778ccc7af29d1eae8a72890df9ed25f854b304c23aaf"
+    },
+    {
+      "path": "tests/corpus/simple/FAU.cif",
+      "sha256": "3fe25021edebeeb0bc6eed47cf28d41eadd2b52adbf03dabab526655b3dfc858"
+    },
+    {
+      "path": "tests/corpus/simple/Fe.cif",
+      "sha256": "6b0ae0fd40428777d27531d10808261e0444facc0e2875930e6b2892795493bc"
+    },
+    {
+      "path": "tests/corpus/simple/LTA.cif",
+      "sha256": "bd475f4d336686f31b9369bb8042582e8e57b7e8437eddd85f89b59b8af782fb"
+    },
+    {
+      "path": "tests/corpus/simple/MFI.cif",
+      "sha256": "095009e9c0a35a3e40807269e68b2b0d77ec7dc3dbf3d5d27e97fe806b1e3446"
+    },
+    {
+      "path": "tests/corpus/simple/NaCl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/corpus/simple/SOD.cif",
+      "sha256": "358a483dfc8247a415e38499640e34ee7fa880b38d7b79169d92dee7e9740bc8"
+    },
+    {
+      "path": "tests/corpus/simple/Si.cif",
+      "sha256": "194a0e3446f44f601517e5959ff20cace8004e52fbc09376808915bf3f5f246b"
+    },
+    {
+      "path": "tests/corpus/simple/SrTiO3.cif",
+      "sha256": "2be22c654ab10ea9958c92d97fd1af9107101f5cbbbaa0337e4dec0766253106"
+    },
+    {
+      "path": "tests/corpus/simple/TiO2.cif",
+      "sha256": "cc2a7010508f50f6cf6f29e82ecdb4ec392f229643a034f88fd69633ced0aae4"
+    },
+    {
+      "path": "tests/corpus/simple/ZnO.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    },
+    {
+      "path": "tests/corpus/simple/diamond.cif",
+      "sha256": "d02f4cba93360019a744fc0d10c9d6375cdf4e17d0558b18459f02f7315c404c"
+    },
+    {
+      "path": "tests/corpus/simple/graphene.cif",
+      "sha256": "fa1b5d317bf3e6c5a32c16e7a37ba64151da600a68a8b81ff293d4466d4c526f"
+    },
+    {
+      "path": "tests/corpus/simple/graphite.cif",
+      "sha256": "35d1661c3131acc9b1c33dad65358d094b93105d6aae711465ac4352ae809748"
+    },
+    {
+      "path": "tests/corpus/simple/quartz.cif",
+      "sha256": "1f25a1829bb47405a6b991ab83c771d3867e77e3d076e93dd326467e4ebd2cc0"
+    },
+    {
+      "path": "tests/external/core_mof/ABAVIJ_clean_pacman.cif",
+      "sha256": "18624d329a52de13893390db61bf4e51dfac0ae09676be7f4d1ddf1b415df254"
+    },
+    {
+      "path": "tests/external/core_mof/ABEXEM_clean_pacman.cif",
+      "sha256": "590d11bd2d46d2c73653fdd0e9dd6e9dfb9790320c3413d65e582812dbf45e70"
+    },
+    {
+      "path": "tests/external/core_mof/ACOGAB_clean_pacman.cif",
+      "sha256": "113040280cfffd98c0165c051e97ba953f3edfc766f57af20417618619402562"
+    },
+    {
+      "path": "tests/external/core_mof/ADATOQ_clean_pacman.cif",
+      "sha256": "6b42981486e04d18765c0aa343aee1d9e465adf98548f0425eb4917c0708ce3d"
+    },
+    {
+      "path": "tests/external/core_mof/AGUWUV_clean_pacman.cif",
+      "sha256": "90a9c631fbca1957c5ee26b98c1104497c784d2bd48ecb7348db901d601b204b"
+    },
+    {
+      "path": "tests/external/core_mof/AHOKAJ_clean_pacman.cif",
+      "sha256": "13fdee150617ba1b6a7cb17f740c9ed45872d82d3a5b6d20839df767a55f5ddc"
+    },
+    {
+      "path": "tests/external/core_mof/ALIPEQ_clean_pacman.cif",
+      "sha256": "fb017b78e24a9404fc0b32a9baf5a6145d1519e34ae479d1d5fc21bbaedd6130"
+    },
+    {
+      "path": "tests/external/core_mof/AVIPAX_clean_pacman.cif",
+      "sha256": "a13f768e8e3d02d2e92b9e61547f1d761203295924588cadf7573110cd4a2c89"
+    },
+    {
+      "path": "tests/external/core_mof/BEKYOG_clean_pacman.cif",
+      "sha256": "67036b2cf59fb0c8eff3c4374d4ff00eacefc5c712be9e9e4efa3e3ef9a71c99"
+    },
+    {
+      "path": "tests/external/core_mof/CELZEA_clean_pacman.cif",
+      "sha256": "3e1bac6a320af44063eb42470c6736d3c884ef45915ff73c1d8378a408b3b636"
+    },
+    {
+      "path": "tests/external/core_mof/ELOFIU_charged_pacman.cif",
+      "sha256": "15decf564b30b801c9de15f5911c2dc5ba3ccf95d84a7222c33d13f8f0e9a73b"
+    },
+    {
+      "path": "tests/external/core_mof/FALZOI_clean_pacman.cif",
+      "sha256": "bbbe1c2f55ca040235d92cd415dbc7fb5d4db06647c7e82d0ac39171e0dc3a22"
+    },
+    {
+      "path": "tests/external/core_mof/FIQCEN_clean_pacman.cif",
+      "sha256": "48ef3923b9f49fd93489645849df4fe64b15aa874f88754c7cf5bd8de022f9ec"
+    },
+    {
+      "path": "tests/external/core_mof/HAPBEI_clean_pacman.cif",
+      "sha256": "de78d12d8ad02cab247efb44e77033f9b6f7fc4a333319b8dc6be43e9adcd844"
+    },
+    {
+      "path": "tests/external/core_mof/HUCBAJ_charged_pacman.cif",
+      "sha256": "76885453bb5c237a5d8fd0370bccb4bcd3d013550a8e37a370849f7d30830b45"
+    },
+    {
+      "path": "tests/external/core_mof/IRISAD01_charged_pacman.cif",
+      "sha256": "891059099729dcc0aad740c3c29d9016359b8cb8dfe7dd8e8e72cdbee9b048d3"
+    },
+    {
+      "path": "tests/external/core_mof/OFERUN_clean_pacman.cif",
+      "sha256": "dad1d23b0f6157c61bf49fb14deed8d81fb9a5b7ee34ccf09bfec7135908e951"
+    },
+    {
+      "path": "tests/external/core_mof/RUBTAK03_auto_pacman.cif",
+      "sha256": "f666131ca5495600247b9aa35701ce47e46ccef56984169e7ba8c44e0344c67a"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "distance_A": 1e-09
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/CFA1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 242,
+      "edges": 5956,
+      "zero_distance_edges": 36,
+      "pymatgen_edges": 5920,
+      "ase_edges": 5956,
+      "edge_set_sha256": "0ff1d60d7ec414d6fff27ccb40f74a7fa8b8e141511d05d613d4466200543007",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.328271240363392e-15
+    },
+    {
+      "file": "tests/corpus/MIL53.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 104,
+      "edges": 1800,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1800,
+      "ase_edges": 1800,
+      "edge_set_sha256": "c4973eff78a6f32f59ed867c901054ed09506d86f7cf0c417caf3fd5b06a2c3b",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.661338147750939e-15
+    },
+    {
+      "file": "tests/corpus/NiHITP.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 75,
+      "edges": 2922,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2922,
+      "ase_edges": 2922,
+      "edge_set_sha256": "1792915ee9bc1648866f06452424e1aa236107810e2a41d348ff2d59f7d6e3f2",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.217248937900877e-15
+    },
+    {
+      "file": "tests/corpus/cod/Al-soc-MOF-1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 1208,
+      "edges": 26328,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 26328,
+      "ase_edges": 26328,
+      "edge_set_sha256": "9cff2ba01b67aadb56953c1ba860d8b5911e470bd395c76fb462f2748e477344",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.7319479184152442e-14
+    },
+    {
+      "file": "tests/corpus/cod/Co-BDP.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 100,
+      "edges": 2056,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2056,
+      "ase_edges": 2056,
+      "edge_set_sha256": "9248cb0549e660ce0b018c3a64ddef0cda0c88814a2eb12e03e7936cbf2ba892",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 5.329070518200751e-15
+    },
+    {
+      "file": "tests/corpus/cod/HKUST-1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 624,
+      "edges": 11184,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 11184,
+      "ase_edges": 11184,
+      "edge_set_sha256": "773ae0ec2dcfa4ad03894f7c7199e3778a57ac29190abc34b7205f68556f8349",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 7.105427357601002e-15
+    },
+    {
+      "file": "tests/corpus/cod/MIL-100.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 13552,
+      "edges": 221664,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 221664,
+      "ase_edges": 221664,
+      "edge_set_sha256": "40c953260aa41c8761f6460a89d4c297878388e3c3c8300b358b1314ff6d4c8e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.1744385725905886e-14
+    },
+    {
+      "file": "tests/corpus/cod/MIL-101.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 16000,
+      "edges": 247648,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 247648,
+      "ase_edges": 247648,
+      "edge_set_sha256": "2f49be10189abff9580b24526572a07d962b27b410861727ad2b09f8a5bd40d2",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.085620730620576e-14
+    },
+    {
+      "file": "tests/corpus/cod/MIL-53.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 72,
+      "edges": 1424,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1424,
+      "ase_edges": 1424,
+      "edge_set_sha256": "91b08b9fe0b5c9b2ca285e59e754e329fe1778239b360b0ffee57dddac373069",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.1086244689504383e-15
+    },
+    {
+      "file": "tests/corpus/cod/MIL-88B.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 138,
+      "edges": 3568,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3568,
+      "ase_edges": 3568,
+      "edge_set_sha256": "f2f53e6be24b1a846607b613689661a50bbb39a32dfcbd9219345fd228658104",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/corpus/cod/MOF-5.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 424,
+      "edges": 6448,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 6448,
+      "ase_edges": 6448,
+      "edge_set_sha256": "85647e5aab810a31e005276cc3a30b78c368718421d8b18cd062ec59559cdabe",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.1546319456101628e-14
+    },
+    {
+      "file": "tests/corpus/cod/MOF-74.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 162,
+      "edges": 3636,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3636,
+      "ase_edges": 3636,
+      "edge_set_sha256": "e20c3f4f6eb0982d50a36848918125d299302da2ce79040e47740b5c3c8af9b3",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-15
+    },
+    {
+      "file": "tests/corpus/cod/MOF-808.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2960,
+      "edges": 120144,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 120144,
+      "ase_edges": 120144,
+      "edge_set_sha256": "60af0e46c9f39607b5b66ccb0f88e25cdbd027d9d474cb3f4a23b69f81bb8baa",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.3092638912203256e-14
+    },
+    {
+      "file": "tests/corpus/cod/Mn-BTT.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 303,
+      "edges": 6720,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 6720,
+      "ase_edges": 6720,
+      "edge_set_sha256": "f856202fd320b896a6dd48c131d660316134b45c3cc8c75c0e1ceb37ac688170",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.217248937900877e-15
+    },
+    {
+      "file": "tests/corpus/cod/NU-1000.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 510,
+      "edges": 10380,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 10380,
+      "ase_edges": 10380,
+      "edge_set_sha256": "b4c0259dac3e6298d47d1b6e9db9fdf7778fd7670d105e30ac09ee7ef9b564ec",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 9.769962616701378e-15
+    },
+    {
+      "file": "tests/corpus/cod/PCN-222.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 690,
+      "edges": 15936,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 15936,
+      "ase_edges": 15936,
+      "edge_set_sha256": "7bae50df9e764affebe21d97c15b0e80a86d6b91bd3c3487e29e28b393e6a385",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.5987211554602254e-14
+    },
+    {
+      "file": "tests/corpus/cod/PCN-224.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2176,
+      "edges": 62656,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 62656,
+      "ase_edges": 62656,
+      "edge_set_sha256": "06cc91b9ba00df04b29b392e4eb9df31f6537108bbe3e0801b3f965abf81f15b",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.1316282072803006e-14
+    },
+    {
+      "file": "tests/corpus/cod/SIFSIX-1-Cu.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 92,
+      "edges": 4262,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 4262,
+      "ase_edges": 4262,
+      "edge_set_sha256": "e5bb4df9f148b6ce323a2a47b1f9e073b24bd5e95773d80ae64870c1008f1c3a",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.552713678800501e-15
+    },
+    {
+      "file": "tests/corpus/cod/SIFSIX-3-Ni.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 44,
+      "edges": 1996,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1996,
+      "ase_edges": 1996,
+      "edge_set_sha256": "85f3a09c803fc7d0a8a18fc4ecab4a9822257346cc6832f63e1e292690a97d97",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.6645352591003757e-15
+    },
+    {
+      "file": "tests/corpus/cod/UiO-66.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 688,
+      "edges": 21040,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 21040,
+      "ase_edges": 21040,
+      "edge_set_sha256": "7b4690c8f44ea114351ec6dff9be327f9bb90c30fe384e2afc84e6e0170f84a5",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 9.769962616701378e-15
+    },
+    {
+      "file": "tests/corpus/cod/UiO-67.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 1224,
+      "edges": 43536,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 43536,
+      "ase_edges": 43536,
+      "edge_set_sha256": "7d48dbb78c134c1c195fff70a472166ef1b540c7a0fed7a983efb3a507bcce30",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.1102230246251565e-14
+    },
+    {
+      "file": "tests/corpus/cod/ZIF-8.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 348,
+      "edges": 12528,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 12528,
+      "ase_edges": 12528,
+      "edge_set_sha256": "6e2ed4c21b237ed001cdc0fb716a2d4265f9d215e8d85d5fc17a2d01f2a6d20c",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 7.993605777301127e-15
+    },
+    {
+      "file": "tests/corpus/cod/cubic-EuHOTP.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2112,
+      "edges": 65184,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 65184,
+      "ase_edges": 65184,
+      "edge_set_sha256": "f08e0aab25cefb474a9666e56fe1865450ecd861e52970b52083f533ad184410",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.9539925233402755e-14
+    },
+    {
+      "file": "tests/corpus/cod/pbz-MOF-1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 3488,
+      "edges": 68064,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 68064,
+      "ase_edges": 68064,
+      "edge_set_sha256": "778cb5ef9029ed05a700f59dfd5555a65ee4af0dbf732871389666b5daca2bf0",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.1760371282653068e-14
+    },
+    {
+      "file": "tests/corpus/edge/disorder.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 3,
+      "edges": 62,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 62,
+      "ase_edges": 62,
+      "edge_set_sha256": "3aa966ebbaf79b3dfe76f71b25b86f10817c2150577f7ba35451f392b637b3ae",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/edge/hexagonal.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 1,
+      "edges": 6,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 6,
+      "ase_edges": 6,
+      "edge_set_sha256": "8a22aceb40eb63493217c68c89918c21db8874d191b51637b73a5db60bd2b6ad",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 0.0
+    },
+    {
+      "file": "tests/corpus/edge/malformed.cif",
+      "status": "read_failed",
+      "error": "('invalid_input', 'invalid input: CIF loop has 4 values for 5 tags')"
+    },
+    {
+      "file": "tests/corpus/edge/partial_occupancy.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2,
+      "edges": 28,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 28,
+      "ase_edges": 28,
+      "edge_set_sha256": "adaf310a928e0ecb2917b56aeff2778a1c9e7841c61bff1fc7560bb813375ea5",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 0.0
+    },
+    {
+      "file": "tests/corpus/edge/special_position.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2,
+      "edges": 28,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 28,
+      "ase_edges": 28,
+      "edge_set_sha256": "adaf310a928e0ecb2917b56aeff2778a1c9e7841c61bff1fc7560bb813375ea5",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 0.0
+    },
+    {
+      "file": "tests/corpus/edge/triclinic.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 1,
+      "edges": 4,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 4,
+      "ase_edges": 4,
+      "edge_set_sha256": "71dbcac8f2703b729c38376821b0de2a06a604c855876c84b55e33eaa4936256",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-16
+    },
+    {
+      "file": "tests/corpus/polymer/cellulose-Ibeta.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 72,
+      "edges": 2892,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2892,
+      "ase_edges": 2892,
+      "edge_set_sha256": "c88be4034ce5d55238bffe30c3ad54a931eee7809a676cd33ec0170fa9e00217",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.6645352591003757e-15
+    },
+    {
+      "file": "tests/corpus/polymer/isotactic-polypropylene.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 108,
+      "edges": 4804,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 4804,
+      "ase_edges": 4804,
+      "edge_set_sha256": "329f59267b20672f230394535fe28190473f19c58b818cbfa3ca1261e9e47e54",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/corpus/polymer/polyethylene.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 12,
+      "edges": 544,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 544,
+      "ase_edges": 544,
+      "edge_set_sha256": "f9c84643a146cdb64e049e68b4d6dc6a675e5136dda2a1f6ae186ae15ee4f0c0",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.7763568394002505e-15
+    },
+    {
+      "file": "tests/corpus/prepared/Al-soc-MOF-1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 1072,
+      "edges": 21048,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 21048,
+      "ase_edges": 21048,
+      "edge_set_sha256": "4b0864e235323d06feb5a2062116a89d4fb2e78e5ddc09a6af3bec3372fa5245",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.9095836023552692e-14
+    },
+    {
+      "file": "tests/corpus/prepared/Co-BDP.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 100,
+      "edges": 2056,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2056,
+      "ase_edges": 2056,
+      "edge_set_sha256": "9248cb0549e660ce0b018c3a64ddef0cda0c88814a2eb12e03e7936cbf2ba892",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 5.329070518200751e-15
+    },
+    {
+      "file": "tests/corpus/prepared/HKUST-1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 156,
+      "edges": 2796,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2796,
+      "ase_edges": 2796,
+      "edge_set_sha256": "669d5eea245e9133584620b06b436aa39c891fd99f532cb7ad58ef5614fc2167",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-15
+    },
+    {
+      "file": "tests/corpus/prepared/MIL-100.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 3264,
+      "edges": 69728,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 69728,
+      "ase_edges": 69728,
+      "edge_set_sha256": "3b73c60e46a93b1b26eec12b50f67dfce786aee5affdaa5223c4f697a51cd351",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.730349362740526e-14
+    },
+    {
+      "file": "tests/corpus/prepared/MIL-101.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 4080,
+      "edges": 77298,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 77298,
+      "ase_edges": 77298,
+      "edge_set_sha256": "b66e52ce767034a41dae6c1e1f1d367623c72fcd6f7ef708424cd080cba89789",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 5.950795411990839e-14
+    },
+    {
+      "file": "tests/corpus/prepared/MIL-53.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 38,
+      "edges": 836,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 836,
+      "ase_edges": 836,
+      "edge_set_sha256": "a7e984f2ecc0041239bb7f3d0ea606b36459e22875d3c1b03d657d7890e548d8",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/corpus/prepared/MIL-88B.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 120,
+      "edges": 2818,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2818,
+      "ase_edges": 2818,
+      "edge_set_sha256": "406225943a441f58c4d1fc2eb2ade81d50344260942a2a946e346eda35daf47b",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-5.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 106,
+      "edges": 1612,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1612,
+      "ase_edges": 1612,
+      "edge_set_sha256": "83e1ca0e86428ed3db4e20987aead08eac437f4bb7515991e0e6dfcc553dc6a3",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.021405182655144e-14
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-74.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 54,
+      "edges": 1212,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1212,
+      "ase_edges": 1212,
+      "edge_set_sha256": "60200c3773ed326826a8f512c2d474a9d8ef6e30256c6364f18b216aeb569199",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.884981308350689e-15
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-808.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 312,
+      "edges": 6840,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 6840,
+      "ase_edges": 6840,
+      "edge_set_sha256": "b201544a239bab98fa9aef61d0363dc6d2c6fe4addac204196638799388990b5",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.3092638912203256e-14
+    },
+    {
+      "file": "tests/corpus/prepared/Mn-BTT.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 280,
+      "edges": 5372,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 5372,
+      "ase_edges": 5372,
+      "edge_set_sha256": "2e91096e22c8115da6f7d8c8c89e6ebfef31ed30331ba9f96ff0490d3186309f",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.661338147750939e-15
+    },
+    {
+      "file": "tests/corpus/prepared/NU-1000.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 558,
+      "edges": 12192,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 12192,
+      "ase_edges": 12192,
+      "edge_set_sha256": "eb33d2f802e759dbd91e115f19b6409bf43f758cf76c44ae3dd3abec78e0a276",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.021405182655144e-14
+    },
+    {
+      "file": "tests/corpus/prepared/PCN-222.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 630,
+      "edges": 13748,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 13748,
+      "ase_edges": 13748,
+      "edge_set_sha256": "e9524b6926c2820c96fa230157358840e23664c1ce7fca905f5888909c847e74",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.354472090042691e-14
+    },
+    {
+      "file": "tests/corpus/prepared/PCN-224.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 756,
+      "edges": 15124,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 15124,
+      "ase_edges": 15124,
+      "edge_set_sha256": "a040e2e450715e8f006c834043c1988353d21c79694d4d94b42327661572f49c",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.1546319456101628e-14
+    },
+    {
+      "file": "tests/corpus/prepared/SIFSIX-1-Cu.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 48,
+      "edges": 1090,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1090,
+      "ase_edges": 1090,
+      "edge_set_sha256": "7e56f23a0f6ec52762fe2aa3053f8af946b0ac06ece9c32038e46f6a92e7ebde",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.552713678800501e-15
+    },
+    {
+      "file": "tests/corpus/prepared/SIFSIX-3-Ni.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 28,
+      "edges": 836,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 836,
+      "ase_edges": 836,
+      "edge_set_sha256": "f912ba39aad220dd95c6115fef77c596a9cdf7001d17bdda156f1b14dc0e6bfb",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.6645352591003757e-15
+    },
+    {
+      "file": "tests/corpus/prepared/UiO-66.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 114,
+      "edges": 2420,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2420,
+      "ase_edges": 2420,
+      "edge_set_sha256": "bdd61e934931f738c0549ab3480ac4190bbe4be1641b4bff46ab4a389b02696e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 9.325873406851315e-15
+    },
+    {
+      "file": "tests/corpus/prepared/UiO-67.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 174,
+      "edges": 3436,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3436,
+      "ase_edges": 3436,
+      "edge_set_sha256": "a5c494a987e73bf9eb50686ba538c7b95421eb571ea1325ed784bdb1fc036d8e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.1546319456101628e-14
+    },
+    {
+      "file": "tests/corpus/prepared/ZIF-8.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 138,
+      "edges": 3936,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3936,
+      "ase_edges": 3936,
+      "edge_set_sha256": "441cef4a2f85827f475d68d3de08e422b4b7f9f050b216daf6ff192c23cc1f28",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 5.329070518200751e-15
+    },
+    {
+      "file": "tests/corpus/prepared/cubic-EuHOTP.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 472,
+      "edges": 12230,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 12230,
+      "ase_edges": 12230,
+      "edge_set_sha256": "2d70055a1d79d43bc62ec6eebe6546c9f8fb0deabbd1cd6a7b314aa5625f7ccf",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.9984014443252818e-14
+    },
+    {
+      "file": "tests/corpus/prepared/pbz-MOF-1.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 808,
+      "edges": 16252,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 16252,
+      "ase_edges": 16252,
+      "edge_set_sha256": "733abbbaeb4f82456ea32fa1b99d04db68f23b89e1122803784dd807d365438c",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.9984014443252818e-14
+    },
+    {
+      "file": "tests/corpus/simple/Al2O3.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 30,
+      "edges": 1320,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1320,
+      "ase_edges": 1320,
+      "edge_set_sha256": "0ae0a6651533bd6c49a44b38fbe448e847658b74e0c4ae2f85ba0f7d3cdbf34e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.1086244689504383e-15
+    },
+    {
+      "file": "tests/corpus/simple/CaF2.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 12,
+      "edges": 256,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 256,
+      "ase_edges": 256,
+      "edge_set_sha256": "139dced95966b640510588073137798a23a8e8248fc0b2efde6eb09ecbafb1ca",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/CsCl.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2,
+      "edges": 28,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 28,
+      "ase_edges": 28,
+      "edge_set_sha256": "e85272d15ec3e3657a8d3a52e5e1dae57c8c20242443ae12a6372c708dd722da",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.3322676295501878e-15
+    },
+    {
+      "file": "tests/corpus/simple/Cu.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 4,
+      "edges": 168,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 168,
+      "ase_edges": 168,
+      "edge_set_sha256": "c2e98795dbea7a3698aff06e3aeabc1af94384d1504e04f7309e5e339d26325c",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/FAU.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 576,
+      "edges": 11328,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 11328,
+      "ase_edges": 11328,
+      "edge_set_sha256": "a6ca6f8f96a47d162718d88591b5a215a387b15cabd7d27c8990419d1f8dd37e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.0658141036401503e-14
+    },
+    {
+      "file": "tests/corpus/simple/Fe.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2,
+      "edges": 52,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 52,
+      "ase_edges": 52,
+      "edge_set_sha256": "54eb15490eb0d6a72d4e142435d50bc8d2daea88d7e9a27b629455b4d20ca335",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-16
+    },
+    {
+      "file": "tests/corpus/simple/LTA.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 72,
+      "edges": 1344,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1344,
+      "ase_edges": 1344,
+      "edge_set_sha256": "c5707a0e0a90f6a919dd3b0a9a395cb2d4e0ae5bc65513f5950c1727e2781a01",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/corpus/simple/MFI.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 288,
+      "edges": 6080,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 6080,
+      "ase_edges": 6080,
+      "edge_set_sha256": "1c9879678f291cdf8022bb800d5016bbb1329d32f5a3e007b4aabbf5e1c31432",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 7.105427357601002e-15
+    },
+    {
+      "file": "tests/corpus/simple/NaCl.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 8,
+      "edges": 144,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 144,
+      "ase_edges": 144,
+      "edge_set_sha256": "2d953803511d2bd77549df5421d6fa0273f0db3541c8121587365a81c5016320",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.3322676295501878e-15
+    },
+    {
+      "file": "tests/corpus/simple/SOD.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 46,
+      "edges": 1096,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1096,
+      "ase_edges": 1096,
+      "edge_set_sha256": "ae964a5601e9c9f1651fb6e0b623229875a5b3e84364365782dce0a2045c8d8e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.1086244689504383e-15
+    },
+    {
+      "file": "tests/corpus/simple/Si.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 8,
+      "edges": 128,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 128,
+      "ase_edges": 128,
+      "edge_set_sha256": "27a8ca3c463c6e7cdbda54cca7488d10caccd77a248d543ac74c40a29dec9dfc",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/SrTiO3.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 5,
+      "edges": 154,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 154,
+      "ase_edges": 154,
+      "edge_set_sha256": "206219612df9189ceec4748c0b264079d96a71ae3328641071e5eafb9c2048c9",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/TiO2.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 6,
+      "edges": 188,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 188,
+      "ase_edges": 188,
+      "edge_set_sha256": "740879f738032cdfe3f1b87da8e2b659ea21ce337dc4fc7817b0ae5010ea1948",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.3322676295501878e-15
+    },
+    {
+      "file": "tests/corpus/simple/ZnO.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 4,
+      "edges": 104,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 104,
+      "ase_edges": 104,
+      "edge_set_sha256": "9cb55f408872e269e3209f07952905f83938adf3526cddde0ab40e8e080eaaab",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/diamond.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 8,
+      "edges": 560,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 560,
+      "ase_edges": 560,
+      "edge_set_sha256": "8584c4ea27e317f9222bbc36e673d10bad35a5df2b0256e598ed6fdddc277dbb",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/graphene.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 2,
+      "edges": 48,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 48,
+      "ase_edges": 48,
+      "edge_set_sha256": "b8339a65e061028d6ece5840abda66d84d155b9245ee71fd1685ec6cf224a3c0",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.881784197001252e-16
+    },
+    {
+      "file": "tests/corpus/simple/graphite.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 4,
+      "edges": 196,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 196,
+      "ase_edges": 196,
+      "edge_set_sha256": "1fad8d85965ac55ad3d60efb80c903c43250372d843384f8f2e1a5835da28010",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.3322676295501878e-15
+    },
+    {
+      "file": "tests/corpus/simple/quartz.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 9,
+      "edges": 270,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 270,
+      "ase_edges": 270,
+      "edge_set_sha256": "3aa3cf6f3533829b55e844fd4fb7e5be29d5d9f413262fb0457cc4a9a8b6aa5d",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.7763568394002505e-15
+    },
+    {
+      "file": "tests/external/core_mof/ABAVIJ_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 108,
+      "edges": 3328,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3328,
+      "ase_edges": 3328,
+      "edge_set_sha256": "84a119db9a30c2debed3cf0f4203366cae99958932ecf6b928cd9cd0aa61891a",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/external/core_mof/ABEXEM_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 144,
+      "edges": 3016,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3016,
+      "ase_edges": 3016,
+      "edge_set_sha256": "1d7a450805b9f6b8cc742bb994b4d71d25ed20cc9c9e76297af2f4caff7464f1",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.217248937900877e-15
+    },
+    {
+      "file": "tests/external/core_mof/ACOGAB_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 174,
+      "edges": 4740,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 4740,
+      "ase_edges": 4740,
+      "edge_set_sha256": "d86d547eab604209f8968cf49b20a02b897ab4469aceffc06f697beefbdb5734",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.217248937900877e-15
+    },
+    {
+      "file": "tests/external/core_mof/ADATOQ_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 692,
+      "edges": 17400,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 17400,
+      "ase_edges": 17400,
+      "edge_set_sha256": "dff16e61b0fa14d53f908aebc4647e80740a79b5b12a3bad510a4035816fde01",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.199040866595169e-14
+    },
+    {
+      "file": "tests/external/core_mof/AGUWUV_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 51,
+      "edges": 1334,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1334,
+      "ase_edges": 1334,
+      "edge_set_sha256": "44253a418eb00b2e752a33514cb896c9314149e1b67dfa63f9dd6599148eb22c",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.6645352591003757e-15
+    },
+    {
+      "file": "tests/external/core_mof/AHOKAJ_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 36,
+      "edges": 724,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 724,
+      "ase_edges": 724,
+      "edge_set_sha256": "341352c05313432000137c651d27fea4949511db4d1cca182444b1e52d7029f6",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 2.6645352591003757e-15
+    },
+    {
+      "file": "tests/external/core_mof/ALIPEQ_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 78,
+      "edges": 1452,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1452,
+      "ase_edges": 1452,
+      "edge_set_sha256": "5e61d7d0051be2ae620c013df4041ac16eba3b2ccf44076548b3385f16c7c734",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 7.993605777301127e-15
+    },
+    {
+      "file": "tests/external/core_mof/AVIPAX_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 192,
+      "edges": 4588,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 4588,
+      "ase_edges": 4588,
+      "edge_set_sha256": "4467a6aee5b882470b0b7c04244b61558e158697f93468338b65343e27626b7c",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 6.661338147750939e-15
+    },
+    {
+      "file": "tests/external/core_mof/BEKYOG_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 82,
+      "edges": 1904,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1904,
+      "ase_edges": 1904,
+      "edge_set_sha256": "4b6f5bf92a5adf314d15b909f902a91102dd9e69064bcbbcc84d7642653f4220",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 5.773159728050814e-15
+    },
+    {
+      "file": "tests/external/core_mof/CELZEA_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 52,
+      "edges": 1332,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 1332,
+      "ase_edges": 1332,
+      "edge_set_sha256": "c6b6b16399862436727f2810d63f07c1ee3474880743484e372bfcb65048c596",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/external/core_mof/ELOFIU_charged_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 78,
+      "edges": 2408,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2408,
+      "ase_edges": 2408,
+      "edge_set_sha256": "32c454bd5fab9741890560fcdd98a8767088724db6e10fbbd60b050244e911fa",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 3.552713678800501e-15
+    },
+    {
+      "file": "tests/external/core_mof/FALZOI_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 138,
+      "edges": 2280,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2280,
+      "ase_edges": 2280,
+      "edge_set_sha256": "6f9a703eb79062f7d5cc6d15487bce931610b1c0f2256b5126940b697b588123",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.440892098500626e-15
+    },
+    {
+      "file": "tests/external/core_mof/FIQCEN_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 156,
+      "edges": 2796,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 2796,
+      "ase_edges": 2796,
+      "edge_set_sha256": "669d5eea245e9133584620b06b436aa39c891fd99f532cb7ad58ef5614fc2167",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 1.0658141036401503e-14
+    },
+    {
+      "file": "tests/external/core_mof/HAPBEI_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 444,
+      "edges": 9672,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 9672,
+      "ase_edges": 9672,
+      "edge_set_sha256": "27fdb068f404d2066ff1c294ab8a92168637eef681f26ad9541f335264edf85e",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 8.659739592076221e-15
+    },
+    {
+      "file": "tests/external/core_mof/HUCBAJ_charged_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 212,
+      "edges": 5660,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 5660,
+      "ase_edges": 5660,
+      "edge_set_sha256": "3d58b4a4adcd4cac94233b3be85cf124bdb9758ab9c6822308504c39e66305a4",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 7.993605777301127e-15
+    },
+    {
+      "file": "tests/external/core_mof/IRISAD01_charged_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 36,
+      "edges": 744,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 744,
+      "ase_edges": 744,
+      "edge_set_sha256": "5608fec804e01ca602483cf0c0224b797dd785ce61d6a0c51ae7c5a74e5b247f",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.884981308350689e-15
+    },
+    {
+      "file": "tests/external/core_mof/OFERUN_clean_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 138,
+      "edges": 3948,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 3948,
+      "ase_edges": 3948,
+      "edge_set_sha256": "16184d03a7934a191786bdb016ef3def1630bb3a31de97ad18220f3f451fa450",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 4.884981308350689e-15
+    },
+    {
+      "file": "tests/external/core_mof/RUBTAK03_auto_pacman.cif",
+      "status": "ok",
+      "cutoff": 4.5,
+      "atoms": 456,
+      "edges": 9616,
+      "zero_distance_edges": 0,
+      "pymatgen_edges": 9616,
+      "ase_edges": 9616,
+      "edge_set_sha256": "c94c256a1988c6addd91cfbe07843e6b484bd896f235c0634b78adab6a333520",
+      "pymatgen_missing": 0,
+      "pymatgen_extra": 0,
+      "ase_missing": 0,
+      "ase_extra": 0,
+      "max_distance_error": 9.325873406851315e-15
+    }
+  ]
+}

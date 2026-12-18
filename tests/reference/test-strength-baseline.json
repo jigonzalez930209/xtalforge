@@ -1,0 +1,4 @@
+{
+  "reason": "Task 24.0.5 baseline; may only shrink until 24.15.2 empties it",
+  "tests": {}
+}

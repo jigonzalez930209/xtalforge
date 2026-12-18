@@ -42,7 +42,8 @@ pub fn read_xyz(text: &str) -> Result<Structure, Error> {
     let lattice = parse_lattice(comment)?;
     let spec = parse_properties(comment)?.unwrap_or_else(PropertySpec::plain);
     let info = parse_info(comment);
-    let mut records = Vec::with_capacity(count);
+    let remaining = lines.clone().count();
+    let mut records = Vec::with_capacity(count.min(remaining));
     for _ in 0..count {
         let line = lines
             .next()

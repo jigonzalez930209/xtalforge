@@ -36,13 +36,20 @@ pub(crate) fn detect_symmetry<'py>(
     angle_tolerance: Option<f64>,
     hall_number: Option<u32>,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let structure = load_structure(text, format_hint)?;
     let options = SymmetryOptions {
         symprec,
-        angle_tolerance: angle_tolerance.map(f64::to_radians),
+        angle_tolerance_degrees: angle_tolerance,
+        angle_tolerance: None,
         setting: hall_number.map_or(SettingChoice::Spglib, SettingChoice::HallNumber),
     };
-    let dataset = detect(&structure, options).map_err(crate::map_error)?;
+    let text = text.to_owned();
+    let format_hint = format_hint.map(str::to_owned);
+    let dataset = py
+        .detach(move || {
+            let structure = crate::structures::parse_structure(&text, format_hint.as_deref())?;
+            detect(&structure, options)
+        })
+        .map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     dict.set_item("number", dataset.number)?;
     dict.set_item("hall_number", dataset.hall_number)?;

@@ -43,13 +43,14 @@
 use serde::{Deserialize, Serialize};
 
 use crate::elements::element_by_symbol;
+use crate::local::crystal_nn::crystal_nn_exact_shell;
 use crate::local::shapes::{ShapeMeasure, shape_measures};
-use crate::local::voronoi::{VoronoiNeighbor, voronoi};
+use crate::local::voronoi::{VoronoiNeighbor, voronoi, voronoi_exact};
 use crate::{Error, P1Atom, Structure};
 
 /// Width of the Gaussian distance term, in Angstrom.
 const CRYSTAL_NN_SIGMA: f64 = 0.3;
-/// Preference for cation-anion pairs over same-class pairs.
+/// Preference for pairs with a large electronegativity difference.
 const CRYSTAL_NN_X_DIFF_WEIGHT: f64 = 3.0;
 /// Largest Pauling electronegativity difference used by pymatgen.
 const CRYSTAL_NN_MAX_X_DIFF: f64 = 3.3;
@@ -68,10 +69,22 @@ pub enum CoordinationStrategy {
         /// Minimum solid angle in steradians.
         solid_angle_min: f64,
     },
+    /// Voronoi faces with exact spherical-polygon solid angles.
+    VoronoiExact {
+        /// Cutoff in Angstrom.
+        cutoff: f64,
+        /// Minimum solid angle in steradians.
+        solid_angle_min: f64,
+    },
     /// A CrystalNN-like distance, solid-angle and electronegativity weighting.
     ///
     /// See the [module documentation](self) for the exact formula.
     CrystalNn {
+        /// Cutoff in Angstrom.
+        cutoff: f64,
+    },
+    /// The pymatgen-compatible CrystalNN weights and coordination bins.
+    CrystalNnExact {
         /// Cutoff in Angstrom.
         cutoff: f64,
     },
@@ -170,6 +183,24 @@ pub fn coordination(
                 .collect();
             (list, true)
         }
+        CoordinationStrategy::VoronoiExact {
+            cutoff,
+            solid_angle_min,
+        } => {
+            let report = voronoi_exact(structure, cutoff)?;
+            let Some(cell) = report.cells.get(index) else {
+                return Err(Error::InvalidInput(format!(
+                    "no Voronoi cell for atom {index}"
+                )));
+            };
+            let list = cell
+                .neighbors
+                .iter()
+                .filter(|neighbor| neighbor.solid_angle >= solid_angle_min)
+                .map(to_neighbor)
+                .collect();
+            (list, true)
+        }
         CoordinationStrategy::CrystalNn { cutoff } => {
             let report = voronoi(structure, cutoff)?;
             let Some(cell) = report.cells.get(index) else {
@@ -224,6 +255,15 @@ pub fn coordination(
                 .filter(|neighbor| neighbor.weight > CRYSTAL_NN_WEIGHT_MIN)
                 .collect();
             (list, true)
+        }
+        CoordinationStrategy::CrystalNnExact { cutoff } => {
+            let report = crate::local::voronoi::voronoi_exact(structure, cutoff)?;
+            let Some(cell) = report.cells.get(index) else {
+                return Err(Error::InvalidInput(format!(
+                    "no Voronoi cell for atom {index}"
+                )));
+            };
+            (crystal_nn_exact_shell(cell, &p1.atoms, index), true)
         }
     };
     let mut neighbors: Vec<CoordinationNeighbor> = neighbors;
@@ -282,7 +322,7 @@ pub fn coordination(
     })
 }
 
-fn to_neighbor(neighbor: &VoronoiNeighbor) -> CoordinationNeighbor {
+pub(crate) fn to_neighbor(neighbor: &VoronoiNeighbor) -> CoordinationNeighbor {
     CoordinationNeighbor {
         index: neighbor.index,
         image: neighbor.image,
@@ -293,7 +333,7 @@ fn to_neighbor(neighbor: &VoronoiNeighbor) -> CoordinationNeighbor {
 }
 
 /// Pauling electronegativity of an element symbol, when the table defines it.
-fn electronegativity(symbol: &str) -> Option<f64> {
+pub(crate) fn electronegativity(symbol: &str) -> Option<f64> {
     element_by_symbol(symbol)
         .ok()
         .and_then(|element| element.electronegativity)

@@ -22,10 +22,11 @@ use crate::molecule::parse_number;
 /// cell definition, inconsistent atom counts or a malformed number.
 pub fn read_abinit(text: &str) -> Result<Structure, Error> {
     let assignments = assignments(text);
-    let natom = integer(&assignments, "natom")?
+    let limit = text.len();
+    let natom = integer(&assignments, "natom", limit)?
         .ok_or_else(|| Error::InvalidInput("ABINIT input has no natom".to_owned()))?;
-    let ntypat = integer(&assignments, "ntypat")?.unwrap_or(1);
-    let typat = values(&assignments, "typat")?
+    let ntypat = integer(&assignments, "ntypat", limit)?.unwrap_or(1);
+    let typat = values(&assignments, "typat", limit)?
         .ok_or_else(|| Error::InvalidInput("ABINIT input has no typat".to_owned()))?;
     if typat.len() < natom {
         return Err(Error::InvalidInput(format!(
@@ -33,7 +34,7 @@ pub fn read_abinit(text: &str) -> Result<Structure, Error> {
             typat.len()
         )));
     }
-    let znucl = values(&assignments, "znucl")?
+    let znucl = values(&assignments, "znucl", limit)?
         .ok_or_else(|| Error::InvalidInput("ABINIT input has no znucl".to_owned()))?;
     if znucl.len() < ntypat {
         return Err(Error::InvalidInput(format!(
@@ -41,7 +42,7 @@ pub fn read_abinit(text: &str) -> Result<Structure, Error> {
             znucl.len()
         )));
     }
-    let (acell, acell_unit) = values_unit(&assignments, "acell")?
+    let (acell, acell_unit) = values_unit(&assignments, "acell", limit)?
         .ok_or_else(|| Error::InvalidInput("ABINIT input has no acell".to_owned()))?;
     let acell_scale = match acell_unit.as_deref() {
         None | Some("bohr") | Some("au") => BOHR,
@@ -53,7 +54,7 @@ pub fn read_abinit(text: &str) -> Result<Structure, Error> {
         }
     };
     let acell: Vec<f64> = acell.iter().map(|value| value * acell_scale).collect();
-    let rprim = values(&assignments, "rprim")?.unwrap_or_else(|| {
+    let rprim = values(&assignments, "rprim", limit)?.unwrap_or_else(|| {
         vec![
             1.0, 0.0, 0.0, //
             0.0, 1.0, 0.0, //
@@ -83,38 +84,39 @@ pub fn read_abinit(text: &str) -> Result<Structure, Error> {
             rprim[8] * scale(2),
         ],
     ])?;
-    let (positions, cartesian) = if let Some((values, unit)) = values_unit(&assignments, "xcart")? {
-        let scale = match unit.as_deref() {
-            None | Some("bohr") | Some("au") => BOHR,
-            Some("angstrom") | Some("ang") => 1.0,
-            Some(other) => {
-                return Err(Error::InvalidInput(format!(
-                    "unsupported ABINIT xcart unit {other:?}"
-                )));
-            }
+    let (positions, cartesian) =
+        if let Some((values, unit)) = values_unit(&assignments, "xcart", limit)? {
+            let scale = match unit.as_deref() {
+                None | Some("bohr") | Some("au") => BOHR,
+                Some("angstrom") | Some("ang") => 1.0,
+                Some(other) => {
+                    return Err(Error::InvalidInput(format!(
+                        "unsupported ABINIT xcart unit {other:?}"
+                    )));
+                }
+            };
+            let points: Vec<[f64; 3]> = values
+                .chunks(3)
+                .filter_map(|chunk| {
+                    Some([
+                        chunk.first()? * scale,
+                        chunk.get(1)? * scale,
+                        chunk.get(2)? * scale,
+                    ])
+                })
+                .collect();
+            (points, true)
+        } else if let Some((values, _)) = values_unit(&assignments, "xred", limit)? {
+            let points: Vec<[f64; 3]> = values
+                .chunks(3)
+                .filter_map(|chunk| Some([*chunk.first()?, *chunk.get(1)?, *chunk.get(2)?]))
+                .collect();
+            (points, false)
+        } else {
+            return Err(Error::InvalidInput(
+                "ABINIT input needs xred or xcart".to_owned(),
+            ));
         };
-        let points: Vec<[f64; 3]> = values
-            .chunks(3)
-            .filter_map(|chunk| {
-                Some([
-                    chunk.first()? * scale,
-                    chunk.get(1)? * scale,
-                    chunk.get(2)? * scale,
-                ])
-            })
-            .collect();
-        (points, true)
-    } else if let Some((values, _)) = values_unit(&assignments, "xred")? {
-        let points: Vec<[f64; 3]> = values
-            .chunks(3)
-            .filter_map(|chunk| Some([*chunk.first()?, *chunk.get(1)?, *chunk.get(2)?]))
-            .collect();
-        (points, false)
-    } else {
-        return Err(Error::InvalidInput(
-            "ABINIT input needs xred or xcart".to_owned(),
-        ));
-    };
     if positions.len() < natom {
         return Err(Error::InvalidInput(format!(
             "ABINIT has {} positions for natom={natom}",
@@ -237,12 +239,12 @@ fn tokens<'a>(assignments: &'a [Assignment], key: &str) -> Option<&'a [String]> 
         .map(|assignment| assignment.tokens.as_slice())
 }
 
-fn values(assignments: &[Assignment], key: &str) -> Result<Option<Vec<f64>>, Error> {
-    values_unit(assignments, key).map(|found| found.map(|(values, _)| values))
+fn values(assignments: &[Assignment], key: &str, limit: usize) -> Result<Option<Vec<f64>>, Error> {
+    values_unit(assignments, key, limit).map(|found| found.map(|(values, _)| values))
 }
 
-fn integer(assignments: &[Assignment], key: &str) -> Result<Option<usize>, Error> {
-    let Some(values) = values(assignments, key)? else {
+fn integer(assignments: &[Assignment], key: &str, limit: usize) -> Result<Option<usize>, Error> {
+    let Some(values) = values(assignments, key, limit)? else {
         return Ok(None);
     };
     let first = values
@@ -254,7 +256,11 @@ fn integer(assignments: &[Assignment], key: &str) -> Result<Option<usize>, Error
 
 type ValuesUnit = (Vec<f64>, Option<String>);
 
-fn values_unit(assignments: &[Assignment], key: &str) -> Result<Option<ValuesUnit>, Error> {
+fn values_unit(
+    assignments: &[Assignment],
+    key: &str,
+    limit: usize,
+) -> Result<Option<ValuesUnit>, Error> {
     let Some(tokens) = tokens(assignments, key) else {
         return Ok(None);
     };
@@ -265,11 +271,25 @@ fn values_unit(assignments: &[Assignment], key: &str) -> Result<Option<ValuesUni
             let count: usize = count
                 .parse()
                 .map_err(|_| Error::InvalidInput(format!("bad ABINIT repetition {token:?}")))?;
+            let total = values
+                .len()
+                .checked_add(count)
+                .filter(|total| *total <= limit)
+                .ok_or_else(|| {
+                    Error::InvalidInput("ABINIT repetition exceeds the input size".to_owned())
+                })?;
             let value = parse_number(value, "ABINIT value")?;
+            values.reserve(total - values.len());
             for _ in 0..count {
                 values.push(value);
             }
         } else if let Ok(value) = token.parse::<f64>() {
+            if values.len() >= limit {
+                return Err(Error::InvalidInput(
+                    "ABINIT value list exceeds the input size".to_owned(),
+                ));
+            }
+            values.reserve(1);
             values.push(value);
         } else if token
             .chars()

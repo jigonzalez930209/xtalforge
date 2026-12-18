@@ -13,7 +13,7 @@ xtalforge generate rod-groups
 
 The prototype list is the curated Strukturbericht/AFLAT label subset shipped
 with the crate. The layer list is the 80 layer groups; the rod list is the
-fourteen-group rod subset.
+complete 75-group rod catalogue.
 
 ## 2. Build a reference
 
@@ -105,7 +105,8 @@ print(label["label"], report["hits"][0]["energy_per_atom"])
 ## Limits to keep in mind
 
 - A generated structure is a proposal; relax it before comparing energies.
-- The prototype and rod tables are documented subsets.
+- The prototype table is a documented curated subset; the rod catalogue holds
+  all 75 rod groups.
 - The generator caps a conventional cell at 400 atoms.
 - WASM searches run synchronously; put them in a worker for long runs.
 - Checkpoints need a filesystem, so they are Rust/CLI/Python only.

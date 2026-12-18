@@ -8,12 +8,12 @@ the forces are projected back onto the symmetry-allowed displacements. The
 space group is preserved on every step. `RelaxMode::P1` is the ordinary
 Cartesian relaxation.
 
-`OptimizeOptions.cell` (a boolean) adds the strain components as variables (averaged over the point group: a
-cubic cell keeps one free strain, a triclinic cell six), so the cell relaxes with the atoms. Holding selected lengths or the
-volume while the shape relaxes (the `CellFreedom` idea of the reference) and an
-external pressure term are **not implemented** in this release; they are
-recorded as known subsets in the roadmap. `OptimizeOptions.fixed_atoms` freezes
-the listed atoms.
+`OptimizeOptions.cell` adds the strain components as variables (averaged over
+the point group: a cubic cell keeps one free strain, a triclinic cell six), so
+the cell relaxes with the atoms. `CellFreedom` holds selected lengths, angles
+or the volume while the shape relaxes, and `OptimizeOptions.pressure` adds the
+external pressure term. `OptimizeOptions.fixed_atoms` freezes the listed
+atoms.
 
 ## Minimizers
 
@@ -32,22 +32,23 @@ back onto the original representation.
 
 ## Constraints and scans
 
-`ScanCoordinate` is a distance, an angle or a torsion between **single atoms**
-(P1 site indices, minimum image through the lattice). Groups of atoms with a
-centroid endpoint, the angle between planes and the cell parameters or volume as
-coordinates are not implemented. `Constraint` holds a coordinate while the rest
-relaxes by projecting its gradient out, rather than freezing the atoms that
-define it; `OptimizeOptions.fixed_atoms` freezes whole atoms.
+`ScanCoordinate` covers a distance, angle or torsion between single atoms
+(P1 site indices, minimum image through the lattice), cell parameters and
+collective variables such as a centroid endpoint or linear combination.
+`Constraint` holds a coordinate near its target with a quadratic penalty.
 
-`relaxed_scan` steps the coordinate, constrains it, relaxes everything else
-starting from the previous point, and returns
-`ScanPoint { value, energy, structure, converged }` for every value in memory. It
-does not write `scan.csv` or per-point files and cannot resume an interrupted
-scan; a caller that wants that writes each returned point itself. An invalid axis
-(non-P1 structure, empty values, a degenerate angle) is a typed error.
+`relaxed_scan_with` steps the coordinate, constrains it, relaxes everything
+else starting from the previous point, and returns
+`ScanPoint { target, achieved, energy, max_force, steps, converged,
+structure }` for every value. It takes `RunControl` for cancellation and
+progress, records an optional trajectory, and can checkpoint to disk and
+resume an interrupted scan. `relaxed_scan` is the same run without a control.
+The analytic torsion check in `validation_scan_torsion.rs` confirms both
+L-BFGS and FIRE follow `0.5 (1 - cos(2 phi))` within 0.05 degrees and 1e-4 eV.
+An invalid axis (non-P1 structure, empty values, a degenerate angle) is a
+typed error.
 
-The optimizers take no cancellation token or progress callback and write no
-trajectory; they stop on `force_tolerance`, `energy_tolerance` or `max_steps`.
+The optimizers stop on `force_tolerance`, `energy_tolerance` or `max_steps`.
 
 ## Equation of state
 

@@ -45,6 +45,22 @@ const SNAPSHOTS: &[(&str, &str)] = &[
         "mof_failure",
         include_str!("fixtures/errors/mof_failure.json"),
     ),
+    (
+        "limit_exceeded",
+        include_str!("fixtures/errors/limit_exceeded.json"),
+    ),
+    (
+        "unknown_preset",
+        include_str!("fixtures/errors/unknown_preset.json"),
+    ),
+    (
+        "engine_parse",
+        include_str!("fixtures/errors/engine_parse.json"),
+    ),
+    (
+        "symmetry_error",
+        include_str!("fixtures/errors/symmetry_error.json"),
+    ),
 ];
 
 #[derive(Debug, Deserialize)]

@@ -297,6 +297,7 @@ pub enum Answer {
         schema: Value,
     },
     /// `workflow_validate`.
+    #[serde(rename = "workflow_validation")]
     WorkflowValidated {
         /// Whether the document is valid.
         valid: bool,

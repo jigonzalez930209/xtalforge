@@ -1,0 +1,316 @@
+{
+  "generator": "scripts/reference/materials/experimental_benchmarks.py",
+  "tool_versions": {
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/experimental_benchmarks.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/prepared/HKUST-1.cif",
+      "sha256": "db0852ac2eadb0b0fd9cad47772989e5ea49578da8c025b9376458980b475aa5"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-5.cif",
+      "sha256": "cb7808e5d340129680c9c4cd41fe42e90dd37ebb7bfbec3cc1aedd77edfb937e"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-74.cif",
+      "sha256": "f8c833c16df091aeb92c42fbacdc048dd7510604fb1cf7c022e23de3000512e6"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-808.cif",
+      "sha256": "b7620ed53c07051dc1c5341d1284a46b56ce00e5e298a5ee34a10c8a39f3ee92"
+    },
+    {
+      "path": "tests/corpus/prepared/UiO-66.cif",
+      "sha256": "2a926e0c4d83a5b07525b271fb6c14fe7d435ce3c9f7adc2abc88dadff93c1e5"
+    },
+    {
+      "path": "tests/corpus/prepared/ZIF-8.cif",
+      "sha256": "d25ca945c31394f348d7f6ab08bf4d2f99615d3a59caa298a57aba5d19657a32"
+    },
+    {
+      "path": "tests/corpus/simple/FAU.cif",
+      "sha256": "3fe25021edebeeb0bc6eed47cf28d41eadd2b52adbf03dabab526655b3dfc858"
+    },
+    {
+      "path": "tests/corpus/simple/LTA.cif",
+      "sha256": "bd475f4d336686f31b9369bb8042582e8e57b7e8437eddd85f89b59b8af782fb"
+    },
+    {
+      "path": "tests/corpus/simple/MFI.cif",
+      "sha256": "095009e9c0a35a3e40807269e68b2b0d77ec7dc3dbf3d5d27e97fe806b1e3446"
+    },
+    {
+      "path": "tests/corpus/simple/SOD.cif",
+      "sha256": "358a483dfc8247a415e38499640e34ee7fa880b38d7b79169d92dee7e9740bc8"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "geometric_repeatability": 1e-06
+  },
+  "cases": [
+    {
+      "name": "HKUST-1",
+      "file": "tests/corpus/prepared/HKUST-1.cif",
+      "kind": "mof",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 1500.0,
+        "bet_doi": "10.1039/d1ta08021k",
+        "pore_diameter_a": 11.3,
+        "pore_kind": "lcd",
+        "pore_doi": "10.1039/d1ta08021k"
+      },
+      "geometric": {
+        "asa_m2_g": 3905.20544816567,
+        "lcd_a": 11.326631170863989,
+        "pld_a": 6.645001926640264,
+        "void_fraction": 0.22800925925925924,
+        "channel_dimension": 3,
+        "density_g_cm3": 0.8863347682999452
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 1.6034702987771134,
+        "pore_relative": 0.0023567407844237095
+      }
+    },
+    {
+      "name": "MOF-5",
+      "file": "tests/corpus/prepared/MOF-5.cif",
+      "kind": "mof",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 3800.0,
+        "bet_doi": "10.1021/ja076877g",
+        "pore_diameter_a": 15.0,
+        "pore_kind": "lcd",
+        "pore_doi": "10.1016/j.micromeso.2013.11.015"
+      },
+      "geometric": {
+        "asa_m2_g": 6682.723435291543,
+        "lcd_a": 15.061933823904457,
+        "pld_a": 8.05679991831973,
+        "void_fraction": 0.4097222222222222,
+        "channel_dimension": 3,
+        "density_g_cm3": 0.5938119981706116
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 0.7586114303398798,
+        "pore_relative": 0.004128921593630489
+      }
+    },
+    {
+      "name": "ZIF-8",
+      "file": "tests/corpus/prepared/ZIF-8.cif",
+      "kind": "mof",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 1630.0,
+        "bet_doi": "10.1073/pnas.0602439103",
+        "pore_diameter_a": 11.6,
+        "pore_kind": "lcd",
+        "pore_doi": "10.1073/pnas.0602439103"
+      },
+      "geometric": {
+        "asa_m2_g": 2458.9149329639426,
+        "lcd_a": 11.701043353580083,
+        "pld_a": 3.2488015029256925,
+        "void_fraction": 0.17300000000000001,
+        "channel_dimension": 0,
+        "density_g_cm3": 0.9391656778192696
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 0.5085367686895353,
+        "pore_relative": 0.008710633929317518
+      }
+    },
+    {
+      "name": "UiO-66",
+      "file": "tests/corpus/prepared/UiO-66.cif",
+      "kind": "mof",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 1250.0,
+        "bet_doi": "10.1039/d1ta08021k",
+        "pore_diameter_a": 8.7,
+        "pore_kind": "lcd",
+        "pore_doi": "10.1039/d1ta08021k"
+      },
+      "geometric": {
+        "asa_m2_g": 1497.3529350702158,
+        "lcd_a": 8.483070533270054,
+        "pld_a": 3.1382764864107173,
+        "void_fraction": 0.079,
+        "channel_dimension": 0,
+        "density_g_cm3": 1.237783184268719
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 0.19788234805617266,
+        "pore_relative": -0.024934421463212154
+      }
+    },
+    {
+      "name": "MOF-74",
+      "file": "tests/corpus/prepared/MOF-74.cif",
+      "kind": "mof",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 1580.0,
+        "bet_doi": "10.1039/d1ta08021k",
+        "pore_diameter_a": 11.8,
+        "pore_kind": "lcd",
+        "pore_doi": "10.1039/d1ta08021k"
+      },
+      "geometric": {
+        "asa_m2_g": 4661.20599447632,
+        "lcd_a": 11.569459451654474,
+        "pld_a": 10.462142555884657,
+        "void_fraction": 0.244,
+        "channel_dimension": 3,
+        "density_g_cm3": 1.2269003770040077
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 1.950130376250835,
+        "pore_relative": -0.01953733460555311
+      }
+    },
+    {
+      "name": "MOF-808",
+      "file": "tests/corpus/prepared/MOF-808.cif",
+      "kind": "mof",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 2040.0,
+        "bet_doi": "10.1039/d1ta08021k",
+        "pore_diameter_a": 19.9,
+        "pore_kind": "lcd",
+        "pore_doi": "10.1039/d1ta08021k"
+      },
+      "geometric": {
+        "asa_m2_g": 3443.5307563706774,
+        "lcd_a": 18.017170547296203,
+        "pld_a": 9.785409142439626,
+        "void_fraction": 0.4313047018115204,
+        "channel_dimension": 3,
+        "density_g_cm3": 0.8395453649384071
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 0.6880052727307242,
+        "pore_relative": -0.09461454536199977
+      }
+    },
+    {
+      "name": "MFI",
+      "file": "tests/corpus/simple/MFI.cif",
+      "kind": "zeolite",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 393.0,
+        "bet_doi": "10.21926/cr.2202009",
+        "pore_diameter_a": 5.4,
+        "pore_kind": "pld",
+        "pore_doi": "10.21926/cr.2202009"
+      },
+      "geometric": {
+        "asa_m2_g": 481.9886373292545,
+        "lcd_a": 6.404342895062994,
+        "pld_a": 3.579405002108846,
+        "void_fraction": 0.03024326101249178,
+        "channel_dimension": 0,
+        "density_g_cm3": 1.7977835195745238
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 0.2264341916774924,
+        "pore_relative": -0.33714722183169527
+      }
+    },
+    {
+      "name": "LTA",
+      "file": "tests/corpus/simple/LTA.cif",
+      "kind": "zeolite",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 564.0,
+        "bet_doi": "10.1016/j.surfin.2026.108989",
+        "pore_diameter_a": 4.1,
+        "pore_kind": "pld",
+        "pore_doi": "10.1007/978-3-662-44324-8_1988"
+      },
+      "geometric": {
+        "asa_m2_g": 1486.1845146647315,
+        "lcd_a": 10.555535271996936,
+        "pld_a": 3.6708248981469724,
+        "void_fraction": 0.130859375,
+        "channel_dimension": 3,
+        "density_g_cm3": 1.4364399953186635
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 1.6350789267105168,
+        "pore_relative": -0.10467685411049445
+      }
+    },
+    {
+      "name": "FAU",
+      "file": "tests/corpus/simple/FAU.cif",
+      "kind": "zeolite",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 847.0,
+        "bet_doi": "10.3390/su151511574",
+        "pore_diameter_a": 7.4,
+        "pore_kind": "pld",
+        "pore_doi": "10.1007/978-3-662-44324-8_1988"
+      },
+      "geometric": {
+        "asa_m2_g": 1382.6088487019356,
+        "lcd_a": 10.643403443390262,
+        "pld_a": 6.817005578815378,
+        "void_fraction": 0.1640625,
+        "channel_dimension": 3,
+        "density_g_cm3": 1.3415868875140005
+      },
+      "deviations": {
+        "asa_vs_bet_relative": 0.6323599158228284,
+        "pore_relative": -0.07878302988981385
+      }
+    },
+    {
+      "name": "SOD",
+      "file": "tests/corpus/simple/SOD.cif",
+      "kind": "zeolite",
+      "spacing_a": 1.5,
+      "probe_radius_a": 1.82,
+      "published": {
+        "bet_m2_g": 0.8,
+        "bet_doi": "10.1039/D3CE01012K",
+        "pore_diameter_a": 2.7,
+        "pore_kind": "pld",
+        "pore_doi": "10.1039/D3CE01012K"
+      },
+      "geometric": {
+        "asa_m2_g": 0.0,
+        "lcd_a": 0.9237589745057999,
+        "pld_a": 0.23750019073486328,
+        "void_fraction": 0.0,
+        "channel_dimension": 0,
+        "density_g_cm3": 2.302260454113001
+      },
+      "deviations": {
+        "asa_vs_bet_relative": -1.0,
+        "pore_relative": -0.912036966394495
+      }
+    }
+  ]
+}

@@ -29,6 +29,8 @@
 pub mod calculator;
 pub mod charges;
 pub mod elastic;
+mod elastic_stability;
+mod elastic_strain;
 pub mod external;
 pub mod md;
 pub mod optimize;
@@ -54,7 +56,12 @@ pub use charges::{
     ChargeOptions, Charges, EwaldOptions, EwaldResult, apply_charges, eeq_charges, eqeq_charges,
     ewald_energy, ewald_energy_forces, qeq_charges,
 };
-pub use elastic::{ElasticOptions, ElasticTensor, deformation_set, elastic_tensor};
+pub use elastic::{
+    ElasticOptions, ElasticTensor, ElasticTensorOptions, deformation_set, elastic_tensor,
+    elastic_tensor_with_options, reduced_deformation_set,
+};
+pub use elastic_stability::{BornCriterion, BornStability};
+pub use elastic_strain::symmetry_reduced_deformation_set;
 pub use external::{
     BOHR_TO_ANGSTROM, DftbCalculator, DftbOptions, EngineKind, EngineResult, EngineRunOptions,
     EngineRunStatus, EngineStatus, HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM, HARTREE_PER_BOHR3_TO_GPA,
@@ -90,12 +97,13 @@ pub use vibrations::{
     BornCharges, Broadening, CM_PER_SQRT_EV_PER_A2_AMU, CM_TO_EV, DEFAULT_HESSIAN_STEP,
     DEFAULT_IR_FWHM, DEFAULT_IR_STEP, DEFAULT_RAMAN_FWHM, DEFAULT_RAMAN_STEP, DisplacementMode,
     DosOptions, Hessian, HessianOptions, IMAGINARY_BELOW_CM, InelasticNeutronDos, IrOptions,
-    IrPeak, IrSpectrum, MAX_IR_POINTS, MAX_RAMAN_POINTS, NeutronWeights, PhononDos, PhononOptions,
-    PhononResult, QhaFreeEnergy, QhaPoint, QhaResult, RamanOptions, RamanPeak, RamanSpectrum,
-    RamanTensorSet, TensorFile, ThermoOptions, ThermoResult, VibrationalModes,
-    ZERO_MODE_TOLERANCE_CM, hessian, ideal_gas_thermochemistry, inelastic_neutron_dos, ir_spectrum,
-    ir_spectrum_with_born, mode_neutron_weights, parse_tensor_file, phonon_dos, phonons,
-    powder_average, quasi_harmonic_free_energy, raman_spectrum, thermochemistry, vibrational_modes,
+    IrPeak, IrSpectrum, MAX_IR_POINTS, MAX_RAMAN_POINTS, ModeActivity, NeutronWeights, PhononDos,
+    PhononOptions, PhononResult, QhaFreeEnergy, QhaPoint, QhaResult, RamanOptions, RamanPeak,
+    RamanSpectrum, RamanTensorSet, SelectionRules, TensorFile, ThermoOptions, ThermoResult,
+    VibrationalModes, ZERO_MODE_TOLERANCE_CM, hessian, ideal_gas_thermochemistry,
+    inelastic_neutron_dos, ir_spectrum, ir_spectrum_with_born, mode_neutron_weights,
+    parse_tensor_file, phonon_dos, phonons, powder_average, quasi_harmonic_free_energy,
+    raman_spectrum, selection_rules, thermochemistry, vibrational_modes,
 };
 
 /// Errors returned by force-field operations.

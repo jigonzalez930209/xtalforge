@@ -116,7 +116,7 @@ pub fn select_batch(
     Ok(selected)
 }
 
-/// Greedy farthest-point selection, seeded by the highest uncertainty.
+/// Greedy farthest-point selection, seeded by the first candidate.
 #[must_use]
 pub fn farthest_point(features: &[Vec<f64>], batch: usize) -> Vec<usize> {
     if features.is_empty() || batch == 0 {

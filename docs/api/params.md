@@ -21,7 +21,10 @@ let set = ParamSet::new().with_param(ParamSpec {
 `ParamType` is `Integer`, `Float`, `Boolean`, `Choice`, `Text`, `Vector3` or
 `Path`. `validate` checks one value, `set` validates before storing,
 `check_required` reports missing required parameters and `schema` returns a
-JSON-schema-like object with the defaults and help text.
+JSON Schema draft 2020-12 object with the defaults and help text. Integer and
+float bounds use `minimum`/`maximum`; a `Choice` is a string with `enum`; a
+`Vector3` is a three-number array. The Python test validates every preset
+schema with `jsonschema`.
 
 `PRESET_NAMES` lists the built-in sets and `presets()` returns each name with
 its `ParamSet`; `preset(name)` returns one. `ParamSet::to_json`/`from_json`

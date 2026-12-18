@@ -33,6 +33,32 @@ fn temp_dir(name: &str) -> PathBuf {
 }
 
 #[test]
+fn mof_database_read_reports_core_entries() {
+    let directory = temp_dir("mof-db");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/external/core_mof/ABAVIJ_clean_pacman.cif");
+    std::fs::copy(source, directory.join("ABAVIJ_clean_pacman.cif")).expect("copy CIF");
+    let output = run(&[
+        "--json",
+        "mof",
+        "database",
+        "read",
+        &directory.to_string_lossy(),
+    ]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let entries = value["entries"].as_array().expect("entries");
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries[0]["id"], "ABAVIJ_clean_pacman");
+    assert_eq!(value["info"]["entries"], 1);
+    let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
 fn formats_lists_the_registry() {
     let output = run(&["--json", "formats"]);
     assert!(output.status.success());
@@ -52,7 +78,18 @@ fn params_prints_a_schema() {
     let output = run(&["--json", "params", "symmetry"]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(
+        value["$schema"],
+        "https://json-schema.org/draft/2020-12/schema"
+    );
     assert_eq!(value["properties"]["symprec"]["type"], "number");
+    assert_eq!(value["properties"]["symprec"]["minimum"], 1e-6);
+    let output = run(&["--json", "params", "uff"]);
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(
+        value["properties"]["parameter_set"]["enum"],
+        serde_json::json!(["uff", "uff4mof", "uff4mof-ii"])
+    );
     let output = run(&["--json", "params"]);
     assert!(output.status.success());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
@@ -72,6 +109,20 @@ fn project_round_trip_through_the_cli() {
     ]);
     assert!(output.status.success());
     assert!(archive.exists());
+    let first = std::fs::read(&archive).expect("archive bytes");
+    let second_archive = directory.join("si-again.xtalproj");
+    let output = run(&[
+        "--json",
+        "project",
+        "pack",
+        &corpus("simple/Si.cif"),
+        &second_archive.to_string_lossy(),
+    ]);
+    assert!(output.status.success());
+    assert_eq!(
+        first,
+        std::fs::read(&second_archive).expect("second archive")
+    );
 
     let output = run(&["--json", "project", "info", &archive.to_string_lossy()]);
     assert!(output.status.success());
@@ -205,4 +256,92 @@ fn analysis_porosity_and_nets() {
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
     assert!(value["cell_volume"].as_f64().expect("volume") > 0.0);
     assert!(value["surface_area"].as_f64().expect("area") >= 0.0);
+    assert_eq!(
+        value["pore_limiting_diameter"],
+        value["pore_limiting_diameter_voxel"]
+    );
+    for field in ["di", "df", "dif"] {
+        assert!(
+            value[field].as_f64().is_some_and(f64::is_finite),
+            "missing {field}"
+        );
+    }
+    for field in [
+        "mc_accessible_surface_area",
+        "mc_asa_per_mass",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+        "mc_pov_per_mass",
+    ] {
+        assert!(
+            value[field].as_f64().is_some_and(f64::is_finite),
+            "missing {field}"
+        );
+    }
+    assert!(
+        (0..=3).contains(
+            &value["zeo_channel_dimension"]
+                .as_u64()
+                .expect("channel dimension")
+        )
+    );
+    assert!(
+        value["mc_probe_occupiable_volume"].as_f64().expect("POAV")
+            >= value["mc_accessible_volume"].as_f64().expect("AV")
+    );
+}
+
+#[test]
+fn render_is_deterministic_and_matches_the_golden() {
+    let directory = temp_dir("render");
+    let first = directory.join("first.png");
+    let second = directory.join("second.png");
+    for path in [&first, &second] {
+        let output = run(&[
+            "render",
+            &corpus("simple/NaCl.cif"),
+            "--format",
+            "png",
+            "--width",
+            "320",
+            "--height",
+            "240",
+            "--out",
+            &path.to_string_lossy(),
+        ]);
+        assert!(
+            output.status.success(),
+            "stderr: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    let first_bytes = std::fs::read(&first).expect("first render");
+    assert_eq!(first_bytes, std::fs::read(&second).expect("second render"));
+    let golden =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/reference/core/render/nacl.png");
+    assert_eq!(first_bytes, std::fs::read(golden).expect("golden render"));
+    std::fs::remove_dir_all(&directory).unwrap();
+}
+
+#[test]
+fn analysis_nets_and_overlay_run() {
+    let directory = temp_dir("nets");
+    let cgd = directory.join("pcu.cgd");
+    std::fs::write(
+        &cgd,
+        "CRYSTAL\nNAME pcu\nGROUP P1\nNODE A 6 0 0 0\nNODE B 6 0.5 0 0\n\
+         EDGE 0 0 0 0.5 0 0\nEND\n",
+    )
+    .expect("CGD");
+    let output = run(&["--json", "analysis", "nets", cgd.to_str().expect("utf8")]);
+    assert!(output.status.success());
+    let nets: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(nets["entries"].as_array().map(Vec::len), Some(1));
+    assert_eq!(nets["entries"][0]["name"], "pcu");
+
+    let output = run(&["--json", "analysis", "overlay", cgd.to_str().expect("utf8")]);
+    assert!(output.status.success());
+    let overlay: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(overlay["sites"].as_array().map(Vec::len), Some(2));
+    let _ = std::fs::remove_dir_all(&directory);
 }

@@ -109,15 +109,14 @@ pub fn scale_to_density(structure: &Structure, density: f64) -> Result<Structure
         )));
     }
     let mass = structure.cell_mass()?;
-    let volume = mass / (density * 0.602_214_076_9);
+    let volume = mass * 1.660_539_066_60 / density;
     scale_to_volume(structure, volume)
 }
 
 /// Options for [`rattle`].
 #[derive(Debug, Clone, PartialEq)]
 pub struct RattleOptions {
-    /// Gaussian standard deviation in Angstrom (or the maximum norm when
-    /// `bounded` is set).
+    /// RMS displacement in Angstrom (the fixed norm when `bounded` is set).
     pub amplitude: f64,
     /// Explicit seed for the deterministic generator.
     pub seed: u64,
@@ -189,7 +188,7 @@ pub fn rattle(structure: &Structure, options: &RattleOptions) -> Result<RattleRe
                 direction[2] * amplitude,
             ]
         } else {
-            let scale = amplitude * (rng.gaussian() / std::f64::consts::SQRT_2);
+            let scale = amplitude * rng.gaussian();
             let direction = rng.unit_vector();
             [
                 direction[0] * scale,

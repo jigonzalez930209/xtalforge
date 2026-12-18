@@ -31,7 +31,7 @@ writes the new structure back; an invalid command leaves both untouched;
 
 `Document::new(structure)` starts clean. `apply(command, origin)`, `undo`,
 `redo`, `dirty`, `mark_clean`, `structure()`, `selection()` and the atom-group
-methods are the public state. `Origin` is `User`, `Script` or `Agent`.
+methods are the public state. `Origin` is `User`, `Script` or `Agent`. The CLI `script` command applies a JSON command list to a structure through the same document; Python and WASM expose the typed object methods and agent verbs instead, as recorded in the parity exceptions.
 
 ## Catalogue
 
@@ -53,7 +53,10 @@ methods are the public state. `Origin` is `User`, `Script` or `Agent`.
 owns the atom groups for `Document`.
 
 Every command is tested for apply and undo; invalid indices and values return
-`Error::InvalidInput`.
+`Error::InvalidInput`. The model-based test `tests/model_undo.rs` runs 24
+seeded sequences of 24 mixed atom, bond, cell and whole-structure commands on
+a document with an explicit bond, then undoes every applied step to the exact
+initial structure and redoes every step to the final structure.
 
 `merge_duplicates(structure, tolerance)` collapses sites closer than the
 tolerance after the P1 expansion and remaps explicit bond images; the

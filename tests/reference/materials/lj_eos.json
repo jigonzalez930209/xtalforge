@@ -1,0 +1,152 @@
+{
+  "generator": "scripts/reference/materials/lj_eos.py",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "command": "python scripts/reference/materials/lj_eos.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "critical_absolute": 0.001,
+    "pressure_relative": 1e-10
+  },
+  "cases": [
+    {
+      "name": "johnson-1993",
+      "critical": {
+        "density": 0.3099974932031943,
+        "temperature": 1.3130000568181337,
+        "pressure": 0.12993537685693418
+      },
+      "points": [
+        {
+          "density": 0.05,
+          "temperature": 0.8,
+          "pressure": 0.02457895225663457
+        },
+        {
+          "density": 0.2,
+          "temperature": 0.8,
+          "pressure": -0.05305638941134477
+        },
+        {
+          "density": 0.4,
+          "temperature": 0.8,
+          "pressure": -0.23709736914966928
+        },
+        {
+          "density": 0.6,
+          "temperature": 0.8,
+          "pressure": -0.6546640845654292
+        },
+        {
+          "density": 0.8,
+          "temperature": 0.8,
+          "pressure": 0.017725536336947734
+        },
+        {
+          "density": 0.05,
+          "temperature": 1.0,
+          "pressure": 0.03717890718931394
+        },
+        {
+          "density": 0.2,
+          "temperature": 1.0,
+          "pressure": 0.023265185816940148
+        },
+        {
+          "density": 0.4,
+          "temperature": 1.0,
+          "pressure": -0.11291000381730565
+        },
+        {
+          "density": 0.6,
+          "temperature": 1.0,
+          "pressure": -0.268782123939036
+        },
+        {
+          "density": 0.8,
+          "temperature": 1.0,
+          "pressure": 1.0318060208093085
+        },
+        {
+          "density": 0.05,
+          "temperature": 1.2,
+          "pressure": 0.049008369331736176
+        },
+        {
+          "density": 0.2,
+          "temperature": 1.2,
+          "pressure": 0.0897026551054591
+        },
+        {
+          "density": 0.4,
+          "temperature": 1.2,
+          "pressure": 0.040829471494525815
+        },
+        {
+          "density": 0.6,
+          "temperature": 1.2,
+          "pressure": 0.14579186751368978
+        },
+        {
+          "density": 0.8,
+          "temperature": 1.2,
+          "pressure": 1.9646462627551229
+        },
+        {
+          "density": 0.05,
+          "temperature": 1.5,
+          "pressure": 0.06615184074515189
+        },
+        {
+          "density": 0.2,
+          "temperature": 1.5,
+          "pressure": 0.18272509012763866
+        },
+        {
+          "density": 0.4,
+          "temperature": 1.5,
+          "pressure": 0.28852238871820196
+        },
+        {
+          "density": 0.6,
+          "temperature": 1.5,
+          "pressure": 0.7684139307758914
+        },
+        {
+          "density": 0.8,
+          "temperature": 1.5,
+          "pressure": 3.2796084178931784
+        },
+        {
+          "density": 0.05,
+          "temperature": 2.0,
+          "pressure": 0.09406158563442818
+        },
+        {
+          "density": 0.2,
+          "temperature": 2.0,
+          "pressure": 0.3310887101435867
+        },
+        {
+          "density": 0.4,
+          "temperature": 2.0,
+          "pressure": 0.7090736800944979
+        },
+        {
+          "density": 0.6,
+          "temperature": 2.0,
+          "pressure": 1.766752349124481
+        },
+        {
+          "density": 0.8,
+          "temperature": 2.0,
+          "pressure": 5.311741196555486
+        }
+      ]
+    }
+  ]
+}

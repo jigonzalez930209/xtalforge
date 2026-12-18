@@ -127,7 +127,8 @@ pub fn find_guest(name: &str) -> Result<Guest, Error> {
         .ok_or_else(|| Error::InvalidInput(format!("unknown guest {name:?}")))
 }
 
-/// Builds the UFF host parameters and EQeq charges plus the TraPPE guests.
+/// Builds the UFF host parameters and EQeq charges plus the embedded guests
+/// (TraPPE CO2, N2, CH4, H2 and SPC/E water).
 ///
 /// # Errors
 ///
@@ -152,8 +153,8 @@ pub fn force_field(structure: &Structure) -> Result<HostGuestForceField, Error> 
         hosts.push(HostAtom {
             frac: atom.frac,
             element: atom.element.clone(),
-            sigma: params.x1,
-            epsilon_k: params.d1 * 0.043_364_1 / KB_EV,
+            sigma: 2.0 * params.vdw_radius,
+            epsilon_k: params.vdw_energy * 0.043_364_1 / KB_EV,
             charge: charges.get(index).copied().unwrap_or(0.0),
         });
     }
@@ -182,15 +183,56 @@ pub(crate) fn guest_by_name<'a>(
         .ok_or_else(|| Error::InvalidInput(format!("unknown guest {name:?}")))
 }
 
-fn minimum_image(delta: [f64; 3], matrix: [[f64; 3]; 3]) -> f64 {
-    let mut best = f64::INFINITY;
-    for i in -1..=1 {
-        for j in -1..=1 {
-            for k in -1..=1 {
+/// Largest host-guest and guest-guest distance in Angstrom.
+pub(crate) const CUTOFF: f64 = 15.0;
+
+/// Calls `visit` with the distance of every periodic image inside `cutoff`.
+///
+/// A minimum-image lookup returns only one copy of each atom. When the
+/// cutoff is wider than the cell's inscribed sphere, as in a primitive small
+/// cell with a 15 A cutoff, the sum must include every periodic image inside
+/// the cutoff; this matches RASPA's direct summation.
+pub(crate) fn for_each_image_distance(
+    delta: [f64; 3],
+    matrix: [[f64; 3]; 3],
+    inverse: [[f64; 3]; 3],
+    cutoff: f64,
+    mut visit: impl FnMut(f64),
+) {
+    let wrapped = [
+        delta[0] - delta[0].round(),
+        delta[1] - delta[1].round(),
+        delta[2] - delta[2].round(),
+    ];
+    let mut bounds = [0.0_f64; 3];
+    for (axis, bound) in bounds.iter_mut().enumerate() {
+        let norm = (inverse[0][axis] * inverse[0][axis]
+            + inverse[1][axis] * inverse[1][axis]
+            + inverse[2][axis] * inverse[2][axis])
+            .sqrt();
+        *bound = cutoff * norm;
+    }
+    let ranges = [
+        (
+            (-bounds[0] - wrapped[0]).ceil() as i64,
+            (bounds[0] - wrapped[0]).floor() as i64,
+        ),
+        (
+            (-bounds[1] - wrapped[1]).ceil() as i64,
+            (bounds[1] - wrapped[1]).floor() as i64,
+        ),
+        (
+            (-bounds[2] - wrapped[2]).ceil() as i64,
+            (bounds[2] - wrapped[2]).floor() as i64,
+        ),
+    ];
+    for i in ranges[0].0..=ranges[0].1 {
+        for j in ranges[1].0..=ranges[1].1 {
+            for k in ranges[2].0..=ranges[2].1 {
                 let shift = [
-                    delta[0] + f64::from(i),
-                    delta[1] + f64::from(j),
-                    delta[2] + f64::from(k),
+                    wrapped[0] + i as f64,
+                    wrapped[1] + j as f64,
+                    wrapped[2] + k as f64,
                 ];
                 let cart = [
                     shift[0] * matrix[0][0] + shift[1] * matrix[1][0] + shift[2] * matrix[2][0],
@@ -198,14 +240,15 @@ fn minimum_image(delta: [f64; 3], matrix: [[f64; 3]; 3]) -> f64 {
                     shift[0] * matrix[0][2] + shift[1] * matrix[1][2] + shift[2] * matrix[2][2],
                 ];
                 let distance = (cart[0] * cart[0] + cart[1] * cart[1] + cart[2] * cart[2]).sqrt();
-                best = best.min(distance);
+                if distance <= cutoff {
+                    visit(distance);
+                }
             }
         }
     }
-    best
 }
 
-fn rotation(angles: [f64; 3]) -> [[f64; 3]; 3] {
+pub(crate) fn rotation(angles: [f64; 3]) -> [[f64; 3]; 3] {
     let (sin_x, cos_x) = angles[0].sin_cos();
     let (sin_y, cos_y) = angles[1].sin_cos();
     let (sin_z, cos_z) = angles[2].sin_cos();
@@ -227,7 +270,7 @@ fn multiply(first: [[f64; 3]; 3], second: [[f64; 3]; 3]) -> [[f64; 3]; 3] {
     result
 }
 
-fn apply(matrix: [[f64; 3]; 3], point: [f64; 3]) -> [f64; 3] {
+pub(crate) fn apply(matrix: [[f64; 3]; 3], point: [f64; 3]) -> [f64; 3] {
     [
         matrix[0][0] * point[0] + matrix[0][1] * point[1] + matrix[0][2] * point[2],
         matrix[1][0] * point[0] + matrix[1][1] * point[1] + matrix[1][2] * point[2],
@@ -281,16 +324,21 @@ pub fn guest_energy(
                 guest_frac[1] - host.frac[1],
                 guest_frac[2] - host.frac[2],
             ];
-            let distance = minimum_image(delta, force_field.matrix);
-            if distance > 15.0 {
-                continue;
-            }
             let sigma = 0.5 * (atom.sigma + host.sigma);
             let epsilon = (atom.epsilon_k * host.epsilon_k).sqrt();
-            let ratio = sigma / distance.max(1e-6);
-            let ratio6 = ratio.powi(6);
-            energy += 4.0 * epsilon * (ratio6 * ratio6 - ratio6) * KB_EV;
-            energy += 14.399_645_478_6 * atom.charge * host.charge / distance.max(1e-6);
+            for_each_image_distance(
+                delta,
+                force_field.matrix,
+                force_field.inverse,
+                CUTOFF,
+                |distance| {
+                    let distance = distance.max(1e-6);
+                    let ratio = sigma / distance;
+                    let ratio6 = ratio.powi(6);
+                    energy += 4.0 * epsilon * (ratio6 * ratio6 - ratio6) * KB_EV;
+                    energy += 14.399_645_478_6 * atom.charge * host.charge / distance;
+                },
+            );
         }
     }
     energy
@@ -302,8 +350,14 @@ pub fn lennard_jones(sigma_a: f64, epsilon_a: f64, sigma_b: f64, epsilon_b: f64)
     (0.5 * (sigma_a + sigma_b), (epsilon_a * epsilon_b).sqrt())
 }
 
+mod gcmc;
 mod mc;
+mod raspa;
+mod screening;
+pub use gcmc::{GcmcOptions, Isotherm, IsothermPoint, gcmc_isotherm, gcmc_isotherm_with_control};
 pub use mc::{
-    EnergyGrid, GcmcOptions, Isotherm, IsothermPoint, RaspaFiles, WidomOptions, WidomResult,
-    energy_grid, gcmc_isotherm, raspa_input, widom_insertion,
+    EnergyGrid, WidomOptions, WidomResult, energy_grid, widom_insertion,
+    widom_insertion_with_control,
 };
+pub use raspa::{RaspaFiles, raspa_input};
+pub use screening::henry_screening;

@@ -29,7 +29,7 @@ validates it.
 | `symmetry::subgroups` | [Symmetry](./symmetry) | subgroup enumeration and lowering |
 | `symmetry::brillouin`, `kpath` | [Symmetry](./symmetry) | Bravais/k-path golden |
 | `ff::uff` | [UFF and UFF4MOF](./uff) | sci-form and tmQM |
-| `ff::charges` | [Charges and electrostatics](./charges) | EQeq authors' MOF-5 |
+| `ff::charges` | [Charges and electrostatics](./charges) | Open Babel QEq, dftd4 EEQ and EQeq authors' 18 CoRE MOF frameworks |
 | `ff::optimize`, `scan`, `eos` | [Optimization, scans and EOS](./optimization) | analytic minima and scans |
 | `ff::vibrations` | [Vibrations and thermodynamics](./vibrations) | analytic Hessian |
 | `ff::prepare` | [Preparation](./prepare) | pipeline steps and reports |
@@ -42,10 +42,10 @@ validates it.
 | `analysis::nets`, `rcsr`, `merge`, `overlay`, `pareto` | [Nets and RCSR](./nets) | full RCSR index build |
 | `analysis::zeo` | [Analysis](./analysis) | recorded Zeo++ output |
 | `analysis::indexing` | [Powder indexing](./indexing) | golden M20/F_N |
-| `analysis::lebail`, `pawley` | [Le Bail](./lebail), [Pawley](./pawley) | golden fits and esds |
+| `analysis::lebail`, `pawley` | [Le Bail](./lebail), [Pawley](./pawley) | golden fits, esds and GSAS-II Le Bail/Pawley cross-check |
 | `analysis::rietveld`, `refine` | [Rietveld](./rietveld) | rutile golden |
 | `analysis::extinction`, `automatic` | [Extinction](./extinction), [Powder pipeline](./powder) | class partition and ranking |
-| `analysis::cells`, `instrument` | [Powder pipeline](./powder) | free parameters, Caglioti |
+| `analysis::cells`, `instrument` | [Powder pipeline](./powder) | free parameters, Caglioti and GSAS-II profiles |
 | `build::smiles`, `embed`, `fragments`, `substitute` | [Builders](./builder) | SMILES, fragments, substitution |
 | `build::hydrogens` | [Builders](./builder) | valence and periodic placement |
 | `build::polymer` | [Builders](./builder) | density and determinism |
@@ -63,12 +63,19 @@ validates it.
 
 These are documented subsets, not missing pages:
 
-- The MOF builder ships a curated topology/block set, not the full PORMAKE
-  database.
+- The MOF builder ships the full PORMAKE bundle behind `mof-data` (2,129
+  topologies and 867 blocks) plus the curated default subset; the conversion
+  drops self-loop edges the quotient builder cannot express
+  (`docs/roadmap/index.md`, "Known subsets").
 - The RCSR index has 22 unkeyed entries of 2,931.
 - The phonon q-mesh and preparation-step list are the subsets recorded in
   `docs/roadmap/index.md`.
 - ORB-v3 and MatterSim run through ASE but have no recorded golden comparison;
   MACE does.
-- The external engine launchers are tested with simulated executables; the
-  in-process xTB methods use `sci-form`.
+- The external engine launchers are tested with scripted executables and the
+  recorded 29-case DFTB+ 25.1 / xTB 6.8.0 fixture (Task 24.7.8); the live
+  binaries and `mio` Slater-Koster files are not redistributed, so a live
+  rerun stays an optional host check.
+- The 2026-11-17 full-archive campaign numbers are historical; the committed
+  drivers under `scripts/reference/campaign/` currently reproduce the 17-CIF
+  corpus summary, and the full CoRE/QMOF/tmQM reruns remain Task 24.0.7.

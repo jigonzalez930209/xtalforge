@@ -142,11 +142,16 @@ pub fn write_poscar(structure: &Structure) -> Result<String, Error> {
             .collect::<Vec<_>>()
             .join(" ")
     ));
-    for atom in &p1.atoms {
-        out.push_str(&format!(
-            "{:.10} {:.10} {:.10}\n",
-            atom.frac[0], atom.frac[1], atom.frac[2]
-        ));
+    for element in &species {
+        for atom in &p1.atoms {
+            if &atom.element != element {
+                continue;
+            }
+            out.push_str(&format!(
+                "{:.10} {:.10} {:.10}\n",
+                atom.frac[0], atom.frac[1], atom.frac[2]
+            ));
+        }
     }
     Ok(out)
 }

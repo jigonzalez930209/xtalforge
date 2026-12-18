@@ -9,7 +9,9 @@
 
 use std::collections::BTreeSet;
 
-use xtalforge_analysis::{DerivativeOptions, derivative_structures, hnf_supercells};
+use xtalforge_analysis::{
+    DerivativeMode, DerivativeOptions, derivative_structures, hnf_supercells,
+};
 use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
 use xtalforge_symmetry::MatcherOptions;
 
@@ -38,6 +40,7 @@ fn options() -> DerivativeOptions {
         max_structures: 16,
         max_candidates: 10_000,
         concentration_tolerance: 1e-6,
+        mode: xtalforge_analysis::DerivativeMode::Occupancy,
         matrices: Vec::new(),
         matcher: MatcherOptions {
             ltol: 0.05,
@@ -151,4 +154,117 @@ fn a_structure_without_disorder_is_rejected() {
         .build()
         .unwrap();
     assert!(derivative_structures(&ordered, &options()).is_err());
+}
+
+fn fcc_binary() -> Structure {
+    StructureBuilder::new(
+        "fcc binary",
+        Lattice::new([[0.5, 0.5, 0.0], [0.0, 0.5, 0.5], [0.5, 0.0, 0.5]]).unwrap(),
+    )
+    .site(
+        Site::new("Na1", "Na", [0.0, 0.0, 0.0])
+            .unwrap()
+            .with_occupancy(0.5)
+            .unwrap(),
+    )
+    .site(
+        Site::new("K1", "K", [0.0, 0.0, 0.0])
+            .unwrap()
+            .with_occupancy(0.5)
+            .unwrap(),
+    )
+    .build()
+    .unwrap()
+}
+
+#[test]
+fn labeling_modes_follow_enumlib_conventions() {
+    let structure = fcc_binary();
+    let base = DerivativeOptions {
+        min_index: 1,
+        max_index: 3,
+        max_structures: 1000,
+        max_candidates: 1_000_000,
+        ..DerivativeOptions::default()
+    };
+    let part = derivative_structures(
+        &structure,
+        &DerivativeOptions {
+            mode: DerivativeMode::Part,
+            ..base.clone()
+        },
+    )
+    .unwrap();
+    assert_eq!(part.len(), 5, "fcc binary part counts 0+2+3");
+    assert!(part.iter().all(
+        |derivative| derivative.decoration.contains(&"Na".to_owned())
+            && derivative.decoration.contains(&"K".to_owned())
+    ));
+    let full = derivative_structures(
+        &structure,
+        &DerivativeOptions {
+            mode: DerivativeMode::Full,
+            ..base
+        },
+    )
+    .unwrap();
+    assert_eq!(full.len(), 10, "fcc binary full counts 2+2+6");
+    assert!(
+        full.iter()
+            .any(|derivative| derivative.decoration.iter().all(|species| species == "Na"))
+    );
+    assert_eq!(DerivativeMode::parse("part").unwrap(), DerivativeMode::Part);
+    assert_eq!(DerivativeMode::Full.name(), "full");
+    assert!(DerivativeMode::parse("other").is_err());
+}
+
+#[test]
+fn part_mode_requires_a_common_species_set() {
+    let structure = StructureBuilder::new("mixed", Lattice::cubic(4.0).unwrap())
+        .site(
+            Site::new("Na1", "Na", [0.0, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .site(
+            Site::new("K1", "K", [0.0, 0.0, 0.0])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .site(
+            Site::new("Li1", "Li", [0.5, 0.5, 0.5])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .site(
+            Site::new("Mg1", "Mg", [0.5, 0.5, 0.5])
+                .unwrap()
+                .with_occupancy(0.5)
+                .unwrap(),
+        )
+        .build()
+        .unwrap();
+    let part = derivative_structures(
+        &structure,
+        &DerivativeOptions {
+            min_index: 1,
+            max_index: 1,
+            mode: DerivativeMode::Part,
+            ..DerivativeOptions::default()
+        },
+    );
+    assert!(part.is_err());
+    let full = derivative_structures(
+        &structure,
+        &DerivativeOptions {
+            min_index: 1,
+            max_index: 1,
+            mode: DerivativeMode::Full,
+            ..DerivativeOptions::default()
+        },
+    );
+    assert!(full.is_ok());
 }

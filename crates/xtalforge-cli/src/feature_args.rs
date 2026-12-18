@@ -11,7 +11,7 @@ pub enum FeatureAction {
     Rattle {
         /// Input structure.
         path: String,
-        /// Gaussian standard deviation in Angstrom.
+        /// RMS displacement in Angstrom.
         #[arg(long, default_value_t = 0.05)]
         amplitude: f64,
         /// Deterministic seed.
@@ -74,7 +74,7 @@ pub enum FeatureAction {
         /// Number of intermediate frames.
         #[arg(long, default_value_t = 5)]
         images: u32,
-        /// Output path; a `.xyz` path writes all frames.
+        /// Output path; a `.xyz` or `.xdatcar` path writes all frames.
         #[arg(long)]
         out: Option<String>,
         /// Output format.
@@ -101,6 +101,9 @@ pub enum FeatureAction {
         /// Neighbor cutoff in Angstrom.
         #[arg(long, default_value_t = 6.0)]
         cutoff: f64,
+        /// Comma-separated sphere radii in P1 order; selects radical Voronoi.
+        #[arg(long, value_name = "R1,R2,...")]
+        radii: Option<String>,
     },
     /// Coordination shell and shape measures of one atom.
     Coordination {
@@ -108,7 +111,8 @@ pub enum FeatureAction {
         path: String,
         /// P1 atom index.
         index: usize,
-        /// Strategy: cutoff, voronoi or crystalnn.
+        /// Strategy: cutoff, voronoi, voronoi_exact, crystalnn or
+        /// crystalnn_exact.
         #[arg(long, default_value = "voronoi")]
         strategy: String,
         /// Cutoff in Angstrom.
@@ -323,6 +327,9 @@ pub enum FeatureAction {
         /// Number of swap attempts.
         #[arg(long, default_value_t = 5000)]
         iterations: usize,
+        /// Use the multicomponent multi-sublattice SQS search.
+        #[arg(long)]
+        multicomponent: bool,
         /// Output path.
         #[arg(long)]
         out: Option<String>,
@@ -336,14 +343,14 @@ pub enum FeatureAction {
         film: String,
         /// Substrate structure.
         substrate: String,
-        /// Maximum matrix entry.
-        #[arg(long, default_value_t = 3)]
+        /// Maximum absolute transformation-matrix entry; 0 disables the bound.
+        #[arg(long, default_value_t = 0)]
         max_index: i32,
         /// Maximum matched area in square Angstrom.
-        #[arg(long, default_value_t = 200.0)]
+        #[arg(long, default_value_t = 400.0)]
         max_area: f64,
         /// Maximum relative length mismatch.
-        #[arg(long, default_value_t = 0.05)]
+        #[arg(long, default_value_t = 0.03)]
         tolerance: f64,
     },
     /// Stack a film slab on a substrate slab.
@@ -375,6 +382,18 @@ pub enum FeatureAction {
         /// Applied engineering strain.
         #[arg(long, default_value_t = 0.005)]
         strain: f64,
+        /// Relax the internal coordinates in every strained cell.
+        #[arg(long)]
+        relax_ions: bool,
+        /// Use all six Voigt strains instead of the symmetry-reduced set.
+        #[arg(long)]
+        no_symmetry_reduce: bool,
+        /// Force tolerance of the internal relaxation in eV/Angstrom.
+        #[arg(long, default_value_t = 1e-3)]
+        force_tolerance: f64,
+        /// Maximum optimizer steps per strained cell.
+        #[arg(long, default_value_t = 200)]
+        max_steps: usize,
     },
     /// Equation-of-state fits from energy-volume points.
     Eos {
@@ -416,5 +435,8 @@ pub enum FeatureAction {
         /// Maximum number of structures.
         #[arg(long, default_value_t = 8)]
         max: usize,
+        /// Labeling convention: occupancy, full or part.
+        #[arg(long, default_value = "occupancy")]
+        mode: String,
     },
 }

@@ -91,14 +91,46 @@ points are fractional reciprocal coordinates; multiplying by the user's
 reciprocal basis (with `2 pi`) gives the Cartesian `k` axis, and the cumulative
 distance is the path abscissa.
 
+The rhombohedral points depend on the rhombohedral angle, so hR is computed
+from the actual primitive or conventional hexagonal cell (RHL1 below 90
+degrees, RHL2 above) instead of the fixed table entry. Path labels ending in a
+digit (`B1`, `P1`, `S1`, ...) are parsed as one label. The ASE `oC` entry is
+used for moyo's `oS` Bravais class. The aP, mC, mP and tI tables are still
+fixed to their reference cells; their points are not general for other cell
+parameters and differ from pymatgen's cell-dependent paths (Task 24.3.6).
+
 ## Molecular point groups
 
 The detector takes a non-collinear pair of atom vectors as a frame, maps it
 onto every pair with the same element pattern and both normal orientations,
-and keeps the rotations that permute the molecule. Proper rotations, mirrors
-and the inversion are counted and mapped to a Schoenflies symbol. The table
-covers the common crystallographic and molecular groups; linear molecules and
-groups outside the table are rejected.
+and keeps the rotations that permute the molecule. The pair test uses the
+perpendicular distance `|v_i x v_j| / max(|v_i|, |v_j|)`, so a small bent
+molecule at a 0.3 A tolerance is not mistaken for a collinear one. Candidate
+rotations that are closer than a radius-scaled threshold are deduplicated so
+noisy fullerene coordinates do not inflate the group order. Proper rotations,
+mirrors and the inversion are counted and mapped to a Schoenflies symbol; a
+mirror is an improper operation of order two, not merely a trace near one. The
+table covers the common crystallographic and molecular groups including `Ih`
+(C60); groups outside the table are rejected.
+
+A molecule whose atoms lie on one line within the tolerance is classified
+without building a finite operation list: `D*h` (`D∞h`) when every atom has an
+identical element at its inverted position, otherwise `C*v` (`C∞v`). Those
+infinite groups report zero operation counts and the finite operation-list
+APIs reject them. Validation covers 17 molecules: 12 NIST CCCBDB Release 22
+experimental geometries with per-molecule citations, RDKit BDC/BTC/porphine,
+analytic staggered ferrocene and ideal truncated-icosahedron C60, all matching
+pymatgen `PointGroupAnalyzer` exactly.
+
+## Layer groups
+
+`layer_groups` exposes the 80 layer groups and their 116 Hall settings with
+the general-position operations and Wyckoff labels from moyo. Pyxtal 1.1.5 is
+the reference for the symbols, operation sets and Wyckoff multiplicities; three
+groups (52, 62 and 64) differ by an origin/setting alias that is recorded in
+`tests/reference/symmetry/layers.json`. `detect_layer_symmetry` is validated on
+all 80 groups by building a two-element general-position layer from the pyxtal
+operations, and on graphene (80), h-BN (78) and a 1H-MoS2 monolayer (72).
 
 ## Reduction
 
@@ -110,7 +142,9 @@ right-handed input. Volume and atom count are preserved by construction.
 ## Brillouin zone
 
 The zone is the intersection of the half-spaces `G . x <= |G|^2 / 2` for the
-reciprocal vectors within the search box. A cube large enough for the most
+reciprocal vectors within the search box. Task 24.3.6 validates the volume
+`(2 pi)^3 / V` and the vertex/face/edge counts against SciPy's central
+Voronoi cell for all 14 Bravais variants. A cube large enough for the most
 distant reciprocal vector is clipped face by face; each cut contributes a cap
 polygon ordered around the plane normal. The initial cube uses the longest
 vector, not the shortest, so anisotropic cells (a 20 Angstrom vacuum axis, for

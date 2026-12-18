@@ -223,19 +223,32 @@ pub fn run_random_chunk_with(
             "chunk size must be at least one".to_owned(),
         ));
     }
-    let remaining = options.n_structures.saturating_sub(checkpoint.completed);
-    options.n_structures = remaining.min(chunk);
-    options.seed = options.seed.wrapping_add(checkpoint.completed as u64);
-    options.deduplicate = false;
+    let limit = if checkpoint.total > 0 {
+        checkpoint.total
+    } else {
+        options.n_structures
+    };
+    let target = checkpoint
+        .completed
+        .saturating_add(chunk)
+        .min(limit.max(checkpoint.completed));
+    if target == checkpoint.completed {
+        return Ok(SearchChunk {
+            checkpoint: checkpoint.clone(),
+            hits: checkpoint.hits.clone(),
+            calculator: calculator.name.clone(),
+            complete: checkpoint.is_complete(),
+        });
+    }
+    // Replaying the prefix from the original seed reproduces sorting,
+    // deduplication and tie breaking exactly as an uninterrupted run.
+    options.n_structures = target;
     let report: RandomSearchReport = random_search_with(&options, calculator)?;
-    let mut hits = checkpoint.hits.clone();
-    hits.extend(report.hits);
-    let completed = checkpoint.completed + report.generated;
-    checkpoint.update(hits.clone(), completed)?;
+    checkpoint.update(report.hits.clone(), target)?;
     let complete = checkpoint.is_complete();
     Ok(SearchChunk {
         checkpoint: checkpoint.clone(),
-        hits,
+        hits: report.hits,
         calculator: report.calculator,
         complete,
     })
@@ -285,16 +298,33 @@ pub fn run_evolutionary_chunk_with(
                 "checkpoint options are not an evolutionary search: {error}"
             ))
         })?;
-    if checkpoint.completed > 0 {
-        options.initial_population = checkpoint
-            .hits
-            .iter()
-            .map(|hit| hit.structure.clone())
-            .collect();
+    if generations == 0 {
+        return Err(xtalforge_core::Error::InvalidInput(
+            "chunk size must be at least one".to_owned(),
+        ));
     }
-    options.generations = generations;
+    let limit = if checkpoint.total > 0 {
+        checkpoint.total
+    } else {
+        options.generations
+    };
+    let target = checkpoint
+        .completed
+        .saturating_add(generations)
+        .min(limit.max(checkpoint.completed));
+    if target == checkpoint.completed {
+        return Ok(SearchChunk {
+            checkpoint: checkpoint.clone(),
+            hits: checkpoint.hits.clone(),
+            calculator: calculator.name.clone(),
+            complete: checkpoint.is_complete(),
+        });
+    }
+    // Replaying the generation prefix from the original seed reproduces the
+    // uninterrupted population, including its RNG stream and tie breaking.
+    options.generations = target;
     let report: EvolutionarySearch = evolutionary_search_with(&options, calculator)?;
-    checkpoint.update(report.hits.clone(), checkpoint.completed + 1)?;
+    checkpoint.update(report.hits.clone(), target)?;
     let complete = checkpoint.is_complete();
     Ok(SearchChunk {
         checkpoint: checkpoint.clone(),
@@ -359,21 +389,10 @@ pub fn run_checkpointed(
     };
     let result = match kind {
         SearchKind::Random => run_random_chunk(&mut checkpoint, chunk)?,
-        SearchKind::Evolutionary => {
-            let generations = references_completed(&checkpoint, total);
-            run_evolutionary_chunk(&mut checkpoint, generations.max(1))?
-        }
+        SearchKind::Evolutionary => run_evolutionary_chunk(&mut checkpoint, chunk)?,
     };
     write_checkpoint(path, &result.checkpoint)?;
     Ok(result)
-}
-
-fn references_completed(checkpoint: &SearchCheckpoint, total: usize) -> usize {
-    if total == 0 {
-        1
-    } else {
-        total.saturating_sub(checkpoint.completed)
-    }
 }
 
 /// Builds the workflow document for a search.

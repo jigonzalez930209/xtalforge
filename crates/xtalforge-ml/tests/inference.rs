@@ -156,6 +156,11 @@ fn workflow_document_has_all_steps() {
     let steps = document["steps"].as_array().expect("steps");
     assert_eq!(steps.len(), 6);
     assert_eq!(steps[1]["verb"], "search");
+    assert_eq!(steps[1]["arguments"]["options"]["seed"], 0);
     assert_eq!(steps[2]["verb"], "ml_predict");
     assert_eq!(steps[3]["verb"], "ml_select");
+    assert_eq!(
+        document,
+        active_learning_workflow("al", "data.json", "model.json", 4, 2, None)
+    );
 }

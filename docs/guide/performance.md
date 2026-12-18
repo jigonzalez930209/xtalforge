@@ -136,6 +136,55 @@ What the table says:
   to Python; the JSON and the [symmetry page](../algorithms/symmetry) record
   that payload.
 
+## Phase 24 domain rows (1.14.2)
+
+Task 24.14.8 extends `benches/compare/phase24.py` with one benchmark row for
+each scientific Phase 24 domain that has a comparable reference operation,
+using the same in-memory CIF text and the same timer as the original suite.
+The full result is
+[`benches/compare/results/v1.14.2.json`](https://github.com/jigonzalez930209/xtalforge/blob/main/benches/compare/results/v1.14.2.json),
+captured on an Intel Xeon E5-2680 v4, 28 threads, 14.99 GiB, Linux 7.0.0,
+Python 3.14.4, Rust 1.97.1, gemmi 0.7.5, spglib 2.8.0, ASE 3.29.0,
+pymatgen 2026.10.24, DScribe 2.1.3 and Open Babel 3.1.1.23.
+
+| Phase 24 domain | Benchmark | xtalforge ms | Reference ms | Reference tool / note |
+|---|---|---:|---:|---|
+| 24.1 materials | `cif_read` | 1.05 | 0.15 | gemmi; also ASE 70.1, pymatgen 19.4 |
+| 24.2 core/geometry | `p1` / `neighbors` / `supercell` | 7.43 / 7.34 / 2899.6 | 0.93 / 92.1 / 750.2 | gemmi / ASE / ASE |
+| 24.3 symmetry | `symmetry` | 90.71 | 38.09 | spglib; pymatgen 26.1 |
+| 24.4 comparison/local | `matching` | 24.01 | 5.99 | pymatgen StructureMatcher |
+| 24.5 powder | `pxrd` | 604.92 | 1553.54 | pymatgen XRDCalculator |
+| 24.6 surfaces/disorder | `slab` | 1.44 | 17.07 | pymatgen SlabGenerator (both 8 atoms) |
+| 24.7 forcefield | `uff` | 0.076 | 0.068 | Open Babel UFF on water |
+| 24.8 MOF | `mof_build` | 5.24 | - | xtalforge-only; no harnessed PORMAKE name adapter |
+| 24.9 porosity/adsorption | `porosity` | 3403.12 | - | xtalforge-only; Zeo++/RASPA absent from the host |
+| 24.10 diffraction | `neutron` | 17.25 | 17.81 | pymatgen NDCalculator (10 reflections vs 9 merged peaks) |
+| 24.11 builders | `nanotube` | 0.15 | 0.12 | ASE `build.nanotube` (both 20 atoms) |
+| 24.12 engines | `engine_parse` | 0.25 | - | xtalforge-only; pymatgen/ASE do not parse the fixture |
+| 24.13 ML descriptors | `soap` | 1.53 | 7.45 | DScribe SOAP (both 8 rows x 6 features) |
+
+The output summaries are intentionally minimal and document known
+conventions: pymatgen merges symmetry-equivalent neutron peaks (9 vs 10
+reflections), the UFF rows report eV (xtalforge) and kcal/mol (Open Babel)
+because the two implementations differ in term conventions, and the
+reference tools without a local comparator (Zeo++, RASPA, a PORMAKE builder
+adapter) are listed in the result's `unavailable_references` rather than
+silently dropped. The xtalforge-only rows still gate regressions through
+`benches/compare/baseline.json`; the benchmark gate now tracks 15 xtalforge
+rows including all eight new Phase 24 rows.
+
+## Parse-once object handle (1.14.3 development)
+
+`benches/compare/phase24.py` adds two xtalforge rows for Task 23.3.5:
+`parse_once` parses MOF-5 once into a `Structure` handle and repeats twenty
+`summary()` + `bonds()` calls; `parse_once_text` repeats the same calls
+through the text API (one parse each). On the Xeon E5-2680 v4 validation
+host the handle took **197.5 ms median / 196.5 ms minimum** and the text API
+**382.1 ms median / 381.4 ms minimum**, a **1.94×** speed-up (both rows
+report 424 atoms, 512 bonds and 20 calls). `benches/compare/baseline.json`
+now tracks 17 xtalforge rows including these two; the playground uses the
+same handle for every panel.
+
 ## Regression gate
 
 `scripts/check-bench.sh` runs the xtalforge rows, compares each against

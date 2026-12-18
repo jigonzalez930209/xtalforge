@@ -2,7 +2,7 @@
 
 use xtalforge::analysis::{InterfaceOptions, lattice_matches, stack_slabs};
 use xtalforge::core::{EosKind, EosPoint, PhaseEntry, convex_hull, fit_eos};
-use xtalforge::ff::{CalculatorOptions, ElasticOptions, UffCalculator};
+use xtalforge::ff::{CalculatorOptions, ElasticTensorOptions, UffCalculator};
 
 use crate::feature_args::FeatureAction;
 use crate::feature_commands::{
@@ -82,25 +82,40 @@ pub(crate) fn run(cli: &Cli, action: &FeatureAction) -> Result<(), CliError> {
             }
             emit_structure(cli, &result.structure, out.as_deref(), *format)
         }
-        FeatureAction::Elastic { path, strain } => {
+        FeatureAction::Elastic {
+            path,
+            strain,
+            relax_ions,
+            no_symmetry_reduce,
+            force_tolerance,
+            max_steps,
+        } => {
             let structure = load(path)?;
             let calculator = UffCalculator::new(CalculatorOptions::default()).map_err(ff_error)?;
-            let tensor = xtalforge::ff::elastic_tensor(
+            let tensor = xtalforge::ff::elastic_tensor_with_options(
                 &structure,
                 &calculator,
-                &ElasticOptions { strain: *strain },
+                &ElasticTensorOptions {
+                    strain: *strain,
+                    relax_ions: *relax_ions,
+                    symmetry_reduce: !*no_symmetry_reduce,
+                    force_tolerance: *force_tolerance,
+                    max_steps: *max_steps,
+                },
             )
             .map_err(core_error)?;
             if cli.json {
                 println!("{}", serde_json::to_string(&tensor).map_err(json_error)?);
             } else {
                 println!(
-                    "bulk={:.3} GPa shear={:.3} GPa young={:.3} GPa poisson={:.4} stable={}",
+                    "bulk={:.3} GPa shear={:.3} GPa young={:.3} GPa poisson={:.4} anisotropy={:.4} stable={} born={}",
                     tensor.bulk_modulus_hill,
                     tensor.shear_modulus_hill,
                     tensor.young_modulus,
                     tensor.poisson_ratio,
-                    tensor.stable
+                    tensor.universal_anisotropy,
+                    tensor.stable,
+                    tensor.born_stability.stable
                 );
                 for row in &tensor.stiffness {
                     println!(

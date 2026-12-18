@@ -199,7 +199,6 @@ pub(crate) fn pxrd<'py>(
     threads: Option<usize>,
 ) -> PyResult<Bound<'py, PyDict>> {
     use xtalforge::analysis::{PxrdOptions, Radiation, calculate_pxrd};
-    let structure = load_structure(text, format_hint)?;
     let radiation = match radiation.as_str() {
         "cu-ka" | "cuka" => Radiation::CuKa,
         "cu-ka1" | "cuka1" => Radiation::CuKa1,
@@ -210,19 +209,21 @@ pub(crate) fn pxrd<'py>(
         "ag-ka" | "agka" => Radiation::AgKa,
         other => return Err(crate::invalid_input(format!("unknown radiation {other:?}"))),
     };
-    let pattern = xtalforge::core::ParallelOptions::new(threads)
-        .install(|| {
-            calculate_pxrd(
-                &structure,
-                &PxrdOptions {
-                    radiation,
-                    two_theta_range: [5.0, max_two_theta],
-                    step,
-                    ..PxrdOptions::default()
-                },
-            )
+    let options = PxrdOptions {
+        radiation,
+        two_theta_range: [5.0, max_two_theta],
+        step,
+        ..PxrdOptions::default()
+    };
+    let text = text.to_owned();
+    let format_hint = format_hint.map(str::to_owned);
+    let pattern = py
+        .detach(move || {
+            let structure = crate::structures::parse_structure(&text, format_hint.as_deref())?;
+            xtalforge::core::ParallelOptions::new(threads)
+                .install(|| calculate_pxrd(&structure, &options))
+                .map_err(xtalforge::core::Error::InvalidInput)?
         })
-        .map_err(crate::invalid_input)?
         .map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     let reflections = PyList::empty(py);

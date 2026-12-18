@@ -34,7 +34,7 @@ Run on the same working tree:
 | Surface | Command | Result |
 |---|---|---|
 | Rust | `cargo test --workspace --all-features` | **1,456 passed, 0 failed** (303 test targets) |
-| Browser/WASM | `scripts/e2e.sh --skip-build` | **68 passed, 0 failed** |
+| Browser/WASM | `scripts/e2e.sh --skip-build` | **74 passed, 0 failed** |
 | Python | `pytest crates/xtalforge-python/tests` | **110 passed, 4 skipped** |
 | WASM | `wasm-pack test --node --release` | **58 passed, 0 failed** (14 suites) |
 | CLI/Python/WASM | `scripts/check-surfaces.sh` | **97 fields, 0 differences** |
@@ -140,7 +140,9 @@ order exactly**.
    the external writer test and a real DFTB+ 25.1 run.
 5. **PXRD audit reference.** The browser reference omitted Debye-Waller
    factors, so TiO2 (anisotropic `U_ij`) differed by 2.1 percentage points. The
-   reference now applies the CIF `U_ij` in the crystal basis.
+   reference now applies the CIF `U_ij` with the reciprocal cell lengths and
+   site-symmetry projection/rotation of the P1 images (the cctbx convention,
+   made exact in Tasks 24.5.2/24.5.11).
 6. **Indexing test.** The monoclinic assertion rejected the equivalent
    `beta -> 180 - beta` setting; it now accepts both.
 7. **Python stubs and clippy.** The engine override annotation uses
@@ -155,13 +157,15 @@ order exactly**.
 - **MOFid parity**: the subset does not reproduce the external `rtl` /
   pyridine-carboxylate decomposition on ABAVIJ. It remains a documented
   subset, not a faithful port.
-- **Native GCMC**: it is a Henry/Langmuir-level screening heuristic, not a
-  detailed-balance GCMC. It is nearly pressure-independent and should not be
-  used for production isotherms; RASPA remains the reference.
-- **RASPA export**: `raspa_input` writes a skeleton (`simulation.input`,
-  framework CIF, flat force-field list, mixing rules). It does not yet write
-  `pseudo_atoms.def`, `force_field_mixing_rules.def` or molecule definitions,
-  so it is not directly runnable.
+- **Native GCMC**: it is a detailed-balance Metropolis estimator with direct
+  truncated Coulomb and Lennard-Jones sums, but it still lacks Ewald
+  electrostatics and Peng-Robinson fugacity. Charged-guest isotherms should
+  not be treated as production predictions yet; RASPA remains the reference.
+- **RASPA export**: `raspa_input` writes the complete runnable 2.x layout and
+  the export now selects the same model as the in-tree GCMC. Five MOF/CH4
+  cases run unmodified in RASPA 2.0.50 with zero warnings and agree within
+  3 combined standard errors (Task 24.9.4); charged-guest parity remains tied
+  to the Ewald/Peng-Robinson work.
 - **QMOF/CoRE space groups**: differences are tolerance-boundary cases in
   flexible frameworks. The tabulated QMOF groups themselves match xtalforge
   for 75.6 % and spglib for 74.4 %, so neither tool is a definitive reference

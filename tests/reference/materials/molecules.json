@@ -1,0 +1,307 @@
+{
+  "generator": "scripts/reference/materials/molecules.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24",
+    "rdkit": "2026.9.3"
+  },
+  "command": "python scripts/reference/materials/molecules.py",
+  "inputs": [
+    {
+      "path": "tests/materials/molecules/bdc.xyz",
+      "sha256": "868efb3f4bb9203860a594b33405f0722044d2fa36d929c27699a526061c74e6"
+    },
+    {
+      "path": "tests/materials/molecules/btc.xyz",
+      "sha256": "01a0ade8e3fea2493442b9f35923c95a789fe31bd48314185aefc6f9cb3a249c"
+    },
+    {
+      "path": "tests/materials/molecules/c60.xyz",
+      "sha256": "1063ab78e8d822a44702de5eb18563d9fb9b6000e5f957ab5cb1c4bb6b67cf87"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/allene.xyz",
+      "sha256": "b96064c6d5171e56cb1e4b67c013514ecbd8ed73cdc39e0add9347ffeb71a7bc"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/ammonia.xyz",
+      "sha256": "563517e591801254742fc7ad3b46893469a92d1c6266c34cc1c8a3ca32c62055"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/benzene.xyz",
+      "sha256": "bbec92816b069f09f2444e929fb1afd0533f763d54f7656cafd8a8c5723496c5"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/chfclbr.xyz",
+      "sha256": "9dfbf53cf2c84f35fe1dc596b49feb6a85bb1808b4ccc9fd0b1d0e4973962363"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/co2.xyz",
+      "sha256": "f808e8c804cf630ee4a5131bc93b3ce2ca39997d5b9e19bd084ec51ee54106d6"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/cyclohexane.xyz",
+      "sha256": "4d62d804b30103097e82444351b7061221566e9be74c6acbdd220ece99eecc22"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/ethane.xyz",
+      "sha256": "df85b9134033a594e01ba2a1852cfbde353ffec0f7d5fa086cc5f0b84739b7ca"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/h2o2.xyz",
+      "sha256": "b71ef2628d26ddf057bb49093c4382710895e0dadf2536eeb61d159243a8629a"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/hcn.xyz",
+      "sha256": "3d0da46f19fec69f651579c0aef38faad9eb351e52bc4a2f8c7ecfeffd869e12"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/methane.xyz",
+      "sha256": "40f92de4dbe0505857b33cd9bb6a68ae894b40bc0eb6708c10e3a97be739a3e7"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/sf6.xyz",
+      "sha256": "db57250ac5b22c475c6476f9a7cfba260820fd17b6fa701c635d6562c5fb0525"
+    },
+    {
+      "path": "tests/materials/molecules/cccbdb/water.xyz",
+      "sha256": "29c6bc083edad41e3b1a463a5251e055c89fcd1d2c36cc8292d74c1154396293"
+    },
+    {
+      "path": "tests/materials/molecules/ferrocene.xyz",
+      "sha256": "465de35d9f20079a559b101ee1749a3f86bd9553728399146dead4b7fb70b167"
+    },
+    {
+      "path": "tests/materials/molecules/porphine.xyz",
+      "sha256": "4ec11cacacd99335756055f3e8332cfec20f2c6290a2e75675095c4657c6dc75"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "point_group_tolerance_A": 0.3,
+    "symbol_exact": 0.5
+  },
+  "cases": [
+    {
+      "name": "water",
+      "smiles": "O",
+      "file": "tests/materials/molecules/cccbdb/water.xyz",
+      "n_atoms": 3,
+      "schoenflies": "C2v",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=7732185&charge=0",
+        "reference": "1979Hoy/Bun:1",
+        "text": "A. R. Hoy, P. R. Bunker, A precise solution of the rotation bending Schrodinger equation for a triatomic molecule with application to the water molecule, J. Mol. Spectrosc. 74 (1979) 1-8.",
+        "doi": "10.1016/0022-2852(79)90019-5"
+      }
+    },
+    {
+      "name": "ammonia",
+      "smiles": "N",
+      "file": "tests/materials/molecules/cccbdb/ammonia.xyz",
+      "n_atoms": 4,
+      "schoenflies": "C3v",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=7664417&charge=0",
+        "reference": "1966Herzberg",
+        "text": "G. Herzberg, Electronic Spectra and Electronic Structure of Polyatomic Molecules, Van Nostrand, New York, 1966.",
+        "doi": null
+      }
+    },
+    {
+      "name": "methane",
+      "smiles": "C",
+      "file": "tests/materials/molecules/cccbdb/methane.xyz",
+      "n_atoms": 5,
+      "schoenflies": "Td",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=74828&charge=0",
+        "reference": "1979Hir:213",
+        "text": "E. Hirota, Anharmonic potential function and equilibrium structure of methane, J. Mol. Spectrosc. 77 (1979) 213-221.",
+        "doi": "10.1016/0022-2852(79)90103-6"
+      }
+    },
+    {
+      "name": "benzene",
+      "smiles": "c1ccccc1",
+      "file": "tests/materials/molecules/cccbdb/benzene.xyz",
+      "n_atoms": 12,
+      "schoenflies": "D6h",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=71432&charge=0",
+        "reference": "1966Herzberg",
+        "text": "G. Herzberg, Electronic Spectra and Electronic Structure of Polyatomic Molecules, Van Nostrand, New York, 1966.",
+        "doi": null
+      }
+    },
+    {
+      "name": "co2",
+      "smiles": "O=C=O",
+      "file": "tests/materials/molecules/cccbdb/co2.xyz",
+      "n_atoms": 3,
+      "schoenflies": "D*h",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=124389&charge=0",
+        "reference": "1966Herzberg",
+        "text": "G. Herzberg, Electronic Spectra and Electronic Structure of Polyatomic Molecules, Van Nostrand, New York, 1966.",
+        "doi": null
+      }
+    },
+    {
+      "name": "hcn",
+      "smiles": "C#N",
+      "file": "tests/materials/molecules/cccbdb/hcn.xyz",
+      "n_atoms": 3,
+      "schoenflies": "C*v",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=74908&charge=0",
+        "reference": "1966Herzberg",
+        "text": "G. Herzberg, Electronic Spectra and Electronic Structure of Polyatomic Molecules, Van Nostrand, New York, 1966.",
+        "doi": null
+      }
+    },
+    {
+      "name": "sf6",
+      "smiles": "S(F)(F)(F)(F)(F)F",
+      "file": "tests/materials/molecules/cccbdb/sf6.xyz",
+      "n_atoms": 7,
+      "schoenflies": "Oh",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=2551624&charge=0",
+        "reference": "1998Kuc",
+        "text": "K. Kuchitsu (ed.), Structure of Free Polyatomic Molecules - Basic Data, Springer, Berlin, 1998.",
+        "doi": "10.1007/978-3-642-45748-7"
+      }
+    },
+    {
+      "name": "c60",
+      "smiles": null,
+      "file": "tests/materials/molecules/c60.xyz",
+      "n_atoms": 60,
+      "schoenflies": "Ih",
+      "source": "ideal truncated icosahedron (equal bonds)"
+    },
+    {
+      "name": "ferrocene",
+      "smiles": "staggered Cp2Fe",
+      "file": "tests/materials/molecules/ferrocene.xyz",
+      "n_atoms": 21,
+      "schoenflies": "D5d",
+      "source": "analytic geometry"
+    },
+    {
+      "name": "ethane",
+      "smiles": "CC",
+      "file": "tests/materials/molecules/cccbdb/ethane.xyz",
+      "n_atoms": 8,
+      "schoenflies": "D3d",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=74840&charge=0",
+        "reference": "1966Herzberg",
+        "text": "G. Herzberg, Electronic Spectra and Electronic Structure of Polyatomic Molecules, Van Nostrand, New York, 1966.",
+        "doi": null
+      }
+    },
+    {
+      "name": "allene",
+      "smiles": "C=C=C",
+      "file": "tests/materials/molecules/cccbdb/allene.xyz",
+      "n_atoms": 7,
+      "schoenflies": "D2d",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=463490&charge=0",
+        "reference": "1966Herzberg",
+        "text": "G. Herzberg, Electronic Spectra and Electronic Structure of Polyatomic Molecules, Van Nostrand, New York, 1966.",
+        "doi": null
+      }
+    },
+    {
+      "name": "h2o2",
+      "smiles": "OO",
+      "file": "tests/materials/molecules/cccbdb/h2o2.xyz",
+      "n_atoms": 4,
+      "schoenflies": "C2",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=7722841&charge=0",
+        "reference": "1962Red/Ols:1311",
+        "text": "R. L. Redington, W. B. Olson, P. C. Cross, Studies of hydrogen peroxide: the infrared spectrum and the internal rotation problem, J. Chem. Phys. 36 (1962) 1311-1326.",
+        "doi": "10.1063/1.1732733"
+      }
+    },
+    {
+      "name": "chfclbr",
+      "smiles": "C(F)(Cl)Br",
+      "file": "tests/materials/molecules/cccbdb/chfclbr.xyz",
+      "n_atoms": 5,
+      "schoenflies": "C1",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=593986&charge=0",
+        "reference": "1997Bau/Bei:7558",
+        "text": "A. Bauder, A. Beil, D. Luckhaus, F. Muller, M. Quack, Combined high resolution infrared and microwave study of bromochlorofluoromethane, J. Chem. Phys. 106 (1997) 7558.",
+        "doi": "10.1063/1.473759"
+      }
+    },
+    {
+      "name": "cyclohexane",
+      "smiles": "C1CCCCC1",
+      "file": "tests/materials/molecules/cccbdb/cyclohexane.xyz",
+      "n_atoms": 18,
+      "schoenflies": "D3d",
+      "source": "NIST CCCBDB experimental geometry",
+      "citation": {
+        "database": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Standard Reference Database 101, Release 22 (May 2022)",
+        "url": "https://cccbdb.nist.gov/exp2x.asp?casno=110827&charge=0",
+        "reference": "1998Kuc",
+        "text": "K. Kuchitsu (ed.), Structure of Free Polyatomic Molecules - Basic Data, Springer, Berlin, 1998.",
+        "doi": "10.1007/978-3-642-45748-7"
+      }
+    },
+    {
+      "name": "bdc",
+      "smiles": "O=C(O)c1ccc(C(=O)O)cc1",
+      "file": "tests/materials/molecules/bdc.xyz",
+      "n_atoms": 18,
+      "schoenflies": "C2h",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "btc",
+      "smiles": "O=C(O)c1cc(C(=O)O)cc(C(=O)O)c1",
+      "file": "tests/materials/molecules/btc.xyz",
+      "n_atoms": 21,
+      "schoenflies": "C3h",
+      "source": "RDKit ETKDGv3/MMFF94"
+    },
+    {
+      "name": "porphine",
+      "smiles": "c1cc2cc3ccc(cc4ccc(cc5ccc(cc1[nH]2)[nH]5)[nH]4)[nH]3",
+      "file": "tests/materials/molecules/porphine.xyz",
+      "n_atoms": 40,
+      "schoenflies": "C1",
+      "source": "RDKit ETKDGv3/MMFF94",
+      "note": "porphine, the free-base porphyrin macrocycle"
+    }
+  ]
+}

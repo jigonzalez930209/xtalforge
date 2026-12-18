@@ -1,22 +1,84 @@
 //! Derivative-structure enumeration (Task 19.2.2).
 //!
-//! The enumeration combines two deterministic levels:
+//! The enumeration combines Hermite-normal-form supercells with symmetry-group
+//! orbit reduction. Each supercell is represented by one Hermite-normal-form
+//! matrix per lattice point-group orbit; decorations are then filtered by the
+//! stabilizer of that supercell and by the superperiodicity check, matching the
+//! enumlib convention used by the Hart-Forcade tables.
 //!
-//! 1. every Hermite-normal-form (HNF) supercell in an index range, ordered by
-//!    `(a, d, f, b, c, e)`;
-//! 2. every species decoration of the disordered groups that matches the
-//!    occupancy-derived concentration, ordered lexicographically.
+//! Three labeling modes are available:
 //!
-//! Decorations that are equivalent under the lattice symmetry are removed with
-//! [`match_structures`]. No random seed is used, so repeating a call returns
-//! the same list in the same order.
+//! * [`DerivativeMode::Occupancy`] fixes the global composition from the
+//!   partial occupancies (largest-remainder allocation);
+//! * [`DerivativeMode::Full`] enumerates every decoration of the allowed
+//!   species, keeping pure cells and treating species as distinct;
+//! * [`DerivativeMode::Part`] requires every species to appear and identifies
+//!   species permutations, matching the published Hart-Forcade tables.
+//!
+//! No random seed is used, so repeating a call returns the same list in the
+//! same order.
+
+use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
 
-use xtalforge_core::{Error, Site, Structure, StructureBuilder};
-use xtalforge_symmetry::{MatcherOptions, match_structures};
+use xtalforge_core::{Error, Structure};
 
-use crate::disorder::{DisorderGroup, DisorderOccupant, disorder_groups};
+use crate::disorder::disorder_groups;
+
+mod group;
+mod hnf;
+mod parent;
+mod symmetry;
+
+use group::enumerate_supercell;
+pub use hnf::{MAX_HNF_INDEX, hnf_supercells};
+use hnf::{canonical_hnf_orbit, lattice_point_group, orbit_representatives};
+use parent::{Parent, host_without_groups};
+use symmetry::parent_operations;
+
+/// Which decorations are enumerated and how species labels are compared.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DerivativeMode {
+    /// Fixed global composition derived from the site occupancies (default).
+    #[default]
+    Occupancy,
+    /// Every assignment of the allowed species, including pure cells, with
+    /// species labels kept distinct.
+    Full,
+    /// Every assignment that uses every species, with permutations of species
+    /// labels identified (the enumlib `part` and Hart-Forcade convention).
+    Part,
+}
+
+impl DerivativeMode {
+    /// Parses the lowercase mode name used on the CLI and bindings.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::InvalidInput`] for an unknown name.
+    pub fn parse(text: &str) -> Result<Self, Error> {
+        match text {
+            "occupancy" => Ok(Self::Occupancy),
+            "full" => Ok(Self::Full),
+            "part" => Ok(Self::Part),
+            _ => Err(Error::InvalidInput(format!(
+                "unknown derivative mode {text:?}; expected occupancy, full or part"
+            ))),
+        }
+    }
+
+    /// Lowercase mode name used on the CLI and bindings.
+    #[must_use]
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Occupancy => "occupancy",
+            Self::Full => "full",
+            Self::Part => "part",
+        }
+    }
+}
 
 /// Options for [`derivative_structures`].
 #[derive(Debug, Clone, PartialEq)]
@@ -31,11 +93,13 @@ pub struct DerivativeOptions {
     pub max_candidates: usize,
     /// Occupancy below which a species is treated as absent.
     pub concentration_tolerance: f64,
+    /// Labeling convention.
+    pub mode: DerivativeMode,
     /// Explicit transformation matrices; when non-empty, the index range is
     /// ignored and these matrices are used in the given order.
     pub matrices: Vec<[[i32; 3]; 3]>,
-    /// Matcher used to remove symmetry-equivalent decorations.
-    pub matcher: MatcherOptions,
+    /// Matcher tolerance carried for compatibility with Phase 19 callers.
+    pub matcher: xtalforge_symmetry::MatcherOptions,
 }
 
 impl Default for DerivativeOptions {
@@ -46,13 +110,14 @@ impl Default for DerivativeOptions {
             max_structures: 64,
             max_candidates: 100_000,
             concentration_tolerance: 1e-6,
+            mode: DerivativeMode::Occupancy,
             matrices: Vec::new(),
-            matcher: MatcherOptions {
+            matcher: xtalforge_symmetry::MatcherOptions {
                 ltol: 0.05,
                 stol: 0.1,
                 angle_tol: 1.0,
                 allow_supercell: false,
-                ..MatcherOptions::default()
+                ..xtalforge_symmetry::MatcherOptions::default()
             },
         }
     }
@@ -71,27 +136,25 @@ pub struct DerivativeStructure {
     pub symmetry_count: usize,
 }
 
-mod canonical;
-mod hnf;
-
-use canonical::{CanonicalSignature, signature_and_symmetry};
-use hnf::supercell_positions;
-pub use hnf::{MAX_HNF_INDEX, hnf_supercells};
-
 /// Enumerates symmetry-distinct derivative structures of a disordered cell.
 ///
-/// The concentration of each disorder group comes from the summed occupancies
-/// of its species. Counts in a supercell follow the largest-remainder rule;
-/// a supercell too small for every species is skipped. A group must have one
-/// fractional position (split disorder groups are rejected) and at least two
-/// species with positive occupancy. When [`DerivativeOptions::matrices`] is
-/// non-empty it replaces the HNF index range.
+/// In [`DerivativeMode::Occupancy`] the composition of the whole disordered
+/// sublattice comes from the summed occupancies of each species. Counts in a
+/// supercell follow the largest-remainder rule; a supercell too small for every
+/// species is skipped. In [`DerivativeMode::Full`] and
+/// [`DerivativeMode::Part`] the occupancies only determine the allowed species
+/// of each disorder group; `Part` needs every disorder group to share the same
+/// species set. A group must have one fractional position (split disorder
+/// groups are rejected) and at least two species with positive occupancy. When
+/// [`DerivativeOptions::matrices`] is non-empty it replaces the HNF index
+/// range.
 ///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for a structure without partial occupancy,
-/// a split or single-species group, or invalid options, or the errors of the
-/// supercell construction, the symmetry search or the matcher.
+/// a split or single-species group, an inconsistent `Part` species set, or
+/// invalid options, or the errors of the supercell construction and the
+/// symmetry search.
 pub fn derivative_structures(
     structure: &Structure,
     options: &DerivativeOptions,
@@ -103,75 +166,54 @@ pub fn derivative_structures(
             "the structure has no partial occupancy to decorate".to_owned(),
         ));
     }
-    for group in &groups {
-        if group.positions.len() != 1 {
-            return Err(Error::InvalidInput(
-                "derivative enumeration needs one position per disorder group".to_owned(),
-            ));
-        }
+    if groups.iter().any(|group| group.positions.len() != 1) {
+        return Err(Error::InvalidInput(
+            "derivative enumeration needs one position per disorder group".to_owned(),
+        ));
     }
     let p1 = structure.as_p1()?;
+    let parent = Parent::new(&p1, &groups, options)?;
     let host = host_without_groups(&p1, &groups)?;
-    let mut results: Vec<DerivativeStructure> = Vec::new();
-    let mut signatures: Vec<Option<CanonicalSignature>> = Vec::new();
-    let mut generated = 0usize;
+    let rotations = lattice_point_group(&parent.lattice)?;
     let matrices = if options.matrices.is_empty() {
         let mut all = Vec::new();
         for index in options.min_index..=options.max_index {
-            all.extend(hnf_supercells(index)?);
+            all.extend(orbit_representatives(index, &rotations)?);
         }
         all
     } else {
-        options.matrices.clone()
+        let mut seen: BTreeSet<[[i32; 3]; 3]> = BTreeSet::new();
+        let mut kept = Vec::new();
+        for matrix in &options.matrices {
+            let determinant = determinant(*matrix);
+            let key = if determinant > 0 {
+                canonical_hnf_orbit(*matrix, &rotations).unwrap_or(*matrix)
+            } else {
+                *matrix
+            };
+            if seen.insert(key) {
+                kept.push(*matrix);
+            }
+        }
+        kept
     };
+    let operations = parent_operations(&parent)?;
+    let mut results: Vec<DerivativeStructure> = Vec::new();
+    let mut generated = 0usize;
     for matrix in matrices {
         if results.len() >= options.max_structures || generated >= options.max_candidates {
             break;
         }
-        let Some(plans) = supercell_plans(&groups, matrix, options)? else {
-            continue;
-        };
         let host_supercell = host.supercell_matrix(matrix.map(|row| row.map(f64::from)))?;
-        let mut positions = Vec::new();
-        for plan in &plans {
-            positions.extend(plan.positions.iter().copied());
-        }
-        let remaining = options.max_candidates - generated;
-        let mut candidates = Vec::new();
-        enumerate_groups(&plans, 0, &mut Vec::new(), &mut candidates, remaining);
-        generated += candidates.len();
-        for decoration in candidates {
-            if results.len() >= options.max_structures {
-                break;
-            }
-            let ordered = build_ordered(&host_supercell, &positions, &decoration)?;
-            let mut duplicate = false;
-            for existing in &results {
-                if match_structures(&existing.supercell, &ordered, &options.matcher)?.matched {
-                    duplicate = true;
-                    break;
-                }
-            }
-            if duplicate {
-                continue;
-            }
-            let (signature, symmetry_count) = signature_and_symmetry(&ordered);
-            if let Some(candidate) = &signature
-                && signatures
-                    .iter()
-                    .flatten()
-                    .any(|existing| existing == candidate)
-            {
-                continue;
-            }
-            results.push(DerivativeStructure {
-                supercell: ordered,
-                matrix,
-                decoration,
-                symmetry_count,
-            });
-            signatures.push(signature);
-        }
+        enumerate_supercell(
+            &parent,
+            &operations,
+            matrix,
+            &host_supercell,
+            options,
+            &mut results,
+            &mut generated,
+        )?;
     }
     Ok(results)
 }
@@ -203,228 +245,9 @@ fn validate_options(options: &DerivativeOptions) -> Result<(), Error> {
     }
     Ok(())
 }
-
-fn host_without_groups(p1: &Structure, groups: &[DisorderGroup]) -> Result<Structure, Error> {
-    let mut builder = StructureBuilder::new(p1.name(), *p1.lattice());
-    for site in p1.sites() {
-        let disordered = groups.iter().any(|group| {
-            group
-                .positions
-                .iter()
-                .any(|position| same_position(site.frac(), position.frac))
-        });
-        if !disordered {
-            builder = builder.site(site.clone());
-        }
-    }
-    builder.build()
-}
-
-struct GroupPlan {
-    positions: Vec<[f64; 3]>,
-    assignments: Vec<Vec<String>>,
-}
-
-fn supercell_plans(
-    groups: &[DisorderGroup],
-    matrix: [[i32; 3]; 3],
-    options: &DerivativeOptions,
-) -> Result<Option<Vec<GroupPlan>>, Error> {
-    let mut plans = Vec::with_capacity(groups.len());
-    for group in groups {
-        let occupants = positive_occupants(group, options.concentration_tolerance);
-        if occupants.len() < 2 {
-            return Err(Error::InvalidInput(
-                "each disorder group needs at least two species with occupancy".to_owned(),
-            ));
-        }
-        let total: f64 = occupants.iter().map(|occupant| occupant.occupancy).sum();
-        if total <= 0.0 {
-            return Err(Error::InvalidInput(
-                "the disorder group has no occupancy".to_owned(),
-            ));
-        }
-        let species: Vec<String> = occupants
-            .iter()
-            .map(|occupant| occupant.element.clone())
-            .collect();
-        let fractions: Vec<f64> = occupants
-            .iter()
-            .map(|occupant| occupant.occupancy / total)
-            .collect();
-        let Some(position) = group.positions.first() else {
-            continue;
-        };
-        let positions = supercell_positions(position.frac, matrix)?;
-        let Some(counts) = allocate_counts(&fractions, positions.len(), options) else {
-            return Ok(None);
-        };
-        let assignments = enumerate_assignments(&species, &counts, options.max_candidates);
-        plans.push(GroupPlan {
-            positions,
-            assignments,
-        });
-    }
-    if plans.is_empty() {
-        return Err(Error::InvalidInput(
-            "the disorder groups have no position to decorate".to_owned(),
-        ));
-    }
-    Ok(Some(plans))
-}
-
-fn positive_occupants(group: &DisorderGroup, tolerance: f64) -> Vec<DisorderOccupant> {
-    group
-        .aggregate_occupants()
-        .into_iter()
-        .filter(|occupant| occupant.occupancy > tolerance)
-        .collect()
-}
-
-fn allocate_counts(
-    fractions: &[f64],
-    sites: usize,
-    options: &DerivativeOptions,
-) -> Option<Vec<usize>> {
-    let mut counts = vec![0usize; fractions.len()];
-    let mut remainders: Vec<(f64, usize)> = Vec::new();
-    let mut assigned = 0usize;
-    for (index, fraction) in fractions.iter().enumerate() {
-        if *fraction <= options.concentration_tolerance {
-            continue;
-        }
-        let exact = fraction * sites as f64;
-        let floor = exact.floor() as usize;
-        if let Some(slot) = counts.get_mut(index) {
-            *slot = floor;
-        }
-        assigned += floor;
-        remainders.push((exact - floor as f64, index));
-    }
-    remainders.sort_by(|first, second| {
-        second
-            .0
-            .partial_cmp(&first.0)
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| first.1.cmp(&second.1))
-    });
-    let mut remaining = sites.saturating_sub(assigned);
-    for (_, index) in &remainders {
-        if remaining == 0 {
-            break;
-        }
-        if let Some(slot) = counts.get_mut(*index) {
-            *slot += 1;
-            remaining -= 1;
-        }
-    }
-    for (fraction, count) in fractions.iter().zip(&counts) {
-        if *fraction > options.concentration_tolerance && *count == 0 {
-            return None;
-        }
-    }
-    Some(counts)
-}
-
-fn enumerate_assignments(species: &[String], counts: &[usize], limit: usize) -> Vec<Vec<String>> {
-    let mut output = Vec::new();
-    let mut remaining = counts.to_vec();
-    let mut current = Vec::new();
-    enumerate_species(species, &mut remaining, &mut current, &mut output, limit);
-    output
-}
-
-fn enumerate_species(
-    species: &[String],
-    remaining: &mut [usize],
-    current: &mut Vec<String>,
-    output: &mut Vec<Vec<String>>,
-    limit: usize,
-) {
-    if output.len() >= limit {
-        return;
-    }
-    let mut placed = false;
-    for index in 0..remaining.len() {
-        let available = remaining.get(index).copied().unwrap_or(0);
-        if available == 0 {
-            continue;
-        }
-        let Some(label) = species.get(index) else {
-            continue;
-        };
-        let Some(slot) = remaining.get_mut(index) else {
-            continue;
-        };
-        *slot -= 1;
-        current.push(label.clone());
-        placed = true;
-        enumerate_species(species, remaining, current, output, limit);
-        current.pop();
-        if let Some(slot) = remaining.get_mut(index) {
-            *slot += 1;
-        }
-        if output.len() >= limit {
-            return;
-        }
-    }
-    if !placed {
-        output.push(current.clone());
-    }
-}
-
-fn enumerate_groups(
-    plans: &[GroupPlan],
-    plan_index: usize,
-    current: &mut Vec<String>,
-    output: &mut Vec<Vec<String>>,
-    limit: usize,
-) {
-    if output.len() >= limit {
-        return;
-    }
-    let Some(plan) = plans.get(plan_index) else {
-        output.push(current.clone());
-        return;
-    };
-    for assignment in &plan.assignments {
-        if output.len() >= limit {
-            return;
-        }
-        let length = current.len();
-        current.extend(assignment.iter().cloned());
-        enumerate_groups(plans, plan_index + 1, current, output, limit);
-        current.truncate(length);
-    }
-}
-
-fn build_ordered(
-    host: &Structure,
-    positions: &[[f64; 3]],
-    decoration: &[String],
-) -> Result<Structure, Error> {
-    let mut builder = StructureBuilder::new(host.name(), *host.lattice());
-    for site in host.sites() {
-        builder = builder.site(site.clone());
-    }
-    for (index, (frac, species)) in positions.iter().zip(decoration).enumerate() {
-        builder = builder.site(Site::new(
-            format!("{species}{}", index + 1),
-            species,
-            *frac,
-        )?);
-    }
-    builder.build()
-}
-
-fn same_position(first: [f64; 3], second: [f64; 3]) -> bool {
-    let delta = [
-        first[0] - second[0],
-        first[1] - second[1],
-        first[2] - second[2],
-    ];
-    delta.iter().all(|value| {
-        let wrapped = value - value.round();
-        wrapped.abs() < 1e-5
-    })
+fn determinant(matrix: [[i32; 3]; 3]) -> i64 {
+    let [[a, b, c], [d, e, f], [g, h, i]] = matrix;
+    i64::from(a) * (i64::from(e) * i64::from(i) - i64::from(f) * i64::from(h))
+        - i64::from(b) * (i64::from(d) * i64::from(i) - i64::from(f) * i64::from(g))
+        + i64::from(c) * (i64::from(d) * i64::from(h) - i64::from(e) * i64::from(g))
 }

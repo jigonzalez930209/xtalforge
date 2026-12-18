@@ -254,6 +254,38 @@ fn missing_inputs_and_bad_jobs_are_input_errors() {
 }
 
 #[test]
+fn generate_workflow_emits_a_checkpointed_search_document() {
+    let output = run(&[
+        "--json",
+        "generate",
+        "workflow",
+        "--seed-path",
+        "seed.cif",
+        "--checkpoint",
+        "run.json",
+        "--output",
+        "out.json",
+        "--name",
+        "search-test",
+        "--options",
+        r#"{"n_structures":3,"seed":7}"#,
+    ]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let document = stdout_json(&output);
+    assert_eq!(document["workflow_version"], 1);
+    assert_eq!(document["name"], "search-test");
+    let steps = document["steps"].as_array().expect("steps");
+    assert_eq!(steps.len(), 3);
+    assert_eq!(steps[1]["verb"], "search");
+    assert_eq!(steps[1]["arguments"]["checkpoint"], "run.json");
+    assert_eq!(steps[1]["arguments"]["options"]["seed"], 7);
+}
+
+#[test]
 fn run_help_lists_the_flags() {
     let output = run(&["run", "--help"]);
     assert!(output.status.success());

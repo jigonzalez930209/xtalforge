@@ -67,10 +67,10 @@ fn cif_round_trips_provenance() {
 
 #[test]
 fn cif_without_provenance_returns_none() {
-    assert!(provenance(CIF).unwrap().is_none());
+    assert_eq!(provenance(CIF).unwrap(), None);
     let structure = read_cif(CIF).unwrap();
-    assert!(Provenance::from_structure(&structure).unwrap().is_none());
-    assert!(provenance(&structure).unwrap().is_none());
+    assert_eq!(Provenance::from_structure(&structure).unwrap(), None);
+    assert_eq!(provenance(&structure).unwrap(), None);
 }
 
 #[test]
@@ -146,6 +146,63 @@ fn structure_json_carries_provenance() {
     assert_eq!(provenance(&document).unwrap().unwrap(), record);
     let bare = serde_json::to_string(&structure).unwrap();
     assert_eq!(provenance(&bare).unwrap().unwrap(), record);
+}
+
+#[test]
+fn every_embedding_writer_preserves_the_record_digest() {
+    let record = record();
+    let expected = record.sha256().unwrap();
+    let canonical = record.to_json().unwrap();
+    let attached = record.attach(&structure()).unwrap();
+
+    let cif = write_cif(&attached).unwrap();
+    let extracted = provenance(&cif).unwrap().unwrap();
+    assert_eq!(extracted.sha256().unwrap(), expected);
+    assert_eq!(extracted.to_json().unwrap(), canonical);
+    assert_eq!(
+        Provenance::from_structure(&read_cif(&cif).unwrap())
+            .unwrap()
+            .unwrap()
+            .sha256()
+            .unwrap(),
+        expected
+    );
+
+    let xyz = write_xyz(&attached).unwrap();
+    let extracted = provenance(&xyz).unwrap().unwrap();
+    assert_eq!(extracted.sha256().unwrap(), expected);
+    assert_eq!(extracted.to_json().unwrap(), canonical);
+    assert_eq!(
+        Provenance::from_structure(&read_xyz(&xyz).unwrap())
+            .unwrap()
+            .unwrap()
+            .sha256()
+            .unwrap(),
+        expected
+    );
+
+    let parts = ProjectParts::from_structure(
+        &structure(),
+        None,
+        None,
+        None,
+        None,
+        Some(json!({"selection": [0]})),
+    )
+    .unwrap()
+    .with_provenance(&record)
+    .unwrap();
+    let bytes = write_project(&parts).unwrap();
+    assert_eq!(
+        provenance(&bytes).unwrap().unwrap().sha256().unwrap(),
+        expected
+    );
+
+    let document = attached.to_document().to_json().unwrap();
+    assert_eq!(
+        provenance(&document).unwrap().unwrap().sha256().unwrap(),
+        expected
+    );
 }
 
 #[test]

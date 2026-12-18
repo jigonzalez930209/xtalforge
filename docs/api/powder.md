@@ -109,9 +109,14 @@ hkl)` is the underlying reflection-condition test; see
 
 `index_pattern(peaks, wavelength, &IndexingOptions)` solves the cubic,
 tetragonal, hexagonal, orthorhombic and monoclinic families, refines each
-candidate and ranks them by coverage, symmetry and M20, with F_N and the
-`coverage` fraction reported. `figures_of_merit`, `predict_reflections` and
-`match_peaks` expose the individual pieces. The definitions and the ranking
+candidate and ranks them by error class, completeness class, symmetry,
+coverage and M20, with F_N and the `coverage` fraction reported; overfit cells,
+poor-`M20` cells within their metric family and subcells that miss observed
+lines are filtered before the ranking. Monoclinic candidates are solved in a
+zero-cross-term stage, shortlisted by predicted reflection count and refined
+after ranking; the top 32 cells are refined on growing windows.
+`figures_of_merit`, `predict_reflections` and `match_peaks` expose the
+individual pieces. The definitions and the ranking
 rules are on the [indexing algorithm page](../algorithms/indexing.md).
 
 ## Surfaces
@@ -144,6 +149,12 @@ constant `fwhm`, an optional `Caglioti { u, v, w }`, an optional `Tch`, an
 `eta`, an optional `FcjAsymmetry` and a `Monochromator`. `PxrdProfileOptions`
 adds the range and step; `calculate_pxrd_profile` samples that model.
 `PxrdProfileOptions::from_pxrd` keeps the historical fields.
+`pseudo_voigt_value(delta, sigma, gamma)`, `fcj_voigt_value(center, x, sigma,
+gamma, shl)` and `Tch::value(center, x)` are the GSAS-II-compatible
+double-precision evaluators (degrees and per-degree values, `sigma` is the
+Gaussian standard deviation); `Tch::width` returns the GSAS-II total FWHM and
+mixing. `InstrumentProfile::value` keeps the lightweight multiplicative FCJ
+tail documented in the diffraction model page.
 
 `neutron_scattering_length` reads the bundled `data/neutron.json`;
 `electron_wavelength`, `xray_form_factor` and `electron_scattering_factor`
@@ -151,10 +162,18 @@ cover the other radiations. `instrument_presets`, `preset_by_name` and
 `tch_preset_by_name` provide named laboratory and TCH presets.
 
 `structure_factors(structure, &StructureFactorOptions)` returns
-`StructureFactor { h, k, l, d, magnitude, real, imag, phase }`; `hkl_text` and
-`write_hkl` export the list. `electron_diffraction` returns an
-`ElectronPattern` with the same reflections and kinematic intensities.
+`StructureFactor { hkl, d, two_theta, real, imaginary, amplitude_squared }`;
+anisotropic CIF tensors are projected onto site symmetry and rotated to every
+P1 image. `hkl_text` and `write_hkl` export the list as SHELX HKLF 4 fixed
+columns (`3I4,2F8.2`) terminated by `0 0 0 0.00 0.00`. `electron_diffraction`
+returns an `ElectronPattern` with the same reflections and kinematic
+intensities.
 `RunControl`, `Cancellation` and `Progress` are shared by the profile and
-whole-range helpers.
+whole-range helpers. The base powder entries also have additive control
+variants (`le_bail_with_control`, `pawley_refine_with_control`,
+`refine_phase_with_control`, `run_automatic_with_control`); Python
+`powder_automatic`, `powder_lebail`, `powder_pawley` and `powder_refine`
+expose them through `progress=` and cancellation on `KeyboardInterrupt` (see
+[bindings](bindings.md)).
 
 Parity key: `diffraction_profiles`.

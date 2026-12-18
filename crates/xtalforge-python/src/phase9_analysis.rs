@@ -4,7 +4,9 @@
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
-use xtalforge::analysis::{InterfaceOptions, OrderingOptions, SqsOptions};
+use xtalforge::analysis::{
+    InterfaceOptions, MulticomponentSqsOptions, OrderingOptions, SqsOptions,
+};
 use xtalforge::core::{EosKind, EosPoint, PhaseEntry, Structure};
 
 use crate::structures::{load_structure, structure_payload};
@@ -316,9 +318,64 @@ pub(crate) fn special_quasirandom<'py>(
     Ok(dict)
 }
 
+/// Multicomponent, multi-sublattice special quasirandom structure.
+#[pyfunction]
+#[pyo3(signature = (text, supercell = (2, 2, 2), seed = 0, cutoff = 6.0, iterations = 20000, max_order = 4, distance_tolerance = 0.1, max_clusters = 200000, pair_weight = 1.0, triplet_weight = 0.25, quadruplet_weight = 0.1, pair_targets = None, triplet_targets = None, quadruplet_targets = None, format_hint = None))]
+#[allow(clippy::too_many_arguments)] // one Python keyword per SQS option
+pub(crate) fn multicomponent_sqs<'py>(
+    py: Python<'py>,
+    text: &str,
+    supercell: (u32, u32, u32),
+    seed: u64,
+    cutoff: f64,
+    iterations: usize,
+    max_order: usize,
+    distance_tolerance: f64,
+    max_clusters: usize,
+    pair_weight: f64,
+    triplet_weight: f64,
+    quadruplet_weight: f64,
+    pair_targets: Option<Vec<f64>>,
+    triplet_targets: Option<Vec<f64>>,
+    quadruplet_targets: Option<Vec<f64>>,
+    format_hint: Option<&str>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let result = xtalforge::analysis::multicomponent_sqs(
+        &load(text, format_hint)?,
+        &MulticomponentSqsOptions {
+            supercell: [supercell.0, supercell.1, supercell.2],
+            seed,
+            cutoff,
+            iterations,
+            max_order,
+            distance_tolerance,
+            max_clusters,
+            concentration_tolerance: 1e-6,
+            pair_weight,
+            triplet_weight,
+            quadruplet_weight,
+            pair_targets: pair_targets.unwrap_or_default(),
+            triplet_targets: triplet_targets.unwrap_or_default(),
+            quadruplet_targets: quadruplet_targets.unwrap_or_default(),
+        },
+    )
+    .map_err(crate::map_error)?;
+    let dict = structure_payload(py, &result.structure)?;
+    dict.set_item("assignment", result.assignment)?;
+    dict.set_item("species", result.species)?;
+    dict.set_item("fractions", result.fractions)?;
+    dict.set_item("pair_shells", json_value(&result.pair_shells)?)?;
+    dict.set_item("triplet_shells", json_value(&result.triplet_shells)?)?;
+    dict.set_item("quadruplet_shells", json_value(&result.quadruplet_shells)?)?;
+    dict.set_item("objective", result.objective)?;
+    dict.set_item("accepted", result.accepted)?;
+    dict.set_item("attempted", result.attempted)?;
+    Ok(dict)
+}
+
 /// Commensurate 2D lattice matches.
 #[pyfunction]
-#[pyo3(signature = (film, substrate, max_index = 3, max_area = 200.0, tolerance = 0.05, format_hint = None))]
+#[pyo3(signature = (film, substrate, max_index = 0, max_area = 400.0, tolerance = 0.03, format_hint = None))]
 #[allow(clippy::too_many_arguments)] // one Python keyword per interface option
 pub(crate) fn lattice_matches(
     film: &str,
@@ -372,18 +429,29 @@ pub(crate) fn stack_slabs<'py>(
 
 /// Elastic tensor from UFF stress finite differences.
 #[pyfunction]
-#[pyo3(signature = (text, strain = 0.005, format_hint = None))]
+#[pyo3(signature = (text, strain = 0.005, format_hint = None, relax_ions = false, symmetry_reduce = true, force_tolerance = 1e-3, max_steps = 200))]
+#[allow(clippy::too_many_arguments)] // one Python argument per elasticity option
 pub(crate) fn elastic_tensor(
     text: &str,
     strain: f64,
     format_hint: Option<&str>,
+    relax_ions: bool,
+    symmetry_reduce: bool,
+    force_tolerance: f64,
+    max_steps: usize,
 ) -> PyResult<Py<PyAny>> {
     let calculator = xtalforge::ff::UffCalculator::new(xtalforge::ff::CalculatorOptions::default())
         .map_err(|error| crate::invalid_input(error.to_string()))?;
-    let tensor = xtalforge::ff::elastic_tensor(
+    let tensor = xtalforge::ff::elastic_tensor_with_options(
         &load(text, format_hint)?,
         &calculator,
-        &xtalforge::ff::ElasticOptions { strain },
+        &xtalforge::ff::ElasticTensorOptions {
+            strain,
+            relax_ions,
+            symmetry_reduce,
+            force_tolerance,
+            max_steps,
+        },
     )
     .map_err(crate::map_error)?;
     json_value(&tensor)

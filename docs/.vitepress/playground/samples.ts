@@ -37,6 +37,7 @@ export const TABS = [
   ['structure', 'Structure'],
   ['symmetry', 'Symmetry'],
   ['analysis', 'Analysis'],
+  ['features', 'Features'],
   ['powder', 'Powder'],
   ['forcefield', 'Force field'],
   ['mof', 'MOF'],

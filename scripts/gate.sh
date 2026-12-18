@@ -12,8 +12,10 @@
 #                              build and benchmark regression
 #   scripts/gate.sh --list     print the commands without running them
 #
-# Every step runs even after a failure, so the table shows the complete state.
-# The exit status is 1 when any step failed and 0 only when all of them passed.
+# Every step runs through scripts/resource-guard.sh (8 GiB RAM, no swap, all
+# CPUs); `--list` shows the underlying command. Every step runs even after a
+# failure, so the table shows the complete state. The exit status is 1 when any
+# step failed and 0 only when all of them passed.
 set -u
 
 root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
@@ -64,15 +66,20 @@ add "rules" "scripts/check-rules.sh"
 add "version" "scripts/sync-version.sh --check"
 add "agent-version" "scripts/check-agent-version.sh"
 add "parity" "scripts/check-parity.sh"
+add "validation-matrix" "scripts/check-validation-matrix.sh"
+add "deprecations" "scripts/check-deprecations.sh"
+add "test-strength" "scripts/check-test-strength.sh"
 add "api-docs" "scripts/check-api-docs.sh"
 add "format" "cargo fmt --check"
 add "clippy" "cargo clippy --workspace --all-targets --all-features -- -D warnings"
 add "rustdoc" "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps"
 add "rust-tests" "cargo test --workspace --all-features"
+add "validate-ci" "scripts/validate.sh --tier ci"
 add "deny" "cargo deny check"
 add "wasm-check" "cargo check -p xtalforge-wasm --target wasm32-unknown-unknown"
 add "cli-start" "scripts/check-cli-start.sh"
 add "surfaces" "scripts/check-surfaces.sh"
+add "determinism" "scripts/check-determinism.sh"
 if [ "$quick" -eq 0 ]; then
   add "wasm-packages" "scripts/build-wasm-packages.sh"
   add "wasm-size" "scripts/check-wasm-size.sh"
@@ -104,7 +111,7 @@ for index in "${!names[@]}"; do
   command=${commands[$index]}
   printf '[%d/%d] %s\n' "$((index + 1))" "${#names[@]}" "$name"
   started=$(date +%s)
-  if bash -c "$command" >"/tmp/xtalforge-gate-${name}.log" 2>&1; then
+  if scripts/resource-guard.sh -- bash -c "$command" >"/tmp/xtalforge-gate-${name}.log" 2>&1; then
     results+=("PASS")
   else
     results+=("FAIL")

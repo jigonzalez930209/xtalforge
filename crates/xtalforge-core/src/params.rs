@@ -230,6 +230,7 @@ impl ParamSet {
             .map(|spec| (spec.name.as_str(), spec.kind.clone().into_value(spec)))
             .collect();
         serde_json::json!({
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": properties,
             "required": self.specs.iter().filter(|spec| spec.required).map(|spec| spec.name.as_str()).collect::<Vec<_>>(),
@@ -245,15 +246,65 @@ impl Default for ParamSet {
 
 impl ParamType {
     fn into_value(self, spec: &ParamSpec) -> Value {
-        let mut object = serde_json::to_value(&self).unwrap_or(Value::Null);
-        if let Some(map) = object.as_object_mut() {
-            map.insert("default".to_owned(), spec.default.clone());
-            map.insert("description".to_owned(), Value::String(spec.help.clone()));
-            if let Some(group) = &spec.group {
-                map.insert("group".to_owned(), Value::String(group.clone()));
+        let mut object = serde_json::Map::new();
+        let mut insert = |key: &str, value: Value| {
+            object.insert(key.to_owned(), value);
+        };
+        match self {
+            Self::Integer { min, max } => {
+                insert("type", Value::String("integer".to_owned()));
+                if let Some(min) = min {
+                    insert("minimum", Value::from(min));
+                }
+                if let Some(max) = max {
+                    insert("maximum", Value::from(max));
+                }
+            }
+            Self::Float { min, max, unit } => {
+                insert("type", Value::String("number".to_owned()));
+                if let Some(min) = min {
+                    insert("minimum", Value::from(min));
+                }
+                if let Some(max) = max {
+                    insert("maximum", Value::from(max));
+                }
+                if let Some(unit) = unit {
+                    insert("unit", Value::String(unit));
+                }
+            }
+            Self::Boolean => {
+                insert("type", Value::String("boolean".to_owned()));
+            }
+            Self::Choice { choices } => {
+                insert("type", Value::String("string".to_owned()));
+                insert(
+                    "enum",
+                    Value::Array(choices.into_iter().map(Value::String).collect()),
+                );
+            }
+            Self::Text => {
+                insert("type", Value::String("string".to_owned()));
+            }
+            Self::Vector3 { unit } => {
+                insert("type", Value::String("array".to_owned()));
+                insert("items", serde_json::json!({"type": "number"}));
+                insert("minItems", Value::from(3));
+                insert("maxItems", Value::from(3));
+                if let Some(unit) = unit {
+                    insert("unit", Value::String(unit));
+                }
+            }
+            Self::Path { must_exist } => {
+                insert("type", Value::String("string".to_owned()));
+                insert("must_exist", Value::Bool(must_exist));
             }
         }
-        object
+        insert("default", spec.default.clone());
+        insert("description", Value::String(spec.help.clone()));
+        if let Some(group) = &spec.group {
+            insert("group", Value::String(group.clone()));
+        }
+        Value::Object(object)
     }
 }
 

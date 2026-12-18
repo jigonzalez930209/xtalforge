@@ -8,7 +8,7 @@
     clippy::indexing_slicing
 )]
 
-use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
+use xtalforge_core::{Lattice, Site, Structure, StructureBuilder, add_sites};
 use xtalforge_symmetry::{
     MatcherOptions, SpeciesComparator, group_structures, interpolate_matched, match_structures,
 };
@@ -152,4 +152,14 @@ fn matched_interpolation_returns_images() {
         .unwrap();
     assert!((0.1..=0.2).contains(&sodium.frac()[0]));
     assert_ne!(frames[0].sites(), frames[2].sites());
+}
+
+#[test]
+fn symmetry_related_interstitials_match() {
+    let host = conventional_silicon();
+    let first = add_sites(&host, &[("H".to_owned(), [0.625, 0.125, 0.125])]).unwrap();
+    let second = add_sites(&host, &[("H".to_owned(), [0.125, 0.125, 0.625])]).unwrap();
+    let report = match_structures(&first, &second, &MatcherOptions::default()).unwrap();
+    assert!(report.matched, "symmetry-related H sites must match");
+    assert!(report.rms < 1e-9);
 }

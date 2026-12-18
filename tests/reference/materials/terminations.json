@@ -1,0 +1,429 @@
+{
+  "generator": "scripts/reference/materials/terminations.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24"
+  },
+  "command": "python scripts/reference/materials/terminations.py",
+  "inputs": [
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/materials/quartz.cif",
+      "sha256": "a4b8e3e732e7067c6edc0e47e3ceda318defff59c62eb740cbef13efe5ce4da2"
+    },
+    {
+      "path": "tests/materials/rutile.cif",
+      "sha256": "2fba49cbe59f5e371b8ccf50dcdf08673603285d7a48df405caa3bc32a59929b"
+    },
+    {
+      "path": "tests/materials/si.cif",
+      "sha256": "7e77ca17bd07dd2f6f4797dc026adc0029071737e4cac6e86f291f6a320d3891"
+    },
+    {
+      "path": "tests/materials/zno.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "terminations_exact": 0.5,
+    "terminations_shift_fraction": 0.001
+  },
+  "cases": [
+    {
+      "file": "tests/materials/si.cif",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "n_terminations": 4,
+      "shifts": [
+        0.125,
+        0.375,
+        0.625,
+        0.875
+      ],
+      "terminations": [
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/si.cif",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
+      "terminations": [
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/si.cif",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.375,
+        0.875
+      ],
+      "terminations": [
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/nacl.cif",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
+      "terminations": [
+        [
+          "Cl",
+          "Na"
+        ],
+        [
+          "Cl",
+          "Na"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/nacl.cif",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
+      "terminations": [
+        [
+          "Cl",
+          "Na"
+        ],
+        [
+          "Cl",
+          "Na"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/nacl.cif",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
+      "terminations": [
+        [
+          "Cl"
+        ],
+        [
+          "Na"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/rutile.cif",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "n_terminations": 6,
+      "shifts": [
+        0.10894999999999998,
+        0.25,
+        0.39105,
+        0.60895,
+        0.75,
+        0.89105
+      ],
+      "terminations": [
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "Ti"
+        ],
+        [
+          "Ti"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/rutile.cif",
+      "hkl": [
+        0,
+        0,
+        1
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.25,
+        0.75
+      ],
+      "terminations": [
+        [
+          "O",
+          "Ti"
+        ],
+        [
+          "O",
+          "Ti"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/rutile.cif",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "n_terminations": 3,
+      "shifts": [
+        0.21789999999999998,
+        0.49999999999999994,
+        0.7821
+      ],
+      "terminations": [
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O",
+          "Ti"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/zno.cif",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "n_terminations": 2,
+      "shifts": [
+        0.0,
+        0.5
+      ],
+      "terminations": [
+        [
+          "O",
+          "Zn"
+        ],
+        [
+          "O",
+          "Zn"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/zno.cif",
+      "hkl": [
+        0,
+        0,
+        1
+      ],
+      "n_terminations": 4,
+      "shifts": [
+        0.19095,
+        0.44094999999999995,
+        0.69095,
+        0.94095
+      ],
+      "terminations": [
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "Zn"
+        ],
+        [
+          "Zn"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/zno.cif",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "n_terminations": 1,
+      "shifts": [
+        0.5
+      ],
+      "terminations": [
+        [
+          "O",
+          "Zn"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/quartz.cif",
+      "hkl": [
+        0,
+        0,
+        1
+      ],
+      "n_terminations": 9,
+      "shifts": [
+        0.059456666666666644,
+        0.16666666666666663,
+        0.2738766666666666,
+        0.39279,
+        0.4999999999999999,
+        0.6072099999999998,
+        0.7261233333333332,
+        0.8333333333333331,
+        0.9405433333333332
+      ],
+      "terminations": [
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ]
+      ]
+    },
+    {
+      "file": "tests/materials/quartz.cif",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "n_terminations": 9,
+      "shifts": [
+        0.07298000000000004,
+        0.20677,
+        0.34056,
+        0.441635,
+        0.5,
+        0.558365,
+        0.65944,
+        0.7932299999999999,
+        0.92702
+      ],
+      "terminations": [
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "O"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ],
+        [
+          "Si"
+        ]
+      ]
+    }
+  ]
+}

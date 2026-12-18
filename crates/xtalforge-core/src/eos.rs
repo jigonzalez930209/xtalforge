@@ -54,7 +54,7 @@ pub struct EosFit {
     pub predicted: Vec<f64>,
 }
 
-const GPA_PER_EV_A3: f64 = 160.217_662_08;
+const GPA_PER_EV_A3: f64 = 160.217_663_4;
 
 /// Fits an equation of state to energy-volume points.
 ///

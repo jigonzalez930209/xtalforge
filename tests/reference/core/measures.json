@@ -1,0 +1,289 @@
+{
+  "generator": "scripts/reference/core/measures.py",
+  "tool_versions": {
+    "ase": "3.29.0",
+    "rdkit": "2026.9.3"
+  },
+  "command": "python scripts/reference/core/measures.py",
+  "inputs": [
+    {
+      "path": "tests/materials/molecules/allene.xyz",
+      "sha256": "98ec162fc1b82de2ee3051ccd22260026662a43629a377be944d34f60cbbe23b"
+    },
+    {
+      "path": "tests/materials/molecules/benzene.xyz",
+      "sha256": "e0a262484e8f39d5ad6f0663f7b1910d991051383c43f6f010f2bf0ea5cc6fbd"
+    },
+    {
+      "path": "tests/materials/molecules/cyclohexane.xyz",
+      "sha256": "2ddbb7754b54dae23df7a59c887677aaa5d23cc6b9cc7ebbd9b04889efdbe984"
+    },
+    {
+      "path": "tests/materials/molecules/ethane.xyz",
+      "sha256": "786e42c74aa03076dcff19f03c7b303d8d6303ead236f410ef4bdd6116567eb9"
+    },
+    {
+      "path": "tests/materials/molecules/h2o2.xyz",
+      "sha256": "fb14a0562e96600efe7fad03b31860f1490f735d390de4cd2df57c1bf3940cf5"
+    },
+    {
+      "path": "tests/materials/molecules/methane.xyz",
+      "sha256": "76c50011b6c63ba2cc86251f2c71f1fcfecf9972c8338101b0003d6f7e1fbcd9"
+    },
+    {
+      "path": "tests/materials/molecules/water.xyz",
+      "sha256": "42995b644e35dd57ef8f9d8e161806e9edd09dffea8c430066d88d037f4a0279"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "angle_deg": 1e-09,
+    "distance_A": 1e-09,
+    "near_linear_deg": 1e-07,
+    "torsion_deg": 1e-09
+  },
+  "cases": [
+    {
+      "name": "water",
+      "file": "tests/materials/molecules/water.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 0.969000019629747,
+      "rdkit": 0.969000019629747
+    },
+    {
+      "name": "water",
+      "file": "tests/materials/molecules/water.xyz",
+      "kind": "angle",
+      "indices": [
+        1,
+        0,
+        2
+      ],
+      "ase": 103.97799909196853,
+      "rdkit": 103.97799909196853
+    },
+    {
+      "name": "methane",
+      "file": "tests/materials/molecules/methane.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 1.092199378111134,
+      "rdkit": 1.092199378111134
+    },
+    {
+      "name": "methane",
+      "file": "tests/materials/molecules/methane.xyz",
+      "kind": "angle",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "ase": 35.26438951091541,
+      "rdkit": 35.26438951091541
+    },
+    {
+      "name": "methane",
+      "file": "tests/materials/molecules/methane.xyz",
+      "kind": "torsion",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ase": 35.264387816225366,
+      "rdkit": 35.26438781622538
+    },
+    {
+      "name": "ethane",
+      "file": "tests/materials/molecules/ethane.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 1.5120579568988477,
+      "rdkit": 1.5120579568988477
+    },
+    {
+      "name": "ethane",
+      "file": "tests/materials/molecules/ethane.xyz",
+      "kind": "angle",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "ase": 28.375384374250626,
+      "rdkit": 28.375384374250615
+    },
+    {
+      "name": "ethane",
+      "file": "tests/materials/molecules/ethane.xyz",
+      "kind": "torsion",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ase": -33.27247210749334,
+      "rdkit": -33.27247210749337
+    },
+    {
+      "name": "benzene",
+      "file": "tests/materials/molecules/benzene.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 1.3948258887201295,
+      "rdkit": 1.3948258887201295
+    },
+    {
+      "name": "benzene",
+      "file": "tests/materials/molecules/benzene.xyz",
+      "kind": "angle",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "ase": 120.00000463916189,
+      "rdkit": 120.00000463916189
+    },
+    {
+      "name": "benzene",
+      "file": "tests/materials/molecules/benzene.xyz",
+      "kind": "torsion",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ase": -3.7433046600199305e-06,
+      "rdkit": -3.7433047349037683e-06
+    },
+    {
+      "name": "h2o2",
+      "file": "tests/materials/molecules/h2o2.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 1.4540497177956828,
+      "rdkit": 1.4540497177956828
+    },
+    {
+      "name": "h2o2",
+      "file": "tests/materials/molecules/h2o2.xyz",
+      "kind": "angle",
+      "indices": [
+        2,
+        0,
+        1
+      ],
+      "ase": 96.77291308308449,
+      "rdkit": 96.77291308308449
+    },
+    {
+      "name": "h2o2",
+      "file": "tests/materials/molecules/h2o2.xyz",
+      "kind": "torsion",
+      "indices": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "ase": 129.36745486181167,
+      "rdkit": 129.3674548618117
+    },
+    {
+      "name": "cyclohexane",
+      "file": "tests/materials/molecules/cyclohexane.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 1.5263368062178833,
+      "rdkit": 1.5263368062178833
+    },
+    {
+      "name": "cyclohexane",
+      "file": "tests/materials/molecules/cyclohexane.xyz",
+      "kind": "angle",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "ase": 111.63604956665799,
+      "rdkit": 111.63604956665799
+    },
+    {
+      "name": "cyclohexane",
+      "file": "tests/materials/molecules/cyclohexane.xyz",
+      "kind": "torsion",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ase": 54.26357820566773,
+      "rdkit": 54.263578205667706
+    },
+    {
+      "name": "allene",
+      "file": "tests/materials/molecules/allene.xyz",
+      "kind": "distance",
+      "indices": [
+        0,
+        1
+      ],
+      "ase": 1.2971856001420843,
+      "rdkit": 1.2971856001420843
+    },
+    {
+      "name": "allene",
+      "file": "tests/materials/molecules/allene.xyz",
+      "kind": "angle",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "ase": 179.99995162033042,
+      "rdkit": 179.99995160526592,
+      "tolerance_key": "near_linear_deg"
+    },
+    {
+      "name": "allene",
+      "file": "tests/materials/molecules/allene.xyz",
+      "kind": "torsion",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ase": -89.77743870225686,
+      "rdkit": -89.77743870212646,
+      "tolerance_key": "near_linear_deg"
+    }
+  ]
+}

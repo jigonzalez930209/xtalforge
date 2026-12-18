@@ -29,6 +29,20 @@ def test_matcher_and_miller_indices() -> None:
         tuple(index["hkl"]) == (1, 0, 0) and index["multiplicity"] == 6
         for index in indices
     )
+    from pathlib import Path
+
+    magnesium = (
+        Path(__file__).parents[3] / "tests" / "materials" / "mg.cif"
+    ).read_text(encoding="utf-8")
+    hexagonal = xtalforge.unique_miller_indices(
+        magnesium, max_index=3, symprec=0.01
+    )
+    assert len(hexagonal) == 29
+    assert any(
+        tuple(index["hkl"]) == (1, 0, 0) and index["multiplicity"] == 6
+        for index in hexagonal
+    )
+    assert not any(tuple(index["hkl"]) == (0, 1, 0) for index in hexagonal)
 
 
 def test_deform_and_rattle_are_deterministic() -> None:
@@ -63,6 +77,37 @@ def test_eos_and_hull() -> None:
     assert hull["points"][2]["stable"] is True
 
 
+def test_special_quasirandom_surface() -> None:
+    cif = """data_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Zn1 Zn 0 0 0 0.5
+O1 O 0 0 0 0.5
+"""
+    first = xtalforge.special_quasirandom(
+        cif, supercell=(2, 2, 2), seed=7, iterations=200
+    )
+    second = xtalforge.special_quasirandom(
+        cif, supercell=(2, 2, 2), seed=7, iterations=200
+    )
+    assert first["n_sites"] == 8
+    assert first["formula"] == "O4 Zn4"
+    assert len(first["assignment"]) == 8
+    assert first["objective"] >= 0.0
+    assert first["assignment"] == second["assignment"]
+
+
 def test_edits_and_defects() -> None:
     edited = xtalforge.edit_structure(
         CIF, species=[("Si", "Ge")], fraction=0.5, seed=3
@@ -71,3 +116,45 @@ def test_edits_and_defects() -> None:
     defects = xtalforge.vacancies(CIF, min_image=8.0)
     assert len(defects) == 1
     assert len(defects[0]["sites"]) == 56
+    substitutions = xtalforge.substitutions(CIF, "Ge", min_image=8.0)
+    assert len(substitutions) == 1
+    interstitials = xtalforge.interstitials(CIF, "H", min_image=8.0)
+    assert len(interstitials) == 2
+
+
+def test_multicomponent_sqs_multi_sublattice_surface() -> None:
+    cif = """data_multi_sqs
+_cell_length_a 4
+_cell_length_b 4
+_cell_length_c 4
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Na1 Na 0 0 0 0.5
+K1 K 0 0 0 0.5
+Cl1 Cl 0.5 0.5 0.5 0.5
+Br1 Br 0.5 0.5 0.5 0.5
+"""
+    options = dict(
+        supercell=(2, 1, 1),
+        seed=17,
+        cutoff=4.5,
+        iterations=200,
+        max_order=3,
+    )
+    first = xtalforge.multicomponent_sqs(cif, **options)
+    second = xtalforge.multicomponent_sqs(cif, **options)
+    assert first["assignment"] == second["assignment"]
+    assert len(first["assignment"]) == 4
+    assert first["species"] == ["Br", "Cl", "K", "Na"]
+    assert first["fractions"] == [0.25, 0.25, 0.25, 0.25]
+    assert len(first["pair_shells"]) > 0
+    assert first["objective"] >= 0.0
+    assert first["n_atoms"] == 4

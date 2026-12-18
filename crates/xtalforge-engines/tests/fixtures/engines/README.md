@@ -47,3 +47,10 @@ must return a typed `Error::Parse` when a file like these is truncated.
 Malformed and truncated cases are inline strings in `tests/parsers.rs`; they
 are deliberately not stored here so the fixture directory stays a catalogue of
 valid representative files.
+
+## Failure outputs
+
+`failures/*.out` are hand-written representative failing and normal engine
+logs for the job failure detector (Task 24.12.3), authored by the xtalforge
+maintainers under the repository license. They contain only short plausible
+status lines and are not copies of third-party calculation outputs.

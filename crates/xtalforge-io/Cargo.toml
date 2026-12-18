@@ -23,6 +23,8 @@ xtalforge-core = { workspace = true }
 xtalforge-symmetry = { workspace = true }
 
 [dev-dependencies]
+proptest = { workspace = true }
+xtalforge-testkit = { workspace = true }
 flate2 = { workspace = true }
 
 [features]

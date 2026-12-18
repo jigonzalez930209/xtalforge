@@ -31,7 +31,7 @@ struct Database {
 static DATABASE: JsonBundle<Database> = JsonBundle::new(EmbeddedBundle::new(
     "xtalforge-symmetry/kpaths.json.gz",
     include_bytes!("../data/kpaths.json.gz"),
-    "c36354ee1946693dc8bcdd587b296b9a96418ca84a6dad64d60b04f596b85676",
+    "c3d1bb1129a38e439d06b9c5d78770dc4eb2e4246feffaadec6bfc87ef7d6674",
 ));
 
 /// A band path in the user's reciprocal basis.
@@ -108,7 +108,7 @@ pub fn classify_bravais(lattice: &Lattice) -> &'static str {
 ///
 /// Returns [`Error::InvalidInput`] when the Bravais entry is missing.
 pub fn band_path(lattice: &Lattice) -> Result<KPath, Error> {
-    band_path_for_bravais(classify_bravais(lattice))
+    band_path_for_bravais(classify_bravais(lattice), Some(lattice))
 }
 
 /// Returns the band path for a structure, using the detected space group to
@@ -124,16 +124,29 @@ pub fn band_path_for_structure(
 ) -> Result<KPath, Error> {
     let dataset = detect_symmetry(structure, options)?;
     let group = SpaceGroup::from_hall_number(dataset.hall_number)?;
-    band_path_for_bravais(&group.bravais)
+    band_path_for_bravais(&group.bravais, Some(structure.lattice()))
 }
 
-fn band_path_for_bravais(bravais: &str) -> Result<KPath, Error> {
+fn band_path_for_bravais(bravais: &str, lattice: Option<&Lattice>) -> Result<KPath, Error> {
+    // The rhombohedral special points depend on the rhombohedral angle, so
+    // they are computed from the actual cell instead of the fixed 70 degree
+    // table entry (Task 24.3.6).
+    if bravais == "hR"
+        && let Some(lattice) = lattice
+        && let Some(alpha) = rhombohedral_alpha(lattice)
+    {
+        return rhombohedral_path(alpha);
+    }
+    // moyo names the C-centred orthorhombic class ``oS``; the ASE table and
+    // the published path use the ``oC`` spelling.
+    let key = if bravais == "oS" { "oC" } else { bravais };
     let database = DATABASE.get()?;
-    let entry = database.lattices.get(bravais).ok_or_else(|| {
-        Error::InvalidInput(format!("no k-path entry for Bravais type {bravais}"))
-    })?;
+    let entry = database
+        .lattices
+        .get(key)
+        .ok_or_else(|| Error::InvalidInput(format!("no k-path entry for Bravais type {key}")))?;
     Ok(KPath {
-        bravais: bravais.to_owned(),
+        bravais: key.to_owned(),
         special_points: entry.special_points.clone(),
         path: entry
             .path
@@ -142,6 +155,98 @@ fn band_path_for_bravais(bravais: &str) -> Result<KPath, Error> {
                 segment
                     .windows(2)
                     .filter_map(|pair| Some((pair.first()?.clone(), pair.get(1)?.clone())))
+            })
+            .collect(),
+    })
+}
+
+/// Rhombohedral angle in degrees inferred from a primitive rhombohedral or a
+/// conventional hexagonal cell.
+fn rhombohedral_alpha(lattice: &Lattice) -> Option<f64> {
+    let [a, b, c, alpha, beta, gamma] = lattice.parameters();
+    let close = |first: f64, second: f64| {
+        (first - second).abs() <= 1e-6 * first.abs().max(second.abs()).max(1.0)
+    };
+    if close(a, b) && close(b, c) && close(alpha, beta) && close(beta, gamma) {
+        return Some(alpha);
+    }
+    if close(a, b)
+        && (gamma - 120.0).abs() < 1e-3
+        && (alpha - 90.0).abs() < 1e-3
+        && (beta - 90.0).abs() < 1e-3
+    {
+        let cos_alpha = (c * c - 1.5 * a * a) / (c * c + 3.0 * a * a);
+        return Some(cos_alpha.clamp(-1.0, 1.0).acos().to_degrees());
+    }
+    None
+}
+
+fn rhombohedral_path(alpha: f64) -> Result<KPath, Error> {
+    if !(alpha > 0.0 && alpha < 120.0) {
+        return Err(Error::InvalidInput(format!(
+            "rhombohedral angle must be in (0, 120) degrees, got {alpha}"
+        )));
+    }
+    let radians = alpha.to_radians();
+    let (labels, points, path): (Vec<&str>, Vec<[f64; 3]>, Vec<Vec<&str>>) = if alpha < 90.0 {
+        let eta = (1.0 + 4.0 * radians.cos()) / (2.0 + 4.0 * radians.cos());
+        let nu = 0.75 - 0.5 * eta;
+        (
+            vec![
+                "G", "B", "B1", "F", "L", "L1", "P", "P1", "P2", "Q", "X", "Z",
+            ],
+            vec![
+                [0.0, 0.0, 0.0],
+                [eta, 0.5, 1.0 - eta],
+                [0.5, 1.0 - eta, eta - 1.0],
+                [0.5, 0.5, 0.0],
+                [0.5, 0.0, 0.0],
+                [0.0, 0.0, -0.5],
+                [eta, nu, nu],
+                [1.0 - nu, 1.0 - nu, 1.0 - eta],
+                [nu, nu, eta - 1.0],
+                [1.0 - nu, nu, 0.0],
+                [nu, 0.0, -nu],
+                [0.5, 0.5, 0.5],
+            ],
+            vec![
+                vec!["G", "L", "B1"],
+                vec!["B", "Z", "G", "X"],
+                vec!["Q", "F", "P1", "Z"],
+                vec!["L", "P"],
+            ],
+        )
+    } else {
+        let eta = 1.0 / (2.0 * (radians / 2.0).tan().powi(2));
+        let nu = 0.75 - 0.5 * eta;
+        (
+            vec!["G", "F", "L", "P", "P1", "Q", "Q1", "Z"],
+            vec![
+                [0.0, 0.0, 0.0],
+                [0.5, -0.5, 0.0],
+                [0.5, 0.0, 0.0],
+                [1.0 - nu, -nu, 1.0 - nu],
+                [nu, nu - 1.0, nu - 1.0],
+                [eta, eta, eta],
+                [1.0 - eta, -eta, -eta],
+                [0.5, -0.5, 0.5],
+            ],
+            vec![vec!["G", "P", "Z", "Q", "G", "F", "P1", "Q1", "L", "Z"]],
+        )
+    };
+    Ok(KPath {
+        bravais: "hR".to_owned(),
+        special_points: labels
+            .into_iter()
+            .zip(points)
+            .map(|(label, point)| (label.to_owned(), point))
+            .collect(),
+        path: path
+            .iter()
+            .flat_map(|segment| {
+                segment
+                    .windows(2)
+                    .filter_map(|pair| Some((pair.first()?.to_string(), pair.get(1)?.to_string())))
             })
             .collect(),
     })

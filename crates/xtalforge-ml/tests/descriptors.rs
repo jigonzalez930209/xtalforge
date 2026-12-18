@@ -72,6 +72,44 @@ fn acsf_rejects_bad_options() {
 }
 
 #[test]
+fn acsf_periodic_self_images_and_block_order() {
+    // DScribe 2.1.3 on a one-atom cubic cell with a=3.0 Angstrom and
+    // r_cut=5.0: the six self images at 3.0 and the twelve at 4.243.
+    let lattice = Lattice::new([[3.0, 0.0, 0.0], [0.0, 3.0, 0.0], [0.0, 0.0, 3.0]]).expect("cell");
+    let structure = StructureBuilder::new("one", lattice)
+        .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).expect("site"))
+        .build()
+        .expect("structure");
+    let descriptor = acsf(&structure, &AcsfOptions::default()).expect("acsf");
+    let expected = [2.739_562, 1.592_795, 1.125_252, 0.106_965, 0.151_406];
+    let row = &descriptor.rows[0];
+    assert_eq!(row.len(), expected.len());
+    for (value, reference) in row.iter().zip(expected) {
+        assert!(
+            (value - reference).abs() < 5e-6,
+            "ACSF feature {value} differs from DScribe {reference}"
+        );
+    }
+
+    let names = acsf(&nacl(), &AcsfOptions::default()).expect("nacl").names;
+    let g4: Vec<&String> = names
+        .iter()
+        .filter(|name| name.starts_with("G4_"))
+        .collect();
+    assert_eq!(
+        g4,
+        [
+            "G4_Cl_Cl_0",
+            "G4_Cl_Cl_1",
+            "G4_Na_Cl_0",
+            "G4_Na_Cl_1",
+            "G4_Na_Na_0",
+            "G4_Na_Na_1",
+        ]
+    );
+}
+
+#[test]
 fn acsf_matches_the_dscribe_fixture() {
     let fixture: serde_json::Value =
         serde_json::from_str(include_str!("../data/acsf_dscribe.json")).expect("fixture");
@@ -233,11 +271,22 @@ fn mof_racs_and_pore_vector() {
     assert!(features.pore_vector.is_empty());
     let pores = xtalforge_mof::platform::porosity::PoreDescriptors {
         pld: 1.0,
+        pld_voxel: 1.0,
         lcd: 2.0,
+        di: 2.0,
+        df: 1.0,
+        dif: 2.0,
         asa_m2_g: 3.0,
         asa_m2_cm3: 4.0,
         accessible_volume: 5.0,
         void_fraction: 0.6,
+        mc_asa_m2_g: 0.0,
+        mc_asa_m2_cm3: 0.0,
+        mc_accessible_volume: 0.0,
+        mc_void_fraction: 0.0,
+        mc_probe_occupiable_volume: 0.0,
+        mc_pov_per_mass: 0.0,
+        zeo_channel_dimension: 3,
         channel_dimension: 3,
         density: 0.7,
         probe_radius: 1.2,

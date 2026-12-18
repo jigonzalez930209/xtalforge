@@ -13,9 +13,9 @@
 )]
 
 use xtalforge_io::{
-    read_cif, read_cube, read_gen, read_lammps, read_pmg_json, read_poscar, read_project,
-    read_shelx, read_xyz, write_gen, write_lammps, write_pmg_json, write_poscar, write_shelx,
-    write_xyz,
+    read_abinit, read_cif, read_cube, read_gen, read_lammps, read_pmg_json, read_poscar,
+    read_project, read_shelx, read_xyz, write_gen, write_lammps, write_pmg_json, write_poscar,
+    write_shelx, write_xyz,
 };
 
 const NACL: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
@@ -119,6 +119,20 @@ fn mutated_cif_poscar_and_xyz_never_panic() {
         let _ = read_shelx(&mutate(&shelx, &mut seed));
         let _ = read_pmg_json(&mutate(&pmg, &mut seed));
     }
+}
+
+#[test]
+fn fuzz_huge_counts_do_not_allocate_without_bound() {
+    // Regression cases from the Task 24.14.2 smoke campaign: a tiny input
+    // declaring billions of atoms, voxels or coordinates must fail fast
+    // instead of asking the allocator for gigabytes.
+    assert!(read_xyz("8000000000000000\ncomment\nC 0 0 0\n").is_err());
+    assert!(read_gen("88888888888888 C\nC\n1 1 0 0 0\n").is_err());
+    assert!(read_cube("comment\ncomment\n8000000000 0 0 0\n1 0 0 0\n1 0 0 0\n1 0 0 0\n").is_err());
+    assert!(read_cube("comment\ncomment\n0 0 0 0\n8000000000 0 0 0\n1 0 0 0\n1 0 0 0\n").is_err());
+    let abinit = "natom 1\nntypat 1\ntypat 1\nznucl 14\nacell 999999999999*5.0\n\
+                  rprim 1 0 0 0 1 0 0 0 1\nxred 0 0 0\n";
+    assert!(read_abinit(abinit).is_err());
 }
 
 #[test]

@@ -8,7 +8,7 @@
 
 use xtalforge_core::{Error, Structure, neighbors};
 
-const COULOMB: f64 = 14.399_645_478_6;
+const COULOMB: f64 = 14.399_645_468_667_815;
 
 /// Options for [`ewald_energy`].
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -22,7 +22,7 @@ pub struct EwaldOptions {
 impl Default for EwaldOptions {
     fn default() -> Self {
         Self {
-            accuracy: 1e-8,
+            accuracy: 1e-10,
             real_cutoff: 8.0,
         }
     }
@@ -73,15 +73,11 @@ pub fn ewald_energy(
     }
     let volume = p1.lattice.volume();
     let lengths = p1.lattice.lengths();
-    let minimum_width = lengths
-        .iter()
-        .copied()
-        .fold(f64::INFINITY, f64::min)
-        .max(0.5);
-    let alpha = 3.2 / options.real_cutoff.max(2.0 * minimum_width);
+    let tolerance = (1.0 / options.accuracy).ln().sqrt();
+    let alpha = tolerance / options.real_cutoff;
     let reciprocal = p1.lattice.reciprocal(false)?;
     let reciprocal_matrix = reciprocal.matrix();
-    let k_cut = 2.0 * alpha * (1.0 / options.accuracy).ln().sqrt();
+    let k_cut = 2.0 * alpha * tolerance;
     let max_length = lengths.iter().copied().fold(0.0_f64, f64::max);
     let limit =
         ((k_cut * max_length / (2.0 * std::f64::consts::PI)).ceil() as i32 + 1).clamp(1, 24);
@@ -100,7 +96,7 @@ pub fn ewald_energy(
         let (Some(&first), Some(&second)) = (charges.get(pair.i), charges.get(pair.j)) else {
             continue;
         };
-        let value = first * second * erfc(alpha * pair.distance) / pair.distance;
+        let value = first * second * libm::erfc(alpha * pair.distance) / pair.distance;
         if pair.i == pair.j {
             energy += 0.5 * value;
         } else {
@@ -154,24 +150,4 @@ pub fn ewald_energy(
     let self_energy: f64 = charges.iter().map(|charge| charge * charge).sum::<f64>() * alpha
         / std::f64::consts::PI.sqrt();
     Ok(energy - COULOMB * self_energy)
-}
-
-/// Error-function complement via a Chebyshev-like rational approximation.
-fn erfc(value: f64) -> f64 {
-    if value < 0.0 {
-        return 2.0 - erfc(-value);
-    }
-    if value > 27.0 {
-        return 0.0;
-    }
-    let t = 1.0 / (1.0 + 0.327_591_1 * value);
-    let poly = -value * value - 1.265_512_23
-        + t * (1.000_023_68
-            + t * (0.374_091_96
-                + t * (0.096_784_18
-                    + t * (-0.186_288_06
-                        + t * (0.278_868_07
-                            + t * (-1.135_203_98
-                                + t * (1.488_515_87 + t * (-0.822_152_23 + t * 0.170_872_77))))))));
-    t * poly.exp()
 }

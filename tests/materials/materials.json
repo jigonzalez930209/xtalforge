@@ -1,0 +1,993 @@
+{
+  "generated_by": "scripts/reference/materials/fetch.py",
+  "license": "CIFs from the COD are CC0; see each record",
+  "materials": [
+    {
+      "slug": "al2o3",
+      "name": "Corundum",
+      "file": "tests/materials/al2o3.cif",
+      "formula": {
+        "Al": 2,
+        "O": 3
+      },
+      "cod_id": "5000092",
+      "doi": "10.1063/1.324598",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 167,
+      "hall_number": 460,
+      "sg_symbol": "R-3c",
+      "cell": [
+        4.7607,
+        4.7607,
+        12.9947,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 255.05774699091035,
+      "z": 6,
+      "density": 3.9828788493207194
+    },
+    {
+      "slug": "anatase",
+      "name": "Anatase",
+      "file": "tests/materials/anatase.cif",
+      "formula": {
+        "Ti": 1,
+        "O": 2
+      },
+      "cod_id": "5000223",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 141,
+      "hall_number": 426,
+      "sg_symbol": "I4_1/amd",
+      "cell": [
+        3.7892,
+        3.7892,
+        9.537,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 136.93259543568,
+      "z": 4,
+      "density": 3.8740310369080913
+    },
+    {
+      "slug": "batio3",
+      "name": "Barium titanate",
+      "file": "tests/materials/batio3.cif",
+      "formula": {
+        "Ba": 1,
+        "Ti": 1,
+        "O": 3
+      },
+      "cod_id": "1507756",
+      "doi": "10.4236/jmp.2011.211175",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 99,
+      "hall_number": 376,
+      "sg_symbol": "P4mm",
+      "cell": [
+        3.9999,
+        3.9999,
+        4.017,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 64.26878644017,
+      "z": 1,
+      "density": 6.025082783037874
+    },
+    {
+      "slug": "benzene",
+      "name": "Benzene",
+      "file": "tests/materials/benzene.cif",
+      "formula": {
+        "C": 6,
+        "H": 6
+      },
+      "cod_id": "2100350",
+      "doi": "10.1107/S010876810503747X",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": "296",
+      "sg_number": 61,
+      "hall_number": 290,
+      "sg_symbol": "Pbca",
+      "cell": [
+        7.243,
+        9.31,
+        6.756,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 455.5728214800001,
+      "z": 4,
+      "density": 1.138854259513128
+    },
+    {
+      "slug": "brookite",
+      "name": "Brookite",
+      "file": "tests/materials/brookite.cif",
+      "formula": {
+        "Ti": 1,
+        "O": 2
+      },
+      "cod_id": "8104269",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 61,
+      "hall_number": 290,
+      "sg_symbol": "Pbca",
+      "cell": [
+        9.185,
+        5.447,
+        5.145,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 257.40792577499997,
+      "z": 8,
+      "density": 4.121715546131992
+    },
+    {
+      "slug": "caf2",
+      "name": "Fluorite",
+      "file": "tests/materials/caf2.cif",
+      "formula": {
+        "Ca": 1,
+        "F": 2
+      },
+      "cod_id": "1000043",
+      "doi": "10.1088/0022-3719/4/18/016",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 225,
+      "hall_number": 523,
+      "sg_symbol": "Fm-3m",
+      "cell": [
+        5.462,
+        5.462,
+        5.462,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 162.95027112799997,
+      "z": 4,
+      "density": 3.18247439364433
+    },
+    {
+      "slug": "calcite",
+      "name": "Calcite",
+      "file": "tests/materials/calcite.cif",
+      "formula": {
+        "Ca": 1,
+        "C": 1,
+        "O": 3
+      },
+      "cod_id": "1547352",
+      "doi": "10.1038/srep02832",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": "683",
+      "sg_number": 167,
+      "hall_number": 460,
+      "sg_symbol": "R-3c",
+      "cell": [
+        4.978,
+        4.978,
+        17.2509,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 370.21343389656937,
+      "z": 6,
+      "density": 2.693552300160805
+    },
+    {
+      "slug": "catio3",
+      "name": "Calcium titanate",
+      "file": "tests/materials/catio3.cif",
+      "formula": {
+        "Ca": 1,
+        "Ti": 1,
+        "O": 3
+      },
+      "cod_id": "1000022",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 62,
+      "hall_number": 292,
+      "sg_symbol": "Pnma",
+      "cell": [
+        5.38,
+        5.44,
+        7.639,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 223.57214080000003,
+      "z": 4,
+      "density": 4.038767870562972
+    },
+    {
+      "slug": "cr2o3",
+      "name": "Eskolaite",
+      "file": "tests/materials/cr2o3.cif",
+      "formula": {
+        "Cr": 2,
+        "O": 3
+      },
+      "cod_id": "1011067",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 167,
+      "hall_number": 460,
+      "sg_symbol": "R-3c",
+      "cell": [
+        5.35,
+        5.35,
+        5.35,
+        55.0,
+        55.0,
+        55.0
+      ],
+      "volume": 95.68283277783645,
+      "z": 2,
+      "density": 5.2754708441123785
+    },
+    {
+      "slug": "cscl",
+      "name": "Caesium chloride",
+      "file": "tests/materials/cscl.cif",
+      "formula": {
+        "Cs": 1,
+        "Cl": 1
+      },
+      "cod_id": "9008789",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 221,
+      "hall_number": 517,
+      "sg_symbol": "Pm-3m",
+      "cell": [
+        4.123,
+        4.123,
+        4.123,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 70.08740886700002,
+      "z": null,
+      "density": 3.9888161294898348
+    },
+    {
+      "slug": "cu",
+      "name": "Copper",
+      "file": "tests/materials/cu.cif",
+      "formula": {
+        "Cu": 1
+      },
+      "cod_id": "9012043",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 225,
+      "hall_number": 523,
+      "sg_symbol": "Fm-3m",
+      "cell": [
+        3.615,
+        3.615,
+        3.615,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 47.241633375000006,
+      "z": null,
+      "density": 8.934544225935353
+    },
+    {
+      "slug": "diamond",
+      "name": "Diamond",
+      "file": "tests/materials/diamond.cif",
+      "formula": {
+        "C": 1
+      },
+      "cod_id": "9011997",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 227,
+      "hall_number": 525,
+      "sg_symbol": "Fd-3m",
+      "cell": [
+        3.54,
+        3.54,
+        3.54,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 44.361864000000004,
+      "z": null,
+      "density": 14.386581480040558
+    },
+    {
+      "slug": "fe",
+      "name": "alpha-Iron",
+      "file": "tests/materials/fe.cif",
+      "formula": {
+        "Fe": 1
+      },
+      "cod_id": "9006587",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 229,
+      "hall_number": 529,
+      "sg_symbol": "Im-3m",
+      "cell": [
+        2.8654,
+        2.8654,
+        2.8654,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 23.526415870264003,
+      "z": null,
+      "density": 7.883292110044366
+    },
+    {
+      "slug": "fe2o3",
+      "name": "Hematite",
+      "file": "tests/materials/fe2o3.cif",
+      "formula": {
+        "Fe": 2,
+        "O": 3
+      },
+      "cod_id": "5910082",
+      "doi": "10.1063/1.327451",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 167,
+      "hall_number": 460,
+      "sg_symbol": "R-3c",
+      "cell": [
+        5.0079,
+        5.0079,
+        13.6467,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 296.3941122526256,
+      "z": 6,
+      "density": 5.367889927303946
+    },
+    {
+      "slug": "fe3o4",
+      "name": "Magnetite",
+      "file": "tests/materials/fe3o4.cif",
+      "formula": {
+        "Fe": 3,
+        "O": 4
+      },
+      "cod_id": "1011032",
+      "doi": "10.1038/095561a0",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 227,
+      "hall_number": 525,
+      "sg_symbol": "Fd-3m",
+      "cell": [
+        8.32,
+        8.32,
+        8.32,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 575.930368,
+      "z": 8,
+      "density": 5.340491828743111
+    },
+    {
+      "slug": "glycine",
+      "name": "alpha-Glycine",
+      "file": "tests/materials/glycine.cif",
+      "formula": {
+        "C": 2,
+        "H": 5,
+        "N": 1,
+        "O": 2
+      },
+      "cod_id": "2310002",
+      "doi": "10.1107/S0108767312029005",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 14,
+      "hall_number": 81,
+      "sg_symbol": "P2_1/c",
+      "cell": [
+        5.087,
+        11.773,
+        5.46,
+        90.0,
+        111.99,
+        90.0
+      ],
+      "volume": 303.20614710042895,
+      "z": 4,
+      "density": 1.6444392471990712
+    },
+    {
+      "slug": "graphite",
+      "name": "Graphite",
+      "file": "tests/materials/graphite.cif",
+      "formula": {
+        "C": 1
+      },
+      "cod_id": "9011577",
+      "doi": "10.1038/258136a0",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 194,
+      "hall_number": 488,
+      "sg_symbol": "P6_3/mmc",
+      "cell": [
+        2.464,
+        2.464,
+        6.711,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 35.285743880564326,
+      "z": 4,
+      "density": 2.260883223840763
+    },
+    {
+      "slug": "gypsum",
+      "name": "Gypsum",
+      "file": "tests/materials/gypsum.cif",
+      "formula": {
+        "Ca": 1,
+        "S": 1,
+        "O": 6,
+        "H": 4
+      },
+      "cod_id": "5000039",
+      "doi": "10.1107/S0567740874004055",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 15,
+      "hall_number": 90,
+      "sg_symbol": "C2/c",
+      "cell": [
+        5.67,
+        15.201,
+        6.533,
+        90.0,
+        118.6,
+        90.0
+      ],
+      "volume": 494.3721200416984,
+      "z": 4,
+      "density": 2.2590435941348614
+    },
+    {
+      "slug": "licoo2",
+      "name": "Lithium cobalt oxide",
+      "file": "tests/materials/licoo2.cif",
+      "formula": {
+        "Li": 1,
+        "Co": 1,
+        "O": 2
+      },
+      "cod_id": "1550397",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 166,
+      "hall_number": 458,
+      "sg_symbol": "R-3m",
+      "cell": [
+        2.8185,
+        2.8185,
+        14.0664,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 96.77199027051903,
+      "z": 3,
+      "density": 5.0382945995652335
+    },
+    {
+      "slug": "lifepo4",
+      "name": "Triphylite",
+      "file": "tests/materials/lifepo4.cif",
+      "formula": {
+        "Li": 1,
+        "Fe": 1,
+        "P": 1,
+        "O": 4
+      },
+      "cod_id": "1011090",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 62,
+      "hall_number": 292,
+      "sg_symbol": "Pnma",
+      "cell": [
+        4.787,
+        10.086,
+        5.939,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 286.744909398,
+      "z": 4,
+      "density": 3.654289989813259
+    },
+    {
+      "slug": "mg",
+      "name": "Magnesium",
+      "file": "tests/materials/mg.cif",
+      "formula": {
+        "Mg": 1
+      },
+      "cod_id": "1575875",
+      "doi": "10.1016/j.jallcom.2020.155312",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 194,
+      "hall_number": 488,
+      "sg_symbol": "P6_3/mmc",
+      "cell": [
+        3.205,
+        3.205,
+        5.2,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 46.25833991120603,
+      "z": 2,
+      "density": 1.744956786065882
+    },
+    {
+      "slug": "mgal2o4",
+      "name": "Spinel",
+      "file": "tests/materials/mgal2o4.cif",
+      "formula": {
+        "Mg": 1,
+        "Al": 2,
+        "O": 4
+      },
+      "cod_id": "5000120",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 227,
+      "hall_number": 525,
+      "sg_symbol": "Fd-3m",
+      "cell": [
+        8.2065,
+        8.2065,
+        8.2065,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 552.680219624625,
+      "z": 8,
+      "density": 3.4195211881099934
+    },
+    {
+      "slug": "mgo",
+      "name": "Periclase",
+      "file": "tests/materials/mgo.cif",
+      "formula": {
+        "Mg": 1,
+        "O": 1
+      },
+      "cod_id": "1000053",
+      "doi": "10.2183/pjab.55.43",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 225,
+      "hall_number": 523,
+      "sg_symbol": "Fm-3m",
+      "cell": [
+        4.217,
+        4.217,
+        4.217,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 74.99128631299997,
+      "z": 4,
+      "density": 3.5698564001176347
+    },
+    {
+      "slug": "mno",
+      "name": "Manganese oxide",
+      "file": "tests/materials/mno.cif",
+      "formula": {
+        "Mn": 1,
+        "O": 1
+      },
+      "cod_id": "1010393",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 225,
+      "hall_number": 523,
+      "sg_symbol": "Fm-3m",
+      "cell": [
+        4.408,
+        4.408,
+        4.408,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 85.64948531200002,
+      "z": 4,
+      "density": 5.501230903735971
+    },
+    {
+      "slug": "mos2",
+      "name": "Molybdenite",
+      "file": "tests/materials/mos2.cif",
+      "formula": {
+        "Mo": 1,
+        "S": 2
+      },
+      "cod_id": "1010993",
+      "doi": "10.1021/ja01659a020",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 194,
+      "hall_number": 488,
+      "sg_symbol": "P6_3/mmc",
+      "cell": [
+        3.15,
+        3.15,
+        12.3,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 105.69558594932846,
+      "z": 2,
+      "density": 5.029585415032426
+    },
+    {
+      "slug": "nacl",
+      "name": "Halite",
+      "file": "tests/materials/nacl.cif",
+      "formula": {
+        "Na": 1,
+        "Cl": 1
+      },
+      "cod_id": "1000041",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 225,
+      "hall_number": 523,
+      "sg_symbol": "Fm-3m",
+      "cell": [
+        5.62,
+        5.62,
+        5.62,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 177.50432800000002,
+      "z": null,
+      "density": 2.186910094616229
+    },
+    {
+      "slug": "nio",
+      "name": "Nickel oxide",
+      "file": "tests/materials/nio.cif",
+      "formula": {
+        "Ni": 1,
+        "O": 1
+      },
+      "cod_id": "1010093",
+      "doi": "10.1021/ja01329a013",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 225,
+      "hall_number": 523,
+      "sg_symbol": "Fm-3m",
+      "cell": [
+        4.1684,
+        4.1684,
+        4.1684,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 72.42827830150401,
+      "z": 4,
+      "density": 6.849828021630726
+    },
+    {
+      "slug": "paracetamol",
+      "name": "Paracetamol",
+      "file": "tests/materials/paracetamol.cif",
+      "formula": {
+        "C": 8,
+        "H": 9,
+        "N": 1,
+        "O": 2
+      },
+      "cod_id": "7105573",
+      "doi": "10.1039/b927429d",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 14,
+      "hall_number": 81,
+      "sg_symbol": "P2_1/c",
+      "cell": [
+        7.0907,
+        9.2114,
+        11.5972,
+        90.0,
+        97.844,
+        90.0
+      ],
+      "volume": 750.386855554226,
+      "z": 4,
+      "density": 1.3380369593631531
+    },
+    {
+      "slug": "quartz",
+      "name": "alpha-Quartz",
+      "file": "tests/materials/quartz.cif",
+      "formula": {
+        "Si": 1,
+        "O": 2
+      },
+      "cod_id": "2300370",
+      "doi": "10.1107/S0021889812003081",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": "298",
+      "sg_number": 154,
+      "hall_number": 443,
+      "sg_symbol": "P3_221",
+      "cell": [
+        4.91636,
+        4.91636,
+        5.4084,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 113.21052096743841,
+      "z": 3,
+      "density": 2.643897229500598
+    },
+    {
+      "slug": "rutile",
+      "name": "Rutile",
+      "file": "tests/materials/rutile.cif",
+      "formula": {
+        "Ti": 1,
+        "O": 2
+      },
+      "cod_id": "1532819",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 136,
+      "hall_number": 419,
+      "sg_symbol": "P4_2/mnm",
+      "cell": [
+        4.6257,
+        4.6257,
+        2.9806,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 63.776197720494,
+      "z": 2,
+      "density": 4.158927183203159
+    },
+    {
+      "slug": "si",
+      "name": "Silicon",
+      "file": "tests/materials/si.cif",
+      "formula": {
+        "Si": 1
+      },
+      "cod_id": "1526655",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 227,
+      "hall_number": 525,
+      "sg_symbol": "Fd-3m",
+      "cell": [
+        5.381,
+        5.381,
+        5.381,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 155.80772134100002,
+      "z": 8,
+      "density": 2.3945960890132256
+    },
+    {
+      "slug": "srtio3",
+      "name": "Strontium titanate",
+      "file": "tests/materials/srtio3.cif",
+      "formula": {
+        "Sr": 1,
+        "Ti": 1,
+        "O": 3
+      },
+      "cod_id": "1512124",
+      "doi": "10.4236/jmp.2011.211175",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 221,
+      "hall_number": 517,
+      "sg_symbol": "Pm-3m",
+      "cell": [
+        3.899,
+        3.899,
+        3.899,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 59.273381699000005,
+      "z": 1,
+      "density": 5.140323268812925
+    },
+    {
+      "slug": "w",
+      "name": "Tungsten",
+      "file": "tests/materials/w.cif",
+      "formula": {
+        "W": 1
+      },
+      "cod_id": "9006486",
+      "doi": "10.1007/s002690050070",
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 229,
+      "hall_number": 529,
+      "sg_symbol": "Im-3m",
+      "cell": [
+        3.1648,
+        3.1648,
+        3.1648,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 31.698507169792002,
+      "z": 2,
+      "density": 19.261064932494474
+    },
+    {
+      "slug": "zno",
+      "name": "Zincite",
+      "file": "tests/materials/zno.cif",
+      "formula": {
+        "Zn": 1,
+        "O": 1
+      },
+      "cod_id": "2107059",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 186,
+      "hall_number": 480,
+      "sg_symbol": "P6_3mc",
+      "cell": [
+        3.2417,
+        3.2417,
+        5.1876,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "volume": 47.210951707254836,
+      "z": null,
+      "density": 5.7267148341554694
+    },
+    {
+      "slug": "zns",
+      "name": "Sphalerite",
+      "file": "tests/materials/zns.cif",
+      "formula": {
+        "Zn": 1,
+        "S": 1
+      },
+      "cod_id": "1100043",
+      "doi": null,
+      "license": "CC0",
+      "source": "Crystallography Open Database",
+      "temperature_k": null,
+      "sg_number": 216,
+      "hall_number": 512,
+      "sg_symbol": "F-43m",
+      "cell": [
+        5.4145,
+        5.4145,
+        5.4145,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "volume": 158.73586909862502,
+      "z": 4,
+      "density": 4.078709774243711
+    }
+  ]
+}

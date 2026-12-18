@@ -301,6 +301,8 @@ def change_setting(
 
 def band_path(text: str, format_hint: str | None = None) -> dict[str, object]: ...
 
+def spacegroup(symbol: str) -> dict[str, object]: ...
+
 def molecular_point_group(
     text: str,
     tolerance: float = 1e-3,
@@ -360,7 +362,7 @@ def workspace_read_run(path: str, id: str) -> str: ...
 def workspace_archive(records_json: str) -> bytes: ...
 def workspace_read_archive(bytes: bytes) -> list[str]: ...
 
-def ff_energy(text: str, format_hint: str | None = None) -> float: ...
+def ff_energy(text: str, format_hint: str | None = None, engine: str = "uff") -> float: ...
 def ff_optimize(
     text: str,
     minimizer: str = "fire",
@@ -368,6 +370,8 @@ def ff_optimize(
     force_tolerance: float = 0.05,
     cell: bool = False,
     format_hint: str | None = None,
+    engine: str = "uff",
+    progress: object | None = None,
 ) -> StructureDict: ...
 def ff_charges(
     text: str,
@@ -375,21 +379,15 @@ def ff_charges(
     total_charge: float = 0.0,
     format_hint: str | None = None,
 ) -> dict[str, object]: ...
-def ff_vibrations(
-    text: str,
-    step: float = 0.005,
-    format_hint: str | None = None,
-) -> dict[str, object]: ...
-def ff_ir(
-    text: str,
-    fwhm: float = 10.0,
-    format_hint: str | None = None,
-) -> dict[str, object]: ...
+def ff_vibrations(text: str, step: float = 0.005, format_hint: str | None = None, engine: str = "uff") -> dict[str, object]: ...
+def ff_ir(text: str, fwhm: float = 10.0, format_hint: str | None = None, engine: str = "uff") -> dict[str, object]: ...
+def ff_selection_rules(text: str, tolerance: float = 0.1, format_hint: str | None = None, engine: str = "uff") -> dict[str, object]: ...
 def ff_thermo(
     text: str,
     temperature: float = 298.15,
     pressure: float = 1.0,
     format_hint: str | None = None,
+    engine: str = "uff",
 ) -> dict[str, object]: ...
 def ff_types(text: str, format_hint: str | None = None) -> list[dict[str, object]]: ...
 
@@ -399,6 +397,7 @@ def porosity(
     spacing: float = 0.35,
     probe: float = 1.2,
     format_hint: str | None = None,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def zeo_parse(text: str) -> dict[str, object]: ...
 def zeo_run(
@@ -429,6 +428,7 @@ def ff_prepare(
     check_charge_balance: bool = False,
     hydrogens: bool = False,
     check_close_contacts: bool = False,
+    engine: str = "uff",
 ) -> dict[str, object]: ...
 
 def mof_topologies() -> list[dict[str, object]]: ...
@@ -439,6 +439,7 @@ def powder_automatic(
     text: str,
     pattern_text: str,
     format_hint: str | None = None,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def powder_index(
     pattern_text: str,
@@ -466,8 +467,14 @@ def powder_pawley(
     refine_size: bool = False,
     refine_strain: bool = False,
     profile: str = "pseudo_voigt",
+    progress: object | None = None,
 ) -> dict[str, object]: ...
-def powder_lebail(text: str, pattern_text: str, format_hint: str | None = None) -> dict[str, object]: ...
+def powder_lebail(
+    text: str,
+    pattern_text: str,
+    format_hint: str | None = None,
+    progress: object | None = None,
+) -> dict[str, object]: ...
 def powder_refine(
     text: str,
     pattern_text: str,
@@ -481,6 +488,7 @@ def powder_refine(
     texture_axis: tuple[float, float, float] = (0.0, 0.0, 1.0),
     doublet: bool = False,
     format_hint: str | None = None,
+    progress: object | None = None,
 ) -> dict[str, object]: ...
 def powder_cells(number: int) -> dict[str, object]: ...
 def powder_supported_groups() -> list[int]: ...

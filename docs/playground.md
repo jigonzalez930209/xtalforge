@@ -35,6 +35,10 @@ import Playground from './.vitepress/components/Playground.vue'
   tolerance ladder, diagnostics, Brillouin zone, band path, periodic
   neighbours, functional groups, porosity, hydrogens and atom-picked
   distance/angle/torsion.
+- **Features**: compare the current structure with a sample or uploaded CIF
+  through the periodic matcher, apply a strain/volume/density deformation,
+  compute periodic Voronoi cells, build a Wulff shape, compute the RDF and
+  coordination, and evaluate the UFF elastic tensor and derived moduli.
 - **Force field**: UFF energy, atom types, QEq/EQeq charges, vibrations and a
   UFF minimization that replaces the current structure.
 - **MOF**: health check, MOFid/MOFkey, deconstruction into building units and
@@ -52,13 +56,18 @@ import Playground from './.vitepress/components/Playground.vue'
 The 3D frame is the [`scene_data`](/api/view) geometry: atom positions,
 display radii, element colours, bond endpoints and the 12 cell-edge segments.
 
+The playground parses the loaded CIF/POSCAR/XYZ once into the WebAssembly
+`Structure` handle and runs every panel, measurement, transform, feature and
+export on that handle, so repeated tabs do not re-read the file.
+
 ## Reproducible checks
 
 The playground is also the end-to-end test surface. `tests/e2e/` drives it
 with Playwright: each scenario compares the numbers against the reference
-JSON generated with gemmi, ASE and spglib, then takes a deterministic
-screenshot and compares it with the committed golden image. Run the full
-battery from the repository root:
+JSON generated with gemmi, spglib, ASE, pymatgen and NumPy (including Phase 9
+matcher, Voronoi, coordination, Wulff, RDF and elastic rows), then takes a
+deterministic screenshot and compares it with the committed golden image. Run
+the full battery from the repository root:
 
 ```bash
 scripts/e2e.sh

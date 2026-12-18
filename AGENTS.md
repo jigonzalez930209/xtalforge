@@ -75,6 +75,15 @@ free on 2026-11-08. Reserve them early (Task 0.6.5).
     allowances, a binding-signature `too_many_arguments` allowance, and the
     documented `unsafe_code` relaxation in the pyo3 binding crate are the only
     exceptions.
+11. **Resource guard and build hygiene.** Every local build, test, bench and
+    run goes through `scripts/resource-guard.sh`: an 8 GiB memory ceiling, no
+    swap and all CPUs, with incremental compilation disabled and the safety
+    check first. Disk use is not throttled or checked.
+    `scripts/check-safety.sh` rejects `unsafe` outside
+    the documented pyo3 allow and explicit leak APIs. The Cargo runner
+    re-enters the guard for test and run binaries, and the pre-commit hook runs
+    clippy through it; hosted release runners (macOS, Windows and CI) are the
+    documented exception. See `docs/guide/resource-guard.md`.
 
 ### 2.1 Commit discipline (mandatory for every code agent)
 
@@ -234,28 +243,32 @@ commit that will be tagged; the tag-driven `release.yml` only builds and
 publishes, and runs no tests. Never create a tag before this gate passes.
 
 1. All roadmap checkboxes for the shipped scope are ticked.
-2. Run the **local CI gate** from the repository root on the commit to tag:
+2. Run the **local CI gate** from the repository root on the commit to tag.
+   Every command runs through `scripts/resource-guard.sh` (8 GiB RAM, no swap,
+   all CPUs, no incremental compilation); `scripts/gate.sh` wraps each step.
+   Prefix a manual command with `scripts/resource-guard.sh --`:
 
    ```bash
-   scripts/check-rules.sh
-   scripts/sync-version.sh --check
-   scripts/check-agent-version.sh
-   scripts/check-parity.sh
-   scripts/check-api-docs.sh
-   cargo fmt --check
-   cargo clippy --workspace --all-targets --all-features -- -D warnings
-   RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
-   cargo deny check
-   cargo check -p xtalforge-wasm --target wasm32-unknown-unknown
-   scripts/build-wasm-packages.sh
-   scripts/check-wasm-size.sh
-   (cd crates/xtalforge-wasm && wasm-pack test --node --release)
-   scripts/check-cli-start.sh
-   scripts/check-bench.sh
-   scripts/check-surfaces.sh
-   (cd crates/xtalforge-python && maturin build --release)
-   python -m mypy --strict crates/xtalforge-python/python/xtalforge
-   (cd docs && npm ci && npm run docs:build)
+   guard=scripts/resource-guard.sh
+   $guard -- scripts/check-rules.sh
+   $guard -- scripts/sync-version.sh --check
+   $guard -- scripts/check-agent-version.sh
+   $guard -- scripts/check-parity.sh
+   $guard -- scripts/check-api-docs.sh
+   $guard -- cargo fmt --check
+   $guard -- cargo clippy --workspace --all-targets --all-features -- -D warnings
+   RUSTDOCFLAGS="-D warnings" $guard -- cargo doc --workspace --no-deps
+   $guard -- cargo deny check
+   $guard -- cargo check -p xtalforge-wasm --target wasm32-unknown-unknown
+   $guard -- scripts/build-wasm-packages.sh
+   $guard -- scripts/check-wasm-size.sh
+   $guard -- bash -c 'cd crates/xtalforge-wasm && wasm-pack test --node --release'
+   $guard -- scripts/check-cli-start.sh
+   $guard -- scripts/check-bench.sh
+   $guard -- scripts/check-surfaces.sh
+   $guard -- bash -c 'cd crates/xtalforge-python && maturin build --release'
+   $guard -- python -m mypy --strict crates/xtalforge-python/python/xtalforge
+   $guard -- bash -c 'cd docs && npm ci && npm run docs:build'
    ```
 
    The Python commands use the virtual environment that has the freshly built
@@ -285,8 +298,12 @@ publishes, and runs no tests. Never create a tag before this gate passes.
 - Remote: https://github.com/jigonzalez930209/xtalforge (public). GitHub
   Actions are enabled (2026-11-08); only the tag-driven release workflow is
   kept. CI runs locally before each tag (section 5.4).
-- Current phase: Phase 22 — 2.0 redesign and freeze
-  (`docs/roadmap/phase-22-v2.md`, target `2.0.0`). Phase 21 shipped as
+- Current phase: Phase 23 — Road to 2.0 (`docs/roadmap/phase-23-road-to-2.md`)
+  together with Phase 24 — Strict validation
+  (`docs/roadmap/phase-24-validation.md`), decided on 2026-12-10 after the
+  full project review recorded at the top of Phase 23. Both run before
+  Phase 22 — 2.0 redesign and freeze (`docs/roadmap/phase-22-v2.md`, target
+  `2.0.0`), which starts only when they are complete. Phase 21 shipped as
   `1.14.0` and the validation gaps closed in `1.14.1`; `1.14.2` records the
   wider external campaign. The recorded DScribe
   fixtures, the PyTorch ONNX model and the ML verbs are part of the release.
@@ -408,6 +425,14 @@ publishes, and runs no tests. Never create a tag before this gate passes.
   warning-suppression attributes are forbidden (rule 10); commits are
   directory-scoped with `feat(scope):`/`ref(scope):` subjects and a
   hardest-to-easiest task list in the body (section 2.1).
+- Decisions taken (2026-12-12): local builds, tests, benches and runs go
+  through `scripts/resource-guard.sh` (Task 24.0.11) with an 8 GiB cgroup
+  memory ceiling, zero swap and all CPUs. The 100 MB/s disk write cap proposed
+  with the guard was dropped by the maintainer on 2026-12-12; the guard does
+  not throttle or check disk use. The dev, test and bench profiles drop debug
+  information and incremental state, and
+  `scripts/check-safety.sh` rejects `unsafe` outside the documented pyo3 allow
+  and explicit leak APIs.
 - Facts verified on 2026-11-08: moyo's Niggli, Delaunay and Minkowski
   reductions exist but are crate-private (`pub(super)`); its standardization
   and symmetrization module is private but exposed through `MoyoDataset`;

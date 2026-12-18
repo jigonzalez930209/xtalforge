@@ -14,7 +14,8 @@ assert!(slab.structure.is_p1());
 ```
 
 The returned `Slab` carries `structure`, the reduced `hkl`, `layers`,
-`thickness`, `vacuum` and `cut`. The structure is P1. `SLAB_FLOOR` keeps the
+`thickness`, `vacuum` and `cut`; `vacuum` is the requested gap, not the final
+empty space, because `SLAB_FLOOR` keeps a small offset. The structure is P1. `SLAB_FLOOR` keeps the
 slab a little above the bottom of the cell so atoms on the face are not drawn
 twice. `plane_angle(first, second)` returns the angle between two Miller
 planes.
@@ -27,11 +28,14 @@ of Task 9.4 as a `SlabTerminationReport { hkl, terminations }`, where each
 `SlabTermination { shift, slab }` pairs a cut with its slab.
 `slab_terminations_with_options(..., &TerminationOptions)` adds
 `cuts` (extra shifts in interplanar-spacing units), `include_intra_layer`
-(quarter and three-quarter cuts inside each gap) and `layer_tolerance`.
+(quarter and three-quarter cuts inside each gap) and `layer_tolerance`
+(fractional; the default merges planes within 0.1 Angstrom periodically).
 `adsorption_sites_with_options(slab, tolerance, &options)` reads
 `TerminationOptions::site_layers` to enumerate sites down to that many atomic
-layers below the top; the default of one reproduces `adsorption_sites`. The
-CLI exposes `--intra-layer`, `--cut` and `--site-layers`.
+layers below the top; the default of one reproduces `adsorption_sites` and uses
+the pymatgen-compatible Delaunay network with the 2 Angstrom normal offset.
+Additional layers use the covalent per-layer path. The CLI exposes
+`--intra-layer`, `--cut` and `--site-layers`.
 
 ## Bond carrying
 

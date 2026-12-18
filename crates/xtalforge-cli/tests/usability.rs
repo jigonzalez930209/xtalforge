@@ -73,6 +73,27 @@ fn doctor_reports_capabilities_and_diagnostics() {
 }
 
 #[test]
+fn hydrogens_adds_four_atoms_to_methane() {
+    let path =
+        std::env::temp_dir().join(format!("xtalforge-cli-methane-{}.xyz", std::process::id()));
+    std::fs::write(&path, "1\nmethane\nC 0 0 0\n").expect("write methane");
+    let output = run(&["--json", "hydrogens", &path.to_string_lossy()]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let sites = value["structure"]["sites"].as_array().expect("sites");
+    assert_eq!(sites.len(), 5);
+    assert_eq!(
+        sites.iter().filter(|site| site["element"] == "H").count(),
+        4
+    );
+    let _ = std::fs::remove_file(path);
+}
+
+#[test]
 fn a_pipeline_reads_stdin_and_writes_stdout() {
     let first = run(&["supercell", SILICON, "2", "2", "2", "--out", "-"]);
     assert!(first.status.success());
@@ -159,6 +180,11 @@ fn molecule_sketch_fragment_and_guest_commands_run() {
             .is_some_and(|text| !text.is_empty())
     );
 
+    let chiral = run(&["--json", "sketch", "F[C@H](CCCC1C)1"]);
+    assert!(chiral.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&chiral.stdout).expect("JSON");
+    assert_eq!(value["roundtrip"], "F[C@@H]1CCCC1C");
+
     let fragments = run(&["--json", "fragment"]);
     assert!(fragments.status.success());
     let value: serde_json::Value = serde_json::from_slice(&fragments.stdout).expect("JSON");
@@ -177,4 +203,47 @@ fn molecule_sketch_fragment_and_guest_commands_run() {
         "-",
     ]);
     assert!(guest.status.success());
+}
+
+#[test]
+fn skill_and_model_catalogues_are_available() {
+    let output = run(&["--json", "skill", "list"]);
+    assert!(output.status.success());
+    let list: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(list.as_array().is_some_and(|items| items.len() >= 3));
+
+    let output = run(&["--json", "skill", "path"]);
+    assert!(output.status.success());
+    let path: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(
+        path["path"]
+            .as_str()
+            .is_some_and(|value| value.contains("skill"))
+    );
+
+    let output = run(&["--json", "skill", "show", "SKILL.md"]);
+    assert!(output.status.success());
+    let document: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(
+        document["body"]
+            .as_str()
+            .is_some_and(|body| body.contains("xtalforge"))
+    );
+
+    let directory = std::env::temp_dir().join(format!("xtalforge-skill-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    let output = run(&[
+        "--json",
+        "skill",
+        "install",
+        directory.to_str().expect("utf8"),
+    ]);
+    assert!(output.status.success());
+    assert!(directory.join("SKILL.md").exists());
+    let _ = std::fs::remove_dir_all(&directory);
+
+    let output = run(&["--json", "models", "list"]);
+    assert!(output.status.success());
+    let models: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(models.as_array().is_some_and(|items| !items.is_empty()));
 }

@@ -13,18 +13,22 @@ pub type CubeData = (Grid3, Vec<(u8, [f64; 3])>);
 
 /// Reads a Gaussian cube file.
 ///
-/// A negative atom count means the voxel vectors are in Angstrom; the atom
-/// coordinates are always in Bohr.
+/// A negative first voxel count means the voxel vectors are in Angstrom; the
+/// origin and atom coordinates are always in Bohr. A negative atom count
+/// carries one dataset-id line after the atoms, as Gaussian writes for orbital
+/// cubes; only single-valued data is accepted. Cube values are stored with z
+/// varying fastest in the file and transposed into the x-fastest [`Grid3`].
 ///
 /// # Errors
 ///
-/// Returns [`Error::InvalidInput`] for a short header, bad values or a data
-/// count that does not match the grid shape.
+/// Returns [`Error::InvalidInput`] for a short header, bad values, an
+/// unsupported multi-value cube or a data count that does not match the grid
+/// shape.
 pub fn read_cube(text: &str) -> Result<CubeData, Error> {
     let mut lines = text.lines();
     let _comment_a = lines.next();
     let _comment_b = lines.next();
-    let counts: Vec<i64> = lines
+    let counts: Vec<f64> = lines
         .next()
         .unwrap_or("")
         .split_whitespace()
@@ -32,45 +36,66 @@ pub fn read_cube(text: &str) -> Result<CubeData, Error> {
         .collect();
     if counts.len() < 4 {
         return Err(Error::InvalidInput(
-            "a cube header needs an atom count and three dimensions".to_owned(),
+            "a cube header needs a negative or positive atom count and an origin".to_owned(),
         ));
     }
-    let negative = counts[0] < 0;
-    let atoms = counts[0].unsigned_abs() as usize;
-    let shape = [
-        counts[1].unsigned_abs() as usize,
-        counts[2].unsigned_abs() as usize,
-        counts[3].unsigned_abs() as usize,
-    ];
-    let unit = if negative { 1.0 } else { BOHR };
+    let atom_count = counts[0];
+    if !atom_count.is_finite() || atom_count.fract() != 0.0 {
+        return Err(Error::InvalidInput(
+            "a cube header atom count must be an integer".to_owned(),
+        ));
+    }
+    let dataset_ids = atom_count < 0.0;
+    if atom_count.abs() > text.len() as f64 {
+        return Err(Error::InvalidInput(
+            "a cube header atom count exceeds the input size".to_owned(),
+        ));
+    }
+    let atoms = atom_count.abs() as usize;
+    let values_per_point = counts.get(4).map_or(1, |value| *value as i64);
+    if values_per_point != 1 {
+        return Err(Error::InvalidInput(format!(
+            "cube files with {values_per_point} values per point are not supported"
+        )));
+    }
     let mut origin = [0.0; 3];
-    let origin_line = lines.next().unwrap_or("");
-    let origin_values: Vec<f64> = origin_line
-        .split_whitespace()
-        .filter_map(|v| v.parse().ok())
-        .collect();
-    if origin_values.len() < 3 {
-        return Err(Error::InvalidInput("cube origin is incomplete".to_owned()));
-    }
     for axis in 0..3 {
-        origin[axis] = origin_values[axis] * BOHR;
+        origin[axis] = counts[axis + 1] * BOHR;
     }
-    let mut step = [[0.0; 3]; 3];
-    for row in &mut step {
+    let mut shape = [0usize; 3];
+    let mut raw_step = [[0.0; 3]; 3];
+    let mut negative = false;
+    for (axis, row) in raw_step.iter_mut().enumerate() {
         let line = lines.next().unwrap_or("");
         let values: Vec<f64> = line
             .split_whitespace()
             .filter_map(|v| v.parse().ok())
             .collect();
-        if values.len() < 4 {
+        if values.len() < 4
+            || !values[0].is_finite()
+            || values[0].fract() != 0.0
+            || values[0] == 0.0
+            || values[0].abs() > text.len() as f64
+        {
             return Err(Error::InvalidInput(
-                "a cube voxel line needs a count and three steps".to_owned(),
+                "a cube voxel line needs a non-zero integer count and three steps".to_owned(),
             ));
         }
+        if axis == 0 && values[0] < 0.0 {
+            negative = true;
+        }
+        shape[axis] = values[0].abs() as usize;
         for (direction, value) in values.iter().skip(1).take(3).enumerate() {
             if let Some(slot) = row.get_mut(direction) {
-                *slot = value * unit;
+                *slot = *value;
             }
+        }
+    }
+    let unit = if negative { 1.0 } else { BOHR };
+    let mut step = [[0.0; 3]; 3];
+    for axis in 0..3 {
+        for direction in 0..3 {
+            step[axis][direction] = raw_step[axis][direction] * unit;
         }
     }
     let mut atoms_out = Vec::with_capacity(atoms);
@@ -90,12 +115,40 @@ pub fn read_cube(text: &str) -> Result<CubeData, Error> {
             [values[2] * BOHR, values[3] * BOHR, values[4] * BOHR],
         ));
     }
-    let expected = shape[0] * shape[1] * shape[2];
-    let mut data = Vec::with_capacity(expected);
+    if dataset_ids {
+        let _ = lines.next();
+    }
+    let expected = shape[0]
+        .checked_mul(shape[1])
+        .and_then(|value| value.checked_mul(shape[2]))
+        .ok_or_else(|| Error::InvalidInput("cube grid shape overflows".to_owned()))?;
+    if expected > text.len() {
+        return Err(Error::InvalidInput(
+            "a cube grid shape exceeds the input size".to_owned(),
+        ));
+    }
+    let mut raw = Vec::with_capacity(expected);
     for line in lines {
         for value in line.split_whitespace() {
             if let Ok(number) = value.parse::<f64>() {
-                data.push(number);
+                raw.push(number);
+            }
+        }
+    }
+    if raw.len() != expected {
+        return Err(Error::InvalidInput(format!(
+            "cube has {} values for shape {shape:?}",
+            raw.len()
+        )));
+    }
+    let [nx, ny, nz] = shape;
+    let mut data = vec![0.0; expected];
+    for x in 0..nx {
+        for y in 0..ny {
+            for z in 0..nz {
+                let file_index = (x * ny + y) * nz + z;
+                let grid_index = (z * ny + y) * nx + x;
+                data[grid_index] = raw[file_index];
             }
         }
     }
@@ -104,6 +157,10 @@ pub fn read_cube(text: &str) -> Result<CubeData, Error> {
 }
 
 /// Writes a cube file from a grid and atom centres.
+///
+/// The file stores z varying fastest, as Gaussian cube files and ASE expect,
+/// and prints 17 digits so every scalar round-trips bit for bit through a
+/// parser.
 ///
 /// # Errors
 ///
@@ -114,16 +171,10 @@ pub fn write_cube(grid: &Grid3, atoms: &[(u8, [f64; 3])]) -> Result<String, Erro
     }
     let mut out = String::new();
     out.push_str("xtalforge cube\n");
-    out.push_str("generated by xtalforge\n");
+    out.push_str("OUTER LOOP: X, MIDDLE LOOP: Y, INNER LOOP: Z\n");
     out.push_str(&format!(
-        "{} {} {} {}\n",
+        "{:5} {:12.6} {:12.6} {:12.6}\n",
         atoms.len(),
-        grid.shape[0],
-        grid.shape[1],
-        grid.shape[2]
-    ));
-    out.push_str(&format!(
-        "{:12.6} {:12.6} {:12.6}\n",
         grid.origin[0] / BOHR,
         grid.origin[1] / BOHR,
         grid.origin[2] / BOHR
@@ -147,10 +198,26 @@ pub fn write_cube(grid: &Grid3, atoms: &[(u8, [f64; 3])]) -> Result<String, Erro
             point[2] / BOHR
         ));
     }
-    for chunk in grid.data.chunks(6) {
-        let values: Vec<String> = chunk.iter().map(|value| format!("{value:12.5e}")).collect();
-        out.push_str(&values.join(" "));
-        out.push('\n');
+    let [nx, ny, nz] = grid.shape;
+    let mut count = 0usize;
+    for x in 0..nx {
+        for y in 0..ny {
+            for z in 0..nz {
+                let value = grid
+                    .get(x, y, z)
+                    .ok_or_else(|| Error::InvalidInput("grid value is missing".to_owned()))?;
+                if count.is_multiple_of(6) {
+                    if count != 0 {
+                        out.push('\n');
+                    }
+                } else {
+                    out.push(' ');
+                }
+                out.push_str(&format!("{value:.17e}"));
+                count += 1;
+            }
+        }
     }
+    out.push('\n');
     Ok(out)
 }

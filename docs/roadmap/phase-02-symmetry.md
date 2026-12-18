@@ -219,7 +219,9 @@ crate-private.
   point-group detection (to be confirmed in Task 0.3.2).
   Note: `molecular_point_group` maps a non-collinear atom frame over candidate
   triples and reads the Schoenflies symbol from the operation counts; linear
-  molecules are rejected. Water C2v, ammonia C3v and methane Td are tested.
+  molecules are classified as infinite `C*v`/`D*h` with zero operation counts
+  (Task 24.1.4), while the finite operation-list APIs reject them. Water C2v,
+  ammonia C3v and methane Td are tested.
 
 ## Task 2.9 — Tolerance handling and diagnostics
 

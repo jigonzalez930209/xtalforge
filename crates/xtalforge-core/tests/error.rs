@@ -42,3 +42,47 @@ fn data_error_codes_are_stable() {
     assert!(digest.message().contains("digest"));
     assert!(json.message().contains("JSON"));
 }
+
+#[test]
+fn every_core_error_maps_to_its_stable_category() {
+    let verdict = xtalforge_core::limits::Verdict {
+        level: xtalforge_core::limits::LimitLevel::Refuse,
+        estimate: 301,
+        sentence: "too large".to_owned(),
+    };
+    let cases = [
+        (Error::InvalidInput("x".to_owned()), "input"),
+        (
+            Error::DataCompression {
+                name: "elements".to_owned(),
+                reason: "bad gzip".to_owned(),
+            },
+            "internal",
+        ),
+        (
+            Error::DataChecksum {
+                name: "elements".to_owned(),
+            },
+            "internal",
+        ),
+        (
+            Error::DataDigest {
+                name: "elements".to_owned(),
+            },
+            "internal",
+        ),
+        (
+            Error::DataJson {
+                name: "elements".to_owned(),
+                reason: "bad json".to_owned(),
+            },
+            "internal",
+        ),
+        (Error::LimitExceeded(verdict), "limit"),
+        (Error::Symmetry("bad group".to_owned()), "numerical"),
+    ];
+    for (error, expected) in cases {
+        assert_eq!(error.category(), expected, "code {}", error.code());
+        assert!(!error.message().is_empty());
+    }
+}

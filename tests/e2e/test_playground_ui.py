@@ -168,3 +168,20 @@ def test_refinement_panel_matches_the_python_surface(page, base_url, method):
     else:
         expected = xtalforge.powder_automatic(tio2, rutile)["rwp"]
     assert f"{expected:.4f}" in table, (method, expected, table)
+
+
+def test_powder_demo_page_runs_the_pipeline(page, base_url):
+    xtalforge, tio2, rutile, _ = _python_reference()
+    page.goto(f"{base_url}/demos/powder", wait_until="load")
+    page.wait_for_selector("details.refine", timeout=60_000)
+    page.get_by_role("button", name="Reference rutile pattern").click()
+    page.wait_for_selector("text=rutile-cuka.xy", timeout=30_000)
+    page.locator("details.refine select").select_option("rietveld")
+    page.get_by_role("button", name="Refine", exact=True).click()
+    page.wait_for_selector("table.refine-results", timeout=120_000)
+    table = page.locator("table.refine-results").inner_text()
+    expected = xtalforge.powder_refine(
+        tio2, rutile, refine_positions=True, refine_adps=True, refine_zero=True,
+        refine_cell=True, refine_width=True, doublet=True,
+    )["rwp"]
+    assert f"{expected:.4f}" in table, (expected, table)

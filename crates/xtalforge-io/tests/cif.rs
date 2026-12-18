@@ -280,7 +280,7 @@ fn a_hall_symbol_without_an_operation_loop_expands_silicon() {
     assert!(!structure.is_p1());
     assert_eq!(structure.p1().unwrap().n_atoms(), 8);
     assert_eq!(structure.formula(), "Si8");
-    assert!((structure.density().unwrap() - 2.329_142).abs() < 1e-5);
+    assert!((structure.density().unwrap() - 2.329_100_7).abs() < 1e-5);
 }
 
 #[test]

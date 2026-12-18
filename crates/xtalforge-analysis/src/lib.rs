@@ -27,6 +27,7 @@
 //!   verdict struct is left to Phase 22 because it would add a public result
 //!   type that the frozen 1.x surface cannot deprecate first.
 
+mod anisotropic;
 pub mod automatic;
 pub mod bvs;
 pub mod cells;
@@ -50,6 +51,8 @@ pub mod indexing;
 pub mod instrument;
 pub mod interfaces;
 pub mod interpenetration;
+mod interstitial_grouping;
+mod interstitial_matcher;
 pub mod isosurface;
 pub mod lebail;
 pub mod magnetic_diffraction;
@@ -60,6 +63,7 @@ mod netsearch_query;
 pub mod neutron;
 pub mod orderings;
 pub mod overlay;
+pub mod oxidation;
 pub mod parameters;
 pub mod pareto;
 pub mod pawley;
@@ -73,6 +77,7 @@ pub mod refine;
 pub mod rietveld;
 pub mod rietx;
 pub mod scattering;
+pub mod spacegroup_report;
 pub mod sqs;
 pub mod sqs_multicomponent;
 pub mod surfaces;
@@ -80,11 +85,10 @@ pub mod topology;
 pub mod vertex_symbols;
 pub mod zeo;
 
-pub use automatic::{AutomaticOptions, AutomaticResult, LeadingCell, run_automatic};
-pub use bvs::{
-    BondValenceReport, BondValenceSite, BvsOptions, OxidationReport, OxidationSite,
-    bond_valence_sums, oxidation_states,
+pub use automatic::{
+    AutomaticOptions, AutomaticResult, LeadingCell, run_automatic, run_automatic_with_control,
 };
+pub use bvs::{BondValenceReport, BondValenceSite, BvsOptions, bond_valence_sums};
 pub use cells::{
     CELL_PARAMETER_NAMES, TrigonalSetting, extinction_symbol, free_cell_parameters,
     free_cell_parameters_with_setting,
@@ -101,7 +105,8 @@ pub use dataset::{DATASET_VERSION, Dataset, DatasetMetadata, DatasetRecord, Prop
 pub use dedup::{DedupGroup, DedupOptions, DedupReport, DedupResult, deduplicate};
 pub use defects::{DefectKind, PointDefect, interstitials, substitutions, vacancies};
 pub use derivative::{
-    DerivativeOptions, DerivativeStructure, MAX_HNF_INDEX, derivative_structures, hnf_supercells,
+    DerivativeMode, DerivativeOptions, DerivativeStructure, MAX_HNF_INDEX, derivative_structures,
+    hnf_supercells,
 };
 pub use descriptors::{
     CompositionFeatures, CoulombMatrix, CoulombMatrixOptions, MAX_SOAP_FEATURES, MAX_SOAP_L,
@@ -127,8 +132,10 @@ pub use extinction::{
 };
 pub use fit::{FitOptions, FitResult, least_squares};
 pub use grid::{
-    DistanceGrid, Percolation, PoreSizeBin, PorosityOptions, PorosityReport, default_radii,
-    distance_grid, porosity_report,
+    DistanceGrid, MonteCarloPorosity, MonteCarloPorosityOptions, Percolation, PoreSizeBin,
+    PorosityOptions, PorosityReport, ZeoPoreGeometry, default_radii, distance_grid,
+    distance_grid_with_control, monte_carlo_porosity, porosity_report, zeo_channel_dimension,
+    zeo_pore_geometry,
 };
 pub use indexing::{
     CellMetric, CubicIndex, FiguresOfMerit, IndexedCell, IndexedPeak, IndexingAgreement,
@@ -139,8 +146,8 @@ pub use indexing::{
 pub use instrument::{
     Caglioti, FcjAsymmetry, Geometry, INSTRUMENT_PRESET_COUNT, INSTRUMENT_PRESET_NAMES, Instrument,
     InstrumentPreset, InstrumentProfile, LineShape, Monochromator, RadiationKind, RadiationSource,
-    Tch, doublet, doublet_checked, electron_wavelength, instrument_presets, preset_by_name,
-    tch_preset_by_name,
+    Tch, doublet, doublet_checked, electron_wavelength, fcj_voigt_value, instrument_presets,
+    preset_by_name, pseudo_voigt_value, tch_preset_by_name,
 };
 pub use interfaces::{
     Heterostructure, InterfaceMatch, InterfaceOptions, lattice_matches, stack_slabs,
@@ -153,10 +160,11 @@ pub use interpenetration::{
 pub use isosurface::{TriangleMesh, isosurface};
 pub use lebail::{
     LebailOptions, LebailProfileOptions, LebailProfileResult, LebailResult, le_bail,
-    le_bail_profile, pawley,
+    le_bail_profile, le_bail_with_control, pawley,
 };
 pub use magnetic_diffraction::{
     MagneticOptions, MagneticPattern, MagneticReflection, MagneticSite, magnetic_form_factor,
+    magnetic_form_factor_coefficients, magnetic_form_factor_ion, magnetic_form_factor_j2,
     magnetic_moment_cartesian, magnetic_powder, site_moment,
 };
 pub use merge::merge_nets;
@@ -172,11 +180,12 @@ pub use orderings::{
     magnetic_orderings, magnetic_orderings_in_supercell, orderings,
 };
 pub use overlay::{Overlay, OverlaySet, OverlayStyle, overlay_net};
+pub use oxidation::{OxidationReport, OxidationSite, oxidation_states};
 pub use parameters::{PARAMETER_SET_VERSION, ParameterSet};
 pub use pareto::{ParetoSample, ParetoSweep, knee_index, pareto_front, pareto_sweep};
 pub use pawley::{
     PawleyOptions, PawleyProfileOptions, PawleyProfileResult, PawleyReflection, PawleyResult,
-    pawley_refine, pawley_refine_profile,
+    pawley_refine, pawley_refine_profile, pawley_refine_with_control,
 };
 pub use peaks::{
     Peak, PeakOptions, WholeRangeFit, WholeRangeOptions, background_envelope, find_peaks,
@@ -187,7 +196,10 @@ pub use profiles::{Background, Profile, ProfileKind};
 pub use progress::{Cancellation, Progress, ProgressCallback, RunControl};
 pub use pxrd::{Pattern, PatternPoint, PxrdOptions, Radiation, Reflection, calculate_pxrd};
 pub use rcsr::{RCSR_LICENSE_NOTE, RcsrEntry, RcsrIndex};
-pub use refine::{RefineOptions, RefinedPhase, combined_objective, free_directions, refine_phase};
+pub use refine::{
+    RefineOptions, RefinedPhase, combined_objective, free_directions, refine_phase,
+    refine_phase_with_control,
+};
 pub use rietveld::{
     RietveldOptions, RietveldPhase, RietveldProfileOptions, RietveldProfileResult, fit_phase,
     fit_phase_profile,
@@ -197,6 +209,9 @@ pub use rietx::{
     RietxBridge, check_acceptance, rietx_inventory,
 };
 pub use scattering::{electron_scattering_factor, neutron_scattering_length, xray_form_factor};
+pub use spacegroup_report::{
+    ReflectionConditions, SpaceGroupReport, WyckoffReport, spacegroup_report,
+};
 pub use sqs::{SqsOptions, SqsResult, SqsShell, special_quasirandom};
 pub use sqs_multicomponent::{
     MulticomponentSqsOptions, MulticomponentSqsResult, SqsCorrelation, multicomponent_sqs,

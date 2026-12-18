@@ -34,6 +34,9 @@ use crate::cif::{CifBlock, CifDocument, structure_from_block, write_cif};
 /// The value is a JSON array of [`MagneticSymOp`] objects.
 pub const MAGNETIC_OPERATIONS_KEY: &str = "magnetic_operations";
 
+mod expand;
+pub use expand::{expand_magnetic_asymmetric_unit, read_mcif_expanded};
+
 /// One magnetic symmetry operation.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct MagneticSymOp {
@@ -193,7 +196,7 @@ fn moment_tags(loop_: &crate::cif::CifLoop) -> Option<(MomentFrame, [&'static st
 fn site_moments(
     block: &CifBlock,
     structure: &Structure,
-) -> Result<Option<BTreeMap<String, MagneticMoment>>, Error> {
+) -> Result<Option<BTreeMap<usize, MagneticMoment>>, Error> {
     let Some(loop_) = moment_loop(block) else {
         return Ok(None);
     };
@@ -201,20 +204,25 @@ fn site_moments(
         return Ok(None);
     };
     let mut moments = BTreeMap::new();
+    let mut used = vec![false; structure.sites().len()];
     for row in 0..loop_.rows.len() {
         let target = match loop_.value(row, "_atom_site_moment_label") {
             Some(label) => structure
                 .sites()
                 .iter()
-                .position(|site| site.label() == label.trim()),
+                .enumerate()
+                .find(|(index, site)| {
+                    !used.get(*index).copied().unwrap_or(false) && site.label() == label.trim()
+                })
+                .map(|(index, _)| index),
             None => (row < structure.sites().len()).then_some(row),
         };
         let Some(target) = target else {
             continue;
         };
-        let Some(site) = structure.sites().get(target) else {
-            continue;
-        };
+        if let Some(slot) = used.get_mut(target) {
+            *slot = true;
+        }
         let components = [
             moment_component(loop_.value(row, tag_x))?,
             moment_component(loop_.value(row, tag_y))?,
@@ -224,7 +232,7 @@ fn site_moments(
             MomentFrame::CrystalAxis => components,
             MomentFrame::Cartesian => crystal_axis_components(structure.lattice(), components),
         };
-        moments.insert(site.label().to_owned(), MagneticMoment::vector(components)?);
+        moments.insert(target, MagneticMoment::vector(components)?);
     }
     if moments.is_empty() {
         Ok(None)
@@ -276,7 +284,7 @@ fn dot(first: [f64; 3], second: [f64; 3]) -> f64 {
 
 fn rebuild_with_moments(
     structure: &Structure,
-    moments: &BTreeMap<String, MagneticMoment>,
+    moments: &BTreeMap<usize, MagneticMoment>,
 ) -> Result<Structure, Error> {
     let mut builder =
         StructureBuilder::new(structure.name(), *structure.lattice()).hall(structure.hall());
@@ -292,8 +300,8 @@ fn rebuild_with_moments(
     for (key, value) in structure.metadata() {
         builder = builder.metadata(key.clone(), value.clone());
     }
-    for site in structure.sites() {
-        let site = match moments.get(site.label()) {
+    for (index, site) in structure.sites().iter().enumerate() {
+        let site = match moments.get(&index) {
             Some(moment) => site.clone().with_magnetic_moment(*moment),
             None => site.clone(),
         };
@@ -322,9 +330,13 @@ fn parse_magnetic_operations(block: &CifBlock) -> Result<Vec<MagneticSymOp>, Err
             .is_some()
     }) {
         for row in 0..loop_.rows.len() {
-            if let Some(text) = loop_.value(row, "_space_group_symop_magn_centering_xyz") {
-                centering.push(parse_vector(text)?);
-            }
+            let Some(text) = loop_.value(row, "_space_group_symop_magn_centering_xyz") else {
+                continue;
+            };
+            // MAGNDATA writes full centering operations (identity rotation
+            // with a translation) while the compact form writes bare vectors.
+            // Both are translations to be composed with every base operation.
+            centering.push(parse_centering_operation(text)?);
         }
     }
     let mut operations = Vec::new();
@@ -332,12 +344,59 @@ fn parse_magnetic_operations(block: &CifBlock) -> Result<Vec<MagneticSymOp>, Err
         if centering.is_empty() {
             push_unique(&mut operations, operation);
         } else {
-            for shift in &centering {
-                push_unique(&mut operations, compose_translation(operation, *shift)?);
+            for center in &centering {
+                push_unique(
+                    &mut operations,
+                    MagneticSymOp {
+                        operation: operation.operation.compose(&center.operation)?,
+                        time_reversal: operation.time_reversal ^ center.time_reversal,
+                    },
+                );
             }
         }
     }
     Ok(operations)
+}
+
+fn parse_centering_operation(text: &str) -> Result<MagneticSymOp, Error> {
+    if text.contains('x') || text.contains('y') || text.contains('z') {
+        return parse_magnetic_operation(text);
+    }
+    let text = text
+        .trim()
+        .trim_matches(|character: char| character == '\'' || character == '"');
+    let parts: Vec<&str> = text.split(',').map(str::trim).collect();
+    let (vector, time_reversal) = match parts.as_slice() {
+        [x, y, z] => ([*x, *y, *z], false),
+        [x, y, z, time] => {
+            let time_reversal = match *time {
+                "+1" | "1" => false,
+                "-1" => true,
+                other => {
+                    return Err(Error::InvalidInput(format!(
+                        "invalid magnetic centering time reversal: {other:?}"
+                    )));
+                }
+            };
+            ([*x, *y, *z], time_reversal)
+        }
+        _ => {
+            return Err(Error::InvalidInput(format!(
+                "invalid magnetic centering vector: {text:?}"
+            )));
+        }
+    };
+    Ok(MagneticSymOp {
+        operation: SymOp::new(
+            [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+            [
+                rational(vector[0])?,
+                rational(vector[1])?,
+                rational(vector[2])?,
+            ],
+        )?,
+        time_reversal,
+    })
 }
 
 fn parse_magnetic_operation(text: &str) -> Result<MagneticSymOp, Error> {
@@ -363,26 +422,6 @@ fn parse_magnetic_operation(text: &str) -> Result<MagneticSymOp, Error> {
         operation,
         time_reversal,
     })
-}
-
-fn compose_translation(magnetic: MagneticSymOp, shift: [f64; 3]) -> Result<MagneticSymOp, Error> {
-    let [x, y, z] = magnetic.operation.translation();
-    let [u, v, w] = shift;
-    let translation = [x + u, y + v, z + w].map(|value| value.rem_euclid(1.0));
-    Ok(MagneticSymOp {
-        operation: SymOp::new(magnetic.operation.rotation(), translation)?,
-        time_reversal: magnetic.time_reversal,
-    })
-}
-
-fn parse_vector(text: &str) -> Result<[f64; 3], Error> {
-    let text = text
-        .trim()
-        .trim_matches(|character: char| character == '\'' || character == '"');
-    let parts: Vec<&str> = text.split(',').map(str::trim).collect();
-    let [x, y, z] = <[&str; 3]>::try_from(parts)
-        .map_err(|_| Error::InvalidInput(format!("invalid magnetic centering vector: {text:?}")))?;
-    Ok([rational(x)?, rational(y)?, rational(z)?])
 }
 
 fn rational(text: &str) -> Result<f64, Error> {

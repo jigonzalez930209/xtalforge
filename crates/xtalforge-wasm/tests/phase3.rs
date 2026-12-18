@@ -8,7 +8,7 @@
     clippy::indexing_slicing
 )]
 
-use wasm_bindgen::JsValue;
+use wasm_bindgen::{JsCast, JsValue};
 use wasm_bindgen_test::*;
 use xtalforge_wasm::{
     WasmDocument, param_schema, project_info, project_pack, workspace_archive,
@@ -25,10 +25,23 @@ fn property(value: &JsValue, name: &str) -> JsValue {
 fn params_and_projects_export() {
     let schema = param_schema("symmetry").expect("schema");
     assert!(property(&schema, "properties").is_object());
+    assert_eq!(
+        property(&schema, "$schema").as_string().as_deref(),
+        Some("https://json-schema.org/draft/2020-12/schema")
+    );
+    let uff = param_schema("uff").expect("uff schema");
+    let choice = property(&property(&uff, "properties"), "parameter_set");
+    assert_eq!(
+        property(&choice, "enum")
+            .dyn_ref::<js_sys::Array>()
+            .map(|a| a.length()),
+        Some(3)
+    );
     assert!(param_schema("unknown").is_err());
 
     let bytes = project_pack(SI_CIF).expect("pack");
     assert_eq!(&bytes[..2], b"PK");
+    assert_eq!(bytes, project_pack(SI_CIF).expect("pack again"));
     let info = project_info(&bytes).expect("info");
     assert_eq!(
         property(&info, "formula").as_string().as_deref(),
@@ -63,11 +76,13 @@ fn document_supports_undo_and_redo() {
 
 #[wasm_bindgen_test]
 fn workspace_archive_round_trip() {
-    let records = r#"[{"id":"run-1","module":"demo","input":"Si.cif","status":"Done","outputs":[],"data":{},"created":1}]"#;
+    let records = r#"[{"id":"run-2","module":"pxrd","input":"Si.cif","status":"Done","outputs":[],"data":{},"created":2},{"id":"run-1","module":"demo","input":"Si.cif","status":"Done","outputs":[],"data":{},"created":1}]"#;
     let bytes = workspace_archive(records).expect("archive");
     assert_eq!(&bytes[..2], b"PK");
+    assert_eq!(bytes, workspace_archive(records).expect("archive again"));
     let ids = workspace_read_archive(&bytes).expect("read");
-    assert_eq!(ids.length(), 1);
+    assert_eq!(ids.length(), 2);
     assert_eq!(ids.get(0).as_string().as_deref(), Some("run-1"));
+    assert_eq!(ids.get(1).as_string().as_deref(), Some("run-2"));
     assert!(workspace_archive("{}").is_err());
 }

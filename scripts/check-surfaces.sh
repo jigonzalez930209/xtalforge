@@ -15,4 +15,6 @@ cargo build --release -p xtalforge-cli >/dev/null
 "$PYTHON" tests/surfaces/cli_surface.py "$OUT/cli.json"
 "$PYTHON" tests/surfaces/python_surface.py "$OUT/python.json"
 node tests/surfaces/wasm_surface.mjs "$OUT/wasm.json"
+node crates/xtalforge-wasm/tests/remote.mjs
+node crates/xtalforge-wasm/tests/node_worker.mjs
 "$PYTHON" tests/surfaces/compare.py "$OUT/cli.json" "$OUT/python.json" "$OUT/wasm.json"

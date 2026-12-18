@@ -161,8 +161,8 @@ fn host_parameters(structure: &Structure) -> Result<Vec<Host>, Error> {
         let params = first_uff(atom)?;
         hosts.push(Host {
             element: atom.element.clone(),
-            sigma: params.x1,
-            epsilon_k: params.d1 * KCAL_PER_MOL_TO_EV / KB_EV,
+            sigma: 2.0 * params.vdw_radius,
+            epsilon_k: params.vdw_energy * KCAL_PER_MOL_TO_EV / KB_EV,
             charge: charges.get(index).copied().unwrap_or(0.0),
         });
     }

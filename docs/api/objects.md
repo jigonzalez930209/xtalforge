@@ -15,7 +15,7 @@ s = xtalforge.Structure(cif)
 s.supercell(2, 2, 2).slab(1, 1, 1, layers=2, vacuum=10).write("slab.cif")
 s.positions, s.frac_positions, s.cell, s.numbers     # NumPy arrays
 s.to_dict(), s.to_json(), s.to_format("poscar")
-s.set_positions(frac), s.add_hydrogens(), s.ff_energy()
+s.set_positions(frac), s.add_hydrogens(), s.ff_energy(engine="gfn2")
 ```
 
 Free functions with a text first argument accept a `Structure` too; the
@@ -44,7 +44,11 @@ are accepted anywhere the old dict was, so 1.x code keeps working. The
 
 `xtalforge.batch.read(paths)`, `batch.detect_symmetry(texts)` and
 `batch.pxrd(texts)` return lists in input order; the functions are
-deterministic and do not reorder results.
+deterministic and do not reorder results. Each accepts `threads=` (the
+default is the number of items capped at the CPU count). The underlying Rust
+`read`, `detect_symmetry` and `pxrd` bindings release the GIL while they
+parse, search or compute, so worker threads run concurrently; `pxrd` uses one
+internal worker per item because the batch level owns the parallelism.
 
 ## JavaScript / TypeScript object API
 
@@ -70,12 +74,31 @@ their generated loose signatures until 2.0 (recorded in the parity matrix).
 `FinalizationRegistry`, `js/worker.js` runs supercell/slab/P1/PXRD/symmetry in
 a Web Worker, and `js/node.js` provides Node `read`/`write` file helpers.
 
+The handle also carries the inspection, measurement, symmetry-analysis,
+scene, porosity, PXRD, transform, matcher, deformation, Voronoi, Wulff, RDF,
+elastic, force-field and MOF methods used by the playground panels
+(`bonds`, `rings`, `groups`, `neighbors`, `distance`/`angle`/`torsion`,
+`wyckoff`, `brillouinZone`, `kpath`, `toleranceLadder`, `diagnose`,
+`porosity`, `pxrdPattern`, `sceneData`, `meshStl`, `writeFormat`,
+`asymmetrize`, `standardize`, `primitive`, `reduceStructure`,
+`matchStructure`, `deformStructure`, `voronoiJson`, `radialDistributionJson`,
+`wulffJson`, `elasticTensorJson`, `ffCharges`, `ffTypes`, `ffOptimize`,
+`ffVibrations`, `mofCheckJson`, `mofPoresJson`, `mofMofidJson` and
+`mofDeconstructJson`). The camelCase aliases `toCif`, `toJson`, `toPoscar`,
+`detectSymmetry`, `addHydrogens`, `setPositions` and `ffEnergy` match the
+typed interface.
+
 ## Parse-once gain
 
-A handle owns the parsed Rust value; repeated calls (supercell, slab, PXRD,
-symmetry) do not tokenize or parse the CIF again. The measured benchmark and
-the playground migration are tracked by Task 12.4.1; the text API keeps the
-old behaviour for compatibility.
+A handle owns the parsed Rust value; repeated calls (bonds, rings, summary,
+supercell, slab, PXRD, symmetry, Voronoi, Wulff, RDF, elastic and the feature
+exports) do not tokenize or parse the CIF again. On MOF-5, twenty
+summary-plus-bond calls took 197.5 ms median (196.5 ms minimum) through the
+`Structure` handle against 382.1 ms (381.4 ms minimum) through the text API —
+about **1.9×** faster. The benchmark rows are `parse_once` and
+`parse_once_text` in `benches/compare/phase24.py`; the playground uses the
+same handle, including the new compare, deform, Voronoi, Wulff, RDF and
+elastic panels. The text API keeps its old behaviour for compatibility.
 
 ## Ecosystem adapters
 

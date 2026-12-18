@@ -8,11 +8,15 @@
     clippy::indexing_slicing
 )]
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
 use xtalforge_analysis::{
-    InstrumentProfile, LebailOptions, LebailProfileOptions, LineShape, PawleyOptions,
-    PawleyProfileOptions, ProfileKind, PxrdOptions, Radiation, RadiationSource, RietveldOptions,
-    RietveldProfileOptions, calculate_pxrd, fit_phase_profile, le_bail_profile,
-    pawley_refine_profile,
+    Cancellation, InstrumentProfile, LebailOptions, LebailProfileOptions, LineShape, PawleyOptions,
+    PawleyProfileOptions, ProfileKind, PxrdOptions, Radiation, RadiationSource, RefineOptions,
+    RietveldOptions, RietveldProfileOptions, RunControl, calculate_pxrd, fit_phase_profile,
+    le_bail_profile, le_bail_with_control, pawley_refine_profile, pawley_refine_with_control,
+    refine_phase_with_control,
 };
 use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
 use xtalforge_io::xy::PatternPoint;
@@ -232,6 +236,47 @@ fn profile_option_errors_are_typed() {
     };
     assert!(fit_phase_profile(&cscl(), &observed, &bad_rietveld).is_err());
     assert!(fit_phase_profile(&cscl(), &[], &RietveldProfileOptions::default()).is_err());
+}
+
+#[test]
+fn base_engines_honour_progress_and_cancellation() {
+    let observed = synthetic(TRUE_ETA);
+    let lebail = LebailOptions {
+        fwhm: FWHM,
+        iterations: 6,
+        ..LebailOptions::default()
+    };
+    let pawley = fixed_pawley(0.5);
+    let refine = RefineOptions {
+        refine_zero: true,
+        ..RefineOptions::default()
+    };
+    let rietveld = RietveldOptions {
+        two_theta_range: [15.0, 70.0],
+        step: 0.02,
+        fwhm: FWHM,
+        ..RietveldOptions::default()
+    };
+    let token = Cancellation::new();
+    token.cancel();
+    let cancelled = RunControl::new().with_cancellation(token);
+    assert!(le_bail_with_control(&cscl(), &observed, &lebail, &cancelled).is_err());
+    assert!(
+        pawley_refine_with_control(&cscl(), &synthetic_pawley(TRUE_ETA), &pawley, &cancelled)
+            .is_err()
+    );
+    assert!(refine_phase_with_control(&cscl(), &observed, &rietveld, &refine, &cancelled).is_err());
+
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert!(progress.done <= 1000);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    le_bail_with_control(&cscl(), &observed, &lebail, &control).unwrap();
+    pawley_refine_with_control(&cscl(), &synthetic_pawley(TRUE_ETA), &pawley, &control).unwrap();
+    refine_phase_with_control(&cscl(), &observed, &rietveld, &refine, &control).unwrap();
+    assert!(events.load(Ordering::SeqCst) > 0);
 }
 
 #[test]

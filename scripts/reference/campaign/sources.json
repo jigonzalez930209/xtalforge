@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "core_mof": {
+      "title": "CoRE MOF 2019 public v2 (Zenodo 14184621)",
+      "url": "https://zenodo.org/api/records/14184621/files/CoREMOF2019_public_v2_20241119.zip/content",
+      "md5": "f0af5f8cbeac0f3a622dac42b71f59bd",
+      "size": 81374473,
+      "archive": "zip",
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.14184621"
+    },
+    "qmof": {
+      "title": "QMOF database (Figshare 13147324 v18)",
+      "url": "https://ndownloader.figshare.com/files/59573735",
+      "md5": "0d89aaf66f2c306e86e47fd91cb1346e",
+      "size": 392088304,
+      "archive": "zip",
+      "license": "CC BY 4.0",
+      "doi": "10.6084/m9.figshare.13147324"
+    },
+    "tmqm": {
+      "title": "tmQM 2024 release geometries (three gzip XYZ files)",
+      "url": "https://raw.githubusercontent.com/uiocompcat/tmQM/master/tmQM/",
+      "files_sha256": {
+        "tmQM_X1.xyz.gz": "4d19dde85d92496b6da47bffe8ca44b4b6f42ac67f47ac42342352d14c6f5e1c",
+        "tmQM_X2.xyz.gz": "582e1d3f2614200c5877c074eeb991027e39bd40ae2d92646b73e1353715a68c",
+        "tmQM_X3.xyz.gz": "975c1772bcea10b87059a63da431f8b7a232c16b77590863703a3c3108b8019d"
+      },
+      "size": 203951748,
+      "archive": "gzip",
+      "license": "MIT",
+      "doi": "10.1021/acs.jcim.0c01041"
+    },
+    "cod": {
+      "title": "COD seeded 2,000 CIF sample",
+      "url": "https://www.crystallography.net/cod/",
+      "archive": "cif-list",
+      "license": "CC0",
+      "sample": "scripts/reference/campaign/cod_sample.json"
+    }
+  }
+}

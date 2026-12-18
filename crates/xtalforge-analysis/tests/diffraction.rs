@@ -110,21 +110,25 @@ fn friedel_pairs_are_conjugate_and_absences_are_weak() {
 fn hkl_text_has_one_hklf4_row_per_reflection() {
     let factors = xray_factors(&silicon());
     let text = hkl_text(&factors);
-    assert_eq!(text.lines().count(), factors.len());
-    let first_line = text.lines().next().unwrap();
-    let columns: Vec<&str> = first_line.split_whitespace().collect();
-    assert_eq!(columns.len(), 5);
-    let hkl: Vec<i32> = columns[..3]
-        .iter()
-        .map(|value| value.parse().unwrap())
-        .collect();
-    assert_eq!(hkl, factors[0].hkl);
-    let amplitude: f64 = columns[3].parse().unwrap();
-    assert!((amplitude - factors[0].amplitude_squared).abs() < 1e-6);
-    let sigma: f64 = columns[4].parse().unwrap();
-    assert!((sigma - factors[0].amplitude()).abs() < 1e-6);
-    for line in text.lines() {
-        assert_eq!(line.split_whitespace().count(), 5);
+    let lines: Vec<&str> = text.lines().collect();
+    assert_eq!(lines.len(), factors.len() + 1);
+    assert_eq!(lines.last().copied(), Some("   0   0   0    0.00    0.00"));
+    let first_line = lines[0];
+    assert_eq!(first_line.len(), 28);
+    let h = first_line[0..4].trim().parse::<i32>().unwrap();
+    let k = first_line[4..8].trim().parse::<i32>().unwrap();
+    let l = first_line[8..12].trim().parse::<i32>().unwrap();
+    assert_eq!([h, k, l], factors[0].hkl);
+    let amplitude: f64 = first_line[12..20].trim().parse().unwrap();
+    assert!((amplitude - factors[0].amplitude_squared).abs() <= 0.005);
+    let sigma: f64 = first_line[20..28].trim().parse().unwrap();
+    assert!((sigma - factors[0].amplitude()).abs() <= 0.005);
+    for (line, factor) in lines.iter().zip(&factors) {
+        assert_eq!(line.len(), 28, "{line:?}");
+        let h = line[0..4].trim().parse::<i32>().unwrap();
+        let k = line[4..8].trim().parse::<i32>().unwrap();
+        let l = line[8..12].trim().parse::<i32>().unwrap();
+        assert_eq!([h, k, l], factor.hkl);
     }
     let path = std::env::temp_dir().join(format!(
         "xtalforge-hkl-{}-{}.hkl",

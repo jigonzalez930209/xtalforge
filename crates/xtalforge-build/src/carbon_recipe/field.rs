@@ -10,7 +10,6 @@
 
 use std::collections::HashMap;
 
-use xtalforge_analysis::isosurface;
 use xtalforge_core::{Error, Lattice};
 use xtalforge_io::grid::Grid3;
 
@@ -206,7 +205,7 @@ impl GaussianField {
             ],
         ];
         let grid = Grid3::new([0.0; 3], step, shape, values, true)?;
-        let mesh = isosurface(&grid, level)?;
+        let mesh = super::tetrahedra::extract(&grid, level)?;
         weld(&mesh.vertices, &mesh.triangles, &self.lattice, shape)
     }
 

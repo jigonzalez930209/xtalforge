@@ -1,5 +1,5 @@
 {
-  "source": "Curated Strukturbericht/AFLOW prototype labels. Coordinates are the published ideal structures (Pearson's Crystal Data / original structure reports); no AFLOW record was copied. See THIRD_PARTY.md.",
+  "source": "Curated AFLOW Strukturbericht prototype labels (B8_1, D0_3, E2_1, L1_0, L1_2, L2_1 follow the AFLOW spelling). Coordinates and lattices are the published ideal structures (Pearson's Crystal Data / original structure reports); no AFLOW record was copied. See THIRD_PARTY.md.",
   "license": "Facts and labels; no copyrightable data set is redistributed.",
   "prototypes": [
     {
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "label": "B8",
+      "label": "B8_1",
       "name": "NiAs",
       "space_group": 194,
       "lattice": {
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "label": "D03",
+      "label": "D0_3",
       "name": "BiF3",
       "space_group": 225,
       "lattice": {
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "label": "E1",
+      "label": "E2_1",
       "name": "CaTiO3 (perovskite)",
       "space_group": 221,
       "lattice": {
@@ -331,12 +331,12 @@
       ]
     },
     {
-      "label": "L10",
+      "label": "L1_0",
       "name": "CuAu",
       "space_group": 123,
       "lattice": {
-        "a": 3.98,
-        "c_over_a": 0.93
+        "a": 2.8,
+        "c_over_a": 1.3107142857142857
       },
       "sites": [
         {
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "label": "L12",
+      "label": "L1_2",
       "name": "Cu3Au",
       "space_group": 221,
       "lattice": {
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "label": "L21",
+      "label": "L2_1",
       "name": "Cu2MnAl (Heusler)",
       "space_group": 225,
       "lattice": {

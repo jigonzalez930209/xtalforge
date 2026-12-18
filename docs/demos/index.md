@@ -9,3 +9,5 @@ Interactive demos run the WebAssembly build directly in the page:
   downloadable supercells and slabs.
 - [Structure editor](./editor): undo/redo, command history and CIF export
   through the WebAssembly document.
+- [Powder pipeline](./powder): peak finding, indexing, Le Bail, Pawley and
+  Rietveld on the synthetic rutile pattern.

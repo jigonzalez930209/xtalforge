@@ -1,87 +1,185 @@
 {
   "benchmarks": {
     "cif_read/xtalforge": {
-      "max_ms": 1.2576,
-      "median_ms": 1.0997,
-      "min_ms": 1.0735,
+      "max_ms": 1.2616,
+      "median_ms": 1.128,
+      "min_ms": 1.0391,
       "output": {
         "atoms": 114
       },
       "repetitions": 15
     },
+    "engine_parse/xtalforge": {
+      "max_ms": 0.3222,
+      "median_ms": 0.2573,
+      "min_ms": 0.2414,
+      "output": {
+        "steps": 2
+      },
+      "repetitions": 10
+    },
+    "matching/xtalforge": {
+      "max_ms": 25.4675,
+      "median_ms": 25.098,
+      "min_ms": 23.2184,
+      "output": {
+        "matched": true
+      },
+      "repetitions": 5
+    },
+    "mof_build/xtalforge": {
+      "max_ms": 6.0755,
+      "median_ms": 5.7083,
+      "min_ms": 5.3403,
+      "output": {
+        "atoms": 990
+      },
+      "repetitions": 10
+    },
+    "nanotube/xtalforge": {
+      "max_ms": 0.1985,
+      "median_ms": 0.1631,
+      "min_ms": 0.1526,
+      "output": {
+        "atoms": 20
+      },
+      "repetitions": 10
+    },
     "neighbors/xtalforge": {
-      "max_ms": 8.4923,
-      "median_ms": 7.776,
-      "min_ms": 7.1335,
+      "max_ms": 8.3007,
+      "median_ms": 7.3627,
+      "min_ms": 7.1974,
       "output": {
         "pairs": 1592
       },
       "repetitions": 9
     },
+    "neutron/xtalforge": {
+      "max_ms": 17.9337,
+      "median_ms": 16.6691,
+      "min_ms": 16.615,
+      "output": {
+        "reflections": 10
+      },
+      "repetitions": 3
+    },
     "p1/xtalforge": {
-      "max_ms": 8.1171,
-      "median_ms": 7.7323,
-      "min_ms": 7.3789,
+      "max_ms": 8.3179,
+      "median_ms": 7.5044,
+      "min_ms": 7.0532,
       "output": {
         "atoms": 424
       },
       "repetitions": 9
     },
+    "parse_once/xtalforge": {
+      "max_ms": 201.8192,
+      "median_ms": 197.4976,
+      "min_ms": 195.8368,
+      "output": {
+        "atoms": 424,
+        "bonds": 512,
+        "calls": 20
+      },
+      "repetitions": 7
+    },
+    "parse_once_text/xtalforge": {
+      "max_ms": 385.6534,
+      "median_ms": 381.8127,
+      "min_ms": 379.0434,
+      "output": {
+        "atoms": 424,
+        "bonds": 512,
+        "calls": 20
+      },
+      "repetitions": 7
+    },
     "porosity/xtalforge": {
-      "max_ms": 3562.0059,
-      "median_ms": 3559.762,
-      "min_ms": 3530.2514,
+      "max_ms": 3611.0421,
+      "median_ms": 3582.4428,
+      "min_ms": 3574.6261,
       "output": {
         "accessible_volume": 9452.402672
       },
       "repetitions": 5
     },
     "pxrd/xtalforge": {
-      "max_ms": 642.9722,
-      "median_ms": 617.4176,
-      "min_ms": 615.747,
+      "max_ms": 620.6045,
+      "median_ms": 608.4155,
+      "min_ms": 607.1628,
       "output": {
         "reflections": 314
       },
       "repetitions": 5
     },
+    "slab/xtalforge": {
+      "max_ms": 1.5945,
+      "median_ms": 1.4552,
+      "min_ms": 1.323,
+      "output": {
+        "atoms": 8
+      },
+      "repetitions": 5
+    },
+    "soap/xtalforge": {
+      "max_ms": 1.4047,
+      "median_ms": 1.36,
+      "min_ms": 1.3405,
+      "output": {
+        "features": 6,
+        "rows": 8
+      },
+      "repetitions": 3
+    },
     "supercell/xtalforge": {
-      "max_ms": 3061.488,
-      "median_ms": 3019.99,
-      "min_ms": 3012.57,
+      "max_ms": 2965.647,
+      "median_ms": 2917.562,
+      "min_ms": 2911.521,
       "output": {
         "atoms": 1000000
       },
       "repetitions": 5
     },
     "symmetry/xtalforge": {
-      "max_ms": 100.0728,
-      "median_ms": 95.458,
-      "min_ms": 92.5541,
+      "max_ms": 98.1603,
+      "median_ms": 94.1744,
+      "min_ms": 92.6324,
       "output": {
         "space_group": 225
       },
       "repetitions": 9
+    },
+    "uff/xtalforge": {
+      "max_ms": 0.1038,
+      "median_ms": 0.0796,
+      "min_ms": 0.0684,
+      "output": {
+        "atoms": 3,
+        "energy_ev": 0.022122
+      },
+      "repetitions": 5
     }
   },
   "environment": {
     "cpu_model": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
     "cpu_threads": 28,
     "memory_gib": 14.99,
-    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
     "versions": {
       "ase": "3.29.0",
+      "dscribe": "2.1.3",
       "gemmi": "0.7.5",
       "numpy": "2.5.5",
+      "openbabel": "3.1.1.23",
       "pymatgen": "2026.10.24",
       "python": "3.14.4",
       "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
       "spglib": "2.8.0",
-      "xtalforge": "1.14.1",
-      "xtalforge_cli": "1.14.1"
+      "xtalforge": "1.14.2",
+      "xtalforge_cli": "1.14.2"
     }
   },
-  "release": "1.8.0",
+  "release": "1.14.2",
   "schema_version": 1,
   "suite": "xtalforge-compare",
   "threshold_percent": 10.0

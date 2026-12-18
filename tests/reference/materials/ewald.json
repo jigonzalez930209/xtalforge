@@ -1,0 +1,88 @@
+{
+  "generator": "scripts/reference/materials/ewald.py",
+  "tool_versions": {
+    "pymatgen": "2026.10.24"
+  },
+  "command": "python scripts/reference/materials/ewald.py",
+  "inputs": [
+    {
+      "path": "tests/materials/caf2.cif",
+      "sha256": "728fc6eeed04bd9f81515d4a6dd5de3af2c3265de76e14b86f5bdf0836e30e6f"
+    },
+    {
+      "path": "tests/materials/cscl.cif",
+      "sha256": "776b7702628ce1963c06d88fb7ed0fcd19d48a56654507f28f115e16ec5b20d3"
+    },
+    {
+      "path": "tests/materials/mgo.cif",
+      "sha256": "6b8a6c0f29d71af8b08258855b1f391bd90ee1289ccf4c41a159a9a48acf8429"
+    },
+    {
+      "path": "tests/materials/nacl.cif",
+      "sha256": "02d4f4fa315f7b97147256118acc7f9f20190d7246c3ea7209cfb8bd5d6e1fed"
+    },
+    {
+      "path": "tests/materials/zno.cif",
+      "sha256": "ad14f8c638d606b2586ad7c24cc17f26b574bcd1758fc924ea76b2da13c60847"
+    },
+    {
+      "path": "tests/materials/zns.cif",
+      "sha256": "5bd2697c4be04a8aa458f82d85e0a2dc81474c724c80a8d6f159d3a7197efb51"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "energy_relative": 1e-07
+  },
+  "cases": [
+    {
+      "file": "tests/materials/nacl.cif",
+      "charges": {
+        "Na": 1.0,
+        "Cl": -1.0
+      },
+      "energy_ev": -35.82108269938421
+    },
+    {
+      "file": "tests/materials/cscl.cif",
+      "charges": {
+        "Cs": 1.0,
+        "Cl": -1.0
+      },
+      "energy_ev": -7.108533625198565
+    },
+    {
+      "file": "tests/materials/zns.cif",
+      "charges": {
+        "Zn": 2.0,
+        "S": -2.0
+      },
+      "energy_ev": -160.96864266842024
+    },
+    {
+      "file": "tests/materials/caf2.cif",
+      "charges": {
+        "Ca": 2.0,
+        "F": -1.0
+      },
+      "energy_ev": -122.71150328774912
+    },
+    {
+      "file": "tests/materials/zno.cif",
+      "charges": {
+        "Zn": 2.0,
+        "O": -2.0
+      },
+      "energy_ev": -95.90566680167535
+    },
+    {
+      "file": "tests/materials/mgo.cif",
+      "charges": {
+        "Mg": 2.0,
+        "O": -2.0
+      },
+      "energy_ev": -190.95516696280703
+    }
+  ]
+}

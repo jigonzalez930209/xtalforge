@@ -55,6 +55,16 @@ fn record_round_trips_with_a_stable_schema_version() {
 }
 
 #[test]
+fn record_digest_is_stable() {
+    let mut record = record();
+    record.xtalforge_version = "1.14.2".to_owned();
+    let expected = "b0236921d96037747f1f987d48d615e56413c40a36b19bf4aa005406db1e7622";
+    assert_eq!(record.sha256().unwrap(), expected);
+    let reparsed = Provenance::from_json(&record.to_json().unwrap()).unwrap();
+    assert_eq!(reparsed.sha256().unwrap(), expected);
+}
+
+#[test]
 fn json_is_deterministic_and_ordered() {
     let mut first = BTreeMap::new();
     first.insert("beta".to_owned(), Value::from(2));

@@ -7,6 +7,17 @@ use xtalforge::symmetry::SymmetryOptions;
 
 use crate::structures::load_structure;
 
+/// Returns the space-group browser report.
+///
+/// # Errors
+///
+/// Returns a Python error for an unknown ITA, H-M or Hall symbol.
+#[pyfunction]
+pub(crate) fn spacegroup(symbol: &str) -> PyResult<Py<PyAny>> {
+    let report = xtalforge::analysis::spacegroup_report(symbol).map_err(crate::map_error)?;
+    crate::phase9_analysis::json_value(&report)
+}
+
 /// Standardizes a structure to the conventional cell.
 #[pyfunction]
 #[pyo3(signature = (text, symprec = 1e-3, format_hint = None))]
@@ -267,10 +278,13 @@ pub(crate) fn detect_magnetic_symmetry<'py>(
     format_hint: Option<&str>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
+    let structure =
+        xtalforge::io::expand_magnetic_asymmetric_unit(&structure).map_err(crate::map_error)?;
     let dataset = xtalforge::symmetry::detect_magnetic_symmetry(&structure, symprec)
         .map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     dict.set_item("uni_number", dataset.uni_number)?;
+    dict.set_item("bns_number", dataset.bns_number)?;
     dict.set_item("orbits", dataset.orbits)?;
     let operations = PyList::empty(py);
     for operation in dataset.operations {

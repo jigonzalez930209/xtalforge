@@ -33,9 +33,10 @@ external engine binary is needed.
 `F`, species line, fractional coordinates, origin and three cell vectors).
 `write_dftb_hsd(structure, &DftbOptions)` writes a `dftb_in.hsd` that includes
 that file with `<<< "geometry.gen"`, plus the `Hamiltonian = DFTB` block, the
-Slater-Koster folder naming, the k-point mesh and
-`Analysis { PrintForces = Yes }`. H and He always use an `s` shell because the
-standard `mio` sets do not carry `p` parameters for them.
+Slater-Koster folder naming, the k-point mesh,
+`Analysis { PrintForces = Yes }` and `Options { WriteResultsTag = Yes }`. H
+and He always use an `s` shell because the standard `mio` sets do not carry
+`p` parameters for them.
 
 `DftbCalculator::new(options)` writes both files into a scratch folder,
 launches `dftb+` through `run_in_scratch`, reads `detailed.out`, checks the
@@ -43,8 +44,14 @@ force count and exposes the result through `Calculator`. `with_program`,
 `with_timeout`, `keep_scratch` and `cancel_handle` configure the run.
 `parse_dftb_output` reads `detailed.out` (or `results.tag`) for the total
 energy, forces and the stress tensor. The parser is validated against the
-recorded `si_scc_detailed.out` fixture and against a real DFTB+ 25.1 methane
-run (`-87.774977538 eV`, `0.015703 eV/A` maximum force); see the
+recorded `si_scc_detailed.out` fixture and against real DFTB+ 25.1 runs
+recorded in `crates/xtalforge-ff/tests/fixtures/engines/external/`
+(methane, water, benzene and the BDC linker fragment); the
+`tests/reference/materials/external_engines.json` fixture compares engine-raw
+energies/forces at 1e-12 relative and ASE 3.29.0 `Dftb.read_results` values at
+1e-7 relative (the ~8e-9 relative difference is ASE's older CODATA constant),
+while checking that `write_dftb_hsd`/`write_dftb_gen` reproduce the recorded
+inputs. See `validation_external_engines.rs` and the
 [validation campaign](/guide/validation-campaign).
 
 sci-form carries the SCC-DFTB Fock/gamma building blocks
@@ -55,10 +62,13 @@ available in-process (Task 4.10).
 ## xTB
 
 `write_xtb_input` writes the XYZ block plus `$chrg`/`$uhf`; `parse_xtb_output`
-reads `TOTAL ENERGY`, the charge and the forces when present.
-`XtbCalculator` maps GFN1-xTB, GFN2-xTB and GFN-FF to the corresponding `xtb`
-arguments, runs it through the same scratch runner and parses stdout; an
-unsupported method is refused before launch.
+reads `TOTAL ENERGY`, the charge, force blocks and xTB's `$grad` gradient file
+block (negated and converted from Eh/Bohr). `XtbOptions::charge` must be an
+integer in the engine's 32-bit range. `XtbCalculator` maps GFN1-xTB, GFN2-xTB
+and GFN-FF to the corresponding `xtb` arguments, passes `--grad` and the
+integer charge, runs it through the same scratch runner and merges stdout
+with the `gradient` file. Recorded real xTB 6.8.0 runs on methane, water,
+benzene, BDC and the 8-atom Si cell match the parser at 1e-12 relative.
 
 ## ORCA
 
@@ -85,10 +95,15 @@ stress. Occupancies other than one and dummy `X` atoms are refused, and the
 methods solve the neutral molecule (GFN0 is passed charge `0` because the
 GFN1/GFN2 entry points take no charge).
 
-The registry lists `gfn0`, `gfn1` and `gfn2`; they are `Available` only when
-the feature is enabled. The cross-check against a real `xtb` binary is not run
-here because the binary is not installed; the tests check finite water
-energies, conservative GFN2 forces and the refusal paths.
+The registry lists `gfn0`, `gfn1` and `gfn2`; they are `Available` when the
+`sci-form` feature is compiled (the CLI, Python wheel and full WASM package
+enable it). CLI `--engine`, Python `engine=` and WASM `engine` select these
+calculators on the calculator-based force-field operations, and
+`Structure.ff_energy` accepts the same optional selector.
+`tests/reference/materials/external_engines.json` compares the in-process
+GFN0/GFN1/GFN2 energies with real xTB 6.8.0 `energy` files on twenty organic
+molecules at 1e-6 Eh, and `validation_external_engines.rs` also checks finite
+water energies, conservative GFN2 forces and the refusal paths.
 
 ## Machine-learning potentials
 
@@ -121,7 +136,11 @@ sets `allow_unknown`.
 The same structure, preset and overrides give byte-identical files on every
 surface. VASP `MAGMOM` and `LDAU` read the `magmom`, `ldau_u`, `ldau_orbital`
 and `ldau_j` site properties (or structure metadata), with the documented
-settings fallback.
+settings fallback. The generated files are validated against pymatgen/ASE
+parsers, pymatgen `MPRelaxSet`/`MPStaticSet` key comparisons and real
+Quantum ESPRESSO 7.6 and LAMMPS 2025.07.22 zero-step dry runs by
+`tests/reference/materials/engine_inputs.json` and
+`crates/xtalforge-engines/tests/validation_inputs.rs`.
 
 ## Result model and parsers
 
@@ -139,8 +158,27 @@ producing engine. Parsers map malformed or truncated files to
   onto site order.
 
 The fixtures under `crates/xtalforge-engines/tests/fixtures/engines/` are
-hand-written representative outputs (repository license) with provenance in
-their README; they are not copied third-party data.
+representative hand-written outputs (repository license) with provenance in
+their README. The `external/` subtree instead carries four recorded
+pymatgen/ASE test outputs (MIT/LGPL-2.1-or-later, provenance in its README):
+ASE `OUTCAR_example_1`, pymatgen `OUTCAR.vasp.6.2.0.gz`,
+`vasprun.indirect.xml.gz` and `vasprun.static.xml.gz`. The accompanying
+fixture `tests/reference/materials/engine_outputs.json` is generated by
+`scripts/reference/materials/engine_outputs.py`; it records energies,
+forces, stresses, Fermi levels, magnetic moments, spin-resolved DOS grids,
+bands, occupations, k-point weights, gaps and effective masses from
+pymatgen 2026.10.24 and ASE 3.29.0. `validation_engine_outputs.rs` matches
+every parsed value and array at 1e-12 relative (1e-12 for the independently
+fitted effective masses). Conventions: OUTCAR energies use `energy(sigma->0)`
+when present and fall back to `free energy TOTEN`; VASP XML energies use the
+last calculation's `e_fr_energy`; stress is exposed in GPa as `in kB * 0.1`
+(equals pymatgen's kB value times 0.1 and the negative of ASE's stress divided
+by `ase.units.GPa`); the OUTCAR force-block separator accepts negative
+coordinate rows; and spin-polarized XML eigenvalues keep the first spin
+channel, while DOS keeps `spin_up`, `spin_down` and their sum. Every `Error`
+exposes its stable `code()` and `category()`: `unknown_preset`/
+`unknown_override` are `input`, the four `engine_*` codes are `engine`, and
+core errors keep their core category.
 
 ## Electronic structure
 
@@ -160,7 +198,10 @@ and parse the result through `ParserRegistry`; process launch is behind the
 `external` feature, and a dry run writes inputs only. `JobCheckpoint` records
 the typed state for restart/resume. `detect_failure`/`failure_catalogue` map
 SCF non-convergence, `ZBRENT`, walltime, out-of-memory and missing
-pseudopotential output to a corrective action. The CLI is
+pseudopotential output to a corrective action. The scripts pass `shellcheck`
+and `bash -n`, and recorded failing outputs are checked by
+`crates/xtalforge-engines/tests/validation_jobs.rs` against
+`tests/reference/materials/engine_jobs.json`. The CLI is
 `xtalforge engines script`; WASM/Python only write scripts because processes
 are host-side (recorded exception).
 

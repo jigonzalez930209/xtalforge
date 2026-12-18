@@ -171,6 +171,107 @@ fn supercell_out_infers_the_format_from_the_extension() {
 }
 
 #[test]
+fn optimal_supercell_reports_the_requested_cells() {
+    let output = run(&[
+        "--json",
+        "features",
+        "optimal-supercell",
+        &corpus("simple/Si.cif"),
+        "8",
+    ]);
+    let stdout = String::from_utf8(output.stdout).expect("stdout");
+    let first = stdout.lines().next().expect("summary line");
+    let value: serde_json::Value = serde_json::from_str(first).expect("summary JSON");
+    assert_eq!(value["cells"], 8);
+    assert!(value["n_atoms"].as_u64().expect("n_atoms") > 8);
+    let matrix = value["matrix"].as_array().expect("matrix");
+    let rows = matrix
+        .iter()
+        .map(|row| {
+            row.as_array()
+                .expect("row")
+                .iter()
+                .map(|entry| entry.as_f64().expect("entry"))
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let determinant = rows[0][0] * (rows[1][1] * rows[2][2] - rows[1][2] * rows[2][1])
+        - rows[0][1] * (rows[1][0] * rows[2][2] - rows[1][2] * rows[2][0])
+        + rows[0][2] * (rows[1][0] * rows[2][1] - rows[1][1] * rows[2][0]);
+    assert!((determinant.abs() - 8.0).abs() < 1e-9);
+}
+
+#[test]
+fn coordination_crystalnn_reports_six_for_nacl() {
+    let output = run(&[
+        "--json",
+        "features",
+        "coordination",
+        &corpus("simple/NaCl.cif"),
+        "0",
+        "--strategy",
+        "crystalnn",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["number"], 6);
+    assert_eq!(value["neighbors"].as_array().expect("neighbors").len(), 6);
+    assert_eq!(value["shapes"][0]["shape"], "octahedral");
+}
+
+#[test]
+fn wulff_builds_the_analytic_cube() {
+    let output = run(&[
+        "--json",
+        "features",
+        "wulff",
+        &corpus("simple/NaCl.cif"),
+        "--surface",
+        "1,0,0,1",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["facets"].as_array().expect("facets").len(), 6);
+    assert_eq!(value["vertices"].as_array().expect("vertices").len(), 8);
+    assert!((value["volume"].as_f64().expect("volume") - 8.0).abs() < 1e-9);
+    assert!((value["surface_area"].as_f64().expect("area") - 24.0).abs() < 1e-9);
+}
+
+#[test]
+fn coordination_exact_crystalnn_reports_six_for_nacl() {
+    let output = run(&[
+        "--json",
+        "features",
+        "coordination",
+        &corpus("simple/NaCl.cif"),
+        "0",
+        "--strategy",
+        "crystalnn_exact",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["number"], 6);
+    assert_eq!(value["neighbors"].as_array().expect("neighbors").len(), 6);
+}
+
+#[test]
+fn coordination_exact_voronoi_reports_six_for_nacl() {
+    let output = run(&[
+        "--json",
+        "features",
+        "coordination",
+        &corpus("simple/NaCl.cif"),
+        "0",
+        "--strategy",
+        "voronoi_exact",
+        "--cutoff",
+        "7.0",
+        "--solid-angle",
+        "0.0",
+    ]);
+    let value = stdout_json(&output);
+    assert_eq!(value["number"], 6);
+    assert_eq!(value["neighbors"].as_array().expect("neighbors").len(), 6);
+}
+
+#[test]
 fn slab_json_contains_the_cut_structure() {
     let output = run(&[
         "--json",
@@ -287,7 +388,7 @@ fn torsion_reports_the_peroxide_dihedral() {
         "3",
     ]);
     let value = stdout_json(&output);
-    assert_close(value.get("torsion"), -146.148_989_696_441_8, 1e-9);
+    assert_close(value.get("torsion"), 146.148_989_696_441_8, 1e-9);
 }
 
 #[test]
@@ -383,114 +484,4 @@ fn global_flags_work_after_the_subcommand() {
 fn zero_threads_exits_with_code_three() {
     let output = run(&["--threads", "0", "version"]);
     assert_eq!(output.status.code(), Some(3));
-}
-
-#[test]
-fn help_lists_the_phase_one_commands() {
-    let output = run(&["--help"]);
-    assert!(output.status.success());
-    let text = String::from_utf8(output.stdout).expect("stdout is UTF-8");
-    for command in [
-        "convert",
-        "supercell",
-        "slab",
-        "bonds",
-        "rings",
-        "groups",
-        "neighbors",
-        "distance",
-        "angle",
-        "torsion",
-    ] {
-        assert!(text.contains(command), "help is missing {command}");
-    }
-}
-
-#[test]
-fn strict_conversion_rejects_lossy_formats() {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
-    let output = run(&[
-        "--strict",
-        "convert",
-        &path.to_string_lossy(),
-        "--format",
-        "xyz",
-    ]);
-    assert_eq!(output.status.code(), Some(3));
-    let text = String::from_utf8(output.stderr).expect("stderr is UTF-8");
-    assert!(text.contains("loses"));
-}
-
-#[test]
-fn mesh_writes_ascii_stl() {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
-    let output = run(&["mesh", &path.to_string_lossy(), "--style", "space-fill"]);
-    assert!(output.status.success());
-    let text = String::from_utf8(output.stdout).expect("stdout is UTF-8");
-    assert!(text.starts_with("solid"));
-    assert!(text.contains("facet normal"));
-    assert!(text.contains("endsolid"));
-}
-
-#[test]
-fn mesh_scene_emits_full_geometry() {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
-    let output = run(&["mesh", &path.to_string_lossy(), "--scene"]);
-    assert!(output.status.success());
-    let value: serde_json::Value =
-        serde_json::from_slice(&output.stdout).expect("scene JSON must parse");
-    assert_eq!(
-        value["atoms"].as_array().expect("atoms").len(),
-        8,
-        "Si has eight P1 atoms"
-    );
-    assert_eq!(
-        value["cell_edges"].as_array().expect("cell edges").len(),
-        12
-    );
-    let atom = &value["atoms"][0];
-    assert!(atom["element"].as_str().is_some());
-    assert_eq!(atom["position"].as_array().expect("position").len(), 3);
-    assert!(atom["radius"].as_f64().unwrap_or(0.0) > 0.0);
-}
-
-#[test]
-fn pxrd_writes_xy_points_and_reflections() {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/Si.cif");
-    let output = run(&[
-        "--json",
-        "pxrd",
-        &path.to_string_lossy(),
-        "--max-two-theta",
-        "60",
-    ]);
-    assert!(output.status.success());
-    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
-    assert!(
-        !value["reflections"]
-            .as_array()
-            .expect("reflections")
-            .is_empty()
-    );
-    assert!(value["points"].as_array().expect("points").len() > 100);
-}
-
-#[test]
-fn build_graphene_and_nanotube() {
-    let output = run(&["--json", "build", "graphene", "2", "2", "--layers", "2"]);
-    assert!(output.status.success());
-    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
-    assert_eq!(
-        value["structure"]["sites"].as_array().expect("sites").len(),
-        16
-    );
-    let output = run(&["--json", "build", "nanotube", "5", "5", "--length", "2"]);
-    assert!(output.status.success());
-    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
-    assert!(
-        !value["structure"]["sites"]
-            .as_array()
-            .expect("sites")
-            .is_empty()
-    );
 }

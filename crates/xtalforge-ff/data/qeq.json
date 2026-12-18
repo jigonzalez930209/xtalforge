@@ -1,0 +1,623 @@
+{
+ "source": "Rappe and Goddard, J. Phys. Chem. 95 (1991) 3358; factual parameters as distributed in Open Babel 3.1.1 qeq.txt",
+ "parameters": [
+  {
+   "element": "H",
+   "chi": 4.528,
+   "hardness": 13.8904,
+   "radius": 0.8271
+  },
+  {
+   "element": "He",
+   "chi": 9.66,
+   "hardness": 29.84,
+   "radius": 1.764
+  },
+  {
+   "element": "Li",
+   "chi": 3.006,
+   "hardness": 4.772,
+   "radius": 2.4076
+  },
+  {
+   "element": "Be",
+   "chi": 4.877,
+   "hardness": 8.886,
+   "radius": 1.293
+  },
+  {
+   "element": "B",
+   "chi": 5.11,
+   "hardness": 9.5,
+   "radius": 1.2094
+  },
+  {
+   "element": "C",
+   "chi": 5.343,
+   "hardness": 10.126,
+   "radius": 1.1346
+  },
+  {
+   "element": "N",
+   "chi": 6.899,
+   "hardness": 11.76,
+   "radius": 0.977
+  },
+  {
+   "element": "O",
+   "chi": 8.741,
+   "hardness": 13.364,
+   "radius": 0.8597
+  },
+  {
+   "element": "F",
+   "chi": 10.874,
+   "hardness": 14.948,
+   "radius": 0.7686
+  },
+  {
+   "element": "Ne",
+   "chi": 11.04,
+   "hardness": 21.1,
+   "radius": 1.4394
+  },
+  {
+   "element": "Na",
+   "chi": 2.843,
+   "hardness": 4.592,
+   "radius": 2.502
+  },
+  {
+   "element": "Mg",
+   "chi": 3.951,
+   "hardness": 7.386,
+   "radius": 1.5555
+  },
+  {
+   "element": "Al",
+   "chi": 4.06,
+   "hardness": 7.18,
+   "radius": 1.6002
+  },
+  {
+   "element": "Si",
+   "chi": 4.168,
+   "hardness": 6.974,
+   "radius": 1.6474
+  },
+  {
+   "element": "P",
+   "chi": 5.463,
+   "hardness": 8.0,
+   "radius": 1.4362
+  },
+  {
+   "element": "S",
+   "chi": 6.928,
+   "hardness": 8.972,
+   "radius": 1.2806
+  },
+  {
+   "element": "Cl",
+   "chi": 8.564,
+   "hardness": 9.892,
+   "radius": 1.1615
+  },
+  {
+   "element": "Ar",
+   "chi": 9.465,
+   "hardness": 12.71,
+   "radius": 1.2259
+  },
+  {
+   "element": "K",
+   "chi": 2.421,
+   "hardness": 3.84,
+   "radius": 2.992
+  },
+  {
+   "element": "Ca",
+   "chi": 3.231,
+   "hardness": 5.76,
+   "radius": 1.9947
+  },
+  {
+   "element": "Sc",
+   "chi": 3.395,
+   "hardness": 6.16,
+   "radius": 1.8651
+  },
+  {
+   "element": "Ti",
+   "chi": 3.47,
+   "hardness": 6.76,
+   "radius": 1.6996
+  },
+  {
+   "element": "V",
+   "chi": 3.65,
+   "hardness": 6.82,
+   "radius": 1.6846
+  },
+  {
+   "element": "Cr",
+   "chi": 3.415,
+   "hardness": 7.73,
+   "radius": 1.4863
+  },
+  {
+   "element": "Mn",
+   "chi": 3.325,
+   "hardness": 8.21,
+   "radius": 1.3994
+  },
+  {
+   "element": "Fe",
+   "chi": 3.76,
+   "hardness": 8.28,
+   "radius": 1.3876
+  },
+  {
+   "element": "Co",
+   "chi": 4.105,
+   "hardness": 8.35,
+   "radius": 1.376
+  },
+  {
+   "element": "Ni",
+   "chi": 4.465,
+   "hardness": 8.41,
+   "radius": 1.3661
+  },
+  {
+   "element": "Cu",
+   "chi": 4.2,
+   "hardness": 8.44,
+   "radius": 1.3613
+  },
+  {
+   "element": "Zn",
+   "chi": 5.106,
+   "hardness": 8.57,
+   "radius": 1.3406
+  },
+  {
+   "element": "Ga",
+   "chi": 3.641,
+   "hardness": 6.32,
+   "radius": 1.8179
+  },
+  {
+   "element": "Ge",
+   "chi": 4.051,
+   "hardness": 6.876,
+   "radius": 1.6709
+  },
+  {
+   "element": "As",
+   "chi": 5.188,
+   "hardness": 7.618,
+   "radius": 1.5082
+  },
+  {
+   "element": "Se",
+   "chi": 6.428,
+   "hardness": 8.262,
+   "radius": 1.3906
+  },
+  {
+   "element": "Br",
+   "chi": 7.79,
+   "hardness": 8.85,
+   "radius": 1.2982
+  },
+  {
+   "element": "Kr",
+   "chi": 8.505,
+   "hardness": 11.43,
+   "radius": 1.0268
+  },
+  {
+   "element": "Rb",
+   "chi": 2.331,
+   "hardness": 3.692,
+   "radius": 3.1119
+  },
+  {
+   "element": "Sr",
+   "chi": 3.024,
+   "hardness": 4.88,
+   "radius": 2.3544
+  },
+  {
+   "element": "Y",
+   "chi": 3.83,
+   "hardness": 5.62,
+   "radius": 2.0444
+  },
+  {
+   "element": "Zr",
+   "chi": 3.4,
+   "hardness": 7.1,
+   "radius": 1.6182
+  },
+  {
+   "element": "Nb",
+   "chi": 3.55,
+   "hardness": 6.76,
+   "radius": 1.6996
+  },
+  {
+   "element": "Mo",
+   "chi": 3.465,
+   "hardness": 7.51,
+   "radius": 1.5299
+  },
+  {
+   "element": "Tc",
+   "chi": 3.29,
+   "hardness": 7.98,
+   "radius": 1.4398
+  },
+  {
+   "element": "Ru",
+   "chi": 3.575,
+   "hardness": 8.03,
+   "radius": 1.4308
+  },
+  {
+   "element": "Rh",
+   "chi": 3.975,
+   "hardness": 8.01,
+   "radius": 1.4344
+  },
+  {
+   "element": "Pd",
+   "chi": 4.32,
+   "hardness": 8.0,
+   "radius": 1.4362
+  },
+  {
+   "element": "Ag",
+   "chi": 4.436,
+   "hardness": 6.268,
+   "radius": 1.833
+  },
+  {
+   "element": "Cd",
+   "chi": 5.034,
+   "hardness": 7.914,
+   "radius": 1.4518
+  },
+  {
+   "element": "In",
+   "chi": 3.506,
+   "hardness": 5.792,
+   "radius": 1.9836
+  },
+  {
+   "element": "Sn",
+   "chi": 3.987,
+   "hardness": 6.248,
+   "radius": 1.8389
+  },
+  {
+   "element": "Sb",
+   "chi": 4.899,
+   "hardness": 6.684,
+   "radius": 1.7189
+  },
+  {
+   "element": "Te",
+   "chi": 5.816,
+   "hardness": 7.052,
+   "radius": 1.6292
+  },
+  {
+   "element": "I",
+   "chi": 6.822,
+   "hardness": 7.524,
+   "radius": 1.527
+  },
+  {
+   "element": "Xe",
+   "chi": 7.595,
+   "hardness": 9.95,
+   "radius": 1.1547
+  },
+  {
+   "element": "Cs",
+   "chi": 2.183,
+   "hardness": 3.422,
+   "radius": 3.3575
+  },
+  {
+   "element": "Ba",
+   "chi": 2.814,
+   "hardness": 4.792,
+   "radius": 2.3976
+  },
+  {
+   "element": "La",
+   "chi": 2.8355,
+   "hardness": 5.483,
+   "radius": 2.0954
+  },
+  {
+   "element": "Ce",
+   "chi": 2.774,
+   "hardness": 5.384,
+   "radius": 2.134
+  },
+  {
+   "element": "Pr",
+   "chi": 2.858,
+   "hardness": 5.128,
+   "radius": 2.2405
+  },
+  {
+   "element": "Nd",
+   "chi": 2.8685,
+   "hardness": 5.241,
+   "radius": 2.1922
+  },
+  {
+   "element": "Pm",
+   "chi": 2.881,
+   "hardness": 5.346,
+   "radius": 2.1491
+  },
+  {
+   "element": "Sm",
+   "chi": 2.9115,
+   "hardness": 5.439,
+   "radius": 2.1124
+  },
+  {
+   "element": "Eu",
+   "chi": 2.8785,
+   "hardness": 5.575,
+   "radius": 2.0609
+  },
+  {
+   "element": "Gd",
+   "chi": 3.1665,
+   "hardness": 5.949,
+   "radius": 1.9313
+  },
+  {
+   "element": "Tb",
+   "chi": 3.018,
+   "hardness": 5.668,
+   "radius": 2.027
+  },
+  {
+   "element": "Dy",
+   "chi": 3.0555,
+   "hardness": 5.743,
+   "radius": 2.0006
+  },
+  {
+   "element": "Ho",
+   "chi": 3.127,
+   "hardness": 5.782,
+   "radius": 1.9871
+  },
+  {
+   "element": "Er",
+   "chi": 3.1865,
+   "hardness": 5.829,
+   "radius": 1.9711
+  },
+  {
+   "element": "Tm",
+   "chi": 3.2514,
+   "hardness": 5.8658,
+   "radius": 1.9587
+  },
+  {
+   "element": "Yb",
+   "chi": 3.2889,
+   "hardness": 5.93,
+   "radius": 1.9375
+  },
+  {
+   "element": "Lu",
+   "chi": 2.9629,
+   "hardness": 4.9258,
+   "radius": 2.3325
+  },
+  {
+   "element": "Hf",
+   "chi": 3.7,
+   "hardness": 6.8,
+   "radius": 1.6896
+  },
+  {
+   "element": "Ta",
+   "chi": 5.1,
+   "hardness": 5.7,
+   "radius": 2.0157
+  },
+  {
+   "element": "W",
+   "chi": 4.63,
+   "hardness": 6.62,
+   "radius": 1.7355
+  },
+  {
+   "element": "Re",
+   "chi": 3.96,
+   "hardness": 7.84,
+   "radius": 1.4655
+  },
+  {
+   "element": "Os",
+   "chi": 5.14,
+   "hardness": 7.26,
+   "radius": 1.5825
+  },
+  {
+   "element": "Ir",
+   "chi": 5.0,
+   "hardness": 8.0,
+   "radius": 1.4362
+  },
+  {
+   "element": "Pt",
+   "chi": 4.79,
+   "hardness": 8.86,
+   "radius": 1.2968
+  },
+  {
+   "element": "Au",
+   "chi": 4.894,
+   "hardness": 5.172,
+   "radius": 2.2214
+  },
+  {
+   "element": "Hg",
+   "chi": 6.27,
+   "hardness": 8.32,
+   "radius": 1.3809
+  },
+  {
+   "element": "Tl",
+   "chi": 3.2,
+   "hardness": 5.8,
+   "radius": 1.9809
+  },
+  {
+   "element": "Pb",
+   "chi": 3.9,
+   "hardness": 7.06,
+   "radius": 1.6274
+  },
+  {
+   "element": "Bi",
+   "chi": 4.69,
+   "hardness": 7.48,
+   "radius": 1.536
+  },
+  {
+   "element": "Po",
+   "chi": 4.21,
+   "hardness": 8.42,
+   "radius": 1.3645
+  },
+  {
+   "element": "At",
+   "chi": 4.75,
+   "hardness": 9.5,
+   "radius": 1.2094
+  },
+  {
+   "element": "Rn",
+   "chi": 5.37,
+   "hardness": 10.74,
+   "radius": 1.0698
+  },
+  {
+   "element": "Fr",
+   "chi": 2.0,
+   "hardness": 4.0,
+   "radius": 2.8723
+  },
+  {
+   "element": "Ra",
+   "chi": 2.843,
+   "hardness": 4.868,
+   "radius": 2.3602
+  },
+  {
+   "element": "Ac",
+   "chi": 2.835,
+   "hardness": 5.67,
+   "radius": 2.0263
+  },
+  {
+   "element": "Th",
+   "chi": 3.175,
+   "hardness": 5.81,
+   "radius": 1.9775
+  },
+  {
+   "element": "Pa",
+   "chi": 2.985,
+   "hardness": 5.81,
+   "radius": 1.9775
+  },
+  {
+   "element": "U",
+   "chi": 3.341,
+   "hardness": 5.706,
+   "radius": 2.0135
+  },
+  {
+   "element": "Np",
+   "chi": 3.549,
+   "hardness": 5.434,
+   "radius": 2.1143
+  },
+  {
+   "element": "Pu",
+   "chi": 3.243,
+   "hardness": 5.638,
+   "radius": 2.0378
+  },
+  {
+   "element": "Am",
+   "chi": 2.9895,
+   "hardness": 6.007,
+   "radius": 1.9126
+  },
+  {
+   "element": "Cm",
+   "chi": 2.8315,
+   "hardness": 6.379,
+   "radius": 1.8011
+  },
+  {
+   "element": "Bk",
+   "chi": 3.1935,
+   "hardness": 6.071,
+   "radius": 1.8925
+  },
+  {
+   "element": "Cf",
+   "chi": 3.197,
+   "hardness": 6.202,
+   "radius": 1.8525
+  },
+  {
+   "element": "Es",
+   "chi": 3.333,
+   "hardness": 6.178,
+   "radius": 1.8597
+  },
+  {
+   "element": "Fm",
+   "chi": 3.4,
+   "hardness": 6.2,
+   "radius": 1.8531
+  },
+  {
+   "element": "Md",
+   "chi": 3.47,
+   "hardness": 6.22,
+   "radius": 1.8471
+  },
+  {
+   "element": "No",
+   "chi": 3.475,
+   "hardness": 6.35,
+   "radius": 1.8093
+  },
+  {
+   "element": "Lr",
+   "chi": 3.5,
+   "hardness": 6.4,
+   "radius": 1.7952
+  }
+ ]
+}

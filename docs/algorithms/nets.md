@@ -63,23 +63,43 @@ stored fingerprint because their canonical key is absent.
 `tests/rcsr.rs` identifies `tbo`, `pcu`, `fcu`, `sod`, `msf`, `srs`, `dia`
 and `sql` from their canonical keys and checks an unknown graph. `tests/cgd.rs`
 reads the bundled snapshot (2,931 entries, one known incomplete block,
-`moo-a`) and both edge dialects.
+`moo-a`) and both edge dialects. `tests/validation_rcsr_cgd.rs` expands every
+keyed entry of the bundled CGD snapshot with the test/reference expansion
+(gemmi 0.7.5 3-D groups and the 17 plane-group operations, recorded in
+`tests/reference/materials/rcsr_cgd.json`) and identifies all 2,909 with their
+own name; 68 keyed names fall in 33 shared fingerprint groups. The simplified
+IZA CIFs identify LTA/FAU/SOD as `lta`/`fau`/`sod`; MFI is not in the
+2019-06-01 snapshot and returns `unknown`. Catenation cases pin the pcu
+twofold translation as Class Ia and the Blatov inversion/unrelated chain pairs
+as Class IIa/III; `crates/xtalforge-mof/tests/validation_interpenetration.rs`
+matches the MOF-5/ZIF-8 twofold site counts 212 and 276.
 
 ## Documented deviations
 
 - Canonical keys are consumed from the RCSR JSON when the index is built, but
   an input graph's key is not recomputed; nets that share both invariants are
   reported as an ambiguous set.
-- Space-group expansion of a CGD entry is not implemented; the reader accepts
-  the expanded quotient cell and the `P1` form.
+- Space-group expansion of a CGD entry is not implemented in the public
+  `quotient_graph`; the reader accepts the expanded quotient cell and the
+  `P1` form, while the validation/reference expansion expands the asymmetric
+  unit for the 2,909 self-identification checks.
 - The 22 unkeyed catalogue entries and the two-periodic/zero-periodic entries
-  are matched by the stored fingerprint, not by a rebuilt graph.
+  are matched by the stored fingerprint, not by a rebuilt graph. The
+  bundled 2019-06-01 snapshot also lacks the weaving subset (`pcu-c`, `dia-c`,
+  `srs-c`) and MFI (`mfi`), so those names are absent; MFI returns `unknown`
+  with nearest candidates.
+- `mof_interpenetrate` places copies at the fixed diagonal fractional shift
+  `fold/folds`; it is a geometric duplication for site counts and surface
+  workflows, not a general catenation generator, and for primitive cells whose
+  sites repeat near `(1/2, 1/2, 1/2)` (MOF-5) the copy can overlap. The
+  Blatov class validation is carried by the net-level cases.
 
 ## Structure contraction and search (Task 14.4.2)
 
 `contract(structure, &ContractionOptions)` maps a framework to its underlying
 net. `NetNodeRule::{Drawn, Atoms, MetalClusters}` selects the nodes; the
-`contract_degree_two` switch removes chains with two neighbours. The result is
+`contract_degree_two` switch removes chains with two neighbours, composing the
+two edge shifts as outgoing minus incoming. The result is
 `ContractedNet { structure, net, nodes, edges, stripped }`; `identify()` uses
 the RCSR fingerprint and `vertex_symbols(max_ring)` reports the shortest ring
 through every pair of edges at a node.

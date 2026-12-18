@@ -14,6 +14,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Lattice, Site, Structure, StructureBuilder};
 
+use crate::matcher_assignment::hungarian;
 use crate::matcher_canonical::prepare;
 use crate::matcher_lattice::find_integer_mappings;
 
@@ -331,7 +332,7 @@ fn match_sites(
     options: &MatcherOptions,
 ) -> Option<([f64; 3], Vec<usize>, f64)> {
     let mut best: Option<([f64; 3], Vec<usize>, f64)> = None;
-    let anchors = first.atoms.len().min(4);
+    let anchors = first.atoms.len().min(8);
     for anchor in 0..anchors {
         let Some(atom) = first.atoms.get(anchor) else {
             continue;
@@ -345,6 +346,14 @@ fn match_sites(
                 atom.frac[1] - candidate.frac[1],
                 atom.frac[2] - candidate.frac[2],
             ];
+            let Some((mapping, _)) = assign(first, second, translation, options) else {
+                continue;
+            };
+            let mut translation = refined_translation(first, second, translation, &mapping);
+            let Some((mapping, _)) = assign(first, second, translation, options) else {
+                continue;
+            };
+            translation = refined_translation(first, second, translation, &mapping);
             let Some((mapping, rms)) = assign(first, second, translation, options) else {
                 continue;
             };
@@ -356,46 +365,84 @@ fn match_sites(
     best
 }
 
+fn refined_translation(
+    first: &xtalforge_core::P1Cell,
+    second: &xtalforge_core::P1Cell,
+    translation: [f64; 3],
+    mapping: &[usize],
+) -> [f64; 3] {
+    let mut sum = [0.0; 3];
+    let mut count = 0usize;
+    for (atom, &target) in first.atoms.iter().zip(mapping) {
+        let Some(other) = second.atoms.get(target) else {
+            continue;
+        };
+        let delta = [
+            atom.frac[0] - (other.frac[0] + translation[0]),
+            atom.frac[1] - (other.frac[1] + translation[1]),
+            atom.frac[2] - (other.frac[2] + translation[2]),
+        ];
+        let (image, _) = first.lattice.minimum_image(delta);
+        sum[0] += image[0];
+        sum[1] += image[1];
+        sum[2] += image[2];
+        count += 1;
+    }
+    if count == 0 {
+        return translation;
+    }
+    let scale = 1.0 / count as f64;
+    [
+        translation[0] + sum[0] * scale,
+        translation[1] + sum[1] * scale,
+        translation[2] + sum[2] * scale,
+    ]
+}
+
 fn assign(
     first: &xtalforge_core::P1Cell,
     second: &xtalforge_core::P1Cell,
     translation: [f64; 3],
     options: &MatcherOptions,
 ) -> Option<(Vec<usize>, f64)> {
-    let mut used = vec![false; second.atoms.len()];
-    let mut mapping = Vec::with_capacity(first.atoms.len());
-    let mut squared = 0.0;
-    for atom in &first.atoms {
-        let target_frac = atom.frac;
-        let mut best: Option<(f64, usize)> = None;
-        for (index, candidate) in second.atoms.iter().enumerate() {
-            if used.get(index).copied().unwrap_or(true) {
-                continue;
-            }
-            if !compatible(&atom.element, &candidate.element, options.comparator) {
+    if first.atoms.len() != second.atoms.len() || first.atoms.is_empty() {
+        return None;
+    }
+    let n = first.atoms.len();
+    let mut cost = vec![vec![1.0e6_f64; n]; n];
+    for (source, atom) in first.atoms.iter().enumerate() {
+        for (candidate, other) in second.atoms.iter().enumerate() {
+            if !compatible(&atom.element, &other.element, options.comparator) {
                 continue;
             }
             let delta = [
-                target_frac[0] - (candidate.frac[0] + translation[0]),
-                target_frac[1] - (candidate.frac[1] + translation[1]),
-                target_frac[2] - (candidate.frac[2] + translation[2]),
+                atom.frac[0] - (other.frac[0] + translation[0]),
+                atom.frac[1] - (other.frac[1] + translation[1]),
+                atom.frac[2] - (other.frac[2] + translation[2]),
             ];
             let (_, distance) = first.lattice.minimum_image(delta);
-            if distance > options.stol {
-                continue;
-            }
-            if best.is_none_or(|(current, _)| distance < current) {
-                best = Some((distance, index));
+            if distance <= options.stol
+                && let Some(slot) = cost.get_mut(source).and_then(|row| row.get_mut(candidate))
+            {
+                *slot = distance * distance;
             }
         }
-        let (distance, index) = best?;
-        if let Some(slot) = used.get_mut(index) {
-            *slot = true;
-        }
-        mapping.push(index);
-        squared += distance * distance;
     }
-    let rms = (squared / mapping.len() as f64).sqrt();
+    let assignment = hungarian(&cost);
+    let mut mapping = Vec::with_capacity(n);
+    let mut squared = 0.0;
+    for (source, candidate) in assignment.into_iter().enumerate() {
+        let value = cost
+            .get(source)
+            .and_then(|row| row.get(candidate))
+            .copied()?;
+        if value > options.stol * options.stol {
+            return None;
+        }
+        mapping.push(candidate);
+        squared += value;
+    }
+    let rms = (squared / n as f64).sqrt();
     Some((mapping, rms))
 }
 

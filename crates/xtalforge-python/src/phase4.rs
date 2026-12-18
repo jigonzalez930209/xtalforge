@@ -4,30 +4,57 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
 use xtalforge::ff::{
-    Calculator, CalculatorOptions, ChargeOptions, HessianOptions, IrOptions, Minimizer,
-    OptimizeOptions, ThermoOptions, UffCalculator, UffModel, eqeq_charges, hessian, ir_spectrum,
-    minimize, qeq_charges, thermochemistry, vibrational_modes,
+    Calculator, CalculatorOptions, CancelToken, ChargeOptions, HessianOptions, IrOptions,
+    Minimizer, OptimizeOptions, ProgressEvent, RunControl, ThermoOptions, UffModel, eqeq_charges,
+    hessian, ir_spectrum, minimize_with, qeq_charges, thermochemistry, vibrational_modes,
 };
 
 use crate::structures::{load_structure, structure_payload};
 
-fn calculator() -> PyResult<UffCalculator> {
-    UffCalculator::with_defaults().map_err(crate::map_ff_error)
+/// Builds one registered calculator, defaulting to UFF.
+pub(crate) fn calculator(engine: &str) -> PyResult<Box<dyn Calculator>> {
+    let registry = xtalforge::ff::CalculatorRegistry::builtin();
+    let name = engine.trim().to_ascii_lowercase();
+    registry
+        .build(&name, &CalculatorOptions::default())
+        .map_err(crate::map_ff_error)
 }
 
-/// Returns the UFF energy in eV.
-#[pyfunction]
-#[pyo3(signature = (text, format_hint = None))]
-pub(crate) fn ff_energy(text: &str, format_hint: Option<&str>) -> PyResult<f64> {
+fn modes_for(
+    text: &str,
+    step: f64,
+    format_hint: Option<&str>,
+    engine: &str,
+) -> PyResult<(xtalforge::core::Structure, xtalforge::ff::VibrationalModes)> {
     let structure = load_structure(text, format_hint)?;
-    calculator()?
+    let p1 = xtalforge::symmetry::to_p1(&structure).map_err(crate::map_error)?;
+    let options = HessianOptions {
+        step,
+        ..HessianOptions::default()
+    };
+    let calculus = calculator(engine)?;
+    let matrix = hessian(&*calculus, &p1, &options).map_err(crate::map_ff_error)?;
+    let modes = vibrational_modes(&matrix, &p1, &options).map_err(crate::map_ff_error)?;
+    Ok((p1, modes))
+}
+
+/// Returns the energy in eV from one registered calculator.
+#[pyfunction]
+#[pyo3(signature = (text, format_hint = None, engine = "uff"))]
+pub(crate) fn ff_energy(text: &str, format_hint: Option<&str>, engine: &str) -> PyResult<f64> {
+    let structure = load_structure(text, format_hint)?;
+    calculator(engine)?
         .energy(&structure)
         .map_err(crate::map_ff_error)
 }
 
 /// Relaxes a structure and returns its payload plus the run summary.
+///
+/// ``progress`` may be a callable receiving event dictionaries, a ``tqdm``
+/// bar or object with ``update(n)``, or ``True`` to create a ``tqdm`` bar.
+/// ``KeyboardInterrupt`` cancels the optimizer and is re-raised.
 #[pyfunction]
-#[pyo3(signature = (text, minimizer = "fire".to_string(), max_steps = 500, force_tolerance = 0.05, cell = false, format_hint = None))]
+#[pyo3(signature = (text, minimizer = "fire".to_string(), max_steps = 500, force_tolerance = 0.05, cell = false, format_hint = None, engine = "uff", progress = None))]
 #[allow(clippy::too_many_arguments)] // one Python argument per option
 pub(crate) fn ff_optimize<'py>(
     py: Python<'py>,
@@ -37,6 +64,8 @@ pub(crate) fn ff_optimize<'py>(
     force_tolerance: f64,
     cell: bool,
     format_hint: Option<&str>,
+    engine: &str,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let minimizer = match minimizer.as_str() {
@@ -54,13 +83,28 @@ pub(crate) fn ff_optimize<'py>(
         cell,
         ..OptimizeOptions::default()
     };
-    let result =
-        minimize(&calculator()?, &structure, &options, minimizer).map_err(crate::map_ff_error)?;
+    let calculus = calculator(engine)?;
+    let sink = crate::progress::progress_sink(py, progress, "ff_optimize")?;
+    let token = CancelToken::new();
+    let callback_token = token.clone();
+    let callback_sink = sink.clone();
+    let result = py.detach(move || {
+        let mut callback = |event: &ProgressEvent| {
+            callback_sink.emit_ff(event, &callback_token);
+        };
+        let mut control = RunControl::new()
+            .with_token(&token)
+            .with_progress(&mut callback);
+        minimize_with(&*calculus, &structure, &options, minimizer, &mut control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    let result = result.map_err(crate::map_ff_error)?;
     let dict = structure_payload(py, &result.structure)?;
     dict.set_item("energy", result.energy)?;
     dict.set_item("max_force", result.max_force)?;
     dict.set_item("steps", result.steps)?;
     dict.set_item("converged", result.converged)?;
+    dict.set_item("cancelled", result.cancelled)?;
     Ok(dict)
 }
 
@@ -75,9 +119,15 @@ pub(crate) fn ff_charges<'py>(
     format_hint: Option<&str>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
-    let options = ChargeOptions {
-        total_charge,
-        ..ChargeOptions::default()
+    let options = match method.as_str() {
+        "eqeq" => ChargeOptions {
+            total_charge,
+            ..ChargeOptions::eqeq()
+        },
+        _ => ChargeOptions {
+            total_charge,
+            ..ChargeOptions::default()
+        },
     };
     let charges = match method.as_str() {
         "qeq" => qeq_charges(&structure, &options),
@@ -99,21 +149,15 @@ pub(crate) fn ff_charges<'py>(
 
 /// Returns the Gamma-point frequencies, zero modes and imaginary flags.
 #[pyfunction]
-#[pyo3(signature = (text, step = 0.005, format_hint = None))]
+#[pyo3(signature = (text, step = 0.005, format_hint = None, engine = "uff"))]
 pub(crate) fn ff_vibrations<'py>(
     py: Python<'py>,
     text: &str,
     step: f64,
     format_hint: Option<&str>,
+    engine: &str,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let structure = load_structure(text, format_hint)?;
-    let p1 = xtalforge::symmetry::to_p1(&structure).map_err(crate::map_error)?;
-    let options = HessianOptions {
-        step,
-        ..HessianOptions::default()
-    };
-    let matrix = hessian(&calculator()?, &p1, &options).map_err(crate::map_ff_error)?;
-    let modes = vibrational_modes(&matrix, &p1, &options).map_err(crate::map_ff_error)?;
+    let (_, modes) = modes_for(text, step, format_hint, engine)?;
     let dict = PyDict::new(py);
     dict.set_item("frequencies", modes.frequencies)?;
     dict.set_item("zero_modes", modes.zero_modes)?;
@@ -128,18 +172,15 @@ pub(crate) fn ff_vibrations<'py>(
 
 /// Returns the broadened IR spectrum.
 #[pyfunction]
-#[pyo3(signature = (text, fwhm = 10.0, format_hint = None))]
+#[pyo3(signature = (text, fwhm = 10.0, format_hint = None, engine = "uff"))]
 pub(crate) fn ff_ir<'py>(
     py: Python<'py>,
     text: &str,
     fwhm: f64,
     format_hint: Option<&str>,
+    engine: &str,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let structure = load_structure(text, format_hint)?;
-    let p1 = xtalforge::symmetry::to_p1(&structure).map_err(crate::map_error)?;
-    let options = HessianOptions::default();
-    let matrix = hessian(&calculator()?, &p1, &options).map_err(crate::map_ff_error)?;
-    let modes = vibrational_modes(&matrix, &p1, &options).map_err(crate::map_ff_error)?;
+    let (p1, modes) = modes_for(text, 0.005, format_hint, engine)?;
     let spectrum = ir_spectrum(
         &p1,
         &modes,
@@ -163,22 +204,52 @@ pub(crate) fn ff_ir<'py>(
     Ok(dict)
 }
 
+/// Returns the IR/Raman selection rules from the molecular point group.
+#[pyfunction]
+#[pyo3(signature = (text, tolerance = 0.1, format_hint = None, engine = "uff"))]
+pub(crate) fn ff_selection_rules<'py>(
+    py: Python<'py>,
+    text: &str,
+    tolerance: f64,
+    format_hint: Option<&str>,
+    engine: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (p1, modes) = modes_for(text, 0.005, format_hint, engine)?;
+    let rules =
+        xtalforge::ff::selection_rules(&p1, &modes, tolerance).map_err(crate::map_ff_error)?;
+    let dict = PyDict::new(py);
+    dict.set_item("point_group", rules.point_group)?;
+    dict.set_item("order", rules.order)?;
+    dict.set_item("has_inversion", rules.has_inversion)?;
+    dict.set_item("ir_active", rules.ir_active)?;
+    dict.set_item("raman_active", rules.raman_active)?;
+    dict.set_item("mutual_exclusion", rules.mutual_exclusion)?;
+    let activities = PyList::empty(py);
+    for activity in &rules.activities {
+        let item = PyDict::new(py);
+        item.set_item("mode", activity.mode)?;
+        item.set_item("ir", activity.ir)?;
+        item.set_item("raman", activity.raman)?;
+        activities.append(item)?;
+    }
+    dict.set_item("activities", activities)?;
+    Ok(dict)
+}
+
 /// Returns harmonic thermochemistry.
 #[pyfunction]
-#[pyo3(signature = (text, temperature = 298.15, pressure = 1.0, format_hint = None))]
+#[pyo3(signature = (text, temperature = 298.15, pressure = 1.0, format_hint = None, engine = "uff"))]
 pub(crate) fn ff_thermo<'py>(
     py: Python<'py>,
     text: &str,
     temperature: f64,
     pressure: f64,
     format_hint: Option<&str>,
+    engine: &str,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let frequencies = ff_vibrations(py, text, 0.005, format_hint)?
-        .get_item("frequencies")?
-        .ok_or_else(|| crate::invalid_input("no frequencies"))?;
-    let frequencies: Vec<f64> = frequencies.extract()?;
+    let (_, modes) = modes_for(text, 0.005, format_hint, engine)?;
     let result = thermochemistry(
-        &frequencies,
+        &modes.frequencies,
         &ThermoOptions {
             temperature,
             pressure,
@@ -219,7 +290,7 @@ pub(crate) fn ff_types<'py>(
 
 /// Runs the preparation pipeline and returns its report.
 #[pyfunction]
-#[pyo3(signature = (text, minimize = true, charges = true, ewald = false, vibrations = false, format_hint = None, merge_duplicates = false, order_disorder = false, remove_solvent = false, check_charge_balance = false, hydrogens = false, check_close_contacts = false))]
+#[pyo3(signature = (text, minimize = true, charges = true, ewald = false, vibrations = false, format_hint = None, merge_duplicates = false, order_disorder = false, remove_solvent = false, check_charge_balance = false, hydrogens = false, check_close_contacts = false, engine = "uff"))]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn ff_prepare<'py>(
     py: Python<'py>,
@@ -235,6 +306,7 @@ pub(crate) fn ff_prepare<'py>(
     check_charge_balance: bool,
     hydrogens: bool,
     check_close_contacts: bool,
+    engine: &str,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let options = xtalforge::ff::PrepareOptions {
@@ -250,8 +322,9 @@ pub(crate) fn ff_prepare<'py>(
         check_close_contacts,
         ..Default::default()
     };
-    let report = xtalforge::ff::prepare(&calculator()?, &structure, &options)
-        .map_err(crate::map_ff_error)?;
+    let calculus = calculator(engine)?;
+    let report =
+        xtalforge::ff::prepare(&*calculus, &structure, &options).map_err(crate::map_ff_error)?;
     let dict = PyDict::new(py);
     dict.set_item("energy", report.energy)?;
     dict.set_item("total_charge", report.total_charge)?;

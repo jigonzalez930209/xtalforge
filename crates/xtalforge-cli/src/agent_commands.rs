@@ -7,7 +7,11 @@ use crate::format::PictureFormat;
 use crate::{Cli, CliError, input};
 
 fn agent_error(error: xtalforge::agent::Error) -> CliError {
-    CliError::new(error.code(), error.to_string())
+    CliError {
+        code: error.code(),
+        category: error.category(),
+        message: error.to_string(),
+    }
 }
 
 /// Prints what this installation can do.

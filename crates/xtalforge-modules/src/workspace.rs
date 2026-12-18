@@ -147,6 +147,9 @@ impl Workspace {
 
 /// Serializes run records into an in-memory ZIP (the WASM workspace).
 ///
+/// Records are written in run-id order so the same set always produces the
+/// same bytes; [`read_archived_records`] returns them sorted the same way.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] when a record cannot be serialized or the
@@ -154,12 +157,14 @@ impl Workspace {
 pub fn archive_records(records: &[RunRecord]) -> Result<Vec<u8>, Error> {
     use std::io::Write;
     let mut buffer = std::io::Cursor::new(Vec::new());
+    let mut ordered: Vec<&RunRecord> = records.iter().collect();
+    ordered.sort_by(|first, second| first.id.cmp(&second.id));
     {
         let mut archive = zip::ZipWriter::new(&mut buffer);
         let options = zip::write::SimpleFileOptions::default()
             .compression_method(zip::CompressionMethod::Deflated)
             .unix_permissions(0o644);
-        for record in records {
+        for record in ordered {
             let text = serde_json::to_vec_pretty(record).map_err(|error| {
                 Error::InvalidInput(format!("could not serialize run {}: {error}", record.id))
             })?;

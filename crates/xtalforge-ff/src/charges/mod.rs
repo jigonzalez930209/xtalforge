@@ -164,13 +164,13 @@ pub struct ChargeOptions {
     pub accuracy: f64,
     /// Dielectric screening of the Coulomb interaction.
     ///
-    /// QEq ignores it (its shielding is in the Ohno-Klopman kernel); EQeq
-    /// uses it and its reference default is 1.2.
+    /// QEq ignores it (its shielding is in the Gaussian kernel); EQeq uses
+    /// it and its reference default is 1.2 ([`Self::eqeq`]).
     pub dielectric: f64,
     /// Per-element charge centres for EQeq, overriding the table.
     ///
-    /// An empty map uses the common oxidation state in the built-in table
-    /// (the reference's `CHARGE_CENTRES`).
+    /// An empty map uses the reference charge-centre table (Mg 2, V 4, Co 2,
+    /// Ni 2, Cu 2, Zn 2, Zr 4; zero elsewhere).
     pub centres: BTreeMap<String, i32>,
 }
 
@@ -247,12 +247,12 @@ impl ChargeOptions {
 
 /// QEq charges for a structure (Task 4.3.1).
 ///
-/// Every atom is given the same electronegativity, subject to the cell
-/// carrying `options.total_charge`.  The interaction is the Ohno-Klopman
-/// shielded Coulomb form summed over periodic images inside the cutoff, as in
-/// Crystal-Builder `xtal/ff/uff/qeq.py`; it is not the published Slater
-/// integral, and the charges are an estimate to review rather than a
-/// published result.
+/// The energy follows the Gaussian-screened Coulomb kernel of Open Babel's
+/// QEq implementation with the Rappé-Goddard parameters (chi, hardness and
+/// screening radius). The total charge enters through one Lagrange multiplier
+/// and every periodic image inside `options.cutoff` is summed. The returned
+/// partial charges have the chemical sign; Open Babel reports the opposite
+/// charge-transfer sign.
 ///
 /// # Errors
 ///
@@ -285,18 +285,14 @@ pub fn eqeq_charges(structure: &Structure, options: &ChargeOptions) -> Result<Ch
     eqeq::solve(structure, options)
 }
 
-/// EEQ-style charges for a structure (Task 4.3.3).
+/// EEQ2019 charges for a structure (Task 4.3.3).
 ///
-/// The diagonal is each element's chemical hardness and the off-diagonal is
-/// the Ohno-Klopman kernel with an explicit Coulomb radius per element; the
-/// total charge enters through one Lagrange multiplier and every periodic
-/// image inside `options.cutoff` is summed.
-///
-/// The module documents the approximation precisely: sci-form's fitted EEQ2019
-/// parameter table is not vendored here, so `chi` and `J` come from the local
-/// QEq table and the radius is the Ohno radius implied by that hardness.  The
-/// default dielectric of one therefore reproduces [`qeq_charges`]; use
-/// [`ChargeOptions::eqeq`] (dielectric 1.2) for the screened EEQ-style result.
+/// The diagonal is each element's chemical hardness plus the Gaussian
+/// self term, and the off-diagonal is the periodic Ewald sum of the EEQ2019
+/// Gaussian interaction `erf(r / sqrt(rad_i^2 + rad_j^2)) / r` with the
+/// embedded grimme-lab parameters. Coordination numbers use the D3 covalent
+/// radii and a smooth cap at 8. The total charge enters through one Lagrange
+/// multiplier; `dielectric = 1` is plain EEQ2019.
 ///
 /// # Errors
 ///

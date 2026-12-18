@@ -326,10 +326,10 @@ pub fn interpolate(
         &options.build(),
     )
     .map_err(to_js_error)?;
-    let mut documents = Vec::with_capacity(frames.len());
-    for frame in &frames {
-        documents.push(frame.to_document().to_json().map_err(to_js_error)?);
-    }
+    let documents = frames
+        .iter()
+        .map(xtalforge::core::Structure::to_document)
+        .collect::<Vec<_>>();
     json(&documents)
 }
 

@@ -16,7 +16,7 @@ use xtalforge_io::xy::PatternPoint;
 
 use crate::progress::RunControl;
 
-use super::{LebailOptions, LebailResult, le_bail};
+use super::{LebailOptions, LebailResult};
 
 /// Number of coarse `eta` samples before the golden-section refinement.
 const ETA_GRID: usize = 5;
@@ -90,7 +90,7 @@ pub struct LebailProfileResult {
 ///
 /// # Errors
 ///
-/// Returns the errors of [`le_bail`], invalid options, or a cancellation from
+/// Returns the errors of [`super::le_bail`], invalid options, or a cancellation from
 /// the attached [`RunControl`].
 pub fn le_bail_profile(
     structure: &Structure,
@@ -107,7 +107,8 @@ pub fn le_bail_profile(
     let mut evaluations = 0usize;
     let mut evaluate = |eta: f64| -> Result<f64, Error> {
         options.run.check()?;
-        let fit = le_bail(structure, observed, &inner_options(eta))?;
+        let fit =
+            super::le_bail_with_control(structure, observed, &inner_options(eta), &options.run)?;
         evaluations += 1;
         options
             .run

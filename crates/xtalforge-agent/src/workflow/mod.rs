@@ -57,11 +57,28 @@ pub use memory::{MemoryWorkflowReport, run_workflow_memory};
 pub use model::{
     Problem, Step, StepKind, StepSummary, WORKFLOW_VERSION, Workflow, WorkflowSummary,
 };
-pub use runner::{ItemReport, ItemStatus, RunOptions, StepReport, WorkflowReport, run_workflow};
+pub use runner::{
+    ItemReport, ItemStatus, RunOptions, StepReport, WorkflowReport, run_workflow,
+    run_workflow_with_control,
+};
 pub use schema::{WORKFLOW_SCHEMA_ID, schema_json, schema_text, tool_schema};
 pub use template::{TemplateContext, render_template};
 
 pub(crate) use verbs::{run_answer, schema_answer, validate_answer};
+
+/// Parses the documented YAML subset into a JSON value.
+///
+/// This is the reader behind [`Workflow::from_yaml`]. It is public so the
+/// yaml-test-suite fixture can exercise the parser directly.
+///
+/// # Errors
+///
+/// Returns [`WorkflowError::Parse`] with line and column context for syntax
+/// outside the supported subset.
+#[doc(hidden)]
+pub fn parse_yaml_value(text: &str) -> Result<serde_json::Value, WorkflowError> {
+    yaml::parse(text)
+}
 
 /// An error raised while reading, validating or running a workflow.
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]

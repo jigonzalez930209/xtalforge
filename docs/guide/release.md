@@ -94,7 +94,9 @@ release workflow.
 2. Move the `Unreleased` changelog entries under `## [X.Y.Z] - YYYY-MM-DD`.
 3. Run `scripts/gate.sh` (or `scripts/gate.sh --quick` while iterating) and
    the full local CI gate from `AGENTS.md` section 5.4 on the exact commit to
-   tag. There is no GitHub CI; this gate is mandatory. Run
+   tag. The gate runs every step through `scripts/resource-guard.sh` (8 GiB
+   RAM, no swap, all CPUs); see [Resource guard](./resource-guard.md). There is
+   no GitHub CI; this gate is mandatory. Run
    `scripts/check-package.sh` and `scripts/check-bench-budget.sh` as well, plus
    the comparative regression gate `scripts/check-bench.sh` (refresh its
    machine-specific baseline with `--update` only after an intentional change).

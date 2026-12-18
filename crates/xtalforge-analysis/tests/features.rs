@@ -11,7 +11,7 @@
 use xtalforge_analysis::{
     BvsOptions, InterfaceOptions, OrderingOptions, SqsOptions, bond_valence_sums, interstitials,
     lattice_matches, orderings, oxidation_states, slab_terminations, special_quasirandom,
-    substitutions, unique_miller_indices, vacancies,
+    stack_slabs, substitutions, unique_miller_indices, vacancies,
 };
 use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
 
@@ -123,13 +123,15 @@ fn orderings_enumerate_and_rank_decorations() {
         ..OrderingOptions::default()
     };
     let orderings = orderings(&disordered(), &options).unwrap();
-    assert!(!orderings.is_empty());
-    assert!(orderings.iter().any(|ordering| ordering.energy.is_some()));
-    assert!(
-        orderings
-            .iter()
-            .all(|ordering| ordering.assignment.len() == 2)
-    );
+    let with_energy = orderings
+        .iter()
+        .filter(|ordering| ordering.energy.is_some())
+        .count();
+    assert_ne!(with_energy, 0, "no ordering received an Ewald energy");
+    for ordering in &orderings {
+        assert_eq!(ordering.assignment.len(), 2);
+        assert_eq!(ordering.structure.sites().len(), 2);
+    }
 }
 
 #[test]
@@ -162,4 +164,21 @@ fn identical_slabs_have_a_zero_strain_match() {
     let matches = lattice_matches(&second, &first, &options).unwrap();
     assert!(!matches.is_empty());
     assert!(matches[0].strain < 1e-9);
+}
+
+#[test]
+fn identical_slabs_stack_with_the_requested_gap() {
+    let substrate =
+        StructureBuilder::new("substrate", Lattice::orthorhombic(4.0, 4.0, 20.0).unwrap())
+            .site(Site::new("Si1", "Si", [0.0, 0.0, 0.0]).unwrap())
+            .build()
+            .unwrap();
+    let film = StructureBuilder::new("film", Lattice::orthorhombic(4.0, 4.0, 8.0).unwrap())
+        .site(Site::new("Si1", "Si", [0.0, 0.0, 0.0]).unwrap())
+        .build()
+        .unwrap();
+    let stacked = stack_slabs(&film, &substrate, 2.0, [0.0; 3], 15.0).unwrap();
+    assert_eq!(stacked.structure.sites().len(), 2);
+    assert!((stacked.gap - 2.0).abs() < 1e-12);
+    assert!((stacked.vacuum - 15.0).abs() < 1e-12);
 }

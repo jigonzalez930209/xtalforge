@@ -297,11 +297,22 @@ fn empty_descriptors(structure: &Structure) -> crate::platform::descriptors::Fra
 fn empty_pores() -> crate::platform::porosity::PoreDescriptors {
     crate::platform::porosity::PoreDescriptors {
         pld: 0.0,
+        pld_voxel: 0.0,
         lcd: 0.0,
+        di: 0.0,
+        df: 0.0,
+        dif: 0.0,
         asa_m2_g: 0.0,
         asa_m2_cm3: 0.0,
         accessible_volume: 0.0,
         void_fraction: 0.0,
+        mc_asa_m2_g: 0.0,
+        mc_asa_m2_cm3: 0.0,
+        mc_accessible_volume: 0.0,
+        mc_void_fraction: 0.0,
+        mc_probe_occupiable_volume: 0.0,
+        mc_pov_per_mass: 0.0,
+        zeo_channel_dimension: 0,
         channel_dimension: 0,
         density: 0.0,
         probe_radius: 1.2,
@@ -316,8 +327,10 @@ fn empty_pores() -> crate::platform::porosity::PoreDescriptors {
 /// Returns the errors of MOFid or the matcher.
 pub fn deduplicate(structures: &[Structure]) -> Result<Vec<Vec<usize>>, Error> {
     let mut keys = Vec::with_capacity(structures.len());
+    let mut compositions = Vec::with_capacity(structures.len());
     for structure in structures {
         keys.push(mofid(structure)?.mofkey);
+        compositions.push(composition_counts(structure)?);
     }
     let mut groups: Vec<Vec<usize>> = Vec::new();
     let mut representatives: Vec<usize> = Vec::new();
@@ -331,6 +344,9 @@ pub fn deduplicate(structures: &[Structure]) -> Result<Vec<Vec<usize>>, Error> {
             let Some(other) = structures.get(*representative) else {
                 continue;
             };
+            if compositions.get(index) != compositions.get(*representative) {
+                continue;
+            }
             if keys.get(index) == keys.get(*representative)
                 || match_structures(other, structure, &options)
                     .map(|outcome| outcome.matched)
@@ -353,4 +369,15 @@ pub fn deduplicate(structures: &[Structure]) -> Result<Vec<Vec<usize>>, Error> {
         }
     }
     Ok(groups)
+}
+
+/// Element counts of the P1 cell; the structure matcher compares exact
+/// species, so different compositions can never be one deduplication class.
+fn composition_counts(structure: &Structure) -> Result<BTreeMap<String, usize>, Error> {
+    let p1 = structure.p1()?;
+    let mut counts = BTreeMap::new();
+    for atom in &p1.atoms {
+        *counts.entry(atom.element.clone()).or_insert(0) += 1;
+    }
+    Ok(counts)
 }

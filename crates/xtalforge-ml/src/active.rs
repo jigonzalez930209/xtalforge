@@ -188,6 +188,10 @@ fn clone_dataset(dataset: &Dataset) -> Result<Dataset, Error> {
 }
 
 /// Emits the active-learning workflow document.
+///
+/// The random search step carries seed zero, so the emitted document is
+/// deterministic; a caller can replace the seed in the workflow before
+/// running it.
 #[must_use]
 pub fn active_learning_workflow(
     name: &str,
@@ -207,7 +211,7 @@ pub fn active_learning_workflow(
                 "kind": "random",
                 "chunk": 1,
                 "checkpoint": checkpoint,
-                "options": {"n_structures": batch}
+                "options": {"n_structures": batch, "seed": 0}
             }},
             {"name": "predict", "kind": "compute", "verb": "ml_predict", "arguments": {
                 "model": model_path

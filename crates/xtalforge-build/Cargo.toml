@@ -26,3 +26,7 @@ workspace = true
 
 [package.metadata.docs.rs]
 all-features = true
+
+[dev-dependencies]
+xtalforge-symmetry = { workspace = true }
+xtalforge-testkit = { workspace = true }

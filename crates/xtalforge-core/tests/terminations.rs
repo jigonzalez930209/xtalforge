@@ -73,6 +73,25 @@ fn explicit_cuts_are_wrapped_and_sorted() {
 }
 
 #[test]
+fn periodic_plane_clustering_merges_heights_across_the_boundary() {
+    let structure = StructureBuilder::new("C", Lattice::cubic(4.0).unwrap())
+        .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).unwrap())
+        .site(Site::new("C2", "C", [0.5, 0.0, 0.9999]).unwrap())
+        .build()
+        .unwrap();
+    let shifts = slab_cut_shifts(&structure, [0, 0, 1], &TerminationOptions::default()).unwrap();
+    assert_eq!(shifts.len(), 1, "{shifts:?}");
+    assert!((shifts[0] - 0.5).abs() < 1e-3, "{shifts:?}");
+    let separated = StructureBuilder::new("C", Lattice::cubic(4.0).unwrap())
+        .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).unwrap())
+        .site(Site::new("C2", "C", [0.5, 0.0, 0.97]).unwrap())
+        .build()
+        .unwrap();
+    let shifts = slab_cut_shifts(&separated, [0, 0, 1], &TerminationOptions::default()).unwrap();
+    assert_eq!(shifts.len(), 2, "{shifts:?}");
+}
+
+#[test]
 fn a_single_layer_still_has_one_midpoint_cut() {
     let structure = StructureBuilder::new("C", Lattice::cubic(4.0).unwrap())
         .site(Site::new("C1", "C", [0.0, 0.0, 0.0]).unwrap())

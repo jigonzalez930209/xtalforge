@@ -28,8 +28,13 @@ fn the_full_bundle_loads_lazily_and_keeps_the_curated_subset() {
 #[test]
 fn a_full_bundle_net_builds_a_finite_framework() {
     let built = build_mof(&MofRequest::new("tbo", "N59", "E32")).unwrap();
-    assert!(!built.structure.sites().is_empty());
-    assert!(built.structure.lattice().volume() > 0.0);
+    assert_eq!(built.topology, "tbo");
+    assert_eq!(built.node, "N59");
+    assert_eq!(built.linker, "E32");
+    let sites = built.structure.sites().len();
+    assert!(sites > 10, "only {sites} sites");
+    assert!(built.structure.lattice().volume().abs() > 1.0);
+    assert!(built.structure.is_p1());
 }
 
 #[test]

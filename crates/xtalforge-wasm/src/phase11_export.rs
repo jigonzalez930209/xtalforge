@@ -37,9 +37,14 @@ pub fn error_category(code: &str) -> String {
     match code {
         "invalid_input" | "invalid_argument" | "unknown_verb" | "unknown_document"
         | "no_document" | "io" | "typing" | "unknown_element" | "unknown_type" | "topology"
-        | "unknown_calculator" | "unknown_topology" | "unknown_block" => "input".to_owned(),
+        | "unknown_calculator" | "unknown_topology" | "unknown_block" | "unknown_preset"
+        | "unknown_override" | "workflow_parse" | "workflow_invalid" | "workflow_version"
+        | "inputs" | "checkpoint" => "input".to_owned(),
         "limit_exceeded" => "limit".to_owned(),
-        "quantum" => "engine".to_owned(),
+        "quantum" | "engine_parse" | "engine_missing" | "engine_job" | "engine_unavailable" => {
+            "engine".to_owned()
+        }
+        "symmetry" => "numerical".to_owned(),
         "unsupported" => "unsupported".to_owned(),
         _ => "internal".to_owned(),
     }

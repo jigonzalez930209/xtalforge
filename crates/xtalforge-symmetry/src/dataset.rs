@@ -25,7 +25,15 @@ pub enum SettingChoice {
 pub struct SymmetryOptions {
     /// Position tolerance in Angstrom.
     pub symprec: f64,
-    /// Angle tolerance in radians; `None` uses moyo's symprec-driven default.
+    /// Angle tolerance in degrees; `None` uses moyo's symprec-driven default.
+    ///
+    /// This is the canonical option on every surface. When both this and
+    /// [`Self::angle_tolerance`] are set, the degrees value wins.
+    pub angle_tolerance_degrees: Option<f64>,
+    /// Legacy angle tolerance in radians.
+    ///
+    /// Kept for source compatibility; new code should use
+    /// [`Self::angle_tolerance_degrees`].
     pub angle_tolerance: Option<f64>,
     /// Preferred standardized setting.
     pub setting: SettingChoice,
@@ -35,6 +43,7 @@ impl Default for SymmetryOptions {
     fn default() -> Self {
         Self {
             symprec: 1e-5,
+            angle_tolerance_degrees: None,
             angle_tolerance: None,
             setting: SettingChoice::Spglib,
         }
@@ -50,6 +59,10 @@ pub struct SymmetryDataset {
     pub hall_number: u32,
     /// Hermann-Mauguin short symbol.
     pub hm_symbol: String,
+    /// Setting choice from the Hall database (for example `H`, `b1` or `2`).
+    pub choice: String,
+    /// Geometric crystal class (point group), for example `m-3m`.
+    pub point_group: String,
     /// Pearson symbol of the standardized cell.
     pub pearson_symbol: String,
     /// Operations in the input cell.
@@ -128,7 +141,11 @@ pub fn detect_symmetry(
             options.symprec
         )));
     }
-    if let Some(angle) = options.angle_tolerance
+    let angle = options
+        .angle_tolerance_degrees
+        .map(f64::to_radians)
+        .or(options.angle_tolerance);
+    if let Some(angle) = angle
         && (!angle.is_finite() || angle <= 0.0)
     {
         return Err(Error::Symmetry(format!(
@@ -137,9 +154,7 @@ pub fn detect_symmetry(
     }
     let p1 = structure.p1()?;
     let moyo_cell = to_moyo(&p1)?;
-    let angle = options
-        .angle_tolerance
-        .map_or(AngleTolerance::Default, AngleTolerance::Radian);
+    let angle = angle.map_or(AngleTolerance::Default, AngleTolerance::Radian);
     let dataset = MoyoDataset::new(
         &moyo_cell.cell,
         options.symprec,
@@ -188,10 +203,13 @@ fn dataset_from_moyo(
         positions,
         &dataset.wyckoffs,
     );
+    let group = crate::spacegroup::SpaceGroup::from_hall_number(dataset.hall_number as u32)?;
     Ok(SymmetryDataset {
         number: dataset.number as u32,
         hall_number: dataset.hall_number as u32,
         hm_symbol: dataset.hm_symbol.clone(),
+        choice: group.setting.clone(),
+        point_group: group.point_group.clone(),
         pearson_symbol: dataset.pearson_symbol.clone(),
         operations,
         orbits,

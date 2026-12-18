@@ -22,19 +22,35 @@ fn two_layer_slab() -> xtalforge_core::Structure {
 }
 
 #[test]
-fn the_default_search_is_the_top_layer_only() {
+fn the_default_search_uses_top_surface_delaunay_sites() {
     let slab = two_layer_slab();
     let default = adsorption_sites(&slab, 0.05).unwrap();
     let explicit =
         adsorption_sites_with_options(&slab, 0.05, &TerminationOptions::default()).unwrap();
     assert_eq!(default, explicit);
+    let top = default
+        .iter()
+        .filter(|site| site.kind == AdsorptionKind::Top)
+        .count();
+    let bridge = default
+        .iter()
+        .filter(|site| site.kind == AdsorptionKind::Bridge)
+        .count();
+    let hollow = default
+        .iter()
+        .filter(|site| site.kind == AdsorptionKind::Hollow)
+        .count();
+    assert_eq!((top, bridge, hollow), (2, 4, 0));
     assert!(
         default
             .iter()
-            .all(|site| (site.frac[2] - 0.6).abs() < 1e-12)
+            .all(|site| (site.position[2] - 8.0).abs() < 1e-9)
     );
-    assert!(default.iter().all(|site| site.kind == AdsorptionKind::Top));
-    assert_eq!(default.len(), 2);
+    assert!(
+        default
+            .iter()
+            .all(|site| (site.frac[2] - 0.8).abs() < 1e-12)
+    );
 }
 
 #[test]

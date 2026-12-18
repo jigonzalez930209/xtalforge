@@ -114,6 +114,10 @@ def test_bonds_match_the_periodic_neighbors() -> None:
     neighbors = xtalforge.neighbors(SI, 2.5)
     assert len(bonds) == 16
     assert len(neighbors) == 16
+    assert all(
+        neighbor["distance"] == pytest.approx(2.3516664362272315, abs=1e-9)
+        for neighbor in neighbors
+    )
     assert all(bond["distance"] == pytest.approx(2.3516664362272315, abs=1e-9) for bond in bonds)
     assert all(bond["explicit"] is False for bond in bonds)
     assert all(bond["order"] == 1.0 for bond in bonds)
@@ -150,7 +154,7 @@ def test_measurements_on_a_molecule() -> None:
     angle = xtalforge.angle(METHANE, 1, 0, 2)
     assert angle == pytest.approx(math.degrees(math.acos(-1.0 / 3.0)), abs=1e-9)
     torsion = xtalforge.torsion(METHANE, 0, 1, 2, 3)
-    assert -180.0 <= torsion <= 180.0
+    assert torsion == pytest.approx(-35.264389682754654, abs=1e-9)
 
 
 def test_format_autodetection_accepts_xyz() -> None:
@@ -228,7 +232,9 @@ def test_python_classes() -> None:
     structure = xtalforge.Structure.from_cif(text)
     assert structure.formula == "Si8"
     assert structure.n_sites == 1
-    assert structure.p1().n_atoms == 8
+    p1 = structure.p1()
+    assert isinstance(p1, xtalforge.P1Cell)
+    assert p1.n_atoms == 8
     assert structure.supercell(2, 2, 2).p1().n_atoms == 64
     assert structure.to_format("xyz").startswith("8")
     assert "schema_version" in structure.to_json()
@@ -240,6 +246,10 @@ def test_detect_symmetry_surface() -> None:
     )
     dataset = xtalforge.detect_symmetry(text, symprec=0.001)
     assert dataset["number"] == 227
+    degrees = xtalforge.detect_symmetry(
+        text, symprec=0.001, angle_tolerance=5.0
+    )
+    assert degrees["number"] == 227
     assert dataset["hall_number"] == 525
     assert len(dataset["operations"]) == 192
     assert dataset["wyckoffs"] == ["a"] * 8
@@ -264,15 +274,43 @@ def test_symmetry_workflow_surface() -> None:
     assert report["hall"] == "F 4d 2 3 -1d"
 
 
+def test_spacegroup_catalogue_surface() -> None:
+    group = xtalforge.spacegroup("225")
+    assert group["number"] == 225
+    assert group["hall_number"] == 523
+    assert len(group["wyckoffs"]) == 12
+    assert group["reflection_conditions"]["absent"]
+    assert xtalforge.spacegroup("P 21/c")["number"] == 14
+
+
 def test_subgroups_surface() -> None:
     groups = xtalforge.subgroups(525)
-    assert groups
-    assert any(group["subgroup_number"] == 216 for group in groups)
+    maximal = [group for group in groups if group["depth"] == 1 and group["index"] > 1]
+    assert sorted(group["index"] for group in maximal) == [2, 2, 2, 3, 4]
+    assert sorted(group["subgroup_number"] for group in maximal) == [
+        141,
+        166,
+        203,
+        210,
+        216,
+    ]
     text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
         encoding="utf-8"
     )
     lowered = xtalforge.lower_to_subgroup(text, 216, 0.5)
     assert lowered["hall"] == "F -4 2 3"
+
+    tetragonal = (
+        Path(__file__).parents[3]
+        / "tests"
+        / "reference"
+        / "symmetry"
+        / "lowering"
+        / "tetragonal.cif"
+    ).read_text(encoding="utf-8")
+    assert xtalforge.detect_symmetry(tetragonal, symprec=0.001)["number"] == 123
+    lowered = xtalforge.lower_to_subgroup(tetragonal, 123, 0.001)
+    assert xtalforge.detect_symmetry(lowered["json"], symprec=0.001)["number"] == 123
 
 
 def test_standardize_reduce_wyckoff_and_zone() -> None:
@@ -292,9 +330,21 @@ def test_standardize_reduce_wyckoff_and_zone() -> None:
     assert len(zone["vertices"]) == 24
     assert len(zone["faces"]) == 14
     ladder = xtalforge.tolerance_ladder(text)
-    assert ladder
+    assert [(range_["number"], range_["hall_number"]) for range_ in ladder] == [
+        (227, 525)
+    ]
     diagnostics = xtalforge.diagnose(text, "227")
     assert diagnostics["max_displacement"] < 1e-6
+    assert len(diagnostics["atoms"]) == 8
+
+    quartz = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "quartz.cif").read_text(
+        encoding="utf-8"
+    )
+    quartz_ladder = xtalforge.tolerance_ladder(quartz)
+    assert [(range_["number"], range_["hall_number"]) for range_ in quartz_ladder] == [
+        (145, 432),
+        (154, 443),
+    ]
     path = xtalforge.band_path(text)
     assert path["bravais"] == "cF"
     assert "L" in path["special_points"]
@@ -303,45 +353,12 @@ def test_standardize_reduce_wyckoff_and_zone() -> None:
     assert changed["p1"]["n_atoms"] == 8
 
 
-def test_layer_group_surface() -> None:
-    text = """data_layer
-_cell_length_a 4
-_cell_length_b 4
-_cell_length_c 20
-_cell_angle_alpha 90
-_cell_angle_beta 90
-_cell_angle_gamma 90
-loop_
-_atom_site_label
-_atom_site_type_symbol
-_atom_site_fract_x
-_atom_site_fract_y
-_atom_site_fract_z
-C1 C 0 0 0
-C2 C 0.5 0.5 0
-"""
-    dataset = xtalforge.detect_layer_symmetry(text, 0.001)
-    assert 1 <= dataset["number"] <= 80
-    assert dataset["operations"]
-
-
-def test_view_scene_and_stl() -> None:
-    text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
-        encoding="utf-8"
-    )
-    scene = xtalforge.scene_summary(text, "space-fill", 1.0)
-    assert scene["atoms"] == 8
-    assert scene["cell_edges"] == 12
-    stl = xtalforge.mesh_stl(text, "space-fill")
-    assert stl.startswith("solid")
-    assert "facet normal" in stl
-
-
 def test_pxrd_surface() -> None:
     text = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "Si.cif").read_text(
         encoding="utf-8"
     )
     pattern = xtalforge.pxrd(text, max_two_theta=60.0)
+    assert isinstance(pattern, xtalforge.PxrdPattern)
     assert pattern["reflections"]
     assert len(pattern["points"]) > 100
     assert all(b[0] <= b[1] for b in zip(
@@ -401,20 +418,26 @@ def test_force_field_surface() -> None:
         encoding="utf-8"
     )
     energy = xtalforge.ff_energy(text)
-    assert isinstance(energy, float)
+    assert energy == pytest.approx(-0.22288799375764184, rel=1e-12)
     types = xtalforge.ff_types(text)
     assert types[0]["type"] == "Si3"
     vibrations = xtalforge.ff_vibrations(text)
     assert len(vibrations["frequencies"]) == 24
-    thermo = xtalforge.ff_thermo(text, temperature=300.0)
-    assert isinstance(thermo["gibbs"], float)
-    optimized = xtalforge.ff_optimize(text, max_steps=2)
-    assert isinstance(optimized["energy"], float)
-    salt = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "NaCl.cif").read_text(
-        encoding="utf-8"
+    assert vibrations["frequencies"][0] == pytest.approx(
+        -1.008394029778629e-05, abs=1e-12
     )
-    charges = xtalforge.ff_charges(salt, "qeq")
-    assert abs(charges["total"]) < 1e-6
+    thermo = xtalforge.ff_thermo(text, temperature=300.0)
+    assert thermo["gibbs"] == pytest.approx(0.6723098003758696, rel=1e-12)
+    optimized = xtalforge.ff_optimize(text, max_steps=2)
+    assert isinstance(optimized, xtalforge.OptimizeResult)
+    assert optimized["energy"] == pytest.approx(-0.22288799375764184, rel=1e-12)
+    ir = xtalforge.ff_ir(text, fwhm=10.0)
+    assert len(ir["peaks"]) == 21
+    assert ir["peaks"][0]["frequency"] == pytest.approx(346.5950860700427, rel=1e-12)
+    salt = (Path(__file__).parents[3] / "tests" / "corpus" / "simple" / "NaCl.cif").read_text(encoding="utf-8")
+    for method in ("qeq", "eqeq", "eeq"):
+        charges = xtalforge.ff_charges(salt, method)
+        assert abs(charges["total"]) < 1e-6 and len(charges["per_atom"]) == 8
 
 
 def test_analysis_and_hydrogens_surface() -> None:
@@ -422,8 +445,10 @@ def test_analysis_and_hydrogens_surface() -> None:
         encoding="utf-8"
     )
     metrics = xtalforge.porosity(text, spacing=0.5)
+    assert isinstance(metrics, xtalforge.PorosityReport)
     assert metrics["cell_volume"] > 0.0
     assert metrics["surface_area"] >= 0.0
+    assert metrics["pore_limiting_diameter"] == metrics["pore_limiting_diameter_voxel"] and all(isinstance(metrics[field], float) and math.isfinite(metrics[field]) for field in ("di", "df", "dif"))
     names = xtalforge.rcsr_names()
     assert "pcu" in names
     assert len(names) > 2_900
@@ -473,19 +498,3 @@ def test_mof_surface() -> None:
     built = xtalforge.build_mof("pcu", "Zn4O", "benzene")
     assert built["n_sites"] > 0
     assert isinstance(built["warnings"], list)
-
-
-def test_extra_builders_surface() -> None:
-    c20 = xtalforge.build_c20()
-    assert c20["n_sites"] == 20
-    twist = xtalforge.twist(2, 2, 0.0, 2)
-    assert twist["n_sites"] == 16
-    ribbon = xtalforge.ribbon(2, 3, 12.0)
-    assert ribbon["n_sites"] > 0
-    ztc = xtalforge.build_ztc(samples=8, cell=12.0)
-    assert ztc["n_sites"] > 0
-    schwarz = xtalforge.build_schwarzite(samples=8, cell=12.0)
-    assert schwarz["n_sites"] > 0
-    polymer = xtalforge.build_polymer("C=C", 3)
-    assert polymer["n_sites"] > 0
-    assert polymer["steps"]

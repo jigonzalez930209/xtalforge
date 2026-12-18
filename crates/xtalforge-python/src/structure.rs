@@ -27,14 +27,9 @@ impl Structure {
     #[new]
     #[pyo3(signature = (text, format_hint = ""))]
     fn new(text: &str, format_hint: &str) -> PyResult<Self> {
-        let hint = if format_hint.trim().is_empty() {
-            crate::structures::detect_format(text)
-        } else {
-            format_hint
-        };
+        let hint = (!format_hint.trim().is_empty()).then_some(format_hint);
         Ok(Self {
-            inner: xtalforge::io::read_structure(text.trim_start_matches('\u{feff}'), hint)
-                .map_err(crate::map_error)?,
+            inner: crate::structures::parse_structure(text, hint).map_err(crate::map_error)?,
         })
     }
 
@@ -327,12 +322,11 @@ impl Structure {
         })
     }
 
-    /// Returns the UFF energy in eV.
-    fn ff_energy(&self) -> PyResult<f64> {
-        let calculator =
-            xtalforge::ff::UffCalculator::new(xtalforge::ff::CalculatorOptions::default())
-                .map_err(|error| crate::invalid_input(error.to_string()))?;
-        xtalforge::ff::Calculator::energy(&calculator, &self.inner).map_err(crate::map_ff_error)
+    /// Returns the energy in eV from a registered calculator.
+    #[pyo3(signature = (engine = "uff"))]
+    fn ff_energy(&self, engine: &str) -> PyResult<f64> {
+        let calculator = crate::phase4::calculator(engine)?;
+        xtalforge::ff::Calculator::energy(&*calculator, &self.inner).map_err(crate::map_ff_error)
     }
 
     /// Adds the missing hydrogens and returns a new structure.

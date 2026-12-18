@@ -23,7 +23,7 @@ pub fn background_envelope(points: &[PatternPoint], window: usize) -> Vec<f64> {
         .iter()
         .map(|point| {
             let value = point.intensity.max(0.0);
-            ((value.sqrt() + 1.0).ln() + 1.0).ln()
+            (((value + 1.0).sqrt() + 1.0).ln() + 1.0).ln()
         })
         .collect();
     for step in (1..=window.min(count / 2)).rev() {

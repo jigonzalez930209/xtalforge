@@ -18,7 +18,8 @@ fn library_loads_and_has_the_expected_labels() {
     assert!(library.len() >= 18);
     let names = prototype_names().expect("names");
     for label in [
-        "A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "E1", "L12",
+        "A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "B8_1", "C1", "D0_3", "E2_1", "L1_0",
+        "L1_2", "L2_1",
     ] {
         assert!(names.iter().any(|name| name == label), "missing {label}");
     }
@@ -72,7 +73,7 @@ fn scale_changes_only_the_cell() {
 
 #[test]
 fn identifies_the_built_prototypes() {
-    for label in ["A1", "B1", "B2", "E1", "L12"] {
+    for label in ["A1", "B1", "B2", "E2_1", "L1_0", "L1_2"] {
         let structure = build_prototype(label, &PrototypeOptions::default()).expect("build");
         let identification =
             identify_prototype(&structure, &PrototypeOptions::default()).expect("identify");
@@ -93,6 +94,30 @@ fn identifies_a_rock_salt_with_other_elements() {
     let identification =
         identify_prototype(&substituted, &PrototypeOptions::default()).expect("identify");
     assert_eq!(identification.label.as_deref(), Some("B1"));
+}
+
+#[test]
+fn legacy_prototype_aliases_resolve_to_canonical_labels() {
+    for (alias, canonical) in [
+        ("B8", "B8_1"),
+        ("D03", "D0_3"),
+        ("E1", "E2_1"),
+        ("L10", "L1_0"),
+        ("L12", "L1_2"),
+        ("L21", "L2_1"),
+    ] {
+        let built = build_prototype(alias, &PrototypeOptions::default()).expect("alias");
+        let canonical_built =
+            build_prototype(canonical, &PrototypeOptions::default()).expect("canonical");
+        assert_eq!(built.name(), canonical);
+        assert_eq!(
+            built.p1().unwrap().atoms.len(),
+            canonical_built.p1().unwrap().atoms.len()
+        );
+        let identified =
+            identify_prototype(&built, &PrototypeOptions::default()).expect("identify");
+        assert_eq!(identified.label.as_deref(), Some(canonical), "{alias}");
+    }
 }
 
 #[test]

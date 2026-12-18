@@ -28,10 +28,18 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
 - [x] 12.1.3 `mypy --strict` without `Any`
   Description: the `.pyi` stubs contain no `Any` in public signatures; a test
   greps for it.
-- [ ] 12.1.4 Context managers and progress
+- [x] 12.1.4 Context managers and progress
   Description: long operations accept `progress=` callbacks and honour
   `KeyboardInterrupt` through the cancellation token; `tqdm` integration when
   installed.
+  Result: completed by Task 23.3.1. `Structure` is a context manager, and the
+  Python long operations (`powder_automatic`, `powder_lebail`, `powder_pawley`,
+  `powder_refine`, `ff_optimize`, `porosity`, `mof_widom`, `mof_gcmc`,
+  `random_search`, `evolutionary_search`, `Workflow.run`) accept a callable
+  event callback, a `tqdm` bar/updater or `True`; their Rust `RunControl` loops
+  check signals and cancel on `KeyboardInterrupt` before re-raising it.
+  `crates/xtalforge-python/tests/test_progress.py` covers events, `tqdm`
+  updates and interruption.
 
 ## Task 12.2 — NumPy
 
@@ -49,9 +57,8 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
   Description: `xtalforge.batch.read(paths)`, `batch.detect_symmetry`,
   `batch.pxrd` releasing the GIL and running in parallel, returning lists in
   input order (rule 6).
-  Note: the batch helpers preserve input order and accept
-  `pxrd(..., threads=)`; GIL release and parallel batch execution move with
-  12.1.4.
+  Note: the batch helpers preserve input order and accept `threads=`;
+  GIL release and parallel execution closed in Task 23.3.2.
 
 ## Task 12.3 — JavaScript/TypeScript object API
 
@@ -73,14 +80,26 @@ deprecated (Task 11.4.2) and removed in 2.0 (Task 17.1).
   Description: an optional worker wrapper (`xtalforge-wasm/worker`) that runs
   heavy operations off the main thread with progress and cancellation; a Node
   entry with file helpers.
-- [ ] 12.3.5 Optional threads
+- [x] 12.3.5 Optional threads
   Description: a second WASM build with `wasm-bindgen-rayon` for browsers with
   cross-origin isolation; same results as the single-threaded build.
+  Result: completed by Task 23.3.4. The additive `threaded` feature and
+  `scripts/build-wasm-threaded.sh` produce `pkg/threaded/xtalforge_wasm_threaded`
+  with shared imported memory, `initThreadPool(n)` and two-worker
+  cross-origin-isolated Chromium determinism checks in
+  `crates/xtalforge-wasm/tests/threaded.py`; the default package stays
+  single-threaded.
 
 ## Task 12.4 — Surfaces and docs
 
-- [ ] 12.4.1 Parity matrix, API pages, tutorials and the playground move to
+- [x] 12.4.1 Parity matrix, API pages, tutorials and the playground move to
   the object API; benchmarks show the parse-once gain.
-  Note: the parity matrix (7 rows) and `docs/api/objects.md` are done; the
-  tutorial, playground migration and measured parse-once benchmark remain
-  open for the next release.
+  Result: completed by Task 23.3.5. The tutorial has an object-API section
+  (`docs/guide/tutorials.md`), `docs/api/objects.md` records the measured
+  parse-once gain, the `Structure` handle exposes the inspection, symmetry,
+  scene, transform, feature, force-field and MOF methods used by the browser
+  panels, and the playground passes the handle through every panel. The
+  `parse_once` / `parse_once_text` rows in `benches/compare/phase24.py`
+  measure 197.5 ms vs 382.1 ms median for twenty MOF-5 summary/bond calls
+  (1.94× on the validation host); `benches/compare/baseline.json` tracks
+  both rows.

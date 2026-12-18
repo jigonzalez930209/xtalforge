@@ -28,6 +28,7 @@ mod feature_local;
 mod feature_mechanics;
 mod feature_surfaces;
 mod fetch_commands;
+mod ff_args;
 mod ff_commands;
 mod format;
 mod generate_args;
@@ -44,6 +45,7 @@ mod module_commands;
 mod mof_adsorption_commands;
 mod mof_commands;
 mod mof_platform_commands;
+mod mof_pores_command;
 mod molecule_commands;
 mod output;
 mod phase19_commands;
@@ -102,11 +104,30 @@ pub(crate) struct CliError {
     pub(crate) message: String,
 }
 
+/// Category derived from a stable error code when the originating crate is
+/// not available to carry its own [`xtalforge::core::Error::category`].
+fn category_for_code(code: &str) -> &'static str {
+    match code {
+        "invalid_input" | "invalid_argument" | "unknown_verb" | "unknown_document"
+        | "no_document" | "io" | "io_error" | "typing" | "unknown_element" | "unknown_type"
+        | "topology" | "unknown_calculator" | "unknown_topology" | "unknown_block"
+        | "unknown_preset" | "unknown_override" | "workflow_parse" | "workflow_invalid"
+        | "workflow_version" | "inputs" | "checkpoint" => "input",
+        "limit_exceeded" => "limit",
+        "quantum" | "engine_parse" | "engine_missing" | "engine_job" | "engine_unavailable" => {
+            "engine"
+        }
+        "symmetry" => "numerical",
+        "unsupported" => "unsupported",
+        _ => "internal",
+    }
+}
+
 impl CliError {
     pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
         Self {
             code,
-            category: "internal",
+            category: category_for_code(code),
             message: message.into(),
         }
     }

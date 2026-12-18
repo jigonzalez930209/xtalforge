@@ -3,8 +3,35 @@
 //! The helpers return `Result<(), String>` with a readable diff; the
 //! `assert_*` wrappers turn that into a test failure with the same message.
 //! Comparisons are deterministic and independent of atom or bond order.
+//!
+//! Task 24.0 adds the reference-fixture loader with input-digest
+//! verification, periodic structure and pattern comparators, block-average
+//! statistics, graph isomorphism and the measurement recorder.
 
-fn fail(message: String) {
+#![allow(clippy::indexing_slicing)] // fixed 3x3 metric and bounded match arrays
+
+pub mod graph;
+pub mod pattern;
+pub mod record;
+pub mod reference;
+pub mod stats;
+pub mod strategies;
+pub mod structure;
+
+pub use graph::{Graph, assert_isomorphic, assert_sets_equal, compare_sets, isomorphic};
+pub use pattern::{PatternComparison, PatternPeak, assert_pattern_matches, compare_patterns};
+pub use record::{Measurement, Recorder, assert_within, record};
+pub use reference::{ReferenceFile, ReferenceInput};
+pub use stats::{
+    BlockAverage, ZScoreSummary, assert_within_combined_error, assert_z_distribution,
+    block_average, combined_z_score, z_score_summary,
+};
+pub use structure::{
+    PeriodicAtom, PeriodicStructure, StructureComparison, StructureTolerance,
+    assert_structures_equal, compare_structures,
+};
+
+pub(crate) fn fail(message: String) {
     // Every comparator returns a non-empty message; this assertion is the
     // test failure and avoids clippy's panic lint in a test-support library.
     let empty = message.is_empty();

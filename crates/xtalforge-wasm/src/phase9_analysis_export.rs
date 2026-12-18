@@ -6,7 +6,9 @@ use wasm_bindgen::prelude::*;
 
 use crate::phase9_export::{document, json, load, options};
 
-fn document_value(structure: &xtalforge::core::Structure) -> Result<serde_json::Value, JsValue> {
+pub(crate) fn document_value(
+    structure: &xtalforge::core::Structure,
+) -> Result<serde_json::Value, JsValue> {
     let text = document(structure)?;
     serde_json::from_str(&text)
         .map_err(|error| JsValue::from_str(&format!("could not serialize structure: {error}")))
@@ -410,20 +412,16 @@ pub fn lattice_matches(
         &load(film, format_hint)?,
         &load(substrate, format_hint)?,
         &xtalforge::analysis::InterfaceOptions {
-            max_index: if options.max_index > 0 {
-                options.max_index
-            } else {
-                3
-            },
+            max_index: options.max_index,
             max_area: if options.max_area > 0.0 {
                 options.max_area
             } else {
-                200.0
+                400.0
             },
             length_tolerance: if options.tolerance > 0.0 {
                 options.tolerance
             } else {
-                0.05
+                0.03
             },
             ..xtalforge::analysis::InterfaceOptions::default()
         },

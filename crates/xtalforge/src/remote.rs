@@ -362,12 +362,19 @@ pub fn cod_fetch(id: &str) -> Result<RemoteStructure, Error> {
 
 /// Fetches a Materials Project structure by identifier.
 ///
+/// A cached response under `<cache>/remote/<id>.json` is reused before the
+/// API is contacted, so recorded responses work offline.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] on transport, HTTP, authentication or JSON
 /// failures.
 #[cfg(feature = "net")]
 pub fn materials_project_fetch(id: &str, api_key: &str) -> Result<RemoteStructure, Error> {
+    let path = cache_dir().join("remote").join(format!("{id}.json"));
+    if let Ok(text) = std::fs::read_to_string(&path) {
+        return materials_project_from_json(&text);
+    }
     let url = format!("https://api.materialsproject.org/materials/summary/?material_ids={id}");
     let response = ureq::get(&url)
         .set("X-API-KEY", api_key)
@@ -377,9 +384,10 @@ pub fn materials_project_fetch(id: &str, api_key: &str) -> Result<RemoteStructur
         .into_string()
         .map_err(|error| input(format!("Materials Project response failed: {error}")))?;
     let parsed = materials_project_from_json(&text)?;
-    if let Some(parent) = cache_dir().join("remote").to_str() {
+    if let Some(parent) = path.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
+    let _ = std::fs::write(&path, &text);
     Ok(parsed)
 }
 

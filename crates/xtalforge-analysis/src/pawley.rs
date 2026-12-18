@@ -44,6 +44,7 @@ use xtalforge_core::{Error, Structure};
 use xtalforge_io::xy::PatternPoint;
 
 use crate::profiles::ProfileKind;
+use crate::progress::RunControl;
 use crate::pxrd::{PatternPoint as PatternValue, PxrdOptions, Radiation, calculate_pxrd};
 
 use self::cell::Family;
@@ -179,6 +180,25 @@ pub fn pawley_refine(
     observed: &[PatternPoint],
     options: &PawleyOptions,
 ) -> Result<PawleyResult, Error> {
+    pawley_refine_with_control(structure, observed, options, &RunControl::default())
+}
+
+/// [`pawley_refine`] with cancellation and progress controls.
+///
+/// The control is checked before the pattern calculation and every objective
+/// evaluation; each evaluation reports `stage = "pawley"` with its count and
+/// chi-squared value. A cancelled run returns [`Error::InvalidInput`].
+///
+/// # Errors
+///
+/// Returns the errors of [`pawley_refine`] or a cancellation from `control`.
+pub fn pawley_refine_with_control(
+    structure: &Structure,
+    observed: &[PatternPoint],
+    options: &PawleyOptions,
+    control: &RunControl,
+) -> Result<PawleyResult, Error> {
+    control.check()?;
     options.validate()?;
     validate_observed(observed)?;
     let base = structure.lattice().parameters();
@@ -217,18 +237,25 @@ pub fn pawley_refine(
     let mut parameters = layout.initial(options);
     let mut converged = false;
     let mut iterations = 0;
+    let mut evaluations = 0usize;
     let mut design = Design::new(observed, &hkls, options, &layout, &parameters, wavelength)?;
     let mut linear = design.solve()?;
     if !parameters.is_empty() && options.max_iterations > 0 {
         let steps = layout.steps();
-        let (refined, _, reached) =
-            nelder_mead(&parameters, &steps, |values| design.chi_squared(values))?;
+        let (refined, _, reached) = nelder_mead(&parameters, &steps, |values| {
+            control.check()?;
+            let value = design.chi_squared(values)?;
+            evaluations += 1;
+            control.report("pawley", evaluations, Some(value));
+            Ok(value)
+        })?;
         parameters = refined;
         converged = reached;
         iterations = 1;
         design = design.refit(&parameters)?;
         linear = design.solve()?;
     }
+    control.check()?;
     let parameter_count = design.parameter_count() + layout.len();
     let variance = design.reduced_variance(&parameters);
     let intensities = (0..linear.intensities.len())
@@ -237,6 +264,7 @@ pub fn pawley_refine(
     let (cell_esds, zero_esd) = layout.errors(&parameters, &design, &linear, variance);
     let fit_values = design.model(&linear);
     let (rp, rwp, rexp, chi_squared) = factors(observed, &fit_values, parameter_count);
+    control.report("pawley", evaluations.max(1), Some(chi_squared));
     let reflections = design
         .reflections
         .iter()

@@ -2,7 +2,10 @@
 
 Usage: python tests/surfaces/python_surface.py OUT.json (from the repository root).
 """
-import json,sys,xtalforge as x
+import json,os,sys,xtalforge as x
+THREADS=os.environ.get("XTALFORGE_SURFACE_THREADS")
+if THREADS:
+    x.set_threads(int(THREADS))
 out={}
 for s in ['Si','NaCl','diamond','graphene','TiO2','MFI','MOF-5','Fe']:
     t=open(f'docs/public/samples/{s}.cif').read(); r={}
@@ -23,14 +26,26 @@ for s in ['Si','NaCl','diamond','graphene','TiO2','MFI','MOF-5','Fe']:
                 c=x.ff_charges(t,m); c=json.loads(c) if isinstance(c,str) else c; r[m]=c['per_atom'] if isinstance(c,dict) else c
             except Exception as e: r[m]='ERR '+str(e)
     out[s]=r
-json.dump(out,open(sys.argv[1],'w'))
+json.dump(out,open(sys.argv[1],'w'),sort_keys=True)
 
 # Porosity, MOF assembly and powder refinement on fixed inputs.
 tio2 = open("tests/corpus/simple/TiO2.cif").read()
 rutile = open("tests/golden/phase-7/rietveld/rutile.xy").read()
 extra = {}
 porosity = x.porosity(open("docs/public/samples/MFI.cif").read(), 0.5, 1.2)
-extra["porosity"] = [porosity[k] for k in ("accessible_volume", "pore_volume", "surface_area", "largest_included_diameter")]
+extra["porosity"] = [
+    porosity[k]
+    for k in (
+        "accessible_volume",
+        "pore_volume",
+        "surface_area",
+        "largest_included_diameter",
+        "mc_accessible_surface_area",
+        "mc_accessible_volume",
+        "mc_probe_occupiable_volume",
+        "zeo_channel_dimension",
+    )
+]
 mof = x.build_mof("pcu", "Zn4O", "benzene")
 extra["mof"] = [mof["n_sites"], round(mof["volume"], 3), len(mof["warnings"])]
 lebail = x.powder_lebail(tio2, rutile)
@@ -41,5 +56,7 @@ refined = x.powder_refine(tio2, rutile, refine_positions=True, refine_adps=True,
 extra["rietveld"] = [refined["rwp"], refined["stages"], dict(refined["parameters"])["cell.0"]]
 automatic = x.powder_automatic(tio2, rutile)
 extra["automatic"] = [automatic["rwp"], automatic["pawley_rwp"], automatic["best_cell"]]
+mof5 = open("tests/corpus/cod/MOF-5.cif").read()
+extra["uff_parallel"] = [x.ff_energy(mof5)]
 out["extra"] = extra
-json.dump(out, open(sys.argv[1], "w"))
+json.dump(out, open(sys.argv[1], "w"), sort_keys=True)

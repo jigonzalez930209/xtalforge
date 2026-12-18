@@ -10,8 +10,8 @@
 
 use xtalforge_core::{
     CoordinationStrategy, Lattice, RdfOptions, Site, Structure, StructureBuilder,
-    bond_angle_distribution, coordination, fingerprint, radial_distribution, shape_measures,
-    voronoi,
+    bond_angle_distribution, coordination, fingerprint, radial_distribution, radical_voronoi,
+    shape_measures, voronoi,
 };
 
 fn bcc() -> Structure {
@@ -30,6 +30,70 @@ fn voronoi_volumes_of_bcc_sum_to_the_cell() {
         assert!((cell.volume - 32.0).abs() < 0.05, "volume {}", cell.volume);
     }
     assert!((report.total_volume - 64.0).abs() < 0.1);
+}
+
+#[test]
+fn radical_voronoi_volumes_sum_to_the_cell() {
+    let report = radical_voronoi(&bcc(), 4.0, &[0.8, 0.4]).unwrap();
+    assert_eq!(report.cells.len(), 2);
+    assert!((report.total_volume - 64.0).abs() < 1e-6);
+    for cell in &report.cells {
+        assert!(!cell.neighbors.is_empty());
+        assert!(cell.neighbors.iter().all(|face| face.area > 0.0));
+    }
+}
+
+#[test]
+fn radical_site_with_empty_power_cell_is_zero_volume() {
+    let structure = StructureBuilder::new("weighted", Lattice::cubic(4.0).unwrap())
+        .site(Site::new("Fe1", "Fe", [0.0, 0.0, 0.0]).unwrap())
+        .site(Site::new("H1", "H", [0.5, 0.5, 0.5]).unwrap())
+        .build()
+        .unwrap();
+    let report = radical_voronoi(&structure, 4.0, &[4.0, 0.1]).unwrap();
+    assert_eq!(report.cells.len(), 2);
+    assert!((report.cells[0].volume - 64.0).abs() < 1e-9);
+    assert_eq!(report.cells[1].index, 1);
+    assert_eq!(report.cells[1].volume, 0.0);
+    assert!(report.cells[1].neighbors.is_empty());
+    assert!(report.cells[1].vertices.is_empty());
+    assert!(report.cells[1].edges.is_empty());
+    assert!((report.total_volume - 64.0).abs() < 1e-9);
+}
+
+#[test]
+fn voronoi_cells_report_polyhedron_edges() {
+    for report in [
+        voronoi(&bcc(), 4.0).unwrap(),
+        radical_voronoi(&bcc(), 4.0, &[0.8, 0.4]).unwrap(),
+    ] {
+        for cell in &report.cells {
+            assert!(!cell.edges.is_empty());
+            let mut used = vec![false; cell.vertices.len()];
+            for edge in &cell.edges {
+                assert!(edge[0] < cell.vertices.len());
+                assert!(edge[1] < cell.vertices.len());
+                assert_ne!(edge[0], edge[1]);
+                used[edge[0]] = true;
+                used[edge[1]] = true;
+            }
+            assert!(used.into_iter().all(|value| value));
+        }
+    }
+}
+
+#[test]
+fn zero_radii_reproduce_the_ordinary_voronoi() {
+    let ordinary = voronoi(&bcc(), 4.0).unwrap();
+    let radical = radical_voronoi(&bcc(), 4.0, &[0.0, 0.0]).unwrap();
+    assert_eq!(ordinary, radical);
+}
+
+#[test]
+fn radical_voronoi_rejects_invalid_radii() {
+    assert!(radical_voronoi(&bcc(), 4.0, &[1.0]).is_err());
+    assert!(radical_voronoi(&bcc(), 4.0, &[1.0, -0.1]).is_err());
+    assert!(radical_voronoi(&bcc(), 4.0, &[1.0, f64::NAN]).is_err());
 }
 
 #[test]
@@ -103,5 +167,10 @@ fn fingerprint_compares_like_structures() {
 #[test]
 fn bond_angle_distribution_is_not_empty() {
     let angles = bond_angle_distribution(&bcc(), 4.0, 2.0).unwrap();
-    assert!(angles.counts.iter().sum::<f64>() > 0.0);
+    assert_eq!(angles.counts.len(), 90);
+    assert_eq!(angles.angle.len(), 90);
+    assert!((angles.angle[0] - 1.0).abs() < 1e-12);
+    let total: f64 = angles.counts.iter().sum();
+    assert!(total.abs() > 1.0, "angle total {total}");
+    assert!(angles.counts.iter().any(|count| count.abs() > 1.0));
 }

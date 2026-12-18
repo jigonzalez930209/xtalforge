@@ -62,6 +62,9 @@ pub fn angle(structure: &Structure, i: usize, j: usize, k: usize) -> Result<f64,
 
 /// Torsion `i-j-k-l` in degrees.
 ///
+/// The sign matches RDKit `rdMolTransforms.GetDihedralDeg` and ASE
+/// `get_dihedrals` after normalizing ASE's `[0, 360)` range to `[-180, 180)`.
+///
 /// # Errors
 ///
 /// Returns [`Error::InvalidInput`] for an out-of-range index or a degenerate
@@ -104,7 +107,7 @@ pub fn torsion(
     let m = cross(n1, scale(b2, 1.0 / b2_norm));
     let x = dot(n1, n2);
     let y = dot(m, n2);
-    Ok(y.atan2(x).to_degrees())
+    Ok(-y.atan2(x).to_degrees())
 }
 
 /// Centroid of Cartesian points.

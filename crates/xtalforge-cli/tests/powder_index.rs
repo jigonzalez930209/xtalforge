@@ -130,3 +130,48 @@ fn powder_pawley_recovers_the_golden_pattern() {
     assert!(value["rwp"].as_f64().unwrap() < 0.02);
     std::fs::remove_dir_all(&directory).unwrap();
 }
+
+#[test]
+fn powder_cells_and_rietx_inventory_are_json() {
+    let output = run(&["--json", "powder", "cells", "227"]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["number"], 227);
+    assert_eq!(value["extinction"], "F");
+    assert_eq!(value["free_parameters"], serde_json::json!(["a"]));
+
+    let output = run(&["--json", "powder", "rietx"]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert_eq!(value["name"], "rietx");
+    assert!(
+        value["capabilities"]
+            .as_array()
+            .is_some_and(|items| items.iter().any(|item| item == "rietveld"))
+    );
+}
+
+#[test]
+fn powder_lebail_extracts_intensities() {
+    let output = run(&[
+        "--json",
+        "powder",
+        "lebail",
+        concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/corpus/simple/TiO2.cif"
+        ),
+        concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/golden/phase-7/rietveld/rutile.xy"
+        ),
+    ]);
+    assert!(output.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    assert!(
+        value["intensities"]
+            .as_array()
+            .is_some_and(|items| !items.is_empty())
+    );
+    assert!(value["chi_squared"].as_f64().is_some_and(f64::is_finite));
+}

@@ -97,12 +97,18 @@ pub struct UffParams {
     /// Equilibrium valence angle in degrees.
     pub theta0: f64,
     /// van der Waals distance in Angstrom.
+    #[deprecated(
+        since = "1.15.0",
+        note = "use `vdw_radius` (x1 = 2 * vdw_radius); removed in 2.0"
+    )]
     pub x1: f64,
     /// van der Waals well depth in kcal/mol.
+    #[deprecated(since = "1.15.0", note = "use `vdw_energy`; removed in 2.0")]
     pub d1: f64,
     /// van der Waals scale, unused by the 12-6 Lennard-Jones form.
     pub zeta: f64,
     /// Effective charge `Z*`.
+    #[deprecated(since = "1.15.0", note = "use `effective_charge`; removed in 2.0")]
     pub z1: f64,
     /// sp3 torsional barrier in kcal/mol.
     pub vi: f64,

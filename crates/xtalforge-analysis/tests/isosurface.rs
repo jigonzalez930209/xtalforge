@@ -1,4 +1,4 @@
-//! Integration tests for marching tetrahedra (Task 5.4).
+//! Integration tests for marching cubes (Task 5.4).
 
 #![allow(
     clippy::unwrap_used,
@@ -68,7 +68,7 @@ fn invalid_grids_and_values_are_rejected() {
 }
 
 #[test]
-fn marching_tetrahedra_produces_a_watertight_sphere() {
+fn marching_cubes_produces_a_watertight_sphere() {
     use std::collections::BTreeMap;
 
     let n = 24;

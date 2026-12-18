@@ -78,11 +78,12 @@ pub struct SpinMasses {
 /// Fits a parabola around one band edge and returns the mass in electron
 /// masses.
 ///
-/// `k` is the path coordinate in inverse Angstrom and must increase strictly.
-/// The fit uses up to `window` neighbours on each side of `edge_index`; a
-/// smaller one-sided window is used at the ends of the path, and at least three
-/// points are required. The returned value is signed: a normal conduction band
-/// gives a positive mass and a normal valence band a negative one.
+/// `k` is the path coordinate in inverse Angstrom; it must increase strictly
+/// inside the fit window. The fit uses up to `window` neighbours on each side
+/// of `edge_index`; a smaller one-sided window is used at the ends of the
+/// path, and at least three points are required. The returned value is signed:
+/// a normal conduction band gives a positive mass and a normal valence band a
+/// negative one.
 pub fn effective_mass(
     k: &[f64],
     energies: &[f64],
@@ -127,13 +128,6 @@ pub fn fit_parabolic_band(
     if energies.iter().any(|value| !value.is_finite()) {
         return Err(invalid("the band energies are not finite"));
     }
-    for pair in k.windows(2) {
-        if let [left, right] = pair
-            && right <= left
-        {
-            return Err(invalid("the k-point coordinates must increase strictly"));
-        }
-    }
     let start = edge_index.saturating_sub(window);
     let end = edge_index
         .saturating_add(window)
@@ -142,6 +136,18 @@ pub fn fit_parabolic_band(
     let count = end - start;
     if count < 3 {
         return Err(invalid("the fit window contains fewer than three k-points"));
+    }
+    let Some(window_k) = k.get(start..end) else {
+        return Err(invalid("the fit window is out of range"));
+    };
+    for pair in window_k.windows(2) {
+        if let [left, right] = pair
+            && right <= left
+        {
+            return Err(invalid(
+                "the k-point coordinates must increase strictly in the fit window",
+            ));
+        }
     }
     let center = *k
         .get(edge_index)

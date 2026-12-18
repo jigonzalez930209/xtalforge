@@ -41,6 +41,30 @@ fn ff_energy_and_types() {
 }
 
 #[test]
+fn ff_prepare_reports_the_skipped_stages() {
+    let path = corpus("simple/Si.cif");
+    let output = run(&[
+        "--json",
+        "ff",
+        "prepare",
+        &path,
+        "--no-minimize",
+        "--no-charges",
+    ]);
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+    let steps = value["steps"].as_array().expect("steps");
+    assert_eq!(steps.len(), 10);
+    assert_eq!(steps[4]["name"], "minimize");
+    assert_eq!(steps[4]["done"], false);
+    assert!(value["structure"].is_object());
+}
+
+#[test]
 fn ff_engines_lists_uff() {
     let output = run(&["--json", "ff", "engines"]);
     assert!(output.status.success());
@@ -57,11 +81,19 @@ fn ff_engines_lists_uff() {
 #[test]
 fn ff_charges_are_neutral() {
     let path = corpus("simple/NaCl.cif");
-    let output = run(&["--json", "ff", "charges", &path, "--method", "qeq"]);
-    assert!(output.status.success());
-    let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
-    assert!(value["total"].as_f64().expect("total").abs() < 1e-6);
-    assert!(value["per_atom"].as_array().expect("charges").len() >= 2);
+    for method in ["qeq", "eqeq", "eeq"] {
+        let output = run(&["--json", "ff", "charges", &path, "--method", method]);
+        assert!(output.status.success(), "{method}: {output:?}");
+        let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("JSON");
+        assert!(value["total"].as_f64().expect("total").abs() < 1e-6);
+        let charges = value["per_atom"].as_array().expect("charges");
+        assert!(charges.len() >= 2, "{method}");
+        assert!(
+            charges
+                .iter()
+                .all(|charge| charge.as_f64().is_some_and(f64::is_finite))
+        );
+    }
 }
 
 #[test]

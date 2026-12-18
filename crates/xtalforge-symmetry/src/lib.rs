@@ -15,9 +15,11 @@ pub mod layer;
 pub mod layer_groups;
 pub mod magnetic;
 pub mod matcher;
+mod matcher_assignment;
 mod matcher_canonical;
 mod matcher_lattice;
 pub mod molecular;
+mod molecular_linear;
 pub mod reduction;
 pub mod spacegroup;
 pub mod standardize;
@@ -44,7 +46,10 @@ pub use matcher::{
     MatcherOptions, SpeciesComparator, StructureMatch, classify_structures, group_structures,
     interpolate_matched, match_structures,
 };
-pub use molecular::{MolecularPointGroup, molecular_point_group};
+pub use molecular::{
+    MolecularOperation, MolecularPointGroup, molecular_point_group,
+    molecular_point_group_operations, molecular_point_group_with_operations,
+};
 pub use reduction::{
     ReducedStructure, Reduction, lattices_equivalent, reduce_lattice, reduce_structure,
 };

@@ -26,6 +26,19 @@ bond geometry, with UFF4MOF metal types for framework nodes. Charges, Ewald,
 optimizers, vibrations and thermochemistry build on the same `Calculator`
 contract and are documented below.
 
+## Public names
+
+The Rust facade, CLI, Python and WASM expose the same operations:
+`ff_energy`, `ff_optimize`, `ff_charges`, `ff_vibrations`, `ff_thermo`,
+`ff_types`, `ff_ir`, `ff_ir_born` and `ff_selection_rules`. Calculator-based
+operations accept a registry name: the CLI flag is `--engine <name>`, Python
+and WASM take `engine=` / `engine` with default `uff`, and Rust builds a
+calculator with `CalculatorRegistry::build`. The in-process `gfn0`, `gfn1` and
+`gfn2` methods are available on every surface when the `sci-form` feature is
+compiled (the shipped CLI, Python and full WASM builds enable it); `gfn0` and
+`gfn1` return energies only, while `gfn2` also supplies forces. The Born-charge
+path is a recorded Python/WASM exception in [the parity matrix](./parity.md).
+
 ## Charges
 
 `qeq_charges(structure, &ChargeOptions)`, `eqeq_charges` and `eeq_charges`
@@ -94,10 +107,15 @@ energy, forces and optional stress. ORCA is input-only and `orca_catalogue` list
 
 ## Quantum adapter
 
-`quantum::adapter(method)` is the reserved in-process sci-form path. Without
-the `sci-form` feature it returns a typed error that names the feature;
-`capabilities` records periodic/forces/stress so a future adapter cannot
-silently overclaim.
+`quantum::adapter(method)` is the in-process sci-form path for GFN0, GFN1 and
+GFN2. Without the `sci-form` feature it returns a typed error that names the
+feature; `capabilities` records periodic/forces/stress so no adapter can
+silently overclaim. CLI `--engine <gfn0|gfn1|gfn2>`, Python `engine=` and WASM
+`engine` arguments select the same calculators on `ff energy`, `ff optimize`,
+`ff vibrations`, `ff thermo`, `ff ir`, `ff selection`, `ff prepare` and the
+`Structure.ff_energy` method; `ff engines` lists their availability. GFN0 and
+GFN1 are energy-only, so force-requiring operations return the typed
+"returns an energy only" error unless GFN2 is selected.
 
 ## Phase 14 optimizer and MD surface
 
@@ -105,8 +123,9 @@ silently overclaim.
 `CellFreedom` holds selected lengths/angles or the volume while the shape
 relaxes; the previous `cell: bool` keeps its meaning. `CancelToken`,
 `ProgressEvent` and `RunControl` are accepted by `minimize_with`,
-`relaxed_scan_with` and `molecular_dynamics_with`; `TrajectoryOptions` and
-`Trajectory` stream every accepted step, and `TrajectoryFrame` carries the
+`relaxed_scan_with` and `molecular_dynamics_with` (`ff_optimize` in Python
+accepts `progress=` and cancels on `KeyboardInterrupt`); `TrajectoryOptions`
+and `Trajectory` stream every accepted step, and `TrajectoryFrame` carries the
 structure, energy, forces and optional cell.
 
 `ScanGeometry` and the extended `ScanCoordinate` cover cell parameters and
@@ -133,3 +152,9 @@ tensors, or the QEq/EQeq diagonal) and
 `RamanSpectrum`. `phonon_dos`, `NeutronWeights` and `inelastic_neutron_dos`
 turn a `PhononResult` into a DOS and mode-weighted inelastic-neutron curve.
 See [Spectroscopy](spectroscopy.md).
+
+The Born-charge and Raman stick intensities are validated against
+Phonopy-Spectroscopy values in
+`crates/xtalforge-ff/tests/validation_phonopy_spectroscopy.rs` at 1e-12
+relative, after the documented `E2_PER_AMU_TO_KM_PER_MOL` and factor-45
+conventions.

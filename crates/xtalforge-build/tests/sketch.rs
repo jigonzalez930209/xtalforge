@@ -50,6 +50,9 @@ fn atom_removal_renumbers_bonds() {
             element: (*element).to_owned(),
             position: [index as f64, 0.0],
             charge: 0,
+            hydrogens: 0,
+            isotope: None,
+            stereo: None,
         });
     }
     sketch
@@ -57,6 +60,7 @@ fn atom_removal_renumbers_bonds() {
             a: 0,
             b: 1,
             order: 1.0,
+            direction: None,
         })
         .unwrap();
     sketch
@@ -64,6 +68,7 @@ fn atom_removal_renumbers_bonds() {
             a: 1,
             b: 2,
             order: 1.0,
+            direction: None,
         })
         .unwrap();
     sketch
@@ -71,6 +76,7 @@ fn atom_removal_renumbers_bonds() {
             a: 2,
             b: 3,
             order: 2.0,
+            direction: None,
         })
         .unwrap();
     sketch.remove_atom(1).unwrap();
@@ -95,6 +101,64 @@ fn charges_survive_the_round_trip() {
 }
 
 #[test]
+fn double_bond_directions_survive_the_round_trip() {
+    for smiles in ["F/C=C/F", "F/C=C\\F", "C/C=C/C", "C/C=C\\C"] {
+        let sketch = from_smiles(smiles).unwrap();
+        assert_eq!(sketch.to_smiles().unwrap(), smiles);
+    }
+}
+
+#[test]
+fn isotopes_and_stereo_survive_the_round_trip() {
+    let chiral = from_smiles("[13C@@H](F)(Cl)Br").unwrap();
+    assert_eq!(chiral.atoms[0].isotope, Some(13));
+    assert_eq!(chiral.atoms[0].stereo, Some(true));
+    let text = chiral.to_smiles().unwrap();
+    assert!(text.contains("[13C@"), "{text}");
+    let again = from_smiles(&text).unwrap();
+    assert_eq!(again.atoms[0].isotope, Some(13));
+    assert!(again.atoms[0].stereo.is_some());
+
+    let water = from_smiles("[2H]O[3H]").unwrap();
+    assert_eq!(water.atoms[0].isotope, Some(2));
+    assert_eq!(water.atoms[2].isotope, Some(3));
+    let text = water.to_smiles().unwrap();
+    assert!(text.contains("[2H]") && text.contains("[3H]"), "{text}");
+}
+
+#[test]
+fn chiral_ring_closures_keep_absolute_parity() {
+    for (smiles, expected) in [
+        ("[C@H]1(F)CCCC1C", "[C@@H]1(CCCC1C)F"),
+        ("F[C@H](CCCC1C)1", "F[C@@H]1CCCC1C"),
+        ("F[C@@H]1CCCC(C)1", "F[C@@H]1CCCC1C"),
+        ("C1[C@H](F)C[C@@H](C)CC1", "C1[C@@H](C[C@H](CC1)C)F"),
+        ("[13C@@H](F)(Cl)Br", "[13C@H](Br)(Cl)F"),
+    ] {
+        let sketch = from_smiles(smiles).unwrap();
+        assert_eq!(sketch.to_smiles().unwrap(), expected, "{smiles}");
+    }
+}
+
+#[test]
+fn aromatic_nh_and_branched_ring_openings_round_trip() {
+    for smiles in [
+        "c1ccc2[nH]ccc2c1",
+        "c1ccc2c(c1)[nH]c1ccccc12",
+        "C1CC2CCC1CC2",
+    ] {
+        let sketch = from_smiles(smiles).unwrap();
+        let text = sketch.to_smiles().unwrap();
+        let again = from_smiles(&text).unwrap();
+        assert_eq!(again.atoms.len(), sketch.atoms.len(), "{smiles} -> {text}");
+        assert_eq!(again.bonds.len(), sketch.bonds.len(), "{smiles} -> {text}");
+        if smiles.contains("[nH]") {
+            assert!(text.contains("[nH]"), "{smiles} -> {text}");
+        }
+    }
+}
+
+#[test]
 fn disconnected_sketches_keep_both_components() {
     let sketch = from_smiles("C.C").unwrap();
     assert_eq!(sketch.atoms.len(), 2);
@@ -110,6 +174,9 @@ fn invalid_operations_are_rejected() {
         element: "C".to_owned(),
         position: [0.0, 0.0],
         charge: 0,
+        hydrogens: 0,
+        isotope: None,
+        stereo: None,
     });
     assert!(
         sketch
@@ -117,6 +184,7 @@ fn invalid_operations_are_rejected() {
                 a: 0,
                 b: 1,
                 order: 1.0,
+                direction: None,
             })
             .is_err()
     );
@@ -126,6 +194,7 @@ fn invalid_operations_are_rejected() {
                 a: 0,
                 b: 0,
                 order: 1.0,
+                direction: None,
             })
             .is_err()
     );
@@ -135,6 +204,7 @@ fn invalid_operations_are_rejected() {
                 a: 0,
                 b: 0,
                 order: 1.0,
+                direction: None,
             })
             .is_err()
     );

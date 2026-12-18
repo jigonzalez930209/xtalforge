@@ -2,8 +2,7 @@
 import { ref } from 'vue'
 
 const props = defineProps<{
-  wasm: any
-  text: string
+  structure: any
   busy: boolean
 }>()
 
@@ -39,15 +38,14 @@ function run(action: () => void) {
 
 function calculateEnergy() {
   run(() => {
-    energy.value = Number(props.wasm.ff_energy(props.text))
+    energy.value = Number(props.structure.ff_energy())
     optimizeSummary.value = null
   })
 }
 
 function calculateCharges() {
   run(() => {
-    charges.value = props.wasm.ff_charges_info(
-      props.text,
+    charges.value = props.structure.ffCharges(
       method.value,
       Number(totalCharge.value),
     )
@@ -56,27 +54,26 @@ function calculateCharges() {
 
 function calculateTypes() {
   run(() => {
-    types.value = props.wasm.ff_types_info(props.text)
+    types.value = props.structure.ffTypes()
   })
 }
 
 function optimize() {
   run(() => {
-    const cif = props.wasm.ff_optimize_text(
-      props.text,
+    const minimized = props.structure.ffOptimize(
       'lbfgs',
       Number(maxSteps.value),
       Number(forceTolerance.value),
       optimizeCell.value,
     )
-    optimizeSummary.value = props.wasm.read_cif(cif)
-    emit('apply', cif, 'UFF minimized')
+    optimizeSummary.value = minimized.toSummary()
+    emit('apply', minimized, 'UFF minimized')
   })
 }
 
 function calculateVibrations() {
   run(() => {
-    vibrations.value = props.wasm.ff_vibrations_info(props.text, 0.01)
+    vibrations.value = props.structure.ffVibrations(0.01)
   })
 }
 </script>

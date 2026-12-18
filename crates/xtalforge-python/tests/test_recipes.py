@@ -107,10 +107,49 @@ def test_cheap_recipes_run_on_nacl(tmp_path: Path) -> None:
     assert xtalforge.optimal_supercell(NACL, 8)["n_atoms"] > 8
 
     assert len(xtalforge.voronoi(NACL)["cells"]) > 0
-    assert int(xtalforge.coordination(NACL, 0)["number"]) > 0
+    shell = xtalforge.coordination(NACL, 0)
+    assert shell["number"] == 6
+    assert len(shell["neighbors"]) == 6
     assert len(xtalforge.oxidation_states(NACL)["sites"]) > 0
     assert len(xtalforge.radial_distribution(NACL)["total"]) > 0
     assert len(xtalforge.unique_miller_indices(NACL)) > 0
     assert len(xtalforge.wulff(NACL, [[1.0, 0.0, 0.0, 1.0]])["facets"]) > 0
     assert len(xtalforge.adsorption_sites(NACL)) > 0
     assert "C" in xtalforge.build_polymer("c1ccc(cc1)C=C", 10)["formula"]
+
+
+def test_adsorption_and_wulff_surface() -> None:
+    slab = """data_slab
+_cell_length_a 10
+_cell_length_b 10
+_cell_length_c 10
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pt1 Pt 0.1 0.1 0.6 1
+Pt2 Pt 0.6 0.1 0.6 1
+O1 O 0.1 0.1 0.3 1
+"""
+    sites = xtalforge.adsorption_sites(slab)
+    top = [site for site in sites if site["kind"] == "top"]
+    bridge = [site for site in sites if site["kind"] == "bridge"]
+    hollow = [site for site in sites if site["kind"] == "hollow"]
+    assert len(sites) == 6
+    assert len(top) == 2
+    assert len(bridge) == 4
+    assert not hollow
+    assert [site["atoms"] for site in top] == [[0], [1]]
+    assert all(abs(site["position"][2] - 8.0) < 1e-9 for site in sites)
+
+    shape = xtalforge.wulff(slab, [[1.0, 0.0, 0.0, 1.0]])
+    assert len(shape["facets"]) == 1
+    assert len(shape["vertices"]) == 8
+    assert shape["volume"] > 0.0
+    assert shape["surface_area"] > 0.0

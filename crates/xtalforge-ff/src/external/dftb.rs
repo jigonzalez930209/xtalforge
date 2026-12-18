@@ -192,6 +192,9 @@ pub fn write_dftb_hsd(structure: &Structure, options: &DftbOptions) -> Result<St
     push_line(&mut out, "Analysis {");
     push_line(&mut out, "  PrintForces = Yes");
     push_line(&mut out, "}");
+    push_line(&mut out, "Options {");
+    push_line(&mut out, "  WriteResultsTag = Yes");
+    push_line(&mut out, "}");
     Ok(out)
 }
 

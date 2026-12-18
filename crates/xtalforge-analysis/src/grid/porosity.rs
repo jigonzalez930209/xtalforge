@@ -6,7 +6,10 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use xtalforge_core::{Error, Structure};
 
-use super::{DistanceGrid, cross_length, distance_grid};
+use super::{
+    DistanceGrid, MonteCarloPorosityOptions, ZeoPoreGeometry, cross_length, distance_grid,
+    monte_carlo_porosity, zeo_pore_geometry,
+};
 
 /// Cubic centimetres per cubic Angstrom.
 const CM3_PER_A3: f64 = 1.0e-24;
@@ -100,7 +103,26 @@ impl PorosityOptions {
         let surface_area = grid.accessible_surface_area(self.probe_radius)?;
         let percolation = grid.percolation(self.probe_radius)?;
         let pore_limiting_diameter = grid.pore_limiting_diameter()?;
+        let atom_count = structure.p1()?.atoms.len();
+        let zeo = if atom_count >= 2 {
+            zeo_pore_geometry(structure, &grid.radii)?
+        } else {
+            let included = grid.largest_included_diameter();
+            ZeoPoreGeometry {
+                di: included,
+                df: pore_limiting_diameter,
+                dif: included,
+            }
+        };
         let grams = mass * GRAMS_PER_AMU;
+        let mc = monte_carlo_porosity(
+            structure,
+            &grid.radii,
+            &MonteCarloPorosityOptions {
+                probe_radius: self.probe_radius,
+                ..MonteCarloPorosityOptions::default()
+            },
+        )?;
         Ok(PorosityReport {
             probe_radius: self.probe_radius,
             spacing: self.spacing,
@@ -111,6 +133,16 @@ impl PorosityOptions {
             asa_per_mass: surface_area * M2_PER_A2 / grams,
             percolating_directions: percolation.directions,
             pore_limiting_diameter,
+            pore_limiting_diameter_voxel: pore_limiting_diameter,
+            di: zeo.di,
+            df: zeo.df,
+            dif: zeo.dif,
+            mc_accessible_surface_area: mc.accessible_surface_area,
+            mc_asa_per_mass: mc.accessible_surface_area * M2_PER_A2 / grams,
+            mc_accessible_volume: mc.accessible_volume,
+            mc_probe_occupiable_volume: mc.probe_occupiable_volume,
+            mc_pov_per_mass: mc.probe_occupiable_volume * CM3_PER_A3 / grams,
+            zeo_channel_dimension: mc.channel_dimension,
         })
     }
 }
@@ -130,10 +162,9 @@ pub struct PorosityReport {
     /// Probe-occupiable volume in cubic Angstrom per cell.
     ///
     /// In this voxel model every sample where the probe fits can be occupied,
-    /// so it equals [`PorosityReport::accessible_volume`]. Zeo++'s `POAV`
-    /// additionally unions the probe spheres around the accessible samples and
-    /// is not reproduced here; the field is kept so a report maps directly to
-    /// the Zeo++ pore record.
+    /// so it equals [`PorosityReport::accessible_volume`]. See
+    /// [`PorosityReport::mc_probe_occupiable_volume`] for the Zeo++ `-volpo`
+    /// Monte-Carlo value.
     pub probe_occupiable_volume: f64,
     /// Probe-occupiable volume per cell mass, in cubic centimetres per gram.
     pub pov_per_mass: f64,
@@ -143,9 +174,34 @@ pub struct PorosityReport {
     pub asa_per_mass: f64,
     /// Whether the accessible void percolates along `a`, `b` and `c`.
     pub percolating_directions: [bool; 3],
-    /// Pore-limiting diameter in Angstrom: twice the largest probe radius at
-    /// which an accessible component spans at least one lattice direction.
+    /// Voxel pore-limiting diameter in Angstrom: twice the largest probe
+    /// radius at which an accessible component spans at least one lattice
+    /// direction. This is not Zeo++'s free-sphere diameter.
     pub pore_limiting_diameter: f64,
+    /// Explicit name for [`PorosityReport::pore_limiting_diameter`].
+    pub pore_limiting_diameter_voxel: f64,
+    /// Zeo++ `-res` largest included sphere diameter `D_i`, in Angstrom.
+    pub di: f64,
+    /// Zeo++ `-res` largest free sphere diameter `D_f`, in Angstrom.
+    pub df: f64,
+    /// Zeo++ `-res` included sphere diameter along a free path `D_if`, in
+    /// Angstrom.
+    pub dif: f64,
+    /// Zeo++ `-sa` Monte-Carlo accessible surface area in square Angstrom per
+    /// cell (1000 directions per atom, seed 1 by default).
+    pub mc_accessible_surface_area: f64,
+    /// Monte-Carlo ASA per cell mass, in square metres per gram.
+    pub mc_asa_per_mass: f64,
+    /// Zeo++ `-vol` Monte-Carlo accessible volume in cubic Angstrom per cell.
+    pub mc_accessible_volume: f64,
+    /// Zeo++ `-volpo` Monte-Carlo probe-occupiable volume in cubic Angstrom
+    /// per cell.
+    pub mc_probe_occupiable_volume: f64,
+    /// Monte-Carlo POAV per cell mass, in cubic centimetres per gram.
+    pub mc_pov_per_mass: f64,
+    /// Largest Zeo++ `-chan` channel dimensionality (0 to 3) at the probe
+    /// radius.
+    pub zeo_channel_dimension: usize,
 }
 
 /// Builds a distance grid and returns its Zeo++-style porosity quantities.

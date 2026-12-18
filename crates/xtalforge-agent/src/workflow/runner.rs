@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
+use xtalforge_analysis::RunControl;
 
 use super::WorkflowError;
 use super::checkpoint::{CHECKPOINT_VERSION, WorkflowCheckpoint, fingerprint};
@@ -118,6 +119,24 @@ pub fn run_workflow(
     workflow: &Workflow,
     options: &RunOptions,
 ) -> Result<WorkflowReport, WorkflowError> {
+    run_workflow_with_control(workflow, options, &RunControl::default())
+}
+
+/// [`run_workflow`] with cancellation and progress controls.
+///
+/// The control is checked before every input; completed inputs report
+/// `stage = "workflow"` with the completed count. A cancelled run returns a
+/// [`WorkflowError::Invalid`] error with reason `the run was cancelled`.
+///
+/// # Errors
+///
+/// Returns the errors of [`run_workflow`] or a cancellation from `control`.
+pub fn run_workflow_with_control(
+    workflow: &Workflow,
+    options: &RunOptions,
+    control: &RunControl,
+) -> Result<WorkflowReport, WorkflowError> {
+    map_control(control)?;
     let summary = workflow.validate()?;
     let fingerprint = fingerprint(workflow)?;
     let mut inputs = options.inputs.clone();
@@ -193,6 +212,7 @@ pub fn run_workflow(
         workflow,
         fingerprint: &fingerprint,
         inputs: &inputs,
+        control,
     };
     if !work.is_empty() {
         run_pending(&context, &work, &mut results)?;
@@ -200,6 +220,7 @@ pub fn run_workflow(
     if options.checkpoint.is_some() {
         write_checkpoint(&context, &results)?;
     }
+    map_control(control)?;
 
     let items = ordered_items(&inputs, &results);
     let succeeded = items
@@ -218,6 +239,14 @@ pub fn run_workflow(
         failed,
         resumed,
         items,
+    })
+}
+
+/// Converts a run-control cancellation into a workflow error.
+pub(super) fn map_control(control: &RunControl) -> Result<(), WorkflowError> {
+    control.check().map_err(|error| WorkflowError::Invalid {
+        path: "run".to_owned(),
+        reason: error.to_string(),
     })
 }
 

@@ -52,6 +52,39 @@ fn peaks_from_cell(cell: &CellMetric, max_index: i32, max_two_theta: f64) -> Vec
         .collect()
 }
 
+fn niggli(cell: &CellMetric) -> [f64; 6] {
+    let lattice = xtalforge_core::Lattice::from_parameters(
+        cell.a, cell.b, cell.c, cell.alpha, cell.beta, cell.gamma,
+    )
+    .unwrap();
+    let (reduced, _) =
+        xtalforge_symmetry::reduce_lattice(&lattice, xtalforge_symmetry::Reduction::Niggli)
+            .unwrap();
+    let parameters = reduced.parameters();
+    let mut lengths = [parameters[0], parameters[1], parameters[2]];
+    lengths.sort_by(f64::total_cmp);
+    let mut angles = [parameters[3], parameters[4], parameters[5]];
+    angles.sort_by(f64::total_cmp);
+    [
+        lengths[0], lengths[1], lengths[2], angles[0], angles[1], angles[2],
+    ]
+}
+
+/// Two cells describe the same lattice in any setting when their Niggli
+/// reduced parameters agree.
+fn same_lattice(first: &CellMetric, second: &CellMetric) -> bool {
+    let first = niggli(first);
+    let second = niggli(second);
+    first[..3]
+        .iter()
+        .zip(&second[..3])
+        .all(|(a, b)| (a - b).abs() < 1e-2)
+        && first[3..]
+            .iter()
+            .zip(&second[3..])
+            .all(|(a, b)| (a - b).abs() < 0.2)
+}
+
 fn check(cell: CellMetric, system: LatticeSystem, max_index: i32) {
     let peaks = peaks_from_cell(&cell, 10, 100.0);
     let start = Instant::now();
@@ -99,27 +132,15 @@ fn check(cell: CellMetric, system: LatticeSystem, max_index: i32) {
         .candidates
         .iter()
         .find(|candidate| {
-            candidate.system == system
-                && matches(&[candidate.cell.a, candidate.cell.b, candidate.cell.c])
-                && (system != LatticeSystem::Monoclinic || {
-                    // A monoclinic cell has two equivalent settings: swapping
-                    // a and c supplements the unique angle (beta -> 180-beta).
-                    let got = [
-                        candidate.cell.alpha,
-                        candidate.cell.beta,
-                        candidate.cell.gamma,
-                    ];
-                    let want = [cell.alpha, cell.beta, cell.gamma];
-                    let unique = |angles: [f64; 3]| {
-                        angles
-                            .into_iter()
-                            .find(|angle| (angle - 90.0).abs() > 1e-6)
-                            .unwrap_or(90.0)
-                    };
-                    let got = unique(got);
-                    let want = unique(want);
-                    (got - want).abs() < 0.1 || (got - (180.0 - want)).abs() < 0.1
-                })
+            // A cell can be written in several settings (for example a+c in
+            // place of a for a monoclinic lattice); accept any setting whose
+            // Niggli reduced cell matches the true cell.
+            let lattice_matches = if system == LatticeSystem::Monoclinic {
+                same_lattice(&cell, &candidate.cell)
+            } else {
+                matches(&[candidate.cell.a, candidate.cell.b, candidate.cell.c])
+            };
+            candidate.system == system && lattice_matches
         })
         .unwrap_or_else(|| {
             panic!(

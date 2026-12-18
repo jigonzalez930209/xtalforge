@@ -51,10 +51,11 @@ pub(crate) fn prepare(
     cli: &Cli,
     path: &str,
     options: &xtalforge::ff::PrepareOptions,
+    engine: &str,
 ) -> Result<(), CliError> {
     let structure = input::read_structure_path(path).map_err(CliError::core)?;
     let report =
-        xtalforge::ff::prepare(&calculator()?, &structure, options).map_err(CliError::ff)?;
+        xtalforge::ff::prepare(&*calculator(engine)?, &structure, options).map_err(CliError::ff)?;
     if cli.json {
         println!(
             "{}",

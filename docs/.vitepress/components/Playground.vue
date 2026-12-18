@@ -18,17 +18,19 @@ import PlaygroundForcefieldPanel from './PlaygroundForcefieldPanel.vue'
 import PlaygroundMofPanel from './PlaygroundMofPanel.vue'
 import PlaygroundExportPanel from './PlaygroundExportPanel.vue'
 import PlaygroundTourPanel from './PlaygroundTourPanel.vue'
+import PlaygroundFeaturesPanel from './PlaygroundFeaturesPanel.vue'
 import { runOperation } from '../playground/operations'
 import type { TourStep } from '../playground/tour'
 type Measure = { kind: string; value: number; indices: number[] }
 const host = ref<HTMLElement | null>(null)
 const viewer = ref<HTMLElement | null>(null)
 const wasmModule = shallowRef<any>(null)
+const structure = shallowRef<any>(null)
+const baseStructure = shallowRef<any>(null)
 const ready = ref(false)
 const busy = ref(false)
 const error = ref('')
 const text = ref('')
-const baseText = ref('')
 const label = ref('Silicon')
 const baseLabel = ref('Silicon')
 const selected = ref('Si')
@@ -47,18 +49,16 @@ const showCell = ref(true)
 const showAxes = ref(true)
 const autoRotate = ref(false)
 let renderer: SceneRenderer | null = null
-
 const summary = computed(() => inspection.value?.summary)
 function applyVisibility() {
   renderer?.setCellVisible(showCell.value)
   renderer?.setAxesVisible(showAxes.value)
   renderer?.setAutoRotate(autoRotate.value)
 }
-
 function renderScene() {
-  if (!wasmModule.value || !renderer || !text.value) return
+  if (!structure.value || !renderer) return
   try {
-    const stats = sceneStats(wasmModule.value, text.value, style.value, Number(scale.value))
+    const stats = sceneStats(structure.value, style.value, Number(scale.value))
     scene.value = stats
     renderer.setScene(stats.data)
     applyVisibility()
@@ -67,7 +67,6 @@ function renderScene() {
     error.value = errorText(caught)
   }
 }
-
 function resetInspection() {
   selection.value = []
   measure.value = null
@@ -76,18 +75,18 @@ function resetInspection() {
   renderer?.setSelection([])
   renderer?.hideBrillouin()
 }
-
-async function loadText(next: string, name: string, keepBase = false) {
+function loadStructure(handle: any, name: string, keepBase = false) {
   busy.value = true
   error.value = ''
   try {
-    text.value = next
+    structure.value = handle
+    text.value = handle.to_cif()
     if (!keepBase) {
-      baseText.value = next
+      baseStructure.value = handle
       baseLabel.value = name
     }
     label.value = name
-    inspection.value = inspect(wasmModule.value, next)
+    inspection.value = inspect(handle)
     if (inspection.value.error) throw new Error(inspection.value.error)
     resetInspection()
     renderScene()
@@ -99,7 +98,17 @@ async function loadText(next: string, name: string, keepBase = false) {
     busy.value = false
   }
 }
-
+async function loadText(next: any, name: string, keepBase = false) {
+  try {
+    const handle =
+      typeof next === 'string' ? wasmModule.value.Structure.fromText(next, '') : next
+    loadStructure(handle, name, keepBase)
+  } catch (caught) {
+    error.value = errorText(caught)
+    inspection.value = null
+    scene.value = null
+  }
+}
 async function loadSample(id: string) {
   const sample = SAMPLES.find((item) => item.id === id)
   if (!sample) return
@@ -114,29 +123,26 @@ async function loadSample(id: string) {
     busy.value = false
   }
 }
-
 async function restore() {
-  if (baseText.value) await loadText(baseText.value, baseLabel.value, true)
+  if (baseStructure.value) loadStructure(baseStructure.value, baseLabel.value, true)
 }
-
 async function run(name: string, params: Record<string, any> = {}) {
-  if (!wasmModule.value || !text.value) return
+  if (!wasmModule.value || !structure.value) return
   busy.value = true
   error.value = ''
   try {
-    const result = runOperation(wasmModule.value, text.value, name, params)
+    const result = runOperation(wasmModule.value, structure.value, name, params)
     selected.value = ''
-    await loadText(result, name, true)
+    loadStructure(result, name, true)
   } catch (caught) {
     error.value = errorText(caught)
   } finally {
     busy.value = false
   }
 }
-
 async function tourStep(step: TourStep, index: number) {
   tourIndex.value = index
-  if (step.sample && (step.sample !== selected.value || text.value !== baseText.value || step.operation)) {
+  if (step.sample && (step.sample !== selected.value || structure.value !== baseStructure.value || step.operation)) {
     await loadSample(step.sample)
   }
   if (step.operation) await run(step.operation, step.params ?? {})
@@ -152,16 +158,15 @@ async function tourStep(step: TourStep, index: number) {
   selectAtoms(step.select ?? [])
   if (step.tab) tab.value = step.tab
 }
-
 function toggleBrillouin() {
-  if (!wasmModule.value || !renderer) return
+  if (!structure.value || !renderer) return
   if (brillouin.value) {
     renderer.hideBrillouin()
     brillouin.value = false
     return
   }
   try {
-    zone.value = wasmModule.value.brillouin_zone(text.value)
+    zone.value = structure.value.brillouinZone()
     renderer.showBrillouin(zone.value.vertices, zone.value.faces)
     brillouin.value = true
     error.value = ''
@@ -169,30 +174,29 @@ function toggleBrillouin() {
     error.value = errorText(caught)
   }
 }
-
 function updateMeasure() {
   renderer?.setSelection(selection.value)
   measure.value = null
-  if (!wasmModule.value) return
-  const wasm = wasmModule.value
+  if (!structure.value) return
+  const handle = structure.value
   const [i, j, k, l] = selection.value
   try {
     if (selection.value.length === 2) {
       measure.value = {
         kind: 'distance (Å)',
-        value: wasm.distance(text.value, i, j),
+        value: handle.distance(i, j),
         indices: [...selection.value],
       }
     } else if (selection.value.length === 3) {
       measure.value = {
         kind: 'angle (deg)',
-        value: wasm.angle(text.value, i, j, k),
+        value: handle.angle(i, j, k),
         indices: [...selection.value],
       }
     } else if (selection.value.length === 4) {
       measure.value = {
         kind: 'torsion (deg)',
-        value: wasm.torsion(text.value, i, j, k, l),
+        value: handle.torsion(i, j, k, l),
         indices: [...selection.value],
       }
     }
@@ -200,7 +204,6 @@ function updateMeasure() {
     error.value = errorText(caught)
   }
 }
-
 function onCanvasClick(event: MouseEvent) {
   if (!renderer || brillouin.value) return
   const index = renderer.pick(event.clientX, event.clientY)
@@ -214,12 +217,10 @@ function onCanvasClick(event: MouseEvent) {
   }
   updateMeasure()
 }
-
 function selectAtoms(indices: number[]) {
   selection.value = indices.slice(0, 4)
   updateMeasure()
 }
-
 function download(name: string, contents: string, type: string) {
   const blob = new Blob([contents], { type })
   const link = document.createElement('a')
@@ -230,14 +231,14 @@ function download(name: string, contents: string, type: string) {
 }
 
 function exportAs(kind: string) {
-  if (!wasmModule.value) return
-  const wasm = wasmModule.value
+  if (!structure.value) return
+  const handle = structure.value
   const base = summary.value?.name ?? 'structure'
   try {
-    if (kind === 'cif') download(`${base}.cif`, text.value, 'chemical/x-cif')
-    if (kind === 'poscar') download(`${base}.poscar`, wasm.convert_structure(text.value, '', 'poscar'), 'text/plain')
-    if (kind === 'xyz') download(`${base}.xyz`, wasm.convert_structure(text.value, '', 'xyz'), 'text/plain')
-    if (kind === 'stl') download(`${base}.stl`, wasm.mesh_stl(text.value, style.value, Number(scale.value)), 'model/stl')
+    if (kind === 'cif') download(`${base}.cif`, handle.to_cif(), 'chemical/x-cif')
+    if (kind === 'poscar') download(`${base}.poscar`, handle.writeFormat('poscar'), 'text/plain')
+    if (kind === 'xyz') download(`${base}.xyz`, handle.writeFormat('xyz'), 'text/plain')
+    if (kind === 'stl') download(`${base}.stl`, handle.meshStl(style.value, Number(scale.value)), 'model/stl')
     if (kind === 'scene') download(`${base}-scene.json`, JSON.stringify(scene.value?.data ?? {}, null, 2), 'application/json')
     if (kind === 'png' && renderer) {
       const link = document.createElement('a')
@@ -297,7 +298,7 @@ function state() {
           edges: zone.value.edges.length,
         }
       : null,
-    base: baseText.value,
+    base: baseStructure.value?.to_cif() ?? '',
   }
 }
 
@@ -363,9 +364,9 @@ onMounted(async () => {
       return { ...state(), tab: tab.value }
     },
     toggleBrillouin,
-    brillouinZone: () => wasmModule.value.brillouin_zone(text.value),
+    brillouinZone: () => structure.value.brillouinZone(),
     pxrd: (radiation = 'cu-ka') => {
-      return wasmModule.value.pxrd_info(text.value, radiation, 60, 0.02)
+      return structure.value.pxrdPattern(radiation, 60, 0.02)
     },
     state,
     screenshot: () => renderer?.snapshot() ?? '',
@@ -440,6 +441,7 @@ onBeforeUnmount(() => {
         <PlaygroundStructurePanel
           v-else-if="tab === 'structure'"
           :wasm="wasmModule"
+          :structure="structure"
           :text="text"
           :inspection="inspection"
           :scene="scene"
@@ -451,8 +453,7 @@ onBeforeUnmount(() => {
         />
         <PlaygroundSymmetryPanel
           v-else-if="tab === 'symmetry'"
-          :wasm="wasmModule"
-          :text="text"
+          :structure="structure"
           :inspection="inspection"
           :zone="zone"
           :brillouin="brillouin"
@@ -461,8 +462,7 @@ onBeforeUnmount(() => {
         />
         <PlaygroundAnalysisPanel
           v-else-if="tab === 'analysis'"
-          :wasm="wasmModule"
-          :text="text"
+          :structure="structure"
           :inspection="inspection"
           :selection="selection"
           :measure="measure"
@@ -473,17 +473,17 @@ onBeforeUnmount(() => {
         <PlaygroundPowderPanel
           v-else-if="tab === 'powder'"
           :wasm="wasmModule"
-          :text="text"
+          :structure="structure"
           :busy="busy"
         />
         <PlaygroundForcefieldPanel
           v-else-if="tab === 'forcefield'"
-          :wasm="wasmModule"
-          :text="text"
+          :structure="structure"
           :busy="busy"
           @apply="(contents, name) => loadText(contents, name)"
         />
-        <PlaygroundMofPanel v-else-if="tab === 'mof'" :wasm="wasmModule" :text="text" :busy="busy" />
+        <PlaygroundMofPanel v-else-if="tab === 'mof'" :structure="structure" :busy="busy" />
+        <PlaygroundFeaturesPanel v-else-if="tab === 'features'" :wasm="wasmModule" :structure="structure" :busy="busy" @apply="(contents, name) => loadText(contents, name)" />
         <PlaygroundExportPanel
           v-else
           :summary="summary"

@@ -1,0 +1,262 @@
+{
+  "generator": "scripts/reference/materials/magnetic_powder_gsas.py",
+  "tool_versions": {
+    "gsas2pkg": "v5.11.2",
+    "numpy": "2.2.6"
+  },
+  "command": "GSAS2_ROOT=<gsas2-install> <gsas2-python> scripts/reference/materials/magnetic_powder_gsas.py",
+  "inputs": [
+    {
+      "path": "tests/reference/materials/magnetic_fe2o3.mcif",
+      "sha256": "a6c256301c7d3b0e2d7ffe8a7383aa5e18fdc897b03914ec2603db12aaec27ca"
+    },
+    {
+      "path": "tests/reference/materials/magnetic_mno.mcif",
+      "sha256": "71e66eee44839f97593197681f91eb6552a50b74a2779528f80db8558bd5f76f"
+    },
+    {
+      "path": "tests/reference/materials/magnetic_nio.mcif",
+      "sha256": "0b574a508a9834fae46a050bae8b6ac70ac164fdb39e042d7772eaf0a35f40b8"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "d_angstrom": 1e-06,
+    "intensity_relative": 0.001,
+    "two_theta_degree": 1e-06
+  },
+  "cases": [
+    {
+      "name": "mno",
+      "material": "MnO (rocksalt, type-II AFM)",
+      "mcif": "tests/reference/materials/magnetic_mno.mcif",
+      "source": "tests/materials/mno.cif",
+      "propagation_vector": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "model": "2x2x2 cubic supercell, Mn2+ moments 5 mu_B along c",
+      "wavelength": 1.54,
+      "two_theta_range": [
+        5.0,
+        90.0
+      ],
+      "peaks": [
+        {
+          "two_theta": 17.402152966869714,
+          "d": 5.089919973175741,
+          "multiplicity": 2,
+          "intensity": 100.0
+        },
+        {
+          "two_theta": 33.67735651038606,
+          "d": 2.6581240137975644,
+          "multiplicity": 6,
+          "intensity": 49.59734194722362
+        },
+        {
+          "two_theta": 44.755517544396646,
+          "d": 2.022529109802873,
+          "multiplicity": 6,
+          "intensity": 18.102794329623116
+        },
+        {
+          "two_theta": 53.98041071757076,
+          "d": 1.6966399910585805,
+          "multiplicity": 8,
+          "intensity": 11.086736886841479
+        },
+        {
+          "two_theta": 62.22464793519165,
+          "d": 1.4901759819373204,
+          "multiplicity": 12,
+          "intensity": 8.626693431874878
+        },
+        {
+          "two_theta": 69.88226840695512,
+          "d": 1.3444273960522428,
+          "multiplicity": 6,
+          "intensity": 2.4202337199905477
+        },
+        {
+          "two_theta": 77.1796667585268,
+          "d": 1.2344869220790937,
+          "multiplicity": 12,
+          "intensity": 2.8712497886824373
+        },
+        {
+          "two_theta": 84.27011267650981,
+          "d": 1.1477454392069433,
+          "multiplicity": 18,
+          "intensity": 2.6628746519358457
+        }
+      ]
+    },
+    {
+      "name": "nio",
+      "material": "NiO (rocksalt, type-II AFM)",
+      "mcif": "tests/reference/materials/magnetic_nio.mcif",
+      "source": "tests/materials/nio.cif",
+      "propagation_vector": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "model": "2x2x2 cubic supercell, Ni2+ moments 2 mu_B along c",
+      "wavelength": 1.54,
+      "two_theta_range": [
+        5.0,
+        90.0
+      ],
+      "peaks": [
+        {
+          "two_theta": 37.31978895530203,
+          "d": 2.406626862090036,
+          "multiplicity": 8,
+          "intensity": 100.0
+        },
+        {
+          "two_theta": 43.3629477322125,
+          "d": 2.0842,
+          "multiplicity": 4,
+          "intensity": 46.63102764635249
+        },
+        {
+          "two_theta": 62.99696508104585,
+          "d": 1.4737519533490027,
+          "multiplicity": 12,
+          "intensity": 23.752569375084725
+        },
+        {
+          "two_theta": 75.56379801445571,
+          "d": 1.25681988873795,
+          "multiplicity": 24,
+          "intensity": 22.23308880765761
+        },
+        {
+          "two_theta": 79.56869353064909,
+          "d": 1.203313431045018,
+          "multiplicity": 8,
+          "intensity": 5.926879178646564
+        }
+      ]
+    },
+    {
+      "name": "fe2o3",
+      "material": "alpha-Fe2O3 (hematite, k = 0 AFM model)",
+      "mcif": "tests/reference/materials/magnetic_fe2o3.mcif",
+      "source": "tests/materials/fe2o3.cif",
+      "propagation_vector": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model": "hexagonal conventional cell, Fe3+ moments 5 mu_B along c",
+      "wavelength": 1.54,
+      "two_theta_range": [
+        5.0,
+        90.0
+      ],
+      "peaks": [
+        {
+          "two_theta": 24.288276645140858,
+          "d": 3.660187354203587,
+          "multiplicity": 6,
+          "intensity": 100.0
+        },
+        {
+          "two_theta": 33.37586101121334,
+          "d": 2.6814436652929476,
+          "multiplicity": 6,
+          "intensity": 5.575416455700878
+        },
+        {
+          "two_theta": 43.750528742907825,
+          "d": 2.0666303966550252,
+          "multiplicity": 6,
+          "intensity": 23.025464491536752
+        },
+        {
+          "two_theta": 49.76307198879621,
+          "d": 1.8300936771017935,
+          "multiplicity": 6,
+          "intensity": 2.7939351772582035
+        },
+        {
+          "two_theta": 54.43354127005794,
+          "d": 1.6835817725816222,
+          "multiplicity": 12,
+          "intensity": 5.854632880647678
+        },
+        {
+          "two_theta": 57.77620174657574,
+          "d": 1.5938710655180637,
+          "multiplicity": 12,
+          "intensity": 16.907430892159883
+        },
+        {
+          "two_theta": 58.03178572175594,
+          "d": 1.587457989998919,
+          "multiplicity": 6,
+          "intensity": 0.8877266735468742
+        },
+        {
+          "two_theta": 62.81790542405641,
+          "d": 1.4775215348283286,
+          "multiplicity": 12,
+          "intensity": 2.505490836753551
+        },
+        {
+          "two_theta": 70.10369944568096,
+          "d": 1.3407218326464738,
+          "multiplicity": 6,
+          "intensity": 1.1158709262591637
+        },
+        {
+          "two_theta": 72.52885418497931,
+          "d": 1.3017472146535913,
+          "multiplicity": 6,
+          "intensity": 0.03149773435693319
+        },
+        {
+          "two_theta": 78.26490103547395,
+          "d": 1.2200624514011955,
+          "multiplicity": 12,
+          "intensity": 1.8756785771156832
+        },
+        {
+          "two_theta": 81.0850626406004,
+          "d": 1.1845929183616875,
+          "multiplicity": 12,
+          "intensity": 3.7771343386840437
+        },
+        {
+          "two_theta": 81.3041651911845,
+          "d": 1.1819530161335305,
+          "multiplicity": 12,
+          "intensity": 1.5079048738331466
+        },
+        {
+          "two_theta": 83.62152453427397,
+          "d": 1.1549899172911453,
+          "multiplicity": 6,
+          "intensity": 0.05024533483347295
+        },
+        {
+          "two_theta": 85.49418923982215,
+          "d": 1.13441572886379,
+          "multiplicity": 12,
+          "intensity": 0.6550320595581992
+        },
+        {
+          "two_theta": 89.1830923931649,
+          "d": 1.0967911209494154,
+          "multiplicity": 12,
+          "intensity": 1.0674582141250537
+        }
+      ]
+    }
+  ]
+}

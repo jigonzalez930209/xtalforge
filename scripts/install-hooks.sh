@@ -4,7 +4,8 @@
 # Usage: scripts/install-hooks.sh
 #
 # The pre-commit hook runs the rule check, `cargo fmt --check`, the
-# one-directory commit check and clippy on the crates touched by the commit.
+# one-directory commit check and guarded clippy on the crates touched by the
+# commit.
 # The commit-msg hook enforces the feat/ref subject and the task list in the
 # body (AGENTS.md section 2.1). Neither hook replaces CI.
 set -eu

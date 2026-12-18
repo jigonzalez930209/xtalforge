@@ -4,7 +4,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use wasm_bindgen_test::wasm_bindgen_test;
-use xtalforge_wasm::{AgentSession, agent_capabilities, agent_verbs};
+use xtalforge_wasm::{AgentSession, agent_capabilities, agent_run, agent_verbs};
 
 const NACL: &str = include_str!("../../../tests/corpus/simple/NaCl.cif");
 
@@ -47,4 +47,18 @@ fn unknown_verb_returns_a_coded_error() {
     let code =
         js_sys::Reflect::get(&error, &wasm_bindgen::JsValue::from_str("code")).expect("code");
     assert_eq!(code.as_string().as_deref(), Some("unknown_verb"));
+}
+
+#[wasm_bindgen_test]
+fn agent_script_runs_load_and_info() {
+    let script = serde_json::json!([
+        {"verb": "load", "arguments": {"text": NACL, "format": "cif", "name": "nacl"}},
+        {"verb": "info", "arguments": {}}
+    ])
+    .to_string();
+    let answers = agent_run(&script).expect("agent run");
+    let answers: serde_json::Value = serde_json::from_str(&answers).expect("answers");
+    assert_eq!(answers[0]["kind"], "loaded");
+    assert_eq!(answers[1]["kind"], "info");
+    assert_eq!(answers[1]["document"], "nacl");
 }

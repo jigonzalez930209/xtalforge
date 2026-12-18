@@ -8,7 +8,13 @@
     clippy::indexing_slicing
 )]
 
-use xtalforge_analysis::{AutomaticOptions, PxrdOptions, Radiation, calculate_pxrd, run_automatic};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use xtalforge_analysis::{
+    AutomaticOptions, Cancellation, PxrdOptions, Radiation, RunControl, calculate_pxrd,
+    run_automatic, run_automatic_with_control,
+};
 use xtalforge_core::{Lattice, Site, Structure, StructureBuilder};
 use xtalforge_io::xy::PatternPoint;
 
@@ -238,6 +244,37 @@ fn noisy_pattern() -> Vec<PatternPoint> {
             }
         })
         .collect()
+}
+
+#[test]
+fn automatic_run_honours_progress_and_cancellation() {
+    let observed = pattern();
+    let options = AutomaticOptions {
+        max_peaks: 4,
+        leading_cells: 1,
+        classes: 1,
+        ..AutomaticOptions::default()
+    };
+    let token = Cancellation::new();
+    token.cancel();
+    assert!(
+        run_automatic_with_control(
+            &silicon(),
+            &observed,
+            &options,
+            &RunControl::new().with_cancellation(token)
+        )
+        .is_err()
+    );
+    let events = Arc::new(AtomicUsize::new(0));
+    let counter = Arc::clone(&events);
+    let control = RunControl::new().with_progress(move |progress| {
+        assert!(progress.done > 0);
+        counter.fetch_add(1, Ordering::SeqCst);
+    });
+    let result = run_automatic_with_control(&silicon(), &observed, &options, &control).unwrap();
+    assert!(result.pawley.is_some());
+    assert!(events.load(Ordering::SeqCst) > 0);
 }
 
 #[test]

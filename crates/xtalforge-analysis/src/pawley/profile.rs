@@ -17,7 +17,7 @@ use xtalforge_io::xy::PatternPoint;
 
 use crate::progress::RunControl;
 
-use super::{PawleyOptions, PawleyResult, pawley_refine};
+use super::{PawleyOptions, PawleyResult};
 
 /// Number of coarse `eta` samples before the golden-section refinement.
 const ETA_GRID: usize = 5;
@@ -96,7 +96,7 @@ pub struct PawleyProfileResult {
 ///
 /// # Errors
 ///
-/// Returns the errors of [`pawley_refine`], invalid options, or a cancellation
+/// Returns the errors of [`super::pawley_refine`], invalid options, or a cancellation
 /// from the attached [`RunControl`].
 pub fn pawley_refine_profile(
     structure: &xtalforge_core::Structure,
@@ -116,7 +116,12 @@ pub fn pawley_refine_profile(
     let mut evaluations = 0usize;
     let mut evaluate = |eta: f64| -> Result<f64, Error> {
         options.run.check()?;
-        let fit = pawley_refine(structure, observed, &inner_options(eta))?;
+        let fit = super::pawley_refine_with_control(
+            structure,
+            observed,
+            &inner_options(eta),
+            &options.run,
+        )?;
         evaluations += 1;
         options.run.report("pawley_eta", evaluations, Some(fit.rwp));
         let value = fit.rwp;

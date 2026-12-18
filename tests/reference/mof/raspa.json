@@ -1,0 +1,143 @@
+{
+  "generator": "scripts/reference/mof/raspa.py",
+  "tool_versions": {
+    "raspa2": "2.0.50",
+    "xtalforge": "1.14.2"
+  },
+  "command": "RASPA_BIN=<simulate> RASPA_DIR=<raspa-data> python scripts/reference/mof/raspa.py",
+  "inputs": [
+    {
+      "path": "tests/corpus/prepared/HKUST-1.cif",
+      "sha256": "db0852ac2eadb0b0fd9cad47772989e5ea49578da8c025b9376458980b475aa5"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-5.cif",
+      "sha256": "cb7808e5d340129680c9c4cd41fe42e90dd37ebb7bfbec3cc1aedd77edfb937e"
+    },
+    {
+      "path": "tests/corpus/prepared/MOF-74.cif",
+      "sha256": "f8c833c16df091aeb92c42fbacdc048dd7510604fb1cf7c022e23de3000512e6"
+    },
+    {
+      "path": "tests/corpus/prepared/UiO-66.cif",
+      "sha256": "2a926e0c4d83a5b07525b271fb6c14fe7d435ce3c9f7adc2abc88dadff93c1e5"
+    },
+    {
+      "path": "tests/corpus/prepared/ZIF-8.cif",
+      "sha256": "d25ca945c31394f348d7f6ab08bf4d2f99615d3a59caa298a57aba5d19657a32"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "combined_sigma": 3.0,
+    "energy_sigma": 3.0
+  },
+  "cases": [
+    {
+      "file": "tests/corpus/prepared/HKUST-1.cif",
+      "guest": "CH4",
+      "temperature_K": 298.0,
+      "pressure_bar": 1.0,
+      "steps": 200000,
+      "seed": 7,
+      "unit_cells": "2 2 2",
+      "in_tree_loading_mol_per_kg": 1.6501347410639131,
+      "in_tree_loading_error_mol_per_kg": 0.06888509744999999,
+      "in_tree_mean_energy_eV": -0.1985412608798945,
+      "in_tree_mean_energy_error_eV": 0.003362419026735399,
+      "in_tree_acceptance": 0.48488,
+      "raspa_loading_mol_per_kg": 1.7064044128,
+      "raspa_loading_error_mol_per_kg": 0.0921945135,
+      "raspa_host_adsorbate_energy_eV": -0.1892209297661393,
+      "raspa_energy_error_eV": 0.002356830807185204,
+      "raspa_molecules_per_unit_cell_to_mol_per_kg": 0.4133105847,
+      "raspa_warnings": 0,
+      "raspa_returncode": 0
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-5.cif",
+      "guest": "CH4",
+      "temperature_K": 298.0,
+      "pressure_bar": 1.0,
+      "steps": 200000,
+      "seed": 7,
+      "unit_cells": "3 3 3",
+      "in_tree_loading_mol_per_kg": 0.8301404587828297,
+      "in_tree_loading_error_mol_per_kg": 0.050130145874796556,
+      "in_tree_mean_energy_eV": -0.09048459950158552,
+      "in_tree_mean_energy_error_eV": 0.001992250482616873,
+      "in_tree_acceptance": 0.582355,
+      "raspa_loading_mol_per_kg": 0.6697164479,
+      "raspa_loading_error_mol_per_kg": 0.0465635472,
+      "raspa_host_adsorbate_energy_eV": -0.09525527253777218,
+      "raspa_energy_error_eV": 0.0004928788072979833,
+      "raspa_molecules_per_unit_cell_to_mol_per_kg": 0.6494628293,
+      "raspa_warnings": 0,
+      "raspa_returncode": 0
+    },
+    {
+      "file": "tests/corpus/prepared/ZIF-8.cif",
+      "guest": "CH4",
+      "temperature_K": 298.0,
+      "pressure_bar": 1.0,
+      "steps": 200000,
+      "seed": 7,
+      "unit_cells": "3 3 3",
+      "in_tree_loading_mol_per_kg": 2.004342949321657,
+      "in_tree_loading_error_mol_per_kg": 0.0882487615245188,
+      "in_tree_mean_energy_eV": -0.1651967909147309,
+      "in_tree_mean_energy_error_eV": 0.0015177632523719947,
+      "in_tree_acceptance": 0.4332,
+      "raspa_loading_mol_per_kg": 2.007469381,
+      "raspa_loading_error_mol_per_kg": 0.0681557934,
+      "raspa_host_adsorbate_energy_eV": -0.16409456238463782,
+      "raspa_energy_error_eV": 0.00025681275554644066,
+      "raspa_molecules_per_unit_cell_to_mol_per_kg": 0.7323560774,
+      "raspa_warnings": 0,
+      "raspa_returncode": 0
+    },
+    {
+      "file": "tests/corpus/prepared/MOF-74.cif",
+      "guest": "CH4",
+      "temperature_K": 298.0,
+      "pressure_bar": 1.0,
+      "steps": 200000,
+      "seed": 7,
+      "unit_cells": "5 5 5",
+      "in_tree_loading_mol_per_kg": 1.643285948477942,
+      "in_tree_loading_error_mol_per_kg": 0.0868264902653018,
+      "in_tree_mean_energy_eV": -0.15085697828749367,
+      "in_tree_mean_energy_error_eV": 0.002604673319337908,
+      "in_tree_acceptance": 0.47948,
+      "raspa_loading_mol_per_kg": 1.5285529883,
+      "raspa_loading_error_mol_per_kg": 0.0394957081,
+      "raspa_host_adsorbate_energy_eV": -0.15052528551106387,
+      "raspa_energy_error_eV": 0.00017077914199573348,
+      "raspa_molecules_per_unit_cell_to_mol_per_kg": 1.0260893478,
+      "raspa_warnings": 0,
+      "raspa_returncode": 0
+    },
+    {
+      "file": "tests/corpus/prepared/UiO-66.cif",
+      "guest": "CH4",
+      "temperature_K": 298.0,
+      "pressure_bar": 1.0,
+      "steps": 200000,
+      "seed": 7,
+      "unit_cells": "3 3 3",
+      "in_tree_loading_mol_per_kg": 1.594971911695149,
+      "in_tree_loading_error_mol_per_kg": 0.0594163359107043,
+      "in_tree_mean_energy_eV": -0.20877042953868455,
+      "in_tree_mean_energy_error_eV": 0.0012700850165047255,
+      "in_tree_acceptance": 0.40401,
+      "raspa_loading_mol_per_kg": 1.638914885,
+      "raspa_loading_error_mol_per_kg": 0.0204430237,
+      "raspa_host_adsorbate_energy_eV": -0.2058005304707236,
+      "raspa_energy_error_eV": 0.0005154292917655668,
+      "raspa_molecules_per_unit_cell_to_mol_per_kg": 0.6009384254,
+      "raspa_warnings": 0,
+      "raspa_returncode": 0
+    }
+  ]
+}

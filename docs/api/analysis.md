@@ -24,6 +24,15 @@ atoms, Lorentz-polarization and multiplicity, and samples a Gaussian profile.
 `Pattern { points, reflections }` carries the sampled curve and the peak list;
 `Reflection { hkl, d, two_theta, multiplicity, intensity }`.
 
+Validation: five corpus materials match pymatgen at 1e-3 degree positions
+and 2e-2 normalized intensities; the 35-member reference catalogue matches
+GSAS-II 5.11.2 over 210 material/radiation cases at 1e-4 degree, exact
+multiplicity and 1e-3 normalized intensity (`validation_pxrd_gsas.rs`), and
+the NIST SRM 640f/660c certified cells and 40 archived measured patterns are
+checked in `validation_pxrd_srm.rs`. The measured raw-pattern tolerance is
+0.025 degree because the archives include specimen-displacement and
+profile-asymmetry shifts; certified-cell line positions are exact.
+
 ## Pareto front
 
 `pareto_front(points)` returns the indices of the non-dominated `(energy,
@@ -60,7 +69,12 @@ tetragonal, hexagonal, orthorhombic and monoclinic metric families and returns
 family, the refined `CellMetric { a, b, c, alpha, beta, gamma }`, the indexed
 peaks, `completeness`, `mean_error`, the de Wolff `m20`, the Smith-Snyder
 `f_n` and the prediction `coverage`. The search is bounded by `max_index`,
-`max_volume`, `min_completeness` and `max_evaluations`.
+`max_volume`, `min_completeness` and `max_evaluations`; orthorhombic and
+monoclinic searches try peak-window offsets to skip impurity lines, and the
+monoclinic solver separates the zero-cross-term `A, B, C` block from `D`. The
+GSAS-II 5.11.2 M20 convention is documented on the algorithm page; GSAS-II
+provides no `F_N`, so `F_N` is compared with the independent Smith-Snyder
+reference.
 
 `figures_of_merit(&cell, peaks, wavelength, tolerance)` evaluates one cell and
 `predict_reflections(&cell, max_q)` / `match_peaks(...)` expose the prediction
@@ -120,23 +134,45 @@ unique, several are an ambiguous set, and none gives the nearest candidates.
 ## Isosurfaces
 
 `isosurface(&Grid3, value)` extracts a `TriangleMesh { vertices, triangles }`
-with marching tetrahedra (six tetrahedra per cell, no ambiguous marching-cube
-cases). The four crossings of a 2-2 sign pattern are ordered around their
-quadrilateral, so adjacent tetrahedra share the same diagonal and the surface
-is watertight. It rejects grids with fewer than two samples along an axis.
+with marching cubes: the classic 256-case triangle table with linear edge
+interpolation. Each triangle carries its own three vertices; values equal to
+the isovalue count as outside the surface. It rejects grids with fewer than
+two samples along an axis. Validated against scikit-image 0.26.0 marching
+cubes for area and enclosed volume (Task 24.9.5).
 
 ## Porosity report
 
 `porosity_report(structure, radii, spacing, probe_radius)` builds the periodic
 distance grid and returns `PorosityReport { probe_radius, spacing,
 accessible_volume, probe_occupiable_volume, pov_per_mass, surface_area,
-asa_per_mass, percolating_directions, pore_limiting_diameter }`. The
-percolation test is a periodic union-find over the samples where the probe
-fits; a direction counts when one component reaches both opposite faces.
-`porosity_report`, Python `porosity` and WASM `porosity_info` return the same
-fields, and `xtalforge analysis porosity` prints them. The probe-occupiable
-volume equals the accessible volume in this voxel model; the algorithm page
-records the difference from Zeo++'s sphere union.
+asa_per_mass, percolating_directions, pore_limiting_diameter,
+pore_limiting_diameter_voxel, di, df, dif, mc_accessible_surface_area,
+mc_asa_per_mass, mc_accessible_volume, mc_probe_occupiable_volume,
+mc_pov_per_mass, zeo_channel_dimension }`. The voxel quantities
+(`pore_limiting_diameter`, its explicit alias
+`pore_limiting_diameter_voxel`, accessible volume, surface area and channel
+directions) are grid estimates. `di`, `df` and `dif` are Zeo++ 0.3 `-res`
+`D_i` (largest included sphere), `D_f` (largest free sphere) and `D_if`
+(included sphere along a free path), computed by
+`zeo_pore_geometry(structure, radii)` from the periodic radical Voronoi
+network (`ZeoPoreGeometry { di, df, dif }`). A single-atom P1 cell falls back
+to the grid estimates. `zeo_channel_dimension(structure, radii, probe_radius)`
+returns the Zeo++ `-chan` channel dimensionality (0 to 3) from that network
+at the probe threshold. The percolation test is a periodic union-find over the
+samples where the probe fits; a direction counts when one component reaches
+both opposite faces. `porosity_report`, Python `porosity` and WASM
+`porosity_info` return the same fields, and `xtalforge analysis porosity`
+prints them. The probe-occupiable volume equals the accessible volume in the
+voxel model; the `mc_*` quantities and `zeo_channel_dimension` are the
+Zeo++-style Monte-Carlo estimates from
+`monte_carlo_porosity(structure, radii, &MonteCarloPorosityOptions)`
+(1000 randomized Fibonacci directions per atom, 100000 uniform cell samples,
+seed 1 by default; `MonteCarloPorosity { accessible_surface_area,
+accessible_volume, probe_occupiable_volume, channel_dimension }`). The probe
+radius is also the channel-probe radius; samples in isolated pockets are
+excluded from accessible surface and volume. `pore_limiting_diameter`
+becomes the Zeo++ value only in 2.0. The 100-framework CoRE campaign remains
+open in Task 24.9.1.
 
 ## Distance grid
 
@@ -193,7 +229,9 @@ magnetic contribution and `with_nuclear(&NeutronPattern)` adds the two.
 `disorder_groups`, `disorder_composition`, `disorder_formula` and
 `disorder_density` describe partial occupancies; `disorder_scattering_weights`
 returns the occupancy-weighted scattering amplitudes. `hnf_supercells` and
-`derivative_structures` enumerate symmetry-distinct decorations.
+`derivative_structures` enumerate symmetry-distinct decorations in
+`Occupancy`, `Full` or `Part` labeling mode; `orderings` fixes the rounded
+occupancy composition before the Ewald ranking.
 `cluster_correlation_vectors` exports pair/triplet/quadruplet correlations for
 external fitting. See [Disorder](disorder.md) and the
 [enumeration algorithm](../algorithms/disorder-enumeration.md).

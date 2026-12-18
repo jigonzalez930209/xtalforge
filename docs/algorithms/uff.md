@@ -30,7 +30,9 @@ why an atom got a type. `UffModel` exposes the prepared topology.
   `K_IJK`.
 - Torsion and inversion: the reference Fourier terms.
 - van der Waals: Lennard-Jones with the UFF `x` and `D` parameters, 1-2 and
-  1-3 exclusions, a cutoff and a shifted potential.
+  1-3 exclusions, a cutoff and a shifted potential. Self-image pairs
+  (`i == j`, nonzero image) receive half weight because the neighbor list
+  reports both lattice signs.
 
 Every term has an analytic gradient. The finite-difference test moves each
 coordinate by a small Cartesian step and compares forces within `1e-4 eV/A`.
@@ -38,7 +40,10 @@ coordinate by a small Cartesian step and compares forces within `1e-4 eV/A`.
 ## Validation
 
 - Ethylene energy `0.1113230794 eV`, matching the reference term-by-term sum.
-- Diamond periodic energy `1.7200457169 eV`.
+- Diamond periodic energy `1.9087749656 eV` (the earlier anchor,
+  `1.7200457169 eV`, counted the two signs of every self-image pair separately
+  and therefore violated supercell extensivity; the half-weight correction is
+  covered by `crates/xtalforge-ff/tests/proptest_invariants.rs`).
 - Argon dimer shifted well `-0.0080043731 eV`.
 - Methane at its UFF bond length, water at its angle, a benzene resonant ring
   and a Zn4O UFF4MOF node.

@@ -16,8 +16,9 @@ use super::common::{max_force, number, value_after, warn};
 ///
 /// # Errors
 ///
-/// Returns [`Error::Parse`] when the file has no `TITEL`, lattice or
-/// `POSITION`/`TOTAL-FORCE` block, or when atom counts disagree.
+/// Returns [`Error::Parse`] when the file has no `TITEL` (or `POTCAR`)
+/// element line, lattice or `POSITION`/`TOTAL-FORCE` block, or when atom
+/// counts disagree.
 pub fn parse(text: &str) -> Result<CalculationResult, Error> {
     let trajectory = read_outcar(text).map_err(|error| Error::Parse(format!("OUTCAR: {error}")))?;
     let mut result = CalculationResult::new("vasp");
@@ -91,22 +92,34 @@ fn last_magnetization(lines: &[&str]) -> Option<Vec<f64>> {
     let start = lines
         .iter()
         .rposition(|line| line.to_ascii_lowercase().contains("magnetization (x)"))?;
+    let mut column = 1usize;
     let mut moments = Vec::new();
     for line in lines.get(start + 1..)? {
-        let fields: Vec<&str> = line.split_whitespace().collect();
+        let trimmed = line.trim();
+        let fields: Vec<&str> = trimmed.split_whitespace().collect();
+        if fields.contains(&"tot") {
+            if let Some(tot) = fields.iter().position(|field| *field == "tot") {
+                let first_orbital = fields
+                    .iter()
+                    .position(|field| matches!(*field, "s" | "p" | "d" | "f"))
+                    .unwrap_or(1);
+                column = tot.saturating_sub(first_orbital) + 1;
+            }
+            continue;
+        }
         let Some(first) = fields.first() else {
             if moments.is_empty() {
                 continue;
             }
             break;
         };
-        if first.parse::<usize>().is_err() {
+        if first.parse::<usize>().is_err() || fields.get(column).is_none() {
             if moments.is_empty() {
                 continue;
             }
             break;
         }
-        let Some(value) = fields.get(1).and_then(|value| number(value)) else {
+        let Some(value) = fields.get(column).and_then(|value| number(value)) else {
             if moments.is_empty() {
                 continue;
             }

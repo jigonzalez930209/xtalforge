@@ -14,8 +14,8 @@
 use xtalforge_core::{Lattice, MagneticAxis, MagneticMoment, Site, StructureBuilder};
 use xtalforge_io::registry::{find, sniff};
 use xtalforge_io::{
-    MAGNETIC_OPERATIONS_KEY, MagneticSymOp, read_mcif, read_mcif_block, read_structure, write_mcif,
-    write_structure,
+    MAGNETIC_OPERATIONS_KEY, MagneticSymOp, expand_magnetic_asymmetric_unit, read_mcif,
+    read_mcif_block, read_mcif_expanded, read_structure, write_mcif, write_structure,
 };
 
 const MCIF: &str = r#"# Hand-written magCIF fixture, CC0-1.0.
@@ -153,6 +153,17 @@ fn write_and_read_round_trip() {
     assert_eq!(back.sites().len(), structure.sites().len());
     for (expected, actual) in structure.sites().iter().zip(back.sites()) {
         assert_eq!(expected.label(), actual.label());
+        if expected.magnetic_moment() != actual.magnetic_moment() {
+            println!(
+                "MISMATCH expected {:?} {:?} {:?} actual {:?} {:?} {:?}",
+                expected.label(),
+                expected.frac(),
+                expected.magnetic_moment(),
+                actual.label(),
+                actual.frac(),
+                actual.magnetic_moment()
+            );
+        }
         assert_eq!(expected.magnetic_moment(), actual.magnetic_moment());
         assert_eq!(expected.occupancy(), actual.occupancy());
     }
@@ -271,4 +282,90 @@ fn mcif_is_registered_and_sniffed() {
             .magnetic_moment()
             .is_none()
     );
+}
+
+const MAGNDATA: &str = include_str!("../../../tests/external/magndata/0.1000.mcif");
+
+#[test]
+fn magndata_round_trip_and_magnetic_expansion() {
+    let asymmetric = read_mcif(MAGNDATA).unwrap();
+    assert_eq!(asymmetric.sites().len(), 9);
+    let operations: Vec<MagneticSymOp> =
+        serde_json::from_value(asymmetric.metadata()[MAGNETIC_OPERATIONS_KEY].clone()).unwrap();
+    assert_eq!(operations.len(), 4);
+
+    let expanded = expand_magnetic_asymmetric_unit(&asymmetric).unwrap();
+    assert_eq!(expanded.sites().len(), 36);
+    assert!(
+        expanded
+            .sites()
+            .iter()
+            .all(|site| site.magnetic_moment().is_some())
+    );
+
+    let text = write_mcif(&asymmetric).unwrap();
+    let back = read_mcif(&text).unwrap();
+    assert_eq!(back.sites().len(), asymmetric.sites().len());
+    for (expected, actual) in asymmetric.sites().iter().zip(back.sites()) {
+        assert_eq!(expected.label(), actual.label());
+        if expected.magnetic_moment() != actual.magnetic_moment() {
+            println!(
+                "MISMATCH expected {:?} {:?} {:?} actual {:?} {:?} {:?}",
+                expected.label(),
+                expected.frac(),
+                expected.magnetic_moment(),
+                actual.label(),
+                actual.frac(),
+                actual.magnetic_moment()
+            );
+        }
+        assert_eq!(expected.magnetic_moment(), actual.magnetic_moment());
+    }
+    let expanded_text = write_mcif(&expanded).unwrap();
+    let expanded_back = read_mcif_expanded(&expanded_text).unwrap();
+    assert_eq!(expanded_back.sites().len(), 36);
+    for site in expanded_back.sites().iter().take(4) {
+        println!(
+            "BACK {:?} {:?} {:?}",
+            site.label(),
+            site.frac(),
+            site.magnetic_moment()
+        );
+    }
+    for site in expanded.sites().iter().take(4) {
+        println!(
+            "ORIG {:?} {:?} {:?}",
+            site.label(),
+            site.frac(),
+            site.magnetic_moment()
+        );
+    }
+    for expected in expanded.sites() {
+        let actual = expanded_back
+            .sites()
+            .iter()
+            .find(|site| {
+                site.element() == expected.element()
+                    && expanded.lattice().distance(site.frac(), expected.frac()) < 1e-4
+            })
+            .unwrap_or_else(|| {
+                panic!(
+                    "round trip lost {} at {:?}",
+                    expected.label(),
+                    expected.frac()
+                )
+            });
+        if expected.magnetic_moment() != actual.magnetic_moment() {
+            println!(
+                "MISMATCH expected {:?} {:?} {:?} actual {:?} {:?} {:?}",
+                expected.label(),
+                expected.frac(),
+                expected.magnetic_moment(),
+                actual.label(),
+                actual.frac(),
+                actual.magnetic_moment()
+            );
+        }
+        assert_eq!(expected.magnetic_moment(), actual.magnetic_moment());
+    }
 }

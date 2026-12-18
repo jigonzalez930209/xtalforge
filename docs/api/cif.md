@@ -35,7 +35,9 @@ byte by byte. `read_text(path)` is the file wrapper.
 magnetic CIF dialect: `_space_group_symop_magn_operation_xyz` with the
 `+1`/`-1` time-reversal suffix, `_space_group_symop_magn_centering_xyz`, and
 `_atom_site_moment_crystalaxis_*` / `_atom_site_moment_cartn_*` loops. The
-operations are stored in `magnetic_operations`; the moments become typed
+operations are stored in `magnetic_operations`; `read_mcif_expanded` and
+`expand_magnetic_asymmetric_unit` expand the asymmetric unit into a P1 cell
+with axial-vector moments; the moments become typed
 `Site::magnetic_moment` values. The registry sniffs a magnetic loop before
 plain CIF, so `.mcif` and a hint-less `read_structure` select it. See
 [Magnetism](./magnetism.md).
@@ -51,5 +53,5 @@ P1 contacts (MIL53 matches the 36 golden contacts); an unmatched contact is
 not added to the graph. A non-P1 explicit set is written back as a
 `_xtal_bond_p1_count` plus `_xtal_bond_atom_1`/`_xtal_bond_atom_2` index loop,
 and the reader checks the declared count against its own expansion. The fuzz target lives in
-`crates/xtalforge-io/fuzz`; inconsistency warnings beyond the unknown-symbol
+`fuzz/fuzz_targets/cif.rs`; inconsistency warnings beyond the unknown-symbol
 warning are not implemented.

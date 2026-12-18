@@ -102,37 +102,59 @@ The crate also exposes documented geometric helpers:
   solvent units, connection points, the contracted net and its RCSR names;
   `interpenetration` counts the framework components. Rust `deconstruct`,
   CLI `mof deconstruct`.
-- `mof_mofid(text)`: canonical SMILES of the distinct nodes and linkers plus
-  the topology and interpenetration in a deterministic `MOFid`; `mofkey` is
-  the SHA-256 of that string. Rust `mofid`, CLI `mof mofid`.
-- `mof_open_metal_sites(text)`: metals below their typical coordination with
-  a free direction and a probe clearance. Rust `open_metal_sites`, CLI
-  `mof open-metal-sites`.
+- `mof_mofid(text)`: a deterministic MOFid subset (not the reference MOFid
+  tool) with canonical SMILES of the distinct nodes and linkers plus the
+  topology and interpenetration; `mofkey` is the SHA-256 of that string.
+  Returns `unknown` where the reference decomposition would name a topology.
+  Rust `mofid`, CLI `mof mofid`.
+- `mof_open_metal_sites(text, criterion="voronoi")`: coordinatively
+  unsaturated metals. `criterion="voronoi"` (default) reports metals below
+  their typical coordination with a free direction and probe clearance;
+  `criterion="core"` selects the CoRE MOF 2019 Cordero-radius plane criterion
+  (`Has_OMS` / `Open_Metal_Sites`, Task 24.8.3), with `clearance=0` and
+  `accessible=True`. Rust `open_metal_sites` (`OpenMetalOptions::criterion`),
+  CLI `mof open-metal-sites --criterion`.
 - `mof_descriptors(text)`: formula, density, metals, node nuclearity and
   connectivity, linker span and functional groups. Rust
   `framework_descriptors`, CLI `mof descriptors`.
 
 ### Porosity
 
-- `mof_pores(text, spacing=0.8, probe=1.2)`: native PLD by periodic
-  union-find percolation, LCD, accessible surface area in m2/g and m2/cm3,
-  accessible volume, void fraction and channel dimensionality, plus the
-  geometric pore-size distribution. Rust `pore_descriptors`, CLI `mof pores`.
+- `mof_pores(text, spacing=0.8, probe=1.2, zeo_radii=False)`: the radical
+  Voronoi network computes `di`, `df` and `dif` (`D_i`, `D_f`, `D_if`) exactly
+  as Zeo++ 0.3 `-res` does when the P1 cell has at least two atoms; `lcd`
+  equals `di`. The `pld`/`pld_voxel` pair and the voxel accessible surface
+  area in m2/g and m2/cm3, accessible volume, void fraction, channel
+  dimensionality and geometric pore-size distribution remain grid screening
+  estimates. Monte-Carlo ASA/AV/POAV are reported as `mc_asa_m2_g`,
+  `mc_asa_m2_cm3`, `mc_accessible_volume`, `mc_void_fraction`,
+  `mc_probe_occupiable_volume` and `mc_pov_per_mass`, with isolated pockets
+  excluded; `zeo_channel_dimension` is the Zeo++ `-chan` channel
+  dimensionality at the probe radius. `zeo_radii=True` (CLI `--zeo-radii`)
+  selects the Zeo++ 0.3 radius table. `pld` keeps the voxel value in 1.x and
+  becomes the Zeo++ `df` value in 2.0. Rust `pore_descriptors`, CLI
+  `mof pores`.
 
 ### Adsorption
 
-- `mof_guests()`: the embedded TraPPE CO2, N2, CH4, H2 and H2O models.
+- `mof_guests()`: the embedded TraPPE CO2, N2, CH4 and H2 models plus SPC/E H2O.
 - `mof_forcefield(text)`: UFF host parameters, EQeq framework charges and
   Lorentz-Berthelot mixing.
 - `mof_widom(text, guest="CO2", temperature=298, samples=1000, seed=0)`:
   deterministic Widom insertion, dimensionless Henry coefficient, mean
   interaction energy and heat of adsorption.
 - `mof_gcmc(text, guest="CO2", temperature=298, pressures=[1,5], steps=1000,
-  seed=0)`: single-component isotherm with ideal-gas chemical potential.
+  seed=0)`: seeded Metropolis grand-canonical Monte Carlo with an ideal-gas
+  chemical potential and direct truncated Coulomb/LJ sums over every periodic
+  image. It reports block errors for the loading and mean host-guest energy;
+  use RASPA when Ewald electrostatics or Peng-Robinson fugacity is required.
+  Rust `gcmc_isotherm`.
 - `mof_energy_grid(text, guest="CO2", spacing=1.0)`: guest energy grid
   summary for binding-site inspection.
-- `mof_raspa(text, guest="CO2", temperature=298, pressure=1)`: RASPA
-  `simulation.input`, CIF, force-field and mixing files.
+- `mof_raspa(text, guest="CO2", temperature=298, pressure=1)`: a complete
+  RASPA 2.x run directory. The five prepared-MOF CH4 exports run unmodified in
+  RASPA 2.0.50 with zero warnings and match the in-tree isotherm within three
+  combined standard errors (Task 24.9.4).
 - Rust names are `guests`, `force_field`, `widom_insertion`,
   `gcmc_isotherm`, `energy_grid` and `raspa_input`; CLI commands live under
   `mof adsorption`.
@@ -160,5 +182,8 @@ The crate also exposes documented geometric helpers:
 - `mof_screen(path, guest="CO2", spacing=0.8, samples=100, limit=0)`: cleans,
   deconstructs and computes descriptors, pores and Henry coefficients for a
   database. Rust `screen_database`, CLI `mof database screen`.
-- `mof_deduplicate(structures)`: MOFkey first, structure matcher for ties.
-  Rust `deduplicate`, CLI `mof database deduplicate`.
+- `mof_deduplicate(structures)`: MOFkey first, structure matcher for ties;
+  structures with different P1 element counts are skipped before the matcher.
+  Rust `deduplicate`, CLI `mof database deduplicate`. The partition is
+  validated against pymatgen `StructureMatcher` on the CoRE MOF 2019 subset
+  plus translated copies in `crates/xtalforge-mof/tests/validation_dedup.rs`.

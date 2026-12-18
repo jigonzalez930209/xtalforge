@@ -7,6 +7,7 @@ use xtalforge_core::Error;
 use xtalforge_io::xy::PatternPoint;
 
 use crate::profiles::{Profile, ProfileKind};
+use crate::progress::RunControl;
 use crate::pxrd::{PxrdOptions, Radiation, calculate_pxrd};
 use xtalforge_core::Structure;
 
@@ -77,6 +78,25 @@ pub fn le_bail(
     observed: &[PatternPoint],
     options: &LebailOptions,
 ) -> Result<LebailResult, Error> {
+    le_bail_with_control(structure, observed, options, &RunControl::default())
+}
+
+/// [`le_bail`] with cancellation and progress controls.
+///
+/// The control is checked before the refinement and before every iteration;
+/// each completed iteration reports `stage = "lebail"` with its count. A
+/// cancelled run returns [`Error::InvalidInput`].
+///
+/// # Errors
+///
+/// Returns the errors of [`le_bail`] or a cancellation from `control`.
+pub fn le_bail_with_control(
+    structure: &Structure,
+    observed: &[PatternPoint],
+    options: &LebailOptions,
+    control: &RunControl,
+) -> Result<LebailResult, Error> {
+    control.check()?;
     if observed.len() < 3 {
         return Err(Error::InvalidInput(
             "Le Bail needs at least three observed points".to_owned(),
@@ -115,7 +135,8 @@ pub fn le_bail(
         .map(|reflection| reflection.intensity.max(1e-9))
         .collect();
     let (background, net) = split_background(observed, options);
-    for _ in 0..options.iterations {
+    for iteration in 0..options.iterations {
+        control.check()?;
         let calculated = profile_sum(&positions, &intensities, &net, options);
         let mut next = vec![0.0; positions.len()];
         // Le Bail partition: every observed point is shared among the
@@ -147,7 +168,9 @@ pub fn le_bail(
             };
         }
         intensities = next;
+        control.report("lebail", iteration + 1, None);
     }
+    control.check()?;
     let pattern_values: Vec<f64> = profile_sum(&positions, &intensities, observed, options)
         .into_iter()
         .zip(&background)
@@ -166,6 +189,7 @@ pub fn le_bail(
     let (r_factor, rwp, chi_squared, weighted_sum) =
         statistics(observed, &pattern_values, &weights);
     let intensity_esds = intensity_esds(&positions, observed, options, &weights, chi_squared);
+    control.report("lebail", options.iterations, Some(r_factor));
     Ok(LebailResult {
         r_factor,
         rwp,

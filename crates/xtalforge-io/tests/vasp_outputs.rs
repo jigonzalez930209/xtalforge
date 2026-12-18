@@ -204,6 +204,11 @@ fn read_trajectory_detects_both_vasp_outputs() {
 fn vasp_outputs_report_malformed_files() {
     assert!(read_outcar("").is_err());
     assert!(read_outcar("TITEL = PAW_PBE Si\nions per type = 1\n").is_err());
+    let huge = OUTCAR.replace(
+        "ions per type =               2",
+        "ions per type = 999999999999",
+    );
+    assert!(read_outcar(&huge).is_err());
     let truncated = VASPRUN.replace("</modeling>", "");
     assert!(read_vasprun(&truncated).is_err());
     let no_atoms = VASPRUN.replace("<c>Si</c><c>1</c>", "");

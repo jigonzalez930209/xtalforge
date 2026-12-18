@@ -13,7 +13,8 @@ use std::sync::mpsc;
 use super::WorkflowError;
 use super::checkpoint::{CHECKPOINT_VERSION, WorkflowCheckpoint};
 use super::model::{StepSummary, Workflow};
-use super::runner::{ItemReport, ResolvedStep, checkpoint_items, run_item};
+use super::runner::{ItemReport, ResolvedStep, checkpoint_items, map_control, run_item};
+use xtalforge_analysis::RunControl;
 
 pub(super) struct RunContext<'a> {
     pub(super) steps: &'a [StepSummary],
@@ -23,6 +24,7 @@ pub(super) struct RunContext<'a> {
     pub(super) workflow: &'a Workflow,
     pub(super) fingerprint: &'a str,
     pub(super) inputs: &'a [PathBuf],
+    pub(super) control: &'a RunControl,
 }
 
 impl RunContext<'_> {
@@ -72,9 +74,13 @@ fn run_sequential(
     results: &mut BTreeMap<usize, ItemReport>,
 ) -> Result<(), WorkflowError> {
     let resolved = context.resolved();
+    let mut completed = 0usize;
     for (index, path) in work {
+        map_control(context.control)?;
         results.insert(*index, run_item(&resolved, path, *index));
         write_checkpoint(context, results)?;
+        completed += 1;
+        context.control.report("workflow", completed, None);
     }
     Ok(())
 }
@@ -88,13 +94,18 @@ fn run_parallel(
     let next = AtomicUsize::new(0);
     let (sender, receiver) = mpsc::channel::<(usize, ItemReport)>();
     let mut checkpoint_error = None;
+    let mut completed = 0usize;
     std::thread::scope(|scope| {
         for _ in 0..context.jobs.min(work.len()) {
             let sender = sender.clone();
             let next = &next;
             let resolved = &resolved;
+            let control = context.control;
             scope.spawn(move || {
                 loop {
+                    if map_control(control).is_err() {
+                        break;
+                    }
                     let slot = next.fetch_add(1, Ordering::Relaxed);
                     let Some((index, path)) = work.get(slot) else {
                         break;
@@ -109,6 +120,8 @@ fn run_parallel(
         drop(sender);
         while let Ok((index, report)) = receiver.recv() {
             results.insert(index, report);
+            completed += 1;
+            context.control.report("workflow", completed, None);
             if checkpoint_error.is_none()
                 && let Err(error) = write_checkpoint(context, results)
             {
@@ -116,8 +129,8 @@ fn run_parallel(
             }
         }
     });
-    match checkpoint_error {
-        Some(error) => Err(error),
-        None => Ok(()),
+    if let Some(error) = checkpoint_error {
+        return Err(error);
     }
+    map_control(context.control)
 }

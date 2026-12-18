@@ -320,6 +320,21 @@ fn a_script_runs_against_one_session() {
 }
 
 #[test]
+fn workflow_validate_serializes_the_declared_result_kind() {
+    let mut session = Session::new();
+    let answer = session
+        .run(
+            "workflow_validate",
+            &json!({"text": r#"{"workflow_version": 9}"#}),
+        )
+        .expect("validate");
+    assert_eq!(answer.kind(), "workflow_validation");
+    let value = answer.to_json().expect("json");
+    assert_eq!(value["kind"], "workflow_validation");
+    assert_eq!(value["valid"], false);
+}
+
+#[test]
 fn close_removes_the_document() {
     let (mut session, _) = loaded();
     let answer = session.run("close", &json!({})).expect("close");

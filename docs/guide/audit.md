@@ -20,10 +20,12 @@ committed; the browser never reads it.
 
 ## What the battery exercises
 
-The suite has 68 checks (49 from the first audit, plus the porosity, MOF and
+The suite has 74 checks (49 from the first audit, plus the porosity, MOF and
 refinement-panel checks against Python, the Wyckoff letter
 checks against spglib for the eight samples, the PXRD intensity
-checks for Si, NaCl, TiO2 and Fe and the guided tour). For every sample in `Si`, `NaCl`, `diamond`,
+checks for Si, NaCl, TiO2 and Fe, the guided tour and the six Phase 9
+Features-panel checks for compare, deform, Voronoi, Wulff, RDF and elastic
+against the pymatgen/ASE reference rows). For every sample in `Si`, `NaCl`, `diamond`,
 `graphene`, `TiO2`, `MFI`, `MOF-5` and `Fe` it verifies:
 
 - formula, cell volume and density against gemmi;
@@ -139,7 +141,7 @@ ASE neighbour lists and geometry checks). It found and fixed:
     nodes.
 15. **ZTC and Schwarz P carbons were not sp2.** They are now the relaxed dual
     of the remeshed surface (see below); the sampled grid also gained the
-    closing plane that the marching tetrahedra need for a closed surface.
+    closing plane that the marching-cubes sampler needs for a closed surface.
 16. **Wyckoff letters used moyo's origin.** Silicon at `0, 0, 0` in origin
     choice 1 was reported as `8b`. When the input basis is the conventional one
     (or a signed axis permutation in a cubic group) the letter is now matched
@@ -257,6 +259,12 @@ Rust API is exercised through the same commands users run. Each row compares
 the CLI output with the named Python reference on the same file; the commands
 are listed at the end of this section.
 
+**Reproducibility note (2026-12-10).** The drivers that produced this campaign
+were not committed, so the numbers below cannot be regenerated from the tree.
+Task 24.0.7 rewrites them as pinned scripts under `scripts/reference/campaign/`
+and moves the results to `tests/reference/campaign/`; until that lands, treat
+the table as a historical record, not as a rerunnable gate.
+
 | Check | Reference | Scope | Result |
 |---|---|---|---|
 | Cell, volume, density, atom count | gemmi 0.7.5 | 72 CIF | volume exact; 69 density exact; MIL-100/101 differ by `1e-7` (atomic-weight rounding); UiO-66 clamps occupancies above one |
@@ -277,7 +285,7 @@ are listed at the end of this section.
 | Real DFTB+ 25.1 | methane with `mio-1-1` | 1 molecule | generated input runs; energy `-87.774977538 eV`, max force `0.015703 eV/A`, matching `detailed.out` |
 | Real phonopy 4.10 | diamond Si, 3x3x3 UFF supercell | 1 material | Gamma optical mode `749.212 cm^-1` (phonopy) vs `749.213 cm^-1` (`ff vibrations`) |
 | MOFid external | GPL tool, ABAVIJ | 1 framework | tool runs and returns `rtl` topology; xtalforge's subset returns `unknown` and a different linker (documented gap) |
-| RASPA 2.0.50 | Cu-BTC CO2, native example | 1 framework | RASPA `11.21 mol/kg` at 323 K / 10 bar; native GCMC `0.15` molecules/cell (about `0.062 mmol/g`) and nearly pressure-independent (screening heuristic, not parity) |
+| RASPA 2.0.50 | five prepared MOFs with CH4 at 298 K/1 bar; Cu-BTC/CO2 campaign | 5 + 1 frameworks | five unmodified exports exit 0 with zero warnings and match the in-tree isotherm within 2.34 sigma (loading) and 2.32 sigma (energy); the older Cu-BTC/CO2 campaign is retained as a screening report |
 | cargo-deny | advisories, bans, licences, sources | workspace | `advisories ok, bans ok, licenses ok, sources ok` after documenting the unmaintained `chrono` transitive advisory |
 
 The CoRE MOF run used the complete public v2 archive (CC BY 4.0, Zenodo
@@ -298,7 +306,7 @@ The surface suites on the same commit completed with no failures:
 | Python types | `mypy --strict` and `scripts/check-python-stubs.sh` | clean |
 | WASM | `wasm-pack test --node --release` | 58 passed, 0 failed (14 suites) |
 | WASM split tiers | `scripts/build-wasm-packages.sh core symmetry analysis build full` | all five packages load and exercise their tiers; 2051 / 2930 / 3229 / 2469 / 24104 KiB, all under budget |
-| Browser/WASM | `scripts/e2e.sh --skip-build` | 68 passed, 0 failed |
+| Browser/WASM | `scripts/e2e.sh --skip-build` | 74 passed, 0 failed |
 | Dependency audit | `cargo deny check` | advisories, bans, licences and sources OK after the documented `chrono` ignore |
 | Benchmarks | `scripts/check-bench.sh --reps 1` | baseline regenerated on this CPU; all seven rows within 5 % and the gate passes |
 | Docs | `npm run docs:build` | clean |
@@ -352,8 +360,10 @@ The campaign found two real defects, both fixed in this change:
 
 It also corrected an **audit reference defect**: the PXRD reference omitted
 Debye-Waller factors, so TiO2 (which has anisotropic `U_ij`) differed by 2.1
-percentage points. The reference now applies the CIF `U_ij` in the crystal
-basis, and the TiO2 intensity matches the WASM output.
+percentage points. The reference now applies the CIF `U_ij` with the
+reciprocal cell lengths and site-symmetry projection/rotation of the P1
+images (the cctbx convention, made exact in Tasks 24.5.2/24.5.11), and the
+TiO2 intensity matches the WASM output.
 
 The real-engine work found a third defect: the DFTB+ writer produced an
 invalid inline `GenFormat` block (missing species line, origin and cell
@@ -362,17 +372,21 @@ vectors) and never requested forces. The writer now emits a standalone
 `Analysis { PrintForces = Yes }`. A real DFTB+ 25.1 methane run parses to
 `-87.774977538 eV` and `0.015703 eV/A`, matching its own `detailed.out`.
 
-The campaign also measured two gaps that are **not** fixed in this change:
-the native GCMC is a pressure-insensitive screening heuristic (`0.15`
-molecules/cell, about `0.062 mmol/g`, on HKUST-1 vs RASPA's `11.21 mol/kg`
-at 323 K/10 bar), and the
-MOFid subset does not reproduce the external `rtl`/pyridine-carboxylate
-decomposition on ABAVIJ. Both are recorded in the algorithm pages rather than
-presented as parity.
+The campaign also recorded two gaps that are **not** presented as parity:
+the native GCMC still lacks Ewald electrostatics and Peng-Robinson fugacity,
+and the MOFid subset does not reproduce the external
+`rtl`/pyridine-carboxylate decomposition on ABAVIJ. Task 24.9.4 now validates
+the exported CH4 isotherms on five MOFs against unmodified RASPA 2.0.50 runs;
+the charged-guest and MOFid comparisons remain open and are recorded in the
+algorithm pages.
 
-The native porosity check is not a pass/fail parity test: `pore_limiting_diameter`
-is a voxel percolation threshold, not Zeo++'s free-sphere diameter. The
-analysis page records the measured values and the distinction.
+The native porosity fields now separate the two definitions: `pld`/`pld_voxel`
+remains a voxel percolation threshold, while `di`, `df` and `dif` come from the
+periodic radical Voronoi network and match Zeo++ 0.3 `-res` `D_i`, `D_f` and
+`D_if` within 1.4e-5 A on the five committed frameworks (0.05 A tolerance).
+Accessible surface area and volume are still voxel counts; the analysis page
+records the remaining Monte-Carlo ASA/AV/POAV work and the 100-framework CoRE
+campaign.
 
 ## Run it
 

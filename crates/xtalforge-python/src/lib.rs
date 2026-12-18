@@ -13,6 +13,7 @@ use pyo3::prelude::*;
 mod agent;
 mod analysis;
 mod classes;
+mod errors;
 mod lebail;
 mod ml;
 mod phase10;
@@ -31,6 +32,7 @@ mod phase9;
 mod phase9_analysis;
 mod phase9_local;
 mod plugins;
+mod progress;
 mod structure;
 mod structures;
 mod symmetry;
@@ -40,13 +42,17 @@ mod workflow_py;
 
 use analysis::{angle, bonds, distance, groups, neighbors, pxrd, ring_paths, rings, torsion};
 use classes::{Lattice, P1Cell, Site};
+pub(crate) use errors::{
+    error_category, invalid_input, map_agent_error, map_error, map_ff_error, map_mof_error,
+};
 use lebail::powder_lebail;
 use phase3::{
     Document, param_schema, project_pack, project_read, workspace_archive, workspace_open,
     workspace_read_archive, workspace_read_run, workspace_runs, workspace_write_run,
 };
 use phase4::{
-    ff_charges, ff_energy, ff_ir, ff_optimize, ff_prepare, ff_thermo, ff_types, ff_vibrations,
+    ff_charges, ff_energy, ff_ir, ff_optimize, ff_prepare, ff_selection_rules, ff_thermo, ff_types,
+    ff_vibrations,
 };
 use phase5::{
     add_hydrogens, net_invariants, net_overlay, porosity, rcsr_names, zeo_parse, zeo_run,
@@ -65,12 +71,12 @@ use phase9::{
 };
 use phase9_analysis::{
     adsorption_sites, convex_hull, elastic_tensor, eos_fit, interstitials, lattice_matches,
-    orderings, place_molecule, slab_terminations, special_quasirandom, stack_slabs, substitutions,
-    unique_miller_indices, vacancies, wulff,
+    multicomponent_sqs, orderings, place_molecule, slab_terminations, special_quasirandom,
+    stack_slabs, substitutions, unique_miller_indices, vacancies, wulff,
 };
 use phase9_local::{
     bond_valence_sums, coordination, fingerprint_similarity, oxidation_states, radial_distribution,
-    structure_fingerprint, voronoi,
+    radical_voronoi, structure_fingerprint, voronoi,
 };
 use phase10::{
     mof_charge_balance, mof_check, mof_deconstruct, mof_deduplicate, mof_defects, mof_descriptors,
@@ -92,7 +98,7 @@ use symmetry::{
 };
 use symmetry_analysis::{
     band_path, brillouin_zone, change_setting, detect_layer_symmetry, detect_magnetic_symmetry,
-    diagnose, molecular_point_group, primitive_cell, reduce_structure, standardize,
+    diagnose, molecular_point_group, primitive_cell, reduce_structure, spacegroup, standardize,
     tolerance_ladder, wyckoff_assignments,
 };
 use view::{mesh_gltf, mesh_obj, mesh_stl, scene_data, scene_summary};
@@ -110,7 +116,6 @@ create_exception!(
     "A geometry or value does not satisfy the API preconditions."
 );
 
-/// Version of the workspace.
 #[pyfunction]
 fn version() -> &'static str {
     xtalforge::core::version()
@@ -129,56 +134,6 @@ fn set_threads(threads: usize) -> PyResult<bool> {
         // report that the pool is installed instead of failing the caller.
         Err(_) => Ok(true),
     }
-}
-
-/// Machine-readable category for a stable error code.
-#[pyfunction]
-fn error_category(code: &str) -> &'static str {
-    match code {
-        "invalid_input" | "invalid_argument" | "unknown_verb" | "unknown_document"
-        | "no_document" | "io" | "typing" | "unknown_element" | "unknown_type" | "topology"
-        | "unknown_calculator" | "unknown_topology" | "unknown_block" => "input",
-        "limit_exceeded" => "limit",
-        "quantum" => "engine",
-        "unsupported" => "unsupported",
-        _ => "internal",
-    }
-}
-
-fn map_error(error: xtalforge::core::Error) -> PyErr {
-    let args = (error.code(), error.message());
-    match error {
-        xtalforge::core::Error::InvalidInput(_) => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-fn map_mof_error(error: xtalforge::mof::Error) -> PyErr {
-    let args = (error.code(), error.message());
-    match error {
-        xtalforge::mof::Error::InvalidInput(_) => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-fn map_agent_error(error: xtalforge::agent::Error) -> PyErr {
-    let args = (error.code(), error.to_string());
-    match error {
-        xtalforge::agent::Error::Argument { .. } => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-fn map_ff_error(error: xtalforge::ff::Error) -> PyErr {
-    let args = (error.code(), error.message());
-    match error {
-        xtalforge::ff::Error::InvalidInput(_) => InputError::new_err(args),
-        _ => XtalforgeError::new_err(args),
-    }
-}
-
-pub(crate) fn invalid_input(message: impl Into<String>) -> PyErr {
-    InputError::new_err(("invalid_input", message.into()))
 }
 
 /// Volume of a cell in cubic Angstrom.
@@ -361,6 +316,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(brillouin_zone, module)?)?;
     module.add_function(wrap_pyfunction!(tolerance_ladder, module)?)?;
     module.add_function(wrap_pyfunction!(diagnose, module)?)?;
+    module.add_function(wrap_pyfunction!(spacegroup, module)?)?;
     module.add_function(wrap_pyfunction!(detect_layer_symmetry, module)?)?;
     module.add_function(wrap_pyfunction!(detect_magnetic_symmetry, module)?)?;
     module.add_function(wrap_pyfunction!(change_setting, module)?)?;
@@ -390,6 +346,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ff_charges, module)?)?;
     module.add_function(wrap_pyfunction!(ff_vibrations, module)?)?;
     module.add_function(wrap_pyfunction!(ff_ir, module)?)?;
+    module.add_function(wrap_pyfunction!(ff_selection_rules, module)?)?;
     module.add_function(wrap_pyfunction!(ff_thermo, module)?)?;
     module.add_function(wrap_pyfunction!(ff_types, module)?)?;
     module.add_function(wrap_pyfunction!(ff_prepare, module)?)?;
@@ -430,6 +387,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(interpolate, module)?)?;
     module.add_function(wrap_pyfunction!(optimal_supercell, module)?)?;
     module.add_function(wrap_pyfunction!(voronoi, module)?)?;
+    module.add_function(wrap_pyfunction!(radical_voronoi, module)?)?;
     module.add_function(wrap_pyfunction!(coordination, module)?)?;
     module.add_function(wrap_pyfunction!(bond_valence_sums, module)?)?;
     module.add_function(wrap_pyfunction!(oxidation_states, module)?)?;
@@ -446,6 +404,7 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(interstitials, module)?)?;
     module.add_function(wrap_pyfunction!(orderings, module)?)?;
     module.add_function(wrap_pyfunction!(special_quasirandom, module)?)?;
+    module.add_function(wrap_pyfunction!(multicomponent_sqs, module)?)?;
     module.add_function(wrap_pyfunction!(lattice_matches, module)?)?;
     module.add_function(wrap_pyfunction!(stack_slabs, module)?)?;
     module.add_function(wrap_pyfunction!(elastic_tensor, module)?)?;
@@ -476,7 +435,6 @@ fn _xtalforge(module: &Bound<'_, PyModule>) -> PyResult<()> {
     phase19::register(module)?;
     phase20::register(module)?;
     phase21::register(module)?;
-
     module.add_function(wrap_pyfunction!(mof_read_database, module)?)?;
     module.add_function(wrap_pyfunction!(mof_screen, module)?)?;
     module.add_function(wrap_pyfunction!(mof_deduplicate, module)?)?;

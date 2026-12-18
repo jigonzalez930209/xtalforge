@@ -6,20 +6,22 @@ use serde::{Deserialize, Serialize};
 
 use xtalforge_core::{Error, Lattice, Site, Structure, StructureBuilder};
 
+mod zsl;
+
 /// One lattice match between two 2D cells.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct InterfaceMatch {
-    /// Integer supercell of the film in its own 2D basis.
+    /// Integer transformation of the film supercell in its own 2D basis.
     pub film_matrix: [[i32; 2]; 2],
-    /// Integer supercell of the substrate.
+    /// Integer transformation of the substrate supercell in its own 2D basis.
     pub substrate_matrix: [[i32; 2]; 2],
-    /// Film in-plane vectors in Angstrom.
+    /// Reduced film superlattice vectors in its local 2D plane, in Angstrom.
     pub film_vectors: [[f64; 2]; 2],
-    /// Substrate in-plane vectors in Angstrom.
+    /// Reduced substrate superlattice vectors in its local 2D plane, in Angstrom.
     pub substrate_vectors: [[f64; 2]; 2],
-    /// Maximum relative length mismatch.
+    /// Maximum absolute relative length mismatch, `|s|/|f| - 1`.
     pub strain: f64,
-    /// Angle mismatch in degrees.
+    /// Difference between the reduced cell angles in degrees.
     pub angle_mismatch: f64,
     /// Area of the matched cell in square Angstrom.
     pub area: f64,
@@ -28,35 +30,40 @@ pub struct InterfaceMatch {
 /// Options for [`lattice_matches`].
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct InterfaceOptions {
-    /// Maximum matrix entry.
+    /// Maximum absolute transformation-matrix entry; `0` disables the bound.
     pub max_index: i32,
     /// Maximum area of the matched cell in square Angstrom.
     pub max_area: f64,
-    /// Maximum relative length mismatch.
+    /// Maximum relative area-ratio tolerance for candidate area multiples.
+    pub area_ratio_tolerance: f64,
+    /// Maximum absolute relative length mismatch.
     pub length_tolerance: f64,
-    /// Maximum angle mismatch in degrees.
+    /// Maximum absolute angle mismatch in degrees.
     pub angle_tolerance: f64,
+    /// Maximum absolute relative angle-ratio tolerance.
+    pub angle_ratio_tolerance: f64,
 }
 
 impl Default for InterfaceOptions {
     fn default() -> Self {
         Self {
-            max_index: 3,
-            max_area: 200.0,
-            length_tolerance: 0.05,
+            max_index: 0,
+            max_area: 400.0,
+            area_ratio_tolerance: 0.09,
+            length_tolerance: 0.03,
             angle_tolerance: 5.0,
+            angle_ratio_tolerance: 0.01,
         }
     }
 }
 
-/// A supercell described by its integer matrix and two 2D vectors.
-type Supercell = ([[i32; 2]; 2], [f64; 2], [f64; 2]);
-
 /// Suggests commensurate 2D supercells for a film on a substrate.
 ///
 /// The two in-plane lattice vectors are the first two rows of each lattice.
-/// Matrices with entries up to `max_index` are enumerated, and matches are
-/// ranked by strain and then area.
+/// The Zur and McGill algorithm is enumerated by area multiples, matching
+/// pymatgen's `ZSLGenerator`: candidate supercells are reduced, matched on
+/// length and angle ratios, and returned with their transformation matrices,
+/// reduced vectors, areas and strains.
 ///
 /// # Errors
 ///
@@ -67,76 +74,9 @@ pub fn lattice_matches(
     substrate: &Structure,
     options: &InterfaceOptions,
 ) -> Result<Vec<InterfaceMatch>, Error> {
-    if options.max_index < 1 {
-        return Err(Error::InvalidInput(
-            "the interface matrix bound must be positive".to_owned(),
-        ));
-    }
-    if !options.max_area.is_finite() || options.max_area <= 0.0 {
-        return Err(Error::InvalidInput(
-            "the interface area bound must be positive and finite".to_owned(),
-        ));
-    }
     let film_vectors = in_plane(film.lattice())?;
     let substrate_vectors = in_plane(substrate.lattice())?;
-    let film_cells = supercells(film_vectors, options, options.max_area)?;
-    let substrate_cells = supercells(substrate_vectors, options, options.max_area)?;
-    let mut matches = Vec::new();
-    for (film_matrix, film_u, film_v) in &film_cells {
-        for (substrate_matrix, substrate_u, substrate_v) in &substrate_cells {
-            let length_film = [norm2(*film_u), norm2(*film_v)];
-            let length_substrate = [norm2(*substrate_u), norm2(*substrate_v)];
-            if length_film.iter().any(|value| *value < 1e-6)
-                || length_substrate.iter().any(|value| *value < 1e-6)
-            {
-                continue;
-            }
-            let strain = (0..2)
-                .map(|index| {
-                    ((length_film[index] - length_substrate[index]) / length_substrate[index]).abs()
-                })
-                .fold(0.0_f64, f64::max);
-            if strain > options.length_tolerance {
-                continue;
-            }
-            let angle_film = angle_between(*film_u, *film_v);
-            let angle_substrate = angle_between(*substrate_u, *substrate_v);
-            let angle_mismatch = (angle_film - angle_substrate).abs();
-            if angle_mismatch > options.angle_tolerance {
-                continue;
-            }
-            let area = length_film[0] * length_film[1] * angle_film.to_radians().sin().abs();
-            matches.push(InterfaceMatch {
-                film_matrix: *film_matrix,
-                substrate_matrix: *substrate_matrix,
-                film_vectors: [*film_u, *film_v],
-                substrate_vectors: [*substrate_u, *substrate_v],
-                strain,
-                angle_mismatch,
-                area,
-            });
-        }
-    }
-    matches.sort_by(|first, second| {
-        first
-            .strain
-            .partial_cmp(&second.strain)
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| {
-                first
-                    .area
-                    .partial_cmp(&second.area)
-                    .unwrap_or(std::cmp::Ordering::Equal)
-            })
-            .then_with(|| {
-                (first.film_matrix, first.substrate_matrix)
-                    .cmp(&(second.film_matrix, second.substrate_matrix))
-            })
-    });
-    if matches.len() > 64 {
-        matches.truncate(64);
-    }
-    Ok(matches)
+    zsl::matches(film_vectors, substrate_vectors, options)
 }
 
 /// A stacked film/substrate heterostructure.
@@ -195,89 +135,78 @@ pub fn stack_slabs(
     let substrate_matrix = substrate_p1.lattice.matrix();
     let film_matrix = film_p1.lattice.matrix();
     let normal = substrate_p1.lattice.plane_normal([0.0, 0.0, 1.0])?;
-    let substrate_cart: Vec<[f64; 3]> = substrate_p1
+    let film_normal = film_p1.lattice.plane_normal([0.0, 0.0, 1.0])?;
+    let substrate_coords = substrate_p1
         .atoms
         .iter()
-        .map(|atom| substrate_p1.lattice.to_cart(atom.frac))
-        .collect();
-    let film_cart: Vec<[f64; 3]> = film_p1
+        .map(|atom| {
+            plane_coordinates(
+                &substrate_p1.lattice,
+                substrate_p1.lattice.to_cart(atom.frac),
+                normal,
+            )
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let film_coords = film_p1
         .atoms
         .iter()
-        .map(|atom| film_p1.lattice.to_cart(atom.frac))
-        .collect();
-    let substrate_height = substrate_cart
+        .map(|atom| {
+            plane_coordinates(
+                &film_p1.lattice,
+                film_p1.lattice.to_cart(atom.frac),
+                film_normal,
+            )
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let substrate_min = substrate_coords
         .iter()
-        .map(|point| dot(*point, normal))
-        .fold(f64::NEG_INFINITY, f64::max)
-        - substrate_cart
-            .iter()
-            .map(|point| dot(*point, normal))
-            .fold(f64::INFINITY, f64::min);
-    let film_min = film_cart
-        .iter()
-        .map(|point| dot(*point, normal))
+        .map(|(_, height)| *height)
         .fold(f64::INFINITY, f64::min);
-    let film_max = film_cart
+    let substrate_max = substrate_coords
         .iter()
-        .map(|point| dot(*point, normal))
+        .map(|(_, height)| *height)
         .fold(f64::NEG_INFINITY, f64::max);
-    let film_height = film_max - film_min;
-    let substrate_min = substrate_cart
+    let film_min = film_coords
         .iter()
-        .map(|point| dot(*point, normal))
+        .map(|(_, height)| *height)
         .fold(f64::INFINITY, f64::min);
-    let base = substrate_min;
+    let film_max = film_coords
+        .iter()
+        .map(|(_, height)| *height)
+        .fold(f64::NEG_INFINITY, f64::max);
+    let substrate_height = substrate_max - substrate_min;
+    let film_height = film_max - film_min;
     let total = substrate_height + gap + film_height + vacuum;
-    // Build the combined cell with the substrate in-plane vectors and a
-    // normal whose length is the total height.
-    let in_plane_a = [
-        substrate_matrix[0][0],
-        substrate_matrix[0][1],
-        substrate_matrix[0][2],
-    ];
-    let in_plane_b = [
-        substrate_matrix[1][0],
-        substrate_matrix[1][1],
-        substrate_matrix[1][2],
-    ];
+    if total <= 1e-12 || !total.is_finite() {
+        return Err(Error::InvalidInput(
+            "the stacked cell has no height".to_owned(),
+        ));
+    }
+    let in_plane_a = substrate_matrix[0];
+    let in_plane_b = substrate_matrix[1];
     let c_vector = [normal[0] * total, normal[1] * total, normal[2] * total];
     let lattice = Lattice::new([in_plane_a, in_plane_b, c_vector])?;
-    let inverse = lattice.inverse();
-    let substrate_shift = [
-        shift[0] * in_plane_a[0] + shift[1] * in_plane_b[0],
-        shift[0] * in_plane_a[1] + shift[1] * in_plane_b[1],
-        shift[0] * in_plane_a[2] + shift[1] * in_plane_b[2],
-    ];
     let mut builder = StructureBuilder::new("interface", lattice);
-    for atom in &substrate_p1.atoms {
+    for (atom, (in_plane, height)) in substrate_p1.atoms.iter().zip(&substrate_coords) {
+        let frac = Lattice::wrap([in_plane[0], in_plane[1], (height - substrate_min) / total]);
         builder = builder.site(
-            Site::new(atom.label.clone(), &atom.element, atom.frac)?
-                .with_occupancy(atom.occupancy)?,
+            Site::new(atom.label.clone(), &atom.element, frac)?.with_occupancy(atom.occupancy)?,
         );
     }
     let film_offset = substrate_height + gap;
-    let mut strain = 0.0_f64;
-    for (atom, cart) in film_p1.atoms.iter().zip(&film_cart) {
-        let relative = [
-            cart[0] + substrate_shift[0],
-            cart[1] + substrate_shift[1],
-            cart[2] - film_min + base + film_offset,
-        ];
-        let frac = [
-            relative[0] * inverse[0][0] + relative[1] * inverse[0][1] + relative[2] * inverse[0][2],
-            relative[0] * inverse[1][0] + relative[1] * inverse[1][1] + relative[2] * inverse[1][2],
-            relative[0] * inverse[2][0] + relative[1] * inverse[2][1] + relative[2] * inverse[2][2],
-        ];
+    for (atom, (in_plane, height)) in film_p1.atoms.iter().zip(&film_coords) {
+        let frac = Lattice::wrap([
+            in_plane[0] + shift[0],
+            in_plane[1] + shift[1],
+            (film_offset + (height - film_min)) / total,
+        ]);
         builder = builder.site(
-            Site::new(atom.label.clone(), &atom.element, Lattice::wrap(frac))?
-                .with_occupancy(atom.occupancy)?,
+            Site::new(atom.label.clone(), &atom.element, frac)?.with_occupancy(atom.occupancy)?,
         );
     }
     let substrate_lengths = [norm3(in_plane_a), norm3(in_plane_b)];
-    let film_lengths = [
-        norm3([film_matrix[0][0], film_matrix[0][1], film_matrix[0][2]]),
-        norm3([film_matrix[1][0], film_matrix[1][1], film_matrix[1][2]]),
-    ];
+    let film_lengths = [norm3(film_matrix[0]), norm3(film_matrix[1])];
+    let mut strain = 0.0_f64;
     for (film_length, substrate_length) in film_lengths.iter().zip(substrate_lengths.iter()) {
         if *substrate_length > 1e-9 {
             strain = strain.max(((film_length - substrate_length) / substrate_length).abs());
@@ -291,11 +220,11 @@ pub fn stack_slabs(
     })
 }
 
-fn in_plane(lattice: &Lattice) -> Result<[[f64; 2]; 2], Error> {
+fn in_plane(lattice: &Lattice) -> Result<[[f64; 3]; 2], Error> {
     let matrix = lattice.matrix();
-    let a = [matrix[0][0], matrix[0][1]];
-    let b = [matrix[1][0], matrix[1][1]];
-    if norm2(a) < 1e-9 || norm2(b) < 1e-9 {
+    let a = matrix[0];
+    let b = matrix[1];
+    if norm3(a) < 1e-9 || norm3(b) < 1e-9 || norm3(cross3(a, b)) < 1e-12 {
         return Err(Error::InvalidInput(
             "the in-plane cell is degenerate".to_owned(),
         ));
@@ -303,72 +232,46 @@ fn in_plane(lattice: &Lattice) -> Result<[[f64; 2]; 2], Error> {
     Ok([a, b])
 }
 
-fn supercells(
-    basis: [[f64; 2]; 2],
-    options: &InterfaceOptions,
-    max_area: f64,
-) -> Result<Vec<Supercell>, Error> {
-    let cell_area = (basis[0][0] * basis[1][1] - basis[0][1] * basis[1][0]).abs();
-    if cell_area < 1e-9 {
+fn plane_coordinates(
+    lattice: &Lattice,
+    point: [f64; 3],
+    normal: [f64; 3],
+) -> Result<([f64; 2], f64), Error> {
+    let matrix = lattice.matrix();
+    let a = matrix[0];
+    let b = matrix[1];
+    let height = dot(point, normal);
+    let plane = [
+        point[0] - normal[0] * height,
+        point[1] - normal[1] * height,
+        point[2] - normal[2] * height,
+    ];
+    let aa = dot(a, a);
+    let ab = dot(a, b);
+    let bb = dot(b, b);
+    let determinant = aa * bb - ab * ab;
+    if determinant.abs() < 1e-18 {
         return Err(Error::InvalidInput(
-            "the in-plane cell has zero area".to_owned(),
+            "the in-plane basis is degenerate".to_owned(),
         ));
     }
-    let limit = options.max_index;
-    let mut result = Vec::new();
-    for i in -limit..=limit {
-        for j in -limit..=limit {
-            let u = [
-                f64::from(i) * basis[0][0] + f64::from(j) * basis[1][0],
-                f64::from(i) * basis[0][1] + f64::from(j) * basis[1][1],
-            ];
-            if norm2(u) < 1e-6 {
-                continue;
-            }
-            for k in -limit..=limit {
-                for l in -limit..=limit {
-                    let determinant = i * l - j * k;
-                    if determinant <= 0 {
-                        continue;
-                    }
-                    if f64::from(determinant) * cell_area > max_area {
-                        continue;
-                    }
-                    let v = [
-                        f64::from(k) * basis[0][0] + f64::from(l) * basis[1][0],
-                        f64::from(k) * basis[0][1] + f64::from(l) * basis[1][1],
-                    ];
-                    if norm2(v) < 1e-6 {
-                        continue;
-                    }
-                    result.push(([[i, j], [k, l]], u, v));
-                }
-            }
-        }
-    }
-    result.sort_by(|first, second| {
-        let area_first = (first.1[0] * first.2[1] - first.1[1] * first.2[0]).abs();
-        let area_second = (second.1[0] * second.2[1] - second.1[1] * second.2[0]).abs();
-        area_first
-            .partial_cmp(&area_second)
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| first.0.cmp(&second.0))
-    });
-    Ok(result)
+    let pa = dot(plane, a);
+    let pb = dot(plane, b);
+    let u = (pa * bb - pb * ab) / determinant;
+    let v = (pb * aa - pa * ab) / determinant;
+    Ok(([u, v], height))
 }
 
-fn angle_between(first: [f64; 2], second: [f64; 2]) -> f64 {
-    let dot = first[0] * second[0] + first[1] * second[1];
-    let cosine = dot / (norm2(first) * norm2(second));
-    cosine.clamp(-1.0, 1.0).acos().to_degrees()
-}
-
-fn norm2(vector: [f64; 2]) -> f64 {
-    (vector[0] * vector[0] + vector[1] * vector[1]).sqrt()
+fn cross3(first: [f64; 3], second: [f64; 3]) -> [f64; 3] {
+    [
+        first[1] * second[2] - first[2] * second[1],
+        first[2] * second[0] - first[0] * second[2],
+        first[0] * second[1] - first[1] * second[0],
+    ]
 }
 
 fn norm3(vector: [f64; 3]) -> f64 {
-    (vector[0] * vector[0] + vector[1] * vector[1] + vector[2] * vector[2]).sqrt()
+    dot(vector, vector).sqrt()
 }
 
 fn dot(first: [f64; 3], second: [f64; 3]) -> f64 {

@@ -1,0 +1,15 @@
+{
+  "description": "failed engine output: a malformed OUTCAR",
+  "args": ["engines", "parse", "vasp-outcar", "bad.out"],
+  "exit_code": 3,
+  "write_file": {
+    "name": "bad.out",
+    "content": "not an outcar\n"
+  },
+  "error": {
+    "category": "engine",
+    "code": "engine_parse",
+    "message": "OUTCAR: invalid input: OUTCAR has no POSITION / TOTAL-FORCE block"
+  },
+  "message_contains": ["OUTCAR has no POSITION / TOTAL-FORCE block"]
+}

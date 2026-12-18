@@ -7,7 +7,7 @@ use crate::feature_commands::{load, parse_numbers};
 use crate::mof_commands::{DatabaseAction, ModifyAction};
 use crate::{Cli, CliError, output};
 
-fn emit_json<T: serde::Serialize>(value: &T) -> Result<(), CliError> {
+pub(crate) fn emit_json<T: serde::Serialize>(value: &T) -> Result<(), CliError> {
     let text = serde_json::to_string(value)
         .map_err(|error| CliError::new("json_error", error.to_string()))?;
     println!("{text}");
@@ -146,10 +146,16 @@ pub(crate) fn mofid(cli: &Cli, path: &str) -> Result<(), CliError> {
     }
 }
 
-pub(crate) fn open_metal_sites(cli: &Cli, path: &str) -> Result<(), CliError> {
+pub(crate) fn open_metal_sites(cli: &Cli, path: &str, criterion: &str) -> Result<(), CliError> {
+    let criterion = criterion
+        .parse::<xtalforge::mof::OpenMetalCriterion>()
+        .map_err(|error| CliError::input(error.message()))?;
     let report = xtalforge::mof::open_metal_sites(
         &load(path)?,
-        &xtalforge::mof::OpenMetalOptions::default(),
+        &xtalforge::mof::OpenMetalOptions {
+            criterion,
+            ..xtalforge::mof::OpenMetalOptions::default()
+        },
     )
     .map_err(CliError::core)?;
     if cli.json {
@@ -197,34 +203,6 @@ pub(crate) fn descriptors(cli: &Cli, path: &str) -> Result<(), CliError> {
                 linker.formula, linker.connections, linker.span, linker.groups
             );
         }
-        Ok(())
-    }
-}
-
-pub(crate) fn pores(cli: &Cli, path: &str, spacing: f64, probe: f64) -> Result<(), CliError> {
-    let report = xtalforge::mof::pore_descriptors(
-        &load(path)?,
-        &xtalforge::mof::PoreOptions {
-            spacing,
-            probe_radius: probe,
-            channel_probe: probe,
-        },
-    )
-    .map_err(CliError::core)?;
-    if cli.json {
-        emit_json(&report)
-    } else {
-        let pores = &report.descriptors;
-        println!(
-            "PLD={:.3} LCD={:.3} ASA={:.3} m2/g ({:.3} m2/cm3) AV={:.3} VF={:.4} channels={}",
-            pores.pld,
-            pores.lcd,
-            pores.asa_m2_g,
-            pores.asa_m2_cm3,
-            pores.accessible_volume,
-            pores.void_fraction,
-            pores.channel_dimension
-        );
         Ok(())
     }
 }
@@ -415,7 +393,11 @@ pub(crate) fn database(cli: &Cli, action: &DatabaseAction) -> Result<(), CliErro
                 for record in &records {
                     println!(
                         "  {} MOFkey={} PLD={:.3} LCD={:.3} Henry={:?}",
-                        record.id, record.mofkey, record.pores.pld, record.pores.lcd, record.henry
+                        record.id,
+                        record.mofkey,
+                        record.pores.pld_voxel,
+                        record.pores.lcd,
+                        record.henry
                     );
                 }
                 Ok(())

@@ -92,7 +92,7 @@ fn extras(text: &str, result: &mut CalculationResult) -> Result<(), Error> {
             Event::Start { name, attrs, empty } => match name {
                 "calculation" => {
                     let node = xml::read_start(&mut reader, name, attrs, empty)?;
-                    if let Some(rows) = node.varray("magnetization") {
+                    if let Some(rows) = find_varray(&node, "magnetization") {
                         magnetic = Some(
                             rows.iter()
                                 .filter_map(|row| row.first().copied())
@@ -101,6 +101,10 @@ fn extras(text: &str, result: &mut CalculationResult) -> Result<(), Error> {
                     }
                     if let Some(values) = node.find("eigenvalues") {
                         bands = parse_eigenvalues(values).or(bands);
+                    }
+                    if let Some(values) = node.find("dos") {
+                        efermi = efermi_from(values).or(efermi);
+                        dos = parse_dos(values, efermi).or(dos);
                     }
                 }
                 "eigenvalues" => {
@@ -212,18 +216,9 @@ fn efermi_from(node: &Node) -> Option<f64> {
 
 fn parse_eigenvalues(node: &Node) -> Option<BandData> {
     let array = node.child("array").unwrap_or(node);
-    let sets: Vec<&Node> = array.children_named("set").collect();
-    let spin_resolved = sets
-        .first()
-        .and_then(|set| set.attr("comment"))
-        .is_some_and(|comment| comment.starts_with("spin"));
-    let kpoint_sets: Vec<&Node> = if spin_resolved {
-        sets.first()
-            .map(|set| set.children_named("set").collect())
-            .unwrap_or_default()
-    } else {
-        sets
-    };
+    let container = find_spin_set(array).unwrap_or(array);
+    let mut kpoint_sets = Vec::new();
+    collect_leaf_sets(container, &mut kpoint_sets);
     let mut energies = Vec::new();
     let mut occupations = Vec::new();
     for set in kpoint_sets {
@@ -251,10 +246,52 @@ fn parse_eigenvalues(node: &Node) -> Option<BandData> {
     })
 }
 
+fn find_spin_set(node: &Node) -> Option<&Node> {
+    if node.name == "set"
+        && node
+            .attr("comment")
+            .is_some_and(|comment| comment.starts_with("spin"))
+    {
+        return Some(node);
+    }
+    node.children.iter().find_map(find_spin_set)
+}
+
+fn collect_leaf_sets<'a>(node: &'a Node, output: &mut Vec<&'a Node>) {
+    let has_row = node.children.iter().any(|child| child.name == "r");
+    let has_set = node.children.iter().any(|child| child.name == "set");
+    if node.name == "set" && has_row && !has_set {
+        output.push(node);
+        return;
+    }
+    for child in &node.children {
+        if child.name == "set" {
+            collect_leaf_sets(child, output);
+        }
+    }
+}
+
+fn find_varray(node: &Node, name: &str) -> Option<Vec<Vec<f64>>> {
+    if node.name == "varray" && node.attr("name") == Some(name) {
+        return Some(node.children_named("v").map(|row| row.numbers()).collect());
+    }
+    node.children
+        .iter()
+        .find_map(|child| find_varray(child, name))
+}
+
 fn parse_dos(node: &Node, fermi: Option<f64>) -> Option<DosData> {
     let total = node.child("total")?;
     let array = total.child("array")?;
-    let sets: Vec<&Node> = array.children_named("set").collect();
+    let mut sets = Vec::new();
+    collect_leaf_sets(array, &mut sets);
+    if sets.is_empty() {
+        let direct: Vec<&Node> = array
+            .children_named("set")
+            .filter(|set| set.children_named("r").next().is_some())
+            .collect();
+        sets = direct;
+    }
     let mut energies = Vec::new();
     let mut first = Vec::new();
     let mut first_integrated = Vec::new();
@@ -300,12 +337,11 @@ fn parse_dos(node: &Node, fermi: Option<f64>) -> Option<DosData> {
     } else {
         first_integrated
     };
-    let mut channels = Vec::new();
+    let mut channels = vec![DosChannel {
+        label: "spin_up".to_owned(),
+        values: first,
+    }];
     if spin {
-        channels.push(DosChannel {
-            label: "spin_up".to_owned(),
-            values: first,
-        });
         channels.push(DosChannel {
             label: "spin_down".to_owned(),
             values: second,

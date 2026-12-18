@@ -62,19 +62,44 @@ pub fn mof_deconstruct(text: &str, format_hint: &str) -> Result<String, JsValue>
     json(&xtalforge::mof::deconstruct(&load(text, format_hint)?).map_err(to_js_error)?)
 }
 
-/// MOFid and MOFkey as JSON.
+/// MOFid and MOFkey as JSON (deterministic subset, not the reference MOFid tool).
 #[wasm_bindgen]
 pub fn mof_mofid(text: &str, format_hint: &str) -> Result<String, JsValue> {
     json(&xtalforge::mof::mofid(&load(text, format_hint)?).map_err(to_js_error)?)
 }
 
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+struct OpenMetalSiteOptions {
+    criterion: String,
+}
+
 /// Open metal sites as JSON.
+///
+/// The optional options JSON accepts `{"criterion":"voronoi"}` (default) or
+/// `{"criterion":"core"}` for the CoRE MOF 2019 criterion.
 #[wasm_bindgen]
-pub fn mof_open_metal_sites(text: &str, format_hint: &str) -> Result<String, JsValue> {
+pub fn mof_open_metal_sites(
+    text: &str,
+    format_hint: &str,
+    options_json: &str,
+) -> Result<String, JsValue> {
+    let options: OpenMetalSiteOptions = options(options_json)?;
+    let criterion = if options.criterion.trim().is_empty() {
+        xtalforge::mof::OpenMetalCriterion::default()
+    } else {
+        options
+            .criterion
+            .parse::<xtalforge::mof::OpenMetalCriterion>()
+            .map_err(to_js_error)?
+    };
     json(
         &xtalforge::mof::open_metal_sites(
             &load(text, format_hint)?,
-            &xtalforge::mof::OpenMetalOptions::default(),
+            &xtalforge::mof::OpenMetalOptions {
+                criterion,
+                ..xtalforge::mof::OpenMetalOptions::default()
+            },
         )
         .map_err(to_js_error)?,
     )
@@ -91,6 +116,7 @@ pub fn mof_descriptors(text: &str, format_hint: &str) -> Result<String, JsValue>
 struct PoreOptions {
     spacing: f64,
     probe: f64,
+    zeo_radii: bool,
 }
 
 /// Pore descriptors as JSON.
@@ -110,6 +136,7 @@ pub fn mof_pores(text: &str, format_hint: &str, options_json: &str) -> Result<St
             } else {
                 1.2
             },
+            zeo_radii: options.zeo_radii,
             channel_probe: if options.probe > 0.0 {
                 options.probe
             } else {
@@ -182,7 +209,7 @@ struct GcmcOptions {
     seed: u64,
 }
 
-/// GCMC isotherm as JSON.
+/// GCMC screening estimate as JSON (Henry/Langmuir, not RASPA parity).
 #[wasm_bindgen]
 pub fn mof_gcmc(text: &str, format_hint: &str, options_json: &str) -> Result<String, JsValue> {
     let options: GcmcOptions = options(options_json)?;
@@ -263,7 +290,7 @@ struct RaspaOptions {
     pressure: f64,
 }
 
-/// RASPA input set as JSON.
+/// RASPA input skeleton as JSON (runnability not yet validated).
 #[wasm_bindgen]
 pub fn mof_raspa(text: &str, format_hint: &str, options_json: &str) -> Result<String, JsValue> {
     let options: RaspaOptions = options(options_json)?;

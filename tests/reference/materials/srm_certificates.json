@@ -1,0 +1,93 @@
+{
+  "generator": "scripts/reference/materials/measured_sources.py",
+  "tool_versions": {
+    "gsas-ii": "5.11.2",
+    "nist-isodb": "SRD-205",
+    "nist-srm": "640f, 660c, 676a",
+    "xtalforge": "1.14.2"
+  },
+  "command": "python scripts/reference/materials/measured_sources.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "two_theta_degrees": 0.0001
+  },
+  "cases": [
+    {
+      "id": "SRM 640f",
+      "material": "Si",
+      "certificate_url": "https://tsapps.nist.gov/srmext/certificates/archives/640f.pdf",
+      "certificate_date": "2019-02-26",
+      "temperature_C": 22.5,
+      "wavelength_A": 1.5405929,
+      "cell": [
+        5.431144,
+        5.431144,
+        5.431144,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "uncertainty_A": [
+        8e-06,
+        8e-06,
+        8e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "Certified lattice parameter 0.5431144(80) nm at 22.5 C."
+    },
+    {
+      "id": "SRM 660c",
+      "material": "LaB6",
+      "certificate_url": "https://tsapps.nist.gov/srmext/certificates/660c.pdf",
+      "certificate_date": "2015-10-29",
+      "temperature_C": 22.5,
+      "wavelength_A": 1.5405929,
+      "cell": [
+        4.156826,
+        4.156826,
+        4.156826,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "uncertainty_A": [
+        8e-06,
+        8e-06,
+        8e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "Certified lattice parameter 0.4156826(80) nm at 22.5 C."
+    },
+    {
+      "id": "SRM 676a",
+      "material": "Al2O3",
+      "certificate_url": "https://tsapps.nist.gov/srmext/certificates/676a.pdf",
+      "certificate_date": "2015-11-04",
+      "temperature_C": 22.5,
+      "wavelength_A": 1.5405929,
+      "cell": [
+        4.759355,
+        4.759355,
+        12.99231,
+        90.0,
+        90.0,
+        120.0
+      ],
+      "uncertainty_A": [
+        8e-05,
+        8e-05,
+        0.00015,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "Certified hexagonal a=0.4759355(80) nm and c=1.299231(150) nm at 22.5 C."
+    }
+  ]
+}

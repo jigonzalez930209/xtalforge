@@ -2,23 +2,30 @@
 
 use wasm_bindgen::prelude::*;
 
-use xtalforge::ff::Calculator;
-
 use crate::common::{parse_any, set, summary_object, to_js_error};
 
-fn calculator() -> Result<xtalforge::ff::UffCalculator, JsValue> {
-    xtalforge::ff::UffCalculator::with_defaults().map_err(ff_error)
+pub(crate) fn calculator(
+    engine: Option<&str>,
+) -> Result<Box<dyn xtalforge::ff::Calculator>, JsValue> {
+    let registry = xtalforge::ff::CalculatorRegistry::builtin();
+    let name = engine.unwrap_or("uff").trim().to_ascii_lowercase();
+    registry
+        .build(&name, &xtalforge::ff::CalculatorOptions::default())
+        .map_err(ff_error)
 }
 
-/// Returns the UFF energy in eV.
+/// Returns the energy in eV from a registered calculator.
 ///
 /// # Errors
 ///
-/// Returns a JavaScript `Error` for invalid text or typing.
+/// Returns a JavaScript `Error` for invalid text, an unknown calculator or a
+/// typing failure.
 #[wasm_bindgen]
-pub fn ff_energy(text: &str) -> Result<f64, JsValue> {
+pub fn ff_energy(text: &str, engine: Option<String>) -> Result<f64, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
-    calculator()?.energy(&structure).map_err(ff_error)
+    calculator(engine.as_deref())?
+        .energy(&structure)
+        .map_err(ff_error)
 }
 
 /// Relaxes a structure and returns summary fields.
@@ -33,6 +40,7 @@ pub fn ff_optimize_info(
     max_steps: usize,
     force_tolerance: f64,
     cell: bool,
+    engine: Option<String>,
 ) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
     let minimizer = match minimizer {
@@ -50,8 +58,13 @@ pub fn ff_optimize_info(
         cell,
         ..Default::default()
     };
-    let result = xtalforge::ff::minimize(&calculator()?, &structure, &options, minimizer)
-        .map_err(ff_error)?;
+    let result = xtalforge::ff::minimize(
+        &*calculator(engine.as_deref())?,
+        &structure,
+        &options,
+        minimizer,
+    )
+    .map_err(ff_error)?;
     let object = summary_object(&result.structure)?;
     let object: js_sys::Object = object.unchecked_into();
     set(&object, "energy", JsValue::from_f64(result.energy));
@@ -73,6 +86,7 @@ pub fn ff_optimize_text(
     max_steps: usize,
     force_tolerance: f64,
     cell: bool,
+    engine: Option<String>,
 ) -> Result<String, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
     let minimizer = match minimizer {
@@ -90,8 +104,13 @@ pub fn ff_optimize_text(
         cell,
         ..Default::default()
     };
-    let result = xtalforge::ff::minimize(&calculator()?, &structure, &options, minimizer)
-        .map_err(ff_error)?;
+    let result = xtalforge::ff::minimize(
+        &*calculator(engine.as_deref())?,
+        &structure,
+        &options,
+        minimizer,
+    )
+    .map_err(ff_error)?;
     xtalforge::io::write_cif(&result.structure).map_err(to_js_error)
 }
 
@@ -103,9 +122,15 @@ pub fn ff_optimize_text(
 #[wasm_bindgen]
 pub fn ff_charges_info(text: &str, method: &str, total_charge: f64) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
-    let options = xtalforge::ff::ChargeOptions {
-        total_charge,
-        ..Default::default()
+    let options = match method {
+        "eqeq" => xtalforge::ff::ChargeOptions {
+            total_charge,
+            ..xtalforge::ff::ChargeOptions::eqeq()
+        },
+        _ => xtalforge::ff::ChargeOptions {
+            total_charge,
+            ..Default::default()
+        },
     };
     let charges = match method {
         "qeq" => xtalforge::ff::qeq_charges(&structure, &options),
@@ -133,9 +158,10 @@ pub fn ff_charges_info(text: &str, method: &str, total_charge: f64) -> Result<Js
     Ok(object.into())
 }
 
-fn p1_modes(
+pub(crate) fn p1_modes(
     text: &str,
     step: f64,
+    engine: Option<&str>,
 ) -> Result<(xtalforge::core::Structure, xtalforge::ff::VibrationalModes), JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
     let p1 = xtalforge::symmetry::to_p1(&structure).map_err(to_js_error)?;
@@ -143,7 +169,7 @@ fn p1_modes(
         step,
         ..Default::default()
     };
-    let matrix = xtalforge::ff::hessian(&calculator()?, &p1, &options).map_err(ff_error)?;
+    let matrix = xtalforge::ff::hessian(&*calculator(engine)?, &p1, &options).map_err(ff_error)?;
     let modes = xtalforge::ff::vibrational_modes(&matrix, &p1, &options).map_err(ff_error)?;
     Ok((p1, modes))
 }
@@ -154,8 +180,12 @@ fn p1_modes(
 ///
 /// Returns a JavaScript `Error` for invalid text or a failed Hessian.
 #[wasm_bindgen]
-pub fn ff_vibrations_info(text: &str, step: f64) -> Result<JsValue, JsValue> {
-    let (_, modes) = p1_modes(text, step)?;
+pub fn ff_vibrations_info(
+    text: &str,
+    step: f64,
+    engine: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let (_, modes) = p1_modes(text, step, engine.as_deref())?;
     let frequencies = js_sys::Array::new();
     for frequency in &modes.frequencies {
         frequencies.push(&JsValue::from_f64(*frequency));
@@ -181,8 +211,8 @@ pub fn ff_vibrations_info(text: &str, step: f64) -> Result<JsValue, JsValue> {
 ///
 /// Returns a JavaScript `Error` for invalid text or a failed Hessian.
 #[wasm_bindgen]
-pub fn ff_ir_info(text: &str, fwhm: f64) -> Result<JsValue, JsValue> {
-    let (p1, modes) = p1_modes(text, 0.005)?;
+pub fn ff_ir_info(text: &str, fwhm: f64, engine: Option<String>) -> Result<JsValue, JsValue> {
+    let (p1, modes) = p1_modes(text, 0.005, engine.as_deref())?;
     let spectrum = xtalforge::ff::ir_spectrum(
         &p1,
         &modes,
@@ -213,14 +243,72 @@ pub fn ff_ir_info(text: &str, fwhm: f64) -> Result<JsValue, JsValue> {
     Ok(object.into())
 }
 
+/// Returns the IR/Raman selection rules from the molecular point group.
+///
+/// # Errors
+///
+/// Returns a JavaScript `Error` for invalid text, a failed Hessian or an
+/// unsupported point group.
+#[wasm_bindgen]
+pub fn ff_selection_rules_info(
+    text: &str,
+    tolerance: f64,
+    engine: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let (p1, modes) = p1_modes(text, 0.005, engine.as_deref())?;
+    let rules = xtalforge::ff::selection_rules(&p1, &modes, tolerance).map_err(ff_error)?;
+    let object = js_sys::Object::new();
+    set(
+        &object,
+        "point_group",
+        JsValue::from_str(&rules.point_group),
+    );
+    set(&object, "order", JsValue::from_f64(rules.order as f64));
+    set(
+        &object,
+        "has_inversion",
+        JsValue::from_bool(rules.has_inversion),
+    );
+    set(
+        &object,
+        "ir_active",
+        JsValue::from_f64(rules.ir_active as f64),
+    );
+    set(
+        &object,
+        "raman_active",
+        JsValue::from_f64(rules.raman_active as f64),
+    );
+    set(
+        &object,
+        "mutual_exclusion",
+        JsValue::from_bool(rules.mutual_exclusion),
+    );
+    let activities = js_sys::Array::new();
+    for activity in &rules.activities {
+        let item = js_sys::Object::new();
+        set(&item, "mode", JsValue::from_f64(activity.mode as f64));
+        set(&item, "ir", JsValue::from_bool(activity.ir));
+        set(&item, "raman", JsValue::from_bool(activity.raman));
+        activities.push(&item.into());
+    }
+    set(&object, "activities", activities.into());
+    Ok(object.into())
+}
+
 /// Returns harmonic thermochemistry.
 ///
 /// # Errors
 ///
 /// Returns a JavaScript `Error` for invalid text or a failed Hessian.
 #[wasm_bindgen]
-pub fn ff_thermo_info(text: &str, temperature: f64, pressure: f64) -> Result<JsValue, JsValue> {
-    let (_, modes) = p1_modes(text, 0.005)?;
+pub fn ff_thermo_info(
+    text: &str,
+    temperature: f64,
+    pressure: f64,
+    engine: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let (_, modes) = p1_modes(text, 0.005, engine.as_deref())?;
     let result = xtalforge::ff::thermochemistry(
         &modes.frequencies,
         &xtalforge::ff::ThermoOptions {
@@ -258,7 +346,7 @@ pub fn ff_types_info(text: &str) -> Result<js_sys::Array, JsValue> {
     Ok(array)
 }
 
-fn ff_error(error: xtalforge::ff::Error) -> JsValue {
+pub(crate) fn ff_error(error: xtalforge::ff::Error) -> JsValue {
     let value = js_sys::Object::new();
     let _ = js_sys::Reflect::set(
         &value,
@@ -292,6 +380,7 @@ pub fn ff_prepare_info(
     check_charge_balance: Option<bool>,
     hydrogens: Option<bool>,
     check_close_contacts: Option<bool>,
+    engine: Option<String>,
 ) -> Result<JsValue, JsValue> {
     let structure = parse_any(text).map_err(to_js_error)?;
     let options = xtalforge::ff::PrepareOptions {
@@ -307,7 +396,8 @@ pub fn ff_prepare_info(
         check_close_contacts: check_close_contacts.unwrap_or(false),
         ..Default::default()
     };
-    let report = xtalforge::ff::prepare(&calculator()?, &structure, &options).map_err(ff_error)?;
+    let report = xtalforge::ff::prepare(&*calculator(engine.as_deref())?, &structure, &options)
+        .map_err(ff_error)?;
     let object = js_sys::Object::new();
     set(&object, "energy", JsValue::from_f64(report.energy));
     set(

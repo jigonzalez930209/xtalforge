@@ -39,7 +39,7 @@ pub fn read_gen(text: &str) -> Result<Structure, Error> {
             "the .gen species line is empty".to_owned(),
         ));
     }
-    let mut points = Vec::with_capacity(count);
+    let mut points = Vec::with_capacity(count.min(rows.len()));
     for index in 0..count {
         let line = rows
             .get(2 + index)

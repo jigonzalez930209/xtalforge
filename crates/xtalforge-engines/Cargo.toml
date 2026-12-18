@@ -34,3 +34,7 @@ workspace = true
 
 [package.metadata.docs.rs]
 all-features = true
+
+[dev-dependencies]
+flate2 = { workspace = true }
+xtalforge-testkit = { workspace = true }

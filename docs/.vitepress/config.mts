@@ -30,6 +30,8 @@ const roadmapItems = [
   { text: 'Phase 20 — Structure generation and search', link: '/roadmap/phase-20-generation' },
   { text: 'Phase 21 — ML-ready data and inference', link: '/roadmap/phase-21-ml' },
   { text: 'Phase 22 — 2.0 redesign and freeze', link: '/roadmap/phase-22-v2' },
+  { text: 'Phase 23 — Road to 2.0', link: '/roadmap/phase-23-road-to-2' },
+  { text: 'Phase 24 — Strict validation', link: '/roadmap/phase-24-validation' },
 ]
 
 export default defineConfig({
@@ -97,6 +99,7 @@ export default defineConfig({
             { text: 'Introduction', link: '/guide/' },
             { text: 'Quick start', link: '/guide/quickstart' },
             { text: 'Performance', link: '/guide/performance' },
+            { text: 'Resource guard', link: '/guide/resource-guard' },
             { text: 'Concepts', link: '/guide/concepts' },
             { text: 'File formats', link: '/guide/formats' },
             { text: 'From ASE', link: '/guide/from-ase' },
@@ -115,6 +118,8 @@ export default defineConfig({
             { text: 'Deprecation policy', link: '/guide/deprecation' },
             { text: 'End-to-end audit', link: '/guide/audit' },
             { text: 'Validation campaign', link: '/guide/validation-campaign' },
+            { text: 'Validation matrix', link: '/guide/validation-matrix' },
+            { text: 'Validation report', link: '/guide/validation-report' },
             { text: 'Contributing', link: '/guide/contributing' },
             { text: 'Cargo features', link: '/guide/features' },
             { text: 'Data bundles', link: '/guide/data' },
@@ -246,6 +251,7 @@ export default defineConfig({
             { text: 'Cell volume', link: '/demos/cell-volume' },
             { text: 'CIF inspector', link: '/demos/cif-inspector' },
             { text: 'Structure editor', link: '/demos/editor' },
+            { text: 'Powder pipeline', link: '/demos/powder' },
           ],
         },
       ],

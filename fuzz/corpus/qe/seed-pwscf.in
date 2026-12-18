@@ -1,0 +1,19 @@
+&CONTROL
+ calculation = 'scf'
+/
+&SYSTEM
+ ibrav = 0
+ nat = 1
+ ntyp = 1
+ ecutwfc = 30
+/
+&ELECTRONS
+/
+ATOMIC_SPECIES
+Si 28.0855 Si.UPF
+CELL_PARAMETERS angstrom
+5.43 0 0
+0 5.43 0
+0 0 5.43
+ATOMIC_POSITIONS crystal
+Si 0 0 0

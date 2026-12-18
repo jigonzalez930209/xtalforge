@@ -1,0 +1,2959 @@
+{
+  "generator": "scripts/reference/symmetry/cryst_subgroups.py",
+  "tool_versions": {
+    "cryst": "4.1.30",
+    "gap": "4.15.1"
+  },
+  "command": "python scripts/reference/symmetry/cryst_subgroups.py",
+  "inputs": [],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "index_exact": 0.5
+  },
+  "cases": [
+    {
+      "number": 1,
+      "maximal_translationengleiche_indices": [],
+      "maximal_klassengleiche_counts": {
+        "2": 7,
+        "3": 13
+      }
+    },
+    {
+      "number": 2,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 14,
+        "3": 13
+      }
+    },
+    {
+      "number": 3,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 14,
+        "3": 5
+      }
+    },
+    {
+      "number": 4,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 5
+      }
+    },
+    {
+      "number": 5,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 5
+      }
+    },
+    {
+      "number": 6,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 14,
+        "3": 5
+      }
+    },
+    {
+      "number": 7,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 5
+      }
+    },
+    {
+      "number": 8,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 5
+      }
+    },
+    {
+      "number": 9,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 5
+      }
+    },
+    {
+      "number": 10,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 28,
+        "3": 5
+      }
+    },
+    {
+      "number": 11,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 5
+      }
+    },
+    {
+      "number": 12,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 5
+      }
+    },
+    {
+      "number": 13,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 5
+      }
+    },
+    {
+      "number": 14,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 5
+      }
+    },
+    {
+      "number": 15,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 5
+      }
+    },
+    {
+      "number": 16,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 28,
+        "3": 3
+      }
+    },
+    {
+      "number": 17,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 18,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 19,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 20,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 21,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 22,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 23,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 24,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 25,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 28,
+        "3": 3
+      }
+    },
+    {
+      "number": 26,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 27,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 28,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 29,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 30,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 31,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 32,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 33,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 34,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 35,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 36,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 37,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 38,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 39,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 40,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 41,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 42,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    {
+      "number": 43,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 44,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 45,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 46,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 3
+      }
+    },
+    {
+      "number": 47,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 56,
+        "3": 3
+      }
+    },
+    {
+      "number": 48,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 49,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 24,
+        "3": 3
+      }
+    },
+    {
+      "number": 50,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 51,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 24,
+        "3": 3
+      }
+    },
+    {
+      "number": 52,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 53,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 54,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 55,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 56,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 57,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 58,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 59,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 60,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 61,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 62,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 63,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 64,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 65,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 24,
+        "3": 3
+      }
+    },
+    {
+      "number": 66,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 67,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 24,
+        "3": 3
+      }
+    },
+    {
+      "number": 68,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 69,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 24,
+        "3": 3
+      }
+    },
+    {
+      "number": 70,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 3
+      }
+    },
+    {
+      "number": 71,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 72,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 73,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 74,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 3
+      }
+    },
+    {
+      "number": 75,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 1
+      }
+    },
+    {
+      "number": 76,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 77,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 1
+      }
+    },
+    {
+      "number": 78,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 79,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 80,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 81,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 6,
+        "3": 1
+      }
+    },
+    {
+      "number": 82,
+      "maximal_translationengleiche_indices": [
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 83,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 1
+      }
+    },
+    {
+      "number": 84,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 85,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 86,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 87,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 88,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 89,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 1
+      }
+    },
+    {
+      "number": 90,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 91,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 92,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 93,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 1
+      }
+    },
+    {
+      "number": 94,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 95,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 96,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 97,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 98,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 99,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 1
+      }
+    },
+    {
+      "number": 100,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 101,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 102,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 103,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 104,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 105,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 106,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 107,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 108,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 109,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 110,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 111,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 1
+      }
+    },
+    {
+      "number": 112,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 113,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 114,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 115,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 12,
+        "3": 1
+      }
+    },
+    {
+      "number": 116,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 117,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 118,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 119,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 120,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 121,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 122,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 123,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 24,
+        "3": 1
+      }
+    },
+    {
+      "number": 124,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 125,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 126,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 127,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 128,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 129,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 130,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 131,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 132,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 133,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 134,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 135,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 136,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 137,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 138,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 139,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 140,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 1
+      }
+    },
+    {
+      "number": 141,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 142,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 143,
+      "maximal_translationengleiche_indices": [
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 12
+      }
+    },
+    {
+      "number": 144,
+      "maximal_translationengleiche_indices": [
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 3
+      }
+    },
+    {
+      "number": 145,
+      "maximal_translationengleiche_indices": [
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 3
+      }
+    },
+    {
+      "number": 146,
+      "maximal_translationengleiche_indices": [
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 3
+      }
+    },
+    {
+      "number": 147,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "number": 148,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 149,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 12
+      }
+    },
+    {
+      "number": 150,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "number": 151,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    {
+      "number": 152,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 153,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    {
+      "number": 154,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 155,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 3
+      }
+    },
+    {
+      "number": 156,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "number": 157,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "number": 158,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 4
+      }
+    },
+    {
+      "number": 159,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 4
+      }
+    },
+    {
+      "number": 160,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 161,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 162,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 4
+      }
+    },
+    {
+      "number": 163,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 4
+      }
+    },
+    {
+      "number": 164,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 2
+      }
+    },
+    {
+      "number": 165,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 166,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 167,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 168,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "number": 169,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 170,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 171,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 172,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 1
+      }
+    },
+    {
+      "number": 173,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 4
+      }
+    },
+    {
+      "number": 174,
+      "maximal_translationengleiche_indices": [
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "number": 175,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 2
+      }
+    },
+    {
+      "number": 176,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 177,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 4
+      }
+    },
+    {
+      "number": 178,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 179,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "number": 180,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 181,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 1
+      }
+    },
+    {
+      "number": 182,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 4
+      }
+    },
+    {
+      "number": 183,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 2
+      }
+    },
+    {
+      "number": 184,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 185,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 186,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 187,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 4
+      }
+    },
+    {
+      "number": 188,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 4
+      }
+    },
+    {
+      "number": 189,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 2
+      }
+    },
+    {
+      "number": 190,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 191,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 8,
+        "3": 2
+      }
+    },
+    {
+      "number": 192,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 193,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 194,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 2
+      }
+    },
+    {
+      "number": 195,
+      "maximal_translationengleiche_indices": [
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 0
+      }
+    },
+    {
+      "number": 196,
+      "maximal_translationengleiche_indices": [
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 197,
+      "maximal_translationengleiche_indices": [
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 0
+      }
+    },
+    {
+      "number": 198,
+      "maximal_translationengleiche_indices": [
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 199,
+      "maximal_translationengleiche_indices": [
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 1,
+        "3": 0
+      }
+    },
+    {
+      "number": 200,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 201,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 202,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 203,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 204,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 205,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 206,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 207,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 208,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 209,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 210,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 211,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 212,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 213,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 214,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 215,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 216,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 217,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 2,
+        "3": 0
+      }
+    },
+    {
+      "number": 218,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 219,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 220,
+      "maximal_translationengleiche_indices": [
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 221,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 0
+      }
+    },
+    {
+      "number": 222,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 223,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 224,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 0
+      }
+    },
+    {
+      "number": 225,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 226,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 227,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 228,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "number": 229,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 4,
+        "3": 0
+      }
+    },
+    {
+      "number": 230,
+      "maximal_translationengleiche_indices": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "maximal_klassengleiche_counts": {
+        "2": 0,
+        "3": 0
+      }
+    }
+  ]
+}

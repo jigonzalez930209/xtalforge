@@ -38,8 +38,10 @@ Gaussian or Lorentzian into `IrSpectrum { points, peaks }`.
 `phonons` with `q_grid = [1, 1, 1]` and `supercell = [1, 1, 1]` uses the
 primitive-cell Hessian. Any other grid builds the supercell, takes the
 finite-difference Hessian there, folds the force constants onto the primitive
-cell with the shortest periodic image, applies the acoustic sum rule and
-diagonalizes the mass-weighted dynamical matrix at every Monkhorst-Pack point.
+cell distributing each block equally over every shortest periodic image under
+the supercell lattice (so even supercells split boundary blocks between
+opposite images), applies the acoustic sum rule and diagonalizes the
+mass-weighted dynamical matrix at every Monkhorst-Pack point.
 The grid q-points are `(n + 1/2) / N - 1/2` per axis, in fractional reciprocal
 coordinates; an explicit `q_path` replaces the grid, which is how the Task 2.10
 band path is sampled. The optional DOS is a Gaussian-smeared histogram normalized to

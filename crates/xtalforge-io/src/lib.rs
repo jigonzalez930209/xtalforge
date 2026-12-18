@@ -57,7 +57,10 @@ pub use dispatch::{read_structure, write_structure};
 pub use gencodec::{read_gen, write_gen};
 pub use grid::Grid3;
 pub use lammps::{read_lammps, write_lammps};
-pub use mcif::{MAGNETIC_OPERATIONS_KEY, MagneticSymOp, read_mcif, read_mcif_block, write_mcif};
+pub use mcif::{
+    MAGNETIC_OPERATIONS_KEY, MagneticSymOp, expand_magnetic_asymmetric_unit, read_mcif,
+    read_mcif_block, read_mcif_expanded, write_mcif,
+};
 pub use mmcif::{read_mmcif, read_mmcif_block};
 pub use mol2::{read_mol2, write_mol2};
 pub use optimade::write_optimade;
@@ -79,7 +82,7 @@ pub use stream::{
 pub use text::{decode_text, read_text};
 pub use trajectory::{
     Frame, Trajectory, XyzIndex, read_geo_end, read_lammps_dump, read_lammps_dump_with_types,
-    read_trajectory, read_trajectory_xyz, read_xdatcar, write_trajectory_xyz,
+    read_trajectory, read_trajectory_xyz, read_xdatcar, write_trajectory_xyz, write_xdatcar,
 };
 pub use vasp::{read_outcar, read_outcar_structure, read_vasprun, read_vasprun_structure};
 pub use xy::{PatternPoint, read_xy, write_xy};

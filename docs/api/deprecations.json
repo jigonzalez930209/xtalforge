@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "removal_version": "2.0.0",
+  "since": "1.15.0",
+  "items": [
+    {
+      "surface": "rust",
+      "old": "UffParams::x1",
+      "replacement": "UffParams::vdw_radius (x1 = 2 * vdw_radius)",
+      "mechanism": "#[deprecated(since = \"1.15.0\")]"
+    },
+    {
+      "surface": "rust",
+      "old": "UffParams::d1",
+      "replacement": "UffParams::vdw_energy",
+      "mechanism": "#[deprecated(since = \"1.15.0\")]"
+    },
+    {
+      "surface": "rust",
+      "old": "UffParams::z1",
+      "replacement": "UffParams::effective_charge",
+      "mechanism": "#[deprecated(since = \"1.15.0\")]"
+    },
+    {
+      "surface": "python",
+      "old": "interpolate_structures",
+      "replacement": "interpolate",
+      "mechanism": "DeprecationWarning via phase11::deprecation_warning"
+    },
+    {
+      "surface": "wasm",
+      "old": "supercell_info",
+      "replacement": "Structure.supercell",
+      "mechanism": "console.warn once per page"
+    },
+    {
+      "surface": "cli",
+      "old": "--angle-tol (symmetry detect)",
+      "replacement": "--angle-tolerance",
+      "mechanism": "warning[deprecated_angle_tol] on stderr"
+    }
+  ]
+}

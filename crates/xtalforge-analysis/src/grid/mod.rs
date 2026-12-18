@@ -41,10 +41,17 @@ use xtalforge_core::elements::element_by_symbol;
 use xtalforge_core::{Error, Structure};
 use xtalforge_io::grid::Grid3;
 
+use crate::progress::RunControl;
+
+mod monte_carlo;
 mod percolation;
+mod pore_channels;
+mod pore_network;
 mod porosity;
 
+pub use monte_carlo::{MonteCarloPorosity, MonteCarloPorosityOptions, monte_carlo_porosity};
 pub use percolation::Percolation;
+pub use pore_network::{ZeoPoreGeometry, zeo_channel_dimension, zeo_pore_geometry};
 pub use porosity::{PorosityOptions, PorosityReport, porosity_report};
 
 /// Grid samples above which a distance grid is refused.
@@ -106,6 +113,26 @@ pub fn distance_grid(
     radii: &BTreeMap<String, f64>,
     spacing: f64,
 ) -> Result<DistanceGrid, Error> {
+    distance_grid_with_control(structure, radii, spacing, &RunControl::default())
+}
+
+/// [`distance_grid`] with cancellation and progress controls.
+///
+/// The control is checked periodically while the grid is sampled; every chunk
+/// of 4096 samples reports `stage = "porosity_grid"` with the produced count,
+/// and a final event carries the total. A cancelled run returns
+/// [`Error::InvalidInput`].
+///
+/// # Errors
+///
+/// Returns the errors of [`distance_grid`] or a cancellation from `control`.
+pub fn distance_grid_with_control(
+    structure: &Structure,
+    radii: &BTreeMap<String, f64>,
+    spacing: f64,
+    control: &RunControl,
+) -> Result<DistanceGrid, Error> {
+    control.check()?;
     if !spacing.is_finite() || spacing <= 0.0 {
         return Err(Error::InvalidInput(format!(
             "grid spacing must be positive and finite, got {spacing}"
@@ -167,6 +194,7 @@ pub fn distance_grid(
     ];
 
     let mut data = Vec::with_capacity(total);
+    let mut produced = 0usize;
     for z in 0..n_z {
         for y in 0..n_y {
             for x in 0..n_x {
@@ -184,9 +212,16 @@ pub fn distance_grid(
                     }
                 }
                 data.push(nearest);
+                produced += 1;
+                if produced.is_multiple_of(4096) {
+                    control.check()?;
+                    control.report("porosity_grid", produced, None);
+                }
             }
         }
     }
+    control.check()?;
+    control.report("porosity_grid", produced, None);
 
     let grid = Grid3::new([0.0; 3], step, shape, data, true)?;
     Ok(DistanceGrid {

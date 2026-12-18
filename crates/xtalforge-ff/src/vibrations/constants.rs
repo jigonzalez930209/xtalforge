@@ -28,7 +28,7 @@ pub const CM_TO_EV: f64 = 1.239_841_984_332_003e-4;
 ///
 /// This is the factor that turns a mass-weighted Hessian eigenvalue in
 /// eV/(Angstrom^2 amu) into a harmonic frequency in wavenumbers.
-pub const CM_PER_SQRT_EV_PER_A2_AMU: f64 = 521.470_898_372_506_6;
+pub const CM_PER_SQRT_EV_PER_A2_AMU: f64 = 521.470_898_008_223_5;
 
 /// `(e / sqrt(amu))^2` to km/mol for an IR intensity.
 ///

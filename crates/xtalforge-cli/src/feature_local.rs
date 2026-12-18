@@ -3,7 +3,7 @@
 use xtalforge::analysis::{BvsOptions, bond_valence_sums, oxidation_states};
 use xtalforge::core::{
     CoordinationStrategy, RdfOptions, bond_angle_distribution, coordination, fingerprint,
-    radial_distribution, voronoi,
+    radial_distribution, radical_voronoi, voronoi,
 };
 
 use crate::feature_args::FeatureAction;
@@ -12,9 +12,26 @@ use crate::{Cli, CliError};
 
 pub(crate) fn run(cli: &Cli, action: &FeatureAction) -> Result<(), CliError> {
     match action {
-        FeatureAction::Voronoi { path, cutoff } => {
+        FeatureAction::Voronoi {
+            path,
+            cutoff,
+            radii,
+        } => {
             let structure = load(path)?;
-            let report = voronoi(&structure, *cutoff).map_err(core_error)?;
+            let report = match radii {
+                Some(radii) => {
+                    let values = radii
+                        .split(',')
+                        .map(|value| {
+                            value.trim().parse::<f64>().map_err(|_| {
+                                CliError::input(format!("invalid Voronoi radius '{value}'"))
+                            })
+                        })
+                        .collect::<Result<Vec<_>, _>>()?;
+                    radical_voronoi(&structure, *cutoff, &values).map_err(core_error)?
+                }
+                None => voronoi(&structure, *cutoff).map_err(core_error)?,
+            };
             if cli.json {
                 println!(
                     "{}",
@@ -50,7 +67,14 @@ pub(crate) fn run(cli: &Cli, action: &FeatureAction) -> Result<(), CliError> {
                     cutoff: *cutoff,
                     solid_angle_min: *solid_angle,
                 },
+                "voronoi_exact" | "voronoi-exact" => CoordinationStrategy::VoronoiExact {
+                    cutoff: *cutoff,
+                    solid_angle_min: *solid_angle,
+                },
                 "crystalnn" | "crystal_nn" => CoordinationStrategy::CrystalNn { cutoff: *cutoff },
+                "crystalnn_exact" | "crystal_nn_exact" => {
+                    CoordinationStrategy::CrystalNnExact { cutoff: *cutoff }
+                }
                 other => {
                     return Err(CliError::input(format!(
                         "unknown coordination strategy '{other}'"

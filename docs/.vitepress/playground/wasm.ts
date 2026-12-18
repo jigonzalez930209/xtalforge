@@ -1,9 +1,9 @@
 //! Thin wrapper around the WASM package for the playground.
 //!
-//! Every number shown in the playground comes from the exported functions:
-//! `read_cif`, `bonds`, `rings`, `detect_symmetry`, `wyckoff_info`,
-//! `pxrd_info` and the `*_text` transforms. Nothing is recomputed in
-//! JavaScript.
+//! Every number shown in the playground comes from the `Structure` handle:
+//! `toSummary`, `bonds`, `rings`, `detectSymmetry`, `wyckoff`, `pxrdPattern`,
+//! `sceneData` and the object transforms. The structure is parsed once and
+//! reused, so repeated panels do not re-read the CIF text.
 
 import type { SceneData } from './scene'
 
@@ -43,7 +43,7 @@ export async function loadWasm(): Promise<any> {
   return pending
 }
 
-export function inspect(wasm: any, text: string): Inspection {
+export function inspect(structure: any): Inspection {
   const empty: Inspection = {
     summary: null,
     bonds: [],
@@ -55,11 +55,11 @@ export function inspect(wasm: any, text: string): Inspection {
     error: '',
   }
   try {
-    const summary = wasm.read_structure(text, '')
+    const summary = structure.toSummary()
     let bonds: any[] = []
     let rings: any[] = []
     try {
-      bonds = wasm.bonds(text)
+      bonds = structure.bonds()
     } catch {
       bonds = []
     }
@@ -67,7 +67,7 @@ export function inspect(wasm: any, text: string): Inspection {
     // panel responsive and let the user ask for the full list.
     if ((summary?.n_atoms ?? 0) <= 600) {
       try {
-        rings = wasm.rings(text, 8)
+        rings = structure.rings(8)
       } catch {
         rings = []
       }
@@ -79,13 +79,13 @@ export function inspect(wasm: any, text: string): Inspection {
       .map(([size, count]) => ({ size, count }))
     let symmetry = null
     try {
-      symmetry = wasm.detect_symmetry(text, 0.001)
+      symmetry = JSON.parse(structure.detect_symmetry(0.001))
     } catch {
       symmetry = null
     }
     let wyckoff: any[] = []
     try {
-      wyckoff = wasm.wyckoff_info(text, 0.001)
+      wyckoff = structure.wyckoff(0.001)
     } catch {
       wyckoff = []
     }
@@ -95,8 +95,8 @@ export function inspect(wasm: any, text: string): Inspection {
   }
 }
 
-export function sceneStats(wasm: any, text: string, style: string, scale: number): SceneStats {
-  const data: SceneData = wasm.scene_data(text, style, scale)
+export function sceneStats(structure: any, style: string, scale: number): SceneStats {
+  const data: SceneData = structure.sceneData(style, scale)
   return {
     atoms: data.atoms.length,
     bonds: data.bonds.length,

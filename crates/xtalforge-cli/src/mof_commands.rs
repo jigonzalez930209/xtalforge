@@ -25,7 +25,7 @@ pub(crate) enum AdsorptionAction {
         #[arg(long, default_value_t = 0)]
         seed: u64,
     },
-    /// Single-component GCMC isotherm.
+    /// Single-component GCMC isotherm (ideal-gas chemical potential, direct truncated Coulomb/LJ).
     Gcmc {
         path: String,
         #[arg(long, default_value = "CO2")]
@@ -48,7 +48,7 @@ pub(crate) enum AdsorptionAction {
         #[arg(long, default_value_t = 1.0)]
         spacing: f64,
     },
-    /// Write a RASPA input set into a directory.
+    /// Write a complete RASPA 2.x run directory.
     Raspa {
         path: String,
         #[arg(long, default_value = "CO2")]
@@ -243,7 +243,7 @@ pub(crate) enum MofAction {
         /// Input structure.
         path: String,
     },
-    /// MOFid and MOFkey identity.
+    /// MOFid and MOFkey identity (deterministic subset of the reference tool).
     Mofid {
         /// Input structure.
         path: String,
@@ -252,13 +252,17 @@ pub(crate) enum MofAction {
     OpenMetalSites {
         /// Input structure.
         path: String,
+        /// Open-site criterion: `voronoi` (geometric unsaturation) or `core`
+        /// (CoRE MOF 2019 open_metal_detector definition).
+        #[arg(long, default_value = "voronoi")]
+        criterion: String,
     },
     /// Linker, node and framework descriptors.
     Descriptors {
         /// Input structure.
         path: String,
     },
-    /// Native PLD, LCD, ASA, accessible volume and channel dimension.
+    /// Voxel PLD, LCD, ASA, accessible volume and channel dimension (not Zeo++ values).
     Pores {
         /// Input structure.
         path: String,
@@ -268,6 +272,9 @@ pub(crate) enum MofAction {
         /// Probe radius in Angstrom.
         #[arg(long, default_value_t = 1.2)]
         probe: f64,
+        /// Use the Zeo++ 0.3 radius table instead of the element vdW radii.
+        #[arg(long)]
+        zeo_radii: bool,
     },
     /// Host-guest force fields, Widom, GCMC, grids and RASPA export.
     Adsorption {
@@ -412,15 +419,16 @@ pub(crate) fn run(cli: &Cli, action: &MofAction) -> Result<(), CliError> {
         }
         MofAction::Deconstruct { path } => crate::mof_platform_commands::deconstruct(cli, path),
         MofAction::Mofid { path } => crate::mof_platform_commands::mofid(cli, path),
-        MofAction::OpenMetalSites { path } => {
-            crate::mof_platform_commands::open_metal_sites(cli, path)
+        MofAction::OpenMetalSites { path, criterion } => {
+            crate::mof_platform_commands::open_metal_sites(cli, path, criterion)
         }
         MofAction::Descriptors { path } => crate::mof_platform_commands::descriptors(cli, path),
         MofAction::Pores {
             path,
             spacing,
             probe,
-        } => crate::mof_platform_commands::pores(cli, path, *spacing, *probe),
+            zeo_radii,
+        } => crate::mof_pores_command::pores(cli, path, *spacing, *probe, *zeo_radii),
         MofAction::Adsorption { action } => crate::mof_adsorption_commands::run(cli, action),
         MofAction::Modify { action } => crate::mof_platform_commands::modify(cli, action),
         MofAction::Database { action } => crate::mof_platform_commands::database(cli, action),

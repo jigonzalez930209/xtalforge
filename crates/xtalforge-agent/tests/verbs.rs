@@ -44,11 +44,10 @@ fn required_parameters_have_no_default() {
     for verb in catalogue() {
         for parameter in verb.parameters {
             if parameter.required {
-                assert!(
-                    parameter.default.is_none(),
+                assert_eq!(
+                    parameter.default, None,
                     "{}.{} is required and has a default",
-                    verb.name,
-                    parameter.name
+                    verb.name, parameter.name
                 );
             }
         }

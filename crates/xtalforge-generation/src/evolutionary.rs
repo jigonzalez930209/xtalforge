@@ -21,11 +21,13 @@
 //! ranking falls back to energy per atom and says so in the report.
 
 use serde::{Deserialize, Serialize};
+use xtalforge_analysis::RunControl;
 use xtalforge_core::{Error, Site, Structure, StructureBuilder};
 use xtalforge_ff::{CalculatorOptions, Minimizer, OptimizeOptions, UffCalculator, minimize};
 use xtalforge_symmetry::{MatcherOptions, match_structures};
 
-use crate::random::{RandomSearchOptions, SearchCalculator, SearchHit, random_search_with};
+use crate::evolutionary_crossover::crossover;
+use crate::random::{RandomSearchOptions, SearchCalculator, SearchHit};
 use crate::rng::SplitMix64;
 
 /// Options for [`evolutionary_search`].
@@ -157,13 +159,26 @@ impl EvolutionarySearch {
 ///
 /// Returns the generator, optimizer or deduplication errors.
 pub fn evolutionary_search(options: &EvolutionaryOptions) -> Result<EvolutionarySearch, Error> {
+    evolutionary_search_control(options, &RunControl::default())
+}
+
+/// [`evolutionary_search`] with cancellation and progress controls.
+///
+/// # Errors
+///
+/// Returns the errors of [`evolutionary_search`] or a cancellation.
+pub fn evolutionary_search_control(
+    options: &EvolutionaryOptions,
+    control: &RunControl,
+) -> Result<EvolutionarySearch, Error> {
     let calculator = UffCalculator::new(CalculatorOptions::default()).map_err(crate::ff_error)?;
-    evolutionary_search_with(
+    evolutionary_search_with_control(
         options,
         &SearchCalculator {
             calculator: &calculator,
             name: "uff".to_owned(),
         },
+        control,
     )
 }
 
@@ -177,6 +192,23 @@ pub fn evolutionary_search_with(
     options: &EvolutionaryOptions,
     calculator: &SearchCalculator<'_>,
 ) -> Result<EvolutionarySearch, Error> {
+    evolutionary_search_with_control(options, calculator, &RunControl::default())
+}
+
+/// [`evolutionary_search_with`] with cancellation and progress controls.
+///
+/// The control is checked before each generation and relaxation; completed
+/// generations report `stage = "evolutionary_search"` with their best energy.
+///
+/// # Errors
+///
+/// Returns the errors of [`evolutionary_search_with`] or a cancellation.
+pub fn evolutionary_search_with_control(
+    options: &EvolutionaryOptions,
+    calculator: &SearchCalculator<'_>,
+    control: &RunControl,
+) -> Result<EvolutionarySearch, Error> {
+    control.check()?;
     crate::evolutionary_check::validate(options)?;
     let random = RandomSearchOptions {
         composition: options.composition.clone(),
@@ -194,7 +226,7 @@ pub fn evolutionary_search_with(
         minimizer: options.minimizer,
     };
     let mut population = if options.initial_population.is_empty() {
-        random_search_with(&random, calculator)?.hits
+        crate::random::random_search_with_control(&random, calculator, control)?.hits
     } else {
         let mut seeded = Vec::new();
         for (index, structure) in options.initial_population.iter().enumerate() {
@@ -237,6 +269,7 @@ pub fn evolutionary_search_with(
         .first()
         .map_or(f64::INFINITY, |hit| hit.energy_per_atom);
     for generation in 1..=options.generations {
+        control.check()?;
         population.sort_by(|left, right| {
             left.energy_per_atom
                 .total_cmp(&right.energy_per_atom)
@@ -250,6 +283,7 @@ pub fn evolutionary_search_with(
         while children.len() < options.population - parents.len()
             && attempts < options.population * 8
         {
+            control.check()?;
             attempts += 1;
             let first = parents.get(rng.below(parents.len())).cloned();
             let second = parents.get(rng.below(parents.len())).cloned();
@@ -278,7 +312,9 @@ pub fn evolutionary_search_with(
                 converged: relaxed.converged,
                 duplicate: false,
             };
-            if !is_duplicate(&result.structure, &parents, &options.matcher)? {
+            if !is_duplicate(&result.structure, &parents, &options.matcher)?
+                && !is_duplicate(&result.structure, &children, &options.matcher)?
+            {
                 children.push(result);
             } else {
                 duplicates += 1;
@@ -307,6 +343,7 @@ pub fn evolutionary_search_with(
             next.len().saturating_sub(target),
             duplicates,
         ));
+        control.report("evolutionary_search", generation, Some(generation_best));
         population = next;
         if stagnant >= options.convergence_generations {
             converged = true;
@@ -318,6 +355,7 @@ pub fn evolutionary_search_with(
             .total_cmp(&right.energy_per_atom)
             .then_with(|| left.candidate.cmp(&right.candidate))
     });
+    control.check()?;
     Ok(EvolutionarySearch {
         hits: population,
         generations,
@@ -358,67 +396,6 @@ fn summarize(
 
 fn atom_count(structure: &Structure) -> Result<usize, Error> {
     Ok(structure.p1()?.atoms.len())
-}
-
-fn crossover(
-    first: &Structure,
-    second: &Structure,
-    rng: &mut SplitMix64,
-) -> Result<Structure, Error> {
-    let first_p1 = first.p1()?;
-    let second_p1 = second.p1()?;
-    let count = first_p1.atoms.len().min(second_p1.atoms.len());
-    let normal = normalize([
-        rng.range(-1.0, 1.0),
-        rng.range(-1.0, 1.0),
-        rng.range(-1.0, 1.0),
-    ]);
-    let offset = rng.range(-0.5, 0.5);
-    let split = count / 2;
-    let mut first_atoms = first_p1.atoms.clone();
-    let mut second_atoms = second_p1.atoms.clone();
-    first_atoms.sort_by(|left, right| {
-        signed_distance(left.frac, normal, offset)
-            .total_cmp(&signed_distance(right.frac, normal, offset))
-    });
-    second_atoms.sort_by(|left, right| {
-        signed_distance(left.frac, normal, offset)
-            .total_cmp(&signed_distance(right.frac, normal, offset))
-    });
-    let mut builder = StructureBuilder::new("crossover", first_p1.lattice);
-    let mut label = 0usize;
-    for atom in first_atoms.iter().take(split) {
-        label += 1;
-        builder = builder.site(Site::new(
-            format!("{}{label}", atom.element),
-            &atom.element,
-            atom.frac,
-        )?);
-    }
-    for atom in second_atoms.iter().take(count - split) {
-        label += 1;
-        let cart = second_p1.lattice.to_cart(atom.frac);
-        let frac = first_p1.lattice.to_frac(cart);
-        builder = builder.site(Site::new(
-            format!("{}{label}", atom.element),
-            &atom.element,
-            frac,
-        )?);
-    }
-    builder.build()
-}
-
-fn signed_distance(frac: [f64; 3], normal: [f64; 3], offset: f64) -> f64 {
-    normal[0] * (frac[0] - offset) + normal[1] * (frac[1] - offset) + normal[2] * (frac[2] - offset)
-}
-
-fn normalize([x, y, z]: [f64; 3]) -> [f64; 3] {
-    let norm = (x * x + y * y + z * z).sqrt();
-    if norm < 1e-9 {
-        [1.0, 0.0, 0.0]
-    } else {
-        [x / norm, y / norm, z / norm]
-    }
 }
 
 fn mutate(

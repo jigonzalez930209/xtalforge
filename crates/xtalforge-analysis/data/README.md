@@ -4,6 +4,16 @@
 coordination numbers, the Hermann-Mauguin group the RCSR writes the net in,
 and the Blatov transitivity `p q r s` (kinds of vertex, edge, face and tile).
 
+## Marching-cubes triangle table (Task 24.9.5)
+
+`marching_cubes_tri.bin` is the 256 x 16 signed-byte classic marching-cubes
+triangle table (`CASESCLASSIC`) from scikit-image 0.26.0 (BSD-3-Clause),
+stored verbatim (4,096 bytes, SHA-256
+`19bf7699e214903d72c94c296546f2e31337d637a1e4b118c3108a0f428e809b`). Each row
+holds up to five edge-index triples terminated by `-1`. It is embedded with
+`include_bytes!` in `../src/isosurface.rs` and digested by
+`tests/reference/materials/isosurfaces.json`.
+
 ## Compression (Task 15.3.2)
 
 The crate embeds the gzip file and decompresses it on first use, after

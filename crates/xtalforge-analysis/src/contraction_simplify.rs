@@ -56,9 +56,9 @@ pub(crate) fn strip_degree_two(
                 left,
                 right,
                 [
-                    left_shift[0] + right_shift[0],
-                    left_shift[1] + right_shift[1],
-                    left_shift[2] + right_shift[2],
+                    right_shift[0] - left_shift[0],
+                    right_shift[1] - left_shift[1],
+                    right_shift[2] - left_shift[2],
                 ],
                 Vec::new(),
             ));

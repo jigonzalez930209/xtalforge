@@ -58,15 +58,22 @@ operations, so the P1 expansion reproduces the images.
 
 Layers use moyo's 80 layer groups. The cell is `a`, `b` in the layer plane and
 `c = 20 Å`; `a`/`b` follow the two-dimensional Bravais class (`mp`, `op`, `oc`,
-`tp`, `hp`) and the target area per atom. Acceptance requires the minimum
+`tp`, `hp`) and the target area per atom. The stacking direction is aperiodic,
+so the slab is placed at `z = 1/2` and a free `z` parameter is drawn inside
+`±LAYER_Z_SPAN` (`LAYER_Z_SPAN = 0.15`, a 6 Å slab for `c = 20 Å`); wrapping
+never crosses the cell face and operations that flip `z` map the slab onto
+itself rather than onto a periodic image. Acceptance requires the minimum
 distance, the operation set preserving the atoms, and
 `detect_layer_symmetry` returning the requested layer-group number.
 
-moyo has no rod tables. The rod catalogue lists fourteen operation sets
-(identity, inversion, 2, 3, 4 and 6-fold rotations about the chain axis and
-their mirrors). A rod is generated in a 20 Å × 20 Å × repeat cell; the
-operation set is verified directly on the expanded atoms. This is a symmetry
-check, not a 3D space-group approximation.
+moyo has no rod tables. The complete 75-rod-group table lives in
+`data/rod_groups.json` (derived from PyXtal 1.1.5, MIT), with the full
+operation set and the affine map from the free parameters to a representative
+of every Wyckoff position. A rod is generated in a 20 Å × 20 Å × repeat cell
+(`gamma = 120°` for the hexagonal groups, 90° otherwise); Wyckoff orbits are
+selected with the same multiplicity solver as the crystal and layer
+generators, and the operation set is verified directly on the expanded atoms.
+This is a symmetry check, not a 3D space-group approximation.
 
 ## AIRSS-style random search
 
@@ -80,14 +87,18 @@ candidate index, so the ranking is deterministic.
 
 1. The initial population comes from the random search or from a checkpoint.
 2. The best `ceil(population * survival)` survive.
-3. Each child is cut-and-splice crossover in the first parent's P1 cell: a
-   random plane splits both parents and the child takes half the atoms from
-   each (mapped into the first cell).
+3. Each child is cut-and-splice crossover in the first parent's P1 cell:
+   both parents are translated so their centroids coincide at the cell
+   centre, then a random plane splits them and the child takes one side from
+   each (the second parent is mapped into the first cell). Complementing the
+   sides preserves the atom count without duplicating atoms; the recentring
+   leaves periodic crystals unchanged and keeps cluster and molecule halves
+   together.
 4. With probability `mutation_rate`, each coordinate is displaced by
    `±mutation_sigma` and each lattice vector is strained by
    `±strain_sigma`.
-5. The child is relaxed, rejected if it matches a population member, and the
-   population is truncated back to `population`.
+5. The child is relaxed and rejected if it matches a parent or an already
+   accepted sibling, and the population is truncated back to `population`.
 6. The loop stops after `convergence_generations` without a `1e-4 eV/atom`
    improvement.
 
@@ -97,12 +108,21 @@ search.
 
 ## Prototype identification
 
-The signature is the ITA number, the sorted `(multiplicity, Wyckoff letter)`
-pairs and the sorted stoichiometry counts. Candidates with the same signature
-are built from the library, their species are remapped to the input in
-first-appearance order, and the structure matcher reports the RMS. The
-smallest RMS wins. Element identity is deliberately ignored, so KBr identifies
-as the B1 rock-salt prototype.
+The catalogue uses the AFLOW Strukturbericht labels (A1, A2, A3, A4, A15, B1,
+B2, B3, B4, B8_1, C1, C2, C14, C16, D0_3, E2_1, L1_0, L1_2, L2_1); the former
+short labels B8, D03, E1, L10, L12 and L21 remain accepted as aliases of the
+canonical entries. The signature is the ITA number, the sorted `(multiplicity,
+Wyckoff letter)` pairs and the sorted stoichiometry counts. Candidates with
+the same signature are built from the library, their species are remapped to
+the input in first-appearance order, and the structure matcher reports the
+RMS. The smallest RMS wins. Element identity is deliberately ignored, so KBr
+identifies as the B1 rock-salt prototype.
+
+`substitution_candidates` estimates oxidation states with the bond-valence
+machinery and proposes ions from the embedded Shannon table with the same
+charge and symmetric relative radius difference
+`|r_to - r_from| / max(r_from, r_to)` within `radius_tolerance`. Candidates
+are sorted by mismatch, then source element, target element and target charge.
 
 ## MOF enumeration
 
@@ -132,7 +152,18 @@ bundle is a feature (`mof-data`) because of package size.
 | Layer and rod acceptance | `tests/lowdim_generation.rs` |
 | Every prototype builds and re-detects | `tests/prototypes.rs` |
 | Substitution rules | `tests/substitution.rs` |
+| Prototype labels and substitutions against pymatgen | `tests/validation_prototypes.rs` |
 | Ranking, deduplication and generations | `tests/search.rs` |
 | Checkpoint resume and workflow document | `tests/search_workflow.rs` |
+| LJ13/LJ38 minima, Si/NaCl prototypes, determinism and checkpoint equality | `tests/validation_global_search.rs` |
 | MOF dataset, orientation and sweeps | `tests/mof_generation.rs` |
 | Layer catalogue | `crates/xtalforge-symmetry/tests/layer_groups.rs` |
+| All 230 space, 80 layer and 75 rod groups, multiplicities, minimum distances and PyXtal acceptance statistics | `tests/validation_random_crystals.rs` (fixture from `scripts/reference/materials/random_crystals.py`) |
+
+`tests/reference/materials/prototypes.json` records pymatgen 2026.10.24
+`AflowPrototypeMatcher` labels for all 19 catalogue prototypes and
+`SubstitutionPredictor` single-substitution candidate sets for B1, B2, C1 and
+E2_1 at tolerances 0.15 and 0.4 on a lambda table built from the same Shannon
+radii (`lambda = -mismatch`, `alpha = -1000`). The validation test checks every
+label exact where pymatgen has the prototype, that `identify_prototype` returns
+it, and that the candidate sets and mismatches agree.

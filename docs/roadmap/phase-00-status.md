@@ -4,10 +4,10 @@
 > `release.yml` is kept, and the workflow has published `v0.0.1`, `v0.0.2`,
 > `v0.0.3`, `v1.0.0-rc.1` and `v1.0.0` (crates.io, PyPI, npm, GitHub release and
 > Pages).
-> The names are published. Tasks 0.8.1-0.8.5 (CI matrix) stay open by
-> maintainer decision because the runner cost was not wanted; the checks run
-> locally (`AGENTS.md` section 5.4). The sections below are the original
-> 2026-11-08 plan, kept for the record.
+> The names are published. Tasks 0.8.1-0.8.5 (CI matrix) were struck by Task
+> 23.1.2 on 2026-12-10: the checks run locally in `scripts/gate.sh`
+> (`AGENTS.md` section 5.4). The sections below are the original 2026-11-08
+> plan, kept for the record.
 
 Status on 2026-11-08: every Phase 0 subtask is implemented locally except the
 items below. The full local check list passes; the open items are external
@@ -70,9 +70,10 @@ To close it:
 
 - **0.5.4 Python interop.** ASE `Atoms` and pymatgen `Structure` helpers need
   the public `Structure` type; they start in Phase 1 Task 1.17.2.
-- **0.5.5 threaded WASM.** The opt-in `wasm-bindgen-rayon` build is documented
-  in `docs/api/bindings.md`; it is enabled only when a threaded use case
-  exists, because it requires cross-origin isolation.
+- **0.5.5 threaded WASM.** The opt-in `wasm-bindgen-rayon` package is built by
+  `scripts/build-wasm-threaded.sh` and documented in `docs/api/bindings.md` and
+  `docs/guide/features.md` (Task 23.3.4); it requires cross-origin isolation
+  and stays opt-in.
 
 ## Closing checklist
 

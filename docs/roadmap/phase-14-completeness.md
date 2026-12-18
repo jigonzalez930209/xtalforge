@@ -24,10 +24,8 @@ releases.
   diffraction patterns.
 - [ ] 14.1.5 Remaining 7.x items
   Note: whole-range refinement, persistent parameter sets, Pareto sweep/knee,
-  instrument presets and cancellation shipped; indexing-engine agreement and
-  the powder demo remain open.: whole-range peak refinement, persistent
-  parameter sets, Pareto sweep and knee, instrument presets, indexing engine
-  agreement, cancellation, powder demo.
+  instrument presets and cancellation shipped; `indexing_agreement` shipped
+  with tests. The powder demo page remains open; owned now by Task 24.5.9.
 
 ## Task 14.2 — Optimizers and force fields
 
@@ -39,9 +37,11 @@ releases.
   Note: moved to core Task 9.6.2 (2026-11-11).
 - [x] 14.2.5 Molecular dynamics (NVE/NVT Langevin/Nosé-Hoover, NPT) with
   deterministic seeds.
-- [ ] 14.2.6 Real DFTB+/xTB runs
-  Note: the availability probe and runner path are in place; real DFTB+ needs
-  Slater-Koster data and real xTB needs the binary, so tests skip cleanly. in the local CI when the binaries exist.
+- [x] 14.2.6 Real DFTB+/xTB runs
+  Note: finished by 17.1.7. A real DFTB+ SCC run on Si is recorded in
+  `crates/xtalforge-ff/tests/fixtures/dftb/si_scc_detailed.out`, the runners
+  are exercised in `engines_runner.rs`, and the tests still skip cleanly when
+  the binaries are absent.
 
 ## Task 14.3 — Structure operations
 

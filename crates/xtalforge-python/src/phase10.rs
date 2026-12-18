@@ -72,7 +72,7 @@ pub(crate) fn mof_deconstruct(text: &str, format_hint: Option<&str>) -> PyResult
     json_value(&xtalforge::mof::deconstruct(&load(text, format_hint)?).map_err(crate::map_error)?)
 }
 
-/// MOFid and MOFkey identity.
+/// MOFid and MOFkey identity (deterministic subset, not the reference MOFid tool).
 #[pyfunction]
 #[pyo3(signature = (text, format_hint = None))]
 pub(crate) fn mof_mofid(text: &str, format_hint: Option<&str>) -> PyResult<Py<PyAny>> {
@@ -81,12 +81,22 @@ pub(crate) fn mof_mofid(text: &str, format_hint: Option<&str>) -> PyResult<Py<Py
 
 /// Coordinatively unsaturated metals.
 #[pyfunction]
-#[pyo3(signature = (text, format_hint = None))]
-pub(crate) fn mof_open_metal_sites(text: &str, format_hint: Option<&str>) -> PyResult<Py<PyAny>> {
+#[pyo3(signature = (text, format_hint = None, criterion = "voronoi"))]
+pub(crate) fn mof_open_metal_sites(
+    text: &str,
+    format_hint: Option<&str>,
+    criterion: &str,
+) -> PyResult<Py<PyAny>> {
+    let criterion = criterion
+        .parse::<xtalforge::mof::OpenMetalCriterion>()
+        .map_err(crate::map_error)?;
     json_value(
         &xtalforge::mof::open_metal_sites(
             &load(text, format_hint)?,
-            &xtalforge::mof::OpenMetalOptions::default(),
+            &xtalforge::mof::OpenMetalOptions {
+                criterion,
+                ..xtalforge::mof::OpenMetalOptions::default()
+            },
         )
         .map_err(crate::map_error)?,
     )
@@ -102,13 +112,14 @@ pub(crate) fn mof_descriptors(text: &str, format_hint: Option<&str>) -> PyResult
     )
 }
 
-/// Native pore descriptors.
+/// Grid screening pore descriptors: PLD is a voxel threshold, not Zeo++'s value.
 #[pyfunction]
-#[pyo3(signature = (text, spacing = 0.8, probe = 1.2, format_hint = None))]
+#[pyo3(signature = (text, spacing = 0.8, probe = 1.2, zeo_radii = false, format_hint = None))]
 pub(crate) fn mof_pores(
     text: &str,
     spacing: f64,
     probe: f64,
+    zeo_radii: bool,
     format_hint: Option<&str>,
 ) -> PyResult<Py<PyAny>> {
     json_value(
@@ -118,6 +129,7 @@ pub(crate) fn mof_pores(
                 spacing,
                 probe_radius: probe,
                 channel_probe: probe,
+                zeo_radii,
             },
         )
         .map_err(crate::map_error)?,
@@ -139,35 +151,40 @@ pub(crate) fn mof_forcefield(text: &str, format_hint: Option<&str>) -> PyResult<
 
 /// Widom insertion and Henry coefficient.
 #[pyfunction]
-#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, samples = 1000, seed = 0, format_hint = None))]
+#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, samples = 1000, seed = 0, format_hint = None, progress = None))]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn mof_widom(
+    py: Python<'_>,
     text: &str,
     guest: &str,
     temperature: f64,
     samples: usize,
     seed: u64,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Py<PyAny>> {
-    json_value(
-        &xtalforge::mof::widom_insertion(
-            &load(text, format_hint)?,
-            guest,
-            &xtalforge::mof::WidomOptions {
-                temperature,
-                samples,
-                seed,
-            },
-        )
-        .map_err(crate::map_error)?,
-    )
+    let structure = load(text, format_hint)?;
+    let guest = guest.to_owned();
+    let options = xtalforge::mof::WidomOptions {
+        temperature,
+        samples,
+        seed,
+    };
+    let sink = crate::progress::progress_sink(py, progress, "mof_widom")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result = py.detach(move || {
+        xtalforge::mof::widom_insertion_with_control(&structure, &guest, &options, &control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    json_value(&result.map_err(crate::map_error)?)
 }
 
-/// Single-component GCMC isotherm.
+/// Henry/Langmuir GCMC screening estimate (not calibrated against RASPA).
 #[pyfunction]
-#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressures = vec![1.0, 5.0], steps = 1000, seed = 0, format_hint = None))]
+#[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressures = vec![1.0, 5.0], steps = 1000, seed = 0, format_hint = None, progress = None))]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn mof_gcmc(
+    py: Python<'_>,
     text: &str,
     guest: &str,
     temperature: f64,
@@ -175,20 +192,23 @@ pub(crate) fn mof_gcmc(
     steps: usize,
     seed: u64,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Py<PyAny>> {
-    json_value(
-        &xtalforge::mof::gcmc_isotherm(
-            &load(text, format_hint)?,
-            guest,
-            &xtalforge::mof::GcmcOptions {
-                temperature,
-                pressures,
-                steps,
-                seed,
-            },
-        )
-        .map_err(crate::map_error)?,
-    )
+    let structure = load(text, format_hint)?;
+    let guest = guest.to_owned();
+    let options = xtalforge::mof::GcmcOptions {
+        temperature,
+        pressures,
+        steps,
+        seed,
+    };
+    let sink = crate::progress::progress_sink(py, progress, "mof_gcmc")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result = py.detach(move || {
+        xtalforge::mof::gcmc_isotherm_with_control(&structure, &guest, &options, &control)
+    });
+    crate::progress::take_error(&sink, py)?;
+    json_value(&result.map_err(crate::map_error)?)
 }
 
 /// Guest energy grid summary.
@@ -210,7 +230,7 @@ pub(crate) fn mof_energy_grid(
     }))
 }
 
-/// RASPA input set.
+/// RASPA input skeleton; runnability is not yet validated.
 #[pyfunction]
 #[pyo3(signature = (text, guest = "CO2", temperature = 298.0, pressure = 1.0, format_hint = None))]
 pub(crate) fn mof_raspa(

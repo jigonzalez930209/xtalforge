@@ -142,7 +142,7 @@ fn optimal_supercell_approaches_a_cube() {
     let choice = optimal_supercell(&diamond(), 8).unwrap();
     assert_eq!(choice.cells, 8);
     assert_eq!(choice.structure.sites().len(), 16);
-    assert!(choice.score >= 0.0);
+    assert!(choice.score <= 1e-12);
     let determinant = choice.matrix[0][0]
         * (choice.matrix[1][1] * choice.matrix[2][2] - choice.matrix[1][2] * choice.matrix[2][1])
         - choice.matrix[0][1]

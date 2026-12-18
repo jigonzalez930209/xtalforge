@@ -41,9 +41,21 @@ Directions are computed through the lattice minimum image, so a hydrogen on a
 cell boundary is not duplicated. Element defaults are C-H 1.09, N-H 1.01 and
 O-H 0.96 A; setting any other distance uses it for every element.
 
-The function assumes the bond rules are right: a wrong perception gives wrong
-hydrogens. The diagnostics page lists `missing_hydrogens` as the signal that
-this step is needed.
+Explicit bonds keep their stored order. Perceived bonds come from distance-only
+perception, so the valence count recovers common organic orders from the bond
+length: C-C triple at 1.25 A or below, double/aromatic up to 1.46 A; C-N
+triple at 1.22 A or below, double/aromatic up to 1.44 A; C-O double up to
+1.33 A; N-N and N-O double up to 1.30 A; every other pair stays single. This
+keeps aromatic carbons at one hydrogen and carboxylate or carbonyl oxygens
+hydrogen-free when a P1 CIF carries no bond orders.
+
+The strip-restore validation (`tests/reference/materials/hydrogens_strip_restore.json`)
+strips all hydrogens from prepared MOF-5, HKUST-1 and MOF-74 and restores them
+within 0.1 A after a hydrogen-only UFF relaxation; RDKit benzene, naphthalene
+and 1,4-benzoquinone in periodic boxes carry explicit aromatic and double bond
+orders and match counts and hydrogen positions within 0.1 A directly. The
+diagnostics page lists `missing_hydrogens` as the signal that this step is
+needed.
 
 ## Polymers
 

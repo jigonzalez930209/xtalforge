@@ -173,6 +173,7 @@ pub fn change_setting(
     standardize(
         structure,
         SymmetryOptions {
+            symprec: 1e-3,
             setting: crate::SettingChoice::HallNumber(hall_number),
             ..SymmetryOptions::default()
         },

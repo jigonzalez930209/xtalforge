@@ -1,0 +1,127 @@
+data_magnetic_nio
+_parent_space_group.name_H-M_alt 'P 1'
+_space_group.magn_name_BNS 'P 1'
+_cell_length_a 8.3368
+_cell_length_b 8.3368
+_cell_length_c 8.3368
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_U_iso_or_equiv
+_atom_site_charge
+Ni1 Ni+2 0.25 0.25 0.25 1.0 0.0 2
+Ni2 Ni+2 0.25 0.25 0.75 1.0 0.0 2
+Ni3 Ni+2 0.25 0.75 0.25 1.0 0.0 2
+Ni4 Ni+2 0.25 0.75 0.75 1.0 0.0 2
+Ni5 Ni+2 0.75 0.25 0.25 1.0 0.0 2
+Ni6 Ni+2 0.75 0.25 0.75 1.0 0.0 2
+Ni7 Ni+2 0.75 0.75 0.25 1.0 0.0 2
+Ni8 Ni+2 0.75 0.75 0.75 1.0 0.0 2
+Ni9 Ni+2 0.25 0 0 1.0 0.0 2
+Ni10 Ni+2 0.25 0 0.5 1.0 0.0 2
+Ni11 Ni+2 0.25 0.5 0 1.0 0.0 2
+Ni12 Ni+2 0.25 0.5 0.5 1.0 0.0 2
+Ni13 Ni+2 0.75 0 0 1.0 0.0 2
+Ni14 Ni+2 0.75 0 0.5 1.0 0.0 2
+Ni15 Ni+2 0.75 0.5 0 1.0 0.0 2
+Ni16 Ni+2 0.75 0.5 0.5 1.0 0.0 2
+Ni17 Ni+2 0 0.25 0 1.0 0.0 2
+Ni18 Ni+2 0 0.25 0.5 1.0 0.0 2
+Ni19 Ni+2 0 0.75 0 1.0 0.0 2
+Ni20 Ni+2 0 0.75 0.5 1.0 0.0 2
+Ni21 Ni+2 0.5 0.25 0 1.0 0.0 2
+Ni22 Ni+2 0.5 0.25 0.5 1.0 0.0 2
+Ni23 Ni+2 0.5 0.75 0 1.0 0.0 2
+Ni24 Ni+2 0.5 0.75 0.5 1.0 0.0 2
+Ni25 Ni+2 0 0 0.25 1.0 0.0 2
+Ni26 Ni+2 0 0 0.75 1.0 0.0 2
+Ni27 Ni+2 0 0.5 0.25 1.0 0.0 2
+Ni28 Ni+2 0 0.5 0.75 1.0 0.0 2
+Ni29 Ni+2 0.5 0 0.25 1.0 0.0 2
+Ni30 Ni+2 0.5 0 0.75 1.0 0.0 2
+Ni31 Ni+2 0.5 0.5 0.25 1.0 0.0 2
+Ni32 Ni+2 0.5 0.5 0.75 1.0 0.0 2
+O33 O-2 0 0 0 1.0 0.0 -2
+O34 O-2 0 0 0.5 1.0 0.0 -2
+O35 O-2 0 0.5 0 1.0 0.0 -2
+O36 O-2 0 0.5 0.5 1.0 0.0 -2
+O37 O-2 0.5 0 0 1.0 0.0 -2
+O38 O-2 0.5 0 0.5 1.0 0.0 -2
+O39 O-2 0.5 0.5 0 1.0 0.0 -2
+O40 O-2 0.5 0.5 0.5 1.0 0.0 -2
+O41 O-2 0 0.25 0.25 1.0 0.0 -2
+O42 O-2 0 0.25 0.75 1.0 0.0 -2
+O43 O-2 0 0.75 0.25 1.0 0.0 -2
+O44 O-2 0 0.75 0.75 1.0 0.0 -2
+O45 O-2 0.5 0.25 0.25 1.0 0.0 -2
+O46 O-2 0.5 0.25 0.75 1.0 0.0 -2
+O47 O-2 0.5 0.75 0.25 1.0 0.0 -2
+O48 O-2 0.5 0.75 0.75 1.0 0.0 -2
+O49 O-2 0.25 0 0.25 1.0 0.0 -2
+O50 O-2 0.25 0 0.75 1.0 0.0 -2
+O51 O-2 0.25 0.5 0.25 1.0 0.0 -2
+O52 O-2 0.25 0.5 0.75 1.0 0.0 -2
+O53 O-2 0.75 0 0.25 1.0 0.0 -2
+O54 O-2 0.75 0 0.75 1.0 0.0 -2
+O55 O-2 0.75 0.5 0.25 1.0 0.0 -2
+O56 O-2 0.75 0.5 0.75 1.0 0.0 -2
+O57 O-2 0.25 0.25 0 1.0 0.0 -2
+O58 O-2 0.25 0.25 0.5 1.0 0.0 -2
+O59 O-2 0.25 0.75 0 1.0 0.0 -2
+O60 O-2 0.25 0.75 0.5 1.0 0.0 -2
+O61 O-2 0.75 0.25 0 1.0 0.0 -2
+O62 O-2 0.75 0.25 0.5 1.0 0.0 -2
+O63 O-2 0.75 0.75 0 1.0 0.0 -2
+O64 O-2 0.75 0.75 0.5 1.0 0.0 -2
+loop_
+_atom_site_moment.label
+_atom_site_moment.crystalaxis_x
+_atom_site_moment.crystalaxis_y
+_atom_site_moment.crystalaxis_z
+Ni1 0 0 2
+Ni2 0 0 2
+Ni3 0 0 2
+Ni4 0 0 2
+Ni5 0 0 2
+Ni6 0 0 2
+Ni7 0 0 2
+Ni8 0 0 2
+Ni9 0 0 2
+Ni10 0 0 2
+Ni11 0 0 2
+Ni12 0 0 2
+Ni13 0 0 2
+Ni14 0 0 2
+Ni15 0 0 2
+Ni16 0 0 2
+Ni17 0 0 2
+Ni18 0 0 2
+Ni19 0 0 2
+Ni20 0 0 2
+Ni21 0 0 2
+Ni22 0 0 2
+Ni23 0 0 2
+Ni24 0 0 2
+Ni25 0 0 2
+Ni26 0 0 2
+Ni27 0 0 2
+Ni28 0 0 2
+Ni29 0 0 2
+Ni30 0 0 2
+Ni31 0 0 2
+Ni32 0 0 2
+loop_
+_space_group_symop_magn_operation.id
+_space_group_symop_magn_operation.xyz
+1 'x,y,z,+1'
+loop_
+_space_group_symop_magn_centering.id
+_space_group_symop_magn_centering.xyz
+1 'x,y,z,+1'

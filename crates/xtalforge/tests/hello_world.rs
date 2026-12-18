@@ -34,6 +34,25 @@ fn facade_reexports_lattice() {
 }
 
 #[test]
+fn facade_reads_a_path() {
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/corpus/simple/NaCl.cif");
+    let result = xtalforge::read(path).unwrap();
+    assert_eq!(result.structure.sites().len(), 2);
+    let contents = result.structure.cell_contents();
+    assert!(
+        contents
+            .iter()
+            .any(|(element, count)| element == "Na" && (*count - 4.0).abs() < 1e-9)
+    );
+    assert!(
+        contents
+            .iter()
+            .any(|(element, count)| element == "Cl" && (*count - 4.0).abs() < 1e-9)
+    );
+}
+
+#[test]
 fn facade_modules_expose_the_core_api() {
     let _: fn() -> &'static str = xtalforge::core::version;
     let _: fn(f64, f64, f64, f64, f64, f64) -> Result<f64, xtalforge::core::Error> =

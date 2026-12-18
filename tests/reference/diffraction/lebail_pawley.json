@@ -1,0 +1,212 @@
+{
+  "generator": "scripts/reference/diffraction/lebail_pawley_gsas.py",
+  "tool_versions": {
+    "gsas2pkg": "v5.11.2",
+    "numpy": "2.2.6"
+  },
+  "command": "GSAS2_ROOT=<gsas2-install> <python-with-gsas2> scripts/reference/diffraction/lebail_pawley_gsas.py",
+  "inputs": [
+    {
+      "path": "tests/reference/diffraction/cscl.cif",
+      "sha256": "43d3d313200d6be73fe9e5c5814bde396bbebd60a912d417b59c7139703ab7f5"
+    },
+    {
+      "path": "tests/reference/diffraction/cscl_lebail.xye",
+      "sha256": "09d3997e12e7927d430ddb5e5a30f6ad7ee2afbe9ca903c9e914113c886d54f7"
+    },
+    {
+      "path": "tests/reference/diffraction/cscl_pawley.xye",
+      "sha256": "451be6eccb266813badb3445bfcf97bf5d5c72886f0ca19c4aa5ed20d06eeac0"
+    }
+  ],
+  "created": "2026-12-10",
+  "machine": "reference-container",
+  "tolerances": {
+    "intensity_combined_esd": 3.0,
+    "parameter_combined_esd": 3.0,
+    "rwp_percentage_points": 0.5
+  },
+  "cases": [
+    {
+      "name": "le_bail",
+      "pattern": "tests/reference/diffraction/cscl_lebail.xye",
+      "structure": "tests/reference/diffraction/cscl.cif",
+      "wavelength_angstrom": 1.54184,
+      "fwhm_deg": 1.0,
+      "zero_shift_deg": 0.0,
+      "starting_cell": [
+        4.0,
+        4.0,
+        4.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "background_coefficients": [
+        2.0014207477509682
+      ],
+      "rwp_percent": 0.5424298369237641,
+      "reflections": [
+        {
+          "hkl": [
+            1,
+            0,
+            0
+          ],
+          "intensity": 364.89998434768563
+        },
+        {
+          "hkl": [
+            1,
+            1,
+            0
+          ],
+          "intensity": 981.1201366721923
+        },
+        {
+          "hkl": [
+            1,
+            1,
+            1
+          ],
+          "intensity": 119.67343367559984
+        },
+        {
+          "hkl": [
+            2,
+            0,
+            0
+          ],
+          "intensity": 172.28009254934608
+        },
+        {
+          "hkl": [
+            2,
+            1,
+            0
+          ],
+          "intensity": 168.34824866954725
+        },
+        {
+          "hkl": [
+            2,
+            1,
+            1
+          ],
+          "intensity": 353.4593527844703
+        },
+        {
+          "hkl": [
+            2,
+            2,
+            0
+          ],
+          "intensity": 108.60318931490518
+        }
+      ]
+    },
+    {
+      "name": "pawley",
+      "pattern": "tests/reference/diffraction/cscl_pawley.xye",
+      "structure": "tests/reference/diffraction/cscl.cif",
+      "wavelength_angstrom": 1.54184,
+      "fwhm_deg": 1.0,
+      "starting_cell": [
+        4.0,
+        4.0,
+        4.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "background_coefficients": [
+        55.07094537902487,
+        5.782633455875502
+      ],
+      "cell": [
+        4.006058770095322,
+        4.006058770095322,
+        4.006058770095322,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "cell_esds": [
+        0.0004676870348714513,
+        0.0004676870348714513,
+        0.0004676870348714513,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "zero_shift_deg": 0.027672377213820334,
+      "zero_shift_esd_deg": 0.004741808466792966,
+      "rwp_percent": 10.211384360793389,
+      "reflections": [
+        {
+          "hkl": [
+            1,
+            0,
+            0
+          ],
+          "intensity": 369.16233204823004,
+          "esd": 3.0596938763205674
+        },
+        {
+          "hkl": [
+            1,
+            1,
+            0
+          ],
+          "intensity": 982.5504241507921,
+          "esd": 4.656584152681462
+        },
+        {
+          "hkl": [
+            1,
+            1,
+            1
+          ],
+          "intensity": 121.51244781677147,
+          "esd": 2.0743577335118077
+        },
+        {
+          "hkl": [
+            2,
+            0,
+            0
+          ],
+          "intensity": 170.50920050077258,
+          "esd": 2.322499080356703
+        },
+        {
+          "hkl": [
+            2,
+            1,
+            0
+          ],
+          "intensity": 166.5184975369935,
+          "esd": 2.3146816569910094
+        },
+        {
+          "hkl": [
+            2,
+            1,
+            1
+          ],
+          "intensity": 350.6262125340299,
+          "esd": 3.038364086073849
+        },
+        {
+          "hkl": [
+            2,
+            2,
+            0
+          ],
+          "intensity": 110.15099121667394,
+          "esd": 2.0956075826529106
+        }
+      ]
+    }
+  ]
+}

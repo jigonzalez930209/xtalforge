@@ -10,7 +10,10 @@ components because that is the conventional magnetic CIF frame.
 ## Magnetic space groups
 
 `detect_magnetic_symmetry_with_options` passes the P1 cell and the per-atom
-collinear moments to moyo's magnetic cell. The returned `MagneticDataset`
+collinear and non-collinear moments to moyo's magnetic cell. magCIF
+`crystalaxis` components are projections onto the unit vectors along a, b
+and c, so they are converted to Cartesian vectors before the axial rotation.
+The returned `MagneticDataset`
 carries:
 
 - the UNI number in `1..=1651`;
@@ -68,6 +71,25 @@ give UNI 1642, 1594 and 1623, so the convention must be stated whenever UNI
 numbers are compared. xtalforge always uses the axial action for collinear
 spins.
 
+Task 24.3.5 widens this to 46 commensurate MAGNDATA entries and four
+synthetic non-collinear cells (50 cases). Each mCIF asymmetric unit is expanded
+under the magnetic operations in the file, time reversal flips the axial
+vector, and the expanded moments are compared with spglib within 1e-4 muB;
+the BNS/UNI number, operation set, operation count and time-reversal count are
+exact. The reader matches duplicate mCIF labels by site index so expanded
+P1 cells round-trip. Entries `0.1026` and `0.1043` are excluded because their
+parent-setting BNS transform did not reproduce the declared group.
+
+Task 24.10.6 adds the pymatgen `MagneticStructureEnumerator` comparison:
+`tests/reference/materials/magnetic_orderings.json` records hcp Fe, rutile MnO2
+and a P1 two-iron primitive cell with `automatic=False`,
+`truncate_by_symmetry=False` and `max_cell_size=1`, and
+`validation_magnetic_orderings.rs` matches the count (two), every moment
+configuration mapped back to the input site order at 1e-9 and the
+ferro/antiferro classification. The enumerator is restricted to the
+two-magnetic-site fixed-cell cases because its default strategies expand to
+larger cells and further order-parameter families.
+
 ## Limits
 
 - No magnetic exchange constants or spin dynamics; ordering energies are not
@@ -75,5 +97,5 @@ spins.
 - mCIF propagation-vector symmetry is read from the operations but no
   propagation-vector refinement is performed.
 - The rank is symmetry-first, not energy-first.
-- The golden set covers three collinear groups; a wider UNI sweep is not in
-  the repository.
+- The MAGNDATA subset is 46 commensurate entries plus four synthetic
+  non-collinear cells; two downloaded entries are excluded (see above).

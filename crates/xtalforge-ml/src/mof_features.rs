@@ -100,6 +100,7 @@ pub fn mof_features(
                 spacing: options.pore_spacing,
                 probe_radius: options.probe_radius,
                 channel_probe: options.probe_radius,
+                zeo_radii: false,
             },
         )?;
         pore_geometry_vector(&report.descriptors)
@@ -194,7 +195,7 @@ pub fn revised_autocorrelations(
 #[must_use]
 pub fn pore_geometry_vector(descriptors: &PoreDescriptors) -> (Vec<f64>, Vec<String>) {
     let values = vec![
-        descriptors.pld,
+        descriptors.pld_voxel,
         descriptors.lcd,
         descriptors.asa_m2_g,
         descriptors.asa_m2_cm3,
@@ -205,7 +206,7 @@ pub fn pore_geometry_vector(descriptors: &PoreDescriptors) -> (Vec<f64>, Vec<Str
         descriptors.probe_radius,
     ];
     let names = vec![
-        "pld",
+        "pld_voxel",
         "lcd",
         "asa_m2_g",
         "asa_m2_cm3",

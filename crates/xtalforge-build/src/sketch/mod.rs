@@ -8,9 +8,9 @@
 //! tree in atom order, marks the remaining edges as ring closures with digits
 //! `1`-`9`, and writes charged or non-organic atoms in brackets. Aromaticity is
 //! carried as bond order `1.5`, because [`SketchAtom`] has no aromatic flag;
-//! writing an aromatic ring therefore produces explicit `:` bonds instead of
-//! lower-case atoms. More than nine simultaneously open ring closures is a
-//! typed error, since the parser accepts only single digits.
+//! the writer infers lower-case aromatic atoms from those bonds and keeps the
+//! explicit `:` bond symbols. More than nine simultaneously open ring closures
+//! is a typed error, since the parser accepts only single digits.
 //!
 //! [`RDKIT_BEHAVIOUR_INVENTORY`] records what the Crystal-Builder RDKit layer
 //! asks for and what this crate actually provides.
@@ -34,6 +34,12 @@ pub struct SketchAtom {
     pub position: [f64; 2],
     /// Formal charge.
     pub charge: i32,
+    /// Explicit hydrogen count from a bracket atom (`[nH]`, `[NH4+]`).
+    pub hydrogens: u8,
+    /// Isotope mass number from a bracket atom (`[2H]`, `[13C]`).
+    pub isotope: Option<u16>,
+    /// Tetrahedral marker: `Some(false)` for `@`, `Some(true)` for `@@`.
+    pub stereo: Option<bool>,
 }
 
 /// One bond of a sketch.
@@ -45,6 +51,8 @@ pub struct SketchBond {
     pub b: usize,
     /// Bond order (`1`, `1.5`, `2` or `3`).
     pub order: f64,
+    /// Directional single-bond marker: `Some(true)` for `/`, `Some(false)` for `\`.
+    pub direction: Option<bool>,
 }
 
 /// A molecule as drawn.
@@ -76,7 +84,7 @@ pub const RDKIT_BEHAVIOUR_INVENTORY: &[(&str, &str)] = &[
     ),
     (
         "stereochemistry",
-        "not implemented: '@', '/' and '\\\\' are parsed and then ignored; no stereochemical claim is made",
+        "SMILES '@'/'@@' and '/'/'\\\\' are preserved by the writer; the 3D embedder makes no stereochemical claim",
     ),
     (
         "hydrogen handling",
@@ -124,6 +132,9 @@ impl Sketch {
             element: element.into(),
             position,
             charge,
+            hydrogens: 0,
+            isotope: None,
+            stereo: None,
         })
     }
 
@@ -152,7 +163,7 @@ impl Sketch {
                 "bond order must be positive and finite".to_owned(),
             ));
         }
-        bond_symbol(bond.order)?;
+        bond_symbol(bond.order, bond.direction)?;
         let pair = ordered(bond.a, bond.b);
         if self
             .bonds
@@ -174,7 +185,12 @@ impl Sketch {
     ///
     /// Returns the errors of [`Sketch::add_bond`].
     pub fn connect(&mut self, a: usize, b: usize, order: f64) -> Result<usize, Error> {
-        self.add_bond(SketchBond { a, b, order })
+        self.add_bond(SketchBond {
+            a,
+            b,
+            order,
+            direction: None,
+        })
     }
 
     /// Removes an atom and every bond that touched it, renumbering the rest.
@@ -199,6 +215,7 @@ impl Sketch {
                 a: renumber(bond.a, index),
                 b: renumber(bond.b, index),
                 order: bond.order,
+                direction: bond.direction,
             });
         }
         self.bonds = kept;
@@ -236,13 +253,21 @@ pub fn from_smiles(smiles: &str) -> Result<Sketch, Error> {
             element: atom.element.clone(),
             position: [point[0], point[1]],
             charge: atom.charge,
+            hydrogens: atom.hydrogens,
+            isotope: atom.isotope,
+            stereo: atom.stereo,
         });
     }
     for bond in &graph.bonds {
         let aromatic = (bond.order - 1.0).abs() < 1e-9
             && graph.atoms.get(bond.a).is_some_and(|atom| atom.aromatic)
             && graph.atoms.get(bond.b).is_some_and(|atom| atom.aromatic);
-        sketch.connect(bond.a, bond.b, if aromatic { 1.5 } else { bond.order })?;
+        sketch.add_bond(SketchBond {
+            a: bond.a,
+            b: bond.b,
+            order: if aromatic { 1.5 } else { bond.order },
+            direction: bond.direction,
+        })?;
     }
     Ok(sketch)
 }
@@ -285,7 +310,7 @@ fn validate(sketch: &Sketch) -> Result<(), Error> {
                 "bond order must be positive and finite".to_owned(),
             ));
         }
-        bond_symbol(bond.order)?;
+        bond_symbol(bond.order, bond.direction)?;
         if !pairs.insert(ordered(bond.a, bond.b)) {
             return Err(Error::InvalidInput(format!(
                 "duplicate bond between atoms {} and {}",

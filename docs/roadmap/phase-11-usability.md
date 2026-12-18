@@ -125,6 +125,8 @@ Numbers refer to the subtasks that fix each finding.
   Note: the JSON error object now carries `code`, `category` and `message`,
   and the CLI tests assert the input category and message. The full
   per-variant snapshot table is folded into the recipe runner (Task 11.4.5).
-- [ ] 11.4.5 Executable recipe and error snapshots
+- [x] 11.4.5 Executable recipe and error snapshots
   Description: run all 30 recipes on the four surfaces from the docs harness
   and snapshot every CLI error rendering, so a wording change is reviewed.
+  Note: finished by 17.1.5 (`crates/xtalforge-cli/tests/recipes.rs`,
+  `test_recipes.py`, `packages.mjs` and `errors_snapshot.rs`).

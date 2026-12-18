@@ -12,8 +12,13 @@ symbols and the standardized cell.
 ```rust
 use xtalforge::symmetry::{SymmetryOptions, detect_symmetry};
 
-let dataset = detect_symmetry(&structure, SymmetryOptions::default())?;
-println!("{} ({})", dataset.hm_symbol, dataset.number);
+let options = SymmetryOptions {
+    angle_tolerance_degrees: Some(5.0),
+    ..SymmetryOptions::default()
+};
+let dataset = detect_symmetry(&structure, options)?;
+println!("{} ({}, choice {})", dataset.hm_symbol, dataset.number, dataset.choice);
+println!("{}", dataset.point_group);
 println!("{:?}", dataset.wyckoffs);
 ```
 
@@ -23,13 +28,13 @@ xtalforge --json symmetry detect structure.cif
 ```
 
 ```python
-dataset = xtalforge.detect_symmetry(text, symprec=0.001)
+dataset = xtalforge.detect_symmetry(text, symprec=0.001, angle_tolerance=5.0)
 print(dataset["number"], dataset["wyckoffs"])
 ```
 
 ```js
 import { detect_symmetry } from "xtalforge-wasm";
-const dataset = detect_symmetry(cifText, 0.001);
+const dataset = detect_symmetry(cifText, 0.001, 5.0);
 console.log(dataset.number, dataset.wyckoffs);
 ```
 
@@ -37,11 +42,14 @@ console.log(dataset.number, dataset.wyckoffs);
 
 ## Options
 
-`SymmetryOptions { symprec, angle_tolerance, setting }`:
+`SymmetryOptions { symprec, angle_tolerance_degrees, angle_tolerance, setting }`:
 
 - `symprec` is a position tolerance in Angstrom; the default is `1e-5` and the
   CLI/Python default is `1e-3` to match Crystal-Builder's corpus options.
-- `angle_tolerance` is in radians; `None` uses moyo's symprec-driven criterion.
+- `angle_tolerance_degrees` is the canonical angle tolerance in degrees on
+  every surface; `None` uses moyo's symprec-driven criterion.
+- `angle_tolerance` is the legacy radians field, kept for source
+  compatibility. When both are set, the degrees value wins.
 - `setting` is `Spglib` (default), `Standard` or `HallNumber(n)` for a specific
   Hall setting.
 
@@ -112,7 +120,7 @@ moyo 0.22 exposes all three reductions publicly, so no local port is needed.
 `wyckoff_assignments(structure, options)` returns, per atom, the letter,
 multiplicity, site-symmetry symbol, coordinate template and free parameters
 (`WyckoffAssignment`, `free_parameters` extracts the current x/y/z values).
-`SpaceGroupFilter` narrows `catalogue` by number, symbol or crystal system.
+`SpaceGroupFilter` narrows `catalogue` by number, symbol or crystal system. The `spacegroup`/`spacegroup_info` browser on CLI, Python and WASM returns the ITA/Hall numbers, symbols, operations, Wyckoff positions and the systematically absent reflections on the fixed `h,k,l in -2..=2` probe grid.
 
 `tolerance_ladder(structure, &DEFAULT_LADDER)` groups consecutive tolerances
 that give the same Hall setting into ranges (`ToleranceSample`,
@@ -142,7 +150,8 @@ the lattice must have `c` perpendicular to `a` and `b`, and the result carries
 the layer-group number (1 to 80), Hall number, operations, orbits, Wyckoff
 letters and Pearson symbol. `detect_magnetic_symmetry(structure, symprec)`
 reads the typed site moment (falling back to the `magmom` property) and returns
-a `MagneticDataset` with the UNI number, `MagneticOperation`s and orbits;
+a `MagneticDataset` with the UNI/BNS numbers, `MagneticOperation`s and orbits;
+non-collinear typed moments and numeric `magmom` scalars are both supported;
 `detect_magnetic_symmetry_with_options` takes `MagneticSymmetryOptions`.
 `symmetrize_moments` / `symmetrize_structure_moments` return a
 `MagneticSymmetrization { moments, orbits, stabilizers, operation_count,
@@ -158,10 +167,13 @@ the centering (cF, cI, ...) is correct. `KPath::cartesian_points` and
 `vertices` express them in the user's reciprocal basis with `2 pi`.
 
 `molecular_point_group(points, tolerance)` detects the Schoenflies symbol of a
-finite molecule by mapping a non-collinear atom frame over candidate triples.
-Water C2v, ammonia C3v and methane Td are tested; linear molecules (infinite
-groups) are rejected. `MolecularPointGroup` reports the order, proper and
-improper counts, inversion and mirror count.
+molecule by mapping a non-collinear atom frame over candidate triples. Linear
+molecules return pymatgen's ASCII symbols `C*v` and `D*h` (`C∞v` and `D∞h`)
+with zero operation counts; `molecular_point_group_operations` and
+`molecular_point_group_with_operations` reject them because their operation
+list is infinite. `MolecularPointGroup` reports the order, proper and improper
+counts, inversion and mirror count. The validation fixture covers 17 molecules
+including C60 `Ih`, linear CO2/HCN and 12 NIST CCCBDB experimental geometries.
 
 ## Brillouin zone
 

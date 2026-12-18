@@ -1,0 +1,11 @@
+{
+  "description": "numerical failure: an unknown space-group symbol override",
+  "args": ["--spacegroup", "NOPE", "info", "a.cif"],
+  "exit_code": 3,
+  "error": {
+    "category": "numerical",
+    "code": "symmetry",
+    "message": "symmetry: unknown space-group symbol or Hall symbol: \"NOPE\""
+  },
+  "message_contains": ["unknown space-group symbol or Hall symbol", "NOPE"]
+}

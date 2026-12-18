@@ -1,0 +1,127 @@
+data_magnetic_mno
+_parent_space_group.name_H-M_alt 'P 1'
+_space_group.magn_name_BNS 'P 1'
+_cell_length_a 8.816
+_cell_length_b 8.816
+_cell_length_c 8.816
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_U_iso_or_equiv
+_atom_site_charge
+Mn1 Mn+2 0 0 0 1.0 0.0 2
+Mn2 Mn+2 0 0 0.5 1.0 0.0 2
+Mn3 Mn+2 0 0.5 0 1.0 0.0 2
+Mn4 Mn+2 0 0.5 0.5 1.0 0.0 2
+Mn5 Mn+2 0.5 0 0 1.0 0.0 2
+Mn6 Mn+2 0.5 0 0.5 1.0 0.0 2
+Mn7 Mn+2 0.5 0.5 0 1.0 0.0 2
+Mn8 Mn+2 0.5 0.5 0.5 1.0 0.0 2
+Mn9 Mn+2 0 0.25 0.25 1.0 0.0 2
+Mn10 Mn+2 0 0.25 0.75 1.0 0.0 2
+Mn11 Mn+2 0 0.75 0.25 1.0 0.0 2
+Mn12 Mn+2 0 0.75 0.75 1.0 0.0 2
+Mn13 Mn+2 0.5 0.25 0.25 1.0 0.0 2
+Mn14 Mn+2 0.5 0.25 0.75 1.0 0.0 2
+Mn15 Mn+2 0.5 0.75 0.25 1.0 0.0 2
+Mn16 Mn+2 0.5 0.75 0.75 1.0 0.0 2
+Mn17 Mn+2 0.25 0 0.25 1.0 0.0 2
+Mn18 Mn+2 0.25 0 0.75 1.0 0.0 2
+Mn19 Mn+2 0.25 0.5 0.25 1.0 0.0 2
+Mn20 Mn+2 0.25 0.5 0.75 1.0 0.0 2
+Mn21 Mn+2 0.75 0 0.25 1.0 0.0 2
+Mn22 Mn+2 0.75 0 0.75 1.0 0.0 2
+Mn23 Mn+2 0.75 0.5 0.25 1.0 0.0 2
+Mn24 Mn+2 0.75 0.5 0.75 1.0 0.0 2
+Mn25 Mn+2 0.25 0.25 0 1.0 0.0 2
+Mn26 Mn+2 0.25 0.25 0.5 1.0 0.0 2
+Mn27 Mn+2 0.25 0.75 0 1.0 0.0 2
+Mn28 Mn+2 0.25 0.75 0.5 1.0 0.0 2
+Mn29 Mn+2 0.75 0.25 0 1.0 0.0 2
+Mn30 Mn+2 0.75 0.25 0.5 1.0 0.0 2
+Mn31 Mn+2 0.75 0.75 0 1.0 0.0 2
+Mn32 Mn+2 0.75 0.75 0.5 1.0 0.0 2
+O33 O-2 0.25 0.25 0.25 1.0 0.0 -2
+O34 O-2 0.25 0.25 0.75 1.0 0.0 -2
+O35 O-2 0.25 0.75 0.25 1.0 0.0 -2
+O36 O-2 0.25 0.75 0.75 1.0 0.0 -2
+O37 O-2 0.75 0.25 0.25 1.0 0.0 -2
+O38 O-2 0.75 0.25 0.75 1.0 0.0 -2
+O39 O-2 0.75 0.75 0.25 1.0 0.0 -2
+O40 O-2 0.75 0.75 0.75 1.0 0.0 -2
+O41 O-2 0.25 0 0 1.0 0.0 -2
+O42 O-2 0.25 0 0.5 1.0 0.0 -2
+O43 O-2 0.25 0.5 0 1.0 0.0 -2
+O44 O-2 0.25 0.5 0.5 1.0 0.0 -2
+O45 O-2 0.75 0 0 1.0 0.0 -2
+O46 O-2 0.75 0 0.5 1.0 0.0 -2
+O47 O-2 0.75 0.5 0 1.0 0.0 -2
+O48 O-2 0.75 0.5 0.5 1.0 0.0 -2
+O49 O-2 0 0.25 0 1.0 0.0 -2
+O50 O-2 0 0.25 0.5 1.0 0.0 -2
+O51 O-2 0 0.75 0 1.0 0.0 -2
+O52 O-2 0 0.75 0.5 1.0 0.0 -2
+O53 O-2 0.5 0.25 0 1.0 0.0 -2
+O54 O-2 0.5 0.25 0.5 1.0 0.0 -2
+O55 O-2 0.5 0.75 0 1.0 0.0 -2
+O56 O-2 0.5 0.75 0.5 1.0 0.0 -2
+O57 O-2 0 0 0.25 1.0 0.0 -2
+O58 O-2 0 0 0.75 1.0 0.0 -2
+O59 O-2 0 0.5 0.25 1.0 0.0 -2
+O60 O-2 0 0.5 0.75 1.0 0.0 -2
+O61 O-2 0.5 0 0.25 1.0 0.0 -2
+O62 O-2 0.5 0 0.75 1.0 0.0 -2
+O63 O-2 0.5 0.5 0.25 1.0 0.0 -2
+O64 O-2 0.5 0.5 0.75 1.0 0.0 -2
+loop_
+_atom_site_moment.label
+_atom_site_moment.crystalaxis_x
+_atom_site_moment.crystalaxis_y
+_atom_site_moment.crystalaxis_z
+Mn1 0 0 5
+Mn2 0 0 -5
+Mn3 0 0 -5
+Mn4 0 0 5
+Mn5 0 0 -5
+Mn6 0 0 5
+Mn7 0 0 5
+Mn8 0 0 -5
+Mn9 0 0 -5
+Mn10 0 0 5
+Mn11 0 0 5
+Mn12 0 0 -5
+Mn13 0 0 5
+Mn14 0 0 -5
+Mn15 0 0 -5
+Mn16 0 0 5
+Mn17 0 0 -5
+Mn18 0 0 5
+Mn19 0 0 5
+Mn20 0 0 -5
+Mn21 0 0 5
+Mn22 0 0 -5
+Mn23 0 0 -5
+Mn24 0 0 5
+Mn25 0 0 -5
+Mn26 0 0 5
+Mn27 0 0 5
+Mn28 0 0 -5
+Mn29 0 0 5
+Mn30 0 0 -5
+Mn31 0 0 -5
+Mn32 0 0 5
+loop_
+_space_group_symop_magn_operation.id
+_space_group_symop_magn_operation.xyz
+1 'x,y,z,+1'
+loop_
+_space_group_symop_magn_centering.id
+_space_group_symop_magn_centering.xyz
+1 'x,y,z,+1'

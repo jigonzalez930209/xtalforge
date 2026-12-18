@@ -62,6 +62,9 @@ def optimal_supercell(
 def voronoi(
     text: str, cutoff: float = 6.0, format_hint: str | None = None
 ) -> dict[str, object]: ...
+def radical_voronoi(
+    text: str, radii: list[float], cutoff: float = 6.0, format_hint: str | None = None
+) -> dict[str, object]: ...
 def coordination(
     text: str,
     index: int,
@@ -146,12 +149,29 @@ def special_quasirandom(
     iterations: int = 5000,
     format_hint: str | None = None,
 ) -> StructureDict: ...
+def multicomponent_sqs(
+    text: str,
+    supercell: tuple[int, int, int] = (2, 2, 2),
+    seed: int = 0,
+    cutoff: float = 6.0,
+    iterations: int = 20000,
+    max_order: int = 4,
+    distance_tolerance: float = 0.1,
+    max_clusters: int = 200000,
+    pair_weight: float = 1.0,
+    triplet_weight: float = 0.25,
+    quadruplet_weight: float = 0.1,
+    pair_targets: list[float] | None = None,
+    triplet_targets: list[float] | None = None,
+    quadruplet_targets: list[float] | None = None,
+    format_hint: str | None = None,
+) -> StructureDict: ...
 def lattice_matches(
     film: str,
     substrate: str,
-    max_index: int = 3,
-    max_area: float = 200.0,
-    tolerance: float = 0.05,
+    max_index: int = 0,
+    max_area: float = 400.0,
+    tolerance: float = 0.03,
     format_hint: str | None = None,
 ) -> list[dict[str, object]]: ...
 def stack_slabs(
@@ -163,7 +183,13 @@ def stack_slabs(
     format_hint: str | None = None,
 ) -> StructureDict: ...
 def elastic_tensor(
-    text: str, strain: float = 0.005, format_hint: str | None = None
+    text: str,
+    strain: float = 0.005,
+    format_hint: str | None = None,
+    relax_ions: bool = False,
+    symmetry_reduce: bool = True,
+    force_tolerance: float = 1e-3,
+    max_steps: int = 200,
 ) -> dict[str, object]: ...
 def eos_fit(
     points: list[tuple[float, float]], model: str = "birch"

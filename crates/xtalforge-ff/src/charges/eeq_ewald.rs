@@ -27,22 +27,9 @@ const ALPHA: f64 = 0.3;
 /// Real- and reciprocal-space accuracy target (`erfc(x) < 1e-8` at x = 4).
 const REACH: f64 = 4.0;
 
-/// Complementary error function (Numerical Recipes `erfcc`, 1.2e-7).
+/// Complementary error function evaluated to double precision with `libm`.
 pub(crate) fn erfc(x: f64) -> f64 {
-    let z = x.abs();
-    let t = 1.0 / (1.0 + 0.5 * z);
-    let value = t
-        * (-z * z - 1.265_512_23
-            + t * (1.000_023_68
-                + t * (0.374_091_96
-                    + t * (0.096_784_18
-                        + t * (-0.186_288_06
-                            + t * (0.278_868_07
-                                + t * (-1.135_203_98
-                                    + t * (1.488_515_87
-                                        + t * (-0.822_152_23 + t * 0.170_872_77)))))))))
-            .exp();
-    if x >= 0.0 { value } else { 2.0 - value }
+    libm::erfc(x)
 }
 
 fn image_counts(lattice: [[f64; 3]; 3], radius: f64) -> [i32; 3] {

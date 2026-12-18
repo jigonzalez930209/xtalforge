@@ -106,7 +106,7 @@ def test_structure_info_vector() -> None:
     assert info["name"] == "NaCl"
     assert info["formula"] == "Na Cl"
     assert info["n_sites"] == 2
-    assert abs(info["density"] - 0.540_931_879_932_264_1) < 1e-9
+    assert abs(info["density"] - 0.540_904_106_007_264_7) < 1e-9
     assert info["is_p1"] is True
 
 

@@ -12,6 +12,7 @@
 
 use super::RefineOptions;
 use super::model::{Model, ModelContext, bounds, clamp};
+use crate::progress::RunControl;
 use xtalforge_core::Error;
 
 /// Result of one stage.
@@ -31,7 +32,10 @@ pub(super) fn run_stage(
     terms: usize,
     indices: &[usize],
     options: &RefineOptions,
+    stage: &str,
+    control: &RunControl,
 ) -> Result<StageResult, Error> {
+    control.check()?;
     let mut current = context.model(values, terms)?;
     if indices.is_empty() {
         return Ok(StageResult {
@@ -53,7 +57,9 @@ pub(super) fn run_stage(
                 .map_or(0.01, |parameter| step(parameter.kind))
         })
         .collect::<Vec<_>>();
+    let mut evaluations = 0usize;
     let objective = |free: &[f64]| -> Result<f64, Error> {
+        control.check()?;
         let mut trial = values.to_vec();
         for (column, index) in indices.iter().enumerate() {
             let Some(parameter) = context.parameters.get(*index) else {
@@ -65,10 +71,14 @@ pub(super) fn run_stage(
                 *slot = value;
             }
         }
-        Ok(context.model(&trial, terms)?.rwp)
+        let rwp = context.model(&trial, terms)?.rwp;
+        evaluations += 1;
+        control.report(stage, evaluations, Some(rwp));
+        Ok(rwp)
     };
     let iterations = options.max_iterations.saturating_mul(4).clamp(40, 400);
     let (best, _, converged) = nelder_mead(&start, &steps, objective, iterations)?;
+    control.check()?;
     for (column, index) in indices.iter().enumerate() {
         let Some(parameter) = context.parameters.get(*index) else {
             continue;

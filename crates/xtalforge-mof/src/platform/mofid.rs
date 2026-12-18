@@ -171,6 +171,9 @@ pub fn unit_smiles(
             element,
             position: [0.0, 0.0],
             charge: 0,
+            hydrogens: 0,
+            isotope: None,
+            stereo: None,
         });
     }
     let mut seen: BTreeSet<(usize, usize)> = BTreeSet::new();

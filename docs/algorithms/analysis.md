@@ -28,9 +28,11 @@ are kept in `Pattern::reflections`.
 Validation: the rutile pattern from Crystal-Builder/rietx and the NaCl
 calculated pattern (`tests/golden/phase-7`, corpus tests). The profile is a
 model, not an instrument: the FWHM is an input (one Gaussian of unit area, no
-Caglioti width) and no axial divergence or sample broadening is applied. An
-isotropic `U_iso` enters as `exp(-8 pi^2 U s^2)`; anisotropic parameters and
-anomalous scattering are ignored.
+Caglioti width) and no axial divergence or sample broadening is applied. The
+Debye-Waller factor uses the site's isotropic `U_iso` (`exp(-8 pi^2 U s^2)`)
+or the CIF anisotropic `U_ij` tensor with site-symmetry projection and image
+rotation (see the [diffraction model](./diffraction-model.md)); anomalous
+scattering is ignored.
 
 The atomic scattering factors are the neutral-atom International Tables
 Vol. C (1992) Table 6.1.1.4 fit, `f(s) = sum a_i exp(-b_i s^2) + c`, embedded
@@ -51,7 +53,10 @@ optional smoothing, SNIP background subtraction and a per-line fit; the defaults
 data should use `PeakOptions::noise_limited` (background subtracted, lines above
 1 % of the strongest and five times the noise); `fit_peaks` refines position,
 height, width and a background term. The peak list is the input to indexing.
-The algorithms are deterministic and do not use a random initialisation.
+The SNIP envelope maps `I` through
+`t = ln(ln(sqrt(I + 1) + 1) + 1)`, clips with a shrinking window and inverts
+the transform, so a constant baseline is preserved. The algorithms are
+deterministic and do not use a random initialisation.
 
 ## Distance grid
 
@@ -91,11 +96,20 @@ van der Waals radii, probe 1.2 A, 1000 samples, spacing 0.35 A):
 | MOF-74 | 10.84 / 11.57 A | 10.10 / 10.88 A | 458 / 716 A^3 |
 | SIFSIX-3-Ni | 3.84 / 3.93 A | 3.69 / 3.49 A | 16 / 85 A^3 |
 
-`D_i` agrees with Zeo++ within the grid resolution. `D_f` and the volumes do
-not, because a voxel count of accessible samples is not Zeo++'s union of probe
-spheres and because a percolating component can cross a periodic face inside a
-cavity. Treat the native report as a fast geometric screen; use
-`run_zeo`/`parse_zeo_channels` when Zeo++ values are required.
+That table describes the voxel grid at 0.35 A. The `PorosityReport` and
+`PoreDescriptors` now also carry `di`, `df` and `dif` from
+`zeo_pore_geometry` (radical Voronoi network): on the five prepared MOFs with
+the Zeo++ 0.3 radii those fields match `network -res` within 1.4e-5 A for all
+three diameters. `monte_carlo_porosity` adds Zeo++-style `-sa`/`-vol`/`-volpo`
+Monte-Carlo ASA, AV and POAV and a probe-inflated channel classification;
+`PorosityReport.zeo_channel_dimension`, `PoreDescriptors.zeo_channel_dimension`
+and `zeo_channel_dimension` report the Zeo++ `-chan` dimensionality while
+isolated pockets are excluded from the Monte-Carlo samples. The grid's
+`pore_limiting_diameter` remains the voxel threshold in 1.x (explicitly
+`pore_limiting_diameter_voxel`), and its accessible volume/area remain voxel
+counts rather than Zeo++'s union of probe spheres; use
+`run_zeo`/`parse_zeo_channels` for external Zeo++ runs, or the
+`di`/`df`/`dif` and `mc_*` fields for native results.
 
 Cost is `prod(round(L_i / spacing)) * N_atoms`: every sample is compared with
 every atom, which is exact but meant for small and medium cells. The grid
@@ -107,14 +121,22 @@ accessible fraction and a positive surface area; the reference values are in
 
 ## Isosurfaces
 
-`isosurface` runs **marching tetrahedra** (six tetrahedra per grid cell) over a
-periodic scalar grid; there are no ambiguous marching-cube cases. The four
-crossings of a 2-2 sign pattern are ordered around their quadrilateral, so
-neighbouring tetrahedra share the same diagonal and the surface is watertight;
-vertices are welded by fractional position and the periodic boundaries close by
-wraparound. `TriangleMesh { vertices, triangles }` holds Cartesian vertices and
-index triples; it stores no normals. Used by the gyroid/Schwarzite carbon
-builders.
+`isosurface` runs **marching cubes** over a scalar grid: the classic
+256-case triangle table (`marching_cubes_tri.bin`, derived from scikit-image
+0.26.0's BSD-3-Clause `CASESCLASSIC` table) with linear interpolation along
+each crossed grid edge. The cell pattern treats values strictly greater than
+the isovalue as inside. `TriangleMesh { vertices, triangles }` stores three
+vertices per triangle in Cartesian coordinates and index triples; it stores no
+normals. Vertices are welded by fractional position downstream and the
+periodic boundaries close by wraparound. Used by the gyroid/Schwarzite carbon
+builders; the disordered-carbon recipe keeps a private marching-tetrahedra
+extractor because its remesher was validated on that unambiguous mesh
+topology. Validation against scikit-image 0.26.0 marching cubes is recorded in
+`tests/reference/materials/isosurfaces.json` (three sphere grids, area and
+enclosed volume within 1e-6 relative; `crates/xtalforge-analysis/tests/validation_isosurface.rs`).
+The classic table has no asymptotic-decider ambiguity resolution, so grids
+with ambiguous saddle cells can differ from scikit-image's default Lewiner
+variant; the committed validation grids avoid those cells.
 
 ## Nets
 

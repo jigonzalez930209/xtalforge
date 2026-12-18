@@ -6,7 +6,8 @@ use pyo3::types::{PyDict, PyList};
 use xtalforge::analysis::{
     AutomaticOptions, IndexingOptions, PeakOptions, RefineOptions, RietveldOptions,
     extinction_symbol, find_peaks, free_cell_parameters, index_pattern, indexing_agreement,
-    refine_phase, rietx_inventory, run_automatic,
+    pawley_refine_with_control, refine_phase_with_control, rietx_inventory,
+    run_automatic_with_control,
 };
 
 use crate::structures::load_structure;
@@ -16,18 +17,33 @@ fn pattern(text: &str) -> PyResult<Vec<xtalforge::io::PatternPoint>> {
 }
 
 /// Runs the automatic peak/index/Le Bail/Rietveld pipeline.
+///
+/// ``progress`` is an optional callback, ``tqdm`` bar/updater or ``True`` (a
+/// ``tqdm`` bar is created when ``tqdm`` is installed). ``KeyboardInterrupt``
+/// cancels the run and is re-raised.
 #[pyfunction]
-#[pyo3(signature = (text, pattern_text, format_hint = None))]
+#[pyo3(signature = (text, pattern_text, format_hint = None, progress = None))]
 pub(crate) fn powder_automatic<'py>(
     py: Python<'py>,
     text: &str,
     pattern_text: &str,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let observed = pattern(pattern_text)?;
-    let result = run_automatic(&structure, &observed, &AutomaticOptions::default())
-        .map_err(crate::map_error)?;
+    let sink = crate::progress::progress_sink(py, progress, "powder_automatic")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result = py.detach(move || {
+        run_automatic_with_control(
+            &structure,
+            &observed,
+            &AutomaticOptions::default(),
+            &control,
+        )
+    });
+    crate::progress::take_error(&sink, py)?;
+    let result = result.map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     dict.set_item("peaks", result.peaks.len())?;
     dict.set_item("steps", result.steps)?;
@@ -102,7 +118,7 @@ pub(crate) fn powder_automatic<'py>(
 /// then structure.
 #[pyfunction]
 #[allow(clippy::too_many_arguments)] // one keyword per documented stage switch
-#[pyo3(signature = (text, pattern_text, refine_positions = true, refine_adps = false, refine_occupancies = false, refine_zero = false, refine_cell = false, refine_width = false, refine_texture = false, texture_axis = (0.0, 0.0, 1.0), doublet = false, format_hint = None))]
+#[pyo3(signature = (text, pattern_text, refine_positions = true, refine_adps = false, refine_occupancies = false, refine_zero = false, refine_cell = false, refine_width = false, refine_texture = false, texture_axis = (0.0, 0.0, 1.0), doublet = false, format_hint = None, progress = None))]
 pub(crate) fn powder_refine<'py>(
     py: Python<'py>,
     text: &str,
@@ -117,27 +133,35 @@ pub(crate) fn powder_refine<'py>(
     texture_axis: (f64, f64, f64),
     doublet: bool,
     format_hint: Option<&str>,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let observed = pattern(pattern_text)?;
-    let result = refine_phase(
-        &structure,
-        &observed,
-        &RietveldOptions::default(),
-        &RefineOptions {
-            refine_positions,
-            refine_adps,
-            refine_occupancies,
-            refine_zero,
-            refine_cell,
-            refine_width,
-            refine_texture,
-            texture_axis: [texture_axis.0, texture_axis.1, texture_axis.2],
-            doublet,
-            ..RefineOptions::default()
-        },
-    )
-    .map_err(crate::map_error)?;
+    let refine_options = RefineOptions {
+        refine_positions,
+        refine_adps,
+        refine_occupancies,
+        refine_zero,
+        refine_cell,
+        refine_width,
+        refine_texture,
+        texture_axis: [texture_axis.0, texture_axis.1, texture_axis.2],
+        doublet,
+        ..RefineOptions::default()
+    };
+    let sink = crate::progress::progress_sink(py, progress, "powder_refine")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result = py.detach(move || {
+        refine_phase_with_control(
+            &structure,
+            &observed,
+            &RietveldOptions::default(),
+            &refine_options,
+            &control,
+        )
+    });
+    crate::progress::take_error(&sink, py)?;
+    let result = result.map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     dict.set_item("rwp", result.rwp)?;
     dict.set_item("converged", result.converged)?;
@@ -308,7 +332,7 @@ pub(crate) fn powder_index_agreement<'py>(
 /// parameters.
 #[pyfunction]
 #[allow(clippy::too_many_arguments)] // one keyword per documented fit switch
-#[pyo3(signature = (text, pattern_text, format_hint = None, refine_cell = true, refine_zero = true, refine_size = false, refine_strain = false, profile = "pseudo_voigt"))]
+#[pyo3(signature = (text, pattern_text, format_hint = None, refine_cell = true, refine_zero = true, refine_size = false, refine_strain = false, profile = "pseudo_voigt", progress = None))]
 pub(crate) fn powder_pawley<'py>(
     py: Python<'py>,
     text: &str,
@@ -319,6 +343,7 @@ pub(crate) fn powder_pawley<'py>(
     refine_size: bool,
     refine_strain: bool,
     profile: &str,
+    progress: Option<Py<PyAny>>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let structure = load_structure(text, format_hint)?;
     let observed = pattern(pattern_text)?;
@@ -334,19 +359,20 @@ pub(crate) fn powder_pawley<'py>(
             )));
         }
     };
-    let result = xtalforge::analysis::pawley_refine(
-        &structure,
-        &observed,
-        &xtalforge::analysis::PawleyOptions {
-            kind,
-            refine_cell,
-            refine_zero,
-            refine_size,
-            refine_strain,
-            ..xtalforge::analysis::PawleyOptions::default()
-        },
-    )
-    .map_err(crate::map_error)?;
+    let options = xtalforge::analysis::PawleyOptions {
+        kind,
+        refine_cell,
+        refine_zero,
+        refine_size,
+        refine_strain,
+        ..xtalforge::analysis::PawleyOptions::default()
+    };
+    let sink = crate::progress::progress_sink(py, progress, "powder_pawley")?;
+    let control = crate::progress::analysis_control(&sink);
+    let result =
+        py.detach(move || pawley_refine_with_control(&structure, &observed, &options, &control));
+    crate::progress::take_error(&sink, py)?;
+    let result = result.map_err(crate::map_error)?;
     let dict = PyDict::new(py);
     let reflections = PyList::empty(py);
     for reflection in &result.reflections {

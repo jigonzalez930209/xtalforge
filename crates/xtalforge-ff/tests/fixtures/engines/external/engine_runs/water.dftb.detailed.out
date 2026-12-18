@@ -1,0 +1,86 @@
+ Fermi distribution function
+
+Calculation with static geometry
+
+
+********************************************************************************
+ iSCC Total electronic   Diff electronic      SCC error    
+    5   -0.41493562E+01   -0.20076227E-06    0.49514514E-06
+********************************************************************************
+
+ Total charge:    -0.00000000
+
+ Atomic gross charges (e)
+ Atom           Charge
+    1      -0.58827576
+    2       0.29413887
+    3       0.29413689
+
+Nr. of electrons (up):      8.00000000
+Atom populations (up)
+ Atom       Population
+    1       6.58827576
+    2       0.70586113
+    3       0.70586311
+
+l-shell populations (up)
+ Atom Sh.   l       Population
+    1   1   0       1.73903812
+    1   2   1       4.84923764
+    2   1   0       0.70586113
+    3   1   0       0.70586311
+
+Orbital populations (up)
+ Atom Sh.   l   m       Population  Label
+    1   1   0   0       1.73903812  s
+    1   2   1  -1       1.66331145  p_y
+    1   2   1   0       2.00000000  p_z
+    1   2   1   1       1.18592619  p_x
+    2   1   0   0       0.70586113  s
+    3   1   0   0       0.70586311  s
+
+Fermi level:                         0.0618498969 H            1.6830 eV
+Band energy:                        -3.6784627891 H         -100.0961 eV
+TS:                                  0.0000000000 H            0.0000 eV
+Band free energy (E-TS):            -3.6784627891 H         -100.0961 eV
+Extrapolated E(0K):                 -3.6784627891 H         -100.0961 eV
+Input / Output electrons (q):      8.0000000000      8.0000000000
+
+Energy H0:                          -4.1676967104 H         -113.4088 eV
+Energy SCC:                          0.0183404873 H            0.4991 eV
+Total Electronic energy:            -4.1493562231 H         -112.9097 eV
+Repulsive energy:                    0.0715318005 H            1.9465 eV
+Total energy:                       -4.0778244226 H         -110.9632 eV
+Extrapolated to 0:                  -4.0778244226 H         -110.9632 eV
+Total Mermin free energy:           -4.0778244226 H         -110.9632 eV
+Force related energy:               -4.0778244226 H         -110.9632 eV
+
+Non-constrained calculation
+
+SCC converged
+
+Total Forces
+    1     -0.000033589720     -0.007542948615      0.000000000000
+    2      0.002114732174      0.003762124163     -0.000000000000
+    3     -0.002081142454      0.003780824451      0.000000000000
+
+Total stress tensor
+      0.000000739907     -0.000000007793     -0.000000000000
+     -0.000000007793     -0.000001085909      0.000000000000
+     -0.000000000000      0.000000000000      0.000000010258
+
+Total lattice derivs
+     -0.000280081784      0.000002949964      0.000000000000
+      0.000003207992      0.000446996670     -0.000000000000
+      0.000000000000     -0.000000000000     -0.000004476136
+
+Maximal derivative component:        0.754295E-02 au
+
+Volume:                              0.824556E+04 au^3
+Pressure:                           -0.111914E-06 au    -0.329264E+07 Pa
+
+Warning: dipole moment is not defined absolutely!
+Dipole moment:   -0.00294027   -0.66335804   -0.00000000 au
+Dipole moment:   -0.00747343   -1.68608810   -0.00000000 Debye
+
+

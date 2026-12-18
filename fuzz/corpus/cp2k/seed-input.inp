@@ -1,0 +1,15 @@
+&GLOBAL
+  PROJECT test
+  RUN_TYPE GEO_OPT
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &SUBSYS
+    &CELL
+      ABC 5.0 5.0 5.0
+    &END CELL
+    &COORD
+      Si 0.0 0.0 0.0
+    &END COORD
+  &END SUBSYS
+&END FORCE_EVAL

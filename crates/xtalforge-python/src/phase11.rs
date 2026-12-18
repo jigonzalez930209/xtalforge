@@ -1,6 +1,9 @@
 //! Python bindings for the Phase 11 usability helpers: one-call IO, SMILES,
 //! sketches, fragments, substitution and guest placement.
 
+use std::collections::BTreeSet;
+use std::sync::{Mutex, OnceLock};
+
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
@@ -11,6 +14,16 @@ use xtalforge::build::{
 
 use crate::structures::{load_structure, structure_payload};
 
+static WARNED: OnceLock<Mutex<BTreeSet<String>>> = OnceLock::new();
+
+fn first_warning(name: &str) -> bool {
+    let warned = WARNED.get_or_init(|| Mutex::new(BTreeSet::new()));
+    match warned.lock() {
+        Ok(mut set) => set.insert(name.to_owned()),
+        Err(_) => false,
+    }
+}
+
 fn load(text: &str, hint: Option<&str>) -> PyResult<xtalforge::core::Structure> {
     load_structure(text, hint)
 }
@@ -18,7 +31,10 @@ fn load(text: &str, hint: Option<&str>) -> PyResult<xtalforge::core::Structure> 
 /// Reads a structure from a filesystem path.
 #[pyfunction]
 pub(crate) fn read<'py>(py: Python<'py>, path: &str) -> PyResult<Bound<'py, PyDict>> {
-    let result = xtalforge::read(path).map_err(crate::map_error)?;
+    let path = path.to_owned();
+    let result = py
+        .detach(move || xtalforge::read(&path))
+        .map_err(crate::map_error)?;
     let dict = structure_payload(py, &result.structure)?;
     dict.set_item(
         "warnings",
@@ -173,6 +189,9 @@ pub(crate) fn fragment_names<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyList
 /// Emits a Python `DeprecationWarning` pointing at the replacement.
 #[pyfunction]
 pub(crate) fn deprecation_warning(py: Python<'_>, name: &str, replacement: &str) -> PyResult<()> {
+    if !first_warning(name) {
+        return Ok(());
+    }
     let message =
         format!("{name} is deprecated; use {replacement} instead; see docs/guide/deprecation.md");
     let warnings = py.import("warnings")?;

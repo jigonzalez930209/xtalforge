@@ -16,6 +16,14 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen::prelude::*;
 
+/// Starts the shared Rayon worker pool in the optional threaded package.
+///
+/// The generated `initThreadPool(n)` JavaScript export comes from
+/// `wasm-bindgen-rayon`; it must be awaited after module initialization on a
+/// cross-origin-isolated page before calling parallel operations.
+#[cfg(all(target_arch = "wasm32", feature = "threaded"))]
+pub use wasm_bindgen_rayon::init_thread_pool;
+
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 mod agent_export;
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
@@ -59,13 +67,25 @@ mod phase9_local_export;
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 mod phase9_mechanics_export;
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
+mod phase9_multicomponent_export;
+#[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 mod powder_export;
 #[cfg(target_arch = "wasm32")]
 mod remote_export;
 #[cfg(target_arch = "wasm32")]
 mod scene_export;
+#[cfg(all(target_arch = "wasm32", feature = "full"))]
+mod structure_features;
+#[cfg(all(target_arch = "wasm32", feature = "full"))]
+mod structure_forcefield;
+#[cfg(all(target_arch = "wasm32", feature = "analysis"))]
+mod structure_inspect;
+#[cfg(all(target_arch = "wasm32", feature = "full"))]
+mod structure_mof;
 #[cfg(target_arch = "wasm32")]
 mod structure_object;
+#[cfg(all(target_arch = "wasm32", feature = "symmetry"))]
+mod structure_symmetry;
 #[cfg(all(target_arch = "wasm32", any(feature = "symmetry", feature = "build")))]
 mod structure_text;
 #[cfg(all(target_arch = "wasm32", feature = "symmetry"))]
@@ -92,7 +112,7 @@ pub use engine_export::{
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 pub use forcefield::{
     ff_charges_info, ff_energy, ff_ir_info, ff_optimize_info, ff_optimize_text, ff_prepare_info,
-    ff_thermo_info, ff_types_info, ff_vibrations_info,
+    ff_selection_rules_info, ff_thermo_info, ff_types_info, ff_vibrations_info,
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use lebail_export::powder_lebail_info;
@@ -138,10 +158,13 @@ pub use phase9_export::{
 pub use phase9_export::{group_structures, interpolate, match_structures};
 #[cfg(target_arch = "wasm32")]
 pub use phase9_local_export::{
-    coordination, fingerprint_similarity, radial_distribution, structure_fingerprint, voronoi,
+    coordination, fingerprint_similarity, radial_distribution, radical_voronoi,
+    structure_fingerprint, voronoi,
 };
 #[cfg(all(target_arch = "wasm32", feature = "full"))]
 pub use phase9_mechanics_export::{convex_hull, elastic_tensor, eos_fit};
+#[cfg(all(target_arch = "wasm32", feature = "analysis"))]
+pub use phase9_multicomponent_export::multicomponent_sqs;
 #[cfg(all(target_arch = "wasm32", feature = "build"))]
 pub use phase11_build_export::{
     fragment_info, fragment_library_info, molecule_from_smiles, place_guest_info, sketch_roundtrip,
@@ -200,8 +223,8 @@ pub use symmetry::{
 #[cfg(all(target_arch = "wasm32", feature = "symmetry"))]
 pub use symmetry_analysis::{
     brillouin_zone, change_setting_info, diagnose_info, kpath_info, layer_group_info,
-    magnetic_group_info, pointgroup_info, primitive_info, reduce_info, standardize_info,
-    tolerance_ladder_info, wyckoff_info,
+    magnetic_group_info, pointgroup_info, primitive_info, reduce_info, spacegroup_info,
+    standardize_info, tolerance_ladder_info, wyckoff_info,
 };
 #[cfg(all(target_arch = "wasm32", feature = "analysis"))]
 pub use typed_export::pxrd_buffers;

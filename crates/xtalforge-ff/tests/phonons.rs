@@ -81,7 +81,7 @@ fn spring_structure() -> Structure {
 }
 
 fn expected(k: f64, mass: f64, q: [f64; 3]) -> Vec<f64> {
-    let factor = 521.470_898_372_506_6;
+    let factor = 521.470_898_008_223_5;
     let mut values = [q[0], q[1], q[2]]
         .iter()
         .map(|value| {

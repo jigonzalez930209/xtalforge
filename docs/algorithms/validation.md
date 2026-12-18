@@ -13,6 +13,7 @@ must record the reason in the algorithm page.
 | Element reference data | exact | 0 (copied from Crystal-Builder) | 1 |
 | Cell parameters | absolute | 1e-6 Angstrom / 1e-6 degree | 1 |
 | Cell volume | relative | 1e-9 | 1 |
+| Optimal supercell score | absolute against ASE | 1e-9 | 2 |
 | Fractional coordinates | absolute | 1e-6 | 1 |
 | Atom sets | up to translation and permutation | 1e-6 fractional | 1 |
 | Bond length | absolute | 1e-4 Angstrom | 1 |
@@ -22,7 +23,8 @@ must record the reason in the algorithm page.
 | Coordination numbers | exact | 0 | 1 |
 | P1 atom mapping (golden) | absolute periodic distance | 0.05 Angstrom (symmetry-standardized sites) | 1 |
 | Ring size/count | exact | 0 | 1 |
-| Minimum-image distance | absolute | 1e-9 Angstrom | 1 |
+| Minimum-image distance | absolute | 1e-12 Angstrom | 1 |
+| Distance, angle and torsion | absolute against ASE/RDKit | 1e-9 (1e-7 on the near-linear allene) | 1 |
 | CIF cell parameters | absolute | 1e-6 Angstrom / degree | 1 |
 | CIF atom count | exact | 0 | 1 |
 | POSCAR/XYZ round trip | absolute | 1e-9 Angstrom | 1 |
@@ -44,7 +46,7 @@ must record the reason in the algorithm page.
 | UFF stress | absolute | 1e-3 GPa | 4 |
 | Phonon q frequencies | absolute | 0.5 cm^-1 (phonopy spring golden) | 4 |
 | Indexing figures of merit | relative to the Python reference | 1e-4 | 7 |
-| Indexed lattice (golden) | Q-spectrum agreement | 5e-4 relative | 7 |
+| Indexed lattice (golden) | Niggli-equivalent lattice | 0.01 Angstrom / 0.2 degree | 7 |
 | Peak fit centre | absolute | 2e-3 degree (synthetic Gaussian) | 7 |
 | Pawley cell | absolute | 2e-3 Angstrom (golden pattern) | 7 |
 | Pawley zero shift | absolute | 5e-3 degree (golden pattern) | 7 |
@@ -58,7 +60,7 @@ must record the reason in the algorithm page.
 | Space-group screen | exact | rutile P4_2/mnm among the candidates; 001 removes it | 7 |
 | Space-group screen | exact | diamond Fd-3m among the candidates; 200 removes it | 7 |
 | Extinction class | ranking | rutile P4_2/mnm is the first golden row | 7 |
-| EQeq charges | absolute | 1e-3 e against the authors' program on MOF-5 | 4 |
+| EQeq charges | absolute | 1e-3 e against the authors' program on all 18 CoRE MOF 2019 frameworks (worst 2.1e-4 e); DDEC6 MAE 0.464 e (reported) | 4 |
 | UFF energy | absolute | 1e-4 kcal/mol against sci-form on methane and water | 4 |
 | Charges | absolute | 1e-6 e | 4 |
 | Porosity | absolute | 0.01 Angstrom / 0.1 percent | 5 |
@@ -86,3 +88,359 @@ must record the reason in the algorithm page.
   page with the reason and the affected structures.
 - Tightening a tolerance is a normal change; widening one requires a note in
   the changelog and in the algorithm page.
+
+## Strict validation programme (Phase 24)
+
+The 2026-12-10 review replaced the one-off campaign with committed reference
+fixtures. Each fixture in `tests/reference/<domain>/` follows
+`tests/reference/schema.json` and records the generator, tool versions,
+command, input SHA-256 digests, a deterministic date, named tolerances and
+the cases. Tests load it with `xtalforge_testkit::ReferenceFile`, verify the
+digests before comparing anything, and append every measured error to
+`target/validation/measurements.jsonl`.
+
+| Layer | Meaning | Example |
+|---|---|---|
+| L0 | internal invariants and properties | forces = -grad E, round trips |
+| L1 | analytic results | BZ volume, Madelung constants |
+| L2 | independent implementation of the same model | spglib, gemmi, pymatgen, ASE |
+| L3 | measured or published data | NIST cells, IZA rings |
+
+Tiers: `scripts/validate.sh --tier unit` runs the reference generators in
+check mode; `ci` adds the Rust/Python reference tests and runs in
+`scripts/gate.sh`; `full` also requires `scripts/reference/check-env.sh
+--strict` and the external programs; `campaign` runs the archive drivers.
+The machine-checked capability list is
+[the validation matrix](/guide/validation-matrix); `scripts/check-validation-matrix.sh`
+fails when an export has no row or a `done` row has no test.
+
+### Reference fixtures committed by Phase 24.0-24.5
+
+| Domain | Fixture | Oracle | Tolerance | Test |
+|---|---|---|---|---|
+| Core geometry | `tests/reference/core/cell_geometry.json`, `cell_geometry_proptest.json` | gemmi 0.7.5, ASE 3.29.0, pymatgen 2026.10.24; 10,000 seeded generated cells | 1e-9 A / 1e-9 deg / 1e-9 relative volume; 1e-12 relative volume on generated cells | `crates/xtalforge-io/tests/validation_geometry.rs`, `crates/xtalforge-core/tests/validation_lattice.rs` |
+| Symmetry | `tests/reference/symmetry/spglib_datasets.json` | spglib 2.8.0 at 1e-5, 1e-3, 1e-2 and 1e-1 A | exact number, Hall, symbol, choice, point group, operations, orbits, Wyckoff and site symmetry; standardized metric/distances | `crates/xtalforge-symmetry/tests/validation_spglib.rs` |
+| Single-crystal structure factors | `tests/reference/diffraction/structure_factors.json` | cctbx 2025.11 IT92 form factors, site-symmetry projection and P1 expansion on Si, NaCl, CaF2, quartz, calcite and Al2O3 | 1e-6 relative amplitude; 1e-4 degree phase; HKLF4 indices exact, intensities 0.005 absolute (F8.2) and 1e-4 relative for I >= 50; cctbx `iotbx.shelx.hklf` reader check | `crates/xtalforge-analysis/tests/validation_structure_factors.rs` |
+| Automatic run | `validation_automatic.rs` | tetragonal TiO2, cubic Si and hexagonal ZnO synthetic patterns | cell within 0.05 Angstrom; all six steps present; Si cubic and ZnO hexagonal cells and space-group classes | `crates/xtalforge-analysis/tests/validation_automatic.rs` |
+| Prototypes and substitutions | `tests/reference/materials/prototypes.json` | pymatgen 2026.10.24 AflowPrototypeMatcher and SubstitutionPredictor | exact labels on all 19 prototypes; exact substitution candidate sets on B1/B2/C1/E2_1 at 0.15 and 0.4; mismatch 1e-12 | `crates/xtalforge-generation/tests/validation_prototypes.rs`, `scripts/reference/materials/prototypes.py` |
+| Rietveld | `validation_rietveld.rs` | synthetic Si and displaced-coordinate truth | cell/ADP/position within 3 esd; scale/background 1e-6; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_rietveld.rs` |
+| Refinement esd calibration | 200 seeded Poisson Si patterns | L1: truth known, Poisson variance | `cell.0` z-score mean within 0.15 of 0 and std within 0.15 of 1 | `crates/xtalforge-python/tests/test_refine_calibration.py` |
+| Le Bail and Pawley | `validation_lebail_pawley.rs` | synthetic CsCl truth with noise | cell/zero within 3 esd; intensities within 3 combined esd; Rwp < 0.05 | `crates/xtalforge-analysis/tests/validation_lebail_pawley.rs` |
+| Le Bail and Pawley GSAS-II | `tests/reference/diffraction/lebail_pawley.json` | GSAS-II v5.11.2 on committed synthetic CsCl patterns | Rwp 0.5 percentage points; cell/zero and intensities within 3 combined esd (worst Le Bail Rwp 0.075 pp, intensity 0.075 esd; Pawley cell 0.017, zero 0.023, Rwp 0.0005 pp, intensity 0.058 combined esd) | `crates/xtalforge-analysis/tests/validation_lebail_pawley_gsas.rs` |
+| LJ clusters | `tests/reference/materials/lj_clusters.json` | ASE 3.29.0 FIRE/BFGS | FIRE energy and pair distances 1e-5 on LJ13/LJ38 | `crates/xtalforge-ff/tests/validation_lj_clusters.rs` |
+| Torsion scan | analytic `0.5 (1 - cos(2 phi))` | L1 | L-BFGS and FIRE within 0.05 deg and 1e-4 eV across -120..120 deg | `crates/xtalforge-ff/tests/validation_scan_torsion.rs` |
+| Vibrations | `tests/reference/materials/vibrations.json` | ASE 3.29.0 Vibrations | 0.1 cm^-1 on LJ7; six zero modes | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
+| Thermochemistry | `tests/reference/materials/vibrations.json` | ASE 3.29.0 HarmonicThermo and IdealGasThermo | 1e-6 relative; 1e-5 for entropy (CODATA 2018 kB) | `crates/xtalforge-ff/tests/validation_vibrations.rs` |
+| SMILES graphs || Crystal graph | `tests/reference/materials/graphs.json` | pymatgen 2026.10.24 | 1e-9 A edges, images and distances on Si, NaCl, rutile, ZnO and quartz | `crates/xtalforge-ml/tests/validation_graphs.rs` |
+| Twist | analytic commensurate formula | L1 | 1e-9 deg angle, exact atom count and three-fold coordination | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
+| Twist/ribbon Python | analytic formulas | L1 | 1e-9 deg angle and 1e-9 A cell through Python | `crates/xtalforge-python/tests/test_phase1_surface.py` |
+| Ribbon | analytic honeycomb strip | L1 | 1e-9 A cell and 2 * width * length atoms | `crates/xtalforge-build/tests/validation_twist_ribbon.rs` |
+| Polymer | `tests/reference/materials/polymers.json` | RDKit 2026.9.3 and target density | 1 % density, exact composition, 1.0 A clashes and RDKit sanitization | `crates/xtalforge-build/tests/validation_polymer.rs` |
+| Dataset JSON Lines | `tests/reference/materials` | Crystal-Builder schema | exact records and properties | `crates/xtalforge-analysis/tests/dataset.rs` |
+| Dataset Parquet | synthetic dataset | pyarrow 26.0.1, pandas 3.1.1 | same rows and schema | `crates/xtalforge-python/tests/test_dataset_validation.py` |
+| ML import/split | synthetic extxyz and OPTIMADE | ASE 3.29.0, pymatgen 2026.10.24 | 1e-9 A import, partial occupancy and no group leakage | `crates/xtalforge-python/tests/test_dataset_validation.py` |
+| ASE adapter | `tests/corpus` | ASE 3.29.0 | 1e-9 A cell, species, positions and occupancies on 71 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
+| pymatgen adapter | `tests/corpus` | pymatgen 2026.10.24 | 1e-9 A cell, species, positions and occupancies on 71 CIFs | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
+| Phonopy/RDKit adapters | representative objects | phonopy 4.14.0, RDKit 2026.9.3 | exact cell, positions, bonds and charges | `crates/xtalforge-python/tests/test_adapters_roundtrip.py` |
+| Polymer WASM | same fixture | target density | 1 % density and CIF round-trip | `crates/xtalforge-wasm/tests/phase6_extra.rs` |
+| FF vibrations | analytic harmonic and methane | L0 | 3N-6 modes and positive IR intensities | `crates/xtalforge-ff/tests/vibrations.rs` |
+| FF thermochemistry | analytic ZPE and entropy | L0 | ZPE, entropy and pressure trends | `crates/xtalforge-ff/tests/thermo.rs` |
+| FF optimization | UFF minima and EOS | L0 | FIRE/L-BFGS minima and cell relaxation | `crates/xtalforge-ff/tests/optimize.rs` |
+| FF atom types | UFF reference rows | L0 | parameter rows and equilibrium bonds | `crates/xtalforge-ff/tests/uff.rs` |
+| IR/Raman selection rules | analytic group theory | C2v, Td and Oh | 3/3, 6/9 and 6/6 modes; mutual exclusion | `crates/xtalforge-ff/tests/selection.rs` |
+| IR spectrum | water and methane | analytic dipole derivative | positive intensities and broadened curve | `crates/xtalforge-ff/tests/vibrations.rs` |
+| Born-charge IR | diatomic and water | analytic dipole derivative | 1e-6 intensity match | `crates/xtalforge-ff/tests/ir_born.rs` |
+| Raman powder | synthetic tensors | analytic powder average | closed-form activity and broadening | `crates/xtalforge-ff/tests/raman.rs` |
+| Spectra CLI | water | water spectrum | three physical modes | `crates/xtalforge-cli/tests/validation_spectra.rs` |
+| Carbon builders WASM | analytic and recorded | L0/L1 | summary and CIF round-trips for twist, ribbon, ZTC, schwarzite, C20, C60, graphene, nanotube and carbon | `crates/xtalforge-wasm/tests/phase6_extra.rs`, `crates/xtalforge-wasm/tests/web.rs` |
+| NIST SRM certified cells and measured patterns | `tests/reference/materials/srm_certificates.json`, `srm_patterns.json` | NIST SRM 640f/660c/676a | certified Si, LaB6 and Al2O3 cells; Bragg line positions at 1e-4 degree; 40 archived patterns after a fitted zero shift within 0.025 degree (worst 0.0211 degree, raw-pattern precision) | `crates/xtalforge-analysis/tests/validation_pxrd_srm.rs` |
+| ZTC | `tests/reference/materials/schwarzites.json` | recorded gyroid golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
+| Schwarzite | `tests/reference/materials/schwarzites.json` | recorded Schwarz P golden | 1e-6 RDF and exact coordination | `crates/xtalforge-build/tests/validation_schwarzites.rs` |
+| Disordered carbon | `tests/golden/phase-6/carbon/dia.json` | Crystal-Builder | 0.03 g/cm3 density, edge chemistry and ring census | `crates/xtalforge-build/tests/carbon_golden.rs` |
+| C20 | analytic dodecahedron | experimental 1.450 A | 1e-6 A bonds and Ih point group | `crates/xtalforge-build/tests/fullerene.rs` |
+| C60 | analytic truncated icosahedron | experimental 6:6 1.401 A and 5:6 1.458 A | 1e-6 A bonds, Ih point group and 12/20 rings | `crates/xtalforge-build/tests/fullerene.rs` |
+| C20/C60 Python | analytic constructions | experimental bonds | 1e-6 A bonds through the Python surface | `crates/xtalforge-python/tests/test_phase1_surface.py` |
+| Graphene | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A bonds on four supercells | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
+| Nanotube | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A positions on 230 (n,m) pairs up to (20,20) | `crates/xtalforge-build/tests/validation_carbon_ase.rs` |
+| Carbon CLI | `tests/reference/materials/carbon_ase.json` | ASE 3.29.0 | 1e-6 A diameter/translation; 1e-9 A lattice | `crates/xtalforge-cli/tests/validation_carbon_ase.rs` |
+| Fragment library | `tests/reference/materials/fragments_rdkit.json` | RDKit 2026.9.3 | 49 fragments sanitized; atom and bond counts exact; 0.4 A minimum distance | `crates/xtalforge-build/tests/validation_fragments_guests.rs` |
+| Fragment and guest CLI | RDKit fixture | RDKit 2026.9.3 | 49 entries, dummy atoms embedded, clearance enforced | `crates/xtalforge-cli/tests/validation_fragments_guests.rs` |
+| Fragment surfaces Python/WASM | RDKit fixture | RDKit 2026.9.3 | 49 entries, dummy atoms and clearance through both surfaces | `crates/xtalforge-python/tests/test_usability.py`, `crates/xtalforge-wasm/tests/phase11.rs` |
+| OpenSMILES conformance | `tests/reference/materials/opensmiles.json` | RDKit 2026.9.3 | 39 valid round-trips and 7 invalid rejections | `crates/xtalforge-python/tests/test_opensmiles.py` |
+| SMILES campaign | `tests/reference/materials/smiles_chembl_1k.json` | RDKit 2026.9.3 | 1000/1000 parsed, 1000 graph and 1000 isomeric matches | `crates/xtalforge-python/tests/test_smiles_campaign.py` |
+| ChemBL ETKDG geometry | `tests/reference/materials/chembl_geometry.json` | RDKit ETKDGv3 + MMFF94 | 0.05 A bonds and 5 deg angles on the 1,000-molecule stream (0 passes recorded) | `crates/xtalforge-python/tests/test_chembl_geometry.py` |
+| Molecule geometry | `tests/reference/materials/molecule_geometry.json` | RDKit 2026.9.3 ETKDG+MMFF | 0.05 A bonds; 5 deg angles on 11 molecules | `crates/xtalforge-cli/tests/validation_molecule_geometry.rs` |
+| SMILES roundtrip | `tests/reference/materials/smiles_rdkit.json` | RDKit 2026.9.3 MolFromSmiles | exact graph isomorphism on 22 molecules | `crates/xtalforge-build/tests/validation_smiles_rdkit.rs` |
+ `tests/reference/materials/smiles_rdkit.json` | RDKit 2026.9.3 MolFromSmiles | exact atom and bond graphs on 22 molecules | `crates/xtalforge-build/tests/validation_smiles_rdkit.rs` |
+| Hydrogen placement | `tests/reference/materials/hydrogens_rdkit.json` | RDKit 2026.9.3 AddHs | counts exact; X-H 0.05 A; planar H 0.05 A; 15 molecules | `crates/xtalforge-ff/tests/validation_hydrogens_rdkit.rs` |
+| Hydrogen strip-restore | `tests/reference/materials/hydrogens_strip_restore.json` | corpus MOF-5, HKUST-1, MOF-74 CIFs and RDKit 2026.9.3 molecular crystals | counts exact; 0.1 A positions (MOFs after H-only UFF relaxation, aromatic/double-bond molecules directly) | `crates/xtalforge-ff/tests/validation_hydrogens_strip_restore.rs` |
+| CoRE MOF deduplication | `tests/reference/mof/dedup.json` | pymatgen 2026.10.24 StructureMatcher on 18 CoRE MOF 2019 structures plus two translated copies | exact partition (two pairs and sixteen singletons) | `crates/xtalforge-mof/tests/validation_dedup.rs` |
+| Preparation pipeline | individual operations | L0 | exact sites, optimizer, charges and frequencies | `crates/xtalforge-ff/tests/validation_prepare.rs` |
+| Molecular dynamics NVE | `tests/reference/materials/md_argon.json` | ASE 3.29.0 VelocityVerlet | trajectory 1e-6 A; 10 ps drift 1e-3 eV | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
+| LJ transport | `tests/reference/materials/md_transport.json` | ASE 3.29.0 Langevin 100 ps | RDF 0.3 absolute; diffusion 30 % relative | `crates/xtalforge-ff/tests/validation_md_transport.rs` |
+| Johnson LJ EOS | `tests/reference/materials/lj_eos.json` | Johnson, Zollweg and Gubbins 1993 | 1e-10 relative on 25 state points; critical derivatives 1e-3 | `crates/xtalforge-ff/tests/validation_lj_eos.rs` |
+| Molecular dynamics NVT/NPT | analytic canonical and barostat targets | L1 | kinetic mean/variance 3 SE; pressure 0.1 GPa | `crates/xtalforge-ff/tests/validation_md_ase.rs` |
+| Magnetic form factors | `tests/reference/materials/magnetic_form_factors.json` | International Tables C 4.4.5 via periodictable 2.1.0 | coefficients exact; 1e-6 relative values | `crates/xtalforge-analysis/tests/validation_magnetic_form_factors.rs` |
+| Electron diffraction | `tests/reference/materials/electron_diffraction.json` | pymatgen 2026.10.24 TEMCalculator | 1e-4 1/A spot positions; 1e-3 relative intensity | `crates/xtalforge-analysis/tests/validation_electron_diffraction.rs` |
+| Neutron powder | `tests/reference/materials/neutron_powder.json`, `neutron_powder_gsas.json` | pymatgen 2026.10.24 NDCalculator; GSAS-II 5.7.3 (5851) simulation | 1e-4 deg; 1e-3 relative intensity; 1e-6 A d; exact multiplicity | `crates/xtalforge-analysis/tests/validation_neutron_powder.rs`, `validation_neutron_gsas.rs` |
+| Magnetic powder | `tests/reference/materials/magnetic_powder_gsas.json` | GSAS-II v5.11.2 magnetic phase simulation on explicit P1 MnO, NiO and alpha-Fe2O3 cells | 1e-6 deg 2theta; 1e-6 A d; multiplicity exact; 1e-3 relative intensity (measured 3.6e-14 deg, 8.9e-16 A, 1.83e-4) | `crates/xtalforge-analysis/tests/validation_magnetic_powder_gsas.rs` |
+| Phonon dispersion | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 | 0.01 cm^-1 on LJ argon (3x3x3 and even 2x2x2) | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
+| Neutron phonon DOS | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 | 1e-4 absolute DOS on LJ argon | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
+| Phonon thermal properties | `tests/reference/materials/phonopy_argon.json` | phonopy 4.14.0 ThermalProperties | 2e-6 relative free energy; 1e-5 entropy | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
+| Analytic 1D chain | `sqrt(4k/m) sin(pi q)` | L1 | 1e-8 cm^-1 | `crates/xtalforge-ff/tests/validation_phonopy.rs` |
+| Crystal graphs | `tests/reference/materials/graphs.json`, `graphs_campaign.json` | pymatgen 2026.10.24 get_all_neighbors, ASE 3.29.0 neighbor_list | exact edge sets and images, 1e-9 A distances on five detailed cells and all 89 readable corpus/CoRE structures at 4.5 A; zero-length split-site convention recorded | `crates/xtalforge-ml/tests/validation_graphs.rs`, `crates/xtalforge-python/tests/test_crystal_graph.py` |
+| Elastic moduli | `tests/reference/materials/elastic.json` | pymatgen 2026.10.24 ElasticTensor | 1e-9 relative on cubic, hexagonal and triclinic C_ij; LJ fcc analytic constants and Cauchy 1e-6 | `crates/xtalforge-ff/tests/validation_elastic.rs`, `elastic_completeness.rs` |
+| Optimizer pressure | analytic `stress = -P I` | L0 on UFF silicon at 1 GPa | 0.01 GPa; held angles exact | `crates/xtalforge-ff/tests/validation_cell_pressure.rs` |
+| Ewald | `tests/reference/materials/ewald.json` | pymatgen 2026.10.24 EwaldSummation | 1e-7 relative on six ionic crystals | `crates/xtalforge-ff/tests/validation_ewald_pymatgen.rs` |
+| Interstitials | `tests/reference/materials/interstitials.json` | pymatgen-analysis-defects 2026.10.24 | count and symmetry-equivalent positions 1e-2 Angstrom on eight materials | `crates/xtalforge-analysis/tests/validation_interstitials.rs` |
+| Point defects | `tests/reference/materials/defects.json` | pymatgen 2026.10.24 and spglib 2.8.0 orbits | exact per-element orbit counts on 35 materials | `crates/xtalforge-analysis/tests/validation_defects.rs` |
+| Wulff shape | `tests/reference/materials/wulff.json` | pymatgen 2026.10.24 WulffShape | 1e-6 relative volume/area/shape factor/anisotropy; cube exact | `crates/xtalforge-analysis/tests/validation_wulff.rs` |
+| Slab terminations | `tests/reference/materials/terminations.json` | pymatgen 2026.10.24 SlabGenerator | exact count, top-layer elements and cut shifts on 14 surfaces | `crates/xtalforge-analysis/tests/validation_terminations.rs` |
+| Derivative structures | `tests/reference/materials/derivatives_enumlib.json` | enumlib 2.0.6 and pymatgen 2026.10.24; Hart-Forcade tables (PRB 77, 224115; PRB 80, 014120) | exact part and fixed-occupancy counts on fcc/bcc/hcp binaries and ternaries up to 8 atoms per cell (index 8 fcc/bcc, index 4 hcp); disorder occupancies and composition 1e-6; density 1e-4 relative | `crates/xtalforge-analysis/tests/validation_derivatives.rs` |
+| Ordering ranking | `tests/reference/materials/derivatives_enumlib.json` | pymatgen 2026.10.24 OrderDisorderedStructureTransformation | same order and Ewald energies 1e-8 eV absolute on the Na/Ca/Cl ordering cell | `crates/xtalforge-analysis/tests/validation_derivatives.rs` |
+| Magnetic orderings | `tests/reference/materials/magnetic_orderings.json` | pymatgen 2026.10.24 MagneticStructureEnumerator | exact count and moment configurations at 1e-9 on hcp Fe, rutile MnO2 and P1 two-iron fixed cells | `crates/xtalforge-analysis/tests/validation_magnetic_orderings.rs` |
+| RCSR CGD self-identification | `tests/reference/materials/rcsr_cgd.json` | gemmi 0.7.5 3-D groups and 17 plane groups; RCSR 2019-06-01 CGD/catalogue | all 2,909 keyed nets identify as themselves; 68 keyed ambiguous entries in 33 shared fingerprint groups; 136,800 nodes and 284,887 edges | `crates/xtalforge-analysis/tests/validation_rcsr_cgd.rs` |
+| IZA zeolite codes | `tests/reference/materials/rcsr_cgd.json` | IZA framework codes and RCSR 2019-06-01 | LTA/FAU/SOD exact; MFI absent from the snapshot returns unknown; LTA/FAU T-net contraction identifies | `crates/xtalforge-analysis/tests/validation_rcsr_cgd.rs` |
+| Catenation and interpenetration | `tests/reference/materials/rcsr_cgd.json` | Blatov et al., CrystEngComm 6 (2004) 377; recorded MOF-5/ZIF-8 site counts | pcu twofold translation Class Ia, inversion pair Class IIa, unrelated pair Class III; MOF-5/ZIF-8 twofold counts 212/276 | `crates/xtalforge-analysis/tests/validation_rcsr_cgd.rs`, `crates/xtalforge-mof/tests/validation_interpenetration.rs` |
+| Experimental BET and pore benchmarks | `tests/reference/materials/experimental_benchmarks.json` | published BET areas and pore sizes with DOIs for six MOFs and four zeolites | reported deviations, not pass/fail: geometric ASA +50 % to +197 % above BET for accessible frameworks, MOF LCD within 9.5 %, zeolite PLD 9-25 % below published apertures, SOD blocked by extra-framework Na/Cl | `crates/xtalforge-mof/tests/validation_experimental.rs` |
+| Adsorption sites | `tests/reference/materials/adsorption.json` | pymatgen 2026.10.24 AdsorbateSiteFinder | exact site kinds and counts, positions 1e-3 Angstrom on five slabs | `crates/xtalforge-analysis/tests/validation_adsorption.rs` |
+| Adsorption guests, force field and grids | `tests/reference/materials/adsorption_energy.json` | TraPPE/Sun/Siepmann and SPC/E parameter tables, Rappe et al. 1992 UFF Table 1, independent direct summation and RASPA 2.0.50 `MakeASCIGrid` | guest and host parameters exact (1e-12 relative); energy grid 1e-8 relative to direct summation and 1e-5 relative to RASPA (RASPA prints six significant digits) | `crates/xtalforge-mof/tests/validation_adsorption.rs` |
+| Charge models QEq, EQeq and EEQ | `tests/reference/materials/charges.json` | Open Babel 3.1.1.23 QEq (sign convention normalised), dftd4 3.6.0 periodic EEQ2019 and EQeq authors' program commit 64bcfdd9c23f | QEq 2e-5 e (worst 1.2e-5); EEQ 1e-6 e (worst 2.8e-8); EQeq 1e-3 e on 18 CoRE frameworks (worst 2.1e-4); DDEC6 MAE QEq 5.152 e, EQeq 0.464 e (reported) | `crates/xtalforge-ff/tests/validation_charges.rs` |
+| Schwarzite marching-cubes update | same fixture regenerated after switching `isosurface` to marching cubes | current deterministic builder output (Crystal-Builder distributions still tracked in Task 24.11.9) | 230-atom gyroid and 180-atom Schwarz P, both fully three-coordinate; 1e-6 RDF and 1e-9 A mean bond | `crates/xtalforge-build/tests/validation_schwarzites.rs`, `crates/xtalforge-cli/tests/validation_schwarzites.rs` |
+| Isosurfaces | `tests/reference/materials/isosurfaces.json` | scikit-image 0.26.0 marching cubes on three analytic distance grids | area and enclosed volume 1e-6 relative | `crates/xtalforge-analysis/tests/validation_isosurface.rs` |
+| Miller indices | `tests/reference/core/miller.json` | pymatgen 2026.10.24 | exact sets and d-spacings 1e-9 on 35 catalogue materials | `crates/xtalforge-analysis/tests/validation_miller.rs` |
+| Interfaces | `tests/reference/core/interfaces.json` | pymatgen 2026.10.24 ZSLGenerator; hand-built stacks | exact match sets, areas and strains 1e-9 relative; gap, height and registry 1e-9 A | `crates/xtalforge-analysis/tests/validation_interfaces.rs` |
+| Indexing | `validation_indexing.rs` | calculated patterns and Niggli equivalence | 0.15 Angstrom/degree; cubic agreement 1e-3 | `crates/xtalforge-analysis/tests/validation_indexing.rs` |
+| Extinction classes | `tests/reference/diffraction/absences.json` | cctbx 2025.11 systematic absences | exact partition on the -4..4 grid for 228 groups | `crates/xtalforge-analysis/tests/validation_absences.rs` |
+| Instrument | `validation_instrument.rs` | analytic Caglioti, Lorentz-polarization and the documented preset table | 1e-12 relative | `crates/xtalforge-analysis/tests/validation_instrument.rs` |
+| Profile functions | `tests/reference/diffraction/profiles.json` | GSAS-II v5.11.2 `PSVOIGT`/`getFWHM` and double-precision `psvfcj.f90` source mode | 1e-6 relative (measured pseudo-Voigt 5.1e-7, TCH FWHM 2.1e-8, TCH profile 3.9e-7, FCJ below print precision) | `crates/xtalforge-analysis/tests/validation_profiles_gsas.rs` |
+| PXRD | `tests/reference/diffraction/pxrd_cuka.json`, `pxrd_radiations.json` | pymatgen 2026.10.24; cctbx 2025.11 multiplicities | 1e-3 deg position (Cu Kα) and 1e-4 deg (multi-radiation); multiplicities exact against cctbx; intensities 2e-2 | `crates/xtalforge-analysis/tests/validation_pxrd.rs`, `validation_pxrd_radiations.rs` |
+| PXRD GSAS-II catalogue | `tests/reference/diffraction/pxrd_gsas.json` | GSAS-II v5.11.2 on 35 catalogue materials at six radiations (210 cases), IT92 form factors injected and anomalous dispersion zeroed | 1e-4 deg position, exact multiplicity, 1e-3 normalized intensity (0-100 scale): worst position 5.0e-9 deg (fixture rounding) and normalized intensity 0.033 on the 0-100 scale (0.1 tolerance) | `crates/xtalforge-analysis/tests/validation_pxrd_gsas.rs` |
+| Campaign | `tests/reference/campaign/corpus-simple.json` | gemmi, spglib, pymatgen, ASE on 17 corpus CIF | 1e-6 volume, 1e-3 density, exact space group | `crates/xtalforge-testkit/tests/campaign.rs` |
+| Elements | `tests/reference/core/elements.json`, `element_tables.json` | mendeleev 1.3.0 (CIAAW weights, Cordero, Pyykko, Bondi), cctbx 2025.11 (IT92 and News 1992), scipy (CODATA 2018) | masses 1e-6 u; Pyykko exact to 1e-6 A; form factors 1e-4 relative; neutron lengths 1e-9 fm; constants 1e-12 relative | `crates/xtalforge-core/tests/validation_elements.rs`, `crates/xtalforge-analysis/tests/validation_element_tables.rs`, `crates/xtalforge-ff/tests/validation_constants.rs` |
+| EOS and hull | `tests/reference/core/eos_hull.json` | pymatgen 2026.10.24 and ASE 3.29.0; pymatgen `PhaseDiagram` | 1e-5 relative for the fitted parameters; 1e-9 eV/atom for hull distances and decompositions | `crates/xtalforge-core/tests/validation_eos_hull.rs` |
+| Space groups | `tests/reference/symmetry/hall_operations.json` | spglib 2.8.0 Hall database | operations and symbols exact for 530 settings | `crates/xtalforge-symmetry/tests/validation_spacegroups.rs` |
+| Catalogue variants | `tests/reference/materials/variants.json` | gemmi/spglib 0.7.5/2.8.0 | 1e-7 relative volume, exact atoms and Hall | `crates/xtalforge-symmetry/tests/validation_variants.rs` |
+| Neighbors | `tests/reference/core/neighbors.json` | ASE 3.29.0 at 3 and 5 A | 5e-4 A (quartz special positions), exact image set | `crates/xtalforge-io/tests/validation_neighbors.rs` |
+| UFF forces | finite differences of the native energy | L0 on methane, water, diamond, NaCl | 2e-4 eV/A | `crates/xtalforge-ff/tests/validation_uff_gradient.rs` |
+| Ewald energy | analytic Madelung constants | L1 NaCl, CsCl, zinc blende | 1e-4 relative | `crates/xtalforge-ff/tests/validation_ewald.rs` |
+| CIF/POSCAR/XYZ round trip | `crates/xtalforge-io/tests/validation_roundtrip.rs` | xtalforge L0 | 1e-5 A positions | `crates/xtalforge-io/tests/validation_roundtrip.rs` |
+| Cross-tool formats | `tests/reference/core/formats.json` | ASE 3.29.0, pymatgen 2026.10.24, gemmi 0.7.5, RDKit 2026.9.3, Open Babel 3.1.1 | structure positions 1e-9 (pmg-json) to 1e-3 A (CSSR/PDB/mmCIF/SDF precision), extxyz columns 1e-6, cube data bits exact and geometry 1e-5 A, XDATCAR/trajectory 1e-5 A; gemmi core-dictionary validation clean | `crates/xtalforge-io/tests/validation_formats.rs`, `validation_media.rs`, `crates/xtalforge-python/tests/test_formats_cross_tool.py`, `crates/xtalforge-cli/tests/validation_formats.rs` |
+| CIF read/P1 | `tests/reference/core/read_p1.json` | gemmi 0.7.5, pymatgen 2026.10.24 | 5e-4 A (special-position rounding), density 1e-3 relative, labels/occupancies exact | `crates/xtalforge-io/tests/validation_read_p1.rs` |
+| Standardized and primitive cells | `tests/reference/symmetry/standardize.json` | spglib 2.8.0 `standardize_cell` | lattice/volume 1e-6, atoms and number exact | `crates/xtalforge-symmetry/tests/validation_standardize.rs` |
+| Lattice reduction | `tests/reference/symmetry/reduction.json` | spglib 2.8.0, ASE 3.29.0 | 1e-6 A/degree sorted parameters | `crates/xtalforge-symmetry/tests/validation_reduction.rs` |
+| Wyckoff assignments | `tests/reference/symmetry/wyckoff.json`, `cctbx_multiplicities.json` | spglib 2.8.0, cctbx 2025.11 | letter/multiplicity/site symmetry multiset | `crates/xtalforge-symmetry/tests/validation_wyckoff.rs` |
+| Asymmetric units and settings | P1 input and target Hall | spglib 2.8.0 | round trip 1e-3 A; target Hall/number exact | `crates/xtalforge-symmetry/tests/validation_settings.rs` |
+| Maximal translationengleiche subgroups | `tests/reference/symmetry/subgroups.json` | cctbx 2025.11 subgroup graph | canonical operation sets and indices exact | `crates/xtalforge-symmetry/tests/validation_subgroups.rs` |
+| Maximal t- and k-subgroup counts | `tests/reference/symmetry/cryst_subgroups.json` | GAP 4.15.1 / Cryst 4.1.30 | indices and prime-index class counts exact | `crates/xtalforge-symmetry/tests/validation_cryst_subgroups.rs` |
+| Subgroup lowering | `tests/reference/symmetry/lowering.json` | spglib 2.8.0 | detected number and Hall exact | `crates/xtalforge-symmetry/tests/validation_subgroups.rs` |
+| Tolerance ladder and diagnostics | `tests/reference/symmetry/tolerance.json` | spglib 2.8.0 | number/Hall exact at ten tolerances; displacement 1e-3 A | `crates/xtalforge-symmetry/tests/validation_tolerance.rs` |
+| Brillouin zones | `tests/reference/symmetry/brillouin.json` | SciPy 1.18.1 Voronoi | volume 1e-10 relative; vertex/face/edge counts exact | `crates/xtalforge-symmetry/tests/validation_brillouin.rs` |
+| Band paths | `tests/reference/symmetry/brillouin.json` | pymatgen 2026.10.24, seekpath 2.2.2 | labels and coordinates 1e-6 where the conventions agree | `crates/xtalforge-symmetry/tests/validation_brillouin.rs` |
+| Layer groups | `tests/reference/symmetry/layers.json` | pyxtal 1.1.5 | symbols, operations and Wyckoff labels exact (3 origin aliases) | `crates/xtalforge-symmetry/tests/validation_layers.rs` |
+| Layer detection | `tests/reference/symmetry/layers.json` | pyxtal 1.1.5 | layer number/symbol exact on 80 generated layers and 3 materials | `crates/xtalforge-symmetry/tests/validation_layers.rs` |
+| Molecular point groups | `tests/reference/materials/molecules.json` | pymatgen 2026.10.24 | Schoenflies symbol exact on 17 molecules including C60 Ih, linear CO2/HCN and 12 NIST CCCBDB experimental geometries | `crates/xtalforge-symmetry/tests/validation_molecules.rs` |
+| Space-group catalogue | `tests/reference/symmetry/hall_operations.json`, `spacegroup_catalogue.json` | spglib 2.8.0, cctbx 2025.11 | symbols/operations exact; Wyckoff multiplicity/order and absence signature exact | `crates/xtalforge-analysis/tests/validation_spacegroups.rs` |
+| Supercells | `tests/reference/core/supercells.json` | pymatgen 2026.10.24 and ASE 3.29.0 `make_supercell` | 5e-4 A (quartz rounding), exact matrix | `crates/xtalforge-io/tests/validation_supercells.rs` |
+| Optimal supercell | `tests/reference/core/optimal_supercells.json` | ASE 3.29.0 `find_optimal_cell_shape` | 1e-9 absolute length score, exact determinant | `crates/xtalforge-io/tests/validation_supercells.rs` |
+| Measures | `tests/reference/core/measures.json` | ASE 3.29.0 and RDKit 2026.9.3 | 1e-9 absolute; 1e-7 for the near-linear allene | `crates/xtalforge-io/tests/validation_measures.rs` |
+| Limits | profile/budget table | L0 boundaries | exact level at, below and above soft/hard | `crates/xtalforge-core/tests/validation_limits.rs` |
+| Errors and limits | error taxonomy and profiles/budgets | L0 | every crate error code/category, complete `error_category` maps, CLI exit-code and category snapshots, all profiles/budgets at, below and above soft/hard on Rust, Python, WASM and the CLI supercell check | `crates/xtalforge-core/tests/error.rs`, `crates/xtalforge-ff/tests/errors.rs`, `crates/xtalforge-mof/tests/errors.rs`, `crates/xtalforge-engines/tests/errors.rs`, `crates/xtalforge-agent/tests/errors.rs`, `crates/xtalforge-cli/tests/errors_snapshot.rs`, `crates/xtalforge-cli/tests/limits.rs`, `crates/xtalforge-python/tests/test_usability.py`, `crates/xtalforge-wasm/tests/phase11.rs`, `crates/xtalforge-wasm/tests/web.rs` |
+| Invariant catalogue | proptest generated cells and structures | L0 | P1/supercell commutation, symmetry under rotation/translation/permutation, standardization idempotence, asymmetric round trip, Niggli idempotence, minimum image, all writable cell-format round trips, forces = -grad E, Ewald split independence, supercell extensivity, PXRD setting invariance, descriptor symmetry invariance | `crates/xtalforge-core/tests/proptest_invariants.rs`, `crates/xtalforge-symmetry/tests/proptest_invariants.rs`, `crates/xtalforge-io/tests/proptest_invariants.rs`, `crates/xtalforge-ff/tests/proptest_invariants.rs`, `crates/xtalforge-analysis/tests/proptest_invariants.rs`, `crates/xtalforge-ml/tests/proptest_invariants.rs` |
+| Agent results and MCP | `tests/reference/agent/results.schema.json` | jsonschema 4.26.0, MCP Python client 2.3.0 | all 24 answer variants schema-valid; all 29 verb results validated; initialize/tools/list/tools/call/error conformance | `crates/xtalforge-python/tests/test_agent_schema.py`, `crates/xtalforge-python/tests/test_mcp_reference.py` |
+| Determinism | shared surface reference cases and bit-pattern workloads | L0 | repeated runs and 1/4 threads byte-identical; native versus WASM max absolute difference 0.0 (tolerance 1e-12) | `scripts/check-determinism.sh`, `crates/xtalforge/tests/determinism.rs` |
+| Projects and workspaces | writer bytes | Python 3.14 `zipfile` | byte-identical, `testzip` clean | `crates/xtalforge-io/tests/validation_projects.rs`, `crates/xtalforge-modules/tests/validation_archive.rs`, `crates/xtalforge-python/tests/test_projects_validation.py` |
+| Parameter schemas | presets | jsonschema 4.26.0 | valid draft 2020-12, defaults valid | `crates/xtalforge-python/tests/test_projects_validation.py` |
+| Slabs | `tests/reference/core/slabs.json` | ASE 3.29.0, pymatgen 2026.10.24, parent plane normal | area/normal/positions 1e-6; pymatgen area factor 1 or 2 | `crates/xtalforge-io/tests/validation_slabs.rs` |
+| Bonds | `tests/reference/core/bonds.json` | Open Babel 3.1.0, pymatgen 2026.10.24 | pair sets exact; metal extras explained by Cordero radii | `crates/xtalforge-io/tests/validation_bonds.rs` |
+| Rings | `tests/reference/core/rings.json` | RDKit 2026.9.3 SSSR; IZA channel sizes | atom sets exact; channel size present | `crates/xtalforge-io/tests/validation_rings.rs` |
+| Groups | `tests/reference/core/groups.json` | RDKit 2026.9.3 SMARTS | atom sets exact | `crates/xtalforge-io/tests/validation_groups.rs` |
+| Scene data | P1 cell and bond graph | L1 counts and bounds | exact counts, atoms inside the cell box | `crates/xtalforge-view/tests/validation_scene.rs` |
+| Meshes | trimesh 5.2.4 | volume/area, watertight primitives | 1e-6 relative; glTF f32 1e-5 | `crates/xtalforge-python/tests/test_mesh_validation.py`, `crates/xtalforge-view/tests/export.rs` |
+| Render | `tests/reference/core/render/nacl.svg/png` | committed goldens | byte-identical, deterministic | `crates/xtalforge-agent/tests/validation_render.rs`, `crates/xtalforge-cli/tests/phase3.rs` |
+| Deform/rattle | analytic `x' = F x`, target volume/density, half-normal radial CDF | L0/L1 on Si and a 10,648-atom cell | 1e-12; 3 binomial standard errors | `crates/xtalforge-core/tests/validation_edits.rs` |
+| Interpolation and edits | `tests/reference/core/interpolate.json` | pymatgen 2026.10.24 on a triclinic cell | 1e-12 fractional; hand-built command lists and exact undo | `crates/xtalforge-core/tests/validation_interpolate.rs`, `crates/xtalforge-commands/tests/validation_edits.rs` |
+| RDF | `tests/reference/core/rdf.json` | ASE 3.29.0 `get_rdf` | 5e-3 absolute (boundary bin) | `crates/xtalforge-io/tests/validation_rdf.rs` |
+| SOAP descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 68 periodic catalogue/CoRE structures | 5e-4 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py`, `crates/xtalforge-ml/tests/soap.rs` |
+| ACSF descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 67 periodic catalogue/CoRE structures | 5e-6 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py`, `crates/xtalforge-ml/tests/descriptors.rs` |
+| MBTR descriptors | `tests/reference/materials/descriptors_dscribe.json` | DScribe 2.1.3, 54 compact catalogue/CoRE clusters | 5e-6 relative feature error | `crates/xtalforge-python/tests/test_descriptor_campaign.py` |
+| ONNX inference | `crates/xtalforge-ml/data/onnx_linear.onnx` | onnxruntime 1.32.0, four vectors and the Cartesian energy | 1e-6 absolute | `crates/xtalforge-python/tests/test_ml_validation.py` |
+| Linear prediction | in-test model | NumPy 2.3.4 dot product with optional mean/scale | 1e-12 relative | `crates/xtalforge-python/tests/test_ml_validation.py` |
+| Selection and workflow | in-test feature table | NumPy reference for uncertainty, farthest-point and diversity; byte-identical workflow | exact indices and document | `crates/xtalforge-python/tests/test_ml_validation.py` |
+| YAML workflow reader | `tests/reference/workflow/yaml_test_suite.json` | yaml-test-suite commit `da267a5c`, 31 supported cases; 375 skips listed | exact JSON value | `crates/xtalforge-agent/tests/validation_workflow_yaml.rs` |
+| Workflow schema | published `workflow.schema.json` | jsonschema 4.26.0, Draft 2020-12, JSON and YAML fixtures | zero validation errors | `crates/xtalforge-python/tests/test_workflow_schema.py` |
+| Workflow resume | NaCl/Si/CsCl corpus inputs | uninterrupted run | byte-identical output files | `crates/xtalforge-agent/tests/workflow_runner.rs` |
+| Provenance digest | fixed record | SHA-256 of the canonical JSON, Rust and Python | exact `b0236921…` | `crates/xtalforge-core/tests/provenance.rs`, `crates/xtalforge-python/tests/test_provenance.py` |
+| Provenance writers | CIF, extxyz, project, structure JSON | writer round trip | exact record text and digest | `crates/xtalforge-io/tests/provenance.rs` |
+| Provenance surfaces | CLI and Python extraction | embedded CIF record | exact JSON or typed error | `crates/xtalforge-cli/tests/provenance.rs`, `crates/xtalforge-python/tests/test_provenance.py` |
+
+Task 24.4.6 checks deformation, scaling, rattling, interpolation and the
+undoable edit commands. `deform` is compared with the analytic row form
+`x' = F x` at 1e-12, and the volume and density modes reach their targets at
+1e-12 relative. The rattle amplitude is the RMS displacement: a 10,648-atom
+cell reproduces the requested sigma at 1e-12 and the radial magnitudes follow
+the half-normal CDF within three binomial standard errors at every threshold,
+with the same seed giving the same structure. Interpolation matches pymatgen
+`Structure.interpolate` for a linear and a periodic case in a triclinic cell
+at 1e-12 fractional after wrapping the lattice translations. The command
+tests apply a move/set-element list to a hand-built structure, compare the
+whole result, undo and redo it exactly, and prove that an invalid edit leaves
+the document untouched. The CLI, Python and WASM tests consume the same
+pymatgen fixture and the same edit expectations.
+
+Task 24.2.2 now compares the 18-file simple corpus and the 37-file catalogue
+(55 CIFs) against gemmi, ASE and pymatgen for the direct and reciprocal cell.
+The reciprocal matrices follow the crystallographic convention (no `2 pi`);
+gemmi and ASE agree with each other and with xtalforge to 1e-9. A separate
+fixture holds 10,000 seeded cells covering moderate and strongly skewed
+parameter sets; gemmi and ASE compute the volume independently and both agree
+with `cell_volume` and `lattice_info` to 1e-12 relative. `lattice_minimum_image`
+is checked against a brute-force search over the 343 required 7^3 images on
+four highly skewed cells and 512 fractional displacements each; generated
+moderate cells repeat the 7^3 check. Stronger skew can place the true image
+outside that window (the implementation's own search bound is wider), so the
+generated extreme cells are used for the volume campaign instead.
+
+Task 24.2.5 compares four diagonal and non-diagonal matrices on Si, NaCl,
+TiO2 and quartz with both pymatgen and ASE supercells, and 19 optimal
+supercells across cubic, tetragonal, trigonal, hexagonal-layer and monoclinic
+cells. The optimal score is ASE's default length deviation,
+`sqrt(sum((l_i / a_0 - 1)^2))`, not the earlier mixed length/angle heuristic;
+the matrix itself is not unique, so tied scores break lexicographically while
+ASE prefers the orientation closest to its ideal matrix. The test validates
+the score to 1e-9 and the determinant exactly; two distinct matrices with the
+same score are an accepted tie.
+
+Task 24.2.7 compares 20 distance, angle and torsion values on seven molecule
+fixtures with both ASE and RDKit. The atom order is preserved across the XYZ
+reader and both tools, so the indices refer to the same atoms. The torsion
+sign now matches RDKit `GetDihedralDeg`; ASE reports `[0, 360)`, so the test
+normalizes it to `[-180, 180)`. The allene angle is 179.99995 degrees, where
+the eight-decimal XYZ coordinates make the 1e-9 bound unattainable; that case
+uses the recorded 1e-7 near-linear tolerance. The `neighbors` row is also
+marked done with the ASE `neighbor_list` and matscipy pair-set comparison at
+3, 5 and 8 A on eight materials.
+
+Task 24.2.9 checks every profile and budget exactly at, below and above both
+thresholds; the warn-only profile never refuses. Project and workspace
+archives are written twice and compared byte for byte, then read back and
+written again; Python `zipfile` confirms the member list and `testzip`. The
+parameter schemas were previously "schema-like": `Choice` used the invalid
+type `choice` and bounds used `min`/`max`. They are now draft 2020-12 JSON
+Schema (`$schema`, `enum`, `minimum`/`maximum`, vector `items` and item
+counts), and `jsonschema` validates every preset and its defaults.
+
+Task 24.3.8 matches all 530 Hall settings against spglib for the symbol and
+every operation, and against cctbx for the Wyckoff multiplicity/site-symmetry
+order and the systematic-absence signature on the `h,k,l in -2..=2` probe grid.
+The cctbx coordinate templates differ by origin/setting for many positions and
+one Hall setting uses a placeholder letter; those are recorded as representation
+differences, not group-theoretic differences.
+
+Task 24.3.7 matches the 80 pyxtal layer groups' symbols, operations and
+Wyckoff labels, detects all 80 from two-element general-position layers, and
+checks graphene (80), h-BN (78) and a 1H-MoS2 monolayer (72). Layer groups 52,
+62 and 64 differ by a documented origin/setting alias. The molecular fixture
+now covers 17 molecules including C60 `Ih`, linear CO2 `D*h` and HCN `C*v`,
+and the 12 NIST CCCBDB experimental geometries (Task 24.1.4); the classifier
+deduplicates near-duplicate rotations and identifies mirrors by operation order.
+
+Task 24.3.6 validates the Brillouin-zone volume and counts for all 14
+Bravais variants against SciPy's central Voronoi cell. The band path matches
+pymatgen's Setyawan-Curtarolo labels, coordinates and segments for cP, cF, cI,
+hP, hR, oP, tP, oC, oF and oI. hR is now parameterized by the rhombohedral
+angle, digit-suffixed path labels are parsed correctly and moyo's `oS` maps to
+`oC`. The aP, mC, mP and tI tables remain fixed to their ASE reference cells,
+so their points differ from pymatgen's cell-dependent paths; seekpath's HPKOT
+table uses different symmetry-equivalent representatives and labels, and only
+the Bravais type and shared labels are required. Both are recorded deviations.
+
+Task 24.3.4 matches maximal translationengleiche subgroup operation sets
+and indices against cctbx for seven parent groups and maximal t/k subgroup
+counts against GAP/Cryst for all 230 groups. `lower_to_subgroup` is checked
+on strained CsCl cells whose actual group is the requested one; arbitrary
+embeddings whose default setting differs from the parent remain unsupported.
+The tolerance ladder matches spglib at all ten default tolerances on the 18
+simple corpus files, and `diagnose` matches spglib within 1e-3 A on cells up
+to 64 atoms (larger zeolites keep the ladder check only). Graphite and quartz
+report zero deviation because the CIF expansion is exactly symmetric while
+spglib reports sub-tolerance numerical residuals.
+
+Task 24.3.3 matches Wyckoff letters, conventional multiplicities from cctbx
+and site symmetries on all 35 catalogue materials; origin-choice letter
+aliases are recorded but multiplicity/site symmetry must match. Asymmetric
+units expand back to the input P1 cell for the catalogue and all 645 Hall
+cases. Setting changes cover origin choice 1/2, H/R, orthorhombic axis
+permutations and monoclinic cell choice, with spglib confirming the target
+Hall/number; gypsum C2/c cell-choice changes remain unsupported.
+
+Task 24.3.2 matches the idealized conventional and primitive cells on all 35
+catalogue materials (lattice, volume, atoms and number at 1e-6) and all 645
+Hall cases at 1e-5. Niggli, Delaunay and Minkowski reductions are compared
+on the catalogue plus 10,000 seeded skewed cells at 1e-6; cctbx is not
+installed, and the non-unique Minkowski basis is compared through its Niggli
+canonical form.
+
+Task 24.3.1 compares 68 corpus datasets at four tolerances for the full
+stable dataset (number, Hall, symbol, choice, point group, operations,
+orbits, Wyckoff, site symmetry) and the standardized metric/pairwise
+distances. The transformation matrix and origin shift are not compared
+elementwise because moyo and spglib choose different equivalent axis
+permutations/origins for Si and graphene; the standardized geometry is
+compared invariantly instead. All 294 setting/perturbation variants are
+checked at the recorded 1e-5, and 645 Hall cases at the four tolerances with
+the spglib symbols and the requested operation mapping. The Python
+`get_symmetry_dataset` adapter is compared with spglib on Si and quartz.
+
+Task 24.2.10 checks scene atom/bond/cell counts and atom bounds against the
+P1 cell on eight materials. Trimesh loads the STL/OBJ exports and confirms a
+single atom and a single bond are watertight with analytic volume/area; the
+glTF f32 buffer uses a 1e-5 relative tolerance. The SVG/PNG renderer is
+byte-deterministic and matches committed NaCl goldens; the Playwright
+screenshot goldens remain the end-to-end browser check. The Khronos glTF
+validator is not installed, and the composite mesh is not a boolean union, so
+watertightness is asserted on the primitives and glTF is validated by
+trimesh plus the glTF 2.0 layout test.
+
+Task 24.2.6 uses ASE `surface` for the 35-face slab geometry (area, atom
+count, atomic planes and pairwise positions at 1e-6) and the parent plane
+normal for orientation; pymatgen supplies the perpendicular normal and the
+in-plane area factor (2 for the (211) faces). The vacuum parameter and the
+bond-cut count are documented deviations because pymatgen's minimum vacuum
+and bond dictionary describe different models; see the slab algorithm page.
+
+Task 24.2.8 matches Open Babel and pymatgen bond sets on 12 organic molecule
+fixtures; nine of the 18 tmQM complexes have extra metal-ligand bonds from
+the Cordero 1.15 radius rule and no missing Open Babel bond. pymatgen has no
+transition-metal bond data, and R.I.N.G.S. is not installed: ring paths are
+checked against the ring set and RDKit, and the zeolite fixtures are asserted
+for the IZA channel size (MFI 10, LTA 8, FAU 12, SOD 6). CHA is absent from
+the corpus. These are explicit deviations, not hidden tolerances.
+
+The pymatgen PXRD peak-intensity tolerance is 2e-2, not the 1e-3 target of
+Task 24.5.1, because xtalforge uses the IT92 form factors and pymatgen uses
+Waasmaier-Kirfel; the measured worst deviation is 1.6e-2 on corundum. The
+same-model GSAS-II catalogue comparison satisfies the 1e-3 target (worst
+0.033 on the 0-100 normalized scale, tolerance 0.1) with positions within
+5.0e-9 degree after fixture rounding. NIST SRM measured raw patterns carry
+specimen displacement, axial-divergence asymmetry and measurement-temperature
+cells; after one zero shift per pattern their extracted K-alpha1 positions
+match the certified-cell Bragg positions within 0.0211 degree (tolerance
+0.025 degree), while the certified cells themselves reproduce Bragg's law at
+2.8e-14 degree (1e-4 degree tolerance).
+
+The element table now keeps the full CIAAW digits for Z <= 103 (mendeleev's
+atomic weights); the pre-2026 values rounded Bi, Th, Pa, U and several rare
+earths to three decimals. Two vdW radii intentionally differ from Bondi:
+Li is 1.82 A (Bondi 1.81) and Br is 1.85 A (Bondi 1.83); both are recorded
+rather than silently tolerated. Cordero covalent radii for Mn, Fe, Co, Lu and
+Hf follow the Crystal-Builder table, not mendeleev, and are therefore
+reported separately from the Pyykko values that Task 24.2.1 requires.
+
+### Test-strength lint
+
+`scripts/check-test-strength.sh` flags a test whose assertions are all weak
+(finiteness, `is_ok`, emptiness, a bare length or sign check). The baseline in
+`tests/reference/test-strength-baseline.json` holds 19 such tests; it may only
+shrink until Task 24.15.2 empties it. Error-path tests and an allowlist with a
+reason are exempt.

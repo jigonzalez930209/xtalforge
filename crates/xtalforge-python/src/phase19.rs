@@ -3,9 +3,9 @@
 use pyo3::prelude::*;
 
 use xtalforge::analysis::{
-    DerivativeOptions, MagneticOptions, MagneticOrderingOptions, NeutronOptions, SaedOptions,
-    derivative_structures, disorder_composition, disorder_groups, magnetic_diffraction,
-    magnetic_orderings, neutron, zone_axis_pattern,
+    DerivativeMode, DerivativeOptions, MagneticOptions, MagneticOrderingOptions, NeutronOptions,
+    SaedOptions, derivative_structures, disorder_composition, disorder_groups,
+    magnetic_diffraction, magnetic_orderings, neutron, zone_axis_pattern,
 };
 
 fn json_value(py: Python<'_>, value: &impl serde::Serialize) -> PyResult<Py<PyAny>> {
@@ -58,18 +58,24 @@ pub(crate) fn disorder_groups_py(
 
 /// Enumerates symmetry-distinct derivative structures.
 #[pyfunction(name = "derivative_structures")]
-#[pyo3(signature = (text, max_index = 2, max_structures = 8, format_hint = None))]
+#[pyo3(signature = (text, max_index = 2, max_structures = 8, format_hint = None, mode = None))]
 pub(crate) fn derivative_structures_py(
     py: Python<'_>,
     text: &str,
     max_index: u32,
     max_structures: usize,
     format_hint: Option<&str>,
+    mode: Option<&str>,
 ) -> PyResult<Py<PyAny>> {
     let structure = crate::structures::load_structure(text, format_hint)?;
+    let mode = match mode {
+        Some(text) => DerivativeMode::parse(text).map_err(crate::map_error)?,
+        None => DerivativeMode::default(),
+    };
     let options = DerivativeOptions {
         max_index,
         max_structures,
+        mode,
         ..DerivativeOptions::default()
     };
     let result = derivative_structures(&structure, &options).map_err(crate::map_error)?;

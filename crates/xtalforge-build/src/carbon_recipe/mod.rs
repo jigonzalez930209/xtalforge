@@ -18,6 +18,7 @@ mod relax;
 pub(crate) mod settle;
 mod surface;
 mod terminate;
+mod tetrahedra;
 
 pub use build::{CarbonBuild, CarbonRecipe, build_carbon};
 
